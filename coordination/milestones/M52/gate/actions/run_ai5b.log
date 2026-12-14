@@ -1,0 +1,7 @@
+{"flow":"AI-5b@cto|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":894,"BLOCKED":6}

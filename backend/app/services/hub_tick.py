@@ -53,9 +53,18 @@ async def _step_expire_payment_attempts(db) -> None:
     await payment_link_service.expire_stale(db)
 
 
+async def _step_field_timing_retention(db) -> None:   # P-5: phone screen timings are kept 60 days
+    from datetime import datetime, timezone
+    from sqlalchemy import delete
+    from app.api.v1.endpoints.field_app import TIMING_KEEP
+    from app.models.field_ops import FieldScreenTiming
+    await db.execute(delete(FieldScreenTiming).where(FieldScreenTiming.measured_at < datetime.now(timezone.utc) - TIMING_KEEP))
+
+
 DAILY = {"customer_intel": _step_customer_intel, "source_retention": _step_source_retention,
          "sensitive_retention": _step_sensitive_retention, "dq_snapshot": _step_dq_snapshot,
-         "renewals": _step_renewals, "billing": _step_billing, "smart_properties": _step_smart_properties}
+         "renewals": _step_renewals, "billing": _step_billing, "smart_properties": _step_smart_properties,
+         "field_timing_retention": _step_field_timing_retention}
 
 
 async def run_daily_steps(db, today: date | None = None) -> dict:

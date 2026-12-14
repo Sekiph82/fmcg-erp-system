@@ -28,7 +28,7 @@ from typing import List, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, Query, UploadFile
 from pydantic import BaseModel, Field
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -905,6 +905,70 @@ async def moto_overview(days: int = Query(7, ge=1, le=92), db: AsyncSession = De
                         for b in board],
     }
 
+
+# ── screen timings (P-5, Kenya pilot) ─────────────────────────────────────────
+# The phone measures each screen (opened -> its data on screen) and each send, with KB and the network type the phone
+# reports, and posts them in batches. Supervisors read p50 / p90 per screen and network. Rows are kept 60 days.
+
+SCREEN_GUIDE_MS = {"slow-2g": 20000, "2g": 20000, "3g": 8000, "4g": 3000}   # same guides as the slow-network test (P-3)
+TIMING_KEEP = timedelta(days=60)
+
+
+class TimingIn(BaseModel):
+    screen: str = Field(pattern=r"^[a-z][a-z_]{1,39}$")
+    ms: int = Field(ge=0, le=600_000)
+    kb: float = Field(ge=0, le=100_000)
+    requests: int = Field(ge=0, le=1000)
+    net: Optional[str] = Field(default=None, pattern=r"^(slow-2g|2g|3g|4g)$")
+    downlink: Optional[float] = Field(default=None, ge=0, le=10_000)
+    rtt: Optional[int] = Field(default=None, ge=0, le=60_000)
+    saved_copy: bool = False
+    at: datetime
+
+
+class TimingsIn(BaseModel):
+    items: List[TimingIn] = Field(min_length=1, max_length=50)
+
+
+@router.post("/timings", status_code=201)
+async def post_timings(body: TimingsIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    """Screen timings from this user's phone. A timing dated in the future or older than the keep period is skipped."""
+    from app.models.field_ops import FieldScreenTiming
+
+    now = datetime.now(timezone.utc)
+    rows = []
+    for t in body.items:
+        at = t.at if t.at.tzinfo else t.at.replace(tzinfo=timezone.utc)
+        if at > now + timedelta(minutes=5) or at < now - TIMING_KEEP:
+            continue
+        rows.append(FieldScreenTiming(user_id=user.id, screen=t.screen, ms=t.ms, kb=round(t.kb, 1), requests=t.requests, net=t.net,
+                                      downlink=t.downlink, rtt=t.rtt, saved_copy=t.saved_copy, measured_at=at))
+    db.add_all(rows)
+    await db.commit()
+    return {"saved": len(rows), "skipped": len(body.items) - len(rows)}
+
+
+@router.get("/timings")
+async def timings_summary(days: int = Query(7, ge=1, le=60), db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    """Per screen and network over the last N days: count, median and 90th-percentile time, average KB, share over the
+    guide for that network (4G 3 s, 3G 8 s, 2G 20 s). Timings shown from the phone's saved copy are counted apart."""
+    from app.models.field_ops import FieldScreenTiming as T
+
+    _perm(user, "field.supervise")
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    net = func.coalesce(T.net, "unknown")
+    q = (select(T.screen, net.label("net"), func.count().label("n"),
+                func.percentile_cont(0.5).within_group(T.ms).label("p50"),
+                func.percentile_cont(0.9).within_group(T.ms).label("p90"),
+                func.avg(T.kb).label("kb"), func.avg(T.requests).label("req"),
+                func.count(func.distinct(T.user_id)).label("phones"),
+                func.sum(case(*[(and_(T.net == k, T.ms > v), 1) for k, v in SCREEN_GUIDE_MS.items()], else_=0)).label("over"))
+         .where(T.measured_at >= since, T.saved_copy.is_(False)).group_by(T.screen, net).order_by(T.screen, net))
+    rows = [{"screen": r.screen, "net": r.net, "count": r.n, "phones": r.phones, "p50_ms": round(r.p50), "p90_ms": round(r.p90),
+             "avg_kb": round(float(r.kb), 1), "avg_requests": round(float(r.req), 1),
+             "guide_ms": SCREEN_GUIDE_MS.get(r.net), "over_guide": int(r.over or 0)} for r in (await db.execute(q)).all()]
+    saved = (await db.execute(select(func.count()).where(T.measured_at >= since, T.saved_copy.is_(True)))).scalar_one()
+    return {"days": days, "since": since.isoformat(), "rows": rows, "from_saved_copy": saved}
 
 
 # ── Merchandiser shelf check (M40.S01.T004) ─────────────────────────────────────

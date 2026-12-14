@@ -1,0 +1,120 @@
+{
+ "ok": true,
+ "checks": {
+  "phone_measured_screens": true,
+  "api_bytes_visible": true,
+  "network_type_reported": true,
+  "uploaded": true,
+  "summary_has_route": true,
+  "supervisor_sees_sw_table": true
+ },
+ "log": [
+  {
+   "step": "phone_timings",
+   "n": 5,
+   "rows": [
+    {
+     "screen": "app_open",
+     "ms": 2101,
+     "kb": 14.2,
+     "requests": 26,
+     "net": "3g",
+     "saved_copy": false
+    },
+    {
+     "screen": "route",
+     "ms": 611,
+     "kb": 0.8,
+     "requests": 3,
+     "net": "3g",
+     "saved_copy": false
+    },
+    {
+     "screen": "order",
+     "ms": 852,
+     "kb": 0.5,
+     "requests": 1,
+     "net": "3g",
+     "saved_copy": false
+    },
+    {
+     "screen": "collect",
+     "ms": 599,
+     "kb": 0.5,
+     "requests": 1,
+     "net": "3g",
+     "saved_copy": false
+    },
+    {
+     "screen": "send_visit",
+     "ms": 612,
+     "kb": 0.4,
+     "requests": 1,
+     "net": "3g",
+     "saved_copy": false
+    }
+   ]
+  },
+  {
+   "step": "after_upload",
+   "left_on_phone": 0
+  },
+  {
+   "step": "summary_api",
+   "status": 200,
+   "rows": [
+    {
+     "screen": "app_open",
+     "net": "3g",
+     "count": 1,
+     "p50_ms": 2101,
+     "avg_kb": 14.2
+    },
+    {
+     "screen": "collect",
+     "net": "3g",
+     "count": 1,
+     "p50_ms": 599,
+     "avg_kb": 0.5
+    },
+    {
+     "screen": "order",
+     "net": "3g",
+     "count": 1,
+     "p50_ms": 852,
+     "avg_kb": 0.5
+    },
+    {
+     "screen": "route",
+     "net": "3g",
+     "count": 1,
+     "p50_ms": 611,
+     "avg_kb": 0.8
+    },
+    {
+     "screen": "send_visit",
+     "net": "3g",
+     "count": 1,
+     "p50_ms": 612,
+     "avg_kb": 0.4
+    }
+   ]
+  },
+  {
+   "step": "supervisor_section_sw",
+   "has_title": true,
+   "has_route_row": true,
+   "has_order_row": true
+  },
+  {
+   "checks": {
+    "phone_measured_screens": true,
+    "api_bytes_visible": true,
+    "network_type_reported": true,
+    "uploaded": true,
+    "summary_has_route": true,
+    "supervisor_sees_sw_table": true
+   }
+  }
+ ]
+}

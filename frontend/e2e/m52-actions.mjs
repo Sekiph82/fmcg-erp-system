@@ -1343,13 +1343,13 @@ flow("VO-PX", "hr", "Payroll report of an approved run exported as CSV", [
 const INBOX_PICK = ["pickTid", "m52-crm-edit-crm-edit-all-crm-edit-own-region", 0, "other", { expect: "PATCH /api/v1/crm/inbox/" }];
 flow("VO-IN", "crm", "Inbox conversation reassigned from its row; the list shows the new assignee", [   // run with --workers 1: the personas reassign the same first conversation
   ["goto", "/dashboard/crm/inbox"], INBOX_PICK, ["expectLast", "\"assignee_id\":\"{k:picked}\""], ["api", "GET", "/api/v1/crm/inbox", { contains: "{k:picked}" }],
-], { personas: ["owner", "cmo", "field_marketing_agent", "sso_user", "crm_manager", "regional_sales_manager", "sales_manager"] });
+], { personas: ["owner", "cmo", "field_marketing_agent", "sso_user", "crm_manager", "regional_sales_manager", "sales_manager"], lock: "inbox-assign" });   // workers > 1: one cell at a time
 flow("VO-WL", "mfg", "Production warehouse link changed, saved, then put back", [   // run with --workers 1: two personas must not change the shared links at once
   ["goto", "/dashboard/production/warehouse-links"], ["pickTid", "m52-production-approve", 0, "other"], ["submit", "Save links", { expect: "PUT /api/v1/production/warehouse-links" }],
   ["api", "GET", "/api/v1/production/warehouse-links", { contains: "{k:picked}" }],
   ["pickTid", "m52-production-approve", 0, "{k:orig}"], ["submit", "Save links", { expect: "PUT /api/v1/production/warehouse-links" }],
   ["api", "GET", "/api/v1/production/warehouse-links", { absent: "{k:picked}" }],
-], { personas: ["owner", "ceo", "coo", "production_supervisor"] });
+], { personas: ["owner", "ceo", "coo", "production_supervisor"], lock: "wh-links" });
 // G31: controls that became reachable once detail pages open a real record
 const APPROVED_RECIPE = [...RECIPE, ["apiKeep", "ma", "POST /api/v1/materials", { code: "M52-M-{u}", name: "M52 {u} POVU surfactant", material_type: "RAW" }],
   ["apiKeep", "item", "POST /api/v1/recipes/{k:rec}/items", { material_id: "{k:ma}", line_no: 1, quantity: 1, unit: "KG" }]];
@@ -1868,7 +1868,7 @@ async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
       p2.on("dialog", (d) => d.accept().catch(() => {}));
       if (f.setup) {   /* same setup as the actions run (records the screen needs), by the setup persona when it differs */
         const sp = f.setupAs || "owner";
-        if (persona !== sp && !setupPage[sp]) { setupCtx[sp] = await browser.newContext(); setupPage[sp] = await setupCtx[sp].newPage(); const lo = await env.login(setupPage[sp], personaSpec(sp)); if (!lo.ok) throw new Error(`setup login (m52_${sp}) failed: ${lo.note}`); }
+        if (persona !== sp && !setupPage[sp]) { setupCtx[sp] = await browser.newContext(); setupPage[sp] = await setupCtx[sp].newPage(); const lo = await env.login(setupPage[sp], personaSpec(sp)); if (!lo.ok) { await setupCtx[sp].close().catch(() => {}); setupPage[sp] = null; throw new Error(`setup login (m52_${sp}) failed: ${lo.note}`); } }   /* a failed sign-in is not kept: the next cell signs in again instead of calling the API signed out (401) */
         const sr = new Run(persona !== sp ? setupPage[sp] : p2, env, f, vpName, locale); sr.u = run.u;
         for (const st of f.setup) if (!(await sr.extra(st[0], st[1]))) await sr.step(st);
         Object.assign(run.kept, sr.kept); run.other = sr; run.log.push(...sr.log.map((l) => `setup (m52_${sp}): ${l}`));

@@ -1,0 +1,27 @@
+code: 49156726ab6f139dc6f5870309e18373e1211c13 tree_dirty=true
+{"flow":"VO-PRV@cfo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PRV@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PRV@cfo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRV@ceo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PRV@cfo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRV@ceo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRV@cfo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRV@ceo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRV@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRV@ceo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRV@cfo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRV@ceo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRV@cfo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRV@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRV@finance_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PRV@ceo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRV@finance_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRV@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRV@finance_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRV@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRV@finance_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRV@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRV@finance_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRV@finance_manager|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1242}
+exit 0

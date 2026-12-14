@@ -1,7 +1,7 @@
 """Field operations (M38.S02/S03): cash/M-Pesa collections recorded in the field and outlet audits by controllers."""
 import uuid
 
-from sqlalchemy import JSON, Column, Date, DateTime, ForeignKey, Index, Numeric, String, Text, text
+from sqlalchemy import JSON, Boolean, Column, Date, DateTime, ForeignKey, Index, Integer, Numeric, String, Text, text
 from sqlalchemy.dialects.postgresql import UUID
 
 from app.db.base import Base, TimestampMixin
@@ -59,3 +59,22 @@ class FieldAudit(Base, TimestampMixin):
     gps_lng     = Column(Numeric(10, 7), nullable=True)
     client_ref  = Column(String(64), unique=True, nullable=True)
     notes       = Column(Text, nullable=True)
+
+
+class FieldScreenTiming(Base, TimestampMixin):
+    """How long one field-app screen took on the rep's phone (P-5, Kenya pilot): screen time, bytes, network type.
+    Sent by the phone in batches; supervisors read the per-screen / per-network summary. Kept 60 days (daily step)."""
+    __tablename__ = "field_screen_timings"
+    __table_args__ = (Index("ix_field_screen_timings_measured_at", "measured_at"),)
+
+    id          = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id     = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    screen      = Column(String(40), nullable=False)            # app_open | route | order | collect | trips | audits | send_visit | ...
+    ms          = Column(Integer, nullable=False)               # screen opened -> its data on screen (or send -> answer)
+    kb          = Column(Numeric(10, 1), nullable=False)        # bytes over the network for it, KB
+    requests    = Column(Integer, nullable=False)
+    net         = Column(String(10), nullable=True)             # phone's own estimate: slow-2g | 2g | 3g | 4g (none when the browser does not tell)
+    downlink    = Column(Numeric(7, 2), nullable=True)          # Mbit/s estimate
+    rtt         = Column(Integer, nullable=True)                # ms estimate
+    saved_copy  = Column(Boolean, nullable=False, default=False)  # shown from the copy on the phone (no network)
+    measured_at = Column(DateTime(timezone=True), nullable=False)

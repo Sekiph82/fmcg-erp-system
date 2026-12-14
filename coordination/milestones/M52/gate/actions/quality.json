@@ -1,19 +1,19 @@
 {
  "category": "4.15 Quality",
- "updated": "2026-12-13T23:11:40.186Z",
+ "updated": "2026-12-14T09:33:45.276Z",
  "cells": {
   "QA-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3106,
+   "ms": 4981,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"ch9wyvy\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"xst1ff0\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -22,15 +22,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "ch9wyvy",
-    "bytes": 22562
+    "contains": "xst1ff0",
+    "bytes": 32590
    },
    "shots": {
     "before": "shots/QA-1/desktop-en-before.jpg",
     "after": "shots/QA-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "QA-1|desktop.sw": {
@@ -38,13 +38,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3574,
+   "ms": 2751,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"ct9u26t\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"y56fnin\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -53,15 +53,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "ct9u26t",
-    "bytes": 23402
+    "contains": "y56fnin",
+    "bytes": 33430
    },
    "shots": {
     "before": "shots/QA-1/desktop-sw-before.jpg",
     "after": "shots/QA-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "QA-1|desktop.tr": {
@@ -69,13 +69,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 4477,
+   "ms": 2813,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"d4i7yvc\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"ygzvg62\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -84,15 +84,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "d4i7yvc",
-    "bytes": 24234
+    "contains": "ygzvg62",
+    "bytes": 34262
    },
    "shots": {
     "before": "shots/QA-1/desktop-tr-before.jpg",
     "after": "shots/QA-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "QA-1|mobile.en": {
@@ -100,13 +100,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2759,
+   "ms": 3152,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"dgw0853\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"ytmd01s\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -115,15 +115,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "dgw0853",
-    "bytes": 25069
+    "contains": "ytmd01s",
+    "bytes": 35097
    },
    "shots": {
     "before": "shots/QA-1/mobile-en-before.jpg",
     "after": "shots/QA-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "QA-1|mobile.sw": {
@@ -131,13 +131,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2611,
+   "ms": 3412,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"ds952m5\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"z4b2pmv\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -146,15 +146,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "ds952m5",
-    "bytes": 25909
+    "contains": "z4b2pmv",
+    "bytes": 35937
    },
    "shots": {
     "before": "shots/QA-1/mobile-sw-before.jpg",
     "after": "shots/QA-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "QA-1|mobile.tr": {
@@ -162,13 +162,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2584,
+   "ms": 2978,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"e1skz49\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"zdyzov1\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -177,15 +177,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "e1skz49",
-    "bytes": 26741
+    "contains": "zdyzov1",
+    "bytes": 36769
    },
    "shots": {
     "before": "shots/QA-1/mobile-tr-before.jpg",
     "after": "shots/QA-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   }
  }

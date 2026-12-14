@@ -1,6 +1,6 @@
 {
  "category": "4.14 Stock / warehouse",
- "updated": "2026-12-13T23:12:26.783Z",
+ "updated": "2026-12-14T09:32:05.378Z",
  "cells": {
   "VO-PD@coo|desktop.en": {
    "status": "PASS",
@@ -15,12 +15,12 @@
     "a11y": "shots/VO-PD_coo/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id e022f227-5c18-4850-ba3b-af31de81f862",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 2769ac98-7e70-45f3-ab76-ccc113cb2f75",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = eqr36k4",
-    "4. click \"Delete\" in the row \"eqr36k4\""
+    "3. fill \"Search by name or SKU…\" = 03ke09k",
+    "4. click \"Delete\" in the row \"03ke09k\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@coo|desktop.en": {
@@ -38,11 +38,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id c0488c2f-faed-45c8-aebb-1befbabbd408",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 9643beef-7b68-42c2-8fa2-549e17f7d33c",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-eqw77wn\""
+    "5. click \"Reverse\" in the row \"M52-MV-03p1cto\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@coo|desktop.sw": {
@@ -58,12 +58,12 @@
     "a11y": "shots/VO-PD_coo/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id c99098dc-ada1-4046-9ac6-e67de865a67e",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id da311de8-b4ac-440a-ae12-76c69aaecdc5",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = erysdk1",
-    "4. click \"Delete\" in the row \"erysdk1\""
+    "3. fill \"Search by name or SKU…\" = 04ugx7q",
+    "4. click \"Delete\" in the row \"04ugx7q\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@coo|desktop.sw": {
@@ -81,11 +81,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 06ab6739-7c00-4447-8d30-b831c96213fc",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 109bffc6-2a2d-45d2-9ef6-e88476bd0821",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-es3s5aq\""
+    "5. click \"Reverse\" in the row \"M52-MV-050tbmc\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@coo|desktop.tr": {
@@ -101,12 +101,12 @@
     "a11y": "shots/VO-PD_coo/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 6d1b3c2c-d002-4dc1-a2f1-0565dd299211",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 14e009fd-b6c0-4471-b25e-6d2f5f2a6ece",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = etitl37",
-    "4. click \"Delete\" in the row \"etitl37\""
+    "3. fill \"Search by name or SKU…\" = 06glmd8",
+    "4. click \"Delete\" in the row \"06glmd8\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@coo|desktop.tr": {
@@ -124,11 +124,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 2ea84f4a-b85f-4818-80aa-eb07b2e1a4f3",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id cbfe994e-69b6-457d-bae5-df075c942a05",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-etnpwx1\""
+    "5. click \"Reverse\" in the row \"M52-MV-06lltiy\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@coo|mobile.en": {
@@ -144,12 +144,12 @@
     "a11y": "shots/VO-PD_coo/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 738acfed-5a49-45bf-a1b9-74d021921568",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 3c73ac80-5d9c-4e6b-a883-1e6189c15fc9",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = ev48qaw",
-    "4. click \"Delete\" in the row \"ev48qaw\""
+    "3. fill \"Search by name or SKU…\" = 085m6t2",
+    "4. click \"Delete\" in the row \"085m6t2\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@coo|mobile.en": {
@@ -167,11 +167,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 9bdb5716-8342-4a9d-b445-d42894dbfad8",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 39c1d300-4544-47f2-b6a0-c7563ac721fb",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-ev9vbqn\""
+    "5. click \"Reverse\" in the row \"M52-MV-08af8xv\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@coo|mobile.sw": {
@@ -187,12 +187,12 @@
     "a11y": "shots/VO-PD_coo/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 5d88ee17-58d9-4344-9229-e8bb0cee0f89",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 0d033640-b9ce-4bb2-a9c6-59c899394e5c",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = ewbklin",
-    "4. click \"Delete\" in the row \"ewbklin\""
+    "3. fill \"Search by name or SKU…\" = 09o34jk",
+    "4. click \"Delete\" in the row \"09o34jk\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@coo|mobile.sw": {
@@ -210,11 +210,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 6d409442-b787-4058-8643-5f6201c3ad91",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 50368e27-461b-4106-b618-53aff14b8145",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-ewlapws\""
+    "5. click \"Reverse\" in the row \"M52-MV-09tbvqv\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@coo|mobile.tr": {
@@ -230,12 +230,12 @@
     "a11y": "shots/VO-PD_coo/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 113c98c2-55b9-448d-b62a-9d602f89c248",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id dc315c57-c1c2-46d9-a3ac-b2d80e9a8a49",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = exuadog",
-    "4. click \"Delete\" in the row \"exuadog\""
+    "3. fill \"Search by name or SKU…\" = 0ay1t56",
+    "4. click \"Delete\" in the row \"0ay1t56\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@coo|mobile.tr": {
@@ -253,11 +253,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id dd35ed17-3e31-4d42-84a7-305c7ce1c01d",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id f5d9f93c-210d-47fa-97fa-ed75af3864e7",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-exz651h\""
+    "5. click \"Reverse\" in the row \"M52-MV-0b3kew0\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-1|desktop.en": {
@@ -281,7 +281,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-2|desktop.en": {
@@ -299,15 +299,15 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 1a94be67-1088-4e81-a713-0e3709abbd30",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 9c290dcf-a248-4f4e-8a37-8a3dbf1eff3b",
     "4. open /dashboard/traceability/search",
     "5. fill 8 required field(s) with synthetic values",
     "6. press Enter",
     "7. open /dashboard/traceability/forward",
-    "8. type \"M52-LOT-eb3kpe5\" in \"Lot\"",
+    "8. type \"M52-LOT-znxrm1l\" in \"Lot\"",
     "9. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@owner|desktop.en": {
@@ -323,12 +323,12 @@
     "a11y": "shots/VO-PD_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 4acc0d8e-1cb9-4560-8216-d04ac0ae7df1",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 8e9e4717-10f7-4f5f-a140-69015e20c39d",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = ebo0vp2",
-    "4. click \"Delete\" in the row \"ebo0vp2\""
+    "3. fill \"Search by name or SKU…\" = zog6d4f",
+    "4. click \"Delete\" in the row \"zog6d4f\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@owner|desktop.en": {
@@ -346,11 +346,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id e2384333-35fa-4f01-875b-38515286b3aa",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 4b4ca1e3-6f41-4221-a5aa-3d712a6f8103",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-ebquzsf\""
+    "5. click \"Reverse\" in the row \"M52-MV-zoir1m9\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MA@owner|desktop.en": {
@@ -366,12 +366,12 @@
     "a11y": "shots/VO-MA_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/materials -> id 66995a82-d6ae-48bd-910b-de911619f262",
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 3e6b5041-7ce9-4326-981a-b33edeec6d77",
     "2. open /dashboard/materials",
-    "3. fill \"Search code or name…\" = ebx1ajo",
-    "4. click \"Delete\" in the row \"ebx1ajo\""
+    "3. fill \"Search code or name…\" = zp9alcr",
+    "4. click \"Delete\" in the row \"zp9alcr\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IR@owner|desktop.en": {
@@ -393,9 +393,9 @@
     "4. pick the first suggestion",
     "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "6. fill \"Quantity *\" = 3",
-    "7. fill \"Reference # *\" = M52-RC-ehmcg5k"
+    "7. fill \"Reference # *\" = M52-RC-zuupfkg"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-II@owner|desktop.en": {
@@ -413,16 +413,16 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 3039a131-8292-4c4e-b78e-5ee82413ff70",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 6ed5ecb8-1489-4375-b1de-56f3acf2abfc",
     "4. open /dashboard/inventory",
     "5. click \"Stock Issue (OUT)\"",
     "6. type \"M52-DS-750\" in \"Product\"",
     "7. pick the first suggestion",
     "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "9. fill \"Quantity *\" = 1",
-    "10. fill \"Reference # *\" = M52-IS-ehpoyvb"
+    "10. fill \"Reference # *\" = M52-IS-zuyb1nz"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IT@owner|desktop.en": {
@@ -440,18 +440,18 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 3c63a5fd-2640-42b3-84d8-e20520bb9e55",
-    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 6cc5fb50-b593-4984-afbe-22313c9d1c92",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 656f4587-1ecd-4340-bd1e-9a65ee61867a",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id b8317e5f-2647-4156-bb4c-fa2799b4884a",
     "5. open /dashboard/inventory",
     "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
     "7. type \"M52-DS-750\" in \"Product\"",
     "8. pick the first suggestion",
     "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
-    "10. select \"To Warehouse *\" = M52-WT-ehu5gbk — M52 ehu5gbk POVU transfer depot",
+    "10. select \"To Warehouse *\" = M52-WT-zv2o868 — M52 zv2o868 POVU transfer depot",
     "11. fill \"Quantity *\" = 1",
-    "12. fill \"Reference # *\" = M52-TR-ehu5gbk"
+    "12. fill \"Reference # *\" = M52-TR-zv2o868"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-1|desktop.sw": {
@@ -475,7 +475,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-2|desktop.sw": {
@@ -493,15 +493,15 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 2e3280a2-96e3-4e0a-a7c8-341c73dc5e07",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 34826ab9-ad3d-49b6-8a1f-149202424e7e",
     "4. open /dashboard/traceability/search",
     "5. fill 8 required field(s) with synthetic values",
     "6. press Enter",
     "7. open /dashboard/traceability/forward",
-    "8. type \"M52-LOT-enm93wy\" in \"Lot\"",
+    "8. type \"M52-LOT-00f3h1s\" in \"Lot\"",
     "9. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@owner|desktop.sw": {
@@ -517,12 +517,12 @@
     "a11y": "shots/VO-PD_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 5556f083-0689-40ef-9a26-98213d58353e",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id cf1a5566-cf72-438d-a0fe-f2741dc56ad1",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = eo1e158",
-    "4. click \"Delete\" in the row \"eo1e158\""
+    "3. fill \"Search by name or SKU…\" = 00sytdr",
+    "4. click \"Delete\" in the row \"00sytdr\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@owner|desktop.sw": {
@@ -540,11 +540,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 257776fa-0f4e-48a6-a0d3-89c507f535b9",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 88aca558-c7ad-4519-803b-4e2eb8de6ed4",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-eo5gemc\""
+    "5. click \"Reverse\" in the row \"M52-MV-00vvk7x\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MA@owner|desktop.sw": {
@@ -560,12 +560,12 @@
     "a11y": "shots/VO-MA_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/materials -> id 82ebf07b-0d5f-44d8-bb8e-6fb49b9a4559",
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id acb4a019-5bea-4043-80a5-60c51c2788c5",
     "2. open /dashboard/materials",
-    "3. fill \"Search code or name…\" = eobtcw1",
-    "4. click \"Delete\" in the row \"eobtcw1\""
+    "3. fill \"Search code or name…\" = 011n8wf",
+    "4. click \"Delete\" in the row \"011n8wf\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IR@owner|desktop.sw": {
@@ -587,9 +587,9 @@
     "4. pick the first suggestion",
     "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "6. fill \"Quantity *\" = 3",
-    "7. fill \"Reference # *\" = M52-RC-et934im"
+    "7. fill \"Reference # *\" = M52-RC-05xj8aj"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-II@owner|desktop.sw": {
@@ -607,16 +607,16 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 225ce4da-9607-49c5-b45d-1f27c8302568",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id ce0b6665-c0c4-42f1-bf3e-d6c61046de04",
     "4. open /dashboard/inventory",
     "5. click \"Stock Issue (OUT)\"",
     "6. type \"M52-DS-750\" in \"Product\"",
     "7. pick the first suggestion",
     "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "9. fill \"Quantity *\" = 1",
-    "10. fill \"Reference # *\" = M52-IS-etd101c"
+    "10. fill \"Reference # *\" = M52-IS-060txml"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IT@owner|desktop.sw": {
@@ -634,18 +634,18 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 98e7d92a-ef9a-4217-a64f-64693ad77af9",
-    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 4ead333f-293e-4d14-9fcf-44de1172c566",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id f9ea445a-0d1a-4fa7-af32-c202efdb914c",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 331a1022-e13c-4171-be4c-cad3d31f6d77",
     "5. open /dashboard/inventory",
     "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
     "7. type \"M52-DS-750\" in \"Product\"",
     "8. pick the first suggestion",
     "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
-    "10. select \"To Warehouse *\" = M52-WT-ethehwo — M52 ethehwo POVU transfer depot",
+    "10. select \"To Warehouse *\" = M52-WT-065n4w3 — M52 065n4w3 POVU transfer depot",
     "11. fill \"Quantity *\" = 1",
-    "12. fill \"Reference # *\" = M52-TR-ethehwo"
+    "12. fill \"Reference # *\" = M52-TR-065n4w3"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-1|desktop.tr": {
@@ -669,7 +669,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-2|desktop.tr": {
@@ -687,15 +687,15 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 2002bbe0-6d57-4100-94d5-c188da538f65",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 99bffe7e-60f4-4fb8-935a-5430fafebb39",
     "4. open /dashboard/traceability/search",
     "5. fill 8 required field(s) with synthetic values",
     "6. press Enter",
     "7. open /dashboard/traceability/forward",
-    "8. type \"M52-LOT-ezban56\" in \"Lot\"",
+    "8. type \"M52-LOT-0bznbab\" in \"Lot\"",
     "9. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@owner|desktop.tr": {
@@ -711,12 +711,12 @@
     "a11y": "shots/VO-PD_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id fa4539d4-d440-4e82-91a5-0ec34d532c5a",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 827f073f-c64c-41a9-9720-8f838b3d8a36",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = ezqq85o",
-    "4. click \"Delete\" in the row \"ezqq85o\""
+    "3. fill \"Search by name or SKU…\" = 0cezz8b",
+    "4. click \"Delete\" in the row \"0cezz8b\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@owner|desktop.tr": {
@@ -734,11 +734,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id d8f64aa9-d9d5-497a-92d1-c266be518be1",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 0b571314-4358-4c8a-b709-0176ad27af1f",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-eztygni\""
+    "5. click \"Reverse\" in the row \"M52-MV-0chsacl\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MA@owner|desktop.tr": {
@@ -754,12 +754,12 @@
     "a11y": "shots/VO-MA_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/materials -> id fcc1dcb4-2579-42d6-984f-75894dda86ac",
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 3526cce6-dcc1-47f3-b554-3002cc350960",
     "2. open /dashboard/materials",
-    "3. fill \"Search code or name…\" = f018f82",
-    "4. click \"Delete\" in the row \"f018f82\""
+    "3. fill \"Search code or name…\" = 0codf8m",
+    "4. click \"Delete\" in the row \"0codf8m\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IR@owner|desktop.tr": {
@@ -781,9 +781,9 @@
     "4. pick the first suggestion",
     "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "6. fill \"Quantity *\" = 3",
-    "7. fill \"Reference # *\" = M52-RC-f5qaij0"
+    "7. fill \"Reference # *\" = M52-RC-0i90cgw"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-II@owner|desktop.tr": {
@@ -801,16 +801,16 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 46318720-1481-4a85-83c0-cf6872cf6a24",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id b579e100-eee5-4946-a1df-ba887579fcac",
     "4. open /dashboard/inventory",
     "5. click \"Stock Issue (OUT)\"",
     "6. type \"M52-DS-750\" in \"Product\"",
     "7. pick the first suggestion",
     "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "9. fill \"Quantity *\" = 1",
-    "10. fill \"Reference # *\" = M52-IS-f5tjf4g"
+    "10. fill \"Reference # *\" = M52-IS-0ibua5c"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IT@owner|desktop.tr": {
@@ -828,18 +828,18 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 87b9fc83-ded8-4af9-bdca-b3edb6370989",
-    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 8002032b-5304-4e12-9986-b782e317c2d6",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id a98335ce-6385-4ebe-989c-e526dbdf51f8",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id a32c844a-953f-42bc-83ab-9ed6f0d7e579",
     "5. open /dashboard/inventory",
     "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
     "7. type \"M52-DS-750\" in \"Product\"",
     "8. pick the first suggestion",
     "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
-    "10. select \"To Warehouse *\" = M52-WT-f5xsyai — M52 f5xsyai POVU transfer depot",
+    "10. select \"To Warehouse *\" = M52-WT-0ifcqhy — M52 0ifcqhy POVU transfer depot",
     "11. fill \"Quantity *\" = 1",
-    "12. fill \"Reference # *\" = M52-TR-f5xsyai"
+    "12. fill \"Reference # *\" = M52-TR-0ifcqhy"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-1|mobile.en": {
@@ -863,7 +863,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-2|mobile.en": {
@@ -881,15 +881,15 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 0e2e809b-6250-4bba-b32f-a2d8e8817cd3",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 29eb3907-fbae-4e9a-8951-7b1ab7971ebc",
     "4. open /dashboard/traceability/search",
     "5. fill 8 required field(s) with synthetic values",
     "6. press Enter",
     "7. open /dashboard/traceability/forward",
-    "8. type \"M52-LOT-faoi8rw\" in \"Lot\"",
+    "8. type \"M52-LOT-0nhaixi\" in \"Lot\"",
     "9. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@owner|mobile.en": {
@@ -905,12 +905,12 @@
     "a11y": "shots/VO-PD_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 9453ae7a-3fcc-4c84-9c1e-19fe3bdb77fc",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id cd450ad2-6f1c-43fe-bd32-57ee2a6d6b5f",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = fb2hzlh",
-    "4. click \"Delete\" in the row \"fb2hzlh\""
+    "3. fill \"Search by name or SKU…\" = 0nusm7t",
+    "4. click \"Delete\" in the row \"0nusm7t\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@owner|mobile.en": {
@@ -928,11 +928,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 23e2cc26-6d10-4b77-aa9a-30873b7587fc",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id fc19aae3-0ed9-4d32-9049-a811cd9e8ff1",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-fb65ac4\""
+    "5. click \"Reverse\" in the row \"M52-MV-0ny6w0q\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MA@owner|mobile.en": {
@@ -948,12 +948,12 @@
     "a11y": "shots/VO-MA_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/materials -> id 4e5e0c56-6ab9-4049-a1bf-2fcfd4e397d7",
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id f16a2297-b251-44ef-ac22-182a84010604",
     "2. open /dashboard/materials",
-    "3. fill \"Search code or name…\" = fbc4l3j",
-    "4. click \"Delete\" in the row \"fbc4l3j\""
+    "3. fill \"Search code or name…\" = 0o4kwz6",
+    "4. click \"Delete\" in the row \"0o4kwz6\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IR@owner|mobile.en": {
@@ -975,9 +975,9 @@
     "4. pick the first suggestion",
     "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "6. fill \"Quantity *\" = 3",
-    "7. fill \"Reference # *\" = M52-RC-fgaqmnx"
+    "7. fill \"Reference # *\" = M52-RC-0ssd4vz"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-II@owner|mobile.en": {
@@ -995,16 +995,16 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id a205dca9-d5e5-4f4b-887c-a3792fb5eec5",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 5fdd687b-e292-4491-ae3d-d4a76f66a4f3",
     "4. open /dashboard/inventory",
     "5. click \"Stock Issue (OUT)\"",
     "6. type \"M52-DS-750\" in \"Product\"",
     "7. pick the first suggestion",
     "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "9. fill \"Quantity *\" = 1",
-    "10. fill \"Reference # *\" = M52-IS-fgf0ovq"
+    "10. fill \"Reference # *\" = M52-IS-0svz6vg"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IT@owner|mobile.en": {
@@ -1022,18 +1022,18 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id b1c10b98-7d90-4803-92d3-39329b91e673",
-    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 95e80274-195d-499a-a3cf-c3a4a18c46fc",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id fde9b4a9-43e4-4d63-99b1-c6fb61c7bbc9",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id a3c90bfb-ed67-494f-bdd1-bde52e1155ef",
     "5. open /dashboard/inventory",
     "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
     "7. type \"M52-DS-750\" in \"Product\"",
     "8. pick the first suggestion",
     "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
-    "10. select \"To Warehouse *\" = M52-WT-fgj8132 — M52 fgj8132 POVU transfer depot",
+    "10. select \"To Warehouse *\" = M52-WT-0t15jg1 — M52 0t15jg1 POVU transfer depot",
     "11. fill \"Quantity *\" = 1",
-    "12. fill \"Reference # *\" = M52-TR-fgj8132"
+    "12. fill \"Reference # *\" = M52-TR-0t15jg1"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-1|mobile.sw": {
@@ -1057,7 +1057,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-2|mobile.sw": {
@@ -1075,15 +1075,15 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id f12ec236-6f0b-40f0-a1a1-1287848bc710",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 722594f8-94ef-4b4c-a4ec-65f21a38fc2a",
     "4. open /dashboard/traceability/search",
     "5. fill 8 required field(s) with synthetic values",
     "6. press Enter",
     "7. open /dashboard/traceability/forward",
-    "8. type \"M52-LOT-fljbb4f\" in \"Lot\"",
+    "8. type \"M52-LOT-0y1o0vm\" in \"Lot\"",
     "9. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@owner|mobile.sw": {
@@ -1099,12 +1099,12 @@
     "a11y": "shots/VO-PD_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id f358e936-451c-459d-ba49-a9aa717955aa",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 04cf1565-09d0-4d6d-a1d5-5dccc042ab03",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = flz6dwh",
-    "4. click \"Delete\" in the row \"flz6dwh\""
+    "3. fill \"Search by name or SKU…\" = 0yg1w6c",
+    "4. click \"Delete\" in the row \"0yg1w6c\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@owner|mobile.sw": {
@@ -1122,11 +1122,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 9ccc0b9f-a5e8-4516-9d28-f0815698ff1d",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 2eaee7e1-851b-4771-91da-84e96017e1a7",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-fm1unwx\""
+    "5. click \"Reverse\" in the row \"M52-MV-0yier2a\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MA@owner|mobile.sw": {
@@ -1142,12 +1142,12 @@
     "a11y": "shots/VO-MA_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/materials -> id fc0c0e6c-ca45-42a8-80cd-4a07ec6879a9",
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id f523d0b6-df20-4028-ae6d-27e600f08d4b",
     "2. open /dashboard/materials",
-    "3. fill \"Search code or name…\" = fm7p6k8",
-    "4. click \"Delete\" in the row \"fm7p6k8\""
+    "3. fill \"Search code or name…\" = 0yocjte",
+    "4. click \"Delete\" in the row \"0yocjte\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IR@owner|mobile.sw": {
@@ -1169,9 +1169,9 @@
     "4. pick the first suggestion",
     "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "6. fill \"Quantity *\" = 3",
-    "7. fill \"Reference # *\" = M52-RC-fqjxb8k"
+    "7. fill \"Reference # *\" = M52-RC-139w18n"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-II@owner|mobile.sw": {
@@ -1189,16 +1189,16 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 92dc38f3-7b7a-4016-8fb9-42ac31b56f6f",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 11d02902-e545-4251-841e-02ef69d15dc9",
     "4. open /dashboard/inventory",
     "5. click \"Stock Issue (OUT)\"",
     "6. type \"M52-DS-750\" in \"Product\"",
     "7. pick the first suggestion",
     "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "9. fill \"Quantity *\" = 1",
-    "10. fill \"Reference # *\" = M52-IS-fqmp45b"
+    "10. fill \"Reference # *\" = M52-IS-13cl70n"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IT@owner|mobile.sw": {
@@ -1216,18 +1216,18 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id b07ea833-08a0-47e0-ab26-b6fd1dc87874",
-    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 8ae506a7-c8f1-4451-b2bc-c1d0ce239517",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id f17df36c-6c22-4599-8b60-b2d0aeca99dd",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 74cc9483-2faf-4cee-a80b-e6803a36c00c",
     "5. open /dashboard/inventory",
     "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
     "7. type \"M52-DS-750\" in \"Product\"",
     "8. pick the first suggestion",
     "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
-    "10. select \"To Warehouse *\" = M52-WT-fqq59it — M52 fqq59it POVU transfer depot",
+    "10. select \"To Warehouse *\" = M52-WT-13fynhg — M52 13fynhg POVU transfer depot",
     "11. fill \"Quantity *\" = 1",
-    "12. fill \"Reference # *\" = M52-TR-fqq59it"
+    "12. fill \"Reference # *\" = M52-TR-13fynhg"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-1|mobile.tr": {
@@ -1251,7 +1251,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WH-2|mobile.tr": {
@@ -1269,15 +1269,15 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 59bbb8cf-0c46-4189-93bb-89d465c0026f",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id ff56801c-f0ee-461a-b8e7-2ed27353af17",
     "4. open /dashboard/traceability/search",
     "5. fill 8 required field(s) with synthetic values",
     "6. press Enter",
     "7. open /dashboard/traceability/forward",
-    "8. type \"M52-LOT-fuyc8re\" in \"Lot\"",
+    "8. type \"M52-LOT-17ltlcu\" in \"Lot\"",
     "9. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-PD@owner|mobile.tr": {
@@ -1293,12 +1293,12 @@
     "a11y": "shots/VO-PD_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id caa8d214-3bb2-4a5b-aa4c-88ed63ca618c",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 04796279-ef3d-43ab-a1cd-f1591f667686",
     "2. open /dashboard/products",
-    "3. fill \"Search by name or SKU…\" = fvc5rmw",
-    "4. click \"Delete\" in the row \"fvc5rmw\""
+    "3. fill \"Search by name or SKU…\" = 17xtjbl",
+    "4. click \"Delete\" in the row \"17xtjbl\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@owner|mobile.tr": {
@@ -1316,11 +1316,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id cfecc181-b367-426a-b3bc-d7a10e0fab7d",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 8b3950d7-7c9a-440d-aced-d0168d43347d",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Reverse\" in the row \"M52-MV-fvf2ixb\""
+    "5. click \"Reverse\" in the row \"M52-MV-180d3jj\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MA@owner|mobile.tr": {
@@ -1336,12 +1336,12 @@
     "a11y": "shots/VO-MA_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/materials -> id 41b1a3d1-a9e0-4267-b0e7-7b96244049b2",
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 14110191-8b4e-4083-aaae-3bd5c306f7e2",
     "2. open /dashboard/materials",
-    "3. fill \"Search code or name…\" = fvkm4cg",
-    "4. click \"Delete\" in the row \"fvkm4cg\""
+    "3. fill \"Search code or name…\" = 185spc3",
+    "4. click \"Delete\" in the row \"185spc3\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IR@owner|mobile.tr": {
@@ -1363,9 +1363,9 @@
     "4. pick the first suggestion",
     "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "6. fill \"Quantity *\" = 3",
-    "7. fill \"Reference # *\" = M52-RC-fzpoe9q"
+    "7. fill \"Reference # *\" = M52-RC-1c9ouq6"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-II@owner|mobile.tr": {
@@ -1383,16 +1383,16 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id e06cac24-d94a-4663-b90f-6082f047494d",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 67f6b56c-8f9d-4291-b42c-2218fbe5d7b3",
     "4. open /dashboard/inventory",
     "5. click \"Stock Issue (OUT)\"",
     "6. type \"M52-DS-750\" in \"Product\"",
     "7. pick the first suggestion",
     "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
     "9. fill \"Quantity *\" = 1",
-    "10. fill \"Reference # *\" = M52-IS-fzsgw0j"
+    "10. fill \"Reference # *\" = M52-IS-1cce80x"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IT@owner|mobile.tr": {
@@ -1410,18 +1410,18 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id b66b3841-d28e-4b3c-9809-9d047eb185a0",
-    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 7bf429a3-6917-407e-b457-027773212334",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 963b1db1-eec8-4442-9dde-4c125ab4e324",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id f18ac426-8895-4574-b795-ccb99b68fa17",
     "5. open /dashboard/inventory",
     "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
     "7. type \"M52-DS-750\" in \"Product\"",
     "8. pick the first suggestion",
     "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
-    "10. select \"To Warehouse *\" = M52-WT-fzvwik7 — M52 fzvwik7 POVU transfer depot",
+    "10. select \"To Warehouse *\" = M52-WT-1cfqz5j — M52 1cfqz5j POVU transfer depot",
     "11. fill \"Quantity *\" = 1",
-    "12. fill \"Reference # *\" = M52-TR-fzvwik7"
+    "12. fill \"Reference # *\" = M52-TR-1cfqz5j"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@warehouse_operator|desktop.en": {
@@ -1439,11 +1439,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 5d2a3cb0-61af-439b-b0e5-bef6354cec9c",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 3903b63b-8ba5-424a-bce9-d77fa705585b",
     "4. open /dashboard/inventory?tab=movements",
-    "5. row \"M52-MV-erug0so\" has no \"Reverse\""
+    "5. row \"M52-MV-04nevaw\" has no \"Reverse\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@warehouse_operator|desktop.sw": {
@@ -1461,11 +1461,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 756374e3-64bf-48cd-ba6b-c48386d4a450",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 7d96e156-e587-4ffe-9f89-1743d4779b75",
     "4. open /dashboard/inventory?tab=movements",
-    "5. row \"M52-MV-es0w3yk\" has no \"Reverse\""
+    "5. row \"M52-MV-04ty6at\" has no \"Reverse\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@warehouse_operator|desktop.tr": {
@@ -1483,11 +1483,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 5e6ef18b-0d3a-4be0-aa5e-c93077f33ece",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 066c0253-b480-43ba-ba78-490e82279904",
     "4. open /dashboard/inventory?tab=movements",
-    "5. row \"M52-MV-es7q100\" has no \"Reverse\""
+    "5. row \"M52-MV-050eqg5\" has no \"Reverse\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@warehouse_operator|mobile.en": {
@@ -1505,11 +1505,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 00430d70-15e1-42f6-89a2-f55150cc5d10",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 393e8f50-59d7-4123-9413-572f15841c83",
     "4. open /dashboard/inventory?tab=movements",
-    "5. row \"M52-MV-esem0e6\" has no \"Reverse\""
+    "5. row \"M52-MV-05c2zm6\" has no \"Reverse\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@warehouse_operator|mobile.sw": {
@@ -1527,11 +1527,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 2e1f2808-0d88-41a8-8fab-73c2b23e2ef1",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 0f47cd29-fc61-479d-93ee-5b03cef72ae7",
     "4. open /dashboard/inventory?tab=movements",
-    "5. row \"M52-MV-esr4tpl\" has no \"Reverse\""
+    "5. row \"M52-MV-05nutn8\" has no \"Reverse\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-MV@warehouse_operator|mobile.tr": {
@@ -1549,11 +1549,11 @@
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 6e858508-1eb2-4feb-bbe6-31067ecc4846",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 63823b8b-e8f6-4492-9c57-bacb3651d006",
     "4. open /dashboard/inventory?tab=movements",
-    "5. row \"M52-MV-et3k0b9\" has no \"Reverse\""
+    "5. row \"M52-MV-05ugce6\" has no \"Reverse\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   }
  }

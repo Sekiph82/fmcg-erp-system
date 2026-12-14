@@ -3,12 +3,22 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { fx, fpost, kes, type AuditRow, type ComplianceRow } from "@/lib/field";
-import { tx } from "@/lib/i18n/core";
+import { tx, lx } from "@/lib/i18n/core";
 
 interface Moto {
   alerts: { id: string; fraud_type: string; severity: string; risk_score: number; rider: string | null; description: string | null; created_at: string | null }[];
   leaderboard: { rank: number; rider: string | null; avg_score: number; total_sales: number; total_orders: number; avg_route_completion: number; avg_collection_rate: number; total_fraud_flags: number }[];
 }
+interface Timings {
+  rows: { screen: string; net: string; count: number; phones: number; p50_ms: number; p90_ms: number; avg_kb: number; guide_ms: number | null; over_guide: number }[];
+  from_saved_copy: number;
+}
+const SCREENS: Record<string, string> = lx(() => ({
+  app_open: tx("App opened (with download)"), field_open: tx("Field app after sign-in"), route: tx("My route"), order: tx("Order screen"),
+  collect: tx("Collect screen"), collector: tx("My collections"), trips: tx("My deliveries"), audits: tx("Outlet audits"),
+  send_visit: tx("Send visit"), send_order: tx("Send order"), send_collection: tx("Send collection"),
+}));
+const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 const pct = (v: number | null) => (v == null ? "—" : `${v}%`);
 const tone = (v: number | null, good: number) => (v == null ? "" : v >= good ? "text-emerald-700" : v >= good / 2 ? "text-amber-700" : "text-red-700");
 
@@ -18,6 +28,7 @@ export default function FieldSupervisor() {
   const [audits, setAudits] = useState<AuditRow[]>([]);
   const [moto, setMoto] = useState<Moto | null>(null);
   const [shelf, setShelf] = useState<ShelfReport | null>(null);
+  const [speed, setSpeed] = useState<Timings | null>(null);
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(() => {
     setError(null);
@@ -25,6 +36,7 @@ export default function FieldSupervisor() {
     fx<AuditRow[]>(`/field/audits?days=${days}`).then(setAudits).catch(() => setAudits([]));
     fx<Moto>(`/field/moto?days=${days}`).then(setMoto).catch(() => setMoto(null));
     fx<ShelfReport>(`/field/shelf-report?days=${days}`).then(setShelf).catch(() => setShelf(null));
+    fx<Timings>(`/field/timings?days=${days}`).then(setSpeed).catch(() => setSpeed(null));
   }, [days]);
   useEffect(load, [load]);
   async function review(id: string, status: string) {
@@ -75,6 +87,21 @@ export default function FieldSupervisor() {
           </tbody>
         </table>
       </section>
+
+      {speed && (
+        <section aria-label={tx("Phone speed")} className="bg-white rounded-xl border p-3 space-y-2">
+          <h2 className="font-semibold text-gray-900">{tx("Phone speed")}</h2>
+          <p className="text-xs text-gray-500">{tx("How long each screen took on the reps' phones, by the network the phone reported. Guide: 4G 3 s, 3G 8 s, 2G 20 s.")}</p>
+          {speed.rows.length === 0 ? <p className="text-sm text-gray-400">{tx("No timings from phones in this period.")}</p> : (
+            <div className="overflow-x-auto"><table className="w-full text-sm">
+              <thead><tr className="text-left text-xs text-gray-500"><th>{tx("Screen")}</th><th>{tx("Network")}</th><th>{tx("Times")}</th><th>{tx("Phones")}</th><th>{tx("Typical")}</th><th>{tx("Slowest 10%")}</th><th>{tx("Avg KB")}</th><th>{tx("Over guide")}</th></tr></thead>
+              <tbody>{speed.rows.map((r) => <tr key={`${r.screen}|${r.net}`} className="border-t"><td>{SCREENS[r.screen] ?? r.screen}</td>
+                <td>{r.net === "unknown" ? tx("not reported") : r.net.toUpperCase()}</td><td>{r.count}</td><td>{r.phones}</td><td>{secs(r.p50_ms)}</td>
+                <td className={r.guide_ms && r.p90_ms > r.guide_ms ? "text-red-700 font-semibold" : ""}>{secs(r.p90_ms)}</td><td>{r.avg_kb}</td>
+                <td className={r.over_guide ? "text-amber-700" : ""}>{r.guide_ms ? r.over_guide : "—"}</td></tr>)}</tbody></table></div>)}
+          {speed.from_saved_copy > 0 && <p className="text-xs text-gray-500">{tx("{n} screens were shown from the copy on the phone (no network); they are not counted above.", { n: speed.from_saved_copy })}</p>}
+        </section>
+      )}
 
       <div className="grid lg:grid-cols-2 gap-5">
         <section aria-label={tx("Outlet audits")} className="bg-white rounded-xl border p-3">

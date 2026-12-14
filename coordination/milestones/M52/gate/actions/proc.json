@@ -1,46 +1,46 @@
 {
  "category": "4.16 Procurement",
- "updated": "2026-12-13T23:11:40.186Z",
+ "updated": "2026-12-14T09:33:45.276Z",
  "cells": {
   "PR-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 4561,
+   "ms": 9550,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-chccdns",
+    "3. fill \"PO No\" = M52-PO-xswxlcg",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values",
     "7. click \"Create PO\"",
-    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-chccdns\"",
-    "9. open row \"M52-PO-chccdns\"",
+    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-xswxlcg\"",
+    "9. open row \"M52-PO-xswxlcg\"",
     "10. on /dashboard/procurement/orders/[0-9a-f-]{36}",
     "11. click \"Approve\"",
-    "12. API GET /api/v1/procurement/po/3394aa83-2b7b-4444-b76b-861e1f12d577 -> 200 contains \"\"status\":\"APPROVED\"\"",
-    "13. API GET /api/v1/procurement/po/3394aa83-2b7b-4444-b76b-861e1f12d577 -> 200 contains \"\"po_no\":\"M52-PO-chccdns\"\"",
-    "14. API GET /api/v1/procurement/po/3394aa83-2b7b-4444-b76b-861e1f12d577 -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
+    "12. API GET /api/v1/procurement/po/829823da-05c9-4e62-8f51-db9f4e086520 -> 200 contains \"\"status\":\"APPROVED\"\"",
+    "13. API GET /api/v1/procurement/po/829823da-05c9-4e62-8f51-db9f4e086520 -> 200 contains \"\"po_no\":\"M52-PO-xswxlcg\"\"",
+    "14. API GET /api/v1/procurement/po/829823da-05c9-4e62-8f51-db9f4e086520 -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/3394aa83-2b7b-4444-b76b-861e1f12d577/approve"
+    "200 POST /api/v1/procurement/po/829823da-05c9-4e62-8f51-db9f4e086520/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/procurement/po",
-    "contains": "M52-PO-chccdns",
-    "bytes": 65222
+    "contains": "M52-PO-xswxlcg",
+    "bytes": 77586
    },
    "shots": {
     "before": "shots/PR-1/desktop-en-before.jpg",
     "after": "shots/PR-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SU@owner|desktop.en": {
@@ -48,16 +48,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Supplier deleted (deactivated) from its list row after confirmation",
-   "ms": 2790,
+   "ms": 3264,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id a9760f91-3297-4a8b-b32a-f2fe077c32ba",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 7ab36757-68bd-4b0b-bae3-d7e6ed65cc0b",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"chtwsjm\"",
+    "3. click \"Delete\" in the row \"2bmhdwx\"",
     "4. click \"Delete\"",
-    "5. API GET /api/v1/suppliers/a9760f91-3297-4a8b-b32a-f2fe077c32ba -> 200 contains \"\"is_active\":false\""
+    "5. API GET /api/v1/suppliers/7ab36757-68bd-4b0b-bae3-d7e6ed65cc0b -> 200 contains \"\"is_active\":false\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/suppliers/a9760f91-3297-4a8b-b32a-f2fe077c32ba"
+    "204 DELETE /api/v1/suppliers/7ab36757-68bd-4b0b-bae3-d7e6ed65cc0b"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -67,7 +67,7 @@
     "after": "shots/VO-SU_owner/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "PR-1|desktop.sw": {
@@ -75,40 +75,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 5458,
+   "ms": 5220,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-ctcms7n",
+    "3. fill \"PO No\" = M52-PO-y58lcep",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values",
     "7. click \"Create PO\"",
-    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-ctcms7n\"",
-    "9. open row \"M52-PO-ctcms7n\"",
+    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-y58lcep\"",
+    "9. open row \"M52-PO-y58lcep\"",
     "10. on /dashboard/procurement/orders/[0-9a-f-]{36}",
     "11. click \"Approve\"",
-    "12. API GET /api/v1/procurement/po/17ef074d-39a2-4e88-8075-d52be6797cfc -> 200 contains \"\"status\":\"APPROVED\"\"",
-    "13. API GET /api/v1/procurement/po/17ef074d-39a2-4e88-8075-d52be6797cfc -> 200 contains \"\"po_no\":\"M52-PO-ctcms7n\"\"",
-    "14. API GET /api/v1/procurement/po/17ef074d-39a2-4e88-8075-d52be6797cfc -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
+    "12. API GET /api/v1/procurement/po/f80f76ff-fde8-4b13-ac1a-d3931da17ffb -> 200 contains \"\"status\":\"APPROVED\"\"",
+    "13. API GET /api/v1/procurement/po/f80f76ff-fde8-4b13-ac1a-d3931da17ffb -> 200 contains \"\"po_no\":\"M52-PO-y58lcep\"\"",
+    "14. API GET /api/v1/procurement/po/f80f76ff-fde8-4b13-ac1a-d3931da17ffb -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/17ef074d-39a2-4e88-8075-d52be6797cfc/approve"
+    "200 POST /api/v1/procurement/po/f80f76ff-fde8-4b13-ac1a-d3931da17ffb/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/procurement/po",
-    "contains": "M52-PO-ctcms7n",
-    "bytes": 66255
+    "contains": "M52-PO-y58lcep",
+    "bytes": 78619
    },
    "shots": {
     "before": "shots/PR-1/desktop-sw-before.jpg",
     "after": "shots/PR-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SU@owner|desktop.sw": {
@@ -116,16 +116,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Supplier deleted (deactivated) from its list row after confirmation",
-   "ms": 3944,
+   "ms": 3234,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id cb3095bb-5d68-4c26-8f93-b1ef7cfe8cbe",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 977eb0f0-72e3-4423-8a24-ce0ce37b58fe",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"ctpd5rk\"",
+    "3. click \"Delete\" in the row \"2c96zbb\"",
     "4. click \"Delete\"",
-    "5. API GET /api/v1/suppliers/cb3095bb-5d68-4c26-8f93-b1ef7cfe8cbe -> 200 contains \"\"is_active\":false\""
+    "5. API GET /api/v1/suppliers/977eb0f0-72e3-4423-8a24-ce0ce37b58fe -> 200 contains \"\"is_active\":false\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/suppliers/cb3095bb-5d68-4c26-8f93-b1ef7cfe8cbe"
+    "204 DELETE /api/v1/suppliers/977eb0f0-72e3-4423-8a24-ce0ce37b58fe"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -135,7 +135,7 @@
     "after": "shots/VO-SU_owner/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "PR-1|desktop.tr": {
@@ -143,40 +143,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 5683,
+   "ms": 5614,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-d4lpdhu",
+    "3. fill \"PO No\" = M52-PO-yh22wok",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values",
     "7. click \"Create PO\"",
-    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-d4lpdhu\"",
-    "9. open row \"M52-PO-d4lpdhu\"",
+    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-yh22wok\"",
+    "9. open row \"M52-PO-yh22wok\"",
     "10. on /dashboard/procurement/orders/[0-9a-f-]{36}",
     "11. click \"Approve\"",
-    "12. API GET /api/v1/procurement/po/29798e5c-5fc4-46e7-8ebd-7ce6771aa6d3 -> 200 contains \"\"status\":\"APPROVED\"\"",
-    "13. API GET /api/v1/procurement/po/29798e5c-5fc4-46e7-8ebd-7ce6771aa6d3 -> 200 contains \"\"po_no\":\"M52-PO-d4lpdhu\"\"",
-    "14. API GET /api/v1/procurement/po/29798e5c-5fc4-46e7-8ebd-7ce6771aa6d3 -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
+    "12. API GET /api/v1/procurement/po/3521a7ef-1988-4e39-a584-6b37b91b4c1e -> 200 contains \"\"status\":\"APPROVED\"\"",
+    "13. API GET /api/v1/procurement/po/3521a7ef-1988-4e39-a584-6b37b91b4c1e -> 200 contains \"\"po_no\":\"M52-PO-yh22wok\"\"",
+    "14. API GET /api/v1/procurement/po/3521a7ef-1988-4e39-a584-6b37b91b4c1e -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/29798e5c-5fc4-46e7-8ebd-7ce6771aa6d3/approve"
+    "200 POST /api/v1/procurement/po/3521a7ef-1988-4e39-a584-6b37b91b4c1e/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/procurement/po",
-    "contains": "M52-PO-d4lpdhu",
-    "bytes": 67285
+    "contains": "M52-PO-yh22wok",
+    "bytes": 79649
    },
    "shots": {
     "before": "shots/PR-1/desktop-tr-before.jpg",
     "after": "shots/PR-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SU@owner|desktop.tr": {
@@ -184,16 +184,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Supplier deleted (deactivated) from its list row after confirmation",
-   "ms": 2772,
+   "ms": 3568,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id d40b540c-a43f-4721-94dd-6ff122534beb",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id ad031787-ce3c-4b49-8a2f-05345b795ae2",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"d4zjrnd\"",
+    "3. click \"Delete\" in the row \"2cve88v\"",
     "4. click \"Delete\"",
-    "5. API GET /api/v1/suppliers/d40b540c-a43f-4721-94dd-6ff122534beb -> 200 contains \"\"is_active\":false\""
+    "5. API GET /api/v1/suppliers/ad031787-ce3c-4b49-8a2f-05345b795ae2 -> 200 contains \"\"is_active\":false\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/suppliers/d40b540c-a43f-4721-94dd-6ff122534beb"
+    "204 DELETE /api/v1/suppliers/ad031787-ce3c-4b49-8a2f-05345b795ae2"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -203,7 +203,7 @@
     "after": "shots/VO-SU_owner/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "PR-1|mobile.en": {
@@ -211,40 +211,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 4981,
+   "ms": 5694,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-dgy6a6r",
+    "3. fill \"PO No\" = M52-PO-ytouvh8",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values",
     "7. click \"Create PO\"",
-    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-dgy6a6r\"",
-    "9. open row \"M52-PO-dgy6a6r\"",
+    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-ytouvh8\"",
+    "9. open row \"M52-PO-ytouvh8\"",
     "10. on /dashboard/procurement/orders/[0-9a-f-]{36}",
     "11. click \"Approve\"",
-    "12. API GET /api/v1/procurement/po/b2935fef-52a5-46d8-bda1-013a19648eed -> 200 contains \"\"status\":\"APPROVED\"\"",
-    "13. API GET /api/v1/procurement/po/b2935fef-52a5-46d8-bda1-013a19648eed -> 200 contains \"\"po_no\":\"M52-PO-dgy6a6r\"\"",
-    "14. API GET /api/v1/procurement/po/b2935fef-52a5-46d8-bda1-013a19648eed -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
+    "12. API GET /api/v1/procurement/po/7814a4bd-7f50-49d9-bda0-086fe9f0a1c5 -> 200 contains \"\"status\":\"APPROVED\"\"",
+    "13. API GET /api/v1/procurement/po/7814a4bd-7f50-49d9-bda0-086fe9f0a1c5 -> 200 contains \"\"po_no\":\"M52-PO-ytouvh8\"\"",
+    "14. API GET /api/v1/procurement/po/7814a4bd-7f50-49d9-bda0-086fe9f0a1c5 -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/b2935fef-52a5-46d8-bda1-013a19648eed/approve"
+    "200 POST /api/v1/procurement/po/7814a4bd-7f50-49d9-bda0-086fe9f0a1c5/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/procurement/po",
-    "contains": "M52-PO-dgy6a6r",
-    "bytes": 68313
+    "contains": "M52-PO-ytouvh8",
+    "bytes": 80677
    },
    "shots": {
     "before": "shots/PR-1/mobile-en-before.jpg",
     "after": "shots/PR-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SU@owner|mobile.en": {
@@ -252,16 +252,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Supplier deleted (deactivated) from its list row after confirmation",
-   "ms": 2500,
+   "ms": 3802,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 48f38315-7fb1-40e4-adb6-690862c0076c",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 73700296-c329-4ca2-ad9d-bc4b1ce3780e",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"dhbyxhq\"",
+    "3. click \"Delete\" in the row \"2dwabw4\"",
     "4. click \"Delete\"",
-    "5. API GET /api/v1/suppliers/48f38315-7fb1-40e4-adb6-690862c0076c -> 200 contains \"\"is_active\":false\""
+    "5. API GET /api/v1/suppliers/73700296-c329-4ca2-ad9d-bc4b1ce3780e -> 200 contains \"\"is_active\":false\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/suppliers/48f38315-7fb1-40e4-adb6-690862c0076c"
+    "204 DELETE /api/v1/suppliers/73700296-c329-4ca2-ad9d-bc4b1ce3780e"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -271,7 +271,7 @@
     "after": "shots/VO-SU_owner/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "PR-1|mobile.sw": {
@@ -279,40 +279,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 3927,
+   "ms": 3859,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-dsb6pq5",
+    "3. fill \"PO No\" = M52-PO-z4dqnsw",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values",
     "7. click \"Create PO\"",
-    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-dsb6pq5\"",
-    "9. open row \"M52-PO-dsb6pq5\"",
+    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-z4dqnsw\"",
+    "9. open row \"M52-PO-z4dqnsw\"",
     "10. on /dashboard/procurement/orders/[0-9a-f-]{36}",
     "11. click \"Approve\"",
-    "12. API GET /api/v1/procurement/po/661b815f-0f8c-427b-b0c7-ec309b542902 -> 200 contains \"\"status\":\"APPROVED\"\"",
-    "13. API GET /api/v1/procurement/po/661b815f-0f8c-427b-b0c7-ec309b542902 -> 200 contains \"\"po_no\":\"M52-PO-dsb6pq5\"\"",
-    "14. API GET /api/v1/procurement/po/661b815f-0f8c-427b-b0c7-ec309b542902 -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
+    "12. API GET /api/v1/procurement/po/3f585ec4-4748-4aac-ae3e-a4fa290d580e -> 200 contains \"\"status\":\"APPROVED\"\"",
+    "13. API GET /api/v1/procurement/po/3f585ec4-4748-4aac-ae3e-a4fa290d580e -> 200 contains \"\"po_no\":\"M52-PO-z4dqnsw\"\"",
+    "14. API GET /api/v1/procurement/po/3f585ec4-4748-4aac-ae3e-a4fa290d580e -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/661b815f-0f8c-427b-b0c7-ec309b542902/approve"
+    "200 POST /api/v1/procurement/po/3f585ec4-4748-4aac-ae3e-a4fa290d580e/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/procurement/po",
-    "contains": "M52-PO-dsb6pq5",
-    "bytes": 69346
+    "contains": "M52-PO-z4dqnsw",
+    "bytes": 81710
    },
    "shots": {
     "before": "shots/PR-1/mobile-sw-before.jpg",
     "after": "shots/PR-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SU@owner|mobile.sw": {
@@ -320,16 +320,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Supplier deleted (deactivated) from its list row after confirmation",
-   "ms": 2700,
+   "ms": 5095,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id d4a11d77-6142-4d81-9ef1-7b402e64fc86",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 17e97241-31a1-4f27-9339-697dc833e777",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"dsmgdla\"",
+    "3. click \"Delete\" in the row \"2euotwe\"",
     "4. click \"Delete\"",
-    "5. API GET /api/v1/suppliers/d4a11d77-6142-4d81-9ef1-7b402e64fc86 -> 200 contains \"\"is_active\":false\""
+    "5. API GET /api/v1/suppliers/17e97241-31a1-4f27-9339-697dc833e777 -> 200 contains \"\"is_active\":false\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/suppliers/d4a11d77-6142-4d81-9ef1-7b402e64fc86"
+    "204 DELETE /api/v1/suppliers/17e97241-31a1-4f27-9339-697dc833e777"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -339,7 +339,7 @@
     "after": "shots/VO-SU_owner/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "PR-1|mobile.tr": {
@@ -347,40 +347,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 3890,
+   "ms": 4128,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-e1ulset",
+    "3. fill \"PO No\" = M52-PO-ze1bi8b",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values",
     "7. click \"Create PO\"",
-    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-e1ulset\"",
-    "9. open row \"M52-PO-e1ulset\"",
+    "8. backend readback GET /api/v1/procurement/po contains \"M52-PO-ze1bi8b\"",
+    "9. open row \"M52-PO-ze1bi8b\"",
     "10. on /dashboard/procurement/orders/[0-9a-f-]{36}",
     "11. click \"Approve\"",
-    "12. API GET /api/v1/procurement/po/00956dd5-0834-4b78-95b5-fe36294b12f6 -> 200 contains \"\"status\":\"APPROVED\"\"",
-    "13. API GET /api/v1/procurement/po/00956dd5-0834-4b78-95b5-fe36294b12f6 -> 200 contains \"\"po_no\":\"M52-PO-e1ulset\"\"",
-    "14. API GET /api/v1/procurement/po/00956dd5-0834-4b78-95b5-fe36294b12f6 -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
+    "12. API GET /api/v1/procurement/po/7d11870d-17f2-4183-89a0-27fd56cd5377 -> 200 contains \"\"status\":\"APPROVED\"\"",
+    "13. API GET /api/v1/procurement/po/7d11870d-17f2-4183-89a0-27fd56cd5377 -> 200 contains \"\"po_no\":\"M52-PO-ze1bi8b\"\"",
+    "14. API GET /api/v1/procurement/po/7d11870d-17f2-4183-89a0-27fd56cd5377 -> 200 contains \"\"lines\":[{\" lacks \"\"approved_by_id\":null\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/00956dd5-0834-4b78-95b5-fe36294b12f6/approve"
+    "200 POST /api/v1/procurement/po/7d11870d-17f2-4183-89a0-27fd56cd5377/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/procurement/po",
-    "contains": "M52-PO-e1ulset",
-    "bytes": 70376
+    "contains": "M52-PO-ze1bi8b",
+    "bytes": 82740
    },
    "shots": {
     "before": "shots/PR-1/mobile-tr-before.jpg",
     "after": "shots/PR-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SU@owner|mobile.tr": {
@@ -388,16 +388,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Supplier deleted (deactivated) from its list row after confirmation",
-   "ms": 2432,
+   "ms": 4428,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 85e2c5f5-2069-49d4-969f-682242a2689d",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 6a74996b-f137-4c03-ba00-4abbff4a28bd",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"e25hepv\"",
+    "3. click \"Delete\" in the row \"2fq5ilm\"",
     "4. click \"Delete\"",
-    "5. API GET /api/v1/suppliers/85e2c5f5-2069-49d4-969f-682242a2689d -> 200 contains \"\"is_active\":false\""
+    "5. API GET /api/v1/suppliers/6a74996b-f137-4c03-ba00-4abbff4a28bd -> 200 contains \"\"is_active\":false\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/suppliers/85e2c5f5-2069-49d4-969f-682242a2689d"
+    "204 DELETE /api/v1/suppliers/6a74996b-f137-4c03-ba00-4abbff4a28bd"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -407,7 +407,7 @@
     "after": "shots/VO-SU_owner/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   }
  }

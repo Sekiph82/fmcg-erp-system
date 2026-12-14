@@ -185,6 +185,8 @@ export default function ExchangeRatesPage() {
         <div className="px-5 py-4 border-b border-gray-100">
           <h2 className="font-semibold text-gray-800">{tx("Latest Rates")}</h2>
         </div>
+        {/* on a phone the columns are wider than the card: scroll sideways, also by keyboard */}
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={tx("Latest Rates")}>
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 border-b border-gray-100">
@@ -213,6 +215,7 @@ export default function ExchangeRatesPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Rate History */}
@@ -221,6 +224,7 @@ export default function ExchangeRatesPage() {
           <div className="px-5 py-4 border-b border-gray-100">
             <h2 className="font-semibold text-gray-800">{tx("Rate History (recent 100)")}</h2>
           </div>
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={tx("Rate History (recent 100)")}>
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100">
@@ -245,6 +249,7 @@ export default function ExchangeRatesPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </div>

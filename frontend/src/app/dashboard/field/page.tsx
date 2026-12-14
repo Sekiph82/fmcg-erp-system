@@ -10,6 +10,7 @@ import {
 import { tx, lx } from "@/lib/i18n/core";
 import { useAuth } from "@/context/AuthContext";
 import { readQueue, readRejected, dismissRejected, queuedVisitRef } from "@/lib/field_outbox";
+import { recordTiming, useScreenTiming, useTimingUpload } from "@/lib/field_timing";
 
 type Tab = "route" | "collect" | "trips" | "audits";
 const OUTCOMES: [string, string][] = lx(() => [["NO_ORDER", tx("Visited, no order")], ["ORDERED", tx("Ordered")], ["CUSTOMER_CLOSED", tx("Shop closed")], ["CREDIT_HOLD", tx("Credit hold")], ["NOT_FOUND", tx("Could not find shop")]]);
@@ -25,9 +26,16 @@ export default function FieldApp() {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const say = useCallback((ok: boolean, text: string) => setMsg({ ok, text }), []);
   const fail = useCallback((e: unknown) => say(false, (e as Error).message), [say]);
+  useTimingUpload();
+  const t0 = useRef(typeof performance !== "undefined" ? performance.now() : 0);
 
   useEffect(() => {
-    fxCached<FieldMe>("/field/me").then(({ data: m }) => { setMe(m); setTab(m.rep ? "route" : m.is_collector ? "collect" : m.is_driver ? "trips" : m.can_audit ? "audits" : null); }).catch(fail);
+    fxCached<FieldMe>("/field/me").then(({ data: m, savedAt }) => {
+      setMe(m); setTab(m.rep ? "route" : m.is_collector ? "collect" : m.is_driver ? "trips" : m.can_audit ? "audits" : null);
+      // P-5: opened straight on this page (link, reload, home-screen icon) = whole app load incl. scripts; else from the sign-in page
+      const direct = ((performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.name ?? "").includes("/dashboard/field");
+      recordTiming(direct ? "app_open" : "field_open", direct ? 0 : t0.current, !!savedAt, direct);
+    }).catch(fail);
   }, [fail]);
 
   if (!me) return <main className="p-4 text-sm text-gray-500">{msg?.text ?? tx("Loading…")}</main>;
@@ -142,6 +150,7 @@ function RouteTab({ say, fail }: Say) {
     window.addEventListener(OUTBOX_EVENT, on);
     return () => window.removeEventListener(OUTBOX_EVENT, on);
   }, [load]);
+  useScreenTiming("route", !!day, !!savedAt);
   const pending = new Set(readQueue().filter((x) => x.kind === "visit").map((x) => x.customer_id));
   if (!day) return <p className="text-sm text-gray-500">{tx("Loading…")}</p>;
   const pct = day.target_amount ? Math.min(100, Math.round((100 * day.sold_today) / day.target_amount)) : null;
@@ -231,6 +240,8 @@ function OrderForm({ stop, say, fail, reload }: Say & { stop: Stop; reload: () =
   const [busy, setBusy] = useState(false);
   const ref = useRef(newRef());
   const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [shown, setShown] = useState(false);
+  useScreenTiming("order", shown, !!savedAt);
   useEffect(() => {   // the full list is kept on the phone; a search without network filters that copy
     const base = `/field/catalog?customer_id=${stop.customer_id}&search=`;
     const t = setTimeout(() => {
@@ -238,7 +249,7 @@ function OrderForm({ stop, say, fail, reload }: Say & { stop: Stop; reload: () =
       const viaCopy = () => fxCached<{ items: CatalogItem[] }>(base).then((r) => { setSavedAt(r.savedAt);
         setItems(q ? r.data.items.filter((i) => `${i.name} ${i.sku}`.toLowerCase().includes(q)) : r.data.items); });
       (q ? fx<{ items: CatalogItem[] }>(base + encodeURIComponent(search)).then((r) => { setItems(r.items); setSavedAt(null); }) : viaCopy())
-        .catch(() => viaCopy()).catch(fail);
+        .catch(() => viaCopy()).then(() => setShown(true)).catch(fail);
     }, 250);
     return () => clearTimeout(t);
   }, [search, stop.customer_id, fail]);
@@ -284,6 +295,7 @@ function CollectorTab({ say, fail }: Say) {
   const [open, setOpen] = useState<string | null>(null);
   const load = useCallback(() => fxCached<CollectorAccount[]>("/field/collector/accounts").then((r) => { setRows(r.data); setSavedAt(r.savedAt); }).catch(fail), [fail]);
   useEffect(() => { load(); }, [load]);
+  useScreenTiming("collector", !!rows, !!savedAt);
   if (!rows) return <p className="text-sm text-gray-500">{tx("Loading…")}</p>;
   return (
     <div className="space-y-2">
@@ -315,7 +327,9 @@ function CollectForm({ stop, say, fail, reload }: Say & { stop: Pick<Stop, "cust
   const [form, setForm] = useState({ invoice_id: "", method: "CASH", amount: "", mpesa_code: "", mpesa_phone: stop.phone ?? "", reference: "" });
   const [busy, setBusy] = useState(false);
   const ref = useRef(newRef());
-  useEffect(() => { fxCached<OpenInvoice[]>(`/field/customers/${stop.customer_id}/invoices`).then((r) => setInvoices(r.data)).catch(fail); }, [stop.customer_id, fail]);
+  const [copy, setCopy] = useState<boolean | null>(null);   // null = not shown yet; true = from the copy on the phone
+  useScreenTiming("collect", copy !== null, !!copy);
+  useEffect(() => { fxCached<OpenInvoice[]>(`/field/customers/${stop.customer_id}/invoices`).then((r) => { setInvoices(r.data); setCopy(!!r.savedAt); }).catch(fail); }, [stop.customer_id, fail]);
   async function save() {
     setBusy(true);
     try {
@@ -372,6 +386,7 @@ function TripsTab({ say, fail }: Say) {
   const act = async (path: string, text: string) => { try { await fpost(path, {}); say(true, text); load(); } catch (e) { fail(e); } };
   const onRoad = trips?.find((t) => t.status === "IN_TRANSIT");
   useLiveReport(onRoad ? `/field/trips/${onRoad.id}/position` : null);   // the shops on this trip see the vehicle and a live arrival time
+  useScreenTiming("trips", !!trips);
   if (!trips) return <p className="text-sm text-gray-500">{tx("Loading…")}</p>;
   if (trips.length === 0) return <p className={box + " text-sm text-gray-500"}>{tx("No trips assigned for today.")}</p>;
   return (<div className="space-y-3">{trips.map((t) => (
@@ -466,6 +481,7 @@ function AuditsTab({ say, fail }: Say) {
   const [busy, setBusy] = useState(false);
   const ref = useRef(newRef());
   const loadRecent = useCallback(() => fx<AuditRow[]>("/field/audits?days=7").then(setRecent).catch(fail), [fail]);
+  useScreenTiming("audits", items.length > 0);
   useEffect(() => { fx<{ key: string; label: string }[]>("/field/audit-checklist").then((r) => { setItems(r); setAns(Object.fromEntries(r.map((i) => [i.key, { ok: true, note: "" }]))); }).catch(fail); loadRecent(); }, [fail, loadRecent]);
   useEffect(() => {
     if (search.trim().length < 2) { setOutlets([]); return; }

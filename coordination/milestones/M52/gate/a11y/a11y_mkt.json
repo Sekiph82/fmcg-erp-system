@@ -1,6 +1,6 @@
 {
  "category": "4.7 Marketing",
- "updated": "2026-12-13T23:12:26.780Z",
+ "updated": "2026-12-14T09:32:05.375Z",
  "cells": {
   "VO-SC@brand_manager|desktop.en": {
    "status": "PASS",
@@ -16,12 +16,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fh4gtxu",
-    "3. fill \"Campaign name\" = M52 fh4gtxu POVU studio campaign",
-    "4. fill \"Start date\" = 9594-10-01",
-    "5. fill \"End date\" = 9594-10-28"
+    "2. fill \"Campaign code\" = M52-STU-0wk3g8q",
+    "3. fill \"Campaign name\" = M52 0wk3g8q POVU studio campaign",
+    "4. fill \"Start date\" = 8870-07-01",
+    "5. fill \"End date\" = 8870-07-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@brand_manager|desktop.en": {
@@ -29,7 +29,7 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/dd87259f-fadd-4081-932c-6af09fcdae64",
+   "url": "/dashboard/marketing/influencers/124e896d-4993-4984-8d49-4a14a5bb85a6",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -37,14 +37,14 @@
     "a11y": "shots/VO-IL_brand_manager/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id dd87259f-fadd-4081-932c-6af09fcdae64",
-    "2. open /dashboard/marketing/influencers/dd87259f-fadd-4081-932c-6af09fcdae64",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 124e896d-4993-4984-8d49-4a14a5bb85a6",
+    "2. open /dashboard/marketing/influencers/124e896d-4993-4984-8d49-4a14a5bb85a6",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@brand_manager|desktop.sw": {
@@ -61,12 +61,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fhf09vz",
-    "3. fill \"Campaign name\" = M52 fhf09vz POVU studio campaign",
-    "4. fill \"Start date\" = 8987-07-01",
-    "5. fill \"End date\" = 8987-07-28"
+    "2. fill \"Campaign code\" = M52-STU-0wtowjm",
+    "3. fill \"Campaign name\" = M52 0wtowjm POVU studio campaign",
+    "4. fill \"Start date\" = 2418-08-01",
+    "5. fill \"End date\" = 2418-08-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@brand_manager|desktop.sw": {
@@ -74,7 +74,7 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/3efc03fe-caea-4eef-94ce-1e5e47e51f59",
+   "url": "/dashboard/marketing/influencers/b7836837-5f2f-4559-89f0-026ebc920749",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -82,14 +82,14 @@
     "a11y": "shots/VO-IL_brand_manager/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 3efc03fe-caea-4eef-94ce-1e5e47e51f59",
-    "2. open /dashboard/marketing/influencers/3efc03fe-caea-4eef-94ce-1e5e47e51f59",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id b7836837-5f2f-4559-89f0-026ebc920749",
+    "2. open /dashboard/marketing/influencers/b7836837-5f2f-4559-89f0-026ebc920749",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@brand_manager|desktop.tr": {
@@ -106,12 +106,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fhphunr",
-    "3. fill \"Campaign name\" = M52 fhphunr POVU studio campaign",
-    "4. fill \"Start date\" = 8219-05-01",
-    "5. fill \"End date\" = 8219-05-28"
+    "2. fill \"Campaign code\" = M52-STU-0x3mtqm",
+    "3. fill \"Campaign name\" = M52 0x3mtqm POVU studio campaign",
+    "4. fill \"Start date\" = 8930-09-01",
+    "5. fill \"End date\" = 8930-09-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@brand_manager|desktop.tr": {
@@ -119,7 +119,7 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/5893eb52-022f-42f7-b835-44274c9b45fa",
+   "url": "/dashboard/marketing/influencers/ddfe759a-565c-4000-8909-58618b4261bd",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -127,14 +127,14 @@
     "a11y": "shots/VO-IL_brand_manager/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 5893eb52-022f-42f7-b835-44274c9b45fa",
-    "2. open /dashboard/marketing/influencers/5893eb52-022f-42f7-b835-44274c9b45fa",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id ddfe759a-565c-4000-8909-58618b4261bd",
+    "2. open /dashboard/marketing/influencers/ddfe759a-565c-4000-8909-58618b4261bd",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@brand_manager|mobile.en": {
@@ -151,12 +151,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fhyuypf",
-    "3. fill \"Campaign name\" = M52 fhyuypf POVU studio campaign",
-    "4. fill \"Start date\" = 7635-04-01",
-    "5. fill \"End date\" = 7635-04-28"
+    "2. fill \"Campaign code\" = M52-STU-0xcpqj8",
+    "3. fill \"Campaign name\" = M52 0xcpqj8 POVU studio campaign",
+    "4. fill \"Start date\" = 6388-08-01",
+    "5. fill \"End date\" = 6388-08-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@brand_manager|mobile.en": {
@@ -164,7 +164,7 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/ad7db631-b831-438c-902a-b40d6830272d",
+   "url": "/dashboard/marketing/influencers/e81ac7ee-9e92-4c5b-a203-3ffa33a2644f",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -172,14 +172,14 @@
     "a11y": "shots/VO-IL_brand_manager/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id ad7db631-b831-438c-902a-b40d6830272d",
-    "2. open /dashboard/marketing/influencers/ad7db631-b831-438c-902a-b40d6830272d",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id e81ac7ee-9e92-4c5b-a203-3ffa33a2644f",
+    "2. open /dashboard/marketing/influencers/e81ac7ee-9e92-4c5b-a203-3ffa33a2644f",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@brand_manager|mobile.sw": {
@@ -196,12 +196,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fi8ywgs",
-    "3. fill \"Campaign name\" = M52 fi8ywgs POVU studio campaign",
-    "4. fill \"Start date\" = 2516-06-01",
-    "5. fill \"End date\" = 2516-06-28"
+    "2. fill \"Campaign code\" = M52-STU-0xnc68m",
+    "3. fill \"Campaign name\" = M52 0xnc68m POVU studio campaign",
+    "4. fill \"Start date\" = 3234-11-01",
+    "5. fill \"End date\" = 3234-11-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@brand_manager|mobile.sw": {
@@ -209,7 +209,7 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/2cc8e73c-8f4c-43a7-a5ee-799674cca902",
+   "url": "/dashboard/marketing/influencers/3fdf2828-995a-4eba-ae4d-68deb7743061",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -217,14 +217,14 @@
     "a11y": "shots/VO-IL_brand_manager/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 2cc8e73c-8f4c-43a7-a5ee-799674cca902",
-    "2. open /dashboard/marketing/influencers/2cc8e73c-8f4c-43a7-a5ee-799674cca902",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 3fdf2828-995a-4eba-ae4d-68deb7743061",
+    "2. open /dashboard/marketing/influencers/3fdf2828-995a-4eba-ae4d-68deb7743061",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@brand_manager|mobile.tr": {
@@ -241,12 +241,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fiin3sn",
-    "3. fill \"Campaign name\" = M52 fiin3sn POVU studio campaign",
-    "4. fill \"Start date\" = 5903-10-01",
-    "5. fill \"End date\" = 5903-10-28"
+    "2. fill \"Campaign code\" = M52-STU-0xvjryk",
+    "3. fill \"Campaign name\" = M52 0xvjryk POVU studio campaign",
+    "4. fill \"Start date\" = 9404-04-01",
+    "5. fill \"End date\" = 9404-04-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@brand_manager|mobile.tr": {
@@ -254,7 +254,7 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/de591783-39a6-4956-be7e-710621f1efdd",
+   "url": "/dashboard/marketing/influencers/2a3a4973-2c0b-42f8-b879-d4aaf0b8cd33",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -262,14 +262,14 @@
     "a11y": "shots/VO-IL_brand_manager/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id de591783-39a6-4956-be7e-710621f1efdd",
-    "2. open /dashboard/marketing/influencers/de591783-39a6-4956-be7e-710621f1efdd",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 2a3a4973-2c0b-42f8-b879-d4aaf0b8cd33",
+    "2. open /dashboard/marketing/influencers/2a3a4973-2c0b-42f8-b879-d4aaf0b8cd33",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1s@cmo|desktop.en": {
@@ -286,27 +286,27 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id b189df07-dd5d-48bb-abaf-d5dbb4eb745b",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id ff274915-32a7-48ed-b416-09f4786f7f47",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 964bd7a3-62d5-4b67-be95-0cf640dbe72a",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id fe7bf4f7-f1b6-4c87-a2a2-9cc30524b4d5",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 3b6a7573-adc6-405f-92c5-4eea4940a2af",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id f4b5ecb9-664c-4c8c-ac3d-faf039aedbb5",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 e5ogzkd send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap e5ogzkd",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zi9ivyp send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zi9ivyp",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 e5ogzkd mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 zi9ivyp mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ e5ogzkd send\"",
+    "setup (m52_owner): 13. click \"Request approval @ zi9ivyp send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ e5ogzkd send\"",
+    "15. click \"Approve @ zi9ivyp send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ e5ogzkd send\"",
+    "17. click \"Send now @ zi9ivyp send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap e5ogzkd\" to mk-e5ogzkd@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 e5ogzkd send\""
+    "19. Mailpit: \"POVU dish soap zi9ivyp\" to mk-zi9ivyp@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zi9ivyp send\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-2@cmo|desktop.en": {
@@ -323,28 +323,28 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 69baf89c-8cbe-40a4-8b89-1597268dfeac",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 83142d72-4cab-4612-b22e-616f6ed34f7c",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 3e919dc5-4de4-443f-99a0-3de0bdaa24d2",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id a12ef758-82d3-4c3b-8cee-02ef8b27ffe0",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id daf98d99-c9c7-40ea-8d7b-888e0e87b6c1",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 2ff71070-d4f3-486e-af64-ca4a3a3734f3",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 e68v86b send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap e68v86b",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 ziu6b5l send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap ziu6b5l",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 e68v86b mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 ziu6b5l mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ e68v86b send\"",
+    "setup (m52_owner): 13. click \"Request approval @ ziu6b5l send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ e68v86b send\"",
+    "15. click \"Approve @ ziu6b5l send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ e68v86b send\"",
+    "17. click \"Send now @ ziu6b5l send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap e68v86b\" to mk-e68v86b@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap ziu6b5l\" to mk-ziu6b5l@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-e68v86b@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-ziu6b5l@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@cmo|desktop.en": {
@@ -361,12 +361,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-e73qmfv",
-    "3. fill \"Campaign name\" = M52 e73qmfv POVU studio campaign",
-    "4. fill \"Start date\" = 7123-10-01",
-    "5. fill \"End date\" = 7123-10-28"
+    "2. fill \"Campaign code\" = M52-STU-zjrw1z0",
+    "3. fill \"Campaign name\" = M52 zjrw1z0 POVU studio campaign",
+    "4. fill \"Start date\" = 3084-04-01",
+    "5. fill \"End date\" = 3084-04-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@cmo|desktop.en": {
@@ -382,11 +382,11 @@
     "a11y": "shots/VO-SA_cmo/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id f464fa5c-c6f1-47d2-9bca-c2947aac3774",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 9b3934e4-97cb-47d1-a1ce-c1553039ffb3",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-e75x8cv · M52 e75x8cv POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-zjuanvo · M52 zjuanvo POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@cmo|desktop.en": {
@@ -394,7 +394,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/6e0125f0-7d83-459e-89fd-3ef2be2b2259",
+   "url": "/dashboard/marketing/trade-spend/02e14597-d77f-4631-b3e7-a780df0ef489",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -402,10 +402,10 @@
     "a11y": "shots/VO-TS_cmo/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 6e0125f0-7d83-459e-89fd-3ef2be2b2259",
-    "2. open /dashboard/marketing/trade-spend/6e0125f0-7d83-459e-89fd-3ef2be2b2259"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 02e14597-d77f-4631-b3e7-a780df0ef489",
+    "2. open /dashboard/marketing/trade-spend/02e14597-d77f-4631-b3e7-a780df0ef489"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@cmo|desktop.en": {
@@ -413,7 +413,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/95c63a67-6a44-4358-8c4d-b8f93b0c032f",
+   "url": "/dashboard/marketing/brand-spend/3be16718-a74c-4b76-ad4c-dd6ba36b76c0",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -421,10 +421,10 @@
     "a11y": "shots/VO-BS_cmo/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 95c63a67-6a44-4358-8c4d-b8f93b0c032f",
-    "2. open /dashboard/marketing/brand-spend/95c63a67-6a44-4358-8c4d-b8f93b0c032f"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 3be16718-a74c-4b76-ad4c-dd6ba36b76c0",
+    "2. open /dashboard/marketing/brand-spend/3be16718-a74c-4b76-ad4c-dd6ba36b76c0"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@cmo|desktop.en": {
@@ -432,7 +432,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/74acaf5a-2843-46cb-8355-097b9b28f177",
+   "url": "/dashboard/marketing/influencers/371e3aae-9bfe-4b77-ad1c-0c5ad0e0f908",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -440,14 +440,14 @@
     "a11y": "shots/VO-IL_cmo/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 74acaf5a-2843-46cb-8355-097b9b28f177",
-    "2. open /dashboard/marketing/influencers/74acaf5a-2843-46cb-8355-097b9b28f177",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 371e3aae-9bfe-4b77-ad1c-0c5ad0e0f908",
+    "2. open /dashboard/marketing/influencers/371e3aae-9bfe-4b77-ad1c-0c5ad0e0f908",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1s@cmo|desktop.sw": {
@@ -464,27 +464,27 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id cf4cb97f-ab9a-4f79-bb2f-b387e5eebcc2",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 1017a988-cecd-413d-a6a2-ca48a453708d",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 8c5b8f35-a25e-4c2d-9336-a4ec166bc665",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id e14842c8-67fa-4023-af0f-071257a6b3b0",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 0e71eb6d-94f9-460b-9505-1fcd815c9468",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 70e0ab51-91f5-4877-a39f-c96d3cd9c937",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 e8y5jh9 send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap e8y5jh9",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zlyld40 send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zlyld40",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 e8y5jh9 mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 zlyld40 mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ e8y5jh9 send\"",
+    "setup (m52_owner): 13. click \"Request approval @ zlyld40 send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ e8y5jh9 send\"",
+    "15. click \"Approve @ zlyld40 send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ e8y5jh9 send\"",
+    "17. click \"Send now @ zlyld40 send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap e8y5jh9\" to mk-e8y5jh9@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 e8y5jh9 send\""
+    "19. Mailpit: \"POVU dish soap zlyld40\" to mk-zlyld40@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zlyld40 send\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-2@cmo|desktop.sw": {
@@ -501,28 +501,28 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id b745b7ff-2d46-4188-bff1-c69abb3491cb",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id bb9d2853-8a23-4b1d-a300-8ab695a69040",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id f4688006-7d9e-4aca-a3e8-195d24e188bc",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 1d52bbc8-cf98-47d3-a7cd-e5dd6320fbf0",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 310f762f-765c-40e2-8f8f-94cf40451f26",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 3b1ff44f-a001-4379-aca8-6696bd525b07",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 e9vbxk0 send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap e9vbxk0",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zmm3yyr send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zmm3yyr",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 e9vbxk0 mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 zmm3yyr mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ e9vbxk0 send\"",
+    "setup (m52_owner): 13. click \"Request approval @ zmm3yyr send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ e9vbxk0 send\"",
+    "15. click \"Approve @ zmm3yyr send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ e9vbxk0 send\"",
+    "17. click \"Send now @ zmm3yyr send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap e9vbxk0\" to mk-e9vbxk0@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap zmm3yyr\" to mk-zmm3yyr@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-e9vbxk0@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-zmm3yyr@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@cmo|desktop.sw": {
@@ -539,12 +539,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-eb9s0se",
-    "3. fill \"Campaign name\" = M52 eb9s0se POVU studio campaign",
-    "4. fill \"Start date\" = 4774-02-01",
-    "5. fill \"End date\" = 4774-02-28"
+    "2. fill \"Campaign code\" = M52-STU-zo0muoh",
+    "3. fill \"Campaign name\" = M52 zo0muoh POVU studio campaign",
+    "4. fill \"Start date\" = 2477-07-01",
+    "5. fill \"End date\" = 2477-07-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@cmo|desktop.sw": {
@@ -560,11 +560,11 @@
     "a11y": "shots/VO-SA_cmo/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id eeff6d48-b753-4a5f-a7f9-500a5b486e25",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id ea5571e3-2310-4519-a1dd-c6243b8dfc37",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-ebcojay · M52 ebcojay POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-zo39h2y · M52 zo39h2y POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@cmo|desktop.sw": {
@@ -572,7 +572,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/9795ff42-c1a8-4af5-bd4b-38414a3eb5e1",
+   "url": "/dashboard/marketing/trade-spend/98dfedfb-3ca1-46b4-aa61-a63f1e09ba34",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -580,10 +580,10 @@
     "a11y": "shots/VO-TS_cmo/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 9795ff42-c1a8-4af5-bd4b-38414a3eb5e1",
-    "2. open /dashboard/marketing/trade-spend/9795ff42-c1a8-4af5-bd4b-38414a3eb5e1"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 98dfedfb-3ca1-46b4-aa61-a63f1e09ba34",
+    "2. open /dashboard/marketing/trade-spend/98dfedfb-3ca1-46b4-aa61-a63f1e09ba34"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@cmo|desktop.sw": {
@@ -591,7 +591,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/f4b2932a-fef6-4de7-86c3-ed988aebf3c7",
+   "url": "/dashboard/marketing/brand-spend/1d09d385-c568-4f4f-be22-c7890130d208",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -599,10 +599,10 @@
     "a11y": "shots/VO-BS_cmo/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id f4b2932a-fef6-4de7-86c3-ed988aebf3c7",
-    "2. open /dashboard/marketing/brand-spend/f4b2932a-fef6-4de7-86c3-ed988aebf3c7"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 1d09d385-c568-4f4f-be22-c7890130d208",
+    "2. open /dashboard/marketing/brand-spend/1d09d385-c568-4f4f-be22-c7890130d208"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@cmo|desktop.sw": {
@@ -610,7 +610,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/8e0c883c-f409-4a22-a8b9-20a36b7b084c",
+   "url": "/dashboard/marketing/influencers/aa6d8c21-b13a-4867-a328-aadcd4e595b8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -618,14 +618,14 @@
     "a11y": "shots/VO-IL_cmo/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 8e0c883c-f409-4a22-a8b9-20a36b7b084c",
-    "2. open /dashboard/marketing/influencers/8e0c883c-f409-4a22-a8b9-20a36b7b084c",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id aa6d8c21-b13a-4867-a328-aadcd4e595b8",
+    "2. open /dashboard/marketing/influencers/aa6d8c21-b13a-4867-a328-aadcd4e595b8",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1s@cmo|desktop.tr": {
@@ -642,27 +642,27 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id f6eb60ca-60cd-4f5b-b982-0c53dc02af0d",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 2e364263-1f1f-49a0-acc1-408e44dece75",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id cda9e38e-7fb7-4700-a27b-bf45f6860998",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id e3a670ff-8b34-451f-90c4-da2ae6ba07e8",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 954cc824-8d2f-4c50-b664-3276726a61db",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 5d2cb2c8-6514-42c9-8277-c5c712be04dc",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 ed88vwc send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap ed88vwc",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zpwimus send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zpwimus",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 ed88vwc mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 zpwimus mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ ed88vwc send\"",
+    "setup (m52_owner): 13. click \"Request approval @ zpwimus send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ ed88vwc send\"",
+    "15. click \"Approve @ zpwimus send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ ed88vwc send\"",
+    "17. click \"Send now @ zpwimus send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap ed88vwc\" to mk-ed88vwc@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 ed88vwc send\""
+    "19. Mailpit: \"POVU dish soap zpwimus\" to mk-zpwimus@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zpwimus send\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-2@cmo|desktop.tr": {
@@ -679,28 +679,28 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 79236060-c0a1-4154-a53f-b40d0e7ec439",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id e8bba659-b48d-44c9-a4a1-b10e38be7099",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 668ee6ba-45e0-4a3f-90b3-eb07cdb74144",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 307baeb2-401c-483c-993c-feeec9731fc8",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 3dc478cc-2ed5-4b5e-a127-8dc0dfdef7c1",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id c7580bd0-c8c5-4dca-9779-8449f67d3d7a",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 ee87kiw send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap ee87kiw",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zqr8nqq send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zqr8nqq",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 ee87kiw mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 zqr8nqq mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ ee87kiw send\"",
+    "setup (m52_owner): 13. click \"Request approval @ zqr8nqq send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ ee87kiw send\"",
+    "15. click \"Approve @ zqr8nqq send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ ee87kiw send\"",
+    "17. click \"Send now @ zqr8nqq send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap ee87kiw\" to mk-ee87kiw@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap zqr8nqq\" to mk-zqr8nqq@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-ee87kiw@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-zqr8nqq@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@cmo|desktop.tr": {
@@ -717,12 +717,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-efrkf3z",
-    "3. fill \"Campaign name\" = M52 efrkf3z POVU studio campaign",
-    "4. fill \"Start date\" = 3679-08-01",
-    "5. fill \"End date\" = 3679-08-28"
+    "2. fill \"Campaign code\" = M52-STU-zsdenkb",
+    "3. fill \"Campaign name\" = M52 zsdenkb POVU studio campaign",
+    "4. fill \"Start date\" = 4819-02-01",
+    "5. fill \"End date\" = 4819-02-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@cmo|desktop.tr": {
@@ -738,11 +738,11 @@
     "a11y": "shots/VO-SA_cmo/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 6c4a17a3-28a2-45b4-9513-d3275a48aafb",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 24028c0a-ed67-4978-a84a-eadf2ee42fa1",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-efu0hed · M52 efu0hed POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-zsfuyzs · M52 zsfuyzs POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@cmo|desktop.tr": {
@@ -750,7 +750,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/82da8268-afda-4a60-9be8-db5c1e9409ca",
+   "url": "/dashboard/marketing/trade-spend/396bd337-6477-46c1-8b84-0110073175eb",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -758,10 +758,10 @@
     "a11y": "shots/VO-TS_cmo/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 82da8268-afda-4a60-9be8-db5c1e9409ca",
-    "2. open /dashboard/marketing/trade-spend/82da8268-afda-4a60-9be8-db5c1e9409ca"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 396bd337-6477-46c1-8b84-0110073175eb",
+    "2. open /dashboard/marketing/trade-spend/396bd337-6477-46c1-8b84-0110073175eb"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@cmo|desktop.tr": {
@@ -769,7 +769,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/55755083-b8ad-4915-af05-7a90a0747413",
+   "url": "/dashboard/marketing/brand-spend/b128d355-b20d-49d9-a2c6-67fa27cff4f1",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -777,10 +777,10 @@
     "a11y": "shots/VO-BS_cmo/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 55755083-b8ad-4915-af05-7a90a0747413",
-    "2. open /dashboard/marketing/brand-spend/55755083-b8ad-4915-af05-7a90a0747413"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id b128d355-b20d-49d9-a2c6-67fa27cff4f1",
+    "2. open /dashboard/marketing/brand-spend/b128d355-b20d-49d9-a2c6-67fa27cff4f1"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@cmo|desktop.tr": {
@@ -788,7 +788,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/e762230b-87f1-4324-8f4a-76c1d7019fef",
+   "url": "/dashboard/marketing/influencers/ccc58bd1-8edf-481d-836b-5fa5f02887dc",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -796,14 +796,14 @@
     "a11y": "shots/VO-IL_cmo/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id e762230b-87f1-4324-8f4a-76c1d7019fef",
-    "2. open /dashboard/marketing/influencers/e762230b-87f1-4324-8f4a-76c1d7019fef",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id ccc58bd1-8edf-481d-836b-5fa5f02887dc",
+    "2. open /dashboard/marketing/influencers/ccc58bd1-8edf-481d-836b-5fa5f02887dc",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1s@cmo|mobile.en": {
@@ -820,27 +820,27 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 09342029-c9ec-4943-9583-d492dc9ac822",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id d298d3f3-c576-4c87-83f6-48f803ed00c4",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id b0ea735b-ca65-4646-9918-616c7f370c4f",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 997aefbf-3e2e-492f-9b8d-942a5ac0e774",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id ff31e0bd-c415-4773-b169-5bd08eef7779",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id ab153fd2-ab1f-4460-b85c-9efc64a94f6a",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 ehrxlr2 send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap ehrxlr2",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zu64mg0 send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zu64mg0",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 ehrxlr2 mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 zu64mg0 mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ ehrxlr2 send\"",
+    "setup (m52_owner): 13. click \"Request approval @ zu64mg0 send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ ehrxlr2 send\"",
+    "15. click \"Approve @ zu64mg0 send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ ehrxlr2 send\"",
+    "17. click \"Send now @ zu64mg0 send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap ehrxlr2\" to mk-ehrxlr2@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 ehrxlr2 send\""
+    "19. Mailpit: \"POVU dish soap zu64mg0\" to mk-zu64mg0@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zu64mg0 send\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-2@cmo|mobile.en": {
@@ -857,28 +857,28 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id aea91381-55a6-48bd-b6c0-9caedfbcf92f",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 331fdad2-60ba-4519-8c9c-28217097092b",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id e124d8ae-ffdd-4d07-8126-4d25a8559a29",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id db292f53-1f6a-4160-a49e-9a08407a72f1",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id d92b61c1-20a3-4b79-aacf-2febb99f2788",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 6503f281-d963-4283-a86f-73d614cca2cb",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 eimp55z send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap eimp55z",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zv2i6fn send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zv2i6fn",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 eimp55z mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 zv2i6fn mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ eimp55z send\"",
+    "setup (m52_owner): 13. click \"Request approval @ zv2i6fn send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ eimp55z send\"",
+    "15. click \"Approve @ zv2i6fn send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ eimp55z send\"",
+    "17. click \"Send now @ zv2i6fn send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap eimp55z\" to mk-eimp55z@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap zv2i6fn\" to mk-zv2i6fn@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-eimp55z@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-zv2i6fn@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@cmo|mobile.en": {
@@ -895,12 +895,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-ejjqb7w",
-    "3. fill \"Campaign name\" = M52 ejjqb7w POVU studio campaign",
-    "4. fill \"Start date\" = 9248-01-01",
-    "5. fill \"End date\" = 9248-01-28"
+    "2. fill \"Campaign code\" = M52-STU-zvzsqof",
+    "3. fill \"Campaign name\" = M52 zvzsqof POVU studio campaign",
+    "4. fill \"Start date\" = 8319-04-01",
+    "5. fill \"End date\" = 8319-04-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@cmo|mobile.en": {
@@ -916,11 +916,11 @@
     "a11y": "shots/VO-SA_cmo/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 4ff2d211-7c7e-46e1-99bc-6429ffd83fc2",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 08123978-6009-4551-8569-f0d085ad385e",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-ejm44sh · M52 ejm44sh POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-zw236x3 · M52 zw236x3 POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@cmo|mobile.en": {
@@ -928,7 +928,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/5f6db841-cec9-4cb2-b29a-ed24545abd1c",
+   "url": "/dashboard/marketing/trade-spend/f3d6c83a-457f-4213-85a0-523f71a0e6a2",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -936,10 +936,10 @@
     "a11y": "shots/VO-TS_cmo/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 5f6db841-cec9-4cb2-b29a-ed24545abd1c",
-    "2. open /dashboard/marketing/trade-spend/5f6db841-cec9-4cb2-b29a-ed24545abd1c"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts f3d6c83a-457f-4213-85a0-523f71a0e6a2",
+    "2. open /dashboard/marketing/trade-spend/f3d6c83a-457f-4213-85a0-523f71a0e6a2"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@cmo|mobile.en": {
@@ -947,7 +947,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/19f87b13-87ca-4cf4-89c7-7b1b953588bc",
+   "url": "/dashboard/marketing/brand-spend/d2ad9b77-6414-482f-b047-45ff75bcc0a2",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -955,10 +955,10 @@
     "a11y": "shots/VO-BS_cmo/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 19f87b13-87ca-4cf4-89c7-7b1b953588bc",
-    "2. open /dashboard/marketing/brand-spend/19f87b13-87ca-4cf4-89c7-7b1b953588bc"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id d2ad9b77-6414-482f-b047-45ff75bcc0a2",
+    "2. open /dashboard/marketing/brand-spend/d2ad9b77-6414-482f-b047-45ff75bcc0a2"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@cmo|mobile.en": {
@@ -966,7 +966,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/eec4f18a-6df2-4211-b7c4-8eba34ddd514",
+   "url": "/dashboard/marketing/influencers/37929bfa-c486-45c2-9c30-68fe0f821ad8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -974,14 +974,14 @@
     "a11y": "shots/VO-IL_cmo/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id eec4f18a-6df2-4211-b7c4-8eba34ddd514",
-    "2. open /dashboard/marketing/influencers/eec4f18a-6df2-4211-b7c4-8eba34ddd514",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 37929bfa-c486-45c2-9c30-68fe0f821ad8",
+    "2. open /dashboard/marketing/influencers/37929bfa-c486-45c2-9c30-68fe0f821ad8",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1s@cmo|mobile.sw": {
@@ -998,27 +998,27 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id bbc2fd1a-5015-4fbf-9085-9851a268dff3",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id b1c1299f-3fa5-489a-8ece-b5fae0ee76b8",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 773382f8-d81f-43bc-9da8-322a96868d9b",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id b373c4a5-2d40-4d7e-b48e-81660c6808a5",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 5daa997b-aef8-48c0-ad94-cce1b38b0d9d",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id ee7636e7-71a8-4bcf-b4a8-50a62149a279",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 el2mlpu send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap el2mlpu",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zxn8f82 send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zxn8f82",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 el2mlpu mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 zxn8f82 mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ el2mlpu send\"",
+    "setup (m52_owner): 13. click \"Request approval @ zxn8f82 send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ el2mlpu send\"",
+    "15. click \"Approve @ zxn8f82 send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ el2mlpu send\"",
+    "17. click \"Send now @ zxn8f82 send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap el2mlpu\" to mk-el2mlpu@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 el2mlpu send\""
+    "19. Mailpit: \"POVU dish soap zxn8f82\" to mk-zxn8f82@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zxn8f82 send\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-2@cmo|mobile.sw": {
@@ -1035,28 +1035,28 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 5bb49d11-51a3-4b4e-9433-75d158fcde8d",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 05bcfb9a-624a-41cc-8a6b-9e0fa832ed25",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 07d6b8d6-086e-4c21-805d-cbd478caf9a1",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 16b6e20b-f76f-4e10-8c05-5af168c4c41e",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 14bdce64-9a86-40ab-8a75-7d2abe3aefd9",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 57dfdd2a-5889-4c5b-87b6-0b61ebc48c25",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 elkevb9 send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap elkevb9",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zyhqu1u send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zyhqu1u",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 elkevb9 mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 zyhqu1u mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ elkevb9 send\"",
+    "setup (m52_owner): 13. click \"Request approval @ zyhqu1u send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ elkevb9 send\"",
+    "15. click \"Approve @ zyhqu1u send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ elkevb9 send\"",
+    "17. click \"Send now @ zyhqu1u send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap elkevb9\" to mk-elkevb9@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap zyhqu1u\" to mk-zyhqu1u@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-elkevb9@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-zyhqu1u@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@cmo|mobile.sw": {
@@ -1073,12 +1073,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-emw0whi",
-    "3. fill \"Campaign name\" = M52 emw0whi POVU studio campaign",
-    "4. fill \"Start date\" = 6890-05-01",
-    "5. fill \"End date\" = 6890-05-28"
+    "2. fill \"Campaign code\" = M52-STU-zztpt1x",
+    "3. fill \"Campaign name\" = M52 zztpt1x POVU studio campaign",
+    "4. fill \"Start date\" = 6737-11-01",
+    "5. fill \"End date\" = 6737-11-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@cmo|mobile.sw": {
@@ -1094,11 +1094,11 @@
     "a11y": "shots/VO-SA_cmo/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 1bdbfcdd-5b79-4533-8b20-0a455acf1b52",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 8bacf2b9-2bb3-4c64-9e79-3cf00fd253eb",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-emyb3c6 · M52 emyb3c6 POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-zzw19zg · M52 zzw19zg POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@cmo|mobile.sw": {
@@ -1106,7 +1106,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/40ee143a-36d3-4aff-8efa-35193b752ef4",
+   "url": "/dashboard/marketing/trade-spend/bcf5c5a2-c528-46db-b133-f5bf176db220",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1114,10 +1114,10 @@
     "a11y": "shots/VO-TS_cmo/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 40ee143a-36d3-4aff-8efa-35193b752ef4",
-    "2. open /dashboard/marketing/trade-spend/40ee143a-36d3-4aff-8efa-35193b752ef4"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts bcf5c5a2-c528-46db-b133-f5bf176db220",
+    "2. open /dashboard/marketing/trade-spend/bcf5c5a2-c528-46db-b133-f5bf176db220"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@cmo|mobile.sw": {
@@ -1125,7 +1125,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/81f83598-7c9f-4475-b07a-c44ab8eb2d21",
+   "url": "/dashboard/marketing/brand-spend/608d4b85-309e-4458-9550-574077c9d15e",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1133,10 +1133,10 @@
     "a11y": "shots/VO-BS_cmo/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 81f83598-7c9f-4475-b07a-c44ab8eb2d21",
-    "2. open /dashboard/marketing/brand-spend/81f83598-7c9f-4475-b07a-c44ab8eb2d21"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 608d4b85-309e-4458-9550-574077c9d15e",
+    "2. open /dashboard/marketing/brand-spend/608d4b85-309e-4458-9550-574077c9d15e"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@cmo|mobile.sw": {
@@ -1144,7 +1144,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/63dd83c4-6fe5-4dd3-a735-e04385f86261",
+   "url": "/dashboard/marketing/influencers/3268b055-67e1-486f-af50-378d3d803c2a",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1152,14 +1152,14 @@
     "a11y": "shots/VO-IL_cmo/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 63dd83c4-6fe5-4dd3-a735-e04385f86261",
-    "2. open /dashboard/marketing/influencers/63dd83c4-6fe5-4dd3-a735-e04385f86261",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 3268b055-67e1-486f-af50-378d3d803c2a",
+    "2. open /dashboard/marketing/influencers/3268b055-67e1-486f-af50-378d3d803c2a",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1s@cmo|mobile.tr": {
@@ -1176,27 +1176,27 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id ab042800-e10e-4bab-bd99-52dbf881b82c",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 38933062-70a1-4000-bacf-75411bca5747",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id b518d5e0-671d-4182-9c95-f967c6558f02",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 666e0fac-9350-45a6-97ad-3be3354a7853",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id de5839b0-b2ba-4fec-b6dd-9badc0d35b67",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 423dc9ae-824c-4ae0-b3b1-353f8b204b7e",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 eogsdg5 send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap eogsdg5",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 01e1lvl send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap 01e1lvl",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 eogsdg5 mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 01e1lvl mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ eogsdg5 send\"",
+    "setup (m52_owner): 13. click \"Request approval @ 01e1lvl send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ eogsdg5 send\"",
+    "15. click \"Approve @ 01e1lvl send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ eogsdg5 send\"",
+    "17. click \"Send now @ 01e1lvl send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap eogsdg5\" to mk-eogsdg5@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 eogsdg5 send\""
+    "19. Mailpit: \"POVU dish soap 01e1lvl\" to mk-01e1lvl@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 01e1lvl send\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-2@cmo|mobile.tr": {
@@ -1213,28 +1213,28 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 3ee26ad2-d1f3-4bc8-807c-c3fffe12ba10",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 2b956924-40a3-4ae0-8db9-67de19451970",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 64ab0d5f-f310-4e6d-a57a-29ca52ccf5ca",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 68f1a342-1d18-47be-b668-6689bd8a1a6c",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 6cfc5172-80f7-4b1e-8f67-04093cec2672",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 0083b2f0-b3f3-4651-9c35-b1845d95fa25",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 ep8zmw4 send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap ep8zmw4",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 023hwbi send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap 023hwbi",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 ep8zmw4 mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 023hwbi mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ ep8zmw4 send\"",
+    "setup (m52_owner): 13. click \"Request approval @ 023hwbi send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ ep8zmw4 send\"",
+    "15. click \"Approve @ 023hwbi send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ ep8zmw4 send\"",
+    "17. click \"Send now @ 023hwbi send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap ep8zmw4\" to mk-ep8zmw4@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap 023hwbi\" to mk-023hwbi@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-ep8zmw4@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-023hwbi@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@cmo|mobile.tr": {
@@ -1251,12 +1251,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-eq63005",
-    "3. fill \"Campaign name\" = M52 eq63005 POVU studio campaign",
-    "4. fill \"Start date\" = 9449-01-01",
-    "5. fill \"End date\" = 9449-01-28"
+    "2. fill \"Campaign code\" = M52-STU-0349rqo",
+    "3. fill \"Campaign name\" = M52 0349rqo POVU studio campaign",
+    "4. fill \"Start date\" = 9848-02-01",
+    "5. fill \"End date\" = 9848-02-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@cmo|mobile.tr": {
@@ -1272,11 +1272,11 @@
     "a11y": "shots/VO-SA_cmo/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id ea83b808-2518-4a88-8e1b-6df5994a5858",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 1ce0bcaa-fa2a-473a-8092-ef19e8cc26e7",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-eqcehyh · M52 eqcehyh POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-036iatm · M52 036iatm POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@cmo|mobile.tr": {
@@ -1284,7 +1284,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/1399018a-0f8f-4616-a6ee-6541a153331b",
+   "url": "/dashboard/marketing/trade-spend/3a9dbf47-25dd-430b-819e-d0e7a7f84a50",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1292,10 +1292,10 @@
     "a11y": "shots/VO-TS_cmo/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 1399018a-0f8f-4616-a6ee-6541a153331b",
-    "2. open /dashboard/marketing/trade-spend/1399018a-0f8f-4616-a6ee-6541a153331b"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 3a9dbf47-25dd-430b-819e-d0e7a7f84a50",
+    "2. open /dashboard/marketing/trade-spend/3a9dbf47-25dd-430b-819e-d0e7a7f84a50"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@cmo|mobile.tr": {
@@ -1303,7 +1303,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/3aee1815-ad3d-4035-9dda-b45c93974a96",
+   "url": "/dashboard/marketing/brand-spend/791d5d65-08ee-486d-84c6-a7901379604b",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1311,10 +1311,10 @@
     "a11y": "shots/VO-BS_cmo/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 3aee1815-ad3d-4035-9dda-b45c93974a96",
-    "2. open /dashboard/marketing/brand-spend/3aee1815-ad3d-4035-9dda-b45c93974a96"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 791d5d65-08ee-486d-84c6-a7901379604b",
+    "2. open /dashboard/marketing/brand-spend/791d5d65-08ee-486d-84c6-a7901379604b"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@cmo|mobile.tr": {
@@ -1322,7 +1322,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/73390f2c-44b9-4501-84c3-441eb7b2821c",
+   "url": "/dashboard/marketing/influencers/dad99564-2770-4ff5-8812-4c8d8b426138",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1330,14 +1330,14 @@
     "a11y": "shots/VO-IL_cmo/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 73390f2c-44b9-4501-84c3-441eb7b2821c",
-    "2. open /dashboard/marketing/influencers/73390f2c-44b9-4501-84c3-441eb7b2821c",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id dad99564-2770-4ff5-8812-4c8d8b426138",
+    "2. open /dashboard/marketing/influencers/dad99564-2770-4ff5-8812-4c8d8b426138",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@digital_marketing_manager|desktop.en": {
@@ -1354,12 +1354,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fiswjck",
-    "3. fill \"Campaign name\" = M52 fiswjck POVU studio campaign",
-    "4. fill \"Start date\" = 4324-08-01",
-    "5. fill \"End date\" = 4324-08-28"
+    "2. fill \"Campaign code\" = M52-STU-0y5tp01",
+    "3. fill \"Campaign name\" = M52 0y5tp01 POVU studio campaign",
+    "4. fill \"Start date\" = 6789-05-01",
+    "5. fill \"End date\" = 6789-05-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@digital_marketing_manager|desktop.en": {
@@ -1367,7 +1367,7 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/a16f2252-cb76-4e5e-9bd7-d4eda2548299",
+   "url": "/dashboard/marketing/influencers/b14958f9-d550-4d61-a53e-2da81cea8d62",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1375,14 +1375,14 @@
     "a11y": "shots/VO-IL_digital_marketing_manager/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id a16f2252-cb76-4e5e-9bd7-d4eda2548299",
-    "2. open /dashboard/marketing/influencers/a16f2252-cb76-4e5e-9bd7-d4eda2548299",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id b14958f9-d550-4d61-a53e-2da81cea8d62",
+    "2. open /dashboard/marketing/influencers/b14958f9-d550-4d61-a53e-2da81cea8d62",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1@digital_marketing_manager|desktop.en": {
@@ -1410,7 +1410,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2@digital_marketing_manager|desktop.en": {
@@ -1434,10 +1434,10 @@
     "6. select \"Period\" = Last 7 days",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_fjdur2h_sample",
+    "9. fill \"Event name\" = m52_0ys3ri5_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@digital_marketing_manager|desktop.sw": {
@@ -1454,12 +1454,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fji8gfp",
-    "3. fill \"Campaign name\" = M52 fji8gfp POVU studio campaign",
-    "4. fill \"Start date\" = 9321-05-01",
-    "5. fill \"End date\" = 9321-05-28"
+    "2. fill \"Campaign code\" = M52-STU-0ywzzim",
+    "3. fill \"Campaign name\" = M52 0ywzzim POVU studio campaign",
+    "4. fill \"Start date\" = 3786-11-01",
+    "5. fill \"End date\" = 3786-11-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@digital_marketing_manager|desktop.sw": {
@@ -1467,7 +1467,7 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/72e56a62-76c2-4e7a-ad01-4bb6015a6343",
+   "url": "/dashboard/marketing/influencers/3a6a0c9b-128b-4f2b-8242-6682bb1b3dd5",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1475,14 +1475,14 @@
     "a11y": "shots/VO-IL_digital_marketing_manager/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 72e56a62-76c2-4e7a-ad01-4bb6015a6343",
-    "2. open /dashboard/marketing/influencers/72e56a62-76c2-4e7a-ad01-4bb6015a6343",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 3a6a0c9b-128b-4f2b-8242-6682bb1b3dd5",
+    "2. open /dashboard/marketing/influencers/3a6a0c9b-128b-4f2b-8242-6682bb1b3dd5",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1@digital_marketing_manager|desktop.sw": {
@@ -1510,7 +1510,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2@digital_marketing_manager|desktop.sw": {
@@ -1534,10 +1534,10 @@
     "6. select \"Period\" = Ya mwisho 7 siku",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_fk6s9iq_sample",
+    "9. fill \"Event name\" = m52_0zjncbi_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@digital_marketing_manager|desktop.tr": {
@@ -1554,12 +1554,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fkapiyf",
-    "3. fill \"Campaign name\" = M52 fkapiyf POVU studio campaign",
-    "4. fill \"Start date\" = 8387-11-01",
-    "5. fill \"End date\" = 8387-11-28"
+    "2. fill \"Campaign code\" = M52-STU-0zp0nqc",
+    "3. fill \"Campaign name\" = M52 0zp0nqc POVU studio campaign",
+    "4. fill \"Start date\" = 4116-04-01",
+    "5. fill \"End date\" = 4116-04-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@digital_marketing_manager|desktop.tr": {
@@ -1567,7 +1567,7 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/2e31ad68-3ae1-40d1-a1c7-87c95ea58981",
+   "url": "/dashboard/marketing/influencers/299066d6-d57b-4a28-833e-51ee63187d71",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1575,14 +1575,14 @@
     "a11y": "shots/VO-IL_digital_marketing_manager/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 2e31ad68-3ae1-40d1-a1c7-87c95ea58981",
-    "2. open /dashboard/marketing/influencers/2e31ad68-3ae1-40d1-a1c7-87c95ea58981",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 299066d6-d57b-4a28-833e-51ee63187d71",
+    "2. open /dashboard/marketing/influencers/299066d6-d57b-4a28-833e-51ee63187d71",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1@digital_marketing_manager|desktop.tr": {
@@ -1610,7 +1610,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2@digital_marketing_manager|desktop.tr": {
@@ -1634,10 +1634,10 @@
     "6. select \"Period\" = Son 7 gün",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_fkx0krp_sample",
+    "9. fill \"Event name\" = m52_10axfpj_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@digital_marketing_manager|mobile.en": {
@@ -1654,12 +1654,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fl1vi8j",
-    "3. fill \"Campaign name\" = M52 fl1vi8j POVU studio campaign",
-    "4. fill \"Start date\" = 6623-03-01",
-    "5. fill \"End date\" = 6623-03-28"
+    "2. fill \"Campaign code\" = M52-STU-10ff8qz",
+    "3. fill \"Campaign name\" = M52 10ff8qz POVU studio campaign",
+    "4. fill \"Start date\" = 3955-02-01",
+    "5. fill \"End date\" = 3955-02-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@digital_marketing_manager|mobile.en": {
@@ -1667,7 +1667,7 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/fdd4a4f8-18f9-40fb-814c-9c6559931087",
+   "url": "/dashboard/marketing/influencers/715dcc33-5344-4078-a7ec-51a48d7e06a7",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1675,14 +1675,14 @@
     "a11y": "shots/VO-IL_digital_marketing_manager/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id fdd4a4f8-18f9-40fb-814c-9c6559931087",
-    "2. open /dashboard/marketing/influencers/fdd4a4f8-18f9-40fb-814c-9c6559931087",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 715dcc33-5344-4078-a7ec-51a48d7e06a7",
+    "2. open /dashboard/marketing/influencers/715dcc33-5344-4078-a7ec-51a48d7e06a7",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1@digital_marketing_manager|mobile.en": {
@@ -1710,7 +1710,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2@digital_marketing_manager|mobile.en": {
@@ -1734,10 +1734,10 @@
     "6. select \"Period\" = Last 7 days",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_flodsu1_sample",
+    "9. fill \"Event name\" = m52_114ymub_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@digital_marketing_manager|mobile.sw": {
@@ -1754,12 +1754,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-flt7z7q",
-    "3. fill \"Campaign name\" = M52 flt7z7q POVU studio campaign",
-    "4. fill \"Start date\" = 7530-09-01",
-    "5. fill \"End date\" = 7530-09-28"
+    "2. fill \"Campaign code\" = M52-STU-118u7cm",
+    "3. fill \"Campaign name\" = M52 118u7cm POVU studio campaign",
+    "4. fill \"Start date\" = 4246-04-01",
+    "5. fill \"End date\" = 4246-04-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@digital_marketing_manager|mobile.sw": {
@@ -1767,7 +1767,7 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/43e7f4ee-6ff1-4ac3-98ce-ad7bb40c5ec8",
+   "url": "/dashboard/marketing/influencers/e8499dc8-8419-46e9-8e5f-638706b608f9",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1775,14 +1775,14 @@
     "a11y": "shots/VO-IL_digital_marketing_manager/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 43e7f4ee-6ff1-4ac3-98ce-ad7bb40c5ec8",
-    "2. open /dashboard/marketing/influencers/43e7f4ee-6ff1-4ac3-98ce-ad7bb40c5ec8",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id e8499dc8-8419-46e9-8e5f-638706b608f9",
+    "2. open /dashboard/marketing/influencers/e8499dc8-8419-46e9-8e5f-638706b608f9",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1@digital_marketing_manager|mobile.sw": {
@@ -1810,7 +1810,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2@digital_marketing_manager|mobile.sw": {
@@ -1834,10 +1834,10 @@
     "6. select \"Period\" = Ya mwisho 7 siku",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_fmdq0c5_sample",
+    "9. fill \"Event name\" = m52_11ta8pv_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@digital_marketing_manager|mobile.tr": {
@@ -1854,12 +1854,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fmi9fiv",
-    "3. fill \"Campaign name\" = M52 fmi9fiv POVU studio campaign",
-    "4. fill \"Start date\" = 6123-05-01",
-    "5. fill \"End date\" = 6123-05-28"
+    "2. fill \"Campaign code\" = M52-STU-11x9pgf",
+    "3. fill \"Campaign name\" = M52 11x9pgf POVU studio campaign",
+    "4. fill \"Start date\" = 5735-02-01",
+    "5. fill \"End date\" = 5735-02-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@digital_marketing_manager|mobile.tr": {
@@ -1867,7 +1867,7 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/df7e5458-d8b7-4e91-88c0-800fab494abd",
+   "url": "/dashboard/marketing/influencers/da114ac3-2bec-4cd8-a27b-ee16d8db9fe2",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1875,14 +1875,14 @@
     "a11y": "shots/VO-IL_digital_marketing_manager/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id df7e5458-d8b7-4e91-88c0-800fab494abd",
-    "2. open /dashboard/marketing/influencers/df7e5458-d8b7-4e91-88c0-800fab494abd",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id da114ac3-2bec-4cd8-a27b-ee16d8db9fe2",
+    "2. open /dashboard/marketing/influencers/da114ac3-2bec-4cd8-a27b-ee16d8db9fe2",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1@digital_marketing_manager|mobile.tr": {
@@ -1910,7 +1910,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2@digital_marketing_manager|mobile.tr": {
@@ -1934,10 +1934,10 @@
     "6. select \"Period\" = Son 7 gün",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_fn4f2ze_sample",
+    "9. fill \"Event name\" = m52_12h95oa_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@marketing_manager|desktop.en": {
@@ -1954,12 +1954,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fk0t4sa",
-    "3. fill \"Campaign name\" = M52 fk0t4sa POVU studio campaign",
-    "4. fill \"Start date\" = 9986-06-01",
-    "5. fill \"End date\" = 9986-06-28"
+    "2. fill \"Campaign code\" = M52-STU-0ypd0b8",
+    "3. fill \"Campaign name\" = M52 0ypd0b8 POVU studio campaign",
+    "4. fill \"Start date\" = 4016-07-01",
+    "5. fill \"End date\" = 4016-07-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@marketing_manager|desktop.sw": {
@@ -1976,12 +1976,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fk5bm6t",
-    "3. fill \"Campaign name\" = M52 fk5bm6t POVU studio campaign",
-    "4. fill \"Start date\" = 6813-06-01",
-    "5. fill \"End date\" = 6813-06-28"
+    "2. fill \"Campaign code\" = M52-STU-0ytgts0",
+    "3. fill \"Campaign name\" = M52 0ytgts0 POVU studio campaign",
+    "4. fill \"Start date\" = 3936-04-01",
+    "5. fill \"End date\" = 3936-04-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@marketing_manager|desktop.tr": {
@@ -1998,12 +1998,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fk9gwcg",
-    "3. fill \"Campaign name\" = M52 fk9gwcg POVU studio campaign",
-    "4. fill \"Start date\" = 3920-12-01",
-    "5. fill \"End date\" = 3920-12-28"
+    "2. fill \"Campaign code\" = M52-STU-0yxjtax",
+    "3. fill \"Campaign name\" = M52 0yxjtax POVU studio campaign",
+    "4. fill \"Start date\" = 4553-08-01",
+    "5. fill \"End date\" = 4553-08-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@marketing_manager|mobile.en": {
@@ -2020,12 +2020,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fkdlfdr",
-    "3. fill \"Campaign name\" = M52 fkdlfdr POVU studio campaign",
-    "4. fill \"Start date\" = 5379-01-01",
-    "5. fill \"End date\" = 5379-01-28"
+    "2. fill \"Campaign code\" = M52-STU-0z1qu53",
+    "3. fill \"Campaign name\" = M52 0z1qu53 POVU studio campaign",
+    "4. fill \"Start date\" = 3895-12-01",
+    "5. fill \"End date\" = 3895-12-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@marketing_manager|mobile.sw": {
@@ -2042,12 +2042,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fkhxjsi",
-    "3. fill \"Campaign name\" = M52 fkhxjsi POVU studio campaign",
-    "4. fill \"Start date\" = 5630-11-01",
-    "5. fill \"End date\" = 5630-11-28"
+    "2. fill \"Campaign code\" = M52-STU-0z5ptsv",
+    "3. fill \"Campaign name\" = M52 0z5ptsv POVU studio campaign",
+    "4. fill \"Start date\" = 7663-04-01",
+    "5. fill \"End date\" = 7663-04-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@marketing_manager|mobile.tr": {
@@ -2064,12 +2064,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fkm4zqh",
-    "3. fill \"Campaign name\" = M52 fkm4zqh POVU studio campaign",
-    "4. fill \"Start date\" = 8749-05-01",
-    "5. fill \"End date\" = 8749-05-28"
+    "2. fill \"Campaign code\" = M52-STU-0zaazeu",
+    "3. fill \"Campaign name\" = M52 0zaazeu POVU studio campaign",
+    "4. fill \"Start date\" = 2774-08-01",
+    "5. fill \"End date\" = 2774-08-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1|desktop.en": {
@@ -2097,7 +2097,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2|desktop.en": {
@@ -2121,10 +2121,10 @@
     "6. select \"Period\" = Last 7 days",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_e749tb5_sample",
+    "9. fill \"Event name\" = m52_zjr6olp_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1|desktop.en": {
@@ -2141,13 +2141,13 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 e77d515 spring",
-    "3. fill \"Campaign subject\" = POVU spring clean e77d515",
+    "2. fill \"Campaign name\" = M52 zjug5fp spring",
+    "3. fill \"Campaign subject\" = POVU spring clean zjug5fp",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 1nmqikq mail test (1)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-3|desktop.en": {
@@ -2168,7 +2168,7 @@
     "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-C|desktop.en": {
@@ -2188,7 +2188,7 @@
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@owner|desktop.en": {
@@ -2205,12 +2205,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-edg4n8g",
-    "3. fill \"Campaign name\" = M52 edg4n8g POVU studio campaign",
-    "4. fill \"Start date\" = 5584-04-01",
-    "5. fill \"End date\" = 5584-04-28"
+    "2. fill \"Campaign code\" = M52-STU-zqtus0q",
+    "3. fill \"Campaign name\" = M52 zqtus0q POVU studio campaign",
+    "4. fill \"Start date\" = 5494-11-01",
+    "5. fill \"End date\" = 5494-11-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@owner|desktop.en": {
@@ -2226,11 +2226,11 @@
     "a11y": "shots/VO-SA_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id c6cb8542-1434-472c-85b9-bb1030bebc49",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 615a833d-48c3-4ca7-938c-e4e35f3818ac",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-edj8ykb · M52 edj8ykb POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-zqw26jb · M52 zqw26jb POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@owner|desktop.en": {
@@ -2238,7 +2238,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/4ac657a5-b980-43d1-b728-1767bd568105",
+   "url": "/dashboard/marketing/trade-spend/ccb2fc7a-20e7-4bb0-81d5-a30231e4b7c4",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2246,10 +2246,10 @@
     "a11y": "shots/VO-TS_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 4ac657a5-b980-43d1-b728-1767bd568105",
-    "2. open /dashboard/marketing/trade-spend/4ac657a5-b980-43d1-b728-1767bd568105"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts ccb2fc7a-20e7-4bb0-81d5-a30231e4b7c4",
+    "2. open /dashboard/marketing/trade-spend/ccb2fc7a-20e7-4bb0-81d5-a30231e4b7c4"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@owner|desktop.en": {
@@ -2257,7 +2257,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/1db43465-2880-4b71-8da9-bde080e12aac",
+   "url": "/dashboard/marketing/brand-spend/eb93bf74-6b09-47ee-9bb6-c95be70eae5f",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2265,10 +2265,10 @@
     "a11y": "shots/VO-BS_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 1db43465-2880-4b71-8da9-bde080e12aac",
-    "2. open /dashboard/marketing/brand-spend/1db43465-2880-4b71-8da9-bde080e12aac"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id eb93bf74-6b09-47ee-9bb6-c95be70eae5f",
+    "2. open /dashboard/marketing/brand-spend/eb93bf74-6b09-47ee-9bb6-c95be70eae5f"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@owner|desktop.en": {
@@ -2276,7 +2276,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/c2935bae-62fa-4564-b6fa-542e37403869",
+   "url": "/dashboard/marketing/influencers/4481fcdd-6a91-4eb6-97d3-81e459165b19",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2284,14 +2284,14 @@
     "a11y": "shots/VO-IL_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id c2935bae-62fa-4564-b6fa-542e37403869",
-    "2. open /dashboard/marketing/influencers/c2935bae-62fa-4564-b6fa-542e37403869",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 4481fcdd-6a91-4eb6-97d3-81e459165b19",
+    "2. open /dashboard/marketing/influencers/4481fcdd-6a91-4eb6-97d3-81e459165b19",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1|desktop.sw": {
@@ -2319,7 +2319,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2|desktop.sw": {
@@ -2343,10 +2343,10 @@
     "6. select \"Period\" = Ya mwisho 7 siku",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_ejwgxb2_sample",
+    "9. fill \"Event name\" = m52_zx1s3h7_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1|desktop.sw": {
@@ -2363,13 +2363,13 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 ejzl0kn spring",
-    "3. fill \"Campaign subject\" = POVU spring clean ejzl0kn",
+    "2. fill \"Campaign name\" = M52 zx61jo6 spring",
+    "3. fill \"Campaign subject\" = POVU spring clean zx61jo6",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 1nmqikq mail test (1)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-3|desktop.sw": {
@@ -2390,7 +2390,7 @@
     "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-C|desktop.sw": {
@@ -2410,7 +2410,7 @@
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@owner|desktop.sw": {
@@ -2427,12 +2427,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-epjrwys",
-    "3. fill \"Campaign name\" = M52 epjrwys POVU studio campaign",
-    "4. fill \"Start date\" = 2544-11-01",
-    "5. fill \"End date\" = 2544-11-28"
+    "2. fill \"Campaign code\" = M52-STU-02a1f2q",
+    "3. fill \"Campaign name\" = M52 02a1f2q POVU studio campaign",
+    "4. fill \"Start date\" = 5006-07-01",
+    "5. fill \"End date\" = 5006-07-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@owner|desktop.sw": {
@@ -2448,11 +2448,11 @@
     "a11y": "shots/VO-SA_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 84561ad3-3a83-4e22-8391-7c7a25966208",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 9d129c22-ede4-4884-b1d5-2f8ba28d2044",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-epm77ao · M52 epm77ao POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-02cw18f · M52 02cw18f POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@owner|desktop.sw": {
@@ -2460,7 +2460,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/78f1e4f8-b82b-44a4-a39c-7e906b57ea6f",
+   "url": "/dashboard/marketing/trade-spend/8f54968a-ad2f-43e0-91fd-fc382531fe37",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2468,10 +2468,10 @@
     "a11y": "shots/VO-TS_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 78f1e4f8-b82b-44a4-a39c-7e906b57ea6f",
-    "2. open /dashboard/marketing/trade-spend/78f1e4f8-b82b-44a4-a39c-7e906b57ea6f"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 8f54968a-ad2f-43e0-91fd-fc382531fe37",
+    "2. open /dashboard/marketing/trade-spend/8f54968a-ad2f-43e0-91fd-fc382531fe37"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@owner|desktop.sw": {
@@ -2479,7 +2479,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/df098ad2-82c1-4c4f-a586-92ccb5583b1f",
+   "url": "/dashboard/marketing/brand-spend/2010418a-f0fd-46c1-a518-19f13c0924df",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2487,10 +2487,10 @@
     "a11y": "shots/VO-BS_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id df098ad2-82c1-4c4f-a586-92ccb5583b1f",
-    "2. open /dashboard/marketing/brand-spend/df098ad2-82c1-4c4f-a586-92ccb5583b1f"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 2010418a-f0fd-46c1-a518-19f13c0924df",
+    "2. open /dashboard/marketing/brand-spend/2010418a-f0fd-46c1-a518-19f13c0924df"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@owner|desktop.sw": {
@@ -2498,7 +2498,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/d30cc62f-541f-4127-a312-077d1927eabb",
+   "url": "/dashboard/marketing/influencers/8f22c109-fa26-4b11-9aeb-514660a029c2",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2506,14 +2506,14 @@
     "a11y": "shots/VO-IL_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id d30cc62f-541f-4127-a312-077d1927eabb",
-    "2. open /dashboard/marketing/influencers/d30cc62f-541f-4127-a312-077d1927eabb",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 8f22c109-fa26-4b11-9aeb-514660a029c2",
+    "2. open /dashboard/marketing/influencers/8f22c109-fa26-4b11-9aeb-514660a029c2",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1|desktop.tr": {
@@ -2541,7 +2541,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2|desktop.tr": {
@@ -2565,10 +2565,10 @@
     "6. select \"Period\" = Son 7 gün",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_evkoign_sample",
+    "9. fill \"Event name\" = m52_088udph_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1|desktop.tr": {
@@ -2585,13 +2585,13 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 evno0xn spring",
-    "3. fill \"Campaign subject\" = POVU spring clean evno0xn",
+    "2. fill \"Campaign name\" = M52 08bkz3e spring",
+    "3. fill \"Campaign subject\" = POVU spring clean 08bkz3e",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "5. select \"Segment\" = M52 1nmqikq mail test (1)",
+    "5. select \"Segment\" = M52 01e1lvl mail test (1)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-3|desktop.tr": {
@@ -2612,7 +2612,7 @@
     "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-C|desktop.tr": {
@@ -2632,7 +2632,7 @@
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@owner|desktop.tr": {
@@ -2649,12 +2649,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-f1ma1e1",
-    "3. fill \"Campaign name\" = M52 f1ma1e1 POVU studio campaign",
-    "4. fill \"Start date\" = 7329-02-01",
-    "5. fill \"End date\" = 7329-02-28"
+    "2. fill \"Campaign code\" = M52-STU-0e7ey5i",
+    "3. fill \"Campaign name\" = M52 0e7ey5i POVU studio campaign",
+    "4. fill \"Start date\" = 8422-12-01",
+    "5. fill \"End date\" = 8422-12-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@owner|desktop.tr": {
@@ -2670,11 +2670,11 @@
     "a11y": "shots/VO-SA_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 17787cd7-53c7-4fe7-b37b-c503f23d1742",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 93278924-12c9-4cdb-be34-fbdc6da884a7",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-f1oibhg · M52 f1oibhg POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-0e9l6n6 · M52 0e9l6n6 POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@owner|desktop.tr": {
@@ -2682,7 +2682,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/ae363f0d-7722-427c-984c-02173ddf1b33",
+   "url": "/dashboard/marketing/trade-spend/3d6ddabf-e032-4e33-92a2-72b3d319c088",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2690,10 +2690,10 @@
     "a11y": "shots/VO-TS_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts ae363f0d-7722-427c-984c-02173ddf1b33",
-    "2. open /dashboard/marketing/trade-spend/ae363f0d-7722-427c-984c-02173ddf1b33"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 3d6ddabf-e032-4e33-92a2-72b3d319c088",
+    "2. open /dashboard/marketing/trade-spend/3d6ddabf-e032-4e33-92a2-72b3d319c088"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@owner|desktop.tr": {
@@ -2701,7 +2701,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/ced5c819-cf16-4063-b341-5aea1905e057",
+   "url": "/dashboard/marketing/brand-spend/3c800fa2-7853-4a93-b9b6-d1c0644b31c1",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2709,10 +2709,10 @@
     "a11y": "shots/VO-BS_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id ced5c819-cf16-4063-b341-5aea1905e057",
-    "2. open /dashboard/marketing/brand-spend/ced5c819-cf16-4063-b341-5aea1905e057"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 3c800fa2-7853-4a93-b9b6-d1c0644b31c1",
+    "2. open /dashboard/marketing/brand-spend/3c800fa2-7853-4a93-b9b6-d1c0644b31c1"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@owner|desktop.tr": {
@@ -2720,7 +2720,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/8e224bab-d7a4-4b86-a6c9-fda74e2de12f",
+   "url": "/dashboard/marketing/influencers/659dd99c-c3ae-4537-8dfd-525b8a46591e",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2728,14 +2728,14 @@
     "a11y": "shots/VO-IL_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 8e224bab-d7a4-4b86-a6c9-fda74e2de12f",
-    "2. open /dashboard/marketing/influencers/8e224bab-d7a4-4b86-a6c9-fda74e2de12f",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 659dd99c-c3ae-4537-8dfd-525b8a46591e",
+    "2. open /dashboard/marketing/influencers/659dd99c-c3ae-4537-8dfd-525b8a46591e",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1|mobile.en": {
@@ -2763,7 +2763,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2|mobile.en": {
@@ -2787,10 +2787,10 @@
     "6. select \"Period\" = Last 7 days",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_f7mmjni_sample",
+    "9. fill \"Event name\" = m52_0k6su1z_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1|mobile.en": {
@@ -2807,13 +2807,13 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 f7pnthz spring",
-    "3. fill \"Campaign subject\" = POVU spring clean f7pnthz",
+    "2. fill \"Campaign name\" = M52 0k9ejec spring",
+    "3. fill \"Campaign subject\" = POVU spring clean 0k9ejec",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "5. select \"Segment\" = M52 1nmqikq mail test (1)",
+    "5. select \"Segment\" = M52 01e1lvl mail test (1)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-3|mobile.en": {
@@ -2834,7 +2834,7 @@
     "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-C|mobile.en": {
@@ -2854,7 +2854,7 @@
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@owner|mobile.en": {
@@ -2871,12 +2871,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fcjvtey",
-    "3. fill \"Campaign name\" = M52 fcjvtey POVU studio campaign",
-    "4. fill \"Start date\" = 8914-10-01",
-    "5. fill \"End date\" = 8914-10-28"
+    "2. fill \"Campaign code\" = M52-STU-0pb4n3o",
+    "3. fill \"Campaign name\" = M52 0pb4n3o POVU studio campaign",
+    "4. fill \"Start date\" = 8240-11-01",
+    "5. fill \"End date\" = 8240-11-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@owner|mobile.en": {
@@ -2892,11 +2892,11 @@
     "a11y": "shots/VO-SA_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 09c213c2-2d09-45eb-99b6-91d9e784b099",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id febc108f-e889-4cb8-9f70-dface7fdd5c3",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-fcm10ol · M52 fcm10ol POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-0pd5jpc · M52 0pd5jpc POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@owner|mobile.en": {
@@ -2904,7 +2904,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/b558defe-286e-4db2-9d0e-ae05f325d2b0",
+   "url": "/dashboard/marketing/trade-spend/9322dc05-fc72-466c-8645-ad3360f06729",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2912,10 +2912,10 @@
     "a11y": "shots/VO-TS_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts b558defe-286e-4db2-9d0e-ae05f325d2b0",
-    "2. open /dashboard/marketing/trade-spend/b558defe-286e-4db2-9d0e-ae05f325d2b0"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 9322dc05-fc72-466c-8645-ad3360f06729",
+    "2. open /dashboard/marketing/trade-spend/9322dc05-fc72-466c-8645-ad3360f06729"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@owner|mobile.en": {
@@ -2923,7 +2923,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/df2f53c4-7d45-4c96-a181-89b6094a67dd",
+   "url": "/dashboard/marketing/brand-spend/1db08528-415d-4440-aa12-6a54360b40b8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2931,10 +2931,10 @@
     "a11y": "shots/VO-BS_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id df2f53c4-7d45-4c96-a181-89b6094a67dd",
-    "2. open /dashboard/marketing/brand-spend/df2f53c4-7d45-4c96-a181-89b6094a67dd"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 1db08528-415d-4440-aa12-6a54360b40b8",
+    "2. open /dashboard/marketing/brand-spend/1db08528-415d-4440-aa12-6a54360b40b8"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@owner|mobile.en": {
@@ -2942,7 +2942,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/c598a29c-c82d-4153-9348-abf59ccdf780",
+   "url": "/dashboard/marketing/influencers/11b5d1e0-0bb1-41c0-9d4e-1931df104bbe",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -2950,14 +2950,14 @@
     "a11y": "shots/VO-IL_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id c598a29c-c82d-4153-9348-abf59ccdf780",
-    "2. open /dashboard/marketing/influencers/c598a29c-c82d-4153-9348-abf59ccdf780",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 11b5d1e0-0bb1-41c0-9d4e-1931df104bbe",
+    "2. open /dashboard/marketing/influencers/11b5d1e0-0bb1-41c0-9d4e-1931df104bbe",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1|mobile.sw": {
@@ -2985,7 +2985,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2|mobile.sw": {
@@ -3009,10 +3009,10 @@
     "6. select \"Period\" = Ya mwisho 7 siku",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_fiexiuh_sample",
+    "9. fill \"Event name\" = m52_0uq6s48_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1|mobile.sw": {
@@ -3029,13 +3029,13 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 fihmnkw spring",
-    "3. fill \"Campaign subject\" = POVU spring clean fihmnkw",
+    "2. fill \"Campaign name\" = M52 0utddct spring",
+    "3. fill \"Campaign subject\" = POVU spring clean 0utddct",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "5. select \"Segment\" = M52 1nmqikq mail test (1)",
+    "5. select \"Segment\" = M52 01e1lvl mail test (1)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-3|mobile.sw": {
@@ -3056,7 +3056,7 @@
     "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-C|mobile.sw": {
@@ -3076,7 +3076,7 @@
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@owner|mobile.sw": {
@@ -3093,12 +3093,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fngcw90",
-    "3. fill \"Campaign name\" = M52 fngcw90 POVU studio campaign",
-    "4. fill \"Start date\" = 7612-06-01",
-    "5. fill \"End date\" = 7612-06-28"
+    "2. fill \"Campaign code\" = M52-STU-0zxbbce",
+    "3. fill \"Campaign name\" = M52 0zxbbce POVU studio campaign",
+    "4. fill \"Start date\" = 2606-04-01",
+    "5. fill \"End date\" = 2606-04-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@owner|mobile.sw": {
@@ -3114,11 +3114,11 @@
     "a11y": "shots/VO-SA_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id cb808f28-cb87-437f-9590-0271cd49eb0d",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 882c8e54-074a-442a-8f50-70c4e5d11b84",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-fnicwac · M52 fnicwac POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-0zzbnx9 · M52 0zzbnx9 POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@owner|mobile.sw": {
@@ -3126,7 +3126,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/4fc82e25-f62f-4c60-bce1-5fc14053f852",
+   "url": "/dashboard/marketing/trade-spend/1b48eb57-4e62-4379-b8f4-d03f3c6378fc",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -3134,10 +3134,10 @@
     "a11y": "shots/VO-TS_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 4fc82e25-f62f-4c60-bce1-5fc14053f852",
-    "2. open /dashboard/marketing/trade-spend/4fc82e25-f62f-4c60-bce1-5fc14053f852"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 1b48eb57-4e62-4379-b8f4-d03f3c6378fc",
+    "2. open /dashboard/marketing/trade-spend/1b48eb57-4e62-4379-b8f4-d03f3c6378fc"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@owner|mobile.sw": {
@@ -3145,7 +3145,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/7c9ff515-e736-4c03-8360-c34fc47b39c1",
+   "url": "/dashboard/marketing/brand-spend/efff8e95-b2c0-43ef-b5bc-6bb1f15ba138",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -3153,10 +3153,10 @@
     "a11y": "shots/VO-BS_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 7c9ff515-e736-4c03-8360-c34fc47b39c1",
-    "2. open /dashboard/marketing/brand-spend/7c9ff515-e736-4c03-8360-c34fc47b39c1"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id efff8e95-b2c0-43ef-b5bc-6bb1f15ba138",
+    "2. open /dashboard/marketing/brand-spend/efff8e95-b2c0-43ef-b5bc-6bb1f15ba138"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@owner|mobile.sw": {
@@ -3164,7 +3164,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/e8489e72-af10-455d-b42b-c3cb92b2792e",
+   "url": "/dashboard/marketing/influencers/9f6cc612-a5e3-4adc-8d01-9a689f21de09",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -3172,14 +3172,14 @@
     "a11y": "shots/VO-IL_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id e8489e72-af10-455d-b42b-c3cb92b2792e",
-    "2. open /dashboard/marketing/influencers/e8489e72-af10-455d-b42b-c3cb92b2792e",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 9f6cc612-a5e3-4adc-8d01-9a689f21de09",
+    "2. open /dashboard/marketing/influencers/9f6cc612-a5e3-4adc-8d01-9a689f21de09",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-1|mobile.tr": {
@@ -3207,7 +3207,7 @@
     "10. fill \"Start date\" = 2026-11-01",
     "11. fill \"End date\" = 2026-11-30"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "WA-2|mobile.tr": {
@@ -3231,10 +3231,10 @@
     "6. select \"Period\" = Son 7 gün",
     "7. see text \"Top pages\"",
     "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
-    "9. fill \"Event name\" = m52_fsa5dy7_sample",
+    "9. fill \"Event name\" = m52_14wqd3n_sample",
     "10. fill \"Event properties\" = product:string, cartons:number"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-1|mobile.tr": {
@@ -3251,13 +3251,13 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 fsd1vzp spring",
-    "3. fill \"Campaign subject\" = POVU spring clean fsd1vzp",
+    "2. fill \"Campaign name\" = M52 14zeogd spring",
+    "3. fill \"Campaign subject\" = POVU spring clean 14zeogd",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "5. select \"Segment\" = M52 1nmqikq mail test (1)",
+    "5. select \"Segment\" = M52 01e1lvl mail test (1)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-3|mobile.tr": {
@@ -3278,7 +3278,7 @@
     "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "MK-C|mobile.tr": {
@@ -3298,7 +3298,7 @@
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@owner|mobile.tr": {
@@ -3315,12 +3315,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fwnfgp2",
-    "3. fill \"Campaign name\" = M52 fwnfgp2 POVU studio campaign",
-    "4. fill \"Start date\" = 7218-03-01",
-    "5. fill \"End date\" = 7218-03-28"
+    "2. fill \"Campaign code\" = M52-STU-1989nax",
+    "3. fill \"Campaign name\" = M52 1989nax POVU studio campaign",
+    "4. fill \"Start date\" = 5553-10-01",
+    "5. fill \"End date\" = 5553-10-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SA@owner|mobile.tr": {
@@ -3336,11 +3336,11 @@
     "a11y": "shots/VO-SA_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id dd2f59c1-7eec-4d0b-97d8-ba49d0b1bc50",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 8af711e5-40b0-40fd-b0e0-1a623f1d059f",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-fwpgsue · M52 fwpgsue POVU campaign to approve"
+    "3. select \"Campaign\" = M52-STA-19a7pzg · M52 19a7pzg POVU campaign to approve"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-TS@owner|mobile.tr": {
@@ -3348,7 +3348,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "url": "/dashboard/marketing/trade-spend/4c413bc3-617a-42dc-b92a-130720199f32",
+   "url": "/dashboard/marketing/trade-spend/e4c95877-ab03-4a1d-a647-550f1d3f9f75",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -3356,10 +3356,10 @@
     "a11y": "shots/VO-TS_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 4c413bc3-617a-42dc-b92a-130720199f32",
-    "2. open /dashboard/marketing/trade-spend/4c413bc3-617a-42dc-b92a-130720199f32"
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts e4c95877-ab03-4a1d-a647-550f1d3f9f75",
+    "2. open /dashboard/marketing/trade-spend/e4c95877-ab03-4a1d-a647-550f1d3f9f75"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-BS@owner|mobile.tr": {
@@ -3367,7 +3367,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "url": "/dashboard/marketing/brand-spend/f5de9bdf-b93c-4197-9cf6-b4c5dbf1a246",
+   "url": "/dashboard/marketing/brand-spend/ad61e1ad-820b-4671-93db-356a404e1f90",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -3375,10 +3375,10 @@
     "a11y": "shots/VO-BS_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id f5de9bdf-b93c-4197-9cf6-b4c5dbf1a246",
-    "2. open /dashboard/marketing/brand-spend/f5de9bdf-b93c-4197-9cf6-b4c5dbf1a246"
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id ad61e1ad-820b-4671-93db-356a404e1f90",
+    "2. open /dashboard/marketing/brand-spend/ad61e1ad-820b-4671-93db-356a404e1f90"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-IL@owner|mobile.tr": {
@@ -3386,7 +3386,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "url": "/dashboard/marketing/influencers/29f90a34-b0f4-4f97-9928-2d245bc23715",
+   "url": "/dashboard/marketing/influencers/b04948b5-1222-4d8d-ac7d-21b4130675cc",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -3394,14 +3394,14 @@
     "a11y": "shots/VO-IL_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 29f90a34-b0f4-4f97-9928-2d245bc23715",
-    "2. open /dashboard/marketing/influencers/29f90a34-b0f4-4f97-9928-2d245bc23715",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id b04948b5-1222-4d8d-ac7d-21b4130675cc",
+    "2. open /dashboard/marketing/influencers/b04948b5-1222-4d8d-ac7d-21b4130675cc",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@trade_marketing_manager|desktop.en": {
@@ -3418,12 +3418,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fkqan66",
-    "3. fill \"Campaign name\" = M52 fkqan66 POVU studio campaign",
-    "4. fill \"Start date\" = 7266-01-01",
-    "5. fill \"End date\" = 7266-01-28"
+    "2. fill \"Campaign code\" = M52-STU-0zdxya5",
+    "3. fill \"Campaign name\" = M52 0zdxya5 POVU studio campaign",
+    "4. fill \"Start date\" = 6545-01-01",
+    "5. fill \"End date\" = 6545-01-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@trade_marketing_manager|desktop.sw": {
@@ -3440,12 +3440,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fku9o9w",
-    "3. fill \"Campaign name\" = M52 fku9o9w POVU studio campaign",
-    "4. fill \"Start date\" = 5004-06-01",
-    "5. fill \"End date\" = 5004-06-28"
+    "2. fill \"Campaign code\" = M52-STU-0zi8ndu",
+    "3. fill \"Campaign name\" = M52 0zi8ndu POVU studio campaign",
+    "4. fill \"Start date\" = 3502-03-01",
+    "5. fill \"End date\" = 3502-03-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@trade_marketing_manager|desktop.tr": {
@@ -3462,12 +3462,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fkxxf5q",
-    "3. fill \"Campaign name\" = M52 fkxxf5q POVU studio campaign",
-    "4. fill \"Start date\" = 5582-04-01",
-    "5. fill \"End date\" = 5582-04-28"
+    "2. fill \"Campaign code\" = M52-STU-0zm2lew",
+    "3. fill \"Campaign name\" = M52 0zm2lew POVU studio campaign",
+    "4. fill \"Start date\" = 8876-01-01",
+    "5. fill \"End date\" = 8876-01-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@trade_marketing_manager|mobile.en": {
@@ -3484,12 +3484,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fl1uom4",
-    "3. fill \"Campaign name\" = M52 fl1uom4 POVU studio campaign",
-    "4. fill \"Start date\" = 7732-10-01",
-    "5. fill \"End date\" = 7732-10-28"
+    "2. fill \"Campaign code\" = M52-STU-0zpnx7z",
+    "3. fill \"Campaign name\" = M52 0zpnx7z POVU studio campaign",
+    "4. fill \"Start date\" = 7203-09-01",
+    "5. fill \"End date\" = 7203-09-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@trade_marketing_manager|mobile.sw": {
@@ -3506,12 +3506,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fl66hhl",
-    "3. fill \"Campaign name\" = M52 fl66hhl POVU studio campaign",
-    "4. fill \"Start date\" = 8833-06-01",
-    "5. fill \"End date\" = 8833-06-28"
+    "2. fill \"Campaign code\" = M52-STU-0zszftu",
+    "3. fill \"Campaign name\" = M52 0zszftu POVU studio campaign",
+    "4. fill \"Start date\" = 5982-07-01",
+    "5. fill \"End date\" = 5982-07-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   },
   "VO-SC@trade_marketing_manager|mobile.tr": {
@@ -3528,12 +3528,12 @@
    },
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-fladyje",
-    "3. fill \"Campaign name\" = M52 fladyje POVU studio campaign",
-    "4. fill \"Start date\" = 5486-01-01",
-    "5. fill \"End date\" = 5486-01-28"
+    "2. fill \"Campaign code\" = M52-STU-0zwp7nx",
+    "3. fill \"Campaign name\" = M52 0zwp7nx POVU studio campaign",
+    "4. fill \"Start date\" = 6305-05-01",
+    "5. fill \"End date\" = 6305-05-28"
    ],
-   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
    "tree_dirty": true
   }
  }

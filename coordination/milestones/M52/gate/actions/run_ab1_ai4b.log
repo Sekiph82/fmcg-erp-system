@@ -1,0 +1,14 @@
+{"flow":"AB-1@cto|desktop.en","status":"PASS","reason":""}
+{"flow":"AB-1@cto|desktop.sw","status":"PASS","reason":""}
+{"flow":"AB-1@cto|desktop.tr","status":"PASS","reason":""}
+{"flow":"AB-1@cto|mobile.en","status":"PASS","reason":""}
+{"flow":"AB-1@cto|mobile.sw","status":"PASS","reason":""}
+{"flow":"AB-1@cto|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-4b@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-4b@owner|desktop.sw","status":"FAIL","reason":"no backend response matching POST /api/v1/content-studio/drafts/.*/decide after clicking \"Approve\" (UI text: )"}
+{"flow":"AI-4b@owner|desktop.tr","status":"FAIL","reason":"no backend response matching POST /api/v1/content-studio/drafts/.*/decide after clicking \"Approve\" (UI text: )"}
+{"flow":"AI-4b@owner|mobile.en","status":"FAIL","reason":"no backend response matching POST /api/v1/content-studio/drafts/.*/decide after clicking \"Approve\" (UI text: )"}
+{"flow":"AI-4b@owner|mobile.sw","status":"FAIL","reason":"no backend response matching POST /api/v1/content-studio/drafts/.*/decide after clicking \"Approve\" (UI text: )"}
+{"flow":"AI-4b@owner|mobile.tr","status":"FAIL","reason":"no backend response matching POST /api/v1/content-studio/drafts/.*/decide after clicking \"Approve\" (UI text: )"}
+TOTAL {"PASS":859,"FAIL":5,"BLOCKED":6}
+--- AI-4b rerun after driver fix (clickIn section.p-3): 6/6 PASS en/sw/tr x desktop/mobile ---

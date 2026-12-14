@@ -56,6 +56,13 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
         # ── Cache control for auth/sensitive endpoints ─────────────────────────
         path = request.url.path
+        # P-5: the field app on the phone (our own front-end origin) may read the byte size of field API answers for its
+        # per-screen timing; without this the browser reports 0 bytes for cross-origin answers.
+        origin = request.headers.get("origin")
+        if origin and path.startswith("/api/v1/field/"):
+            from app.core.config import settings
+            if origin in settings.BACKEND_CORS_ORIGINS:
+                response.headers["Timing-Allow-Origin"] = origin
         if any(path.startswith(p) for p in _NO_CACHE_PREFIXES):
             response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private"
             response.headers["Pragma"] = "no-cache"

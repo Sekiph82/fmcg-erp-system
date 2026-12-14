@@ -32,7 +32,7 @@ function SuppliersListTab() {
 
   const { data: suppliers = [], isLoading } = useQuery({
     queryKey: ["suppliers"],
-    queryFn: () => suppliersApi.list(),
+    queryFn: () => suppliersApi.list(0, 500),   // the page has no paging: the default 50 hid every supplier after the first 50
   });
 
   const create = useMutation({

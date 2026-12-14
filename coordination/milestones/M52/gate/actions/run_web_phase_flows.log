@@ -1,0 +1,130 @@
+{"flow":"COM-1|desktop.en","status":"PASS","reason":""}
+{"flow":"PH-1|desktop.en","status":"PASS","reason":""}
+{"flow":"SM-1|desktop.en","status":"PASS","reason":""}
+{"flow":"SM-2|desktop.en","status":"PASS","reason":""}
+{"flow":"WA-1|desktop.en","status":"FAIL","reason":"text \"Connected as\" not shown (UI: NOT_CONFIGURED: No Google account is connected for Search Console (connect it first). | )"}
+{"flow":"WA-2|desktop.en","status":"FAIL","reason":"no backend response matching POST /api/v1/web-analytics/event-definitions after clicking \"Add event\" (UI text: )"}
+{"flow":"AI-1p|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-2|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-6|desktop.en","status":"PASS","reason":""}
+{"flow":"CMS-1|desktop.en","status":"PASS","reason":""}
+{"flow":"CMS-2|desktop.en","status":"PASS","reason":""}
+{"flow":"BL-1|desktop.en","status":"PASS","reason":""}
+{"flow":"MF-2|desktop.en","status":"FAIL","reason":"last response lacks \"status\":\"COMPLETED\": {\"id\":\"da663d77-89d9-490a-ab93-3fc2ed834268\",\"run_no\":\"MRP-20261206-FFBDED\",\"run_date\":\"2026-12-06"}
+{"flow":"WH-2|desktop.en","status":"FAIL","reason":"locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=option], [role=listbox] *, ul li button, ul li, div.ov"}
+{"flow":"PR-1|desktop.en","status":"PASS","reason":""}
+{"flow":"COM-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"PH-1|desktop.tr","status":"FAIL","reason":"control \"Call +25470095721\" not found or disabled (Saved. | 0 | )"}
+{"flow":"SM-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"SM-2|desktop.tr","status":"PASS","reason":""}
+{"flow":"WA-1|desktop.tr","status":"FAIL","reason":"text \"Connected as\" not shown (UI: NOT_CONFIGURED: No Google account is connected for Search Console (connect it first). | )"}
+{"flow":"COM-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"PH-1|desktop.sw","status":"FAIL","reason":"control \"Call +25470095771\" not found or disabled (Saved. | 0 | )"}
+{"flow":"SM-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"SM-2|desktop.sw","status":"PASS","reason":""}
+{"flow":"WA-2|desktop.tr","status":"FAIL","reason":"no backend response matching POST /api/v1/web-analytics/event-definitions after clicking \"Add event\" (UI text: )"}
+{"flow":"AI-1p|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-2|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-6|desktop.tr","status":"PASS","reason":""}
+{"flow":"CMS-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"CMS-2|desktop.tr","status":"PASS","reason":""}
+{"flow":"BL-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"MF-2|desktop.tr","status":"FAIL","reason":"last response lacks \"status\":\"COMPLETED\": {\"id\":\"f5e32de1-7b60-4461-8564-6a7a9a37975d\",\"run_no\":\"MRP-20261206-80C313\",\"run_date\":\"2026-12-06"}
+{"flow":"WA-1|desktop.sw","status":"FAIL","reason":"text \"Connected as\" not shown (UI: NOT_CONFIGURED: No Google account is connected for Search Console (connect it first). | )"}
+{"flow":"WH-2|desktop.tr","status":"FAIL","reason":"locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=option], [role=listbox] *, ul li button, ul li, div.ov"}
+{"flow":"PR-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"WA-2|desktop.sw","status":"FAIL","reason":"no backend response matching POST /api/v1/web-analytics/event-definitions after clicking \"Add event\" (UI text: )"}
+{"flow":"COM-1|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-1p|desktop.sw","status":"PASS","reason":""}
+{"flow":"PH-1|mobile.en","status":"PASS","reason":""}
+{"flow":"SM-1|mobile.en","status":"PASS","reason":""}
+{"flow":"SM-2|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-2|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-6|desktop.sw","status":"PASS","reason":""}
+{"flow":"CMS-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"CMS-2|desktop.sw","status":"PASS","reason":""}
+{"flow":"BL-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"MF-2|desktop.sw","status":"FAIL","reason":"last response lacks \"status\":\"COMPLETED\": {\"id\":\"82b69228-6aab-4285-9e50-871cc0a18277\",\"run_no\":\"MRP-20261206-D62703\",\"run_date\":\"2026-12-06"}
+{"flow":"WA-1|mobile.en","status":"FAIL","reason":"text \"Connected as\" not shown (UI: NOT_CONFIGURED: No Google account is connected for Search Console (connect it first). | )"}
+{"flow":"WH-2|desktop.sw","status":"FAIL","reason":"locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=option], [role=listbox] *, ul li button, ul li, div.ov"}
+{"flow":"PR-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"COM-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"WA-2|mobile.en","status":"FAIL","reason":"no backend response matching POST /api/v1/web-analytics/event-definitions after clicking \"Add event\" (UI text: )"}
+{"flow":"PH-1|mobile.sw","status":"FAIL","reason":"control \"Call +25470076881\" not found or disabled (Saved. | 0 | )"}
+{"flow":"AI-1p|mobile.en","status":"PASS","reason":""}
+{"flow":"SM-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"SM-2|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-2|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-6|mobile.en","status":"PASS","reason":""}
+{"flow":"CMS-1|mobile.en","status":"PASS","reason":""}
+{"flow":"CMS-2|mobile.en","status":"PASS","reason":""}
+{"flow":"BL-1|mobile.en","status":"PASS","reason":""}
+{"flow":"MF-2|mobile.en","status":"FAIL","reason":"last response lacks \"status\":\"COMPLETED\": {\"id\":\"0d864df9-e802-48d3-be5b-0251acde0f8f\",\"run_no\":\"MRP-20261206-540D8B\",\"run_date\":\"2026-12-06"}
+{"flow":"WA-1|mobile.sw","status":"FAIL","reason":"text \"Connected as\" not shown (UI: NOT_CONFIGURED: No Google account is connected for Search Console (connect it first). | )"}
+{"flow":"WH-2|mobile.en","status":"FAIL","reason":"locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=option], [role=listbox] *, ul li button, ul li, div.ov"}
+{"flow":"PR-1|mobile.en","status":"PASS","reason":""}
+{"flow":"COM-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"WA-2|mobile.sw","status":"FAIL","reason":"no backend response matching POST /api/v1/web-analytics/event-definitions after clicking \"Add event\" (UI text: )"}
+{"flow":"PH-1|mobile.tr","status":"FAIL","reason":"control \"Call +25470093711\" not found or disabled (Saved. | 0 | )"}
+{"flow":"AI-1p|mobile.sw","status":"PASS","reason":""}
+{"flow":"SM-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"SM-2|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-2|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-6|mobile.sw","status":"PASS","reason":""}
+{"flow":"CMS-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"CMS-2|mobile.sw","status":"PASS","reason":""}
+{"flow":"BL-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"MF-2|mobile.sw","status":"FAIL","reason":"last response lacks \"status\":\"COMPLETED\": {\"id\":\"230f8cb1-1aff-449b-a221-e5996b8afba3\",\"run_no\":\"MRP-20261206-40FCB1\",\"run_date\":\"2026-12-06"}
+{"flow":"WA-1|mobile.tr","status":"FAIL","reason":"text \"Connected as\" not shown (UI: NOT_CONFIGURED: No Google account is connected for Search Console (connect it first). | )"}
+{"flow":"WH-2|mobile.sw","status":"FAIL","reason":"locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=option], [role=listbox] *, ul li button, ul li, div.ov"}
+{"flow":"PR-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.sw","status":"PASS","reason":""}
+{"flow":"WA-2|mobile.tr","status":"FAIL","reason":"no backend response matching POST /api/v1/web-analytics/event-definitions after clicking \"Add event\" (UI text: )"}
+{"flow":"AI-5|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-1p|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-2|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-6|mobile.tr","status":"PASS","reason":""}
+{"flow":"CMS-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.sw","status":"PASS","reason":""}
+{"flow":"CMS-2|mobile.tr","status":"PASS","reason":""}
+{"flow":"BL-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.tr","status":"PASS","reason":""}
+{"flow":"MF-2|mobile.tr","status":"FAIL","reason":"last response lacks \"status\":\"COMPLETED\": {\"id\":\"be54d303-c3c3-4d56-8262-e77a8b9d500e\",\"run_no\":\"MRP-20261206-99E04D\",\"run_date\":\"2026-12-06"}
+{"flow":"DE-1|desktop.en","status":"FAIL","reason":"text \"is verified\" not shown (UI: Applied. | Delete | Delete | Delete | Delete | Delete | Delete | Delete | Delete | Delete | Delete | Delet"}
+{"flow":"WH-2|mobile.tr","status":"FAIL","reason":"locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=option], [role=listbox] *, ul li button, ul li, div.ov"}
+{"flow":"PR-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"DE-1|desktop.sw","status":"FAIL","reason":"text \"is verified\" not shown (UI: Imetumika. | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Fu"}
+{"flow":"DE-1|desktop.tr","status":"FAIL","reason":"text \"is verified\" not shown (UI: Uygulandı. | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil"}
+{"flow":"DE-1|mobile.en","status":"FAIL","reason":"text \"is verified\" not shown (UI: Applied. | Delete | Delete | Delete | Delete | Delete | Delete | Delete | Delete | Delete | Delete | Delet"}
+{"flow":"DE-1|mobile.sw","status":"FAIL","reason":"text \"is verified\" not shown (UI: Imetumika. | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Futa | Fu"}
+{"flow":"DE-1|mobile.tr","status":"FAIL","reason":"text \"is verified\" not shown (UI: Uygulandı. | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil | Sil"}
+TOTAL {"PASS":806,"FAIL":34,"BLOCKED":6}
+
+# FINAL per-flow state in the result files after the reruns (DE-1, MF-2, WA-2, PH-1, COM-1 rerun separately after driver fixes):
+SM-1 {'PASS': 6}
+SM-2 {'PASS': 6}
+COM-1 {'PASS': 6}
+WA-1 {'FAIL': 6}
+    desktop.en FAIL text "Connected as" not shown (UI: NOT_CONFIGURED: No Google account is connected for Search Console (connect it first). | )
+WA-2 {'PASS': 6}
+AI-1p {'PASS': 6}
+AI-2 {'PASS': 6}
+AI-5 {'PASS': 6}
+DE-1 {'PASS': 6}
+CMS-1 {'PASS': 6}
+CMS-2 {'PASS': 6}
+BL-1 {'PASS': 6}
+PH-1 {'PASS': 6}
+AI-6 {'PASS': 6}
+MF-2 {'FAIL': 6}
+    desktop.en FAIL GET /api/v1/mrp/suggestions?run_id=c2317a07-42fa-4794-be79-632301950f69 body lacks ""run_id":"c2317a07-42fa-4794-be79-632301950f69""
+    desktop.sw FAIL GET /api/v1/mrp/suggestions?run_id=0409e937-0cf3-493c-834a-1dd4ebfd915c body lacks ""run_id":"0409e937-0cf3-493c-834a-1dd4ebfd915c""
+    desktop.tr FAIL GET /api/v1/mrp/suggestions?run_id=fa6a6633-8108-42b2-9abd-2a8956e268b9 body lacks ""run_id":"fa6a6633-8108-42b2-9abd-2a8956e268b9""
+    mobile.en FAIL GET /api/v1/mrp/suggestions?run_id=8b53a130-1004-4279-a201-3bafcb525748 body lacks ""run_id":"8b53a130-1004-4279-a201-3bafcb525748""
+    mobile.sw FAIL GET /api/v1/mrp/suggestions?run_id=f04a4bc8-2a0e-4679-85e4-806e4e2096a7 body lacks ""run_id":"f04a4bc8-2a0e-4679-85e4-806e4e2096a7""
+    mobile.tr FAIL GET /api/v1/mrp/suggestions?run_id=2d0b2677-9c61-4d2d-b657-6f6a4bf308df body lacks ""run_id":"2d0b2677-9c61-4d2d-b657-6f6a4bf308df""
+WH-2 {'FAIL': 6}
+    desktop.en FAIL locator.click: Timeout 20000ms exceeded. Call log: [2m  - waiting for locator('[role=option], [role=listbox] *, ul li button, ul li, div.overflow-y-auto > button').filter({ hasText: /\S/ }).first()[22m [2m    - locator resolved
+PR-1 {'PASS': 6}

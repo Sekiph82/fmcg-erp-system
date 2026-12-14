@@ -24,7 +24,7 @@ export function addVoFlows(flow, C = {}) {
     ["goto", "/dashboard/finance/posting-rules"], ["act", "Approve the rule set (", { expect: "POST /api/v1/finance/accounting/posting-rules/approve" }],
     ["apiAt", `GET ${CAT}`, RULE(0), "active"], ["apiAt", `GET ${CAT}`, "mandatory", "true"],
     ["fixtureKeep", ["co2", "m52_fixture_posting_rules.py", "proposed"]],   // the walk's company stays as the seed left it
-  ], { personas: ["owner", "ceo", "cfo", "finance_manager"] });
+  ], { personas: ["owner", "ceo", "cfo", "finance_manager"], lock: "posting-rules" });   // one shared rule set per company: one cell at a time
 
   // ------------------------------------------------------------ finance: exchange rates (CBK fetch against the /cbk simulator)
   flow("VO-FX", "fin", "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK", [

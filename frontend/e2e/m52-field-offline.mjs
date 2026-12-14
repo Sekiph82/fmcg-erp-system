@@ -37,7 +37,7 @@ try {
     permissions: ["geolocation"], geolocation: { latitude: -1.286389, longitude: 36.817223 }, serviceWorkers: "allow" });
   const page = await ctx.newPage();
   const posts = [];
-  page.on("response", (r) => { if (r.request().method() === "POST" && /\/api\/v1\/field\//.test(r.url())) posts.push({ url: r.url().replace(/^https?:\/\/[^/]+/, ""), status: r.status() }); });
+  page.on("response", (r) => { if (r.request().method() === "POST" && /\/api\/v1\/field\//.test(r.url()) && !/\/field\/timings/.test(r.url())) posts.push({ url: r.url().replace(/^https?:\/\/[^/]+/, ""), status: r.status() }); });   // screen timings (P-5) are their own upload, not queued work
 
   // 1. sign in with network, open the route (the app keeps the shell, the route, each stop's prices and invoices)
   await page.goto(`${BASE}/login`, { waitUntil: "load" }); await page.waitForTimeout(1500);

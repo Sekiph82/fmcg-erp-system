@@ -1,0 +1,25 @@
+{"flow":"DI-1|desktop.en","status":"PASS","reason":""}
+{"flow":"DI-2|desktop.en","status":"PASS","reason":""}
+{"flow":"DI-3|desktop.en","status":"PASS","reason":""}
+{"flow":"DI-4|desktop.en","status":"PASS","reason":""}
+{"flow":"DI-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"DI-2|desktop.sw","status":"PASS","reason":""}
+{"flow":"DI-3|desktop.sw","status":"PASS","reason":""}
+{"flow":"DI-4|desktop.sw","status":"PASS","reason":""}
+{"flow":"DI-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"DI-2|desktop.tr","status":"PASS","reason":""}
+{"flow":"DI-3|desktop.tr","status":"PASS","reason":""}
+{"flow":"DI-4|desktop.tr","status":"PASS","reason":""}
+{"flow":"DI-1|mobile.en","status":"PASS","reason":""}
+{"flow":"DI-2|mobile.en","status":"PASS","reason":""}
+{"flow":"DI-3|mobile.en","status":"PASS","reason":""}
+{"flow":"DI-4|mobile.en","status":"PASS","reason":""}
+{"flow":"DI-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"DI-2|mobile.sw","status":"PASS","reason":""}
+{"flow":"DI-3|mobile.sw","status":"PASS","reason":""}
+{"flow":"DI-4|mobile.sw","status":"PASS","reason":""}
+{"flow":"DI-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"DI-2|mobile.tr","status":"PASS","reason":""}
+{"flow":"DI-3|mobile.tr","status":"PASS","reason":""}
+{"flow":"DI-4|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":888,"BLOCKED":6}

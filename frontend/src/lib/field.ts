@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { apiFetch } from "@/lib/api";
 import { enqueue, flushQueue, readQueue, setQueueUser, type Queued, type QueuedKind } from "@/lib/field_outbox";
+import { recordTiming } from "@/lib/field_timing";
 
 export class FieldError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -65,7 +66,10 @@ export async function sendOrQueue<T>(kind: QueuedKind, path: string, body: Recor
   const offline = typeof navigator !== "undefined" && navigator.onLine === false;
   if (offline || readQueue().length) { enqueue(item); changed(); return { queued: true }; }
   try {
-    return { queued: false, result: await fpost<T>(path, b) };
+    const t0 = performance.now();
+    const result = await fpost<T>(path, b);
+    recordTiming(`send_${kind}`, t0);   // P-5: how long a send took on this phone's network
+    return { queued: false, result };
   } catch (e) {
     if (!retryable(e)) throw e;
     enqueue(item); changed();

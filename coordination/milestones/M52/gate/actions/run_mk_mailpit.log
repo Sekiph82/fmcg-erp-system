@@ -1,0 +1,16 @@
+{"flow":"MK-1s@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"MK-1s@cmo|desktop.sw","status":"FAIL","reason":"apiRequestContext.fetch: read ECONNRESET\nCall log:\n\u001b[2m  - → GET http://localhost:8262/api/v1/crm/email-campaigns/companies\u001b[22m\n\u001b[2m    - u"}
+{"flow":"MK-2@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"MK-1s@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"MK-1s@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"MK-1s@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"MK-1s@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|mobile.tr","status":"FAIL","reason":"no \"Request approval\" control in the row \"zyux0qp send\""}
+TOTAL {"PASS":832,"FAIL":20,"BLOCKED":6}
+# reruns after the run above (transient: ECONNRESET on the API call; a row not yet rendered):
+{"flow":"MK-1s@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|mobile.tr","status":"PASS","reason":""}
