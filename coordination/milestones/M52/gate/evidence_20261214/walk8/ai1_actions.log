@@ -1,0 +1,10 @@
+code: 301ee57169c857664bb4b08675e61f52be6cfbcd tree_dirty=false
+backend phase ads: skipping 2 flow(s) of another phase: AI-1p,AI-1p@data_manager
+{"flow":"AI-1|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-1|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1248}
+exit 0

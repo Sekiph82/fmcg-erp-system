@@ -21,3 +21,13 @@ Every gate cell is stamped `code_sha 8230a044…`, `tree_dirty false`.
 
 Gate after merge (`../../actions/*.json`, `../../a11y/*.json`): **actions 1242 PASS, a11y 1278 PASS, 0 FAIL**
 (plus the 10 social/ads/audience rows DELEGATED to `social-ads-matrix.mjs`, unchanged).
+
+## AI-1 cells restored (backend phase "ads"), code_sha 301ee571
+
+The gate had lost the six AI-1 cells (AI chat mock-provider notice) since 49156726: AI-1 runs only against a backend with no AI
+provider (`m52_walk_sims.py backend ads`), and a full web-phase run rewrote each persona run file without them. Harness fix 301ee571:
+a full run keeps the cells of flows of another backend phase. Then, backend in phase ads, `M52_BACKEND_PHASE=ads`:
+`ai1_actions.log` and `ai1_a11y.log` (AI-1, 6 cells each, PASS).
+
+Gate after merge: **actions 1248 PASS, a11y 1284 PASS, 0 FAIL** (1242 / 1278 cells at 8230a044, 6 / 6 at 301ee571; app code
+identical between the two, 301ee571 only changed `frontend/e2e/m52-actions.mjs`).

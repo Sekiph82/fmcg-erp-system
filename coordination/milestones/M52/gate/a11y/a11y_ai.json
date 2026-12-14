@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-14T16:32:46.467Z",
+ "updated": "2026-12-14T16:53:12.439Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -1102,6 +1102,25 @@
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
    "tree_dirty": false
   },
+  "AI-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
+   "tree_dirty": false
+  },
   "AI-1p|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -1216,6 +1235,25 @@
     "5. see text \"Subtotal + VAT = total\""
    ],
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "AI-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
    "tree_dirty": false
   },
   "AI-1p|desktop.tr": {
@@ -1334,6 +1372,25 @@
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
    "tree_dirty": false
   },
+  "AI-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
+   "tree_dirty": false
+  },
   "AI-1p|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -1448,6 +1505,25 @@
     "5. see text \"Subtotal + VAT = total\""
    ],
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "AI-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
    "tree_dirty": false
   },
   "AI-1p|mobile.sw": {
@@ -1566,6 +1642,25 @@
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
    "tree_dirty": false
   },
+  "AI-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
+   "tree_dirty": false
+  },
   "AI-1p|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1680,6 +1775,25 @@
     "5. see text \"Subtotal + VAT = total\""
    ],
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "AI-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
    "tree_dirty": false
   }
  }

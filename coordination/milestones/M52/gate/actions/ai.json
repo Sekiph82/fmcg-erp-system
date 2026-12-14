@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-14T16:36:20.693Z",
+ "updated": "2026-12-14T16:52:32.488Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -1842,6 +1842,33 @@
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
    "tree_dirty": false
   },
+  "AI-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 4725,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/desktop-en-before.jpg",
+    "after": "shots/AI-1/desktop-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
+   "tree_dirty": false
+  },
   "AI-1p|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -2030,6 +2057,33 @@
    },
    "notes": [],
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "AI-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 3507,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/desktop-sw-before.jpg",
+    "after": "shots/AI-1/desktop-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
    "tree_dirty": false
   },
   "AI-1p|desktop.tr": {
@@ -2222,6 +2276,33 @@
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
    "tree_dirty": false
   },
+  "AI-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 3551,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/desktop-tr-before.jpg",
+    "after": "shots/AI-1/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
+   "tree_dirty": false
+  },
   "AI-1p|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -2410,6 +2491,33 @@
    },
    "notes": [],
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "AI-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 3990,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/mobile-en-before.jpg",
+    "after": "shots/AI-1/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
    "tree_dirty": false
   },
   "AI-1p|mobile.sw": {
@@ -2602,6 +2710,33 @@
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
    "tree_dirty": false
   },
+  "AI-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 3537,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/mobile-sw-before.jpg",
+    "after": "shots/AI-1/mobile-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
+   "tree_dirty": false
+  },
   "AI-1p|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -2790,6 +2925,33 @@
    },
    "notes": [],
    "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "AI-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 3460,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/mobile-tr-before.jpg",
+    "after": "shots/AI-1/mobile-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
    "tree_dirty": false
   }
  }
