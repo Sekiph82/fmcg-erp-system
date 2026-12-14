@@ -886,6 +886,30 @@ kept running, `ram_used_pct_at_start` 92.1%.
 
 Not done: production-class server measurement (owner); 100-user budgets on two web workers.
 
+## Run 24 (2026-12-14, code_sha 4308b11e, tree_dirty false): repeat of run 23 for its recovery p99 question
+
+Same layout and procedure as run 23 (`run_24_procedure.sh`): web `uvicorn --workers 2`, `RUN_BACKGROUND_JOBS_IN_WEB=false`, separate
+`app.worker` settled 5 min, restricted role `m52perf_app`, heavy endpoints included, 45 s per phase. DB `m52_perf` migrated to
+20270105_0148. Walk stack stopped; `ram_used_pct_at_start` 92.6% (the owner's own containers kept running).
+
+| run | 25 users: classes inside budget | recovery: classes inside budget | 25-user / recovery errors | 100 users classes inside | errors 100 / 250 users |
+|---|---|---|---|---|---|
+| 23 | 8 of 8 | 5 of 8 (list, dashboard, write: p99 only, 10.9-11.4 s) | 0 / 0 | 3 of 8 | 1 / 6 |
+| 24 | 7 of 8 (list p99 1082 ms, budget 1000) | **7 of 8** (sync p50 660 / p95 2643 ms, budgets 600 / 2250) | 0 / 0 | 2 of 8 | 0 / 1 |
+
+- Run 23's question: the ~11 s recovery p99 values did not come back. Highest recovery p99 in run 24 is 3.3 s (sync); list, dashboard
+  and write p99 are 1.06 s, 1.97 s and 0.94 s, all inside budget. Backlog drained 3.4 s after stress (run 23: 3.3 s). This supports
+  the stress-queue-tail explanation for run 23; it is one repeat, not proof.
+- New misses are small and come from the mix: recovery drew 40 of 73 sync requests from the two reconcile endpoints
+  (`/data-sync/reconcile/stock` p50 1545 ms, `/reconcile/invoices` p50 859 ms) against 23 of 50 in nominal, so the class p50 moved
+  past 600 ms. Nominal list p99 1082 ms is 8% over 1000 ms. Runs 18-24 at 25 users: 8 of 8 in 4 of 7 runs, 7 of 8 in 3.
+- 100 users: 2 of 8 inside (dashboard, report), 0 errors in 2225; two web workers at 100% CPU (200% process CPU), as runs 16-23.
+- 250 users: 1 error in 1728 (0.06%), budget <= 5%.
+- Integrity after run 24: 29 of 29 checks (`integrity_after_run_24.json`).
+- Full tables: `run_24_head_shipped_web_plus_worker.md`.
+
+Not done: production-class server measurement (owner); 100-user budgets on two web workers.
+
 ## P-2 (2026-12-14, code_sha 6d61fde6, tree_dirty false): Kenya mixed profile on this laptop, 2 and 4 web workers — lower bound only
 
 Profile: `perf/profile_driver.py` (P-1 kit), the deployment target mix 300 field / 50 factory / 10 Turkey HQ with think time
