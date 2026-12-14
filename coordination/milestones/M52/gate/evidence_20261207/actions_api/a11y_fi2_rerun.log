@@ -16,14 +16,14 @@
 {"a11y":"FI-2a@cfo|mobile.tr","status":"PASS","axe":0,"contrast":0}
 {"a11y":"FI-2b@cfo|mobile.tr","status":"PASS","axe":0,"contrast":0}
 {"a11y":"FI-2c@cfo|mobile.tr","status":"PASS","axe":0,"contrast":0}
-Error: UNKNOWN: unknown error, open 'C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M52\gate\a11y\A11Y_SUMMARY.json'
+Error: UNKNOWN: unknown error, open '<home>\Desktop\fmcg-erp-system\coordination\milestones\M52\gate\a11y\A11Y_SUMMARY.json'
     at Object.writeFileSync (node:fs:2483:20)
-    at runMode (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/m52-actions.mjs:1513:8)
+    at runMode (file:///<home>/Desktop/fmcg-erp-system/frontend/e2e/m52-actions.mjs:1513:8)
     at runNextTicks (node:internal/process/task_queues:65:5)
     at process.processImmediate (node:internal/timers:502:9)
-    at async main (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1570:5) {
+    at async main (file:///<home>/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1570:5) {
   errno: -4094,
   code: 'UNKNOWN',
   syscall: 'open',
-  path: 'C:\\Users\\sekip\\Desktop\\fmcg-erp-system\\coordination\\milestones\\M52\\gate\\a11y\\A11Y_SUMMARY.json'
+  path: '<home>\\Desktop\\fmcg-erp-system\\coordination\\milestones\\M52\\gate\\a11y\\A11Y_SUMMARY.json'
 }

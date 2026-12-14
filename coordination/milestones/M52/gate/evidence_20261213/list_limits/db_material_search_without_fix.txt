@@ -1,4 +1,4 @@
 code: 5a4e5996d4536a55d6907d1a646934f30330bbed tree_dirty=True
 [1/1] FAIL             test_m52_material_search_db.py: 1 failed, 76 warnings in 12.23s
 TOTAL files=1 FAIL=1
-report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_172909.md
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_172909.md

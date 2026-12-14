@@ -4,7 +4,7 @@
  "clone_seconds": 3.8,
  "backup_seconds": 23.06,
  "backup_cli": {
-  "backup": "C:\\Users\\sekip\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\dr_work\\backup",
+  "backup": "<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\dr_work\\backup",
   "dump_bytes": 168888609,
   "tables": 1017,
   "seconds": 22.95

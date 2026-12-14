@@ -279,4 +279,4 @@
 [278/279] FAIL             test_m52_s01_t017_tenancy_db.py: 2 failed, 43 passed, 129 warnings in 269.21s (0:04:29)
 [279/279] PASS             test_waste_recipe_standard_loss_db.py: 1 passed in 1.34s
 TOTAL files=279 FAIL=1 PASS=278
-report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261127_213824.md
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261127_213824.md

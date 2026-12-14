@@ -6,7 +6,7 @@ set -u
 export MSYS_NO_PATHCONV=1
 SP=${GATE_WORK_DIR:-$HOME/.m52_gate}
 export PATH="$SP/gatevenv/Scripts:$PATH"
-ROOT=/c/Users/sekip/Desktop/fmcg-erp-system
+ROOT=$HOME/Desktop/fmcg-erp-system
 cd "$ROOT"; SHA=$(git rev-parse --short HEAD)
 EV=$ROOT/coordination/milestones/M52/gate/rerun_$SHA; mkdir -p "$EV"
 exec > "$EV/06_t047_gate.log" 2>&1

@@ -4,4 +4,4 @@
 [4/5] PASS             test_r24_mpesa_analytics_failed_db.py: 1 passed, 1 warning in 4.75s
 [5/5] PASS             test_r24_quote_search_db.py: 1 passed, 1 warning in 4.96s
 TOTAL files=5 PASS=5
-report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261212_131749.md
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261212_131749.md

@@ -77,31 +77,31 @@ SHA `4714ec495a2c37e27f999ac1e5ac8b4616b271f9`, template `m52_tmpl`, container `
 | test_m25_s01_t004_receipt_closure_db.py | M25_S01_T004_DISPOSABLE_TEST_DATABASE | fmcg_m25_s01_t004_0a7001ef94328ff58753 | PASS | 1 passed, 76 warnings in 15.87s |
 | test_m25_s02_t002_volume_migration_db.py | M25_S02_T002_DISPOSABLE_TEST_DATABASE | fmcg_m25_s02_t002_ab754a87cf98948cb300 | PASS | 1 passed in 0.87s |
 | test_m25_s02_t003_landed_cost_actuals.py | M25_S02_T003_DISPOSABLE_TEST_DATABASE | fmcg_m25_s02_t003_b3ceedcbb7161647db79 | ERROR | prep downgrade 20261029_0038 failed: ^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\alembic\env.py", line 232, in do_run_migrations
+  File "<home>\Desktop\fmcg-erp-system\backend\alembic\env.py", line 232, in do_run_migrations
     context.run_migrations()
   File "<string>", line 8, in run_migrations
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\environment.py", line 946, in run_migrations
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\environment.py", line 946, in run_migrations
     self.get_context().run_migrations(**kw)
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\migration.py", line 623, in run_migrations
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\migration.py", line 623, in run_migrations
     step.migration_fn(**kw)
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\alembic\versions\20261202_0089_m52_tenancy_fixes.py", line 134, in downgrade
+  File "<home>\Desktop\fmcg-erp-system\backend\alembic\versions\20261202_0089_m52_tenancy_fixes.py", line 134, in downgrade
     T.downgrade_preflight(bind)   # a downgrade through 0088 must not start (and half-finish) when 0088 would refuse
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\tenancy.py", line 322, in downgrade_preflight
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\tenancy.py", line 322, in downgrade_preflight
     raise RuntimeError("Cannot downgrade 20261202_0088: these business keys exist more than once across companies, so the original "
 RuntimeError: Cannot downgrade 20261202_0088: these business keys exist more than once across companies, so the original global uniqueness cannot be restored. Merge or rename the duplicates (or keep the per-company keys by not downgrading) and run again. Nothing was changed. Keys: mpesa_reversals.mpesa_reversals_mpesa_transaction_id_key, mpesa_reversals.mpesa_reversals_originator_conversation_id_key, sms_opt_outs.ix_sms_opt_outs_phone |
 | test_m25_s02_t004_currency_rates.py | M25_S02_T004_DISPOSABLE_TEST_DATABASE | fmcg_m25_s02_t004_a6a9dea8ecc9d941059a | ERROR | prep downgrade 20261029_0038 failed: ^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\alembic\env.py", line 232, in do_run_migrations
+  File "<home>\Desktop\fmcg-erp-system\backend\alembic\env.py", line 232, in do_run_migrations
     context.run_migrations()
   File "<string>", line 8, in run_migrations
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\environment.py", line 946, in run_migrations
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\environment.py", line 946, in run_migrations
     self.get_context().run_migrations(**kw)
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\migration.py", line 623, in run_migrations
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\migration.py", line 623, in run_migrations
     step.migration_fn(**kw)
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\alembic\versions\20261202_0089_m52_tenancy_fixes.py", line 134, in downgrade
+  File "<home>\Desktop\fmcg-erp-system\backend\alembic\versions\20261202_0089_m52_tenancy_fixes.py", line 134, in downgrade
     T.downgrade_preflight(bind)   # a downgrade through 0088 must not start (and half-finish) when 0088 would refuse
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\tenancy.py", line 322, in downgrade_preflight
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\tenancy.py", line 322, in downgrade_preflight
     raise RuntimeError("Cannot downgrade 20261202_0088: these business keys exist more than once across companies, so the original "
 RuntimeError: Cannot downgrade 20261202_0088: these business keys exist more than once across companies, so the original global uniqueness cannot be restored. Merge or rename the duplicates (or keep the per-company keys by not downgrading) and run again. Nothing was changed. Keys: mpesa_reversals.mpesa_reversals_mpesa_transaction_id_key, mpesa_reversals.mpesa_reversals_originator_conversation_id_key, sms_opt_outs.ix_sms_opt_outs_phone |
 | test_m25_s03_t001_inventory_valuation.py | M25_S03_T001_DISPOSABLE_TEST_DATABASE | fmcg_m25_s03_t001_7b17c8c9712281eb76f1bd7a | PASS | 16 passed in 8.64s |
@@ -123,17 +123,17 @@ RuntimeError: Cannot downgrade 20261202_0088: these business keys exist more tha
 | test_m31_s01_t003_scope_rate_policy.py | M31_S01_T003_DISPOSABLE_TEST_DATABASE | fmcg_m31_s01_t003_ebc16ce7d11416c7671c4d70 | PASS | 2 passed, 82 warnings in 64.46s (0:01:04) |
 | test_m31_s01_t004_partner_audit_usage.py | M31_S01_T004_DISPOSABLE_TEST_DATABASE | fmcg_m31_s01_t004_baab01fb8919633cda095ad5 | PASS | 2 passed, 79 warnings in 58.46s |
 | test_m31_s02_t002_event_schema_governance_db.py | M31_S02_T002_DISPOSABLE_TEST_DATABASE | fmcg_m31_s02_t002_bfe6bec06176ea749bdfade3 | ERROR | prep downgrade 20261029_0043 failed: ^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\alembic\env.py", line 232, in do_run_migrations
+  File "<home>\Desktop\fmcg-erp-system\backend\alembic\env.py", line 232, in do_run_migrations
     context.run_migrations()
   File "<string>", line 8, in run_migrations
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\environment.py", line 946, in run_migrations
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\environment.py", line 946, in run_migrations
     self.get_context().run_migrations(**kw)
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\migration.py", line 623, in run_migrations
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\runtime\migration.py", line 623, in run_migrations
     step.migration_fn(**kw)
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\alembic\versions\20261202_0089_m52_tenancy_fixes.py", line 134, in downgrade
+  File "<home>\Desktop\fmcg-erp-system\backend\alembic\versions\20261202_0089_m52_tenancy_fixes.py", line 134, in downgrade
     T.downgrade_preflight(bind)   # a downgrade through 0088 must not start (and half-finish) when 0088 would refuse
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\tenancy.py", line 322, in downgrade_preflight
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\tenancy.py", line 322, in downgrade_preflight
     raise RuntimeError("Cannot downgrade 20261202_0088: these business keys exist more than once across companies, so the original "
 RuntimeError: Cannot downgrade 20261202_0088: these business keys exist more than once across companies, so the original global uniqueness cannot be restored. Merge or rename the duplicates (or keep the per-company keys by not downgrading) and run again. Nothing was changed. Keys: mpesa_reversals.mpesa_reversals_mpesa_transaction_id_key, mpesa_reversals.mpesa_reversals_originator_conversation_id_key, sms_opt_outs.ix_sms_opt_outs_phone |
 | test_m31_s02_t003_event_idempotency_db.py | M31_S02_T003_DISPOSABLE_TEST_DATABASE | fmcg_m31_s02_t003_84c94d0002759411f52f704e | PASS | 3 passed, 75 warnings in 33.07s |

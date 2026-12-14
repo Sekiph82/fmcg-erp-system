@@ -45,33 +45,33 @@
 {"a11y":"VO-SUBQ@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-MP@owner|desktop.en","status":"FAIL","axe":1,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-SUBP@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
@@ -81,33 +81,33 @@ ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-PRC@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-MP@owner|desktop.sw","status":"FAIL","axe":1,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-PRA@owner|desktop.en","status":"FAIL","axe":1,"contrast":0}
@@ -180,66 +180,66 @@ ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-SUBP@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-MP@owner|desktop.tr","status":"FAIL","axe":1,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-BS@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-SUBQ@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-MP@owner|mobile.en","status":"FAIL","axe":1,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-IL@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
@@ -313,66 +313,66 @@ ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-SUBP@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-MP@owner|mobile.sw","status":"FAIL","axe":1,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-BS@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-SUBQ@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-MP@owner|mobile.tr","status":"FAIL","axe":1,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-IL@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
@@ -410,66 +410,66 @@ ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-IN@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-SA@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-SC@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-BS@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-SA@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-IL@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
@@ -507,64 +507,64 @@ ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-SC@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-SA@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-SA@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-BS@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
@@ -601,66 +601,66 @@ ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-IN@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-SA@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-SC@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-BS@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
 {"a11y":"VO-SA@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
 Traceback (most recent call last):
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
     asyncio.run(main(sys.argv[1]))
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
     return runner.run(main)
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
     return self._loop.run_until_complete(task)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+  File "<home>\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
     from app.db.session import AsyncSessionLocal
-  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+  File "<home>\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
     engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
     sync_engine = _create_engine(url, **kw)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
     return fn(*args, **kwargs)  # type: ignore[no-any-return]
            ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
     dbapi = dbapi_meth(**dbapi_args)
             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
     import psycopg
 ModuleNotFoundError: No module named 'psycopg'
 {"a11y":"VO-IL@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}

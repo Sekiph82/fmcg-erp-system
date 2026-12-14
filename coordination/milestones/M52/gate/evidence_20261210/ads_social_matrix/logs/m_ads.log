@@ -452,7 +452,7 @@ LinkedIn · BRAND_AWARENESS · 20 USD/gü
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52g2ofpmtr POVU linkedin' }).first().getByRole('button', { name: 'Onayla', exact: true }).first()[22m
 
-    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-m
+    at User.click (<home>\Desktop\fmcg-erp-system\frontend\e2e\social-ads-m
   FAIL    ads.linkedin.campaign.create_paused_draft.marketer mobile.tr - driver exception: locator.evaluate: Timeout 25000ms exceeded.
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52g2ofpmt

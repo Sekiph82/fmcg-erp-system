@@ -96,7 +96,7 @@ TikTok: System error (code 5
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjden POVU tiktok' }).first().getByRole('button', { name: 'Approve', exact: true }).first()[22m
 
-    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-ma
+    at User.click (<home>\Desktop\fmcg-erp-system\frontend\e2e\social-ads-ma
   FAIL    ads.tiktok.campaign.create_paused_draft.marketer desktop.en - driver exception: locator.evaluate: Timeout 25000ms exceeded.
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjde
@@ -198,7 +198,7 @@ TikTok: System error (c
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjdtr POVU tiktok' }).first().getByRole('button', { name: 'Onayla', exact: true }).first()[22m
 
-    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-mat
+    at User.click (<home>\Desktop\fmcg-erp-system\frontend\e2e\social-ads-mat
   FAIL    ads.tiktok.campaign.create_paused_draft.marketer desktop.tr - driver exception: locator.evaluate: Timeout 25000ms exceeded.
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjdt
@@ -300,7 +300,7 @@ TikTok: System error (c
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjdsw POVU tiktok' }).first().getByRole('button', { name: 'Idhinisha', exact: true }).first()[22m
 
-    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-
+    at User.click (<home>\Desktop\fmcg-erp-system\frontend\e2e\social-ads-
   FAIL    ads.tiktok.campaign.create_paused_draft.marketer desktop.sw - driver exception: locator.evaluate: Timeout 25000ms exceeded.
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjds
@@ -402,7 +402,7 @@ TikTok: System error (code 5
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjmen POVU tiktok' }).first().getByRole('button', { name: 'Approve', exact: true }).first()[22m
 
-    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-ma
+    at User.click (<home>\Desktop\fmcg-erp-system\frontend\e2e\social-ads-ma
   FAIL    ads.tiktok.campaign.create_paused_draft.marketer mobile.en - driver exception: locator.evaluate: Timeout 25000ms exceeded.
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjme
@@ -504,7 +504,7 @@ TikTok: System error (c
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjmtr POVU tiktok' }).first().getByRole('button', { name: 'Onayla', exact: true }).first()[22m
 
-    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-mat
+    at User.click (<home>\Desktop\fmcg-erp-system\frontend\e2e\social-ads-mat
   FAIL    ads.tiktok.campaign.create_paused_draft.marketer mobile.tr - driver exception: locator.evaluate: Timeout 25000ms exceeded.
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjmt
@@ -606,7 +606,7 @@ TikTok: System error (c
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjmsw POVU tiktok' }).first().getByRole('button', { name: 'Idhinisha', exact: true }).first()[22m
 
-    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-
+    at User.click (<home>\Desktop\fmcg-erp-system\frontend\e2e\social-ads-
   FAIL    ads.tiktok.campaign.create_paused_draft.marketer mobile.sw - driver exception: locator.evaluate: Timeout 25000ms exceeded.
 Call log:
 [2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjms

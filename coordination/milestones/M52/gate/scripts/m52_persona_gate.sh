@@ -6,7 +6,7 @@ set -u
 export MSYS_NO_PATHCONV=1
 SP=${GATE_WORK_DIR:-$HOME/.m52_gate}
 export PATH="$SP/gatevenv/Scripts:$PATH"
-ROOT=/c/Users/sekip/Desktop/fmcg-erp-system
+ROOT=$HOME/Desktop/fmcg-erp-system
 LOG=$ROOT/coordination/milestones/M52/gate/06_persona_run.log
 exec > "$LOG" 2>&1
 cd "$ROOT"; echo "candidate $(git rev-parse --short HEAD) $(date -Iseconds)"

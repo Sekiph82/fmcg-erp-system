@@ -55,16 +55,16 @@
 {"pid":"S.sales_manager","locale":"en","vpName":"mobile","ran":3,"BLOCKED":3}
 {"pid":"S.finance_manager","locale":"tr","vpName":"mobile","ran":3,"BLOCKED":3}
 {"pid":"S.sales_manager","locale":"sw","vpName":"desktop","ran":3,"BLOCKED":3}
-Error: UNKNOWN: unknown error, open 'C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M52\personas\results\_actions_seen.json'
+Error: UNKNOWN: unknown error, open '<home>\Desktop\fmcg-erp-system\coordination\milestones\M52\personas\results\_actions_seen.json'
     at Object.writeFileSync (node:fs:2483:20)
-    at Object.write (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:489:64)
-    at flushShared (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:494:68)
-    at runJob (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1100:28)
-    at async worker (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1371:17)
+    at Object.write (file:///<home>/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:489:64)
+    at flushShared (file:///<home>/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:494:68)
+    at runJob (file:///<home>/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1100:28)
+    at async worker (file:///<home>/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1371:17)
     at async Promise.all (index 1)
-    at async main (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1375:3) {
+    at async main (file:///<home>/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1375:3) {
   errno: -4094,
   code: 'UNKNOWN',
   syscall: 'open',
-  path: 'C:\\Users\\sekip\\Desktop\\fmcg-erp-system\\coordination\\milestones\\M52\\personas\\results\\_actions_seen.json'
+  path: '<home>\\Desktop\\fmcg-erp-system\\coordination\\milestones\\M52\\personas\\results\\_actions_seen.json'
 }

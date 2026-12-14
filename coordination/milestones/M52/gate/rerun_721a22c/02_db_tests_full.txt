@@ -305,4 +305,4 @@
 [305/306] PASS             test_m52_user_directory.py: 1 passed, 1 warning in 5.48s
 [306/306] PASS             test_waste_recipe_standard_loss_db.py: 1 passed in 0.86s
 TOTAL files=306 PASS=306
-report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261129_220808.md
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261129_220808.md

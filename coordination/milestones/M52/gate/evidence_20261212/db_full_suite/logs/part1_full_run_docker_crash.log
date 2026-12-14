@@ -364,4 +364,4 @@
 [364/365] ERROR            test_r24_order_stock_integrity_db.py: create m48r_51a0e080359c8059b8c1: 
 [365/365] ERROR            test_waste_recipe_standard_loss_db.py: create fmcg_m21_s02_t003_a442aed6ac40c344850a502e: 
 TOTAL files=365 ERROR=218 FAIL=2 PASS=145
-report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261212_033412.md
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261212_033412.md

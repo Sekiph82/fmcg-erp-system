@@ -1,5 +1,5 @@
 ▲ Next.js 16.4.6 (Turbopack)
-⚠ Warning: Next.js ignored package-lock.json in C:\Users\sekip because it is outside the current Git repository (C:\Users\sekip\Desktop\fmcg-erp-system).
+⚠ Warning: Next.js ignored package-lock.json in <home> because it is outside the current Git repository (<home>\Desktop\fmcg-erp-system).
  To use this directory, set `turbopack.root` in your Next.js config.
 
 ⚠ React 18 support is deprecated in Next.js 16 and will be removed in Next.js 17. Please upgrade to React 19. Learn more: https://nextjs.org/docs/messages/react-version

@@ -4,8 +4,8 @@
 # 45 s/phase, worker settled 5 min first). Run from anywhere; ~15 min total. Needs a clean backend/app tree (load_driver stamps tree_dirty).
 # Run it with run_in_background (the 300 s sleep). Nothing else heavy should be running on the host (stop walk/persona stacks; RAM was 96-98% in runs 21-22).
 set -euo pipefail
-SP=/c/Users/sekip/AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad
-REPO=/c/Users/sekip/Desktop/fmcg-erp-system
+SP=$HOME/AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad
+REPO=$HOME/Desktop/fmcg-erp-system
 PERF=$REPO/coordination/milestones/M52/perf
 VENV_PY=$SP/gatevenv/Scripts/python     # backend deps (uvicorn, alembic, app.*)
 SYS_PY=python                           # SYSTEM python: has psutil + httpx; load_driver.py/report.py/integrity_check.py(asyncpg) use this

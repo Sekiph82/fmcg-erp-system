@@ -15,6 +15,6 @@ code: 0c440ccddf2f0174cff935396353730a866393a1 tree_dirty=True
 [14/15] PASS             test_m54_connect_van_map_db.py: 1 passed, 77 warnings in 19.99s
 [15/15] PASS             test_m56_crates_db.py: 4 passed, 87 warnings in 31.05s
 TOTAL files=15 PASS=15
-report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_110218.md
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_110218.md
 
 [exited with code 0]

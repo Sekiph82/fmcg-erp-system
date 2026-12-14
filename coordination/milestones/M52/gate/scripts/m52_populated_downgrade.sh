@@ -6,7 +6,7 @@ set -u
 export MSYS_NO_PATHCONV=1
 SP=${GATE_WORK_DIR:-$HOME/.m52_gate}
 export PATH="$SP/gatevenv/Scripts:$PATH"
-ROOT=/c/Users/sekip/Desktop/fmcg-erp-system
+ROOT=$HOME/Desktop/fmcg-erp-system
 EV=$ROOT/coordination/milestones/M52/gate
 PG=${GATE_PG:-m49-gate-pg}
 PREV=20261201_0081

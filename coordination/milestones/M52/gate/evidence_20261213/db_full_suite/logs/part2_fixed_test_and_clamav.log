@@ -2,5 +2,5 @@
 [1/2] PASS             test_m38_clamav_scan_db.py: 2 passed, 78 warnings in 16.68s
 [2/2] PASS             test_m45_s01_t007_service_agent.py: 2 passed, 2 warnings in 5.19s
 TOTAL files=2 PASS=2
-report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_072512.md
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_072512.md
 exit 0

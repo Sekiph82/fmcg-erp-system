@@ -366,5 +366,5 @@
 [365/366] PASS             test_r24_quote_search_db.py: 1 passed, 1 warning in 5.20s
 [366/366] PASS             test_waste_recipe_standard_loss_db.py: 1 passed in 0.87s
 TOTAL files=366 FAIL=1 PASS=365
-report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_072355.md
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_072355.md
 exit 1
