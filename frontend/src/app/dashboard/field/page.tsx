@@ -158,7 +158,7 @@ function RouteTab({ say, fail }: Say) {
         <div key={s.customer_id} className={box}>
           <button className="w-full text-left flex justify-between gap-2" aria-expanded={open === s.customer_id} onClick={() => setOpen(open === s.customer_id ? null : s.customer_id)}>
             <span className="min-w-0"><span className="font-medium block truncate">{s.sequence}. {s.name}</span><span className="text-xs text-gray-500 block truncate">{s.route}{s.address ? ` · ${s.address}` : ""}</span></span>
-            <span className="text-right text-xs shrink-0">{s.visit ? <span className="text-emerald-700">✓ {s.visit.outcome.replace(/_/g, " ").toLowerCase()}</span>
+            <span className="text-right text-xs shrink-0">{s.visit ? <span className="text-emerald-700">✓ {OUTCOMES.find(([v]) => v === s.visit?.outcome)?.[1] ?? s.visit.outcome.replace(/_/g, " ").toLowerCase()}</span>
                 : pending.has(s.customer_id) ? <span className="text-emerald-700">✓ {tx("saved on phone")}</span> : <span className="text-amber-700">{tx("to visit")}</span>}
               {s.open_balance > 0 && <span className="block text-red-700">{tx("owes")} {kes(s.open_balance, s.currency)}</span>}</span>
           </button>

@@ -18,7 +18,7 @@ export default function LoginPage() {
   const { t, err } = useI18n();
   // backend refusal texts (txApi) follow the locale only once tx is live, as in the portal and staff shell
   const [, setTxReady] = useState(false);
-  useEffect(() => { enableTx(); setTxReady(true); }, []);
+  useEffect(() => { void enableTx().then(() => setTxReady(true)); }, []);   // the language file arrives first, then the shell re-renders translated
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<LoginError | null>(null);

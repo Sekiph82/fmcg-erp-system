@@ -1,0 +1,487 @@
+{
+ "base": "http://localhost:3252",
+ "locale": "sw",
+ "guide_ms": {
+  "4g": 3000,
+  "3g": 8000,
+  "2g": 20000
+ },
+ "step_limit_ms": 90000,
+ "profiles": [
+  {
+   "profile": "4g",
+   "label": "4G (Slow 4G preset: 9 Mbit/s down, 170 ms RTT)",
+   "ok": true,
+   "posts": [
+    {
+     "url": "/api/v1/field/visits",
+     "status": 201
+    },
+    {
+     "url": "/api/v1/field/orders",
+     "status": 201
+    }
+   ],
+   "rows": [
+    {
+     "profile": "4g",
+     "locale": "sw",
+     "step": "sign-in page",
+     "cache": "cold",
+     "ms": 2276,
+     "requests": 21,
+     "kb": 696.6,
+     "api_requests": 3,
+     "api_kb": 2.9,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false,
+     "usable_ms": 947
+    },
+    {
+     "profile": "4g",
+     "locale": "sw",
+     "step": "sign in to dashboard",
+     "cache": "cold",
+     "ms": 726,
+     "requests": 6,
+     "kb": 5,
+     "api_requests": 2,
+     "api_kb": 2.5,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "4g",
+     "locale": "sw",
+     "step": "route (field page)",
+     "cache": "cold",
+     "ms": 1294,
+     "requests": 48,
+     "kb": 24.8,
+     "api_requests": 18,
+     "api_kb": 13.9,
+     "from_cache": 3,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "4g",
+     "locale": "sw",
+     "step": "open stop + check-in tab",
+     "cache": "cold",
+     "ms": 73,
+     "requests": 1,
+     "kb": 0,
+     "api_requests": 0,
+     "api_kb": 0,
+     "from_cache": 1,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "4g",
+     "locale": "sw",
+     "step": "save visit",
+     "cache": "cold",
+     "ms": 361,
+     "requests": 3,
+     "kb": 0.8,
+     "api_requests": 2,
+     "api_kb": 0.8,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "4g",
+     "locale": "sw",
+     "step": "order tab with price list",
+     "cache": "cold",
+     "ms": 873,
+     "requests": 1,
+     "kb": 2.1,
+     "api_requests": 2,
+     "api_kb": 2.1,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "4g",
+     "locale": "sw",
+     "step": "send order",
+     "cache": "cold",
+     "ms": 368,
+     "requests": 3,
+     "kb": 0.9,
+     "api_requests": 2,
+     "api_kb": 0.9,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "4g",
+     "locale": "sw",
+     "step": "collection tab with open invoices",
+     "cache": "cold",
+     "ms": 33,
+     "requests": 1,
+     "kb": 0,
+     "api_requests": 0,
+     "api_kb": 0,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "4g",
+     "locale": "sw",
+     "step": "route (field page)",
+     "cache": "warm",
+     "ms": 988,
+     "requests": 42,
+     "kb": 21.3,
+     "api_requests": 11,
+     "api_kb": 12.1,
+     "from_cache": 20,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "4g",
+     "locale": "sw",
+     "step": "open stop + order tab",
+     "cache": "warm",
+     "ms": 906,
+     "requests": 6,
+     "kb": 7.3,
+     "api_requests": 9,
+     "api_kb": 7.3,
+     "from_cache": 1,
+     "failed": 0,
+     "over_guide": false
+    }
+   ]
+  },
+  {
+   "profile": "3g",
+   "label": "3G (Fast 3G preset: 1.6 Mbit/s down, 750 kbit/s up, 562 ms RTT)",
+   "ok": true,
+   "posts": [
+    {
+     "url": "/api/v1/field/visits",
+     "status": 201
+    },
+    {
+     "url": "/api/v1/field/orders",
+     "status": 201
+    }
+   ],
+   "rows": [
+    {
+     "profile": "3g",
+     "locale": "sw",
+     "step": "sign-in page",
+     "cache": "cold",
+     "ms": 6036,
+     "requests": 21,
+     "kb": 696.6,
+     "api_requests": 3,
+     "api_kb": 2.9,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false,
+     "usable_ms": 2960
+    },
+    {
+     "profile": "3g",
+     "locale": "sw",
+     "step": "sign in to dashboard",
+     "cache": "cold",
+     "ms": 1874,
+     "requests": 6,
+     "kb": 5,
+     "api_requests": 2,
+     "api_kb": 2.5,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "3g",
+     "locale": "sw",
+     "step": "route (field page)",
+     "cache": "cold",
+     "ms": 2859,
+     "requests": 48,
+     "kb": 23.2,
+     "api_requests": 16,
+     "api_kb": 12.4,
+     "from_cache": 3,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "3g",
+     "locale": "sw",
+     "step": "open stop + check-in tab",
+     "cache": "cold",
+     "ms": 82,
+     "requests": 1,
+     "kb": 0,
+     "api_requests": 0,
+     "api_kb": 0,
+     "from_cache": 1,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "3g",
+     "locale": "sw",
+     "step": "save visit",
+     "cache": "cold",
+     "ms": 1463,
+     "requests": 7,
+     "kb": 2.4,
+     "api_requests": 6,
+     "api_kb": 2.4,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "3g",
+     "locale": "sw",
+     "step": "order tab with price list",
+     "cache": "cold",
+     "ms": 1368,
+     "requests": 1,
+     "kb": 2.9,
+     "api_requests": 3,
+     "api_kb": 2.9,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "3g",
+     "locale": "sw",
+     "step": "send order",
+     "cache": "cold",
+     "ms": 675,
+     "requests": 3,
+     "kb": 0.8,
+     "api_requests": 2,
+     "api_kb": 0.8,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "3g",
+     "locale": "sw",
+     "step": "collection tab with open invoices",
+     "cache": "cold",
+     "ms": 35,
+     "requests": 1,
+     "kb": 0,
+     "api_requests": 0,
+     "api_kb": 0,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "3g",
+     "locale": "sw",
+     "step": "route (field page)",
+     "cache": "warm",
+     "ms": 2527,
+     "requests": 42,
+     "kb": 20.1,
+     "api_requests": 10,
+     "api_kb": 10.8,
+     "from_cache": 20,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "3g",
+     "locale": "sw",
+     "step": "open stop + order tab",
+     "cache": "warm",
+     "ms": 1396,
+     "requests": 4,
+     "kb": 5.7,
+     "api_requests": 7,
+     "api_kb": 5.7,
+     "from_cache": 1,
+     "failed": 0,
+     "over_guide": false
+    }
+   ]
+  },
+  {
+   "profile": "2g",
+   "label": "weak 2G / EDGE (WebPageTest 2G: 280 kbit/s down, 256 kbit/s up, 800 ms RTT)",
+   "ok": true,
+   "posts": [
+    {
+     "url": "/api/v1/field/visits",
+     "status": 201
+    },
+    {
+     "url": "/api/v1/field/orders",
+     "status": 201
+    }
+   ],
+   "rows": [
+    {
+     "profile": "2g",
+     "locale": "sw",
+     "step": "sign-in page",
+     "cache": "cold",
+     "ms": 23211,
+     "requests": 21,
+     "kb": 696.6,
+     "api_requests": 3,
+     "api_kb": 2.9,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": true,
+     "usable_ms": 10219
+    },
+    {
+     "profile": "2g",
+     "locale": "sw",
+     "step": "sign in to dashboard",
+     "cache": "cold",
+     "ms": 2672,
+     "requests": 6,
+     "kb": 5,
+     "api_requests": 2,
+     "api_kb": 2.5,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "2g",
+     "locale": "sw",
+     "step": "route (field page)",
+     "cache": "cold",
+     "ms": 4118,
+     "requests": 48,
+     "kb": 23.9,
+     "api_requests": 17,
+     "api_kb": 13.1,
+     "from_cache": 3,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "2g",
+     "locale": "sw",
+     "step": "open stop + check-in tab",
+     "cache": "cold",
+     "ms": 104,
+     "requests": 1,
+     "kb": 0,
+     "api_requests": 0,
+     "api_kb": 0,
+     "from_cache": 1,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "2g",
+     "locale": "sw",
+     "step": "save visit",
+     "cache": "cold",
+     "ms": 995,
+     "requests": 5,
+     "kb": 1.5,
+     "api_requests": 4,
+     "api_kb": 1.5,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "2g",
+     "locale": "sw",
+     "step": "order tab with price list",
+     "cache": "cold",
+     "ms": 1884,
+     "requests": 3,
+     "kb": 2.8,
+     "api_requests": 4,
+     "api_kb": 2.8,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "2g",
+     "locale": "sw",
+     "step": "send order",
+     "cache": "cold",
+     "ms": 987,
+     "requests": 5,
+     "kb": 1.7,
+     "api_requests": 4,
+     "api_kb": 1.7,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "2g",
+     "locale": "sw",
+     "step": "collection tab with open invoices",
+     "cache": "cold",
+     "ms": 37,
+     "requests": 1,
+     "kb": 0,
+     "api_requests": 0,
+     "api_kb": 0,
+     "from_cache": 0,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "2g",
+     "locale": "sw",
+     "step": "route (field page)",
+     "cache": "warm",
+     "ms": 3621,
+     "requests": 42,
+     "kb": 20.8,
+     "api_requests": 11,
+     "api_kb": 11.5,
+     "from_cache": 19,
+     "failed": 0,
+     "over_guide": false
+    },
+    {
+     "profile": "2g",
+     "locale": "sw",
+     "step": "open stop + order tab",
+     "cache": "warm",
+     "ms": 1419,
+     "requests": 3,
+     "kb": 4.1,
+     "api_requests": 5,
+     "api_kb": 4.1,
+     "from_cache": 1,
+     "failed": 0,
+     "over_guide": false
+    }
+   ]
+  }
+ ],
+ "ok": true
+}

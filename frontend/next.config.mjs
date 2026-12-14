@@ -1,3 +1,8 @@
+import { splitCatalogs } from "./scripts/i18n-split.mjs";
+
+// one tx() catalog file per language, so a phone downloads only its own (see scripts/i18n-split.mjs)
+splitCatalogs();
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",

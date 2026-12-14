@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "pretype-check": "node scripts/i18n-split.mjs",
     "type-check": "tsc --noEmit",
     "test:auth-refresh": "node --test tests/unit/api-auth-refresh.test.mjs",
     "test:pwa": "node --test tests/unit/pwa-service-worker.test.mjs",

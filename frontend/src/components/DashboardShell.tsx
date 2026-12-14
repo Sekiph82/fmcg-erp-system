@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Sidebar } from "./Sidebar";
@@ -17,11 +17,13 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import { CompanySwitcher } from "./CompanySwitcher";
 import { PwaInstallPrompt } from "./PwaInstallPrompt";
 import { useI18n, enableTx } from "@/lib/i18n";
-import { tx } from "@/lib/i18n/core";
+import { tx, shownLocale, subscribe, type Locale } from "@/lib/i18n/core";
 
 interface DashboardShellProps {
   children: React.ReactNode;
 }
+
+const noSubscribe = () => () => {};
 
 export function DashboardShell({ children }: DashboardShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -29,9 +31,14 @@ export function DashboardShell({ children }: DashboardShellProps) {
   const { t, locale } = useI18n();
   // M51.S01.T008: tx() stays English until hydration so server and first client render agree; after that the whole
   // dashboard tree is keyed by locale, so a locale change re-renders every tx() literal. English users never remount.
+  // The language file (sw/tr) is loaded on demand: the tree is keyed by the locale whose file is here, so a remount never
+  // shows English under a Kiswahili key, and until the first file arrives the screens wait (nothing typed is lost to a remount).
   const [txReady, setTxReady] = useState(false);
-  useEffect(() => { enableTx(); setTxReady(true); }, []);
-  const contentKey = txReady ? locale : "en";
+  useEffect(() => { void enableTx().then(() => setTxReady(true)); }, []);
+  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const shown = useSyncExternalStore(subscribe, shownLocale, (): Locale => "en");
+  const contentKey = txReady ? shown : "en";
+  const waitingForLanguage = hydrated && !txReady && locale !== "en";
   const { isDirty, confirmLeave } = useUnsavedChangesContext();
   const router = useRouter();
   const pathname = usePathname();
@@ -85,6 +92,9 @@ export function DashboardShell({ children }: DashboardShellProps) {
     };
   }, [isDirty, confirmLeave]);
 
+  if (waitingForLanguage) return (
+    <div className="flex h-screen h-dvh items-center justify-center bg-[#030d1a] text-sm text-slate-400" aria-busy="true" data-testid="dashboard-shell-loading">{t("common.loading")}</div>
+  );
   return (
     <div key={contentKey} className="flex h-screen h-dvh bg-[#030d1a] overflow-hidden" data-testid="dashboard-shell">
       {/* Mobile overlay backdrop */}

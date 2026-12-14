@@ -27,7 +27,7 @@ const human = (s: string) => s.replace(/_/g, " ").toLowerCase();
 export default function SupplierPortal() {
   // tx() literals (the change-password button and form) stay English until hydration, as in the staff shell; then they follow the locale
   const [, setTxReady] = useState(false);
-  useEffect(() => { enableTx(); setTxReady(true); }, []);
+  useEffect(() => { void enableTx().then(() => setTxReady(true)); }, []);   // the language file arrives first, then the shell re-renders translated
   const router = useRouter();
   const [me, setMe] = useState<Me | null>(null);
   const [tab, setTab] = useState<Tab>("pos");

@@ -40,6 +40,8 @@ def _scan() -> list[str]:
             if p.suffix not in exts or "__pycache__" in p.parts:
                 continue
             rel = p.relative_to(ROOT).as_posix()
+            if rel.startswith("frontend/src/lib/i18n/messages/split/"):   # generated per-language copies of the catalogs scanned above (gitignored)
+                continue
             for n, line in enumerate(p.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
                 if BEVERAGE.search(line) and not any(a in line for a in ALLOW.get(rel, [])):
                     hits.append(f"{rel}:{n}: {line.strip()[:120]}")

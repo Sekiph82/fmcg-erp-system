@@ -10,10 +10,10 @@
 // - Server errors are shown from their HTTP status code (error.<status>), not the English server text.
 // - Missing keys fall back to English and are collected in window.__i18nMissing.
 import { useSyncExternalStore } from "react";
-import { LOCALES, LOCALE_NAME, MESSAGES, TX_MESSAGES, negotiate, setLocale, translate, tx, txApi, lx, enableTx, formatters, errorText, getLocale, subscribe } from "./core";
+import { LOCALES, LOCALE_NAME, MESSAGES, negotiate, setLocale, translate, tx, txApi, lx, enableTx, loadTx, formatters, errorText, getLocale, subscribe } from "./core";
 import type { Locale } from "./core";
 
-export { LOCALES, LOCALE_NAME, MESSAGES, TX_MESSAGES, negotiate, setLocale, translate, tx, txApi, lx, enableTx, formatters, errorText };
+export { LOCALES, LOCALE_NAME, MESSAGES, negotiate, setLocale, translate, tx, txApi, lx, enableTx, loadTx, formatters, errorText };
 export type { Locale };
 
 export function useI18n() {

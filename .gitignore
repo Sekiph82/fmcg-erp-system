@@ -74,6 +74,8 @@ scripts/graphify-out/
 
 # per-run Next build/dev output dirs (NEXT_DIST_DIR=.next-<tag>)
 frontend/.next-*/
+# per-locale tx() catalogs, generated from staff_ui.json / backend_messages.json by frontend/scripts/i18n-split.mjs (next.config.mjs runs it)
+frontend/src/lib/i18n/messages/split/
 coordination/milestones/M52/personas/results/shots/
 coordination/milestones/M52/personas/results/**/shots/
 backend/data/media/

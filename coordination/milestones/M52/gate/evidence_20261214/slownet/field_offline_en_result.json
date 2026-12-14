@@ -1,0 +1,56 @@
+{
+ "steps": [
+  {
+   "step": "online route",
+   "cached_lists": 10
+  },
+  {
+   "step": "offline reload",
+   "ok": true
+  },
+  {
+   "step": "visit queued",
+   "ok": true
+  },
+  {
+   "step": "order queued",
+   "ok": true
+  },
+  {
+   "step": "collection queued",
+   "receipt_code": "R-145F3-4CD76"
+  },
+  {
+   "step": "queue survives reload",
+   "ok": true
+  },
+  {
+   "step": "sync",
+   "posts": [
+    {
+     "url": "/api/v1/field/visits",
+     "status": 201
+    },
+    {
+     "url": "/api/v1/field/orders",
+     "status": 201
+    },
+    {
+     "url": "/api/v1/field/collections",
+     "status": 201
+    }
+   ],
+   "ms": 510
+  },
+  {
+   "step": "server readback",
+   "status": 200,
+   "has_code": true
+  },
+  {
+   "step": "portal shows receipt",
+   "receipt_code": "R-145F3-4CD76"
+  }
+ ],
+ "ok": true
+}

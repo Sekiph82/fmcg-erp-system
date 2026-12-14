@@ -1,0 +1,9 @@
+2026-12-14T04:30:13.429Z online: route shown, 10 lists kept on the phone
+2026-12-14T04:30:13.880Z offline reload: field page and route served from the phone
+2026-12-14T04:30:14.441Z visit saved on the phone
+2026-12-14T04:30:14.810Z order saved on the phone
+2026-12-14T04:30:15.341Z collection saved on the phone, receipt R-145F3-4CD76
+2026-12-14T04:30:15.802Z offline reload: 3 still waiting
+2026-12-14T04:30:16.312Z online: sent [{"url":"/api/v1/field/visits","status":201},{"url":"/api/v1/field/orders","status":201},{"url":"/api/v1/field/collections","status":201}] in 510 ms, rejected 0
+2026-12-14T04:30:17.885Z server collections: 200, has R-145F3-4CD76: true
+2026-12-14T04:30:20.742Z portal: customer sees receipt R-145F3-4CD76
