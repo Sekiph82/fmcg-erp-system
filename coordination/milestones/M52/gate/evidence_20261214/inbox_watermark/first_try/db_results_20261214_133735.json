@@ -1,0 +1,328 @@
+{
+  "sha": "0f86d810bb87036a52da8ea9cf00f08ce8437ffa",
+  "code_state_start": {
+    "sha": "0f86d810bb87036a52da8ea9cf00f08ce8437ffa",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/models/crm.py",
+      " M backend/app/services/crm_inbox_service.py",
+      "?? backend/alembic/versions/20270105_0148_crm_inbox_sync_state.py",
+      "?? backend/tests/test_m52_inbox_sync_incremental_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "0f86d810bb87036a52da8ea9cf00f08ce8437ffa",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/models/crm.py",
+      " M backend/app/services/crm_inbox_service.py",
+      "?? backend/alembic/versions/20270105_0148_crm_inbox_sync_state.py",
+      "?? backend/tests/test_m52_inbox_sync_incremental_db.py"
+    ]
+  },
+  "env_var_names": [
+    "AI_AGENT",
+    "ALLUSERSPROFILE",
+    "ANDROID_HOME",
+    "ANTHROPIC_BASE_URL",
+    "API_TIMEOUT_MS",
+    "APPDATA",
+    "BUN_CONFIG_CONNECT_ATTEMPT_DELAY_MS",
+    "BUN_ENABLE_CRASH_REPORTING",
+    "CLAUDECODE",
+    "CLAUDE_AGENT_SDK_MCP_NO_PREFIX",
+    "CLAUDE_AGENT_SDK_VERSION",
+    "CLAUDE_CODE_ACCOUNT_UUID",
+    "CLAUDE_CODE_CHILD_NOTES_DIR",
+    "CLAUDE_CODE_CHILD_SESSION",
+    "CLAUDE_CODE_DESKTOP_APP_VERSION",
+    "CLAUDE_CODE_DISABLE_CRON",
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE",
+    "CLAUDE_CODE_EAGER_FLUSH",
+    "CLAUDE_CODE_EMIT_STARTUP_TIMING",
+    "CLAUDE_CODE_EMIT_TOOL_USE_SUMMARIES",
+    "CLAUDE_CODE_ENABLE_ASK_USER_QUESTION_TOOL",
+    "CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING",
+    "CLAUDE_CODE_ENTRYPOINT",
+    "CLAUDE_CODE_EXECPATH",
+    "CLAUDE_CODE_HOST_SESSION_ID",
+    "CLAUDE_CODE_HOST_SHORT_SCRATCHPAD",
+    "CLAUDE_CODE_HOST_SHORT_TEMP_DIRS",
+    "CLAUDE_CODE_MESSAGING_SOCKET",
+    "CLAUDE_CODE_MESSAGING_TOKEN",
+    "CLAUDE_CODE_ORGANIZATION_UUID",
+    "CLAUDE_CODE_PLUGIN_DIRS",
+    "CLAUDE_CODE_REPORT_FINDINGS",
+    "CLAUDE_CODE_SDK_HAS_HOST_AUTH_REFRESH",
+    "CLAUDE_CODE_SESSION_ATTENDED",
+    "CLAUDE_CODE_SESSION_ID",
+    "CLAUDE_CODE_SIMPLE",
+    "CLAUDE_CODE_STARTER_READS_FOLDER_SETTINGS",
+    "CLAUDE_CODE_STARTUP_FAILURE_RESULTS",
+    "CLAUDE_CODE_TERMINAL_MCP_TOOLS",
+    "CLAUDE_CODE_USER_EMAIL",
+    "CLAUDE_EFFORT",
+    "CLAUDE_PID",
+    "CLAUDE_PREVIEW_CLASSIFIER_FLOOR",
+    "COMMONPROGRAMFILES",
+    "COMMONPROGRAMFILES(X86)",
+    "COMMONPROGRAMW6432",
+    "COMPUTERNAME",
+    "COMSPEC",
+    "COREPACK_ENABLE_AUTO_PIN",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_MICROCOMPACT",
+    "DRIVERDATA",
+    "EVREN_API_KEY",
+    "EXEPATH",
+    "GATE_OUT_DIR",
+    "GATE_PG",
+    "GIT_EDITOR",
+    "GOPATH",
+    "HOME",
+    "HOMEDRIVE",
+    "HOMEPATH",
+    "LOCALAPPDATA",
+    "LOGONSERVER",
+    "MCP_CONNECTION_NONBLOCKING",
+    "MCP_SERVER_CONNECTION_BATCH_SIZE",
+    "MSYSTEM",
+    "NODEFAULTCURRENTDIRECTORYINEXEPATH",
+    "NODE_USE_SYSTEM_CA",
+    "NUMBER_OF_PROCESSORS",
+    "OLDPWD",
+    "OLLAMA_API_BASE",
+    "ONEDRIVE",
+    "ONEDRIVECONSUMER",
+    "OPENSSL_CONF",
+    "OS",
+    "PATH",
+    "PATHEXT",
+    "PGPORT",
+    "PLINK_PROTOCOL",
+    "PROCESSOR_ARCHITECTURE",
+    "PROCESSOR_IDENTIFIER",
+    "PROCESSOR_LEVEL",
+    "PROCESSOR_REVISION",
+    "PROGRAMDATA",
+    "PROGRAMFILES",
+    "PROGRAMFILES(X86)",
+    "PROGRAMW6432",
+    "PSMODULEPATH",
+    "PUBLIC",
+    "PWD",
+    "PYTHONDONTWRITEBYTECODE",
+    "SHELL",
+    "SHLVL",
+    "SYSTEMDRIVE",
+    "SYSTEMROOT",
+    "TEMP",
+    "TERM",
+    "TMP",
+    "USERDOMAIN",
+    "USERDOMAIN_ROAMINGPROFILE",
+    "USERNAME",
+    "USERPROFILE",
+    "USE_LOCAL_OAUTH",
+    "USE_STAGING_OAUTH",
+    "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS",
+    "WINDIR",
+    "ZES_ENABLE_SYSMAN",
+    "_"
+  ],
+  "template": "m63_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 7,
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "file": "test_m36_s01_t003_inbox_db.py",
+      "flags": [
+        "M36_S01_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M36_S01_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m36_s01_t003_e2042396ef5a3deb6c4c257e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m36_s01_t003_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 1 warning in 8.78s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m36_s03_t005_live_chat_db.py",
+      "flags": [
+        "M36_S03_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M36_S03_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m36_s03_t005_afdec5e452b4e2fb12a6b01f",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m36_s03_t005_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 1 warning in 7.40s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m36_s04_t004_portal_ticket_files_db.py",
+      "flags": [
+        "M36_S04_T004_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M36_S04_T004_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m36_s04_t004_329713fec866c01a9c46585d",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m36_s04_t004_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 1 warning in 5.61s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m44_s01_t013_messaging.py",
+      "flags": [
+        "M44_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_b4599ecc5a1937ee3641",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 failed, 3 passed, 76 warnings in 16.34s",
+      "counts": {
+        "failed": 1,
+        "passed": 3
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m44_s01_t013_messaging.py:152: in test_meta_dms_into_inbox_and_reply\nlib/sqlalchemy/engine/_result_cy.py:539: in sqlalchemy.engine._result_cy.BaseResultInternal._only_one_row\nE   sqlalchemy.exc.NoResultFound: No row was found when one was required\nWARNING  app.main:main.py:244 Slow request",
+      "status": "FAIL",
+      "tail": "    class CalcFieldOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ReportOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class WidgetOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class DashboardOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class RBAIRecOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleRunLogRead(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NotificationOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class PreferenceOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class TemplateOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NCNotifAIRecOut(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRecordRead(BaseModel):\n\ntests/test_m44_s01_t013_messaging.py::test_meta_dms_into_inbox_and_reply\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRequestRead(BaseModel):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 3 passed, 76 warnings in 16.34s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    },
+    {
+      "file": "test_m52_inbox_sync_batch_db.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_bd58f6b1954302c071ed",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 1 warning in 4.77s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_inbox_sync_incremental_db.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_d38dba63794d4ffb622c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 1 warning in 5.04s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t017_tenancy_db.py",
+      "flags": [
+        "M52_T017_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_6fbcddb711f7d7ac7e91",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "46 passed, 131 warnings in 174.49s (0:02:54)",
+      "counts": {
+        "passed": 46
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m56_textback_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_e47df72506b48d3ea3f9",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 103 warnings in 20.66s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

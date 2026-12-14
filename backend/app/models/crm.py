@@ -670,6 +670,17 @@ class CRMConversationRead(Base):
     last_read_at    = Column(DateTime(timezone=True), nullable=False)
 
 
+class CRMInboxSyncState(Base):
+    """Per company: where the inbox index sync left off (one row; company_id and row-level security from the migration).
+    marks: per source, [row count, latest change time] of each source table at the last sync."""
+    __tablename__ = "crm_inbox_sync_state"
+
+    id           = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    marks        = Column(JSON, nullable=False, default=dict)
+    synced_until = Column(DateTime(timezone=True), nullable=False)   # transaction time of the last sync
+    full_at      = Column(DateTime(timezone=True), nullable=False)   # last full rebuild
+
+
 # ── M36.S03.T001 sales document engagement ─────────────────────────────────────
 
 class CRMDocumentLink(Base):

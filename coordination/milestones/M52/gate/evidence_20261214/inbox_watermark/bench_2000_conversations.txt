@@ -1,0 +1,3 @@
+full rebuild (first load / every 10 min): median 895 ms (runs 1214, 807, 798, 1162, 895; conversations read 2000)
+nothing changed: median 28 ms (runs 48, 28, 28, 27, 30; conversations read 0)
+one new message since last load: median 38 ms (runs 43, 35, 40, 38, 35; conversations read 1)
