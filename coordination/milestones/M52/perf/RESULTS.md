@@ -885,3 +885,21 @@ kept running, `ram_used_pct_at_start` 92.1%.
 - Full tables: run_23_head_shipped_web_plus_worker.md.
 
 Not done: production-class server measurement (owner); 100-user budgets on two web workers.
+
+## P-2 (2026-12-14, code_sha 6d61fde6, tree_dirty false): Kenya mixed profile on this laptop, 2 and 4 web workers — lower bound only
+
+Profile: `perf/profile_driver.py` (P-1 kit), the deployment target mix 300 field / 50 factory / 10 Turkey HQ with think time
+(field 20-60 s, factory 10-40 s, HQ 15-60 s, bell poll 60 s), steps 30 / 60 / 120 / 240 / 360 users, 30 s warm-up + 120 s per step.
+Web `uvicorn --workers N` with `RUN_BACKGROUND_JOBS_IN_WEB=false`, separate `app.worker` settled 5 min, restricted role `m52perf_app`,
+DB `m52_perf` migrated to 20270103_0146. Driver, API, worker and Postgres all on the same 16-CPU / 16.9 GB laptop (RAM 84% used at
+start). Runner `p2.sh` (scratch), files `p2_laptop_2w.*`, `p2_laptop_4w.*`.
+
+| web workers | max users within budget | 360 users: req/s | screens/min | errors | p95 list / search / write / dashboard / report ms | backend CPU max | integrity |
+|---|---|---|---|---|---|---|---|
+| 2 | **360 of 360** (every step PASS) | 21.7 | 936 | 0 of 2605 | 170 / 207 / 347 / 291 / 875 | 147% | 29 of 29 |
+| 4 | **360 of 360** (every step PASS) | 21.7 | 950 | 0 of 2600 | 75 / 106 / 136 / 240 / 498 | 66% | 29 of 29 |
+
+- With real think time, 360 concurrent users produce about 22 requests/s — inside the ~20-25 req/s this laptop sustains (runs 16-23
+  measured the no-think-time stress limit). Two workers already hold the full target mix with 0 errors; four workers halve the p95s.
+- Lower bound only: load generator, API, worker and database share one laptop. The Kenya server number needs the P-1 kit run on the
+  real server (owner).
