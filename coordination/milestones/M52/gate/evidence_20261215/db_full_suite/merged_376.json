@@ -1,0 +1,1907 @@
+{
+ "sha": "8aa9775fb29b44a4ed1f0f2e741fcfedfc5d1a6e",
+ "files": 376,
+ "totals": {
+  "PASS": 376
+ },
+ "results": {
+  "test_bom_explosion_nested_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 7.46s",
+   "source": "part1 log"
+  },
+  "test_document_storage_pipeline.py": {
+   "status": "PASS",
+   "summary": "18 passed, 1 warning in 6.40s",
+   "source": "part1 log"
+  },
+  "test_esign_user_signatures_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 19.19s",
+   "source": "part1 log"
+  },
+  "test_m02_refresh_token_rotation.py": {
+   "status": "PASS",
+   "summary": "15 passed, 51 warnings in 26.90s",
+   "source": "part1 log"
+  },
+  "test_m02_security_runtime.py": {
+   "status": "PASS",
+   "summary": "1 passed, 78 warnings in 20.18s",
+   "source": "part1 log"
+  },
+  "test_m03_master_duplicate_detection.py": {
+   "status": "PASS",
+   "summary": "4 passed, 1 warning in 6.86s",
+   "source": "part1 log"
+  },
+  "test_m03_master_lifecycle.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 5.66s",
+   "source": "part1 log"
+  },
+  "test_m03_master_referential_integrity.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 5.36s",
+   "source": "part1 log"
+  },
+  "test_m03_master_stewardship.py": {
+   "status": "PASS",
+   "summary": "23 passed, 1 warning in 5.51s",
+   "source": "part1 log"
+  },
+  "test_m03_recipe_version_effective_dates.py": {
+   "status": "PASS",
+   "summary": "10 passed, 1 warning in 5.75s",
+   "source": "part1 log"
+  },
+  "test_m05_s03_t001_reservation_integrity_db.py": {
+   "status": "PASS",
+   "summary": "9 passed, 1 warning in 8.28s",
+   "source": "part1 log"
+  },
+  "test_m05_s03_t002_transaction_integrity_db.py": {
+   "status": "PASS",
+   "summary": "7 passed, 12 warnings in 10.23s",
+   "source": "part1 log"
+  },
+  "test_m05_s03_t003_stock_concurrency_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 13 warnings in 10.94s",
+   "source": "part1 log"
+  },
+  "test_m06_s03_t001_three_way_match_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 10 warnings in 10.57s",
+   "source": "part1 log"
+  },
+  "test_m06_s03_t003_supplier_performance_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 6.98s",
+   "source": "part1 log"
+  },
+  "test_m07_s03_t001_order_to_cash_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 12.96s",
+   "source": "part1 log"
+  },
+  "test_m08_s03_t001_transition_guards_db.py": {
+   "status": "PASS",
+   "summary": "15 passed, 12 warnings in 13.43s",
+   "source": "part1 log"
+  },
+  "test_m08_s03_t002_production_inventory_atomicity_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 12 warnings in 13.11s",
+   "source": "part1 log"
+  },
+  "test_m08_s03_t003_qc_finance_closure.py": {
+   "status": "PASS",
+   "summary": "26 passed, 12 warnings in 14.32s",
+   "source": "part1 log"
+  },
+  "test_m09_s02_t004_bom_version_effective_governance_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 11.11s",
+   "source": "part1 log"
+  },
+  "test_m10_s02_t004_lot_hold_release_transaction_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 11.28s",
+   "source": "part1 log"
+  },
+  "test_m13_landed_cost_posting.py": {
+   "status": "PASS",
+   "summary": "12 passed, 1 warning in 20.22s",
+   "source": "part1 log"
+  },
+  "test_m13_period_close_rehearsal.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 13.79s",
+   "source": "part1 log"
+  },
+  "test_m17_s02_t003_bank_statement_import_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 6.97s",
+   "source": "part1 log"
+  },
+  "test_m17_s02_t004_label_dispatch_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 10.68s",
+   "source": "part1 log"
+  },
+  "test_m17_s02_t005_graphql_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 14.79s",
+   "source": "part1 log"
+  },
+  "test_m17_s02_t005_mqtt_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 27 warnings in 7.46s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085713.json"
+  },
+  "test_m17_s02_t005_shopify_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 11.72s",
+   "source": "part1 log"
+  },
+  "test_m19_s02_t002_company_isolation.py": {
+   "status": "PASS",
+   "summary": "1 passed, 78 warnings in 39.45s",
+   "source": "part1 log"
+  },
+  "test_m20_auth_transaction_boundary.py": {
+   "status": "PASS",
+   "summary": "1 passed, 6 warnings in 12.74s",
+   "source": "part1 log"
+  },
+  "test_m20_postgres_scenario_savepoint.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 11.68s",
+   "source": "part1 log"
+  },
+  "test_m20_s01_t001_v03_mps_remediation.py": {
+   "status": "PASS",
+   "summary": "6 passed, 1 warning in 12.61s",
+   "source": "part1 log"
+  },
+  "test_m20_strict_findings.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 11.35s",
+   "source": "part1 log"
+  },
+  "test_m20_v03_acceptance.py": {
+   "status": "PASS",
+   "summary": "20 passed, 76 warnings in 52.42s",
+   "source": "part1 log"
+  },
+  "test_m21_s01_t002_conversion_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 11.09s",
+   "source": "part1 log"
+  },
+  "test_m21_s01_t003_package_components_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 15.86s",
+   "source": "part1 log"
+  },
+  "test_m21_s01_t004_profile_versions_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 17.16s",
+   "source": "part1 log"
+  },
+  "test_m21_s02_t001_expected_yield_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 17.61s",
+   "source": "part1 log"
+  },
+  "test_m21_s02_t002_loss_categories_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 7.55s",
+   "source": "part1 log"
+  },
+  "test_m21_s03_t002_multi_output_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 7.15s",
+   "source": "part1 log"
+  },
+  "test_m21_s03_t003_substitution_governance_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 6.36s",
+   "source": "part1 log"
+  },
+  "test_m21_s05_t002_mps_mrp_integration_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.59s",
+   "source": "part1 log"
+  },
+  "test_m21_s05_t003_costing_integration_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 8.62s",
+   "source": "part1 log"
+  },
+  "test_m22_s02_t001_routing_sequence_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 5.96s",
+   "source": "part1 log"
+  },
+  "test_m22_s02_t002_work_order_split_merge_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 7.21s",
+   "source": "part1 log"
+  },
+  "test_m22_s02_t003_partial_backorder_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 12 warnings in 8.61s",
+   "source": "part1 log"
+  },
+  "test_m22_s02_t004_work_order_rework_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 7.55s",
+   "source": "part1 log"
+  },
+  "test_m22_s03_t001_subcontract_work_order_link_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 5.23s",
+   "source": "part1 log"
+  },
+  "test_m22_s03_t002_work_order_predecessors_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 7.27s",
+   "source": "part1 log"
+  },
+  "test_m22_s03_t003_material_release_gate_db.py": {
+   "status": "PASS",
+   "summary": "6 passed, 1 warning in 11.17s",
+   "source": "part1 log"
+  },
+  "test_m22_s03_t004_mps_schedule_linkage_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 9.72s",
+   "source": "part1 log"
+  },
+  "test_m22_s04_t001_lifecycle_state_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 6.66s",
+   "source": "part1 log"
+  },
+  "test_m22_s04_t003_cross_module_transaction_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 7.97s",
+   "source": "part1 log"
+  },
+  "test_m23_s03_t003_execution_idempotency.py": {
+   "status": "PASS",
+   "summary": "8 passed, 15 warnings in 7.22s",
+   "source": "part1 log"
+  },
+  "test_m23_s04_t003_shop_floor_integration_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 15 warnings in 8.99s",
+   "source": "part1 log"
+  },
+  "test_m24_s01_t001_material_reservation_db.py": {
+   "status": "PASS",
+   "summary": "9 passed, 17 warnings in 9.35s",
+   "source": "part1 log"
+  },
+  "test_m24_s02_t001_material_issue_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 19 warnings in 8.07s",
+   "source": "part1 log"
+  },
+  "test_m24_s02_t002_actual_consumption_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 16 warnings in 6.85s",
+   "source": "part1 log"
+  },
+  "test_m24_s02_t003_material_return_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 19 warnings in 8.14s",
+   "source": "part1 log"
+  },
+  "test_m24_s02_t004_material_scrap_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 20 warnings in 6.33s",
+   "source": "part1 log"
+  },
+  "test_m24_s03_t001_wip_location_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 14 warnings in 7.83s",
+   "source": "part1 log"
+  },
+  "test_m24_s03_t002_bulk_transfer_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 17 warnings in 7.69s",
+   "source": "part1 log"
+  },
+  "test_m24_s03_t003_finished_goods_receipt_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 19 warnings in 7.91s",
+   "source": "part1 log"
+  },
+  "test_m24_s03_t004_packaging_genealogy_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 14 warnings in 6.90s",
+   "source": "part1 log"
+  },
+  "test_m24_s04_t001_atomic_posting_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 14 warnings in 5.30s",
+   "source": "part1 log"
+  },
+  "test_m24_s04_t002_genealogy_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 14 warnings in 5.77s",
+   "source": "part1 log"
+  },
+  "test_m24_s04_t003_reversal_guards_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 14 warnings in 4.58s",
+   "source": "part1 log"
+  },
+  "test_m25_s01_t001_shipment_linkage_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 13.59s",
+   "source": "part1 log"
+  },
+  "test_m25_s01_t002_shipment_ownership_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 14.41s",
+   "source": "part1 log"
+  },
+  "test_m25_s01_t003_customs_milestones_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 77 warnings in 13.78s",
+   "source": "part1 log"
+  },
+  "test_m25_s01_t004_receipt_closure_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 77 warnings in 18.74s",
+   "source": "part1 log"
+  },
+  "test_m25_s02_t002_volume_migration_db.py": {
+   "status": "PASS",
+   "summary": "1 passed in 1.27s",
+   "source": "part1 log"
+  },
+  "test_m25_s02_t003_landed_cost_actuals.py": {
+   "status": "PASS",
+   "summary": "4 passed, 1 warning in 8.54s",
+   "source": "part1 log"
+  },
+  "test_m25_s02_t004_currency_rates.py": {
+   "status": "PASS",
+   "summary": "8 passed, 1 warning in 7.89s",
+   "source": "part1 log"
+  },
+  "test_m25_s03_t001_inventory_valuation.py": {
+   "status": "PASS",
+   "summary": "16 passed, 1 warning in 11.49s",
+   "source": "part1 log"
+  },
+  "test_m25_s03_t002_landed_cost_variance_posting.py": {
+   "status": "PASS",
+   "summary": "8 passed, 1 warning in 9.77s",
+   "source": "part1 log"
+  },
+  "test_m25_s03_t003_landed_cost_reconciliation.py": {
+   "status": "PASS",
+   "summary": "8 passed, 1 warning in 10.96s",
+   "source": "part1 log"
+  },
+  "test_m27_s01_t001_gate_definition_db.py": {
+   "status": "PASS",
+   "summary": "7 passed, 8 warnings in 8.18s",
+   "source": "part1 log"
+  },
+  "test_m27_s02_t001_receiving_gate_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 7.39s",
+   "source": "part1 log"
+  },
+  "test_m27_s02_t002_production_gate_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 7.79s",
+   "source": "part1 log"
+  },
+  "test_m27_s02_t003_finished_goods_release_gate_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 29.25s",
+   "source": "part1 log"
+  },
+  "test_m27_s02_t004_dispatch_gate_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 12.04s",
+   "source": "part1 log"
+  },
+  "test_m27_s03_t001_hold_quarantine_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 6.85s",
+   "source": "part1 log"
+  },
+  "test_m27_s03_t002_waiver_approval_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 11.23s",
+   "source": "part1 log"
+  },
+  "test_m27_s03_t003_ncr_capa_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 10.87s",
+   "source": "part1 log"
+  },
+  "test_m27_s03_t004_gate_audit_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 8 warnings in 8.37s",
+   "source": "part1 log"
+  },
+  "test_m27_s04_t002_cross_module_blocking_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 8.61s",
+   "source": "part1 log"
+  },
+  "test_m28_s04_t003_deep_genealogy_perf_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.22s",
+   "source": "part1 log"
+  },
+  "test_m31_s01_t001_api_client_registry.py": {
+   "status": "PASS",
+   "summary": "4 passed, 77 warnings in 77.80s (0:01:17)",
+   "source": "part1 log"
+  },
+  "test_m31_s01_t002_credential_lifecycle.py": {
+   "status": "PASS",
+   "summary": "2 passed, 79 warnings in 85.11s (0:01:25)",
+   "source": "part1 log"
+  },
+  "test_m31_s01_t003_scope_rate_policy.py": {
+   "status": "PASS",
+   "summary": "2 passed, 83 warnings in 15.01s",
+   "source": "part1 log"
+  },
+  "test_m31_s01_t004_partner_audit_usage.py": {
+   "status": "PASS",
+   "summary": "2 passed, 80 warnings in 14.69s",
+   "source": "part1 log"
+  },
+  "test_m31_s02_t002_event_schema_governance_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 76 warnings in 13.29s",
+   "source": "part1 log"
+  },
+  "test_m31_s02_t003_event_idempotency_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 76 warnings in 12.88s",
+   "source": "part1 log"
+  },
+  "test_m31_s02_t004_transactional_outbox_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 13.17s",
+   "source": "part1 log"
+  },
+  "test_m31_s03_t003_dead_letter_replay_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 4.82s",
+   "source": "part1 log"
+  },
+  "test_m31_s03_t004_webhook_secret_rotation_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 5.28s",
+   "source": "part1 log"
+  },
+  "test_m31_s04_t003_failure_replay_idempotency_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 7.86s",
+   "source": "part1 log"
+  },
+  "test_m34_s01_t001_sourcing_event.py": {
+   "status": "PASS",
+   "summary": "11 passed, 1 warning in 129.33s (0:02:09)",
+   "source": "part1 log"
+  },
+  "test_m34_s01_t002_rfq_bids.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 6.19s",
+   "source": "part1 log"
+  },
+  "test_m34_s01_t003_rfq_evaluation_matrix.py": {
+   "status": "PASS",
+   "summary": "4 passed, 1 warning in 6.64s",
+   "source": "part1 log"
+  },
+  "test_m34_s01_t004_rfq_award_approval.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 5.69s",
+   "source": "part1 log"
+  },
+  "test_m34_s02_t001_bpa_governance.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 5.70s",
+   "source": "part1 log"
+  },
+  "test_m34_s02_t002_bpa_price_breaks.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 5.67s",
+   "source": "part1 log"
+  },
+  "test_m34_s02_t003_bpa_release_orders.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 6.83s",
+   "source": "part1 log"
+  },
+  "test_m34_s02_t004_contract_consumption.py": {
+   "status": "PASS",
+   "summary": "2 passed, 2 warnings in 7.77s",
+   "source": "part1 log"
+  },
+  "test_m34_s03_t003_supplier_governance_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 6.87s",
+   "source": "part1 log"
+  },
+  "test_m34_s03_t004_supplier_capa_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 8 warnings in 7.73s",
+   "source": "part1 log"
+  },
+  "test_m34_s04_t001_invoice_match_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 16 warnings in 8.77s",
+   "source": "part1 log"
+  },
+  "test_m34_s04_t002_tolerance_exception_db.py": {
+   "status": "PASS",
+   "summary": "7 passed, 19 warnings in 8.02s",
+   "source": "part1 log"
+  },
+  "test_m34_s04_t003_landed_cost_linkage_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 7.35s",
+   "source": "part1 log"
+  },
+  "test_m34_s04_t004_purchase_invoice_posting_db.py": {
+   "status": "PASS",
+   "summary": "9 passed, 13 warnings in 13.64s",
+   "source": "part1 log"
+  },
+  "test_m34_s05_t001_sourcing_workflow_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 20.28s",
+   "source": "part1 log"
+  },
+  "test_m34_s05_t002_supplier_scorecard_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 24.76s",
+   "source": "part1 log"
+  },
+  "test_m34_s05_t003_three_way_finance_workflow_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 79 warnings in 24.15s",
+   "source": "part1 log"
+  },
+  "test_m35_s06_t003_receive_to_dispatch_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 26 warnings in 10.32s",
+   "source": "part1 log"
+  },
+  "test_m36_outbound_consent_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 77 warnings in 29.15s",
+   "source": "part1 log"
+  },
+  "test_m36_s01_t001_mailbox_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 2 warnings in 9.36s",
+   "source": "part1 log"
+  },
+  "test_m36_s01_t002_sequences_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 4 warnings in 7.12s",
+   "source": "part1 log"
+  },
+  "test_m36_s01_t003_inbox_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.62s",
+   "source": "part1 log"
+  },
+  "test_m36_s01_t004_crm_automation_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 38 warnings in 8.33s",
+   "source": "part1 log"
+  },
+  "test_m36_s01_t005_meetings_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 8.26s",
+   "source": "part1 log"
+  },
+  "test_m36_s02_sales_intelligence_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 12.25s",
+   "source": "part1 log"
+  },
+  "test_m36_s02_t001_lead_capture_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 77 warnings in 28.93s",
+   "source": "part1 log"
+  },
+  "test_m36_s02_t005_bounce_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.62s",
+   "source": "part1 log"
+  },
+  "test_m36_s02_t005_campaigns_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 77 warnings in 25.67s",
+   "source": "part1 log"
+  },
+  "test_m36_s03_customer_timeline_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.26s",
+   "source": "part1 log"
+  },
+  "test_m36_s03_t001_document_links_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 10.64s",
+   "source": "part1 log"
+  },
+  "test_m36_s03_t003_quick_notes_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.28s",
+   "source": "part1 log"
+  },
+  "test_m36_s03_t004_workflow_designer_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 8.29s",
+   "source": "part1 log"
+  },
+  "test_m36_s03_t005_live_chat_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 7.10s",
+   "source": "part1 log"
+  },
+  "test_m36_s04_t001_copilot_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 7.46s",
+   "source": "part1 log"
+  },
+  "test_m36_s04_t002_telephony_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 6 warnings in 6.28s",
+   "source": "part1 log"
+  },
+  "test_m36_s04_t004_portal_ticket_files_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 13.83s",
+   "source": "part1 log"
+  },
+  "test_m36_s04_t005_kb_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 78 warnings in 30.85s",
+   "source": "part1 log"
+  },
+  "test_m36_s05_t001_attribution_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 5 warnings in 8.08s",
+   "source": "part1 log"
+  },
+  "test_m36_s05_t002_landing_ab_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 10.93s",
+   "source": "part1 log"
+  },
+  "test_m36_s05_t003_integration_console_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 8.40s",
+   "source": "part1 log"
+  },
+  "test_m36_s05_t004_conversation_intel_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 8.21s",
+   "source": "part1 log"
+  },
+  "test_m36_s05_t005_abm_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 2 warnings in 9.16s",
+   "source": "part1 log"
+  },
+  "test_m37_s03_t001_web_push_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 3 warnings in 7.44s",
+   "source": "part1 log"
+  },
+  "test_m37_s04_barcode_material_flow_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 15 warnings in 11.70s",
+   "source": "part1 log"
+  },
+  "test_m38_clamav_scan_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 78 warnings in 31.40s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085825.json"
+  },
+  "test_m38_s01_distributor_portal_db.py": {
+   "status": "PASS",
+   "summary": "6 passed, 128 warnings in 42.93s",
+   "source": "part1 log"
+  },
+  "test_m38_s02_field_app_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 96 warnings in 27.14s",
+   "source": "part1 log"
+  },
+  "test_m38_s04_ess_self_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 105 warnings in 26.02s",
+   "source": "part1 log"
+  },
+  "test_m38_s05_supplier_portal_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 78 warnings in 29.69s",
+   "source": "part1 log"
+  },
+  "test_m38_s06_scan_pick_putaway_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 76 warnings in 21.17s",
+   "source": "part1 log"
+  },
+  "test_m39_cbk_rates_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 5.33s",
+   "source": "part1 log"
+  },
+  "test_m39_invoicing_db.py": {
+   "status": "PASS",
+   "summary": "6 passed, 1 warning in 8.28s",
+   "source": "part1 log"
+  },
+  "test_m39_payroll_gl_db.py": {
+   "status": "PASS",
+   "summary": "10 passed, 3 warnings in 11.58s",
+   "source": "part1 log"
+  },
+  "test_m39_screen_endpoints_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 26.85s",
+   "source": "part1 log"
+  },
+  "test_m40_review_fixes_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 80 warnings in 24.63s",
+   "source": "part1 log"
+  },
+  "test_m40_s01_t001_feedback_loyalty_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 6 warnings in 7.36s",
+   "source": "part1 log"
+  },
+  "test_m40_s01_t002_technician_jobs_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 7.44s",
+   "source": "part1 log"
+  },
+  "test_m40_s01_t004_shelf_check_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 6.83s",
+   "source": "part1 log"
+  },
+  "test_m40_s02_t001_approval_inbox_db.py": {
+   "status": "PASS",
+   "summary": "6 passed, 94 warnings in 27.32s",
+   "source": "part1 log"
+  },
+  "test_m40_s02_t001_lookup_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.00s",
+   "source": "part1 log"
+  },
+  "test_m40_s02_t001_route_guard_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 20.60s",
+   "source": "part1 log"
+  },
+  "test_m41_s01_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 17 warnings in 12.05s",
+   "source": "part1 log"
+  },
+  "test_m42_business_cards_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 6.47s",
+   "source": "part1 log"
+  },
+  "test_m43_s00_t004_harness.py": {
+   "status": "PASS",
+   "summary": "16 passed, 1 warning in 5.19s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t001_t002_oauth_mail_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 6.76s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t003_t004_calendar_sync_db.py": {
+   "status": "PASS",
+   "summary": "6 passed, 1 warning in 9.33s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t005_booking_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 76 warnings in 38.31s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t006_engagement_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 12.32s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t007_quotas_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.41s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t008_t009_voice_db.py": {
+   "status": "PASS",
+   "summary": "6 passed, 83 warnings in 27.83s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t010_playbooks_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 76 warnings in 26.49s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t011_pipelines_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.94s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t012_deal_score_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.43s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t013_workspace_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 9.04s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t014_routing_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 1 warning in 9.16s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t015_contacts_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 7.17s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t016_teams_views_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 6.29s",
+   "source": "part1 log"
+  },
+  "test_m43_s01_t017_coaching_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 3 warnings in 5.30s",
+   "source": "part1 log"
+  },
+  "test_m44_s01_t002_t005_ads.py": {
+   "status": "PASS",
+   "summary": "6 passed, 1 warning in 6.02s",
+   "source": "part1 log"
+  },
+  "test_m44_s01_t006_t008_social.py": {
+   "status": "PASS",
+   "summary": "6 passed, 1 warning in 6.15s",
+   "source": "part1 log"
+  },
+  "test_m44_s01_t009_web_analytics_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 5.95s",
+   "source": "part1 log"
+  },
+  "test_m44_s01_t010_audiences_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 7.70s",
+   "source": "part1 log"
+  },
+  "test_m44_s01_t011_deliverability_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 1 warning in 5.64s",
+   "source": "part1 log"
+  },
+  "test_m44_s01_t012_governance_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 1 warning in 7.67s",
+   "source": "part1 log"
+  },
+  "test_m44_s01_t013_messaging.py": {
+   "status": "PASS",
+   "summary": "4 passed, 76 warnings in 45.16s",
+   "source": "part1 log"
+  },
+  "test_m44_s01_t014_residuals.py": {
+   "status": "PASS",
+   "summary": "2 passed, 78 warnings in 33.46s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t001_t003_customer_data.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 8.23s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t004_t006_customer_intel.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 7.90s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t007_service_agent.py": {
+   "status": "PASS",
+   "summary": "2 passed, 2 warnings in 10.63s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t008_t009_agents.py": {
+   "status": "PASS",
+   "summary": "4 passed, 14 warnings in 15.34s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t010_dedupe_merge.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 9.85s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t011_data_sync.py": {
+   "status": "PASS",
+   "summary": "4 passed, 76 warnings in 31.63s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t012_t022_tokens_addin_mcp.py": {
+   "status": "PASS",
+   "summary": "3 passed, 77 warnings in 19.28s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t013_sales_docs.py": {
+   "status": "PASS",
+   "summary": "1 passed, 79 warnings in 16.69s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t014_cpq.py": {
+   "status": "PASS",
+   "summary": "2 passed, 78 warnings in 16.71s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t015_custom_objects.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 17.74s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t016_sso.py": {
+   "status": "PASS",
+   "summary": "1 passed, 78 warnings in 16.98s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t017_sensitive.py": {
+   "status": "PASS",
+   "summary": "2 passed, 82 warnings in 44.56s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t018_config_bundle.py": {
+   "status": "PASS",
+   "summary": "1 passed, 5 warnings in 4.87s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t019_service_desk.py": {
+   "status": "PASS",
+   "summary": "2 passed, 86 warnings in 18.32s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t020_warehouse_export.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 6.88s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t021_payment_links.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 16.88s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t023_impersonation.py": {
+   "status": "PASS",
+   "summary": "2 passed, 86 warnings in 17.81s",
+   "source": "part1 log"
+  },
+  "test_m45_s01_t024_carryovers.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 5.09s",
+   "source": "part1 log"
+  },
+  "test_m46_s01_content_hub.py": {
+   "status": "PASS",
+   "summary": "7 passed, 94 warnings in 40.08s",
+   "source": "part1 log"
+  },
+  "test_m46_s01_t008_carryovers.py": {
+   "status": "PASS",
+   "summary": "4 passed, 10 warnings in 7.53s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t002_integrated_flow.py": {
+   "status": "PASS",
+   "summary": "5 passed, 106 warnings in 25.54s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t003_audit_fixes.py": {
+   "status": "PASS",
+   "summary": "8 passed, 91 warnings in 20.46s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t005_followups.py": {
+   "status": "PASS",
+   "summary": "4 passed, 76 warnings in 13.34s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t005_review_fixes.py": {
+   "status": "PASS",
+   "summary": "12 passed, 82 warnings in 18.88s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t006_carryovers.py": {
+   "status": "PASS",
+   "summary": "3 passed, 79 warnings in 14.39s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t007_content_hub_depth.py": {
+   "status": "PASS",
+   "summary": "8 passed, 90 warnings in 24.29s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t008_automation_data.py": {
+   "status": "PASS",
+   "summary": "9 passed, 1 warning in 6.65s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t009_sales_depth.py": {
+   "status": "PASS",
+   "summary": "8 passed, 94 warnings in 19.79s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t010_platform_depth.py": {
+   "status": "PASS",
+   "summary": "11 passed, 89 warnings in 22.77s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t011_datasets.py": {
+   "status": "PASS",
+   "summary": "3 passed, 80 warnings in 15.48s",
+   "source": "part1 log"
+  },
+  "test_m47_s01_t011_event_tags.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 13.42s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t001_meta_ads.py": {
+   "status": "PASS",
+   "summary": "13 passed, 91 warnings in 32.21s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t002_google_ads.py": {
+   "status": "PASS",
+   "summary": "7 passed, 81 warnings in 21.66s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t003_linkedin_ads.py": {
+   "status": "PASS",
+   "summary": "6 passed, 81 warnings in 19.59s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t004_tiktok_ads.py": {
+   "status": "PASS",
+   "summary": "7 passed, 83 warnings in 22.87s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t005_social_publish_state.py": {
+   "status": "PASS",
+   "summary": "11 passed, 1 warning in 6.70s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t006_brand_context.py": {
+   "status": "PASS",
+   "summary": "6 passed, 5 warnings in 6.99s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t007_snowflake.py": {
+   "status": "PASS",
+   "summary": "12 passed, 78 warnings in 17.80s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t008_bigquery.py": {
+   "status": "PASS",
+   "summary": "10 passed, 1 warning in 5.98s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t009_esign_providers.py": {
+   "status": "PASS",
+   "summary": "11 passed, 88 warnings in 22.51s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t010_card_payments.py": {
+   "status": "PASS",
+   "summary": "10 passed, 76 warnings in 20.57s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t013_mobile_admin_permissions.py": {
+   "status": "PASS",
+   "summary": "1 passed, 83 warnings in 17.97s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t014_scan_flows.py": {
+   "status": "PASS",
+   "summary": "3 passed, 84 warnings in 16.31s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t018_t019_transfer_replay_count_ambiguity.py": {
+   "status": "PASS",
+   "summary": "5 passed, 87 warnings in 16.04s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t021_discount_levels.py": {
+   "status": "PASS",
+   "summary": "1 passed, 9 warnings in 5.62s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t022_consent_outbound.py": {
+   "status": "PASS",
+   "summary": "7 passed, 1 warning in 5.49s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t023_crm_authz_ai.py": {
+   "status": "PASS",
+   "summary": "7 passed, 2 warnings in 5.48s",
+   "source": "part1 log"
+  },
+  "test_m48_s01_t024_field_persona.py": {
+   "status": "PASS",
+   "summary": "4 passed, 87 warnings in 14.44s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t001_recurring_meetings.py": {
+   "status": "PASS",
+   "summary": "16 passed, 1 warning in 21.76s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t002_calendar_webhooks.py": {
+   "status": "PASS",
+   "summary": "18 passed, 1 warning in 22.92s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t003_shared_mailboxes.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 11.07s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t004_contact_center.py": {
+   "status": "PASS",
+   "summary": "14 passed, 28 warnings in 16.01s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t005_transcription.py": {
+   "status": "PASS",
+   "summary": "11 passed, 15 warnings in 13.54s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t006_ads_lifecycle.py": {
+   "status": "PASS",
+   "summary": "5 passed, 87 warnings in 39.24s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t007_facebook_instagram.py": {
+   "status": "PASS",
+   "summary": "10 passed, 1 warning in 6.61s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t008_linkedin.py": {
+   "status": "PASS",
+   "summary": "8 passed, 1 warning in 6.05s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t009_youtube_x_tiktok.py": {
+   "status": "PASS",
+   "summary": "11 passed, 1 warning in 7.59s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t010_listening_moderation.py": {
+   "status": "PASS",
+   "summary": "8 passed, 1 warning in 6.69s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t011_audience_lifecycle.py": {
+   "status": "PASS",
+   "summary": "9 passed, 95 warnings in 42.40s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t012_marketing_studio.py": {
+   "status": "PASS",
+   "summary": "2 passed, 80 warnings in 20.24s",
+   "source": "part1 log"
+  },
+  "test_m49_s01_t013_review_fixes.py": {
+   "status": "PASS",
+   "summary": "26 passed, 94 warnings in 28.51s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t001_prospecting_agent.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 6.63s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t002_research.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 7.13s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t003_enrichment.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 6.50s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t004_intent_feed.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 5.68s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t005_service_agent.py": {
+   "status": "PASS",
+   "summary": "18 passed, 76 warnings in 27.59s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t006_support_qa.py": {
+   "status": "PASS",
+   "summary": "5 passed, 90 warnings in 21.58s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t007_agent_workflow.py": {
+   "status": "PASS",
+   "summary": "15 passed, 20 warnings in 6.72s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t008_budget_concurrency.py": {
+   "status": "PASS",
+   "summary": "15 passed, 13 warnings in 8.56s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t009_common_data_sync.py": {
+   "status": "PASS",
+   "summary": "11 passed, 2 warnings in 6.52s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t010_parquet_ocr.py": {
+   "status": "PASS",
+   "summary": "7 passed, 1 warning in 8.05s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t010_saml.py": {
+   "status": "PASS",
+   "summary": "4 passed, 86 warnings in 5.41s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t011_addin.py": {
+   "status": "PASS",
+   "summary": "13 passed, 27 warnings in 8.82s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t012_ai_eval.py": {
+   "status": "PASS",
+   "summary": "21 passed, 1 warning in 5.22s",
+   "source": "part1 log"
+  },
+  "test_m50_s01_t013_review_fixes.py": {
+   "status": "PASS",
+   "summary": "18 passed, 12 warnings in 8.14s",
+   "source": "part1 log"
+  },
+  "test_m51_s01_t001_layout_editor.py": {
+   "status": "PASS",
+   "summary": "2 passed, 81 warnings in 18.18s",
+   "source": "part1 log"
+  },
+  "test_m51_s01_t003_gsc.py": {
+   "status": "PASS",
+   "summary": "7 passed, 1 warning in 14.48s",
+   "source": "part1 log"
+  },
+  "test_m51_s01_t004_seo_crawler.py": {
+   "status": "PASS",
+   "summary": "7 passed, 1 warning in 9.58s",
+   "source": "part1 log"
+  },
+  "test_m51_s01_t005_aeo.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 7.93s",
+   "source": "part1 log"
+  },
+  "test_m51_s01_t006_images.py": {
+   "status": "PASS",
+   "summary": "6 passed, 1 warning in 6.89s",
+   "source": "part1 log"
+  },
+  "test_m51_s01_t007_media.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 7.18s",
+   "source": "part1 log"
+  },
+  "test_m51_s01_t009_visitor_verify.py": {
+   "status": "PASS",
+   "summary": "7 passed, 1 warning in 12.84s",
+   "source": "part1 log"
+  },
+  "test_m51_s01_t010_storage.py": {
+   "status": "PASS",
+   "summary": "5 passed, 1 warning in 26.44s",
+   "source": "part1 log"
+  },
+  "test_m51_s01_t011_review_fixes.py": {
+   "status": "PASS",
+   "summary": "25 passed, 79 warnings in 37.27s",
+   "source": "part1 log"
+  },
+  "test_m52_ads_creative_formats.py": {
+   "status": "PASS",
+   "summary": "56 passed in 4.02s",
+   "source": "part1 log"
+  },
+  "test_m52_ai_token_accounting_per_provider.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.35s",
+   "source": "part1 log"
+  },
+  "test_m52_auth_snapshot.py": {
+   "status": "PASS",
+   "summary": "5 passed, 82 warnings in 15.97s",
+   "source": "part1 log"
+  },
+  "test_m52_barcode_resolver_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 76 warnings in 15.09s",
+   "source": "part1 log"
+  },
+  "test_m52_campaign_companies.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.62s",
+   "source": "part1 log"
+  },
+  "test_m52_catalog_unpriced_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 12.89s",
+   "source": "part1 log"
+  },
+  "test_m52_chemical_kpi_scope.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 4.62s",
+   "source": "part1 log"
+  },
+  "test_m52_code_races_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 4.62s",
+   "source": "part1 log"
+  },
+  "test_m52_field_catalog_pricing_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.42s",
+   "source": "part1 log"
+  },
+  "test_m52_field_offline_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 77 warnings in 13.04s",
+   "source": "part1 log"
+  },
+  "test_m52_field_screen_timings_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 77 warnings in 14.47s",
+   "source": "part1 log"
+  },
+  "test_m52_fk_indexes_after_tenancy.py": {
+   "status": "PASS",
+   "summary": "2 passed in 0.78s",
+   "source": "part1 log"
+  },
+  "test_m52_inbox_sync_batch_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.56s",
+   "source": "part1 log"
+  },
+  "test_m52_inbox_sync_incremental_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.65s",
+   "source": "part1 log"
+  },
+  "test_m52_material_search_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 11.86s",
+   "source": "part1 log"
+  },
+  "test_m52_outbound_smtp_retry.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.46s",
+   "source": "part1 log"
+  },
+  "test_m52_re22_flutterwave.py": {
+   "status": "PASS",
+   "summary": "9 passed, 1 warning in 7.60s",
+   "source": "part1 log"
+  },
+  "test_m52_re22_mpesa_reversal.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 4.39s",
+   "source": "part1 log"
+  },
+  "test_m52_research_newest_source_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.57s",
+   "source": "part1 log"
+  },
+  "test_m52_return_lines_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 76 warnings in 15.26s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_crm2_custom_fields.py": {
+   "status": "PASS",
+   "summary": "2 passed, 27 warnings in 4.64s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_crm3_merge_history.py": {
+   "status": "PASS",
+   "summary": "2 passed, 1 warning in 5.00s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_lg3_collection_self_confirm.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 12.02s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_mf2_mrp_shortfall_to_pr.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.66s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_mk1_campaign_chain.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.83s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_mk2_sms_optout.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 4.36s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_mk2_whatsapp_consent.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.63s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_mk4_send_time_suppression.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.56s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_sa1_sequence_bounce.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.55s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_sa3_routing_unavailable.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.45s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_sa5_workflow_crash_resume.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.53s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_se4_populated_downgrade.py": {
+   "status": "PASS",
+   "summary": "1 passed, 2 warnings in 86.65s (0:01:26)",
+   "source": "part1 log"
+  },
+  "test_m52_rf_sv1_portal_reply_reopens.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.97s",
+   "source": "part1 log"
+  },
+  "test_m52_rf_sv5_sla_escalation_once.py": {
+   "status": "PASS",
+   "summary": "1 passed, 3 warnings in 4.37s",
+   "source": "part1 log"
+  },
+  "test_m52_s01_t003_closeout_db.py": {
+   "status": "PASS",
+   "summary": "7 passed, 1 warning in 10.26s",
+   "source": "part1 log"
+  },
+  "test_m52_s01_t003_followups_db.py": {
+   "status": "PASS",
+   "summary": "11 passed, 1 warning in 16.73s",
+   "source": "part1 log"
+  },
+  "test_m52_s01_t003_job_claims.py": {
+   "status": "PASS",
+   "summary": "6 passed, 1 warning in 4.92s",
+   "source": "part1 log"
+  },
+  "test_m52_s01_t004_dead_letter_db.py": {
+   "status": "PASS",
+   "summary": "6 passed, 1 warning in 9.29s",
+   "source": "part1 log"
+  },
+  "test_m52_s01_t006_authz_db.py": {
+   "status": "PASS",
+   "summary": "9 passed, 86 warnings in 16.61s",
+   "source": "part1 log"
+  },
+  "test_m52_s01_t013_integrated_regression.py": {
+   "status": "PASS",
+   "summary": "4 passed, 90 warnings in 19.52s",
+   "source": "part1 log"
+  },
+  "test_m52_s01_t016_fifo_cogs_returns_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 1 warning in 6.47s",
+   "source": "part1 log"
+  },
+  "test_m52_s01_t016_mpesa_so_db.py": {
+   "status": "PASS",
+   "summary": "7 passed, 1 warning in 5.04s",
+   "source": "part1 log"
+  },
+  "test_m52_s01_t016_review_fixes_db.py": {
+   "status": "PASS",
+   "summary": "14 passed, 1 warning in 15.01s",
+   "source": "part1 log"
+  },
+  "test_m52_s01_t017_tenancy_db.py": {
+   "status": "PASS",
+   "summary": "46 passed, 131 warnings in 166.54s (0:02:46)",
+   "source": "part1 log"
+  },
+  "test_m52_sales_summary_set_based.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.70s",
+   "source": "part1 log"
+  },
+  "test_m52_session_activity_write_interval.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.60s",
+   "source": "part1 log"
+  },
+  "test_m52_social_state_machines.py": {
+   "status": "PASS",
+   "summary": "14 passed, 1 warning in 7.69s",
+   "source": "part1 log"
+  },
+  "test_m52_substitute_group_create.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 14.62s",
+   "source": "part1 log"
+  },
+  "test_m52_user_directory.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 4.56s",
+   "source": "part1 log"
+  },
+  "test_m53_connect_deprovision.py": {
+   "status": "PASS",
+   "summary": "8 passed, 1 warning in 6.86s",
+   "source": "part1 log"
+  },
+  "test_m53_connect_phone_otp.py": {
+   "status": "PASS",
+   "summary": "7 passed, 82 warnings in 13.81s",
+   "source": "part1 log"
+  },
+  "test_m54_connect_approver_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 8 warnings in 4.81s",
+   "source": "part1 log"
+  },
+  "test_m54_connect_assistant_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 77 warnings in 15.51s",
+   "source": "part1 log"
+  },
+  "test_m54_connect_live_delivery_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 77 warnings in 13.85s",
+   "source": "part1 log"
+  },
+  "test_m54_connect_notices_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 8 warnings in 4.64s",
+   "source": "part1 log"
+  },
+  "test_m54_connect_offers_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 5.49s",
+   "source": "part1 log"
+  },
+  "test_m54_connect_orders_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 81 warnings in 14.15s",
+   "source": "part1 log"
+  },
+  "test_m54_connect_push_gateway_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 14.63s",
+   "source": "part1 log"
+  },
+  "test_m54_connect_room_ai.py": {
+   "status": "PASS",
+   "summary": "3 passed, 1 warning in 4.32s",
+   "source": "part1 log"
+  },
+  "test_m54_connect_supplier_events_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 5.61s",
+   "source": "part1 log"
+  },
+  "test_m54_connect_van_map_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 77 warnings in 13.03s",
+   "source": "part1 log"
+  },
+  "test_m54_ops_alerts_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 15 warnings in 5.41s",
+   "source": "part1 log"
+  },
+  "test_m54_partner_events_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 7.13s",
+   "source": "part1 log"
+  },
+  "test_m54_web_push_delivery_db.py": {
+   "status": "PASS",
+   "summary": "2 passed, 77 warnings in 14.16s",
+   "source": "part1 log"
+  },
+  "test_m56_crates_db.py": {
+   "status": "PASS",
+   "summary": "4 passed, 87 warnings in 20.41s",
+   "source": "part1 log"
+  },
+  "test_m56_document_ocr_db.py": {
+   "status": "PASS",
+   "summary": "6 passed, 94 warnings in 32.57s",
+   "source": "part1 log"
+  },
+  "test_m56_document_templates_db.py": {
+   "status": "PASS",
+   "summary": "6 passed, 88 warnings in 29.82s",
+   "source": "part1 log"
+  },
+  "test_m56_job_heartbeats_db.py": {
+   "status": "PASS",
+   "summary": "3 passed, 76 warnings in 14.39s",
+   "source": "part1 log"
+  },
+  "test_m56_pos_cashup_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 87 warnings in 22.78s",
+   "source": "part1 log"
+  },
+  "test_m56_pos_completion_db.py": {
+   "status": "PASS",
+   "summary": "7 passed, 91 warnings in 19.74s",
+   "source": "part1 log"
+  },
+  "test_m56_social_dm_db.py": {
+   "status": "PASS",
+   "summary": "7 passed, 96 warnings in 18.94s",
+   "source": "part1 log"
+  },
+  "test_m56_textback_db.py": {
+   "status": "PASS",
+   "summary": "6 passed, 103 warnings in 17.70s",
+   "source": "part1 log"
+  },
+  "test_m56_voice_ai_db.py": {
+   "status": "PASS",
+   "summary": "8 passed, 78 warnings in 16.16s",
+   "source": "part1 log"
+  },
+  "test_m56_voice_campaign_db.py": {
+   "status": "PASS",
+   "summary": "8 passed, 93 warnings in 22.96s",
+   "source": "part1 log"
+  },
+  "test_m57_allocation_journal.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 12.68s",
+   "source": "part1 log"
+  },
+  "test_m57_artifact_storage.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 13.97s",
+   "source": "part1 log"
+  },
+  "test_m57_artwork_stage_rbac.py": {
+   "status": "PASS",
+   "summary": "2 passed, 88 warnings in 14.27s",
+   "source": "part1 log"
+  },
+  "test_m57_audit_row_seal.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 11.58s",
+   "source": "part1 log"
+  },
+  "test_m57_bom_governance.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 14.60s",
+   "source": "part1 log"
+  },
+  "test_m57_business_events.py": {
+   "status": "PASS",
+   "summary": "1 passed, 78 warnings in 14.08s",
+   "source": "part1 log"
+  },
+  "test_m57_canonical_downtime.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 23.86s",
+   "source": "part1 log"
+  },
+  "test_m57_canonical_links.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 24.03s",
+   "source": "part1 log"
+  },
+  "test_m57_change_feed.py": {
+   "status": "PASS",
+   "summary": "4 passed, 76 warnings in 14.91s",
+   "source": "part1 log"
+  },
+  "test_m57_commands.py": {
+   "status": "PASS",
+   "summary": "1 passed, 77 warnings in 14.31s",
+   "source": "part1 log"
+  },
+  "test_m57_crosswalks.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 13.97s",
+   "source": "part1 log"
+  },
+  "test_m57_formula_release_import.py": {
+   "status": "PASS",
+   "summary": "1 passed, 78 warnings in 14.54s",
+   "source": "part1 log"
+  },
+  "test_m57_fx_single_source.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 14.27s",
+   "source": "part1 log"
+  },
+  "test_m57_g30_carryover.py": {
+   "status": "PASS",
+   "summary": "2 passed, 78 warnings in 16.53s",
+   "source": "part1 log"
+  },
+  "test_m57_identity_bearer.py": {
+   "status": "PASS",
+   "summary": "4 passed, 85 warnings in 33.44s",
+   "source": "part1 log"
+  },
+  "test_m57_layered_stores.py": {
+   "status": "PASS",
+   "summary": "1 passed, 84 warnings in 54.01s",
+   "source": "part1 log"
+  },
+  "test_m57_load_optimizer.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 34.73s",
+   "source": "part1 log"
+  },
+  "test_m57_mpesa_callback_checks.py": {
+   "status": "PASS",
+   "summary": "4 passed, 4 warnings in 11.07s",
+   "source": "part1 log"
+  },
+  "test_m57_mpesa_ledger.py": {
+   "status": "PASS",
+   "summary": "1 passed, 79 warnings in 16.59s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_m57_packaging_qc_evidence.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 47.47s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_m57_packaging_release_import.py": {
+   "status": "PASS",
+   "summary": "1 passed, 79 warnings in 35.09s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_m57_recipe_bom_link.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 35.68s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_m57_review_fixes.py": {
+   "status": "PASS",
+   "summary": "2 passed, 76 warnings in 34.18s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_m57_stock_movement_reversal.py": {
+   "status": "PASS",
+   "summary": "2 passed, 80 warnings in 36.26s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_m57_stock_semantics.py": {
+   "status": "PASS",
+   "summary": "2 passed, 79 warnings in 34.93s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_m57_supplier_price_revisions.py": {
+   "status": "PASS",
+   "summary": "2 passed, 77 warnings in 55.58s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_m57_sync_health.py": {
+   "status": "PASS",
+   "summary": "1 passed, 76 warnings in 36.94s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_m58_attendance_gate_db.py": {
+   "status": "PASS",
+   "summary": "5 passed, 112 warnings in 48.63s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_m59_van_day_end_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 82 warnings in 32.04s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_r23_social_posts_page_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 14.06s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_r24_mpesa_analytics_failed_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 9.59s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_r24_order_stock_integrity_db.py": {
+   "status": "PASS",
+   "summary": "10 passed, 3 warnings in 13.32s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_r24_quote_search_db.py": {
+   "status": "PASS",
+   "summary": "1 passed, 1 warning in 12.11s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  },
+  "test_waste_recipe_standard_loss_db.py": {
+   "status": "PASS",
+   "summary": "1 passed in 2.23s",
+   "skip_reasons": [],
+   "source": "db_results_20261215_085621.json"
+  }
+ }
+}

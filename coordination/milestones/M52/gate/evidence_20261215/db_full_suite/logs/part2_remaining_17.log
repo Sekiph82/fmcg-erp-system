@@ -1,0 +1,22 @@
+8aa9775fb29b44a4ed1f0f2e741fcfedfc5d1a6e
+code: 8aa9775fb29b44a4ed1f0f2e741fcfedfc5d1a6e tree_dirty=False
+[1/17] FAIL             test_m17_s02_t005_mqtt_db.py: 1 failed, 4 warnings in 16.59s
+[2/17] PASS             test_m57_mpesa_ledger.py: 1 passed, 79 warnings in 16.59s
+[3/17] PASS             test_m57_packaging_qc_evidence.py: 1 passed, 76 warnings in 47.47s
+[4/17] PASS             test_m57_packaging_release_import.py: 1 passed, 79 warnings in 35.09s
+[5/17] PASS             test_m57_recipe_bom_link.py: 1 passed, 76 warnings in 35.68s
+[6/17] PASS             test_m57_review_fixes.py: 2 passed, 76 warnings in 34.18s
+[7/17] PASS             test_m57_stock_movement_reversal.py: 2 passed, 80 warnings in 36.26s
+[8/17] PASS             test_m57_stock_semantics.py: 2 passed, 79 warnings in 34.93s
+[9/17] PASS             test_m57_supplier_price_revisions.py: 2 passed, 77 warnings in 55.58s
+[10/17] PASS             test_m57_sync_health.py: 1 passed, 76 warnings in 36.94s
+[11/17] PASS             test_m58_attendance_gate_db.py: 5 passed, 112 warnings in 48.63s
+[12/17] PASS             test_m59_van_day_end_db.py: 1 passed, 82 warnings in 32.04s
+[13/17] PASS             test_r23_social_posts_page_db.py: 1 passed, 1 warning in 14.06s
+[14/17] PASS             test_r24_mpesa_analytics_failed_db.py: 1 passed, 1 warning in 9.59s
+[15/17] PASS             test_r24_order_stock_integrity_db.py: 10 passed, 3 warnings in 13.32s
+[16/17] PASS             test_r24_quote_search_db.py: 1 passed, 1 warning in 12.11s
+[17/17] PASS             test_waste_recipe_standard_loss_db.py: 1 passed in 2.23s
+TOTAL files=17 FAIL=1 PASS=16
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\db_full3_out\db_results_20261215_085621.md
+exit 1

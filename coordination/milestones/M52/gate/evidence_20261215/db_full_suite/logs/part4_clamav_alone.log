@@ -1,0 +1,6 @@
+8aa9775fb29b44a4ed1f0f2e741fcfedfc5d1a6e
+code: 8aa9775fb29b44a4ed1f0f2e741fcfedfc5d1a6e tree_dirty=False
+[1/1] PASS             test_m38_clamav_scan_db.py: 2 passed, 78 warnings in 31.40s
+TOTAL files=1 PASS=1
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\db_full3_out\db_results_20261215_085825.md
+exit 0
