@@ -64,3 +64,28 @@ def test_owner_defaults_microsoft_docusign_internal_esign_minio_cloud_disabled()
     assert "Pesapal AND Stripe" in g("STRIPE").notes and g("PESAPAL").status != St.DISABLED
     for disabled in ("CALENDAR_SYNC_GOOGLE", "GMAIL_SYNC", "WAREHOUSE_EXPORT_CLOUD"):
         assert not can_execute_in_environment(g(disabled), environment="development")
+
+
+def test_credential_providers_exist_and_no_env_only_connector_left():
+    from app.services.provider_credentials import PROVIDERS, REQUIRED
+    for c in CAPABILITIES:
+        if c.credential_provider:
+            assert c.credential_provider in PROVIDERS, c.provider
+            assert c.credential_store == "provider_credentials", c.provider
+        if c.live_capable:
+            assert c.credential_store in {"provider_credentials", "own_table", "none"}, c.provider
+    for name, req in REQUIRED.items():
+        assert {f[0] for f in PROVIDERS[name]["fields"]} >= set(req), name
+    assert set(PROVIDERS) == set(REQUIRED)
+
+
+def test_connector_config_secrets_are_split_off_and_unknown_secrets_refused():
+    from app.services.integration_service import split_connector_config
+    plain, creds = split_connector_config("mpesa_daraja", {"consumer_key": "ck-1", "MPESA_PASSKEY": "pk-1", "shortcode": "174379",
+                                                           "note": "POVU Nairobi", "consumer_secret": "***"})
+    assert creds == {"consumer_key": "ck-1", "passkey": "pk-1", "shortcode": "174379"} and plain == {"note": "POVU Nairobi"}
+    with pytest.raises(HTTPException) as e:
+        split_connector_config("webhooks", {"api_key": "zzz"})
+    assert e.value.status_code == 400 and "zzz" not in str(e.value.detail)
+    with pytest.raises(HTTPException):
+        split_connector_config("mpesa_daraja", {"extra": {"nested": {"password": "x"}}})

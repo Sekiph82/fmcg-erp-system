@@ -111,7 +111,10 @@ PREP = {
     "test_m60_integration_migrations_db.py": lambda n: (
         "20270105_0148",
         "INSERT INTO integration_logs (id, provider, integration_type, status, retry_count, reference) "
-        "VALUES (gen_random_uuid(), 'CRM', 'SYNC', 'SUCCESS', 0, 'm60-legacy-crm');\n",
+        "VALUES (gen_random_uuid(), 'CRM', 'SYNC', 'SUCCESS', 0, 'm60-legacy-crm');\n"
+        "INSERT INTO integration_plugin_installations (id, connector_code, tenant_key, installed_version, status, environment, config_json) "
+        "VALUES (gen_random_uuid(), 'mpesa_daraja', 'm60-legacy', '1.0.0', 'INSTALLED', 'sandbox', "
+        "'{\"shortcode\": \"174379\", \"consumer_secret\": \"***\", \"note\": \"POVU\"}');\n",
         {}),
 }
 

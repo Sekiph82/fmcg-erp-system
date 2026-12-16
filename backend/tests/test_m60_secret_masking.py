@@ -36,3 +36,9 @@ def test_json_text_masks_json_and_plain_text():
     assert "zzz" not in mask_json_text("api_key=zzz and more")
     assert mask_json_text(None) is None and mask_json_text("") == ""
     assert MASK in mask_json_text('{"secret": "x"}')
+
+
+def test_credentials_reference_block_is_kept_but_raw_credentials_masked():
+    out = mask_secrets({"credentials": {"store": "provider_credentials", "password": "p"}, "x": {"credentials": "user:pw"}})
+    assert out["credentials"] == {"store": "provider_credentials", "password": MASK}
+    assert out["x"]["credentials"] == MASK

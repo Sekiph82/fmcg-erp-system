@@ -221,6 +221,9 @@ export default function IntegrationMarketplacePage() {
                           </div>
                           <div className="flex flex-col items-end gap-1">
                             <span className={`text-xs rounded-full px-2 py-0.5 ${STATUS_COLOR[connector.status]}`}>{connector.status.replace("_", " ")}</span>
+                            {connector.credentials_state === "NOT_SET" && (
+                              <span className="text-xs rounded-full px-2 py-0.5 bg-amber-100 text-amber-800">{tx("Credentials missing")}</span>
+                            )}
                             {connector.installation_status && (
                               <span className={`text-xs rounded-full px-2 py-0.5 ${INSTALL_COLOR[connector.installation_status]}`}>
                                 {connector.installation_status.replace("_", " ")}

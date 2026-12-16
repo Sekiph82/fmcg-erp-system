@@ -106,3 +106,80 @@ async def test_marketplace_catalog_is_derived_from_registry_and_heals_stale_rows
         assert rows["woocommerce"].status == ConnectorStatus.COMING_SOON
         assert rows["pesapal"].status == ConnectorStatus.BETA
         assert {c.connector_code for c in marketplace_capabilities()} <= set(rows)
+
+
+async def test_connector_config_secrets_go_to_the_encrypted_store_not_config_json():
+    import json
+    from sqlalchemy import select
+    from app.api.v1.endpoints.integrations import _ensure_seed
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import PluginInstallation
+    from app.models.utilities import SystemConfig
+    from app.services import integration_service as svc, provider_credentials as pc
+
+    async with AsyncSessionLocal() as db:
+        await _ensure_seed(db)
+        row = await svc.install_plugin(db, connector_code="mpesa_daraja", tenant_key="m60-cred", environment="sandbox", config={
+            "consumer_key": "ck-SECRET-1", "consumer_secret": "cs-SECRET-2", "passkey": "pk-SECRET-3", "shortcode": "174379",
+            "label": "POVU Nairobi"})
+        await db.commit()
+        cfg = json.loads(row.config_json)
+        assert "SECRET" not in row.config_json and cfg["label"] == "POVU Nairobi"
+        assert cfg["credentials"] == {"store": "provider_credentials", "provider": "mpesa"}
+        stored = (await db.execute(select(SystemConfig).where(SystemConfig.key == pc.KEY_PREFIX + "mpesa"))).scalar_one()
+        assert "SECRET" not in stored.value                       # encrypted at rest
+        assert (await pc._load(db))["mpesa"]["consumer_secret"] == "cs-SECRET-2"
+        assert await svc.credentials_state(db, "mpesa_daraja", row.config_json) == "SET"
+        # a later config update with the "***" placeholder keeps the stored secret
+        row = await svc.update_plugin_config(db, connector_code="mpesa_daraja", tenant_key="m60-cred",
+                                             config={"consumer_secret": "***", "label": "POVU Mombasa"})
+        await db.commit()
+        assert (await pc._load(db))["mpesa"]["consumer_secret"] == "cs-SECRET-2"
+        assert json.loads(row.config_json)["label"] == "POVU Mombasa"
+        assert await svc.credentials_state(db, "webhooks") == "NOT_REQUIRED"
+        states = await svc.credential_states(db)
+        assert states["mpesa_daraja"] == "SET" and states["webhooks"] == "NOT_REQUIRED" and states["meta_ads"] == "NOT_SET"
+        # cleanup so other tests see no stored M-Pesa keys
+        await db.delete(stored)
+        for inst in (await db.execute(select(PluginInstallation).where(PluginInstallation.tenant_key == "m60-cred"))).scalars():
+            await db.delete(inst)
+        await db.commit()
+        await pc.apply(db)
+
+
+async def test_pesapal_probe_and_marketplace_test_endpoint_are_not_blanket_ok():
+    import httpx
+    from types import SimpleNamespace
+    from sqlalchemy import select
+    from app.api.v1.endpoints.integrations import _ensure_seed, test_connector
+    from app.core.provider_http import set_test_transport
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import PluginInstallation
+    from app.services import card_payment_service as cps, connector_test_service as cts, integration_service as svc
+
+    user = SimpleNamespace(id=None)
+    async with AsyncSessionLocal() as db:
+        await _ensure_seed(db)
+        assert (await cts.test_connection(db, "PESAPAL"))["state"] == cts.NOT_CONFIGURED
+        await cps.save_config(db, SimpleNamespace(id=None, username="t", email="t@povu.example"), "SANDBOX",
+                              "ck-m60", "cs-m60", base_url="http://pesapal.test/pesapalv3")
+        await db.commit()
+        try:
+            set_test_transport(httpx.MockTransport(lambda r: httpx.Response(200, json={
+                "token": "t-1", "expiryDate": "2099-01-01T00:00:00Z", "status": "200"})))
+            assert (await cts.test_connection(db, "PESAPAL"))["state"] == cts.OK
+            set_test_transport(httpx.MockTransport(lambda r: httpx.Response(200, json={
+                "error": {"code": "invalid_consumer_key_or_secret_provided"}, "status": "500"})))
+            assert (await cts.test_connection(db, "PESAPAL"))["state"] == cts.AUTH_FAILED
+            # the marketplace endpoint reports the probe result, not a blanket OK
+            await svc.install_plugin(db, connector_code="pesapal", tenant_key="m60-t", environment="sandbox")
+            await db.commit()
+            out = await test_connector("pesapal", tenant_key="m60-t", db=db, current_user=user)
+            assert out["result"] == cts.AUTH_FAILED and out["probe"] == "adapter"
+            none = await test_connector("pesapal", tenant_key="m60-nobody", db=db, current_user=user)
+            assert none["result"] == cts.NOT_CONFIGURED
+        finally:
+            set_test_transport(None)
+            for inst in (await db.execute(select(PluginInstallation).where(PluginInstallation.tenant_key == "m60-t"))).scalars():
+                await db.delete(inst)
+            await db.commit()

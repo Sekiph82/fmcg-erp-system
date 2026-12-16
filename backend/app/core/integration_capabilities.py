@@ -86,7 +86,7 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="AI_PROVIDERS",
-        connector_code="ai_providers", category="AI", icon="🧠", auth_type="API_KEY", credential_store="env_only", live_capable=True, sla_minutes=60,
+        connector_code="ai_providers", category="AI", icon="🧠", auth_type="API_KEY", credential_store="own_table", live_capable=True, sla_minutes=60,
         label="AI Providers",
         status=IntegrationCapabilityStatus.SIMULATED_ONLY,
         live_env_vars=("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"),
@@ -126,7 +126,7 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="ETIMS",
-        connector_code="kra_etims", category="Regulatory", icon="🏛️", auth_type="API_KEY", credential_store="env_only", live_capable=True, sla_minutes=60,
+        connector_code="kra_etims", category="Regulatory", icon="🏛️", auth_type="API_KEY", credential_provider="etims", credential_store="provider_credentials", live_capable=True, sla_minutes=60,
         guide="Kenya Revenue Authority eTIMS API for invoice signing. Required for VAT-registered businesses.",
         label="KRA eTIMS (Kenya e-Invoice)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
@@ -153,7 +153,7 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="IOT",
-        connector_code="mqtt_broker", category="IoT", icon="🏭", auth_type="BASIC", credential_store="env_only", live_capable=True, sla_minutes=15,
+        connector_code="mqtt_broker", category="IoT", icon="🏭", auth_type="BASIC", credential_provider="mqtt", credential_store="provider_credentials", live_capable=True, sla_minutes=15,
         label="IoT / Machine Streaming (MQTT)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         live_env_vars=("MQTT_BROKER_URL", "MQTT_USERNAME", "MQTT_PASSWORD", "MQTT_TOPICS"),
@@ -166,7 +166,7 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="ECOMMERCE_SYNC",
-        connector_code="shopify", category="E-Commerce", icon="🛒", auth_type="OAUTH2", credential_store="env_only", live_capable=True, sync_op="ECOMMERCE_SYNC", sla_minutes=60,
+        connector_code="shopify", category="E-Commerce", icon="🛒", auth_type="OAUTH2", credential_provider="shopify", credential_store="provider_credentials", live_capable=True, sync_op="ECOMMERCE_SYNC", sla_minutes=60,
         label="E-commerce Sync (Shopify)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         live_env_vars=("SHOPIFY_SHOP_DOMAIN", "SHOPIFY_ACCESS_TOKEN", "SHOPIFY_LOCATION_ID",
@@ -531,8 +531,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         category="Platform",
         icon="🗄️",
         auth_type="API_KEY",
-        credential_provider='s3',
-        credential_store='provider_credentials',
+        credential_store='own_table',
         live_capable=True,
         sandbox_supported=True,
         production_execution_allowed=True,

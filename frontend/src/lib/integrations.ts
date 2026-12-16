@@ -246,6 +246,7 @@ export interface MarketplaceConnector {
   installation_status?: PluginInstallStatus | null;
   installed_version?: string | null;
   tenant_key?: string | null;
+  credentials_state?: string | null;
 }
 
 export interface MarketplaceCategory {
@@ -277,6 +278,7 @@ export interface PluginInstallation {
   notes?: string | null;
   created_at: string;
   updated_at: string;
+  credentials_state?: string | null;
 }
 
 export interface PluginLifecycleEvent {

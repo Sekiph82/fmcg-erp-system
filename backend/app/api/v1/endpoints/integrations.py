@@ -766,7 +766,23 @@ def _installation_read(obj) -> dict:
         "notes": obj.notes,
         "created_at": obj.created_at,
         "updated_at": obj.updated_at,
+        "credentials_state": None,
     }
+
+
+async def _installation_view(db: AsyncSession, obj) -> dict:
+    out = _installation_read(obj)
+    out["credentials_state"] = await svc.credentials_state(db, obj.connector_code, obj.config_json)
+    return out
+
+
+def _require_key_admin_for_credentials(current_user, connector_code: str, config) -> None:
+    """Credential values in a connector config are written to the encrypted store: same right as Provider keys."""
+    if not config:
+        return
+    _plain, creds = svc.split_connector_config(connector_code, config)
+    if creds:
+        _superuser_only(current_user)
 
 
 def _event_read(obj) -> dict:
@@ -812,6 +828,7 @@ async def list_marketplace(
 
     result = await db.execute(q)
     connectors = result.scalars().all()
+    cred_states = await svc.credential_states(db)
 
     return [
         {
@@ -837,6 +854,7 @@ async def list_marketplace(
             "installation_status": installations[c.connector_code].status if c.connector_code in installations else None,
             "installed_version": installations[c.connector_code].installed_version if c.connector_code in installations else None,
             "tenant_key": tenant_key if c.connector_code in installations else None,
+            "credentials_state": cred_states.get(c.connector_code),
         }
         for c in connectors
     ]
@@ -864,7 +882,7 @@ async def list_marketplace_installations(
     db: AsyncSession = Depends(get_db),
 ):
     rows = await svc.list_installations(db, tenant_key=tenant_key, status=status)
-    return [_installation_read(row) for row in rows]
+    return [await _installation_view(db, row) for row in rows]
 
 
 @router.get("/marketplace/events", response_model=List[PluginLifecycleEventRead],
@@ -887,6 +905,7 @@ async def install_marketplace_connector(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    _require_key_admin_for_credentials(current_user, connector_code, payload.config)
     row = await svc.install_plugin(
         db,
         connector_code=connector_code,
@@ -896,7 +915,7 @@ async def install_marketplace_connector(
         notes=payload.notes,
         actor_id=current_user.id,
     )
-    out = _installation_read(row)
+    out = await _installation_view(db, row)
     await db.commit()
     return out
 
@@ -909,6 +928,7 @@ async def update_marketplace_connector_config(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    _require_key_admin_for_credentials(current_user, connector_code, payload.config)
     row = await svc.update_plugin_config(
         db,
         connector_code=connector_code,
@@ -918,7 +938,7 @@ async def update_marketplace_connector_config(
         notes=payload.notes,
         actor_id=current_user.id,
     )
-    out = _installation_read(row)
+    out = await _installation_view(db, row)
     await db.commit()
     return out
 
@@ -946,7 +966,7 @@ async def transition_marketplace_connector(
         tenant_key=tenant_key,
         actor_id=current_user.id,
     )
-    out = _installation_read(row)
+    out = await _installation_view(db, row)
     await db.commit()
     return out
 
@@ -959,21 +979,23 @@ async def test_connector(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    """Test a configured connector (stub — real tests wired per connector)."""
-    r = await db.execute(
-        select(ConnectorRegistry).where(ConnectorRegistry.connector_code == connector_code)
-    )
-    connector = r.scalar_one_or_none()
-    if not connector:
-        raise HTTPException(404, f"Connector '{connector_code}' not found in registry")
+    """Real connection test: the connector's adapter makes its own lightweight authenticated call.
+    result: OK | AUTH_FAILED | PERMISSION_MISSING | UNREACHABLE | NOT_CONFIGURED (never a blanket OK)."""
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    from app.services import connector_test_service as cts
 
-    if connector.status == ConnectorStatus.COMING_SOON:
-        return {"connector_code": connector_code, "result": "NOT_AVAILABLE", "message": "Connector not yet available. Coming soon."}
+    connector = (await db.execute(
+        select(ConnectorRegistry).where(ConnectorRegistry.connector_code == connector_code))).scalar_one_or_none()
+    cap = get_capability_by_connector_code(connector_code)
+    if not connector or cap is None:
+        raise HTTPException(404, f"Connector '{connector_code}' not found in registry")
 
     installation = await svc.get_installation(db, connector_code, tenant_key=tenant_key)
     if not installation or installation.status in (PluginInstallStatus.DISABLED, PluginInstallStatus.UNINSTALLED):
-        return {"connector_code": connector_code, "result": "NOT_CONFIGURED", "message": "No active marketplace installation found. Install or enable the connector first."}
+        return {"connector_code": connector_code, "result": cts.NOT_CONFIGURED,
+                "message": "No active marketplace installation found. Install or enable the connector first."}
 
+    outcome = await cts.test_connection(db, cap.provider)
     await svc.record_plugin_event(
         db,
         installation=installation,
@@ -983,10 +1005,12 @@ async def test_connector(
         previous_status=installation.status.value,
         new_status=installation.status.value,
         actor_id=current_user.id,
-        message="Connector configuration metadata test passed",
+        message=f"Connection test: {outcome['state']}",
+        metadata={"state": outcome["state"], "probe": outcome["probe"]},
     )
     await db.commit()
-    return {"connector_code": connector_code, "result": "OK", "message": "Marketplace installation is active. Live credential test is connector-specific.", "installation_id": str(installation.id)}
+    return {"connector_code": connector_code, "result": outcome["state"], "message": outcome["detail"],
+            "probe": outcome["probe"], "latency_ms": outcome.get("latency_ms"), "installation_id": str(installation.id)}
 
 
 # ── Provider keys (M-Pesa, SMS, WhatsApp, e-mail) entered from the app ───────────────────────────────────────────

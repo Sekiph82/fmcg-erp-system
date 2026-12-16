@@ -163,10 +163,86 @@ def _loads_list(value: Optional[str]) -> list[str]:
     return [str(item) for item in parsed] if isinstance(parsed, list) else []
 
 
-def _dumps_config(value: Optional[Dict[str, Any]]) -> Optional[str]:
-    if value is None:
+NEEDS_REENTRY = "NEEDS_REENTRY"
+
+
+def split_connector_config(connector_code: str, config: Optional[Dict[str, Any]]) -> tuple[dict, dict]:
+    """Split marketplace config into (non-secret settings, credential values for the central encrypted store).
+
+    A key that names a field of the connector's provider-credentials form (field name or settings attribute) goes to the
+    store; any other secret-looking key is refused (HTTP 400): secrets are never kept in config_json (INT-002 / INT-043)."""
+    from fastapi import HTTPException
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    from app.core.secret_masking import is_secret_key
+    from app.services.provider_credentials import PROVIDERS
+
+    plain: dict = {}
+    creds: dict = {}
+    cap = get_capability_by_connector_code(connector_code)
+    fields = {}
+    if cap is not None and cap.credential_provider in PROVIDERS:
+        for field, attr, _label, _secret in PROVIDERS[cap.credential_provider]["fields"]:
+            fields[field.lower()] = field
+            fields[attr.lower()] = field
+    for key, value in (config or {}).items():
+        if str(key).lower() in fields:
+            if value not in (None, "", MASK_PLACEHOLDER):
+                creds[fields[str(key).lower()]] = value
+        elif key == "credentials":
+            continue                      # reference block written by the server
+        elif is_secret_key(key) or (isinstance(value, (dict, list)) and mask_secrets(value) != value):
+            raise HTTPException(400, f"'{key}' is a secret: enter credentials under Integrations > Provider keys, not in the connector config.")
+        else:
+            plain[key] = value
+    return plain, creds
+
+
+MASK_PLACEHOLDER = "***"
+
+
+async def store_connector_config(db: AsyncSession, connector_code: str, config: Optional[Dict[str, Any]],
+                                 actor_id: Optional[uuid.UUID], previous: Optional[str] = None) -> Optional[str]:
+    """JSON for config_json: non-secret settings plus a credential REFERENCE; credential values go to the encrypted store."""
+    if config is None:
         return None
-    return json.dumps(mask_secrets(value))
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    from app.services import provider_credentials as pc
+
+    plain, creds = split_connector_config(connector_code, config)
+    cap = get_capability_by_connector_code(connector_code)
+    if creds:
+        await pc.save(db, cap.credential_provider, creds, actor_id, commit=False)
+    if cap is not None and cap.credential_provider:
+        plain["credentials"] = {"store": "provider_credentials", "provider": cap.credential_provider}
+    return json.dumps(mask_secrets(plain))
+
+
+async def credential_states(db: AsyncSession) -> Dict[str, str]:
+    """connector_code -> SET | NOT_SET | NOT_REQUIRED for every marketplace connector (one read of the central store)."""
+    from app.core.integration_capabilities import marketplace_capabilities
+    from app.services import provider_credentials as pc
+    configured = {p["provider"]: p["configured"] for p in await pc.status(db)}
+    return {c.connector_code: ("NOT_REQUIRED" if not c.credential_provider else
+                               "SET" if configured.get(c.credential_provider) else "NOT_SET")
+            for c in marketplace_capabilities()}
+
+
+async def credentials_state(db: AsyncSession, connector_code: str, config_json: Optional[str] = None) -> str:
+    """SET | NOT_SET | NEEDS_REENTRY | NOT_REQUIRED for a connector, from the central store (never the values)."""
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    from app.services import provider_credentials as pc
+
+    cap = get_capability_by_connector_code(connector_code)
+    if cap is None or not cap.credential_provider:
+        return "NOT_REQUIRED"
+    row = next((p for p in await pc.status(db) if p["provider"] == cap.credential_provider), None)
+    if row and row["configured"]:
+        return "SET"
+    try:
+        marker = (json.loads(config_json or "{}").get("credentials") or {}).get("needs_reentry")
+    except ValueError:
+        marker = None
+    return NEEDS_REENTRY if marker else "NOT_SET"
 
 
 async def get_connector(db: AsyncSession, connector_code: str) -> ConnectorRegistry:
@@ -284,7 +360,7 @@ async def install_plugin(
         installation.status = PluginInstallStatus.INSTALLED
         installation.installed_version = connector.current_version
         installation.environment = environment
-        installation.config_json = _dumps_config(config)
+        installation.config_json = await store_connector_config(db, connector_code, config, actor_id)
         installation.installed_by_id = actor_id
         installation.installed_at = installation.installed_at or now
         installation.disabled_at = None
@@ -298,7 +374,7 @@ async def install_plugin(
             installed_version=connector.current_version,
             status=PluginInstallStatus.INSTALLED,
             environment=environment,
-            config_json=_dumps_config(config),
+            config_json=await store_connector_config(db, connector_code, config, actor_id),
             installed_by_id=actor_id,
             installed_at=now,
             last_updated_at=now,
@@ -391,7 +467,7 @@ async def update_plugin_config(
     if environment is not None:
         installation.environment = environment
     if config is not None:
-        installation.config_json = _dumps_config(config)
+        installation.config_json = await store_connector_config(db, connector_code, config, actor_id, installation.config_json)
     if notes is not None:
         installation.notes = notes
     installation.last_updated_at = datetime.now(timezone.utc)

@@ -286,6 +286,7 @@ class MarketplaceConnectorRead(BaseModel):
     installation_status: Optional[PluginInstallStatus] = None
     installed_version: Optional[str] = None
     tenant_key: Optional[str] = None
+    credentials_state: Optional[str] = None   # SET | NOT_SET | NOT_REQUIRED: entered in the central encrypted store?
 
 
 class PluginInstallRequest(BaseModel):
@@ -320,6 +321,7 @@ class PluginInstallationRead(BaseModel):
     notes: Optional[str]
     created_at: datetime
     updated_at: datetime
+    credentials_state: Optional[str] = None   # SET | NOT_SET | NEEDS_REENTRY | NOT_REQUIRED (central store; never the values)
 
 
 class PluginLifecycleEventRead(BaseModel):

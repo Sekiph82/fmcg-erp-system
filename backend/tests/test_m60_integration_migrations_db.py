@@ -23,3 +23,15 @@ async def test_crm_provider_value_removed_and_legacy_rows_relabelled():
         assert "CRM" not in labels and {"MPESA", "SHOPIFY", "GENERIC", "META_ADS"} <= labels
         legacy = (await db.execute(text("SELECT provider::text FROM integration_logs WHERE reference = 'm60-legacy-crm'"))).scalar_one()
         assert legacy == "GENERIC"
+
+
+async def test_legacy_masked_connector_config_marked_needs_reentry():
+    import json
+    from sqlalchemy import text
+    from app.db.session import AsyncSessionLocal
+    async with AsyncSessionLocal() as db:
+        raw = (await db.execute(text(
+            "SELECT config_json FROM integration_plugin_installations WHERE tenant_key = 'm60-legacy'"))).scalar_one()
+    cfg = json.loads(raw)
+    assert "consumer_secret" not in cfg and cfg["shortcode"] == "174379" and cfg["note"] == "POVU"
+    assert cfg["credentials"]["needs_reentry"] is True

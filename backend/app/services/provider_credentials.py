@@ -72,9 +72,65 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         ("client_secret", "MICROSOFT_OAUTH_CLIENT_SECRET", "Client secret", True),
         ("tenant", "MICROSOFT_OAUTH_TENANT", "Tenant (common, organizations or a tenant ID)", False),
     ]},
+    # M60 INT-002/043: every connector with a settings-based adapter keeps its credentials here (encrypted), never in config_json.
+    "meta_ads": {"label": "Meta Ads (Marketing API)", "fields": [
+        ("access_token", "META_ADS_ACCESS_TOKEN", "Marketing API access token", True),
+        ("pixel_id", "META_PIXEL_ID", "Meta pixel / dataset ID (conversions)", False),
+    ]},
+    "google_ads": {"label": "Google Ads", "fields": [
+        ("developer_token", "GOOGLE_ADS_DEVELOPER_TOKEN", "Developer token", True),
+        ("access_token", "GOOGLE_ADS_ACCESS_TOKEN", "OAuth access token", True),
+        ("login_customer_id", "GOOGLE_ADS_LOGIN_CUSTOMER_ID", "Manager (login) customer ID", False),
+        ("conversion_action", "GOOGLE_ADS_CONVERSION_ACTION", "Conversion action resource name", False),
+    ]},
+    "linkedin_ads": {"label": "LinkedIn Ads", "fields": [
+        ("access_token", "LINKEDIN_ADS_ACCESS_TOKEN", "Marketing API access token", True),
+        ("access_tier", "LINKEDIN_ADS_ACCESS_TIER", "Access tier: development or standard", False),
+        ("conversion_id", "LINKEDIN_ADS_CONVERSION_ID", "Conversion rule ID", False),
+    ]},
+    "tiktok_ads": {"label": "TikTok Ads", "fields": [
+        ("access_token", "TIKTOK_ADS_ACCESS_TOKEN", "Business API access token", True),
+        ("app_secret", "TIKTOK_ADS_APP_SECRET", "App secret", True),
+        ("event_source_id", "TIKTOK_EVENT_SOURCE_ID", "Events API event set ID", False),
+    ]},
+    "social": {"label": "Social publishing (Facebook, Instagram, LinkedIn, TikTok, YouTube, X)", "fields": [
+        ("meta_app_id", "META_APP_ID", "Meta app ID", False),
+        ("meta_app_secret", "META_APP_SECRET", "Meta app secret (verifies webhooks)", True),
+        ("meta_webhook_verify_token", "META_WEBHOOK_VERIFY_TOKEN", "Meta webhook verify token", True),
+        ("meta_page_access_token", "META_PAGE_ACCESS_TOKEN", "Facebook Page / Instagram access token", True),
+        ("linkedin_access_token", "LINKEDIN_SOCIAL_ACCESS_TOKEN", "LinkedIn organisation access token", True),
+        ("tiktok_access_token", "TIKTOK_SOCIAL_ACCESS_TOKEN", "TikTok Content Posting access token", True),
+        ("tiktok_client_secret", "TIKTOK_CLIENT_SECRET", "TikTok client secret (verifies webhooks)", True),
+        ("youtube_access_token", "YOUTUBE_SOCIAL_ACCESS_TOKEN", "YouTube access token", True),
+        ("x_access_token", "X_SOCIAL_ACCESS_TOKEN", "X access token", True),
+    ]},
+    "shopify": {"label": "Shopify", "fields": [
+        ("shop_domain", "SHOPIFY_SHOP_DOMAIN", "Shop domain (<store>.myshopify.com)", False),
+        ("access_token", "SHOPIFY_ACCESS_TOKEN", "Admin API access token (custom app)", True),
+        ("location_id", "SHOPIFY_LOCATION_ID", "Shopify location ID (stock)", False),
+        ("customer_id", "SHOPIFY_CUSTOMER_ID", "ERP customer web orders are booked against", False),
+        ("warehouse_id", "SHOPIFY_WAREHOUSE_ID", "ERP warehouse for web orders and stock", False),
+    ]},
+    "etims": {"label": "KRA eTIMS", "fields": [
+        ("provider", "ETIMS_PROVIDER", "simulation or http", False),
+        ("api_url", "ETIMS_API_URL", "KRA / middleware base URL", False),
+        ("pin", "ETIMS_PIN", "Taxpayer PIN", False),
+        ("branch_id", "ETIMS_BRANCH_ID", "Branch ID (bhfId)", False),
+        ("device_serial_no", "ETIMS_DEVICE_SERIAL_NO", "Device serial number", False),
+        ("environment", "ETIMS_ENV", "sandbox or production", False),
+    ]},
+    "mqtt": {"label": "MQTT broker (factory IoT)", "fields": [
+        ("broker_url", "MQTT_BROKER_URL", "Broker URL (mqtts://host:8883)", False),
+        ("username", "MQTT_USERNAME", "Username", False),
+        ("password", "MQTT_PASSWORD", "Password", True),
+        ("topics", "MQTT_TOPICS", "Topic filters (comma separated)", False),
+    ]},
 }
 REQUIRED = {"voice": ("provider", "username", "api_key", "phone_number", "callback_secret"), "google": ("client_id", "client_secret"), "microsoft": ("client_id", "client_secret"), "mpesa": ("shortcode", "consumer_key", "consumer_secret", "passkey"), "sms": ("provider", "account", "api_key"),
-            "whatsapp": ("phone_number_id", "access_token"), "email": ("host", "from_email")}
+            "whatsapp": ("phone_number_id", "access_token"), "email": ("host", "from_email"),
+            "meta_ads": ("access_token",), "google_ads": ("developer_token", "access_token"), "linkedin_ads": ("access_token",),
+            "tiktok_ads": ("access_token",), "social": ("meta_page_access_token",), "shopify": ("shop_domain", "access_token"),
+            "etims": ("api_url", "pin", "branch_id"), "mqtt": ("broker_url",)}
 
 
 def _cipher() -> Fernet:
@@ -143,7 +199,7 @@ async def status(db) -> list[dict]:
     return out
 
 
-async def save(db, provider: str, values: dict, user_id) -> None:
+async def save(db, provider: str, values: dict, user_id, commit: bool = True) -> None:
     from app.models.utilities import ConfigCategory, SystemConfig
 
     spec = PROVIDERS.get(provider)
@@ -179,3 +235,5 @@ async def save(db, provider: str, values: dict, user_id) -> None:
     cfg.updated_by_id = user_id
     await db.flush()
     await apply(db)
+    if commit:
+        await db.commit()

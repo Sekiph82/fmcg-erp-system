@@ -52,7 +52,8 @@ def mask_text(text: Optional[str], limit: Optional[int] = None) -> Optional[str]
 def mask_secrets(value: Any) -> Any:
     """Deep copy of `value` with secret-keyed values replaced and string values text-masked."""
     if isinstance(value, dict):
-        return {k: (MASK if is_secret_key(k) and v not in (None, "") else mask_secrets(v)) for k, v in value.items()}
+        return {k: (mask_secrets(v) if isinstance(v, dict) and str(k).lower() == "credentials"   # a credential REFERENCE block
+                    else MASK if is_secret_key(k) and v not in (None, "") else mask_secrets(v)) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
         return [mask_secrets(v) for v in value]
     if isinstance(value, str):
