@@ -1,17 +1,21 @@
 {
   "contract": "povu-ecosystem",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "status": "released",
-  "released_at": "2026-12-09",
+  "released_at": "2026-12-16",
   "schema": "v1/povu-contract.schema.json",
   "schema_id": "urn:povu:contract:v1",
-  "content_sha256": "45ffcb341de84586280cf4bc29d632424fe4276df158f8b2d9a85f4e88a17bd4",
+  "content_sha256": "02ee6252c2ab1a8579b87d4b4024842b601cea35ab385aa1f36a0ca76f6c2da4",
   "consumers": {
     "formulab": "pin version + content_sha256; dependency ECO-03.001",
     "packlab": "pin version + content_sha256; dependency PL-0507"
   },
   "compatibility": "1.x adds optional fields or new $defs only; a removed/renamed field, a new required field or a narrowed enum is 2.0.0",
   "changelog": [
+    {
+      "version": "1.7.0",
+      "change": "M60 stock commands (additive): error code unit_mismatch (quantity.unit not convertible to the ERP stock unit); stock_movement_payload gains optional reason_code (COUNT, TRANSFER, SCRAP, SAMPLE_DRAW, LAB_SAMPLE, LAB_TRIAL, STABILITY), reference (trial/study id) and to_location_code. Raw-material commands are limited to those reason codes, require a lot, and book only after manager approval (command_result status pending_approval). Every 1.6.x payload stays valid."
+    },
     {
       "version": "1.6.0",
       "change": "ERP read projections for PackLab PL-0508 (additive): feed and snapshot entities bom, bom_line (own record per line, linked by bom_id), lot, stock_balance (on hand per warehouse/location/lot, read-only; stock changes only through stock.* commands) and filling_target (ERP fill profile: fill volume + unit, symmetric tolerance %, density, finished SKU, linked packaging BOM). No costs are published. Line/filler constraints are not in 1.6.0 (no ERP source yet). Every 1.5.x payload and digest stays valid."
@@ -46,6 +50,12 @@
     }
   ],
   "previous": [
+    {
+      "version": "1.6.0",
+      "released_at": "2026-12-09",
+      "content_sha256": "45ffcb341de84586280cf4bc29d632424fe4276df158f8b2d9a85f4e88a17bd4",
+      "erp_commit": "2ce2e06b"
+    },
     {
       "version": "1.5.0",
       "released_at": "2026-12-04",

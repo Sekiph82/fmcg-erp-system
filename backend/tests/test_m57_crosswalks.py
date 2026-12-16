@@ -134,11 +134,19 @@ async def test_crosswalk_and_price_proposals_need_an_independent_erp_decision():
             r = await decide(p_ok)                                                  # the proposer cannot approve it
             assert r.status_code == 403 and r.json()["detail"]["code"] == "independent_approval_required"
             app.dependency_overrides[get_current_user] = lambda: _staff(ids["buyer"], "products.view")
+            only_products = {x["command_id"] for x in (await c.get("/api/v1/ecosystem-proposals")).json()}
+            assert p_ok in only_products and p_price not in only_products and p_no not in only_products   # M60 INT-034: price needs procurement.view
+            app.dependency_overrides[get_current_user] = lambda: _staff(ids["buyer"], "procurement.view")
+            assert {x["command_id"] for x in (await c.get("/api/v1/ecosystem-proposals")).json()} >= {p_price, p_no}
+            assert p_ok not in {x["command_id"] for x in (await c.get("/api/v1/ecosystem-proposals")).json()}
+            app.dependency_overrides[get_current_user] = lambda: _staff(ids["buyer"], "inventory.view")
+            assert (await c.get("/api/v1/ecosystem-proposals")).status_code == 403
+            app.dependency_overrides[get_current_user] = lambda: _staff(ids["buyer"], "products.view", "procurement.view")
             listed = {x["command_id"]: x for x in (await c.get("/api/v1/ecosystem-proposals")).json()}
             assert set(listed) >= {p_ok, p_price}
             assert listed[p_ok]["issued_by_name"] == "POVU formulation chemist"   # the proposer by name, not the IdP subject
             assert (await decide(p_ok)).status_code == 403                          # lacks products.edit
-            app.dependency_overrides[get_current_user] = lambda: _staff(ids["buyer"], "products.view", "products.edit",
+            app.dependency_overrides[get_current_user] = lambda: _staff(ids["buyer"], "products.view", "procurement.view", "products.edit",
                                                                         "procurement.create")
             r = await decide(p_ok)
             assert r.status_code == 200 and r.json()["decision"] == "approved", r.text

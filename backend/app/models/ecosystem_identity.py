@@ -58,6 +58,8 @@ class ServiceAccount(Base):
     client_version = Column(String(100), nullable=True)
     last_feed_sequence = Column(BigInteger, nullable=True)
     last_feed_at = Column(DateTime(timezone=True), nullable=True)
+    acked_sequence = Column(BigInteger, nullable=True)           # M60 INT-023: the highest sequence the client confirmed it APPLIED
+    acked_at = Column(DateTime(timezone=True), nullable=True)
     created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
 

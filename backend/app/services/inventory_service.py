@@ -96,8 +96,9 @@ async def _get_stock_for_update(
     warehouse_id: uuid.UUID,
     product_id: uuid.UUID,
     lot_id: Optional[uuid.UUID],
+    location_id: Optional[uuid.UUID] = None,
 ) -> Optional[Stock]:
-    """Fetch the stock row with a row-level lock to prevent concurrent writes."""
+    """Fetch the stock row with a row-level lock to prevent concurrent writes. location_id (M60) narrows it to one bin."""
     await lock_inventory_identity(db, stock_identity(
         stock_type=StockType.PRODUCT,
         warehouse_id=warehouse_id,
@@ -113,6 +114,8 @@ async def _get_stock_for_update(
         filters.append(Stock.lot_id == lot_id)
     else:
         filters.append(Stock.lot_id.is_(None))
+    if location_id:
+        filters.append(Stock.location_id == location_id)
 
     result = await db.execute(
         select(Stock)
@@ -129,6 +132,7 @@ def _upsert_stock(
     product_id: uuid.UUID,
     lot_id: Optional[uuid.UUID],
     delta: Decimal,
+    location_id: Optional[uuid.UUID] = None,
 ) -> Stock:
     if existing:
         existing.quantity_on_hand += delta
@@ -139,6 +143,7 @@ def _upsert_stock(
         warehouse_id=warehouse_id,
         product_id=product_id,
         lot_id=lot_id,
+        location_id=location_id,
         quantity_on_hand=delta,
         quantity_reserved=Decimal("0"),
         quantity_available=delta,
@@ -178,6 +183,7 @@ async def stock_entry(
         product_id=req.product_id,
         lot_id=lot_id,
         destination_warehouse_id=req.warehouse_id,
+        destination_location_id=req.location_id,
         quantity=req.quantity,
         unit_cost=req.unit_cost,
         total_cost=total_cost,
@@ -188,8 +194,8 @@ async def stock_entry(
     db.add(movement)
     await db.flush()
 
-    existing = await _get_stock_for_update(db, req.warehouse_id, req.product_id, lot_id)
-    stock = _upsert_stock(existing, req.warehouse_id, req.product_id, lot_id, req.quantity)
+    existing = await _get_stock_for_update(db, req.warehouse_id, req.product_id, lot_id, req.location_id)
+    stock = _upsert_stock(existing, req.warehouse_id, req.product_id, lot_id, req.quantity, req.location_id)
     if not existing:
         db.add(stock)
 
@@ -225,7 +231,7 @@ async def stock_issue(
         lot_id = lot.id
 
     # Lock and check stock
-    stock = await _get_stock_for_update(db, req.warehouse_id, req.product_id, lot_id)
+    stock = await _get_stock_for_update(db, req.warehouse_id, req.product_id, lot_id, req.location_id)
     available = stock.quantity_available if stock else Decimal("0")
     if available < req.quantity:
         raise InsufficientStockError(available, req.quantity, product.name, warehouse.name)
@@ -238,6 +244,7 @@ async def stock_issue(
         product_id=req.product_id,
         lot_id=lot_id,
         source_warehouse_id=req.warehouse_id,
+        source_location_id=req.location_id,
         quantity=req.quantity,
         notes=req.notes,
         created_by_id=created_by_id,

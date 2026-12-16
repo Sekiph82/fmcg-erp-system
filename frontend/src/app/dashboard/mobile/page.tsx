@@ -16,6 +16,8 @@ export default function MobileHubPage() {
   }, []);
 
   const links = [
+    { href: "/dashboard/handheld/stock", label: tx("Handheld stock work"), desc: tx("Count, transfer, scrap and sample draw by scanning") },
+    { href: "/dashboard/handheld/approvals", label: tx("Stock adjustment approvals"), desc: tx("Managers approve counts, transfers, scrap and samples") },
     { href: "/dashboard/mobile/approvals", label: tx("Approval Inbox"), desc: tx("Approve or reject pending requests") },
     { href: "/dashboard/mobile/devices", label: tx("Device Manager"), desc: tx("Manage registered push token devices") },
     { href: "/dashboard/approvals", label: tx("Full Approval Console"), desc: tx("Desktop approval workflow") },

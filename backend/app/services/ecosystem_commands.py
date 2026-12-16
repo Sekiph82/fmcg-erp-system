@@ -19,6 +19,7 @@ POST /api/v1/sync/commands, service account scope commands.write, own company on
 """
 from __future__ import annotations
 
+import json
 import uuid
 from decimal import Decimal
 
@@ -80,12 +81,25 @@ async def current_version(db: AsyncSession, company_id, record_id) -> int:
                                   "AND sequence IS NOT NULL"), {"c": company_id, "r": record_id})).scalar()
 
 
-async def _stock(db: AsyncSession, cmd: dict, user_id) -> dict:
-    """stock.movement / stock.count / stock.correction on the ERP ledger (products)."""
-    from app.models.inventory import Stock
-    from app.models.master import Product, Warehouse
+MATERIAL_REASONS = {"TRANSFER", "SCRAP", "SAMPLE_DRAW", "LAB_SAMPLE", "LAB_TRIAL", "STABILITY"}
+MATERIAL_REFUSAL = ("Raw materials (materials) accept only stock.count, an in-warehouse transfer, scrap or a sample draw "
+                    "(reason_code TRANSFER, SCRAP, SAMPLE_DRAW, LAB_SAMPLE, LAB_TRIAL, STABILITY); goods receipt and production "
+                    "consumption stay ERP processes.")
+
+
+async def _stock(db: AsyncSession, cmd: dict, user, service_company) -> dict:
+    """stock.movement / stock.count / stock.correction on the ERP ledger.
+
+    Products: a movement in/out is booked at once; a count, or a movement with reason_code TRANSFER/SCRAP/SAMPLE_DRAW/LAB_*, becomes a
+    pending adjustment that the responsible manager approves (M60 D2-D4). Raw materials: only count, in-warehouse transfer, scrap
+    and sample draw, always with a lot, always pending approval."""
+    from app.models.inventory import Stock, StockMovement, StockType
+    from app.models.master import Material, Product, Warehouse
     from app.schemas.inventory import StockEntryRequest, StockIssueRequest
+    from app.services import ecosystem_stock as es
     from app.services import inventory_service as inv
+    from app.services import stock_adjustments as sa
+    user_id = user.id
     p = cmd["payload"]
     try:
         validate("stock_movement_payload", p)
@@ -95,28 +109,56 @@ async def _stock(db: AsyncSession, cmd: dict, user_id) -> dict:
     if cmd["type"] == "stock.correction":
         if not p.get("reverses_movement_id"):
             raise CommandError(422, "validation_failed", "A correction names the movement it reverses (reverses_movement_id).")
+        orig = await db.get(StockMovement, uuid.UUID(p["reverses_movement_id"]))
+        if orig is not None and orig.stock_type == StockType.MATERIAL:
+            raise CommandError(422, "validation_failed", MATERIAL_REFUSAL)
         mv = await inv.reverse_movement_record(db, uuid.UUID(p["reverses_movement_id"]), user_id)
         return {"entity": "stock_balance", "record_id": str(mv.id)}
-    item, wh = await db.get(Product, uuid.UUID(p["item"]["id"])), await db.get(Warehouse, uuid.UUID(p["warehouse"]["id"]))
+    wh = await db.get(Warehouse, uuid.UUID(p["warehouse"]["id"]))
     if wh is None or wh.code != p["warehouse"]["code"]:
         raise CommandError(422, "validation_failed", "Unknown warehouse (ERP id and code must both match).")
-    if item is None or item.sku != p["item"]["code"]:
-        raise CommandError(422, "validation_failed", "Stock commands move ERP products (id and SKU must both match); materials are "
-                                                     "received and issued through ERP goods receipt and production.")
-    qty = Decimal(p["quantity"]["value"])
-    if cmd["type"] == "stock.count":
-        stock = (await db.execute(select(Stock).where(Stock.warehouse_id == wh.id, Stock.product_id == item.id,
-                                                      Stock.lot_id.is_(None)))).scalar_one_or_none()
-        if stock is None:
-            mv = await inv.stock_entry(db, StockEntryRequest(product_id=item.id, warehouse_id=wh.id, quantity=qty, reference=ref,
-                                                             notes=f"count: {p['reason']}"), user_id)
-        else:
-            mv = await inv.adjust_stock_record(db, stock.id, qty, p["reason"], ref, user_id)
-        return {"entity": "stock_balance", "record_id": str(mv.id)}
+    item_id = uuid.UUID(p["item"]["id"])
+    item, kind = await db.get(Product, item_id), "product"
+    if item is not None and item.sku != p["item"]["code"]:
+        item = None
+    if item is None:
+        item, kind = await db.get(Material, item_id), "material"
+        if item is not None and item.code != p["item"]["code"]:
+            item = None
+    if item is None:
+        raise CommandError(422, "validation_failed", "Unknown item (ERP id and code must both match a product SKU or material code).")
+    reason_code = p.get("reason_code") or ("COUNT" if cmd["type"] == "stock.count" else None)
+    if cmd["type"] == "stock.count" and reason_code != "COUNT":
+        raise CommandError(422, "validation_failed", "A stock.count carries reason_code COUNT (or none).")
+    if cmd["type"] == "stock.movement" and reason_code == "COUNT":
+        raise CommandError(422, "validation_failed", "A count is sent as stock.count.")
+    if kind == "material" and reason_code not in ({"COUNT"} | MATERIAL_REASONS):
+        raise CommandError(422, "validation_failed", MATERIAL_REFUSAL)
+    if kind == "material" and p.get("direction") == "in":
+        raise CommandError(422, "validation_failed", MATERIAL_REFUSAL)
+    qty = es.to_erp_unit(p["quantity"]["value"], p["quantity"]["unit"], item.uom)     # INT-015: unit_mismatch unless convertible
+    loc = await es.resolve_location(db, wh.id, p.get("location_code"))                  # INT-016: unknown bin -> 422
+    loc_id = loc.id if loc else None
+    pending = reason_code is not None            # count, transfer, scrap, sample: waits for the responsible manager
+    if pending:
+        to_loc = await es.resolve_location(db, wh.id, p.get("to_location_code"))
+        lot = await es.resolve_lot(db, kind, item.id, p.get("lot_no"))                  # materials: lot mandatory (below)
+        if kind == "material" and lot is None:
+            raise CommandError(422, "validation_failed", "A lot is mandatory on every raw-material movement (lot_no).")
+        try:
+            adj = await sa.request(db, reason_code=reason_code, item_kind=kind, item=item, warehouse=wh, location=loc, to_location=to_loc,
+                                   lot=lot, quantity=qty, reason=p["reason"], reference=p.get("reference"), user=user,
+                                   source="command", command_id=uuid.UUID(cmd["command_id"]))
+        except HTTPException as exc:
+            raise CommandError(422, "validation_failed", _refusal(exc)) from exc
+        if adj is None:                                                                 # counted = book: nothing to approve
+            return {"entity": "stock_balance"}
+        return {"status": "pending_approval", "approval_request_id": str(adj.id)}
     if p.get("direction") not in ("in", "out"):
         raise CommandError(422, "validation_failed", "A stock movement needs direction in or out.")
+    lot = await es.resolve_lot(db, "product", item.id, p.get("lot_no"), create=p["direction"] == "in")
     req = dict(product_id=item.id, warehouse_id=wh.id, quantity=qty, lot_number=p.get("lot_no"), reference=ref, notes=p["reason"],
-               idempotency_key=cmd["idempotency_key"][:64])
+               location_id=loc_id, idempotency_key=es.stock_ref(str(service_company), cmd["idempotency_key"]))
     mv = await (inv.stock_entry(db, StockEntryRequest(**req), user_id) if p["direction"] == "in"
                 else inv.stock_issue(db, StockIssueRequest(**req), user_id))
     return {"entity": "stock_balance", "record_id": str(mv.id)}
@@ -177,12 +219,14 @@ async def _revision_evidence(db: AsyncSession, p: dict, user_id) -> None:
                              "actor_linked_erp_user": actor is not None})
 
 
-async def _apply(db: AsyncSession, cmd: dict, service, user_id) -> dict:
+async def _apply(db: AsyncSession, cmd: dict, service, user) -> dict:
+    user_id = user.id
     t = cmd["type"]
     if t in PROPOSALS:
         return {"status": "pending_approval", "approval_request_id": cmd["command_id"]}
     if t.startswith("stock."):
-        return {"status": "applied", **await _stock(db, cmd, user_id)}
+        out = await _stock(db, cmd, user, service.company_id)
+        return {"status": "applied", **out} if "status" not in out else out
     if t in PACKAGING_EVIDENCE:
         p = cmd["payload"]
         try:
@@ -203,6 +247,21 @@ async def _apply(db: AsyncSession, cmd: dict, service, user_id) -> dict:
     return {"status": "applied", "entity": "packaging_spec_release", "record_id": out["id"]}
 
 
+async def _claim(db: AsyncSession, doc: dict, digest: str, service) -> bool:
+    """Atomic idempotency claim (INT-014): INSERT ... ON CONFLICT DO NOTHING on (company_id, idempotency_key). A concurrent duplicate
+    waits for the winner's transaction, then sees the stored result (replay) - or, if the winner released its claim (retryable
+    failure) or rolled back, claims and runs itself."""
+    got = await db.execute(text(
+        "INSERT INTO sync_commands (id, company_id, idempotency_key, payload_sha256, type, status, service_account_id, "
+        "issued_by_subject, payload, result, expected_version, payload_digest) VALUES (:i, :c, :k, :h, :t, 'processing', :sa, :by, "
+        "CAST(:p AS jsonb), '{}'::jsonb, :ev, :pd) "
+        "ON CONFLICT (company_id, idempotency_key) DO NOTHING RETURNING id"),
+        {"i": doc["command_id"], "c": service.company_id, "k": doc["idempotency_key"], "h": digest, "t": doc["type"],
+         "sa": service.id, "by": doc["issued_by"]["user_id"], "p": json.dumps(doc["payload"]), "ev": doc.get("expected_version"),
+         "pd": canonical_sha256(doc["payload"])})
+    return got.first() is not None
+
+
 async def handle(db: AsyncSession, doc: dict, service) -> tuple[dict, bool]:
     """(command_result, replayed). Raises CommandError for refusals before acceptance (nothing stored)."""
     from app.core.access_control import has_permission
@@ -214,15 +273,20 @@ async def handle(db: AsyncSession, doc: dict, service) -> tuple[dict, bool]:
     if uuid.UUID(doc["company_id"]) != service.company_id:
         raise CommandError(403, "forbidden", "The command names another company than this service account.")
     digest = canonical_sha256({k: v for k, v in doc.items() if k != "issued_at"})
-    prior = (await db.execute(select(SyncCommand).where(SyncCommand.idempotency_key == doc["idempotency_key"],
-                                                        text("company_id = :c").bindparams(c=service.company_id)))
-             ).scalar_one_or_none()
-    if prior is not None:
+    claimed = await _claim(db, doc, digest, service)
+    if not claimed:
+        prior = (await db.execute(select(SyncCommand).where(SyncCommand.idempotency_key == doc["idempotency_key"],
+                                                            text("company_id = :c").bindparams(c=service.company_id)))
+                 ).scalar_one()
         if prior.payload_sha256 != digest:
             raise CommandError(409, "idempotency_conflict", "This idempotency key was already used with a different command.")
         return prior.result, True
     target = doc.get("target") or {}
     if target.get("id"):
+        # INT-013: number every committed change first (same mechanism and advisory lock as the feed read), so a change the
+        # client has not read yet is still seen by the version check
+        from app.services.ecosystem_feed import sequence_pending
+        await sequence_pending(db, service.company_id)
         have = await current_version(db, service.company_id, uuid.UUID(target["id"]))
         if have != doc["expected_version"]:
             raise CommandError(409, "version_conflict", "The record changed since the client read it.", current_version=have)
@@ -235,7 +299,7 @@ async def handle(db: AsyncSession, doc: dict, service) -> tuple[dict, bool]:
         if not has_permission(user, RIGHTS[doc["type"]]):
             raise CommandError(403, "forbidden", f"The issuing person lacks the ERP right {RIGHTS[doc['type']]}.")
         async with db.begin_nested():
-            result.update(await _apply(db, doc, service, user.id))
+            result.update(await _apply(db, doc, service, user))
     except CommandError as exc:
         result.update(status="rejected", error=exc.envelope(doc["command_id"]))
     except HTTPException as exc:      # an ERP rule refused it (stock below zero, reversal rule, import refusal, ...)
@@ -249,9 +313,13 @@ async def handle(db: AsyncSession, doc: dict, service) -> tuple[dict, bool]:
                                   reference_type="sync_command", reference_id=doc["command_id"], error=str(exc)[:500],
                                   error_code="internal_error")
     validate("command_result", result)
-    db.add(SyncCommand(id=uuid.UUID(doc["command_id"]), idempotency_key=doc["idempotency_key"], payload_sha256=digest, type=doc["type"],
-                       status=result["status"], service_account_id=service.id, issued_by_subject=doc["issued_by"]["user_id"],
-                       target_id=uuid.UUID(target["id"]) if target.get("id") else None,
-                       payload=doc["payload"], result=result))
+    if (result.get("error") or {}).get("retryable"):
+        # INT-014/021: a retryable failure (internal error, timeout, lock conflict) is not a final result: release the claim so
+        # a resend of the same key runs the command again
+        await db.execute(text("DELETE FROM sync_commands WHERE id = :i"), {"i": doc["command_id"]})
+        return result, False
+    await db.execute(text("UPDATE sync_commands SET status = :s, result = CAST(:r AS jsonb), "
+                          "target_id = CAST(:t AS uuid) WHERE id = :i"),
+                     {"s": result["status"], "r": json.dumps(result), "t": target.get("id"), "i": doc["command_id"]})
     await db.flush()
     return result, False
