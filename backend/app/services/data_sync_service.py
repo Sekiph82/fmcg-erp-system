@@ -105,6 +105,63 @@ def decrypt(v: Optional[str]) -> Optional[str]:
     return _cipher().decrypt(v.encode()).decode() if v else None
 
 
+# ── who a sync runs as (M60 INT-031/032/033) ─────────────────────────────────
+
+def check_run_permission(u, target: str, direction: str, mapping: list[dict]) -> None:
+    """The user's right to run (or define) a sync on `target`: export needs the target's view/edit right, inbound write or
+    propose needs its edit right; commercial-control fields need a CRM administrator. Raises SyncError."""
+    from app.core.access_control import has_any_permission
+    spec = TARGETS[target]
+    if direction == "OUT":
+        if not (u.is_superuser or has_any_permission(u, (*spec.get("view_perm", ()), *spec["perm"]))):
+            raise SyncError(403, f"You may not export {target}.")
+    elif spec.get("mode") == "read_only":
+        raise SyncError(409, read_only_reason(spec, target))
+    elif not (u.is_superuser or has_any_permission(u, spec["perm"])):
+        raise SyncError(403, f"You may not change {target}.")
+    guarded = {m["target"] for m in mapping} & CONTROLLED_FIELDS
+    if guarded and not (u.is_superuser or has_any_permission(u, ("crm.edit_all",))):
+        raise SyncError(403, f"This sync changes {', '.join(sorted(guarded))}: only CRM administrators may run it.")
+
+
+async def authorize_owner(db: AsyncSession, sync: SyncDefinition):
+    """Scheduled and webhook runs execute as the sync's creator, checked afresh at run time: the creator must still exist,
+    be active and hold the target permission. Returns the loaded user or raises SyncError(403, 'owner lacks permission ...')."""
+    from sqlalchemy.orm import selectinload
+    from app.models.role import Role
+    from app.models.user import User
+    owner = (await db.execute(select(User).options(selectinload(User.roles).selectinload(Role.permissions),
+                                                    selectinload(User.roles).selectinload(Role.access_scopes),
+                                                    selectinload(User.access_scopes))
+                              .where(User.username == (sync.created_by or "")))).scalar_one_or_none()
+    if owner is None:
+        raise SyncError(403, "owner lacks permission: the user who created this sync no longer exists.")
+    if not owner.is_active:
+        raise SyncError(403, f"owner lacks permission: {owner.username} is deactivated.")
+    try:
+        check_run_permission(owner, sync.target, sync.direction, sync.mapping)
+    except SyncError as e:
+        raise SyncError(403, f"owner lacks permission: {owner.username}: {e}")
+    return owner
+
+
+async def fail_without_running(db: AsyncSession, sync: SyncDefinition, trigger: str, reason: str) -> SyncRun:
+    """Record a FAILED run that never started, and tell the people who administer syncs."""
+    run = SyncRun(sync_id=sync.id, version=sync.version, trigger=trigger, status="FAILED", errors=[{"error": reason}],
+                  run_by=sync.created_by or "scheduler", finished_at=_now(), counts={})
+    db.add(run)
+    await db.flush()
+    try:
+        from app.services.notifications_service import notify_permission_holders
+        from app.models.notifications import NotificationType
+        await notify_permission_holders(db, "crm.edit_all", f"Data sync {sync.name} did not run", reason, reference_type="ds_sync",
+                                        reference_id=str(sync.id), module="crm", notification_type=NotificationType.WARNING)
+    except Exception:           # a notification problem must not hide the FAILED run
+        import logging
+        logging.getLogger(__name__).exception("data sync: could not notify administrators")
+    return run
+
+
 # ── mapping validation and transforms ────────────────────────────────────────
 
 def validate_mapping(target: str, key_field: str, mapping: list[dict], spec: Optional[dict] = None, direction: str = "IN") -> list[dict]:
@@ -625,13 +682,19 @@ async def tick(db: AsyncSession) -> int:
     await db.commit()
     for s in due:
         try:
+            owner = await authorize_owner(db, s)
             if s.direction == "IN":
-                await run_in(db, s, await pull(s), dry_run=False, user="scheduler", trigger="SCHEDULE")
+                await run_in(db, s, await pull(s), dry_run=False, user=owner.username, trigger="SCHEDULE", actor=owner)
             else:
-                await run_out(db, s, dry_run=False, user="scheduler")
+                await run_out(db, s, dry_run=False, user=owner.username, actor=owner, trigger="SCHEDULE")
         except SyncError as e:
-            db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULE", status="FAILED", errors=[{"error": str(e)}],
-                           run_by="scheduler", finished_at=_now()))
+            await db.rollback()
+            await db.refresh(s)                       # the rollback expired it
+            if str(e).startswith("owner lacks permission"):
+                await fail_without_running(db, s, "SCHEDULE", str(e))
+            else:
+                db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULE", status="FAILED", errors=[{"error": str(e)}],
+                               run_by=s.created_by or "scheduler", finished_at=_now()))
         await db.commit()
         n += 1
     return n

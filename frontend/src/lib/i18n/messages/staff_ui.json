@@ -16409,7 +16409,10 @@
   "Collect screen": "Collect screen",
   "Send visit": "Send visit",
   "Send order": "Send order",
-  "Send collection": "Send collection"
+  "Send collection": "Send collection",
+  "Sync enabled.": "Sync enabled.",
+  "Sync disabled.": "Sync disabled.",
+  "New webhook token (shown once):": "New webhook token (shown once):"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32821,7 +32824,10 @@
   "Collect screen": "Skrini ya kukusanya",
   "Send visit": "Tuma ziara",
   "Send order": "Tuma agizo",
-  "Send collection": "Tuma makusanyo"
+  "Send collection": "Tuma makusanyo",
+  "Sync enabled.": "Usawazishaji umewashwa.",
+  "Sync disabled.": "Usawazishaji umezimwa.",
+  "New webhook token (shown once):": "Tokeni mpya ya webhook (inaonyeshwa mara moja):"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49233,6 +49239,9 @@
   "Collect screen": "Tahsilat ekranı",
   "Send visit": "Ziyareti gönder",
   "Send order": "Siparişi gönder",
-  "Send collection": "Tahsilatı gönder"
+  "Send collection": "Tahsilatı gönder",
+  "Sync enabled.": "Senkronizasyon etkinleştirildi.",
+  "Sync disabled.": "Senkronizasyon devre dışı bırakıldı.",
+  "New webhook token (shown once):": "Yeni webhook belirteci (bir kez gösterilir):"
  }
 }

@@ -9,6 +9,7 @@ import hmac
 import json
 import secrets
 import uuid
+from types import SimpleNamespace
 from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
@@ -48,17 +49,10 @@ def _reader(u):
 
 
 def _may_run(u, sync: SyncDefinition):
-    spec = dss.TARGETS[sync.target]
-    if getattr(sync, "direction", "IN") == "OUT":
-        if not (u.is_superuser or has_any_permission(u, (*spec.get("view_perm", ()), *spec["perm"]))):
-            raise HTTPException(403, f"You may not export {sync.target}.")
-    elif spec.get("mode") == "read_only":
-        raise HTTPException(409, dss.read_only_reason(spec, sync.target))
-    elif not (u.is_superuser or has_any_permission(u, spec["perm"])):
-        raise HTTPException(403, f"You may not change {sync.target}.")
-    guarded = {m["target"] for m in sync.mapping} & dss.CONTROLLED_FIELDS
-    if guarded and not (u.is_superuser or has_any_permission(u, ("crm.edit_all",))):
-        raise HTTPException(403, f"This sync changes {', '.join(sorted(guarded))}: only CRM administrators may run it.")
+    try:
+        dss.check_run_permission(u, sync.target, getattr(sync, "direction", "IN"), sync.mapping)
+    except dss.SyncError as e:
+        raise HTTPException(e.status, str(e))
 
 
 def _out(s: SyncDefinition) -> dict:
@@ -113,6 +107,7 @@ async def create(body: SyncIn, db: AsyncSession = Depends(get_db), current_user=
         dss.validate_mapping(body.target, body.key_field, body.mapping, spec, body.direction)
     except dss.SyncError as e:
         raise HTTPException(e.status, str(e))
+    _may_run(current_user, SimpleNamespace(target=body.target, direction=body.direction, mapping=body.mapping))   # INT-033
     if body.source_kind == "HTTP_JSON" and not body.source_url:
         raise HTTPException(422, "A JSON endpoint sync needs its URL.")
     token = secrets.token_urlsafe(24) if body.source_kind == "WEBHOOK" else None
@@ -144,12 +139,44 @@ async def new_version(sid: uuid.UUID, body: MappingIn, db: AsyncSession = Depend
         dss.validate_mapping(s.target, s.key_field, body.mapping, spec, s.direction)
     except dss.SyncError as e:
         raise HTTPException(e.status, str(e))
+    _may_run(current_user, SimpleNamespace(target=s.target, direction=s.direction, mapping=body.mapping))        # INT-033
     s.history = [*s.history, {"version": s.version, "mapping": s.mapping, "conflict_rule": s.conflict_rule, "delete_mode": s.delete_mode}]
     s.mapping, s.version = body.mapping, s.version + 1
     s.conflict_rule = body.conflict_rule or s.conflict_rule
     s.delete_mode = body.delete_mode or s.delete_mode
     await m50.set_options(db, s.id, {**await m50.options(db, s), "mapping_editor": current_user.username})
     pats.audit(db, current_user, "DATA_SYNC_MAPPING_CHANGED", "ds_sync", str(s.id), {"version": s.version})
+    await db.commit()
+    return _out(s)
+
+
+@router.post("/{sid}/webhook-token/rotate", dependencies=[Depends(_bust_overview)])
+async def rotate_webhook_token(sid: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """New webhook token (shown once); the old one stops working at once (401)."""
+    _admin(current_user)
+    s = await db.get(SyncDefinition, sid)
+    if s is None or s.source_kind != "WEBHOOK":
+        raise HTTPException(404, "Webhook sync not found")
+    token = secrets.token_urlsafe(24)
+    s.secret = dss.encrypt(token)
+    pats.audit(db, current_user, "DATA_SYNC_WEBHOOK_TOKEN_ROTATED", "ds_sync", str(sid), {})
+    await db.commit()
+    return {"webhook_token": token, "webhook_url": f"/api/v1/public/data-sync/{s.id}"}
+
+
+class ActiveIn(BaseModel):
+    active: bool
+
+
+@router.post("/{sid}/active", dependencies=[Depends(_bust_overview)])
+async def set_active(sid: uuid.UUID, body: ActiveIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """Disable (or re-enable) a sync: its webhook answers 401 and the scheduler skips it while it is off."""
+    _admin(current_user)
+    s = await db.get(SyncDefinition, sid)
+    if s is None:
+        raise HTTPException(404, "Sync not found")
+    s.active = body.active
+    pats.audit(db, current_user, "DATA_SYNC_ENABLED" if body.active else "DATA_SYNC_DISABLED", "ds_sync", str(sid), {})
     await db.commit()
     return _out(s)
 
@@ -240,7 +267,13 @@ async def webhook(sid: uuid.UUID, request: Request, authorization: str = Header(
     except (ValueError, dss.SyncError):
         raise HTTPException(422, "Send {\"rows\": [...]} as JSON.")
     try:
-        r = await dss.run_in(db, s, rows, dry_run=False, user="webhook", trigger="WEBHOOK", full_snapshot=False)
+        owner = await dss.authorize_owner(db, s)          # runs as the creator, checked now (INT-031/152)
+    except dss.SyncError as e:
+        await dss.fail_without_running(db, s, "WEBHOOK", str(e))
+        await db.commit()
+        raise HTTPException(403, str(e))
+    try:
+        r = await dss.run_in(db, s, rows, dry_run=False, user=owner.username, trigger="WEBHOOK", full_snapshot=False, actor=owner)
     except dss.SyncError as e:
         raise HTTPException(e.status, str(e))
     await db.commit()

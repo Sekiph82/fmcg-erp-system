@@ -5,6 +5,7 @@ INT-148 (INT-004/012): inbound full snapshot keeps rows that fail validation as 
 import os
 import uuid
 
+import httpx
 import pytest
 
 from app.services import data_sync_service as dss
@@ -286,3 +287,171 @@ async def test_outbound_runs_walk_through_identical_timestamps_using_the_stored_
             provider_http.set_test_transport(None)
         got = [r["id"] for r in app.state.st["applied_rows"] if r["id"].startswith(f"G3C{s}-")]
         assert len(got) == 1200 == len(set(got)) and sync.watermark_id
+
+
+# ── INT-031/032/033/152 who a sync runs as, token revocation, creator's permission at definition ──────────────────
+
+async def _real_user(db, tag, perms=(), active=True):
+    """A persisted user whose role grants `perms` (permissions are created when the template lacks them)."""
+    from sqlalchemy import insert, select
+    from app.models.role import Permission, Role, role_permission
+    from app.models.user import User, user_role
+    u = User(username=f"{tag}-{uuid.uuid4().hex[:6]}", email=f"{tag}-{uuid.uuid4().hex[:6]}@povu-demo.test", full_name=tag,
+             hashed_password="x", is_active=active)
+    r = Role(name=f"g3-{tag}-{uuid.uuid4().hex[:6]}", description="g3 test")
+    db.add_all([u, r])
+    await db.flush()
+    for code in perms:
+        p = (await db.execute(select(Permission).where(Permission.code == code))).scalar_one_or_none()
+        if p is None:
+            p = Permission(code=code, name=code, module=code.split(".")[0], action=code.split(".", 1)[1])
+            db.add(p)
+            await db.flush()
+        await db.execute(insert(role_permission).values(role_id=r.id, permission_id=p.id))
+    await db.execute(insert(user_role).values(user_id=u.id, role_id=r.id))
+    await db.commit()
+    return u.id, u.username, r.id
+
+
+def test_check_run_permission_rules():
+    from types import SimpleNamespace as NS
+    def user(*codes):
+        return NS(is_superuser=False, access_scopes=[], roles=[NS(name="r", is_active=True, access_scopes=[], permissions=[NS(code=c, is_active=True) for c in codes])])
+    dss.check_run_permission(user("sales.edit"), "customers", "IN", MAP[:2])
+    dss.check_run_permission(user("sales.view_all"), "customers", "OUT", MAP[:2])
+    for u, direction, mapping, msg in ((user("crm.edit_all"), "IN", MAP[:2], "may not change customers"),
+                                       (user("crm.view"), "OUT", MAP[:2], "may not export customers"),
+                                       (user("sales.edit"), "IN", MAP, "credit_limit")):
+        with pytest.raises(dss.SyncError) as e:
+            dss.check_run_permission(u, "customers", direction, mapping)
+        assert e.value.status == 403 and msg in str(e.value)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int152_scheduled_run_executes_as_creator_and_fails_when_permission_is_gone(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    import httpx
+    from sqlalchemy import delete, select, update
+    from app.core import provider_http
+    from app.core.config import settings
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition, SyncRun
+    from app.models.notifications import Notification
+    from app.models.user import User, user_role
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        admin_id, admin_name, _ = await _real_user(db, "g3adm", ("crm.edit_all",))
+        owner_id, owner_name, owner_role = await _real_user(db, "g3own", ("sales.view_all",))
+        app = _target_app("ok")
+        monkeypatch.setattr(settings, "PROVIDER_EGRESS", "local")
+        provider_http.set_test_transport(httpx.ASGITransport(app=app))
+        sync = SyncDefinition(name=f"G3 sched {s}", direction="OUT", source_kind="HTTP_JSON", source_url="http://target.test/inbox",
+                              target="customers", key_field="code", every_minutes=15, created_by=owner_name, history=[],
+                              mapping=[{"target": "code", "source": "id"}])
+        db.add(sync)
+        await db.commit()
+        sid = sync.id
+
+        async def due():
+            await db.execute(update(SyncDefinition).where(SyncDefinition.id == sid).values(next_run_at=datetime.now(timezone.utc) - timedelta(minutes=1)))
+            await db.commit()
+
+        async def last_run():
+            return (await db.execute(select(SyncRun).where(SyncRun.sync_id == sid).order_by(SyncRun.started_at.desc()).limit(1))).scalar_one()
+        try:
+            await due()
+            await dss.tick(db)
+            r1 = await last_run()
+            assert r1.status in ("SUCCESS", "PARTIAL_SUCCESS") and r1.run_by == owner_name and r1.trigger == "SCHEDULE"
+            # the creator loses the permission: the queued/next scheduled run fails, an administrator is told
+            await db.execute(delete(user_role).where(user_role.c.user_id == owner_id))
+            await db.commit()
+            await due()
+            await dss.tick(db)
+            r2 = await last_run()
+            assert r2.status == "FAILED" and r2.errors[0]["error"].startswith("owner lacks permission") and r2.counts == {}
+            note = (await db.execute(select(Notification).where(Notification.user_id == str(admin_id), Notification.reference_id == str(sid)))).scalars().all()
+            assert note and "did not run" in note[0].title
+            # a deactivated creator fails too, even with the permission back
+            from sqlalchemy import insert
+            await db.execute(insert(user_role).values(user_id=owner_id, role_id=owner_role))
+            await db.execute(update(User).where(User.id == owner_id).values(is_active=False))
+            await db.commit()
+            await due()
+            await dss.tick(db)
+            r3 = await last_run()
+            assert r3.status == "FAILED" and "deactivated" in r3.errors[0]["error"]
+        finally:
+            provider_http.set_test_transport(None)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_webhook_token_rotation_disable_and_creator_permission():
+    from sqlalchemy import delete, select
+    from app.api.v1.endpoints import data_sync as api
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.data_sync import SyncDefinition, SyncRun
+    from app.models.user import user_role
+    async with AsyncSessionLocal() as db:
+        owner_id, owner_name, _ = await _real_user(db, "g3hook", ("crm.edit",))
+        sync = SyncDefinition(name=f"G3 hook {uuid.uuid4().hex[:4]}", source_kind="WEBHOOK", target="crm_contacts", key_field="email",
+                              created_by=owner_name, secret=dss.encrypt("tok-one"), history=[],
+                              mapping=[{"target": "email", "source": "mail", "transforms": ["email"]}, {"target": "full_name", "source": "who"}])
+        db.add(sync)
+        await db.commit()
+        sid = sync.id
+        adm_id, adm_name, _ = await _real_user(db, "g3sa")
+        admin = type("U", (), {"is_superuser": True, "username": adm_name, "id": adm_id, "email": f"{adm_name}@povu-demo.test",
+                               "roles": [], "access_scopes": []})()
+
+        def body():
+            return {"rows": [{"mail": f"g3{uuid.uuid4().hex[:5]}@POVU-demo.test", "who": "Hook Person"}]}
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://erp.test") as c:
+            url = f"/api/v1/public/data-sync/{sid}"
+            r = await c.post(url, json=body(), headers={"Authorization": "Bearer tok-one"})
+            assert r.status_code == 200 and r.json()["counts"]["create"] == 1
+            run = (await db.execute(select(SyncRun).where(SyncRun.id == uuid.UUID(r.json()["run_id"])))).scalar_one()
+            assert run.run_by == owner_name and run.trigger == "WEBHOOK"
+            # rotate: old token revoked at once, new works
+            out = await api.rotate_webhook_token(sid, db, admin)
+            new = out["webhook_token"]
+            assert new != "tok-one"
+            assert (await c.post(url, json=body(), headers={"Authorization": "Bearer tok-one"})).status_code == 401
+            assert (await c.post(url, json=body(), headers={"Authorization": f"Bearer {new}"})).status_code == 200
+            # creator loses the permission after the token was issued: the queued/incoming job fails, nothing is written
+            await db.execute(delete(user_role).where(user_role.c.user_id == owner_id))
+            await db.commit()
+            r = await c.post(url, json=body(), headers={"Authorization": f"Bearer {new}"})
+            assert r.status_code == 403 and "owner lacks permission" in r.json()["detail"]
+            failed = (await db.execute(select(SyncRun).where(SyncRun.sync_id == sid, SyncRun.status == "FAILED"))).scalars().all()
+            assert failed and failed[0].trigger == "WEBHOOK"
+            # disabled endpoint: 401 even with the right token; enabling brings it back to the 403 above
+            await api.set_active(sid, api.ActiveIn(active=False), db, admin)
+            assert (await c.post(url, json=body(), headers={"Authorization": f"Bearer {new}"})).status_code == 401
+            await db.refresh(sync)
+            assert sync.active is False
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int033_defining_a_sync_needs_the_creators_own_target_permission():
+    from fastapi import HTTPException
+    from app.api.v1.endpoints import data_sync as api
+    from app.db.session import AsyncSessionLocal
+    from types import SimpleNamespace as NS
+    s = uuid.uuid4().hex[:4]
+    body = api.SyncIn(name=f"G3 def {s}", source_kind="UPLOAD", target="customers", key_field="code", mapping=MAP[:2])
+    async with AsyncSessionLocal() as db:
+        uid, uname, _ = await _real_user(db, "g3def")
+        crm_admin = NS(is_superuser=False, username=uname, id=uid, access_scopes=[], email=f"{uname}@povu-demo.test", full_name="x",
+                       roles=[NS(name="r", is_active=True, access_scopes=[], permissions=[NS(code="crm.edit_all", is_active=True)])])
+        with pytest.raises(HTTPException) as e:
+            await api.create(body, db, crm_admin)                 # crm.edit_all alone does not grant writing customers
+        assert e.value.status_code == 403 and "may not change customers" in e.value.detail
+        await db.rollback()
+        crm_admin.roles[0].permissions.append(NS(code="sales.edit", is_active=True))
+        out = await api.create(body, db, crm_admin)
+        assert out["target"] == "customers"
