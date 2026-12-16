@@ -16651,7 +16651,15 @@
   "These connectors are switched off until an integrations administrator turns them on with a written reason. Production use stays blocked until the connector is approved for it.": "These connectors are switched off until an integrations administrator turns them on with a written reason. Production use stays blocked until the connector is approved for it.",
   "Turn off {name}": "Turn off {name}",
   "Turn on": "Turn on",
-  "Turn on {name}": "Turn on {name}"
+  "Turn on {name}": "Turn on {name}",
+  "Integrations > Provider Keys": "Integrations > Provider Keys",
+  "Sales > Invoice > Card payments": "Sales > Invoice > Card payments",
+  "E-signature settings": "E-signature settings",
+  "Security > Single sign-on": "Security > Single sign-on",
+  "CRM > Data sync": "CRM > Data sync",
+  "Security > Warehouse exports": "Security > Warehouse exports",
+  "E-mail > Mailboxes": "E-mail > Mailboxes",
+  "Set up in": "Set up in"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33305,7 +33313,15 @@
   "These connectors are switched off until an integrations administrator turns them on with a written reason. Production use stays blocked until the connector is approved for it.": "Viunganishi hivi vimezimwa hadi msimamizi wa miunganisho aviwashe kwa sababu iliyoandikwa. Matumizi ya uzalishaji yanabaki yamezuiwa hadi kiunganishi kiidhinishwe.",
   "Turn off {name}": "Zima {name}",
   "Turn on": "Washa",
-  "Turn on {name}": "Washa {name}"
+  "Turn on {name}": "Washa {name}",
+  "Integrations > Provider Keys": "Miunganisho > Funguo za watoa huduma",
+  "Sales > Invoice > Card payments": "Mauzo > Ankara > Malipo ya kadi",
+  "E-signature settings": "Mipangilio ya sahihi ya kielektroniki",
+  "Security > Single sign-on": "Usalama > Kuingia mara moja",
+  "CRM > Data sync": "CRM > Usawazishaji wa data",
+  "Security > Warehouse exports": "Usalama > Uhamishaji wa ghala la data",
+  "E-mail > Mailboxes": "Barua pepe > Visanduku vya barua",
+  "Set up in": "Husanidiwa katika"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49959,6 +49975,14 @@
   "These connectors are switched off until an integrations administrator turns them on with a written reason. Production use stays blocked until the connector is approved for it.": "Bu bağlayıcılar, bir entegrasyon yöneticisi yazılı gerekçeyle açana kadar kapalıdır. Bağlayıcı üretim için onaylanana kadar üretim kullanımı engelli kalır.",
   "Turn off {name}": "{name} bağlayıcısını kapat",
   "Turn on": "Aç",
-  "Turn on {name}": "{name} bağlayıcısını aç"
+  "Turn on {name}": "{name} bağlayıcısını aç",
+  "Integrations > Provider Keys": "Entegrasyonlar > Sağlayıcı anahtarları",
+  "Sales > Invoice > Card payments": "Satışlar > Fatura > Kart ödemeleri",
+  "E-signature settings": "E-imza ayarları",
+  "Security > Single sign-on": "Güvenlik > Tek oturum açma",
+  "CRM > Data sync": "CRM > Veri senkronizasyonu",
+  "Security > Warehouse exports": "Güvenlik > Veri ambarı dışa aktarımları",
+  "E-mail > Mailboxes": "E-posta > Posta kutuları",
+  "Set up in": "Ayarlandığı yer"
  }
 }

@@ -102,6 +102,25 @@ async def _webhooks(db: AsyncSession) -> dict:
     return {"by_status": by, "next_retry_at": nxt}
 
 
+# where each connector's credentials are entered when that is NOT Provider keys (they stay in their own encrypted tables)
+CONFIGURED_IN = {
+    "PESAPAL": ("card_payments", "/dashboard/sales/invoices"), "FLUTTERWAVE": ("card_payments", "/dashboard/sales/invoices"),
+    "STRIPE": ("card_payments", "/dashboard/sales/invoices"), "ESIGN": ("esign", "/dashboard/esign"),
+    "SSO": ("sso", "/dashboard/security/sso"), "DATA_SYNC": ("data_sync", "/dashboard/crm/data-sync"),
+    "WAREHOUSE_EXPORT": ("warehouse_exports", "/dashboard/security/warehouse-exports"), "EMAIL_SYNC": ("mailboxes", "/dashboard/email"),
+}
+
+
+def configured_in(cap) -> Optional[dict]:
+    """Pointer shown on the console: which screen holds this connector's credentials (key is translated by the frontend)."""
+    if cap.provider in CONFIGURED_IN:
+        key, route = CONFIGURED_IN[cap.provider]
+        return {"key": key, "route": route}
+    if cap.credential_store == "provider_credentials":
+        return {"key": "provider_keys", "route": "/dashboard/integrations"}
+    return None
+
+
 def _configured(key: str, creds: dict, mail: dict) -> Optional[bool]:
     if key in ("AFRICAS_TALKING_SMS", "TWILIO_SMS"):   # one SMS credential set; only the selected provider is "connected"
         want = "africastalking" if key == "AFRICAS_TALKING_SMS" else "twilio"
@@ -209,7 +228,7 @@ async def overview(db: AsyncSession) -> dict:
             "sla_missed": bool(last_ok and sla_missed(last_ok, cap.sla_minutes, now)) or health == "FAILING",
             "circuit": circuits.get(key, {}).get("state", "CLOSED"),
             "circuit_retry_at": (circuits.get(key) or {}).get("next_attempt_at") if circuits.get(key, {}).get("state") == "OPEN" else None,
-            "screen": cap.frontend_route, "notes": cap.notes,
+            "screen": cap.frontend_route, "notes": cap.notes, "configured_in": configured_in(cap),
         })
     mappings = {
         "ecommerce_orders": await _counts(db, EcommerceOrderMapping),

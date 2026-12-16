@@ -802,8 +802,11 @@ def _company_key():
     return tc.current_company_id.get() or tc._default_cache["id"]
 
 
+FORCE_ENABLED: set = set()     # test hook only (tests/conftest.py): providers treated as enabled in every company; always empty in production
+
+
 def is_enabled_override(provider: str) -> bool:
-    return provider in ENABLED_OVERRIDES.get(_company_key(), ())
+    return provider in FORCE_ENABLED or provider in ENABLED_OVERRIDES.get(_company_key(), ())
 
 
 def effective_capability_status(capability: IntegrationCapability) -> IntegrationCapabilityStatus:

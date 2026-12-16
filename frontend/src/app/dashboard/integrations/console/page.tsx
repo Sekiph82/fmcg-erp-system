@@ -7,7 +7,7 @@ import { tx, lx } from "@/lib/i18n/core";
 interface Row {
   provider: string; label: string; capability: string; health: string; credentials: "SET" | "NOT_SET" | null;
   last_success_at: string | null; last_failure_at: string | null; last_error: string | null;
-  consecutive_failures: number; next_retry_at: string | null; can_sync: boolean; needs_target?: boolean; can_test?: boolean; screen: string | null; notes: string;
+  consecutive_failures: number; next_retry_at: string | null; can_sync: boolean; needs_target?: boolean; configured_in?: { key: string; route: string } | null; can_test?: boolean; screen: string | null; notes: string;
   last_test?: { state: string | null; at: string; detail: string | null } | null; category?: string; sla_minutes?: number;
 }
 interface SyncTarget { id: string; label: string }
@@ -21,6 +21,15 @@ const HEALTH: Record<string, [string, string]> = lx(() => ({
   STUB_ONLY: [tx("Not available"), "bg-gray-100 text-gray-500"],
   SIMULATED: [tx("Simulation only"), "bg-blue-50 text-blue-700"],
   DISABLED: [tx("Disabled by default"), "bg-gray-100 text-gray-500"],
+}));
+const CONFIGURED_IN: Record<string, string> = lx(() => ({
+  provider_keys: tx("Integrations > Provider Keys"),
+  card_payments: tx("Sales > Invoice > Card payments"),
+  esign: tx("E-signature settings"),
+  sso: tx("Security > Single sign-on"),
+  data_sync: tx("CRM > Data sync"),
+  warehouse_exports: tx("Security > Warehouse exports"),
+  mailboxes: tx("E-mail > Mailboxes"),
 }));
 const when = (v: string | null) => (v ? new Date(v).toLocaleString() : "—");
 
@@ -89,6 +98,7 @@ export default function IntegrationConsolePage() {
                     <span className={`shrink-0 text-xs rounded-full px-2 py-0.5 ${cls}`}>{label}</span>
                   </div>
                   <dl className="text-xs text-gray-600 grid grid-cols-2 gap-x-2 gap-y-1">
+                    {r.configured_in && <><dt>{tx("Set up in")}</dt><dd><a href={r.configured_in.route} className="text-blue-700 underline">{CONFIGURED_IN[r.configured_in.key] ?? r.configured_in.key}</a></dd></>}
                     <dt>{tx("Credentials")}</dt><dd>{r.credentials === null ? tx("not needed") : r.credentials === "SET" ? tx("set") : tx("not set")}</dd>
                     <dt>{tx("Last success")}</dt><dd>{when(r.last_success_at)}</dd>
                     {r.last_test && <><dt>{tx("Last test")}</dt><dd>{r.last_test.state} · {when(r.last_test.at)}</dd></>}

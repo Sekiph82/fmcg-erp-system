@@ -3952,7 +3952,8 @@
   "Connect your Microsoft calendar first; nothing was synchronised.": "Connect your Microsoft calendar first; nothing was synchronised.",
   "Only an integrations administrator can switch connectors on or off.": "Only an integrations administrator can switch connectors on or off.",
   "This connector is not off by default; there is nothing to enable.": "This connector is not off by default; there is nothing to enable.",
-  "Give a written reason of at least 10 characters.": "Give a written reason of at least 10 characters."
+  "Give a written reason of at least 10 characters.": "Give a written reason of at least 10 characters.",
+  "This connector is switched off. An integrations administrator can turn it on under Integrations > Marketplace.": "This connector is switched off. An integrations administrator can turn it on under Integrations > Marketplace."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7907,7 +7908,8 @@
   "Connect your Microsoft calendar first; nothing was synchronised.": "Unganisha kalenda yako ya Microsoft kwanza; hakuna kilichosawazishwa.",
   "Only an integrations administrator can switch connectors on or off.": "Ni msimamizi wa miunganisho pekee anayeweza kuwasha au kuzima viunganishi.",
   "This connector is not off by default; there is nothing to enable.": "Kiunganishi hiki hakijazimwa kwa chaguo-msingi; hakuna cha kuwasha.",
-  "Give a written reason of at least 10 characters.": "Andika sababu ya angalau herufi 10."
+  "Give a written reason of at least 10 characters.": "Andika sababu ya angalau herufi 10.",
+  "This connector is switched off. An integrations administrator can turn it on under Integrations > Marketplace.": "Kiunganishi hiki kimezimwa. Msimamizi wa miunganisho anaweza kukiwasha chini ya Miunganisho > Soko."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11862,6 +11864,7 @@
   "Connect your Microsoft calendar first; nothing was synchronised.": "Önce Microsoft takviminizi bağlayın; hiçbir şey senkronize edilmedi.",
   "Only an integrations administrator can switch connectors on or off.": "Bağlayıcıları yalnızca bir entegrasyon yöneticisi açıp kapatabilir.",
   "This connector is not off by default; there is nothing to enable.": "Bu bağlayıcı varsayılan olarak kapalı değil; açılacak bir şey yok.",
-  "Give a written reason of at least 10 characters.": "En az 10 karakterlik yazılı bir gerekçe girin."
+  "Give a written reason of at least 10 characters.": "En az 10 karakterlik yazılı bir gerekçe girin.",
+  "This connector is switched off. An integrations administrator can turn it on under Integrations > Marketplace.": "Bu bağlayıcı kapalı. Bir entegrasyon yöneticisi onu Entegrasyonlar > Pazar yeri bölümünden açabilir."
  }
 }

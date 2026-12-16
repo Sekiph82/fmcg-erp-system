@@ -20,6 +20,23 @@ KEY_PREFIX = "connector_enabled."
 MIN_REASON = 10
 
 
+CODE = "connector_disabled"
+MESSAGE = "This connector is switched off. An integrations administrator can turn it on under Integrations > Marketplace."
+GOOGLE_PURPOSE = {"mail": "GMAIL_SYNC", "calendar": "CALENDAR_SYNC_GOOGLE"}   # Google OAuth purposes that are off by default
+
+
+def is_enabled(provider: str) -> bool:
+    """True when the connector is not off by default, or an administrator switched it on for the active company."""
+    cap = caps.get_integration_capability(provider)
+    return cap is None or cap.status != caps.IntegrationCapabilityStatus.DISABLED or caps.is_enabled_override(provider)
+
+
+def require_enabled(provider: str) -> None:
+    """Runtime gate for the adapters that are off by default: refuses with HTTP 409 and the code connector_disabled."""
+    if not is_enabled(provider):
+        raise HTTPException(409, detail={"code": CODE, "message": MESSAGE})
+
+
 def may_administer(user) -> bool:
     from app.core.access_control import has_permission
     return bool(getattr(user, "is_superuser", False) or has_permission(user, "integrations.admin")

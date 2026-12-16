@@ -272,6 +272,7 @@ async def test_console_manual_sync_for_data_sync_warehouse_export_and_calendar(m
             await db.commit()
 
 
+@pytest.mark.connector_gate
 async def test_disabled_connectors_are_switched_on_and_off_with_a_written_reason_and_production_stays_gated():
     from sqlalchemy import delete, select
     from app.core import integration_capabilities as caps
@@ -331,3 +332,95 @@ async def test_disabled_connectors_are_switched_on_and_off_with_a_written_reason
             await db.commit()
             caps.ENABLED_OVERRIDES.clear()
             await pc.apply(db)
+
+
+@pytest.mark.connector_gate
+async def test_off_by_default_adapters_refuse_at_runtime_until_enabled_and_again_after_disabling(monkeypatch):
+    from fastapi import FastAPI
+    from sqlalchemy import delete
+    from app.api.v1.endpoints.warehouse_exports import router as dw_router
+    from app.core import integration_capabilities as caps
+    from app.core.config import settings
+    from app.core.deps import get_current_user
+    from app.db.session import AsyncSessionLocal
+    from app.models.audit_log import AuditLog
+    from app.models.oauth_connection import OAuthConnection
+    from app.models.utilities import SystemConfig
+    from app.models.warehouse_export import ExportTarget
+    from app.services import connector_enablement as ce, oauth_service as oauth, warehouse_export_service as wes
+    from tests.m51_media_common import staff
+    from tests.provider_sim.app import sim_settings
+
+    assert not caps.FORCE_ENABLED                                         # this test runs with the real default
+    for k, v in sim_settings("http://sim.test").items():
+        monkeypatch.setattr(settings, k, v)
+    tag = uuid.uuid4().hex[:6]
+    async with AsyncSessionLocal() as db:
+        admin = await staff(db, "g1bgate", ("integrations.view", "integrations.edit", "integrations.admin", "reports.admin"))
+        await db.execute(delete(SystemConfig).where(SystemConfig.key.like(ce.KEY_PREFIX + "%")))
+        tgt = ExportTarget(name=f"g1b-sf-{tag}", kind="SNOWFLAKE", config={}, secret=None, active=True)
+        db.add(tgt)
+        await db.commit()
+        tid = str(tgt.id)
+    dw = FastAPI()
+    dw.include_router(dw_router, prefix="/api/v1/warehouse-exports")
+    dw.dependency_overrides[get_current_user] = lambda: admin
+    dwc = httpx.AsyncClient(transport=httpx.ASGITransport(app=dw), base_url="http://erp.test")
+
+    async def switch(c, code, on, reason):
+        r = await c.post(f"/api/v1/integrations/marketplace/{code}/enablement", json={"enabled": on, "reason": reason})
+        assert r.status_code == 200, r.text
+
+    async def google_start(purpose):
+        async with AsyncSessionLocal() as db:
+            try:
+                return await oauth.start(db, admin.id, "google", purpose), None
+            except oauth.OAuthError as e:
+                return None, (e.status_code, e.code)
+    try:
+        async with _integrations_client(admin) as a, dwc:
+            # disabled (the shipped default): refused with connector_disabled, nothing is contacted
+            assert (await google_start("mail"))[1] == (409, "connector_disabled")
+            assert (await google_start("calendar"))[1] == (409, "connector_disabled")
+            r = await dwc.post(f"/api/v1/warehouse-exports/targets/{tid}/test")
+            assert r.status_code == 409 and r.json()["detail"]["code"] == "connector_disabled"
+            async with AsyncSessionLocal() as db:
+                with pytest.raises(wes.ConnectorDisabled):
+                    wes.writer(await db.get(ExportTarget, tgt.id))
+            assert (await google_start("search_console"))[1] != (409, "connector_disabled")   # other Google uses are not affected
+
+            # enabled with a reason: the adapters work (consent URL on the simulator; the cloud target gets as far as its own setup check)
+            await switch(a, "gmail", True, "Pilot with the Nairobi sales office mailbox")
+            await switch(a, "google_calendar", True, "Pilot with the Nairobi sales office calendar")
+            await switch(a, "warehouse_cloud", True, "Finance wants a Snowflake trial next month")
+            url, err = await google_start("mail")
+            assert err is None and url.startswith("http://sim.test/google/o/oauth2/v2/auth?")
+            assert (await google_start("calendar"))[1] is None
+            r = await dwc.post(f"/api/v1/warehouse-exports/targets/{tid}/test")
+            assert r.status_code == 200 and r.json()["ok"] is False and "NOT_CONFIGURED" in r.json()["error"]
+
+            # a stored connection stops working the moment the connector is switched off again
+            async with AsyncSessionLocal() as db:
+                conn = OAuthConnection(user_id=admin.id, provider="google", purpose="mail", status="CONNECTED", scopes=[],
+                                       access_token_enc=oauth._enc("tok"), expires_at=None)
+                db.add(conn)
+                await db.commit()
+                cid = conn.id
+            await switch(a, "gmail", False, "Pilot finished, back to Microsoft 365")
+            await switch(a, "warehouse_cloud", False, "Trial postponed, switch it off again")
+            assert (await google_start("mail"))[1] == (409, "connector_disabled")
+            assert (await google_start("calendar"))[1] is None            # calendar was left on
+            async with AsyncSessionLocal() as db:
+                with pytest.raises(oauth.OAuthError) as e:
+                    await oauth.access_token(db, await db.get(OAuthConnection, cid))
+                assert e.value.code == "connector_disabled"
+            r = await dwc.post(f"/api/v1/warehouse-exports/targets/{tid}/test")
+            assert r.status_code == 409
+    finally:
+        async with AsyncSessionLocal() as db:
+            await db.execute(delete(OAuthConnection).where(OAuthConnection.user_id == admin.id))
+            await db.execute(delete(ExportTarget).where(ExportTarget.name == f"g1b-sf-{tag}"))
+            await db.execute(delete(SystemConfig).where(SystemConfig.key.like(ce.KEY_PREFIX + "%")))
+            await db.execute(delete(AuditLog).where(AuditLog.event_type.like("CONNECTOR_%")))
+            await db.commit()
+            caps.ENABLED_OVERRIDES.clear()

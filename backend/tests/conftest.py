@@ -31,3 +31,17 @@ def _shared_rate_limiter_in_process(request, monkeypatch):
     yield
     provider_http.allow_custom_transport(False)
     rate_limit.reset()
+
+
+@pytest.fixture(autouse=True)
+def _off_by_default_connectors_enabled(request):
+    """Gmail, Google Calendar and the cloud warehouse adapters refuse (connector_disabled) until an administrator enables them.
+    The simulator tests that exercise those adapters run with them enabled; tests marked @pytest.mark.connector_gate run with the
+    real default (disabled) and switch them on and off themselves."""
+    from app.core import integration_capabilities as caps
+    if request.node.get_closest_marker("connector_gate") is not None:
+        yield
+        return
+    caps.FORCE_ENABLED.update({"GMAIL_SYNC", "CALENDAR_SYNC_GOOGLE", "WAREHOUSE_EXPORT_CLOUD"})
+    yield
+    caps.FORCE_ENABLED.clear()
