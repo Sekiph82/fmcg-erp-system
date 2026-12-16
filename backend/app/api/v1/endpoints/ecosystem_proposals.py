@@ -1,6 +1,6 @@
 """M57.S03.T004 staff decisions on specialist proposals queued by the command API (pending_approval).
 
-GET  /api/v1/ecosystem-proposals?status=pending|decided   (products.view)
+GET  /api/v1/ecosystem-proposals?status=pending|decided   (procurement.view / bom.view / products.view per type)
 POST /api/v1/ecosystem-proposals/{command_id}/decide {approve, note}
 Four-eyes: the decider holds the type's ERP right (procurement.create / bom.create / products.edit) and is not the person who issued
 the command. Effects of an approval:
@@ -8,7 +8,10 @@ the command. Effects of an approval:
   id and code; one active mapping per (system, entity, external id) - a different ERP record for the same external id is refused.
 - supplier_price.propose: the supplier price becomes the proposed amount/currency/unit/effective date (its revision history keeps
   the old one; the change feed publishes it).
-- bom.propose_draft: recorded as accepted for the BOM team (ERP creates and releases BOMs in its own BOM process).
+- bom.propose_draft: a real DRAFT BOM is created (never released) and its id is the record_id of the result (M60 INT-018).
+M60: expected_version and the payload digest are kept at submit; an approval whose target changed since is `stale` (nothing is
+changed, the proposer must re-evaluate); price amounts are normalized per `per` into the ERP price unit; the row is locked while
+deciding (a second decision gets 409); the list needs the view right of each proposal's own area.
 """
 from __future__ import annotations
 
@@ -21,7 +24,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.access_control import has_permission
-from app.core.deps import get_current_user, require_permission
+from app.core.deps import get_current_user
 from app.db.session import get_db
 
 router = APIRouter()
@@ -47,10 +50,18 @@ def _err(status: int, code: str, message: str) -> HTTPException:
     return HTTPException(status, detail={"code": code, "message": message})
 
 
-@router.get("", dependencies=[Depends(require_permission("products", "view"))])
-async def list_proposals(status: str = "pending", db: AsyncSession = Depends(get_db)):
+LIST_RIGHTS = {"supplier_price.propose": "procurement.view", "bom.propose_draft": "bom.view", "crosswalk.link": "products.view"}
+
+
+@router.get("")
+async def list_proposals(status: str = "pending", db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    """INT-034: each proposal type needs the view right of its own area (price: procurement.view, BOM: bom.view, crosswalk:
+    products.view); a type the caller may not view is neither listed nor its payload returned."""
     from app.models.ecosystem_sync import SyncCommand
-    q = select(SyncCommand).where(SyncCommand.status == "pending_approval", SyncCommand.type.in_(tuple(PROPOSAL_TYPES)))
+    allowed = [t for t, right in LIST_RIGHTS.items() if has_permission(user, right)]
+    if not allowed:
+        raise _err(403, "forbidden", "Viewing proposals needs procurement, BOM or product view rights.")
+    q = select(SyncCommand).where(SyncCommand.status == "pending_approval", SyncCommand.type.in_(allowed))
     q = q.where(SyncCommand.decision.is_(None) if status == "pending" else SyncCommand.decision.isnot(None))
     rows = (await db.execute(q.order_by(SyncCommand.received_at.desc()).limit(200))).scalars().all()
     # the proposer by name: issued_by is an IdP subject linked to an ERP user (checked on receipt)
@@ -60,6 +71,12 @@ async def list_proposals(status: str = "pending", db: AsyncSession = Depends(get
     names = dict((await db.execute(select(IdentityLink.subject, User.full_name).join(User, User.id == IdentityLink.user_id)
                                    .where(IdentityLink.subject.in_(subjects)))).all()) if subjects else {}
     return [_out(c, names) for c in rows]
+
+
+async def _company(db: AsyncSession, cmd):
+    """The company the command belongs to (sync_commands.company_id is the tenant column, not a mapped attribute)."""
+    from sqlalchemy import text
+    return (await db.execute(text("SELECT company_id FROM sync_commands WHERE id = :i"), {"i": cmd.id})).scalar()
 
 
 async def _crosswalk(db: AsyncSession, cmd, user_id) -> None:
@@ -90,15 +107,28 @@ async def _crosswalk(db: AsyncSession, cmd, user_id) -> None:
 
 
 async def _price(db: AsyncSession, cmd, user_id) -> None:
+    """INT-020: the proposed amount is per `per.value` `per.unit`; the ERP price is per ONE ERP unit of the material
+    (250 USD per 100 kg = 2.5 USD/kg). Units of another dimension are refused (unit_mismatch)."""
     from decimal import Decimal
 
+    from app.models.master import Material
     from app.models.procurement_suggestion import SupplierItemPrice
+    from app.services import ecosystem_stock as es
+    from app.services.ecosystem_commands import CommandError
     price = await db.get(SupplierItemPrice, cmd.target_id) if cmd.target_id else None
     if price is None:
         raise _err(422, "unknown_target", "The proposal does not name an existing supplier price.")
+    material = await db.get(Material, price.material_id)
     p = cmd.payload
-    price.unit_price, price.currency = Decimal(p["price"]["amount"]), p["price"]["currency"]
-    price.uom = (p.get("per") or {}).get("unit") or price.uom
+    per = p.get("per") or {"value": "1", "unit": es.ERP_UOM_TO_WIRE.get(getattr(material.uom, "value", material.uom), "kg")}
+    try:
+        per_qty = es.convert_exact(Decimal(per["value"]), per["unit"], material.uom)
+    except CommandError as exc:
+        raise _err(422, "unit_mismatch", exc.detail)
+    if per_qty <= 0:
+        raise _err(422, "invalid_price", "The price quantity (per) must be greater than zero.")
+    price.unit_price, price.currency = (Decimal(p["price"]["amount"]) / per_qty).quantize(Decimal("0.0001")), p["price"]["currency"]
+    price.uom = getattr(material.uom, "value", str(material.uom))
     if p.get("effective_from"):
         price.valid_from = date.fromisoformat(p["effective_from"])
     price.changed_by = user_id
@@ -108,8 +138,12 @@ async def _price(db: AsyncSession, cmd, user_id) -> None:
 async def decide(command_id: uuid.UUID, body: DecisionIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     from app.models.ecosystem_identity import IdentityLink
     from app.models.ecosystem_sync import SyncCommand
-    from app.services.ecosystem_commands import RIGHTS
-    cmd = await db.get(SyncCommand, command_id)
+    from app.services.ecosystem_commands import RIGHTS, current_version
+    from app.services.ecosystem_contract import canonical_sha256
+    from app.services.ecosystem_feed import sequence_pending
+    # INT-022: the row is locked, so a second concurrent decision waits and then sees the first one (409 already_decided)
+    cmd = (await db.execute(select(SyncCommand).where(SyncCommand.id == command_id).with_for_update()
+                            .execution_options(populate_existing=True))).scalar_one_or_none()
     if cmd is None or cmd.status != "pending_approval" or cmd.type not in PROPOSAL_TYPES:
         raise HTTPException(404, detail="Proposal not found")
     if cmd.decision is not None:
@@ -122,23 +156,50 @@ async def decide(command_id: uuid.UUID, body: DecisionIn, db: AsyncSession = Dep
     proposers = (await db.execute(select(IdentityLink.user_id).where(IdentityLink.subject == cmd.issued_by_subject))).scalars().all()
     if user.id in proposers:
         raise _err(403, "independent_approval_required", "The person who proposed it cannot also approve it.")
+    from app.crud import audit as audit_crud
+    if body.approve:
+        if cmd.payload_digest and canonical_sha256(cmd.payload) != cmd.payload_digest:
+            raise _err(409, "payload_changed", "The stored proposal no longer matches what was submitted; it cannot be approved.")
+        have = None
+        if cmd.target_id and cmd.expected_version is not None:
+            # INT-019/159: the target may have changed since the client read it (commit-ordered feed version, sequenced first)
+            company_id = await _company(db, cmd)
+            await sequence_pending(db, company_id)
+            have = await current_version(db, company_id, cmd.target_id)
+        if have is not None and have != cmd.expected_version:
+            cmd.decision, cmd.decided_by, cmd.decided_at = "stale", user.id, datetime.now(timezone.utc)
+            cmd.result = {"command_id": str(cmd.id), "status": "rejected",
+                          "error": {"error": "The record changed since the proposal was made; re-evaluate and propose again.",
+                                    "code": "version_conflict", "detail": "The record changed since the proposal was made; "
+                                    "re-evaluate and propose again.", "retryable": False, "correlation_id": str(cmd.id),
+                                    "current_version": have}}
+            await audit_crud.log_event(db, event_type="ECOSYSTEM_PROPOSAL_STALE", actor_id=user.id, actor_email=getattr(user, "email", None),
+                                       target_type="sync_command", target_id=str(cmd.id),
+                                       target_name=f"{cmd.type} stale (expected {cmd.expected_version}, now {have})"[:255])
+            await db.commit()
+            return {**_out(cmd), "needs_reevaluation": True, "current_version": have}
+    record = None
     if body.approve:
         if cmd.type == "crosswalk.link":
             await _crosswalk(db, cmd, user.id)
         elif cmd.type == "supplier_price.propose":
             await _price(db, cmd, user.id)
+        elif cmd.type == "bom.propose_draft":
+            from app.services.ecosystem_bom import create_draft
+            record = await create_draft(db, cmd, user.id)         # INT-018: a real DRAFT BOM, or the approval fails
     cmd.decision, cmd.decided_by, cmd.decided_at = ("approved" if body.approve else "rejected"), user.id, datetime.now(timezone.utc)
     # the decision becomes the stored command_result, so the client's replay of the same idempotency key learns the outcome
     if body.approve:
         res = {"command_id": str(cmd.id), "status": "applied"}
         if cmd.type == "supplier_price.propose" and cmd.target_id:   # the new version arrives in the feed (sequenced after commit)
             res.update(entity="supplier_price", record_id=str(cmd.target_id))
+        if record is not None:
+            res.update(entity="bom", record_id=str(record))
     else:
         res = {"command_id": str(cmd.id), "status": "rejected",
                "error": {"error": "rejected", "code": "forbidden", "retryable": False, "correlation_id": str(cmd.id),
                          "detail": ("Rejected by an ERP reviewer. " + (body.note or "")).strip()[:500]}}
     cmd.result = res
-    from app.crud import audit as audit_crud
     await audit_crud.log_event(db, event_type="ECOSYSTEM_PROPOSAL_DECIDED", actor_id=user.id, actor_email=getattr(user, "email", None),
                                target_type="sync_command", target_id=str(cmd.id), target_name=f"{cmd.type} {cmd.decision} {body.note}"[:255])
     await db.commit()

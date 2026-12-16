@@ -37,6 +37,8 @@ class SyncCommand(Base):
     service_account_id = Column(UUID(as_uuid=True), nullable=False)
     issued_by_subject = Column(String(255), nullable=False)
     target_id = Column(UUID(as_uuid=True), nullable=True)            # contract target.id (the record a proposal changes)
+    expected_version = Column(Integer, nullable=True)                # M60 INT-019: the target version the client edited, re-checked on approval
+    payload_digest = Column(String(64), nullable=True)               # M60 INT-019: sha256 of the payload as submitted (re-verified on approval)
     payload = Column(JSONB, nullable=False)
     result = Column(JSONB, nullable=False)
     received_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))

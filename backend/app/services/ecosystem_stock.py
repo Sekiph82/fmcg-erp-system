@@ -42,6 +42,18 @@ def to_erp_unit(value: str, wire_unit: str, erp_uom) -> Decimal:
     return out.quantize(QTY_STEP)
 
 
+def convert_exact(value: Decimal, wire_unit: str, erp_uom) -> Decimal:
+    """`value` wire_unit expressed in the ERP unit `erp_uom` (no rounding); 422 unit_mismatch when the units are not one dimension."""
+    erp_unit = ERP_UOM_TO_WIRE.get(getattr(erp_uom, "value", erp_uom))
+    src = WIRE_UNITS.get(wire_unit)
+    dst = WIRE_UNITS.get(erp_unit) if erp_unit else None
+    if wire_unit == erp_unit and dst:
+        return Decimal(value)
+    if src is None or dst is None or src[0] != dst[0]:
+        raise _fail("unit_mismatch", f"Unit {wire_unit} cannot be converted to the ERP unit {getattr(erp_uom, 'value', erp_uom)}.")
+    return Decimal(value) * src[1] / dst[1]
+
+
 async def resolve_location(db: AsyncSession, warehouse_id, code: str | None):
     """The active storage location `code` of the warehouse; None when no code is given; 422 when given but unknown."""
     if not code:

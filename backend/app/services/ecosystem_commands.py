@@ -253,10 +253,12 @@ async def _claim(db: AsyncSession, doc: dict, digest: str, service) -> bool:
     failure) or rolled back, claims and runs itself."""
     got = await db.execute(text(
         "INSERT INTO sync_commands (id, company_id, idempotency_key, payload_sha256, type, status, service_account_id, "
-        "issued_by_subject, payload, result) VALUES (:i, :c, :k, :h, :t, 'processing', :sa, :by, CAST(:p AS jsonb), '{}'::jsonb) "
+        "issued_by_subject, payload, result, expected_version, payload_digest) VALUES (:i, :c, :k, :h, :t, 'processing', :sa, :by, "
+        "CAST(:p AS jsonb), '{}'::jsonb, :ev, :pd) "
         "ON CONFLICT (company_id, idempotency_key) DO NOTHING RETURNING id"),
         {"i": doc["command_id"], "c": service.company_id, "k": doc["idempotency_key"], "h": digest, "t": doc["type"],
-         "sa": service.id, "by": doc["issued_by"]["user_id"], "p": json.dumps(doc["payload"])})
+         "sa": service.id, "by": doc["issued_by"]["user_id"], "p": json.dumps(doc["payload"]), "ev": doc.get("expected_version"),
+         "pd": canonical_sha256(doc["payload"])})
     return got.first() is not None
 
 
