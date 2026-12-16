@@ -107,8 +107,11 @@ async def assign_retailer(db: AsyncSession, customer_id: uuid.UUID, distributor_
     db.add(row)
     try:
         await db.flush()
-    except IntegrityError:   # a concurrent assignment of the same retailer won
+    except IntegrityError as exc:
         await db.rollback()
+        if "uq_dealer_assignment_active_retailer" not in str(exc.orig):
+            raise
+        # a concurrent assignment of the same retailer won
         raise HTTPException(409, "This retailer was just assigned by someone else; reload and try again.")
     return _assignment_out(row, cust, dist, changed=True)
 

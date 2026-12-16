@@ -26,8 +26,21 @@ def migrate_head() -> None:
     assert r.returncode == 0, (r.stderr or r.stdout)[-1500:]
 
 
+STAFF_ID = uuid.uuid4()
+
+
+async def ensure_staff_user(db) -> None:
+    """The staff stub's id is stored as assigned_by_id (a real FK), so the row must exist."""
+    from app.core.security import hash_password
+    from app.models.user import User
+    if await db.get(User, STAFF_ID) is None:
+        db.add(User(id=STAFF_ID, email=f"g10-mgr-{uuid.uuid4().hex[:6]}@example.com", username=f"g10mgr{uuid.uuid4().hex[:6]}", full_name="POVU Sales Manager",
+                    hashed_password=hash_password(uuid.uuid4().hex), is_active=True))
+        await db.commit()
+
+
 def staff(perms=("sales.view", "sales.edit", "sales.create")):
-    return SimpleNamespace(id=uuid.uuid4(), username="mgr", email="mgr@example.com", full_name="Sales Manager", is_superuser=False,
+    return SimpleNamespace(id=STAFF_ID, username="mgr", email="mgr@example.com", full_name="Sales Manager", is_superuser=False,
                            is_active=True, access_scopes=[], roles=[SimpleNamespace(name="r", is_active=True, access_scopes=[],
                            permissions=[SimpleNamespace(code=c, module=c.split(".")[0], action=c.split(".")[1], is_active=True) for c in perms])])
 
@@ -43,6 +56,7 @@ async def build_world(db) -> SimpleNamespace:
     from app.models.price_list import PLHeader, PLLine, PLStatus, PLType
     from app.models.sales import Customer, CustomerChannel
 
+    await ensure_staff_user(db)
     s = uuid.uuid4().hex[:8]
     w = SimpleNamespace(s=s)
     p1 = Product(sku=f"POVU-ALC-1L-{s}", name=f"POVU AllClean 1 L {s}", category=ProductCategory.HOUSEHOLD, selling_price=Decimal("150"), standard_cost=Decimal("80"))

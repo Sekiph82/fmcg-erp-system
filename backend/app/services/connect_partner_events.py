@@ -30,6 +30,9 @@ MAX_ATTEMPTS = 3
 
 TEXT = {
     "en": {"so:CONFIRMED": "Order {ref} is confirmed.", "so:PICKING": "Order {ref} is being prepared.",
+           "dord:PENDING": "New order {ref} from {who}. Open the Dealer tab to accept or reject it.", "dord:ACCEPTED": "{dealer} accepted your order {ref}.",
+           "dord:REJECTED": "{dealer} could not take your order {ref}. {reason}", "dord:DELIVERED": "Your order {ref} from {dealer} is delivered.",
+           "dord:CANCELLED": "{who} cancelled order {ref}.",
            "so:SHIPPED": "Order {ref} is dispatched.", "so:CANCELLED": "Order {ref} is cancelled.",
            "sh:DISPATCHED": "Delivery {ref} is on the way.", "sh:ETA": "Delivery {ref} is now expected on {date}.", "sh:DELIVERED": "Delivery {ref} is delivered.",
            "inv:ISSUED": "Invoice {ref} is issued, due {due}.", "inv:OVERDUE": "Invoice {ref} is overdue.",
@@ -40,6 +43,9 @@ TEXT = {
            "spr:ACCEPTED_REVISED_ETA": "{who} accepted purchase order {ref} with a new delivery date {eta}.",
            "spr:PARTIALLY_ACCEPTED": "{who} accepted part of purchase order {ref}.", "spr:REJECTED": "{who} rejected purchase order {ref}."},
     "sw": {"so:CONFIRMED": "Oda {ref} imethibitishwa.", "so:PICKING": "Oda {ref} inaandaliwa.",
+           "dord:PENDING": "Oda mpya {ref} kutoka {who}. Fungua kichupo cha Muuzaji ukubali au ukatae.", "dord:ACCEPTED": "{dealer} amekubali oda yako {ref}.",
+           "dord:REJECTED": "{dealer} hawezi kupokea oda yako {ref}. {reason}", "dord:DELIVERED": "Oda yako {ref} kutoka {dealer} imefikishwa.",
+           "dord:CANCELLED": "{who} ameghairi oda {ref}.",
            "so:SHIPPED": "Oda {ref} imetumwa.", "so:CANCELLED": "Oda {ref} imeghairiwa.",
            "sh:DISPATCHED": "Mzigo {ref} uko njiani.", "sh:ETA": "Mzigo {ref} sasa unatarajiwa tarehe {date}.", "sh:DELIVERED": "Mzigo {ref} umefikishwa.",
            "inv:ISSUED": "Ankara {ref} imetolewa, inalipwa {due}.", "inv:OVERDUE": "Ankara {ref} imepitwa na muda.",
@@ -50,6 +56,9 @@ TEXT = {
            "spr:ACCEPTED_REVISED_ETA": "{who} amekubali oda ya ununuzi {ref} kwa tarehe mpya ya kufika {eta}.",
            "spr:PARTIALLY_ACCEPTED": "{who} amekubali sehemu ya oda ya ununuzi {ref}.", "spr:REJECTED": "{who} amekataa oda ya ununuzi {ref}."},
     "tr": {"so:CONFIRMED": "{ref} siparişi onaylandı.", "so:PICKING": "{ref} siparişi hazırlanıyor.",
+           "dord:PENDING": "{who} kişisinden yeni sipariş {ref}. Kabul veya ret için Bayi sekmesini açın.", "dord:ACCEPTED": "{dealer}, {ref} siparişinizi kabul etti.",
+           "dord:REJECTED": "{dealer}, {ref} siparişinizi alamadı. {reason}", "dord:DELIVERED": "{dealer} tarafından {ref} siparişiniz teslim edildi.",
+           "dord:CANCELLED": "{who}, {ref} siparişini iptal etti.",
            "so:SHIPPED": "{ref} siparişi sevk edildi.", "so:CANCELLED": "{ref} siparişi iptal edildi.",
            "sh:DISPATCHED": "{ref} teslimatı yolda.", "sh:ETA": "{ref} teslimatının yeni tahmini tarihi {date}.", "sh:DELIVERED": "{ref} teslimatı teslim edildi.",
            "inv:ISSUED": "{ref} faturası kesildi, vade {due}.", "inv:OVERDUE": "{ref} faturasının vadesi geçti.",
@@ -73,7 +82,7 @@ def _quiet(now) -> bool:
     from zoneinfo import ZoneInfo
     h = now.astimezone(ZoneInfo("Africa/Nairobi")).hour
     return h >= QUIET[0] or h < QUIET[1]
-TRACKED = {"SalesOrder": "so", "Shipment": "sh", "Invoice": "inv", "PurchaseOrder": "po", "SPPOResponse": "spr"}
+TRACKED = {"SalesOrder": "so", "Shipment": "sh", "Invoice": "inv", "PurchaseOrder": "po", "SPPOResponse": "spr", "DealerOrder": "dord"}   # dord: M60.G10 dealer network
 SUPPLIER_KINDS = ("po", "spr")
 
 
@@ -152,7 +161,7 @@ async def _deliver_after_commit(keys: list[str]) -> None:
 
 async def _describe(db, key: str):
     """(customer id, text args, sales order id or None) of one event key, or None when the row is gone."""
-    from app.models.sales import Invoice, Payment, SalesOrder, Shipment
+    from app.models.sales import Customer, Invoice, Payment, SalesOrder, Shipment
     kind, rid, state = key.split(":")
     if kind == "promo":   # promo:<campaign>:<customer>: only while the campaign is still going out
         from app.models.crm import CRMEmailCampaign
@@ -172,6 +181,16 @@ async def _describe(db, key: str):
         return (po.supplier_id, {"ref": po.po_no, "date": po.expected_delivery_date.isoformat(),
                                  "who": who.full_name if who else "The supplier",
                                  "eta": resp.proposed_eta.isoformat() if resp and resp.proposed_eta else "-"}, None)
+    if kind == "dord":   # a new or cancelled order goes to the dealer's account, every other state to the retailer
+        from app.models.dealer_network import DealerOrder
+        from app.models.distribution import Distributor
+        order = await db.get(DealerOrder, rid)
+        dealer = order and await db.get(Distributor, order.distributor_id)
+        if order is None or dealer is None:
+            return None
+        retailer = await db.get(Customer, order.customer_id)
+        target = dealer.customer_id if state in ("PENDING", "CANCELLED") else order.customer_id
+        return target and (target, {"ref": order.order_no, "who": retailer.name, "dealer": dealer.name, "reason": order.decision_reason or ""}, order.id)
     if kind == "so":
         so = await db.get(SalesOrder, rid)
         return so and (so.customer_id, {"ref": so.order_no}, so.id)
