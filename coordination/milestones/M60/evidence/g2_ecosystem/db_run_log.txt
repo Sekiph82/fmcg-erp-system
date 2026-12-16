@@ -1,0 +1,25 @@
+55b95d30ab1f1bdec8a0325872b926281251d9c2
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 20270105_0148 -> 20270111_0160, M60 INT-014/YENI-1: command idempotency is unique per company and key (a second company may reuse a key; the atomic claim in
+ecosystem_commands relies on ON CONFLICT (company_id, idempotency_key)). Data is kept; only a global unique is rebuilt.
+INFO  [alembic.runtime.migration] Running upgrade 20270111_0160 -> 20270111_0161, M60 D2/D3/D4: stock_adjustments (pending count/transfer/scrap/sample differences awaiting manager approval). Tenant table.
+INFO  [alembic.runtime.migration] Running upgrade 20270111_0161 -> 20270111_0162, M60 INT-019: sync_commands keeps the expected target version and the payload digest as submitted, so an approval can detect a
+stale proposal (the target changed since) and a changed payload.
+INFO  [alembic.runtime.migration] Running upgrade 20270111_0162 -> 20270111_0163, M60 INT-023: service_accounts.acked_sequence / acked_at - the highest change-feed sequence a client confirmed it APPLIED
+(sync health measures this, not how far it read).
+code: 55b95d30ab1f1bdec8a0325872b926281251d9c2 tree_dirty=False
+[1/11] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 2.66s
+[2/11] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 404.72s (0:06:44)
+[3/11] PASS             test_m57_change_feed.py: 4 passed, 76 warnings in 32.80s
+[4/11] PASS             test_m57_commands.py: 1 passed, 77 warnings in 28.66s
+[5/11] PASS             test_m57_crosswalks.py: 1 passed, 76 warnings in 26.39s
+[6/11] PASS             test_m57_stock_movement_reversal.py: 2 passed, 80 warnings in 29.34s
+[7/11] PASS             test_m57_sync_health.py: 1 passed, 76 warnings in 30.11s
+[8/11] PASS             test_m60_g2_adjustments_db.py: 3 passed, 98 warnings in 28.40s
+[9/11] PASS             test_m60_g2_commands_db.py: 5 passed, 76 warnings in 29.66s
+[10/11] PASS             test_m60_g2_feed_db.py: 3 passed, 76 warnings in 21.94s
+[11/11] PASS             test_m60_g2_proposals_db.py: 2 passed, 76 warnings in 21.60s
+TOTAL files=11 PASS=11
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\db_out_g2\db_results_20261216_141352.md
+exit 0
