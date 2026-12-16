@@ -61,7 +61,11 @@ function Approvals() {
           {[["pending_approval", tx("Waiting for approval")], ["active", tx("Active")], ["superseded", tx("Replaced by a newer version")],
             ["rejected", tx("Rejected")], ["retired", tx("Retired")], ["checksum_failed", tx("Checksum failed")]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
-        <input aria-label={tx("Reason (needed to reject)")} placeholder={tx("Reason (needed to reject)")} className={inp} value={reason} onChange={(e) => setReason(e.target.value)} />
+        {can && (
+          <span data-testid="m52-marketing-approve" className="contents">
+            <input aria-label={tx("Reason (needed to reject)")} placeholder={tx("Reason (needed to reject)")} className={inp} value={reason} onChange={(e) => setReason(e.target.value)} />
+          </span>
+        )}
       </div>
       {note}
       {rows.length === 0 && <p className="text-sm text-slate-400">{tx("Nothing here.")}</p>}
@@ -152,7 +156,11 @@ function Differences() {
     <div className={box}>
       <h2 className="font-semibold">{tx("Differences between ERP, product cards and the Brand Vault")}</h2>
       <p className="text-sm text-slate-400">{tx("Nothing is changed automatically. Decide which side is right.")}</p>
-      <input aria-label={tx("Note")} placeholder={tx("Note")} className={inp} value={n} onChange={(e) => setN(e.target.value)} />
+      {can && (
+        <span data-testid="m52-marketing-approve" className="contents">
+          <input aria-label={tx("Note")} placeholder={tx("Note")} className={inp} value={n} onChange={(e) => setN(e.target.value)} />
+        </span>
+      )}
       {note}
       {rows.length === 0 && <p className="text-sm text-slate-400">{tx("No open differences.")}</p>}
       {rows.map((d) => (
