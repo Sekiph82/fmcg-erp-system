@@ -44,6 +44,30 @@ CONTROLLED_FIELDS = {"credit_limit", "payment_terms_days", "tax_id", "is_active"
 TRANSFORMS = {"trim", "upper", "lower", "title", "phone_ke", "email", "number", "integer", "bool", "date", "default", "map",
               "prefix", "suffix", "concat", "truncate"}
 MAX_INPUT_KEEP = 5000
+# M59 INT-004/012: run statuses. DONE (pre-M59) is read as SUCCESS / PARTIAL_SUCCESS by the 20270112_0170 migration.
+RUN_STATUSES = ("SUCCESS", "PARTIAL_SUCCESS", "FAILED", "RETRY_PENDING", "QUARANTINED", "CANCELLED", "ROLLED_BACK")
+ROLLBACKABLE = ("SUCCESS", "PARTIAL_SUCCESS")
+
+
+def final_status(counts: dict) -> str:
+    """SUCCESS: no row errors. PARTIAL_SUCCESS: some rows landed, some errored. FAILED: every row errored."""
+    err = int(counts.get("error", 0) or 0)
+    if not err:
+        return "SUCCESS"
+    ok = sum(int(counts.get(k, 0) or 0) for k in ("create", "update", "unchanged", "skip"))
+    return "PARTIAL_SUCCESS" if ok else "FAILED"
+
+
+def _parse_key(sync: SyncDefinition, raw: dict, spec: dict) -> Optional[str]:
+    """The row's key even when the row as a whole fails mapping/validation, so it still counts as 'seen' in a full snapshot."""
+    for m in sync.mapping:
+        if m.get("target") == spec["key"]:
+            try:
+                v = transform(raw.get(m.get("source")) if m.get("source") else None, m.get("transforms", []), raw)
+            except (ValueError, TypeError, InvalidOperation):
+                return None
+            return str(v) if v not in (None, "") else None
+    return None
 
 
 class SyncError(Exception):
@@ -265,7 +289,7 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
     if mode == "propose":                       # orders: staged for a second person, never written directly
         out = await m50.stage(db, sync, spec, rows, dry_run=dry_run, user=user, trigger=trigger, run=run, proposer=proposer)
         run.counts, run.diff, run.errors, run.before = out["counts"], out["diff"][:200], out["errors"][:200], []
-        run.status, run.finished_at = "DONE", _now()
+        run.status, run.finished_at = final_status(run.counts), _now()
         await db.flush()
         return run
     try:
@@ -283,6 +307,9 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
         except (ValueError, TypeError) as e:
             counts["error"] += 1
             errors.append({"row": i, "error": str(e)})
+            ek = _parse_key(sync, raw, spec)         # a failing row is still present in the source: never a delete
+            if ek is not None:
+                seen.add(ek)
             continue
         key = str(mapped[spec["key"]])
         seen.add(key)
@@ -334,7 +361,12 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
             else:
                 states[key] = SyncState(sync_id=sync.id, key=key, hash=h)
                 db.add(states[key])
-    if full_snapshot:
+    warnings: list[str] = []
+    if full_snapshot and counts["error"] and set(states) - seen:
+        # INT-012: with any validation error the snapshot is not trustworthy enough to deactivate anything.
+        warnings.append(f"deactivation skipped: {counts['error']} validation errors")
+        diff.append({"action": "deactivation-skipped", "reason": warnings[-1], "keys_not_seen": len(set(states) - seen)})
+    elif full_snapshot:
         for key in sorted(set(states) - seen):
             counts["delete"] += 1
             can_off = sync.delete_mode == "deactivate" and not ad.immutable
@@ -348,8 +380,8 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
                     before.append({"id": ad.ident(obj), "action": "update", "values": {"is_active": True}})
             if not dry_run:
                 await db.delete(states[key])
-    run.counts, run.diff, run.errors, run.before = counts, diff[:200], errors[:200], before
-    run.status, run.finished_at = "DONE", _now()
+    run.counts, run.diff, run.errors, run.before, run.warnings = counts, diff[:200], errors[:200], before, warnings
+    run.status, run.finished_at = final_status(counts), _now()
     await db.flush()
     return run
 
@@ -358,7 +390,7 @@ async def rollback(db: AsyncSession, run: SyncRun, user: str, actor=None) -> dic
     """Undo a run: restore updated values, delete created rows (or deactivate them when other records use them)."""
     from sqlalchemy.exc import IntegrityError
     from app.services import m50_sync as m50
-    if run.dry_run or run.status != "DONE":
+    if run.dry_run or run.status not in ROLLBACKABLE:
         raise SyncError(409, "Only a finished, real run can be rolled back.")
     sync = await db.get(SyncDefinition, run.sync_id)
     spec = await m50.spec_for(db, sync.target, await m50.options(db, sync))
@@ -444,7 +476,7 @@ async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user
             await db.flush()
             return run
         sync.watermark = rows[-1][0]
-    run.status, run.finished_at = "DONE", _now()
+    run.status, run.finished_at = "SUCCESS", _now()
     await db.flush()
     return run
 

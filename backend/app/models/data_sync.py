@@ -51,10 +51,11 @@ class SyncRun(Base):
     version     = Column(Integer, nullable=False)
     dry_run     = Column(Boolean, nullable=False, default=False)
     trigger     = Column(String(10), nullable=False, default="MANUAL")      # MANUAL | SCHEDULE | WEBHOOK | REPLAY
-    status      = Column(String(12), nullable=False, default="RUNNING")     # RUNNING | DONE | FAILED | ROLLED_BACK
+    status      = Column(String(20), nullable=False, default="RUNNING")     # RUNNING | SUCCESS | PARTIAL_SUCCESS | FAILED | RETRY_PENDING | QUARANTINED | CANCELLED | ROLLED_BACK
     counts      = Column(JSON, nullable=False, default=dict)
     diff        = Column(JSON, nullable=False, default=list)                # first 200 changes
     errors      = Column(JSON, nullable=False, default=list)
+    warnings    = Column(JSON, nullable=False, default=list)                # e.g. "deactivation skipped: N validation errors"
     before      = Column(JSON, nullable=False, default=list)                # rollback images
     input       = Column(JSON, nullable=True)                               # rows received (replay), capped
     attempts    = Column(Integer, nullable=False, default=1)

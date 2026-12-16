@@ -144,7 +144,7 @@ async def test_sync_end_to_end(monkeypatch):
             rows = await dss.pull(pull)
             assert app.state.st["get_calls"] == 2 and rows[0]["Code"] == "dsx-9"
             ro = await dss.run_out(db, push, dry_run=False, user="t")
-            assert ro.status == "DONE" and ro.attempts == 2 and app.state.st["received"][0]["rows"]
+            assert ro.status == "SUCCESS" and ro.attempts == 2 and app.state.st["received"][0]["rows"]
             ro2 = await dss.run_out(db, push, dry_run=False, user="t")
             assert ro2.counts["sent"] == 0                                                       # watermark: nothing new
         finally:
