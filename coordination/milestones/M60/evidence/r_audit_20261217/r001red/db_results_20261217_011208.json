@@ -1,0 +1,60 @@
+{
+  "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+  "code_state_start": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/services/data_sync_service.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/services/data_sync_service.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m70_tmpl",
+  "s3_service": "",
+  "totals": {
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "file": "test_m60_g3_sync_engine_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_f2fc6d3bb8b41cf3e85c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "7 failed, 29 passed, 87 warnings in 18.59s",
+      "counts": {
+        "failed": 7,
+        "passed": 29
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m60_g3_sync_engine_db.py:1088: in test_r001_202_without_a_count_confirms_nothing\nE   AssertionError: assert (5 == 0)\nE    +  where 5 = <function _ack_count at 0x000001F065BDD580>(<tests.test_m60_g3_sync_engine_db.test_r001_202_without_a_count_confirms_nothing.<locals>.R object at 0x000001F01DB03B00>, 5)\nE    +    where <function _ack_count at 0x000001F065BDD580> = dss._ack_count\nE    +    and   <tests.test_m60_g3_sync_engine_db.test_r001_202_without_a_count_confirms_nothing.<locals>.R object at 0x000001F01DB03B00> = <class 'tests.test_m60_g3_sync_engine_db.test_r001_202_without_a_count_confirms_nothing.<locals>.R'>({}, 202)\ntests\\test_m60_g3_sync_engine_db.py:1113: in test_r001_partly_acknowledged_chunk_quarantines_the_run_and_holds_the_cursor\nE   AssertionError: assert ('SUCCESS' == 'QUARANTINED'\nE     \nE     - QUARANTINED\nE     + SUCCESS)\ntests\\test_m60_g3_sync_engine_db.py:1138: in test_r001_http_202_without_a_count_is_not_an_acknowledgement\nE   AssertionError: assert ('SUCCESS' == 'QUARANTINED'\nE     \nE     - QUARANTINED\nE     + SUCCESS)\ntests\\test_m60_g3_sync_engine_db.py:1175: in test_r002_worker_crash_mid_run_leaves_a_committed_run_that_resumes_under_the_same_keys\nlib/sqlalchemy/engine/_result_cy.py:539: in sqlalchemy.engine._result_cy.BaseResultInternal._only_one_row\nE   sqlalchemy.exc.NoResultFound: No row was found when one was required\ntests\\test_m60_g3_sync_engine_db.py:1212: in test_r003_a_second_run_of_the_same_sync_is_refused_while_one_holds_the_lease\nE   AttributeError: module 'app.services.data_sync_service' has no attribute 'acquire_sync_lease'\ntests\\test_m60_g3_sync_engine_db.py:1261: in test_r004_resume_skips_a_sync_whose_lease_is_held_and_a_lost_lease_stops_delivery\nE   AttributeError: module 'app.services.data_sync_service' has no attribute 'acquire_sync_lease'\ntests\\test_m60_g3_sync_engine_db.py:1311: in test_r005_resume_never_delivers_to_a_changed_destination\nE   KeyError: 'target_fp'",
+      "status": "FAIL",
+      "tail": "    class CardOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\kanban.py:166: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class BoardOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\kanban.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class KBAIRecOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ReportFieldOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:54: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ReportFilterOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class CalcFieldOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ReportOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class WidgetOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class DashboardOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class RBAIRecOut(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleRunLogRead(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRecordRead(BaseModel):\n\ntests/test_m60_g3_sync_engine_db.py::test_webhook_token_rotation_disable_and_creator_permission\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRequestRead(BaseModel):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 failed, 29 passed, 87 warnings in 18.59s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    }
+  ]
+}

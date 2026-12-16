@@ -1,0 +1,94 @@
+{
+  "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+  "code_state_start": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_proposals.py",
+      " M backend/app/api/v1/endpoints/ecosystem_sync.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_commands.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/sms_sender.py",
+      " M backend/app/services/voice_carrier.py",
+      " M backend/tests/test_m49_s01_t004_contact_center.py",
+      " M backend/tests/test_m56_sms_sender.py",
+      " M backend/tests/test_m56_textback_db.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_g2_proposals_db.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r015_connector_test.py",
+      "?? backend/tests/test_m60_r017_voice_retry.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_proposals.py",
+      " M backend/app/api/v1/endpoints/ecosystem_sync.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_commands.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/sms_sender.py",
+      " M backend/app/services/voice_carrier.py",
+      " M backend/tests/test_m49_s01_t004_contact_center.py",
+      " M backend/tests/test_m56_sms_sender.py",
+      " M backend/tests/test_m56_textback_db.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_g2_proposals_db.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r015_connector_test.py",
+      "?? backend/tests/test_m60_r017_voice_retry.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m70_tmpl",
+  "s3_service": "",
+  "totals": {
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "file": "test_m60_g2_feed_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_d87c3610b14158874c16",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 failed, 3 passed, 76 warnings in 15.47s",
+      "counts": {
+        "failed": 2,
+        "passed": 3
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m60_g2_feed_db.py:237: in test_r008_ack_is_bound_to_what_was_read_and_to_the_restore_epoch\nE   AssertionError: {\"acked_sequence\":1,\"high_watermark\":28}\nE   assert (200 == 422)\nE    +  where 200 = <Response [200 OK]>.status_code\ntests\\test_m60_g2_feed_db.py:272: in test_r009_feed_pages_use_the_pruned_watermark_not_a_count_and_still_expire_pruned_cursors\nE   ImportError: cannot import name 'pruned_through' from 'app.services.ecosystem_feed' (<home>\\Desktop\\fmcg-erp-system\\backend\\app\\services\\ecosystem_feed.py)",
+      "status": "FAIL",
+      "tail": "    class CalcFieldOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ReportOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class WidgetOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class DashboardOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class RBAIRecOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleRunLogRead(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NotificationOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class PreferenceOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class TemplateOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NCNotifAIRecOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRecordRead(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRequestRead(BaseModel):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 failed, 3 passed, 76 warnings in 15.47s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+code: ee51968920174c0cf40b0454205d5521aa971362 tree_dirty=True
+[1/2] FAIL             test_m60_brand_vault_db.py: 2 failed, 8 passed, 135 warnings in 24.69s
+[2/2] FAIL             test_m60_integration_platform_db.py: 3 failed, 10 passed, 6 warnings in 7.49s
+TOTAL files=2 FAIL=2
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r010red\db_results_20261217_014520.md
+exit 1

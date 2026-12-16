@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import base64
 import math
+import re
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -87,16 +88,48 @@ async def feed_epoch(db: AsyncSession) -> str:
 
 
 async def bump_epoch(db: AsyncSession, user: str) -> str:
-    """After a restore: a new epoch makes every older cursor cursor_expired (the clients take a snapshot)."""
+    """After a restore: a new epoch makes every older cursor cursor_expired (the clients take a snapshot). M60 INT-R008: the
+    read and acknowledged positions of this company's service accounts belong to the lost history and are cleared too."""
+    from sqlalchemy import update
+
     from app.models.customer_intel import CISetting
+    from app.models.ecosystem_identity import ServiceAccount
     new = uuid.uuid4().hex[:12]
     row = await db.get(CISetting, "sync_epoch")
     if row is None:
         db.add(CISetting(key="sync_epoch", value={"epoch": new}, updated_by=user))
     else:
         row.value, row.updated_by = {"epoch": new}, user
+    await db.execute(update(ServiceAccount).where(text("company_id = app_default_company_id()"))
+                     .values(last_feed_sequence=None, acked_sequence=None, acked_at=None))
     await db.flush()
     return new
+
+
+async def ack(db: AsyncSession, company_id, service_id, sequence: int, cursor: str | None = None) -> dict:
+    """M60 INT-023/R008: record that a service account APPLIED every change up to `sequence`. Refused: beyond the head, beyond what
+    the account was handed (feed pages or a snapshot; an ack of changes never read is not an acknowledgement), a cursor of another
+    epoch (from before a restore: 410 cursor_expired) or a sequence past the given cursor. Never moves backwards."""
+    from sqlalchemy import func, select, update
+
+    from app.models.ecosystem_identity import ServiceAccount
+    if cursor:
+        at, ep = decode_cursor_epoch(company_id, cursor)
+        if ep != await feed_epoch(db):
+            raise FeedError(410, "cursor_expired", "The acknowledged cursor is from before a restore; take a snapshot and resume from it.")
+        if sequence > at:
+            raise FeedError(422, "validation_failed", "The acknowledged sequence is past the given cursor.")
+    high = await sequence_pending(db, company_id)
+    if sequence > high:
+        raise FeedError(422, "validation_failed", "The acknowledged sequence is beyond the feed's head.")
+    handed = (await db.execute(select(ServiceAccount.last_feed_sequence).where(ServiceAccount.id == service_id))).scalar()
+    if sequence > (handed or 0):
+        raise FeedError(422, "validation_failed", "The acknowledged sequence was never read by this service account "
+                                                  "(read the feed or take a snapshot first).")
+    await db.execute(update(ServiceAccount).where(ServiceAccount.id == service_id).values(
+        acked_sequence=func.greatest(func.coalesce(ServiceAccount.acked_sequence, 0), sequence), acked_at=func.now()))
+    acked = (await db.execute(select(ServiceAccount.acked_sequence).where(ServiceAccount.id == service_id))).scalar()
+    return {"acked_sequence": int(acked), "high_watermark": high}
 
 
 def _ts(dt: datetime) -> str:
@@ -109,6 +142,37 @@ def _event(row, company_id) -> dict:
     if row.op == "upsert":
         ev["data"] = row.data
     return ev
+
+
+_SOURCE_TABLES: dict[str, tuple[str, ...]] = {}
+_IDENT = re.compile(r"^[a-z_][a-z0-9_]*$")
+
+
+async def _source_tables(db: AsyncSession) -> dict[str, tuple[str, ...]]:
+    """entity -> source tables, read once from the feed triggers themselves (sync_capture('<entity>', ...)), so it never drifts
+    from the migrations. A material row is published as packaging_item when its type is PACKAGING."""
+    if not _SOURCE_TABLES:
+        rows = (await db.execute(text("SELECT c.relname, t.tgargs FROM pg_trigger t JOIN pg_class c ON c.oid = t.tgrelid "
+                                      "JOIN pg_proc p ON p.oid = t.tgfoid WHERE p.proname = 'sync_capture' AND NOT t.tgisinternal"))).all()
+        m: dict[str, set] = {}
+        for rel, args in rows:
+            ent = bytes(args).split(b"\x00")[0].decode()
+            if _IDENT.match(rel):
+                m.setdefault(ent, set()).add(rel)
+        if "material" in m:
+            m.setdefault("packaging_item", set()).update(m["material"])
+        _SOURCE_TABLES.update({k: tuple(sorted(v)) for k, v in m.items()})
+    return _SOURCE_TABLES
+
+
+async def lock_target(db: AsyncSession, company_id, record_id) -> None:
+    """M60 INT-R007: row-lock the record a command or proposal is about to check and change, BEFORE its version is read. A writer
+    that changed the row but has not committed yet is waited for; its change is then sequenced and seen by the version check, and
+    nobody can change the row between the check and the apply (the lock lasts until this transaction ends)."""
+    ent = (await db.execute(text("SELECT entity FROM sync_change_events WHERE company_id = :c AND record_id = :r "
+                                 "ORDER BY id DESC LIMIT 1"), {"c": company_id, "r": record_id})).scalar()
+    for table in (await _source_tables(db)).get(ent, ()) if ent else ():
+        await db.execute(text(f'SELECT 1 FROM "{table}" WHERE id = :r FOR UPDATE'), {"r": record_id})
 
 
 async def sequence_pending(db: AsyncSession, company_id) -> int:
@@ -137,15 +201,56 @@ async def prune(db: AsyncSession, company_id, retention_days: int | None = None)
     """Retention: delete events superseded for longer than the retention, except those an unexpired snapshot still reads."""
     days = _cfg("SYNC_FEED_RETENTION_DAYS", 30) if retention_days is None else retention_days
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
-    res = await db.execute(text("""
+    n, top = (await db.execute(text("""
+        WITH d AS (
         DELETE FROM sync_change_events e WHERE e.company_id = :c AND e.sequence IS NOT NULL
           AND EXISTS (SELECT 1 FROM sync_change_events s WHERE s.company_id = :c AND s.record_id = e.record_id
                       AND s.sequence > e.sequence AND s.committed_at < :cut)
           AND NOT EXISTS (SELECT 1 FROM sync_snapshots sn WHERE sn.expires_at > now() AND sn.as_of_sequence >= e.sequence
                           AND sn.as_of_sequence < (SELECT min(n.sequence) FROM sync_change_events n
-                                                   WHERE n.company_id = :c AND n.record_id = e.record_id AND n.sequence > e.sequence))"""),
-                          {"c": company_id, "cut": cutoff})
-    return res.rowcount or 0
+                                                   WHERE n.company_id = :c AND n.record_id = e.record_id AND n.sequence > e.sequence))
+          RETURNING e.sequence)
+        SELECT count(*), max(sequence) FROM d"""), {"c": company_id, "cut": cutoff})).one()
+    await _record_pruned(db, company_id, int(top or 0))
+    return int(n or 0)
+
+
+_PRUNED_KEY = "sync_pruned"          # ci_settings: {"through": highest pruned sequence} of the company
+
+
+async def _gap_top(db: AsyncSession, company_id) -> int:
+    """The highest sequence missing below the head (what pruning removed before the watermark existed). One window scan."""
+    return int((await db.execute(text(
+        "SELECT COALESCE(max(s - 1), 0) FROM (SELECT sequence AS s, lag(sequence) OVER (ORDER BY sequence) AS p "
+        "FROM sync_change_events WHERE company_id = :c AND sequence IS NOT NULL) x WHERE s - COALESCE(p, 0) > 1"),
+        {"c": company_id})).scalar())
+
+
+async def _record_pruned(db: AsyncSession, company_id, top: int) -> None:
+    """M60 INT-R009: keep the company's pruned-through watermark (only grows). Created on the first prune pass, seeded from the gaps
+    earlier pruning left."""
+    from sqlalchemy.exc import IntegrityError
+
+    from app.models.customer_intel import CISetting
+    row = await db.get(CISetting, _PRUNED_KEY)
+    if row is None:
+        top = max(top, await _gap_top(db, company_id))
+        try:
+            async with db.begin_nested():
+                db.add(CISetting(key=_PRUNED_KEY, value={"through": top}, updated_by="feed-maintainer"))
+            return
+        except IntegrityError:                     # another maintainer created it a moment ago
+            row = await db.get(CISetting, _PRUNED_KEY, populate_existing=True)
+    if top > int(row.value.get("through", 0)):
+        row.value = {"through": top}
+        await db.flush()
+
+
+async def pruned_through(db: AsyncSession, company_id) -> int:
+    """Highest pruned sequence: a cursor before it may have missed deleted events (cursor_expired)."""
+    from app.models.customer_intel import CISetting
+    row = await db.get(CISetting, _PRUNED_KEY)
+    return int(row.value.get("through", 0)) if row is not None else await _gap_top(db, company_id)
 
 
 async def maintain(db: AsyncSession, company_id) -> tuple[int, int]:
@@ -184,9 +289,9 @@ async def feed_page(db: AsyncSession, company_id, cursor: str | None, limit: int
     if cursor and cursor_ep != epoch:     # issued before a restore (epoch bump): its position means nothing now
         raise FeedError(410, "cursor_expired", "The cursor is from before a restore; take a snapshot and resume from it.")
     high = await sequence_pending(db, company_id)
-    kept = (await db.execute(text("SELECT count(*) FROM sync_change_events WHERE company_id = :c AND sequence > :a"),
-                             {"c": company_id, "a": after})).scalar()
-    if after > high or kept != high - after:   # past the end (restore) or events after the cursor were pruned
+    # past the end (restore), or events after the cursor were pruned. M60 INT-R009: a kept watermark, not a count of the rest of the
+    # feed on every page (which also raced the sequencer between the head and the count and could answer a false 410)
+    if after > high or after < await pruned_through(db, company_id):
         raise FeedError(410, "cursor_expired", "The cursor is outside the retained feed; take a snapshot and resume from it.")
     rows = (await db.execute(text(
         "SELECT * FROM sync_change_events WHERE company_id = :c AND sequence > :a ORDER BY sequence LIMIT :l"),

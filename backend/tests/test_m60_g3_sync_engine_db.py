@@ -123,6 +123,10 @@ def _target_app(mode: str):
         if key not in st["processed"]:
             st["applied_rows"].extend(body["rows"])
             st["processed"][key] = {"acknowledged": len(body["rows"])}
+        if mode == "accepted_202":                                          # queued for later, nothing confirmed
+            return JSONResponse({"status": "queued"}, status_code=202)
+        if mode == "partial_ack" and key.endswith(":2"):                     # confirms only part of chunk 2
+            return {"acknowledged": 1}
         if mode == "drop_once" and not st["dropped"]:
             st["dropped"] = True
             raise RuntimeError("connection reset after processing")      # the response never reaches the ERP
@@ -1071,3 +1075,248 @@ async def test_block_flush_failure_falls_back_to_exact_per_row_errors():
         out = await dss.rollback(db, run, "t")
         await db.commit()
         assert out["removed"] + out["skipped_count"] == 5
+
+
+# ── M60 post-remediation audit INT-R001..R006: acknowledgement, crash recovery, one run per sync, destination ─────────
+
+def test_r001_202_without_a_count_confirms_nothing():
+    class R:
+        def __init__(self, b, code=200): self._b, self.status_code = b, code
+        def json(self):
+            if isinstance(self._b, Exception): raise self._b
+            return self._b
+    assert dss._ack_count(R({}, 202), 5) == 0 and dss._ack_count(R(ValueError(), 202), 5) == 0
+    assert dss._ack_count(R({"acknowledged": 5}, 202), 5) == 5 and dss._ack_count(R({}, 200), 5) == 5
+
+
+async def _wm_of(db, sid):
+    from sqlalchemy import select
+    from app.models.data_sync import SyncDefinition
+    row = (await db.execute(select(SyncDefinition.watermark, SyncDefinition.watermark_id).where(SyncDefinition.id == sid))).one()
+    return row[0], row[1]
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r001_partly_acknowledged_chunk_quarantines_the_run_and_holds_the_cursor(monkeypatch):
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        app, sync, _w = await _out_sync(db, s, "partial_ack", monkeypatch, n_rows=5, chunk=2)
+        try:
+            run = await dss.run_out(db, sync, dry_run=False, user="t")
+            await db.commit()
+        finally:
+            provider_http.set_test_transport(None)
+        assert run.status == "QUARANTINED" and run.finished_at and run.next_retry_at is None
+        assert [c["n"] for c in run.chunks] == [1, 2]                            # chunk 3 is never sent
+        assert run.counts["delivered"] == 4 and run.counts["acknowledged"] == 3 and run.counts["sent"] == 4   # INT-R006
+        assert "confirmed 1 of 2 rows of chunk 2" in run.errors[0]["error"]
+        payload = await dss.load_input(db, run)
+        provider_http.set_test_transport(None)
+        again = await dss.run_out(db, sync, dry_run=True, user="t")             # the next run starts after chunk 1, not after 2
+        assert [x["id"] for x in await dss.load_input(db, again)] == [x["id"] for x in payload[2:]]
+        await db.rollback()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r001_http_202_without_a_count_is_not_an_acknowledgement(monkeypatch):
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        app, sync, _w = await _out_sync(db, s, "accepted_202", monkeypatch, n_rows=3, chunk=5)
+        sid, before = sync.id, await _wm_of(db, sync.id)
+        try:
+            run = await dss.run_out(db, sync, dry_run=False, user="t")
+            await db.commit()
+        finally:
+            provider_http.set_test_transport(None)
+        assert run.status == "QUARANTINED" and run.counts["acknowledged"] == 0 and run.counts["delivered"] == 3
+        assert "HTTP 202" in run.errors[0]["error"]
+        assert await _wm_of(db, sid) == before
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r002_worker_crash_mid_run_leaves_a_committed_run_that_resumes_under_the_same_keys(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import select, update
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition, SyncRun
+    s = uuid.uuid4().hex[:4].upper()
+    real = dss._post_chunk
+    calls = {"n": 0}
+
+    async def crash_after_second(url, headers, rows, attempts, budget):
+        res = await real(url, headers, rows, attempts, budget)
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise RuntimeError("worker killed after the target processed chunk 2")     # the response is lost with the worker
+        return res
+    async with AsyncSessionLocal() as db:
+        uid, uname, _ = await _real_user(db, "g3r2", ("sales.view_all",))
+        app, sync, _w = await _out_sync(db, s, "ok", monkeypatch, n_rows=5, chunk=2)
+        sync.created_by, sync.active = uname, True
+        sid = sync.id
+        await db.commit()
+        monkeypatch.setattr(dss, "_post_chunk", crash_after_second)
+        try:
+            with pytest.raises(RuntimeError):
+                await dss.run_out(db, sync, dry_run=False, user=uname)
+            await db.rollback()
+            monkeypatch.setattr(dss, "_post_chunk", real)
+            # a fresh session (another process) sees the run, its batch id and the checkpoint of chunk 1
+            async with AsyncSessionLocal() as other:
+                run = (await other.execute(select(SyncRun).where(SyncRun.sync_id == sid))).scalar_one()
+                assert run.status == "RUNNING" and run.batch_id and run.next_retry_at is not None
+                assert [(c["n"], c["ok"]) for c in run.chunks] == [(1, True)]
+                rid, batch = run.id, run.batch_id
+                lease = (await other.execute(select(SyncDefinition.lease_token).where(SyncDefinition.id == sid))).scalar_one()
+                assert lease is None                                              # the failed run released its lease
+                # no second run while the first still has undelivered chunks (it would send them under a new batch)
+                with pytest.raises(dss.SyncError) as e:
+                    await dss.run_out(other, await other.get(SyncDefinition, sid), dry_run=False, user=uname)
+                assert e.value.status == 409
+                await other.rollback()
+            # the checkpoint marker expires: the abandoned run is resumed, chunk 2 again under the same key, then chunk 3
+            await db.execute(update(SyncRun).where(SyncRun.id == rid).values(next_retry_at=datetime.now(timezone.utc) - timedelta(seconds=1)))
+            await db.commit()
+            assert await dss.resume_pending(db) == 1
+            r = await db.get(SyncRun, rid)
+            await db.refresh(r)
+            assert r.status == "SUCCESS" and r.batch_id == batch
+            keys = [k for k, _b in app.state.st["calls"]]
+            assert keys == [f"{batch}:1", f"{batch}:2", f"{batch}:2", f"{batch}:3"]
+            mine = [x["id"] for x in app.state.st["applied_rows"] if x["id"].startswith(f"G3O{s}-")]
+            assert len(mine) == 5 == len(set(mine))                              # each row applied once at the target
+            assert (await _wm_of(db, sid))[1] == r.end_cursor[1]                 # cursor moved to the end of the payload
+        finally:
+            provider_http.set_test_transport(None)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r003_a_second_run_of_the_same_sync_is_refused_while_one_holds_the_lease(monkeypatch):
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        app, sync, _w = await _out_sync(db, s, "ok", monkeypatch, n_rows=2, chunk=5)
+        sid = sync.id
+        tok = await dss.acquire_sync_lease(sid)                                  # e.g. a scheduled or webhook run is in progress
+        try:
+            for go in (lambda: dss.run_out(db, sync, dry_run=False, user="t"),
+                       lambda: dss.replay_out(db, sync, sync, user="t"),
+                       lambda: dss.run_in(db, sync, [], dry_run=False, user="t")):
+                with pytest.raises(dss.SyncError) as e:
+                    await go()
+                assert e.value.status == 409 and "already running" in str(e.value)
+                await db.rollback()
+            with pytest.raises(dss.SyncError):
+                await dss.acquire_sync_lease(sid)
+            assert app.state.st["calls"] == []
+            dry = await dss.run_out(db, sync, dry_run=True, user="t")             # a dry run sends nothing and needs no lease
+            assert dry.dry_run
+            await db.rollback()
+            await dss.release_sync_lease(db, sid, tok)
+            await db.commit()
+            run = await dss.run_out(db, sync, dry_run=False, user="t")
+            await db.commit()
+            assert run.status == "SUCCESS"
+            assert (await db.get(SyncDefinition, sid)).lease_token is None        # released with the run's results
+        finally:
+            provider_http.set_test_transport(None)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r004_resume_skips_a_sync_whose_lease_is_held_and_a_lost_lease_stops_delivery(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import update
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition, SyncRun
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        uid, uname, _ = await _real_user(db, "g3r4", ("sales.view_all",))
+        app, sync, _w = await _out_sync(db, s, "toggle", monkeypatch, n_rows=4, chunk=2)
+        sync.created_by, sync.active = uname, True
+        sid = sync.id
+        await db.commit()
+        try:
+            app.state.st["down"] = True
+            run = await dss.run_out(db, sync, dry_run=False, user=uname)
+            await db.commit()
+            rid = run.id
+            assert run.status == "RETRY_PENDING"
+            app.state.st["down"] = False
+            app.state.st["calls"].clear()
+            # another worker holds the sync: the resume does not run beside it, the run stays pending and is retried shortly
+            tok = await dss.acquire_sync_lease(sid)
+            await db.execute(update(SyncRun).where(SyncRun.id == rid).values(next_retry_at=datetime.now(timezone.utc) - timedelta(seconds=1)))
+            await db.commit()
+            assert await dss.resume_pending(db) == 0
+            r = await db.get(SyncRun, rid)
+            await db.refresh(r)
+            assert r.status == "RETRY_PENDING" and r.next_retry_at <= datetime.now(timezone.utc) + timedelta(minutes=2)
+            assert app.state.st["calls"] == []
+            await dss.release_sync_lease(db, sid, tok)
+            await db.commit()
+            # fencing: the lease is taken from the run after chunk 1, so chunk 2 is not sent
+            real = dss._post_chunk
+
+            async def steal_after_first(url, headers, rows, attempts, budget):
+                res = await real(url, headers, rows, attempts, budget)
+                async with AsyncSessionLocal() as thief:
+                    await thief.execute(update(SyncDefinition).where(SyncDefinition.id == sid).values(lease_token=str(uuid.uuid4())))
+                    await thief.commit()
+                return res
+            monkeypatch.setattr(dss, "_post_chunk", steal_after_first)
+            await db.execute(update(SyncRun).where(SyncRun.id == rid).values(next_retry_at=datetime.now(timezone.utc) - timedelta(seconds=1)))
+            await db.commit()
+            await dss.resume_pending(db)
+            await db.refresh(r)
+            assert [k for k, _b in app.state.st["calls"]] == [f"{r.batch_id}:1"]
+            assert r.status in ("RUNNING", "RETRY_PENDING") and r.finished_at is None      # left for the lease holder
+        finally:
+            provider_http.set_test_transport(None)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r005_resume_never_delivers_to_a_changed_destination(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import update
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition, SyncRun
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        uid, uname, _ = await _real_user(db, "g3r5", ("sales.view_all",))
+        app, sync, _w = await _out_sync(db, s, "toggle", monkeypatch, n_rows=2, chunk=5)
+        sync.created_by, sync.active = uname, True
+        sid = sync.id
+        await db.commit()
+        try:
+            app.state.st["down"] = True
+            run = await dss.run_out(db, sync, dry_run=False, user=uname)
+            await db.commit()
+            rid = run.id
+            assert run.status == "RETRY_PENDING" and run.mapping_snapshot["target_fp"]
+            app.state.st["down"] = False
+            app.state.st["calls"].clear()
+            await db.execute(update(SyncDefinition).where(SyncDefinition.id == sid).values(source_url="http://other.test/inbox"))
+            await db.execute(update(SyncRun).where(SyncRun.id == rid).values(next_retry_at=datetime.now(timezone.utc) - timedelta(seconds=1)))
+            await db.commit()
+            await dss.resume_pending(db)
+            r = await db.get(SyncRun, rid)
+            await db.refresh(r)
+            assert r.status == "QUARANTINED" and "destination address or token changed" in r.errors[0]["error"]
+            assert app.state.st["calls"] == []
+        finally:
+            provider_http.set_test_transport(None)

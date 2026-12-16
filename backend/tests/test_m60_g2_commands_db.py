@@ -190,3 +190,53 @@ async def test_count_targets_the_row_of_warehouse_bin_and_lot_int016_157_158():
         assert r["status"] == "pending_approval"
         await approve_all(r["approval_request_id"])
         assert sorted(x.quantity_on_hand for x in await stock_rows(Stock.product_id, lp[0])) == [41, 60]
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r007_command_version_check_waits_for_an_uncommitted_writer_of_the_target():
+    """INT-R007: a command arrives while an ERP transaction has changed its target but not committed. The check must wait for it and
+    answer version_conflict with the new version, not accept the command against the old one."""
+    from sqlalchemy import select, text
+
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.company import Company
+    from app.models.master import Material, MaterialType, Supplier, UnitOfMeasure
+    from app.models.procurement_suggestion import SupplierItemPrice
+    from app.services.ecosystem_feed import sequence_pending
+    env = await seed()
+    s = env["s"]
+    async with AsyncSessionLocal() as db:
+        sup = Supplier(code=f"SUP7-{s}", name=f"POVU supplier {s}")
+        mat = Material(code=f"RM7-{s}", name=f"POVU raw {s}", material_type=MaterialType.RAW, uom=UnitOfMeasure.KG)
+        db.add_all([sup, mat])
+        await db.flush()
+        price = SupplierItemPrice(supplier_id=sup.id, material_id=mat.id, unit_price=180, currency="KES")
+        db.add(price)
+        await db.commit()
+        co = (await db.execute(select(Company).limit(1))).scalar_one()
+        await sequence_pending(db, co.id)
+        await db.commit()
+        pid = price.id
+    prop = {"price": {"amount": "190.00", "currency": "KES"}, "per": {"value": "1", "unit": "kg"}, "effective_from": "2027-01-01"}
+    target = {"entity": "supplier_price", "id": str(pid)}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+        async with AsyncSessionLocal() as ui:
+            row = (await ui.execute(select(SupplierItemPrice).where(SupplierItemPrice.id == pid))).scalar_one()
+            row.unit_price = 185
+            await ui.flush()
+            sent = asyncio.create_task(c.post(URL, json=env["cmd"]("supplier_price.propose", prop, target=target, expected_version=1),
+                                              headers=env["hdr"]))
+            loop = asyncio.get_running_loop()
+            end, blocked = loop.time() + 15, False
+            while loop.time() < end and not blocked:
+                async with AsyncSessionLocal() as probe:
+                    blocked = bool((await probe.execute(text("SELECT count(*) FROM pg_locks WHERE NOT granted"))).scalar())
+                if not blocked:
+                    if sent.done():
+                        break
+                    await asyncio.sleep(0.05)
+            await ui.commit()
+        r = await sent
+        assert r.status_code == 409 and r.json()["code"] == "version_conflict" and r.json()["current_version"] == 2, r.text

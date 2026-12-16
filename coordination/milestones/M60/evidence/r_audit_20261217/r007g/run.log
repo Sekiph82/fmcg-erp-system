@@ -1,0 +1,10 @@
+code: ee51968920174c0cf40b0454205d5521aa971362 tree_dirty=True
+[1/6] PASS             test_m57_change_feed.py: 4 passed, 76 warnings in 17.02s
+[2/6] PASS             test_m57_commands.py: 1 passed, 77 warnings in 15.00s
+[3/6] PASS             test_m60_g2_adjustments_db.py: 3 passed, 98 warnings in 16.80s
+[4/6] PASS             test_m60_g2_commands_db.py: 6 passed, 76 warnings in 17.29s
+[5/6] PASS             test_m60_g2_feed_db.py: 3 passed, 76 warnings in 16.78s
+[6/6] PASS             test_m60_g2_proposals_db.py: 4 passed, 76 warnings in 16.88s
+TOTAL files=6 PASS=6
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r007g\db_results_20261217_012736.md
+exit 0

@@ -6,10 +6,10 @@ GET /api/v1/sync/feed?cursor=&limit= | POST /api/v1/sync/snapshots | GET /api/v1
 from __future__ import annotations
 
 import uuid
+from typing import Optional
 
 from fastapi import APIRouter, Body, Depends, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db
@@ -74,30 +74,18 @@ async def change_feed(cursor: str = "", limit: int = 500, db: AsyncSession = Dep
 
 class AckIn(BaseModel):
     sequence: int = Field(ge=0)
+    cursor: Optional[str] = Field(None, max_length=200)    # M60 INT-R008 (optional): the next_cursor the client applied up to
 
 
 @router.post("/feed/ack")
 async def ack_feed(body: AckIn, db: AsyncSession = Depends(get_db), p=Depends(require_service_scope("feed.read"))):
     """M60 INT-023: the client confirms it APPLIED every change up to `sequence` (reading is not applying). Sync health measures
-    the lag from this acknowledgement. Never moves backwards; a sequence beyond the feed's head is refused."""
-    from fastapi.responses import JSONResponse
-    from sqlalchemy import func, update
-
-    from app.core import correlation
-    from app.models.ecosystem_identity import ServiceAccount
-    from app.services.ecosystem_feed import sequence_pending
-    high = await sequence_pending(db, p.service.company_id)
-    if body.sequence > high:
-        await db.commit()
-        return JSONResponse(status_code=422, content={
-            "error": "The acknowledged sequence is beyond the feed's head.", "code": "validation_failed",
-            "detail": "The acknowledged sequence is beyond the feed's head.", "retryable": False,
-            "correlation_id": correlation.get_id() or str(uuid.uuid4())})
-    await db.execute(update(ServiceAccount).where(ServiceAccount.id == p.service.id).values(
-        acked_sequence=func.greatest(func.coalesce(ServiceAccount.acked_sequence, 0), body.sequence), acked_at=func.now()))
-    acked = (await db.execute(select(ServiceAccount.acked_sequence).where(ServiceAccount.id == p.service.id))).scalar()
+    the lag from this acknowledgement. Never moves backwards; a sequence beyond the feed's head, or beyond what this account was
+    handed (feed or snapshot), is refused; with `cursor`, an ack from before a restore (other epoch) is 410 cursor_expired."""
+    from app.services.ecosystem_feed import ack
+    out = await _feed_call(ack, db, p.service.company_id, p.service.id, body.sequence, body.cursor)
     await db.commit()
-    return {"acked_sequence": int(acked), "high_watermark": high}
+    return out
 
 
 @router.post("/load-plans/solve")
@@ -111,8 +99,14 @@ async def solve_load_plan(doc: dict = Body(...), p=Depends(require_service_scope
 @router.post("/snapshots", status_code=201)
 async def create_snapshot(db: AsyncSession = Depends(get_db), p=Depends(require_service_scope("feed.read"))):
     """M57.S03.T001 contract snapshot_manifest: a consistent snapshot at one sequence; follow the feed from resume_cursor."""
+    from sqlalchemy import func, update
+
+    from app.models.ecosystem_identity import ServiceAccount
     from app.services.ecosystem_feed import create_snapshot as make
     out = await make(db, p.service.company_id)
+    # INT-R008: the snapshot hands this account everything up to as_of; it may acknowledge up to there once it applied it
+    await db.execute(update(ServiceAccount).where(ServiceAccount.id == p.service.id).values(
+        last_feed_sequence=func.greatest(func.coalesce(ServiceAccount.last_feed_sequence, 0), out["as_of_sequence"])))
     await db.commit()
     return out
 

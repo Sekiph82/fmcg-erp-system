@@ -397,7 +397,7 @@ async def test_place_call_retries_then_fails_clean_and_unknown_is_reconciled(sim
         return c
     ok = mk()
     await db.flush()
-    ctl([429, 500])                                                         # two transient faults then success
+    ctl([429, 429])                                                         # two throttles (nothing placed) then success
     await voice.place_call(db, ok, "+254711111111")
     assert ok.status == "QUEUED" and ok.provider == "twilio" and ok.provider_session_id.startswith("CA")
     form = sim.state.sim["created"][-1]["form"]
@@ -405,10 +405,18 @@ async def test_place_call_retries_then_fails_clean_and_unknown_is_reconciled(sim
     assert form["Url"][0].startswith("https://erp.povu-demo.test/api/v1/calls/cc/twilio/webhook?step=voice")
     bad = mk()
     await db.flush()
-    ctl([500, 500, 500])
+    ctl([429, 429, 429])
     with pytest.raises(voice.VoiceError):
         await voice.place_call(db, bad, "+254711111111")
     assert bad.status == "FAILED" and bad.provider_session_id is None
+    # M60 INT-R017: a 5xx on "place the call" may already ring the person: failed at once, never re-sent
+    unsure = mk()
+    await db.flush()
+    ctl([500, 500])
+    with pytest.raises(voice.VoiceError) as e:
+        await voice.place_call(db, unsure, "+254711111111")
+    assert "not re-sent" in str(e.value) and unsure.status == "FAILED" and sim.state.sim["faults"]["twilio"] == [500]
+    sim.state.sim["faults"]["twilio"].clear()
     bad_number = mk()
     await db.flush()
     with pytest.raises(voice.VoiceError):

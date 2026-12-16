@@ -1,0 +1,79 @@
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...FF............F                                                       [100%]
+================================== FAILURES ===================================
+__ test_r011_download_stops_at_the_published_size_and_never_buffers_the_rest __
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AA26FF87D0>
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-sekip/pytest-1893/test_r011_download_stops_at_th0')
+
+    async def test_r011_download_stops_at_the_published_size_and_never_buffers_the_rest(monkeypatch, tmp_path):
+        from app.core import provider_http
+        monkeypatch.setattr(S, "blob_root", lambda: tmp_path)
+        fails = []
+    
+        async def _failed(db, v, note, details):
+            fails.append(note)
+            v.erp_status = "checksum_failed"
+>       monkeypatch.setattr(S, "_content_failed", _failed)
+E       AttributeError: <module 'app.services.brand_vault_service' from '<home>\\Desktop\\fmcg-erp-system\\backend\\app\\services\\brand_vault_service.py'> has no attribute '_content_failed'
+
+tests\test_m60_brand_vault_unit.py:88: AttributeError
+_____ test_r010_a_stale_shared_part_file_never_blocks_a_verified_download _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AA26FF8110>
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-sekip/pytest-1893/test_r010_a_stale_shared_part_0')
+
+    async def test_r010_a_stale_shared_part_file_never_blocks_a_verified_download(monkeypatch, tmp_path):
+        from app.core import provider_http
+        monkeypatch.setattr(S, "blob_root", lambda: tmp_path)
+        try:
+            _vault_net(monkeypatch, [PNG_BODY[:100], PNG_BODY[100:]])
+            v = _version(PNG_BODY)
+            (tmp_path / (v.sha256 + ".part")).mkdir()                             # what a crashed or concurrent writer used to leave
+>           assert await S._fetch_content(None, v, "/x") is True
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_m60_brand_vault_unit.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\services\brand_vault_service.py:172: in _fetch_content
+    tmp.write_bytes(data)
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1036: in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<home>/AppData/Local/Temp/pytest-of-sekip/pytest-1893/test_r010_a_stale_shared_part_0/46b7bcbf61ac2ea52ee26dd610f5767adcf4ecb30c4329b2cd98258a7e5b8b55.part')
+mode = 'wb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: '<home>\\AppData\\Local\\Temp\\pytest-of-sekip\\pytest-1893\\test_r010_a_stale_shared_part_0\\46b7bcbf61ac2ea52ee26dd610f5767adcf4ecb30c4329b2cd98258a7e5b8b55.part'
+
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: PermissionError
+_______ test_r014_ecosystem_servers_are_registered_internal_connectors ________
+
+    def test_r014_ecosystem_servers_are_registered_internal_connectors():
+        """INT-R014: the Brand Vault, FormuLab and PackLab are in the registry (monitored on the console), not marketplace items."""
+        g = get_integration_capability
+        vault, fl, pl = g("BRAND_VAULT"), g("FORMULAB"), g("PACKLAB")
+>       assert vault.credential_provider == "brand_vault" and vault.live_capable and vault.requires_signature_validation
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'credential_provider'
+
+tests\test_m60_registry.py:164: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_m60_brand_vault_unit.py::test_r011_download_stops_at_the_published_size_and_never_buffers_the_rest
+FAILED tests/test_m60_brand_vault_unit.py::test_r010_a_stale_shared_part_file_never_blocks_a_verified_download
+FAILED tests/test_m60_registry.py::test_r014_ecosystem_servers_are_registered_internal_connectors
+3 failed, 15 passed in 3.03s

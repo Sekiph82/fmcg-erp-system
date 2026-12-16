@@ -140,7 +140,7 @@ async def decide(command_id: uuid.UUID, body: DecisionIn, db: AsyncSession = Dep
     from app.models.ecosystem_sync import SyncCommand
     from app.services.ecosystem_commands import RIGHTS, current_version
     from app.services.ecosystem_contract import canonical_sha256
-    from app.services.ecosystem_feed import sequence_pending
+    from app.services.ecosystem_feed import lock_target, sequence_pending
     # INT-022: the row is locked, so a second concurrent decision waits and then sees the first one (409 already_decided)
     cmd = (await db.execute(select(SyncCommand).where(SyncCommand.id == command_id).with_for_update()
                             .execution_options(populate_existing=True))).scalar_one_or_none()
@@ -164,6 +164,7 @@ async def decide(command_id: uuid.UUID, body: DecisionIn, db: AsyncSession = Dep
         if cmd.target_id and cmd.expected_version is not None:
             # INT-019/159: the target may have changed since the client read it (commit-ordered feed version, sequenced first)
             company_id = await _company(db, cmd)
+            await lock_target(db, company_id, cmd.target_id)           # INT-R007: wait for an uncommitted writer, then hold the row
             await sequence_pending(db, company_id)
             have = await current_version(db, company_id, cmd.target_id)
         if have is not None and have != cmd.expected_version:

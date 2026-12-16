@@ -1,0 +1,86 @@
+{
+  "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+  "code_state_start": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_proposals.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_commands.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/sms_sender.py",
+      " M backend/app/services/voice_carrier.py",
+      " M backend/tests/test_m56_sms_sender.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_proposals_db.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r015_connector_test.py",
+      "?? backend/tests/test_m60_r017_voice_retry.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_proposals.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_commands.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/sms_sender.py",
+      " M backend/app/services/voice_carrier.py",
+      " M backend/tests/test_m56_sms_sender.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_proposals_db.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r015_connector_test.py",
+      "?? backend/tests/test_m60_r017_voice_retry.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m70_tmpl",
+  "s3_service": "",
+  "totals": {
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "file": "test_m60_integration_platform_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_2d67bfa1170383b52874",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 failed, 10 passed, 6 warnings in 7.54s",
+      "counts": {
+        "failed": 2,
+        "passed": 10
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m60_integration_platform_db.py:62: in test_connector_run_lock_is_per_company_and_provider\nE   ImportError: cannot import name 'console_run_lock' from 'app.services.integration_console_service' (<home>\\Desktop\\fmcg-erp-system\\backend\\app\\services\\integration_console_service.py)\ntests\\test_m60_integration_platform_db.py:512: in test_r017_half_open_probe_claim_survives_an_operation_that_rolls_back\nE   assert True is False",
+      "status": "FAIL",
+      "tail": "..F........F                                                             [100%]\n================================== FAILURES ===================================\n_____________ test_connector_run_lock_is_per_company_and_provider _____________\ntests\\test_m60_integration_platform_db.py:62: in test_connector_run_lock_is_per_company_and_provider\n    from app.services.integration_console_service import console_run_lock\nE   ImportError: cannot import name 'console_run_lock' from 'app.services.integration_console_service' (<home>\\Desktop\\fmcg-erp-system\\backend\\app\\services\\integration_console_service.py)\n____ test_r017_half_open_probe_claim_survives_an_operation_that_rolls_back ____\ntests\\test_m60_integration_platform_db.py:512: in test_r017_half_open_probe_claim_survives_an_operation_that_rolls_back\n    assert seen[\"second_caller_allowed\"] is False\nE   assert True is False\n============================== warnings summary ===============================\ntests/test_m60_integration_platform_db.py::test_log_call_masks_request_response_and_error_and_purge_keeps_recent\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\services\\integration_service.py:42: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)\n    log = IntegrationLog(\n\ntests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NotificationOut(BaseModel):\n\ntests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class PreferenceOut(BaseModel):\n\ntests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class TemplateOut(BaseModel):\n\ntests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NCNotifAIRecOut(BaseModel):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 failed, 10 passed, 6 warnings in 7.54s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    }
+  ]
+}

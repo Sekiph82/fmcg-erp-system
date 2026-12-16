@@ -218,3 +218,81 @@ async def test_packlab_and_formulab_read_entities_exist_and_need_feed_read():
         no_scope = {"Authorization": f"Bearer {token(str(uuid4()), azp=f'packlab-{env['s']}', scope='commands.write')}"}
         assert (await c.get(FEED, headers=no_scope)).status_code == 403
         assert (await c.post(SNAP, headers=no_scope)).status_code == 403
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r008_ack_is_bound_to_what_was_read_and_to_the_restore_epoch():
+    """INT-R008: an ack of changes never handed to the account is refused; an ack carrying a cursor of an older epoch is 410; an
+    epoch bump (restore) clears the account's read and acknowledged positions."""
+    from app.core.deps import get_current_user
+    from app.main import app
+    env = await seed()
+    pid = await _price()
+    await _set_price(pid, 191)
+    admin = SimpleNamespace(id=await make_user(superuser=True), username="admin", email="a@povu.example", full_name="admin", is_superuser=True,
+                            is_active=True, access_scopes=[], roles=[])
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+        r = await c.post(ACK, json={"sequence": 1}, headers=env["hdr"])              # nothing read yet by this new account
+        assert r.status_code == 422 and "never read" in r.json()["detail"], r.text
+        snap = (await c.post(SNAP, headers=env["hdr"])).json()
+        await _set_price(pid, 192)                                                    # one more change after the snapshot
+        _events, cursor, head = await _drain(c, env["hdr"], snap["resume_cursor"])
+        assert head > snap["as_of_sequence"]
+        r = await c.post(ACK, json={"sequence": head, "cursor": snap["resume_cursor"]}, headers=env["hdr"])
+        assert r.status_code == 422 and "past the given cursor" in r.json()["detail"]
+        r = await c.post(ACK, json={"sequence": head, "cursor": cursor}, headers=env["hdr"])
+        assert r.status_code == 200 and r.json()["acked_sequence"] == head, r.text
+        app.dependency_overrides[get_current_user] = lambda: admin
+        try:
+            assert (await c.post("/api/v1/identity/sync-epoch/bump")).status_code == 200
+            acct = next(a for a in (await c.get("/api/v1/identity/sync-health")).json()["accounts"]
+                        if a["client_id"] == f"packlab-{env['s']}")
+            assert acct["acked_sequence"] is None and acct["last_feed_sequence"] is None
+        finally:
+            app.dependency_overrides.pop(get_current_user, None)
+        r = await c.post(ACK, json={"sequence": head, "cursor": cursor}, headers=env["hdr"])   # a late ack from before the restore
+        assert r.status_code == 410 and r.json()["code"] == "cursor_expired", r.text
+        r = await c.post(ACK, json={"sequence": head}, headers=env["hdr"])
+        assert r.status_code == 422                                                   # nothing read in the new epoch yet
+        snap2 = (await c.post(SNAP, headers=env["hdr"])).json()
+        r = await c.post(ACK, json={"sequence": snap2["as_of_sequence"], "cursor": snap2["resume_cursor"]}, headers=env["hdr"])
+        assert r.status_code == 200
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r009_feed_pages_use_the_pruned_watermark_not_a_count_and_still_expire_pruned_cursors():
+    """INT-R009: no count(*) over the rest of the feed per page; a cursor before pruned events is still cursor_expired, a cursor
+    after them is served."""
+    from sqlalchemy import event
+
+    from app.db.session import AsyncSessionLocal, engine
+    from app.main import app
+    from app.services.ecosystem_feed import prune, pruned_through
+    env = await seed()
+    co = await _company()
+    pid = await _price()
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+        snap = (await c.post(SNAP, headers=env["hdr"])).json()
+        _e, before, _h = await _drain(c, env["hdr"], snap["resume_cursor"])
+        await _set_price(pid, 201)
+        await _set_price(pid, 202)                                                    # supersedes 201
+        _e, mid, _h = await _drain(c, env["hdr"], before)
+        async with AsyncSessionLocal() as db:
+            assert await prune(db, co, retention_days=-1) >= 1
+            top = await pruned_through(db, co)
+            await db.commit()
+        seen = []
+
+        def spy(conn, cursor, statement, params, context, executemany):
+            seen.append(statement)
+        event.listen(engine.sync_engine, "before_cursor_execute", spy)
+        try:
+            r = await c.get(FEED, params={"cursor": mid}, headers=env["hdr"])
+        finally:
+            event.remove(engine.sync_engine, "before_cursor_execute", spy)
+        assert r.status_code == 200, r.text
+        assert not [s for s in seen if "count(*)" in s.lower() and "sync_change_events" in s], seen
+        r = await c.get(FEED, params={"cursor": before}, headers=env["hdr"])
+        assert top > 0 and r.status_code == 410 and r.json()["code"] == "cursor_expired"

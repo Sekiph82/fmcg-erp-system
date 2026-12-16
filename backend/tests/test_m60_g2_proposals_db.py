@@ -280,3 +280,54 @@ async def test_packaging_bom_lines_link_the_erp_approved_packlab_spec_int125():
                 assert len((await db.execute(select(AdvancedBOM).where(AdvancedBOM.product_id == env["ids"]["prod"]))).all()) == 1
     finally:
         app.dependency_overrides.pop(get_current_user, None)
+
+
+async def _wait_for_a_blocked_lock(timeout=15.0):
+    """True once some backend waits on a lock (the decision is queued behind the uncommitted writer)."""
+    from sqlalchemy import text
+
+    from app.db.session import AsyncSessionLocal
+    loop = asyncio.get_running_loop()
+    end = loop.time() + timeout
+    while loop.time() < end:
+        async with AsyncSessionLocal() as probe:
+            if (await probe.execute(text("SELECT count(*) FROM pg_locks WHERE NOT granted"))).scalar():
+                return True
+        await asyncio.sleep(0.05)
+    return False
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r007_approval_waits_for_an_uncommitted_change_of_the_target_and_then_sees_it():
+    """INT-R007: an ERP user changes the supplier price but has not committed when the proposal is approved. The approval must wait
+    for that writer and then judge against its version (stale), never overwrite a change it did not see."""
+    from sqlalchemy import select
+
+    from app.core.deps import get_current_user
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.master import UnitOfMeasure
+    from app.models.procurement_suggestion import SupplierItemPrice
+    env = await seed()
+    pid = await _price_fixture(env, UnitOfMeasure.KG)
+    target = {"entity": "supplier_price", "id": str(pid)}
+    prop = {"price": {"amount": "250", "currency": "USD"}, "per": {"value": "1", "unit": "kg"}, "effective_from": "2027-01-01"}
+    approver = await _approver()
+    app.dependency_overrides[get_current_user] = lambda: approver
+    try:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+            a, _ = await _propose(c, env, "supplier_price.propose", prop, target=target, expected_version=1)
+            async with AsyncSessionLocal() as ui:
+                row = (await ui.execute(select(SupplierItemPrice).where(SupplierItemPrice.id == pid))).scalar_one()
+                row.unit_price = Decimal("199")                     # the UI user's change, flushed but not committed
+                await ui.flush()
+                decision = asyncio.create_task(c.post(DECIDE.format(a), json={"approve": True}))
+                assert await _wait_for_a_blocked_lock()
+                await ui.commit()
+            r = await decision
+            assert r.status_code == 200 and r.json()["decision"] == "stale" and r.json()["needs_reevaluation"] is True, r.text
+            assert r.json()["current_version"] == 2
+            assert (await _unit_price(pid))[0] == Decimal("199")             # the UI change stands; the proposal did not overwrite it
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)

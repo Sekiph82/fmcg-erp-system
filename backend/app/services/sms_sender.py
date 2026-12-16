@@ -79,10 +79,12 @@ async def send_text(to: str, body: str) -> dict:
                     data={"From": settings.SMS_SENDER_ID, "To": to, "Body": body}, auth=(settings.SMS_ACCOUNT_SID, settings.SMS_AUTH_TOKEN))
     except (httpx.ReadTimeout, httpx.WriteTimeout) as e:   # M56 gate: the carrier may have taken it; never send the same text twice
         raise SmsError(f"SMS provider timed out: {type(e).__name__}", retry=False) from None
-    except httpx.HTTPError as e:
+    except (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout) as e:   # never left this side: safe to send again
         raise SmsError(f"SMS provider unreachable: {type(e).__name__}") from None
-    if resp.status_code >= 400:
-        raise SmsError(f"SMS provider answered HTTP {resp.status_code}", retry=resp.status_code in (408, 429) or resp.status_code >= 500)
+    except httpx.HTTPError as e:                       # M60 INT-R017: the connection broke mid-request; the text may have gone out
+        raise SmsError(f"SMS provider connection failed: {type(e).__name__}", retry=False) from None
+    if resp.status_code >= 400:                        # a 5xx may have been taken by the carrier: not re-sent (INT-R017)
+        raise SmsError(f"SMS provider answered HTTP {resp.status_code}", retry=resp.status_code in (408, 429))
     try:
         js = resp.json()
     except ValueError:

@@ -189,13 +189,15 @@ PROBES: dict[str, Callable[..., Awaitable[Result]]] = {
 
 async def test_connection(db, provider: str) -> dict:
     """Run the connector's probe. `provider` is the registry key (e.g. MPESA_DARAJA)."""
-    from app.core.integration_capabilities import IntegrationCapabilityStatus as St, get_integration_capability
+    from app.core.integration_capabilities import (IntegrationCapabilityStatus as St, effective_capability_status,
+                                                   get_integration_capability)
     cap = get_integration_capability(provider)
     if cap is None:
         return {"provider": provider, "state": NOT_CONFIGURED, "detail": "Unknown connector.", "probe": None}
     t0 = time.monotonic()
-    if cap.status in (St.DISABLED, St.PLANNED, St.STUB_ONLY):
-        state, detail, probe = NOT_CONFIGURED, f"{cap.label} is {cap.status.value.lower().replace('_', ' ')}; nothing to test.", None
+    status = effective_capability_status(cap)      # INT-R015: a default-off connector this company switched on is tested
+    if status in (St.DISABLED, St.PLANNED, St.STUB_ONLY):
+        state, detail, probe = NOT_CONFIGURED, f"{cap.label} is {status.value.lower().replace('_', ' ')}; nothing to test.", None
     elif cap.provider in PROBES:
         state, detail = await PROBES[cap.provider](db)
         probe = "adapter"

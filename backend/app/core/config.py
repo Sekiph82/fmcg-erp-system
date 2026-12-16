@@ -375,6 +375,7 @@ class Settings(BaseSettings):
     BRAND_VAULT_URL: str = ""
     BRAND_VAULT_API_KEY: str = ""
     BRAND_VAULT_WEBHOOK_SECRET: str = ""
+    BRAND_VAULT_MAX_BYTES: int = 200 * 1024 * 1024    # M60 INT-R011: largest Vault file the ERP downloads
     # Meta WhatsApp Cloud API sender for customer notices (set from Integrations → Provider keys or .env)
     WHATSAPP_PHONE_NUMBER_ID: str = ""
     WHATSAPP_ACCESS_TOKEN: str = ""

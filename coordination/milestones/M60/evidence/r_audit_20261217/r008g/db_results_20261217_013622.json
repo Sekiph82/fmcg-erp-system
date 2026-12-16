@@ -1,0 +1,315 @@
+{
+  "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+  "code_state_start": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_proposals.py",
+      " M backend/app/api/v1/endpoints/ecosystem_sync.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_commands.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/sms_sender.py",
+      " M backend/app/services/voice_carrier.py",
+      " M backend/tests/test_m49_s01_t004_contact_center.py",
+      " M backend/tests/test_m56_sms_sender.py",
+      " M backend/tests/test_m56_textback_db.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_g2_proposals_db.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r015_connector_test.py",
+      "?? backend/tests/test_m60_r017_voice_retry.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_proposals.py",
+      " M backend/app/api/v1/endpoints/ecosystem_sync.py",
+      " M backend/app/core/config.py",
+      " M backend/app/services/brand_vault_service.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_commands.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/sms_sender.py",
+      " M backend/app/services/voice_carrier.py",
+      " M backend/tests/test_m49_s01_t004_contact_center.py",
+      " M backend/tests/test_m56_sms_sender.py",
+      " M backend/tests/test_m56_textback_db.py",
+      " M backend/tests/test_m60_brand_vault_db.py",
+      " M backend/tests/test_m60_brand_vault_unit.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_g2_proposals_db.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r015_connector_test.py",
+      "?? backend/tests/test_m60_r017_voice_retry.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m70_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 12
+  },
+  "results": [
+    {
+      "file": "test_m49_s01_t004_contact_center.py",
+      "flags": [
+        "M49_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_6d705ba4433c4894b9f2",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "14 passed, 29 warnings in 13.86s",
+      "counts": {
+        "passed": 14
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m56_textback_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_74da5337f713df7856c8",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 104 warnings in 17.84s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_change_feed.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_6ebfb31d43fe29cda3ef",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 76 warnings in 15.19s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_commands.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_ff2861d5aca491845049",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 77 warnings in 15.12s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_crosswalks.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_27935d12d43bf76e81b0",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 76 warnings in 15.15s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_adjustments_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_59662ae9cad2ccb15988",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "3 passed, 98 warnings in 15.72s",
+      "counts": {
+        "passed": 3
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_commands_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_599e1cc167361b78f1a0",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 76 warnings in 16.80s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_feed_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_417d30744bcfdd14349c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 76 warnings in 15.84s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_proposals_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_db0386d5953bce464999",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 76 warnings in 15.26s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7_chain_feed_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_579407fcbe3f36855c23",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 99 warnings in 21.11s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7b_release_spec_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_4f1650dd39eb7dfef653",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 85 warnings in 22.31s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_integration_platform_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_24b77416b0e7bcb484e4",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "12 passed, 6 warnings in 7.73s",
+      "counts": {
+        "passed": 12
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

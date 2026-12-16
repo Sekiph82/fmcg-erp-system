@@ -297,7 +297,8 @@ async def handle(db: AsyncSession, doc: dict, service) -> tuple[dict, bool]:
     if target.get("id"):
         # INT-013: number every committed change first (same mechanism and advisory lock as the feed read), so a change the
         # client has not read yet is still seen by the version check
-        from app.services.ecosystem_feed import sequence_pending
+        from app.services.ecosystem_feed import lock_target, sequence_pending
+        await lock_target(db, service.company_id, uuid.UUID(target["id"]))      # INT-R007: no change between check and apply
         await sequence_pending(db, service.company_id)
         have = await current_version(db, service.company_id, uuid.UUID(target["id"]))
         if have != doc["expected_version"]:

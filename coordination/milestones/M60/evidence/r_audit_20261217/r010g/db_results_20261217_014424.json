@@ -1,0 +1,175 @@
+{
+  "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+  "code_state_start": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_proposals.py",
+      " M backend/app/api/v1/endpoints/ecosystem_sync.py",
+      " M backend/app/core/config.py",
+      " M backend/app/core/integration_capabilities.py",
+      " M backend/app/services/brand_vault_service.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_commands.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/notifications_service.py",
+      " M backend/app/services/sms_sender.py",
+      " M backend/app/services/voice_carrier.py",
+      " M backend/tests/sql_dynamic_allowlist.txt",
+      " M backend/tests/test_m49_s01_t004_contact_center.py",
+      " M backend/tests/test_m56_sms_sender.py",
+      " M backend/tests/test_m56_textback_db.py",
+      " M backend/tests/test_m60_brand_vault_db.py",
+      " M backend/tests/test_m60_brand_vault_unit.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_g2_proposals_db.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      " M backend/tests/test_m60_registry.py",
+      "?? backend/tests/test_m60_r015_connector_test.py",
+      "?? backend/tests/test_m60_r017_voice_retry.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_proposals.py",
+      " M backend/app/api/v1/endpoints/ecosystem_sync.py",
+      " M backend/app/core/config.py",
+      " M backend/app/core/integration_capabilities.py",
+      " M backend/app/services/brand_vault_service.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_commands.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/notifications_service.py",
+      " M backend/app/services/sms_sender.py",
+      " M backend/app/services/voice_carrier.py",
+      " M backend/tests/sql_dynamic_allowlist.txt",
+      " M backend/tests/test_m49_s01_t004_contact_center.py",
+      " M backend/tests/test_m56_sms_sender.py",
+      " M backend/tests/test_m56_textback_db.py",
+      " M backend/tests/test_m60_brand_vault_db.py",
+      " M backend/tests/test_m60_brand_vault_unit.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_g2_proposals_db.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      " M backend/tests/test_m60_registry.py",
+      "?? backend/tests/test_m60_r015_connector_test.py",
+      "?? backend/tests/test_m60_r017_voice_retry.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m70_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 4
+  },
+  "results": [
+    {
+      "file": "test_m36_s05_t003_integration_console_db.py",
+      "flags": [
+        "M36_S05_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M36_S05_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m36_s05_t003_416b71f47e83228f56037b94",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m36_s05_t003_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "2 passed, 1 warning in 5.83s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_brand_vault_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_e40757b6040faab18d87",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "10 passed, 137 warnings in 24.57s",
+      "counts": {
+        "passed": 10
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7b_claims_vault_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_7bdd9ca73629179d5bdb",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 14 warnings in 9.91s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_integration_platform_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_5a261d2d9ee4b276317e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "13 passed, 6 warnings in 8.09s",
+      "counts": {
+        "passed": 13
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

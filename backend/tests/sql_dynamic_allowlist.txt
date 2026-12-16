@@ -38,3 +38,5 @@ app/services/warehouse_export_service.py::_run_job_locked::f'''SELECT id::text F
 app/services/warehouse_export_service.py::_run_job_locked::f'''SELECT {', '.join((chr(34) + c + chr(34) for c in cols))} FROM "{spec['table']}" {wher
 app/db/tenancy.py::revoke_app_role_writes::f'REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {q(t)} FROM {q(role)}'
 app/services/production_service.py::downtime_reconciliation::f'SELECT (SELECT count(*) FROM {table}) AS source_rows, (SELECT count(*) FROM downtime_rec
+# reviewed 2026-12-17 (M60 INT-R007): the table name comes from pg_trigger (sync_capture args), is checked against an identifier regex and quoted; the id is a bind parameter
+app/services/ecosystem_feed.py::lock_target::f'SELECT 1 FROM "{table}" WHERE id = :r FOR UPDATE'

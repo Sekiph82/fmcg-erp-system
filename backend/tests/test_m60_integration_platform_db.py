@@ -52,12 +52,14 @@ async def test_daily_retention_step_registered():
 
 
 async def test_connector_run_lock_is_per_company_and_provider():
-    """INT-153 / INT-039: same connector, two companies, concurrent: neither blocks the other; same company blocks."""
+    """INT-153 / INT-039: same connector, two companies, concurrent: neither blocks the other; same company blocks.
+    INT-R016: the lock holds across commits and rollbacks of the work session and is free again after the run (also after an error)."""
+    import contextlib
     import uuid
     from sqlalchemy import text
     from app.core.tenant_context import company_context
     from app.db.session import AsyncSessionLocal
-    from app.services.integration_console_service import acquire_run_lock
+    from app.services.integration_console_service import console_run_lock
 
     ids = [uuid.uuid4(), uuid.uuid4()]
     async with AsyncSessionLocal() as db:
@@ -67,21 +69,30 @@ async def test_connector_run_lock_is_per_company_and_provider():
                 "VALUES (:i, :n, :c, 'Kenya', 'KES', TRUE, FALSE, now(), now())"),
                 {"i": cid, "n": f"M60 lock co {i}", "c": f"L{uuid.uuid4().hex[:6]}"})
         await db.commit()
+
+    async def held(company, key):
+        async with AsyncSessionLocal() as s:
+            with company_context(company):
+                async with console_run_lock(s, key) as got:
+                    return got
     try:
-        sessions = [AsyncSessionLocal() for _ in range(3)]
-        a, b, a2 = sessions
-        try:
+        async with AsyncSessionLocal() as a:
             with company_context(ids[0]):
-                assert await acquire_run_lock(a, "EMAIL_SYNC") is True
-            with company_context(ids[1]):
-                assert await acquire_run_lock(b, "EMAIL_SYNC") is True            # other company: not blocked
-            with company_context(ids[0]):
-                assert await acquire_run_lock(a2, "EMAIL_SYNC") is False          # same company + connector: blocked
-                assert await acquire_run_lock(a2, "ECOMMERCE_SYNC") is True       # other connector: not blocked
-        finally:
-            for s in sessions:
-                await s.rollback()
-                await s.close()
+                async with console_run_lock(a, "EMAIL_SYNC") as got:
+                    assert got is True
+                    assert await held(ids[1], "EMAIL_SYNC") is True              # other company: not blocked
+                    assert await held(ids[0], "EMAIL_SYNC") is False             # same company + connector: blocked
+                    assert await held(ids[0], "ECOMMERCE_SYNC") is True          # other connector: not blocked
+                    await a.commit()                                             # the operation commits ...
+                    assert await held(ids[0], "EMAIL_SYNC") is False             # ... and the run is still exclusive
+                    await a.rollback()
+                    assert await held(ids[0], "EMAIL_SYNC") is False
+            assert await held(ids[0], "EMAIL_SYNC") is True                      # released after the run
+            with company_context(ids[0]), contextlib.suppress(RuntimeError):
+                async with console_run_lock(a, "EMAIL_SYNC") as got:
+                    assert got is True
+                    raise RuntimeError("provider exploded")
+            assert await held(ids[0], "EMAIL_SYNC") is True                      # released after an error too
     finally:
         async with AsyncSessionLocal() as db:
             await db.execute(text("DELETE FROM companies WHERE id = ANY(:ids)"), {"ids": ids})
@@ -467,3 +478,79 @@ async def test_config_versioning_upgrade_rollback_compatibility_and_dependency_g
             except Exception:
                 await db.rollback()
         await db.commit()
+
+
+async def test_r017_half_open_probe_claim_survives_an_operation_that_rolls_back(monkeypatch):
+    """INT-R017: when the cooldown ends, the console run's probe claim (HALF_OPEN) is committed before the operation, so an operation
+    that rolls back its session does not hand a second probe to the next caller."""
+    from datetime import datetime, timedelta, timezone
+    from types import SimpleNamespace
+    from sqlalchemy import text
+    from app.db.session import AsyncSessionLocal
+    from app.services import integration_console_service as console, integration_resilience as res
+
+    seen = {}
+    try:
+        async with AsyncSessionLocal() as db:
+            await db.execute(text("DELETE FROM integration_circuit_state"))
+            await db.execute(text("DELETE FROM integration_logs WHERE reference LIKE 'console:%'"))
+            for _ in range(res.FAILURE_THRESHOLD):
+                await res.record_failure(db, "CBK_FOREX", "down")
+            await db.execute(text("UPDATE integration_circuit_state SET next_attempt_at = :p WHERE connector = 'CBK_FOREX'"),
+                             {"p": datetime.now(timezone.utc) - timedelta(seconds=1)})       # cooldown is over: one probe may run
+            await db.commit()
+
+            async def probe_that_rolls_back(db_, user):
+                await db_.rollback()                                  # e.g. a provider call path that resets its session
+                async with AsyncSessionLocal() as other:
+                    seen["second_caller_allowed"] = (await res.before_call(other, "CBK_FOREX"))[0]
+                    await other.rollback()
+                return False, {}, "HTTP 503"
+            monkeypatch.setitem(console.SYNC_OPS, "CBK_FOREX", probe_that_rolls_back)
+            out = await console.run_sync(db, "CBK_FOREX", SimpleNamespace(id=None))
+            assert out["status"] == "FAILED"
+            assert seen["second_caller_allowed"] is False
+    finally:
+        async with AsyncSessionLocal() as db:
+            await db.execute(text("DELETE FROM integration_circuit_state"))
+            await db.execute(text("DELETE FROM integration_logs WHERE reference LIKE 'console:%'"))
+            await db.commit()
+
+
+async def test_r014_brand_vault_formulab_packlab_health_comes_from_their_own_sync_state():
+    """INT-R014: the console shows the ecosystem servers from their own sync state (no integration_logs rows exist for them)."""
+    import uuid
+    from datetime import datetime, timedelta, timezone
+
+    from sqlalchemy import delete, text
+    from app.db.session import AsyncSessionLocal
+    from app.models.ecosystem_identity import ServiceAccount
+    from app.models.m60_brand_vault import VaultSyncState
+    from app.services import integration_console_service as console, provider_credentials as pc
+
+    async def rows(db):
+        return {r["provider"]: r for r in (await console.overview(db))["connectors"]}
+    now = datetime.now(timezone.utc)
+    async with AsyncSessionLocal() as db:
+        try:
+            await db.execute(delete(VaultSyncState))
+            await db.execute(text("UPDATE service_accounts SET is_active = false WHERE app IN ('formulab', 'packlab')"))
+            r = await rows(db)
+            assert r["BRAND_VAULT"]["health"] == "NOT_CONNECTED" and r["FORMULAB"]["health"] == "NOT_CONNECTED"
+            assert r["PACKLAB"]["credentials"] == "NOT_SET"
+            await pc.save(db, "brand_vault", {"base_url": "http://vault.test", "api_key": "m60-r014-key"}, None, commit=False)
+            st = VaultSyncState(feed_cursor=0, last_poll_at=now, last_ok_at=now - timedelta(minutes=5), last_error="Vault feed answered 503")
+            db.add(st)
+            cid = (await db.execute(text("SELECT app_default_company_id()"))).scalar()
+            db.add(ServiceAccount(name="POVU FormuLab", client_id=f"formulab-r014-{uuid.uuid4().hex[:6]}", app="formulab", company_id=cid,
+                                  scopes=["feed.read"], is_active=True, last_feed_at=now - timedelta(minutes=2)))
+            await db.flush()
+            r = await rows(db)
+            assert r["BRAND_VAULT"]["health"] == "FAILING" and "503" in r["BRAND_VAULT"]["last_error"]
+            assert r["FORMULAB"]["health"] == "HEALTHY" and r["FORMULAB"]["credentials"] == "SET"
+            assert r["PACKLAB"]["health"] == "NOT_CONNECTED"
+            st.last_ok_at, st.last_error = now, None
+            await db.flush()
+            assert (await rows(db))["BRAND_VAULT"]["health"] == "HEALTHY"
+        finally:
+            await db.rollback()

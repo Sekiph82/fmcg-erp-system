@@ -1,0 +1,6 @@
+code: ee51968920174c0cf40b0454205d5521aa971362 tree_dirty=True
+[1/2] FAIL             test_m60_g2_commands_db.py: 1 failed, 5 passed, 76 warnings in 18.64s
+[2/2] FAIL             test_m60_g2_proposals_db.py: 1 failed, 3 passed, 76 warnings in 16.82s
+TOTAL files=2 FAIL=2
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r007red\db_results_20261217_012519.md
+exit 1

@@ -620,6 +620,26 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         live_capable=True, sandbox_supported=True, production_execution_allowed=True, frontend_route="/dashboard/iot", sla_minutes=15,
         depends_on=("IOT",), notes="Modbus (TCP, RTU, RTU over TCP), OPC-UA (read/subscribe), serial scales and barcode readers, ASCII scales over TCP, REST poll and file drop are live-ready; tested against in-process simulators, not yet against a physical device.",
     ),
+    # M60 INT-R014: the POVU ecosystem servers are monitored like every other connector (internal: not marketplace items)
+    IntegrationCapability(
+        provider="BRAND_VAULT", label="POVU Brand Vault", status=IntegrationCapabilityStatus.LIVE_READY, category="Platform", icon="🖼️",
+        auth_type="API_KEY", credential_provider="brand_vault", credential_store="provider_credentials", live_capable=True,
+        production_execution_allowed=True, requires_signature_validation=True, frontend_route="/dashboard/marketing/brand-vault",
+        sla_minutes=60, notes="Approved brand and product images from the owner's Vault server: signed webhooks plus a feed poll, "
+                               "checksum-verified downloads, ERP manager approval before use. Waits for the real server address and key.",
+    ),
+    IntegrationCapability(
+        provider="FORMULAB", label="FormuLab (formulas, SDS, stability)", status=IntegrationCapabilityStatus.LIVE_READY, category="Platform",
+        icon="🧪", auth_type="API_KEY", credential_store="own_table", production_execution_allowed=True, sla_minutes=1440,
+        depends_on=("ECOSYSTEM",), notes="FormuLab reads the change feed and sends contract commands with its own service account "
+                                         "(Ecosystem identity); health is its last feed read.",
+    ),
+    IntegrationCapability(
+        provider="PACKLAB", label="PackLab (packaging, BOM proposals)", status=IntegrationCapabilityStatus.LIVE_READY, category="Platform",
+        icon="📦", auth_type="API_KEY", credential_store="own_table", production_execution_allowed=True, sla_minutes=1440,
+        depends_on=("ECOSYSTEM",), notes="PackLab reads the change feed and sends contract commands with its own service account "
+                                         "(Ecosystem identity); health is its last feed read.",
+    ),
 )
 
 # Catalog entries with no adapter code yet: listed as coming soon, never executable.

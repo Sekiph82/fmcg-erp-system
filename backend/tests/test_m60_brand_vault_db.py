@@ -606,3 +606,99 @@ async def test_published_cards_reconcile_per_channel_rrp_only_idempotent_and_per
         assert (await c.post(f"{B}/reconcile/published")).status_code == 403
     async with client(w["editor"]) as c:
         assert (await c.post(f"{B}/reconcile/published")).status_code == 200
+
+
+async def _wait_for_a_blocked_lock(race, timeout=15.0):
+    for _ in range(int(timeout / 0.1)):
+        if race.done():
+            raise AssertionError(f"the second intake did not wait for the first: {race.result()!r}")
+        if (await _sql("SELECT count(*) FROM pg_locks WHERE NOT granted"))[0][0]:
+            return
+        await asyncio.sleep(0.1)
+    raise AssertionError("the second intake never waited for the first")
+
+
+@DB
+async def test_r010_webhook_and_poller_taking_one_event_at_once_and_a_malformed_event_never_block_intake(world, vault, monkeypatch):
+    """M60 INT-R010 (after the other DSC tests: it publishes one more DSC version). The webhook and the poller take the same event
+    at the same time: one row, the loser answers duplicate instead of failing (and rolling back) its whole batch. A malformed
+    feed event becomes a manager difference and the feed moves on."""
+    from sqlalchemy import select
+
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.models.m60_brand_vault import VaultMismatch
+    from app.services import brand_vault_service as S
+    w, s = world, world["s"]
+    keys = await _connect(w, vault)
+    sku = f"POVU-DSC-5L-{s}"
+    await _push(w, vault)
+    ver = await _vault_publish(vault, keys, sku, slot="r010", body=PNG + b"r010")
+    ev = {"seq": 0, "event": "asset_version.published", "data": ver}
+    with company_context(w["A"]):
+        async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+            assert await S.ingest_event(a, ev) == "created"
+            race = asyncio.create_task(S.ingest_event(b, dict(ev)))
+            await _wait_for_a_blocked_lock(race)
+            await a.commit()
+            assert await race == "duplicate"
+            await b.commit()
+        assert (await _sql("SELECT count(*) FROM vault_asset_versions WHERE vault_version_id = :v", v=ver["id"]))[0][0] == 1
+        async with AsyncSessionLocal() as db:
+            cur = (await S.state(db)).feed_cursor
+            bad = {"seq": cur, "event": "asset_version.published", "data": {"asset_id": 1}}
+
+            async def feed(method, path, **kw):
+                return httpx.Response(200, json={"events": [bad]})
+            monkeypatch.setattr(S, "_call", feed)
+            out = await S.poll_feed(db)
+            assert out == {"events": 1, "cursor": cur}
+            parked = (await db.execute(select(VaultMismatch).where(VaultMismatch.kind == "bad_event"))).scalars().all()
+            assert parked and parked[-1].details["error"].startswith("KeyError")
+            await db.rollback()
+
+
+@DB
+async def test_r012_r013_shop_cards_are_read_back_duplicates_and_missing_listings_are_raised(world, vault, monkeypatch):
+    """M60 INT-R012/R013: WooCommerce (and Shopify) are compared with what the shop really lists, not with what the ERP sent:
+    a mapped product the shop does not list is card_missing, a SKU listed twice is card_duplicate_sku, a SKU the ERP does not know is
+    card_unknown_sku. Jumia, which the ERP cannot read back, says so (read_back not_available)."""
+    from app.core import provider_http
+    from app.core.config import settings
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import brand_vault_service as S
+    from tests.provider_sim import woocommerce_app
+    w, s = world, world["s"]
+    await _connect(w, vault)
+    a, b = f"POVU-RBK-A-{s}", f"POVU-RBK-B-{s}"
+    for sku in (a, b):
+        await _sql("INSERT INTO products (id, sku, name, category, uom, units_per_carton, reorder_point, is_active, selling_price, created_at, "
+                   "updated_at) VALUES (gen_random_uuid(), :s, 'POVU Read-back', 'HOUSEHOLD', 'PCS', 1, 0, true, 100, now(), now())", s=sku)
+        for plat in ("WOOCOMMERCE", "JUMIA"):
+            await _sql("INSERT INTO ecommerce_product_mappings (id, source_platform, external_product_id, external_sku, product_id, sync_status, "
+                       f"created_at, updated_at) SELECT gen_random_uuid(), '{plat}', CAST(:s AS varchar), CAST(:s AS varchar), id, 'SYNCED', now(), "
+                       "now() FROM products WHERE sku = :s", s=sku)
+    woo = woocommerce_app.create_woocommerce_app()
+
+    class _Both(httpx.AsyncBaseTransport):
+        async def handle_async_request(self, request):
+            if request.url.host == "woo-sim.test":
+                return await httpx.ASGITransport(app=woo).handle_async_request(request)
+            return await _via(vault, request)
+    provider_http.set_test_transport(_Both())
+    for k, v in {"WOOCOMMERCE_SITE_URL": woocommerce_app.BASE, "WOOCOMMERCE_CONSUMER_KEY": woocommerce_app.SIM_KEY,
+                 "WOOCOMMERCE_CONSUMER_SECRET": woocommerce_app.SIM_SECRET}.items():
+        monkeypatch.setattr(settings, k, v)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=woo), base_url=woocommerce_app.BASE) as c:
+        for pid, sku in ((1, a), (2, a), (3, f"POVU-NOT-IN-ERP-{s}")):            # A listed twice, B not listed, one foreign SKU
+            await c.post("/_sim/products", json={"id": pid, "sku": sku})
+    with company_context(w["A"]):
+        async with AsyncSessionLocal() as db:
+            out = await S.reconcile_published(db, sources=("woocommerce", "jumia"))
+            await db.commit()
+    assert out["woocommerce"]["read_back"] == "live" and out["woocommerce"]["cards"] == 3, out
+    assert out["jumia"]["read_back"] == "not_available"
+    kinds = {(r[0], r[1]) for r in await _sql("SELECT kind, sku FROM vault_mismatches WHERE source = 'woocommerce' AND "
+                                              "(sku LIKE :p OR sku = :f)", p=f"POVU-RBK-%{s}", f=f"POVU-NOT-IN-ERP-{s}")}
+    assert kinds == {("card_duplicate_sku", a), ("card_missing", b), ("card_unknown_sku", f"POVU-NOT-IN-ERP-{s}")}, kinds

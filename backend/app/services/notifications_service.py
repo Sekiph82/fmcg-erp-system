@@ -579,9 +579,11 @@ async def ack_ai_rec(db: AsyncSession, rec_id: UUID, data: NCNotifAIRecAck) -> O
 async def notify_permission_holders(db: AsyncSession, permission: str, title: str, message: str, *,
                                     reference_type: Optional[str] = None, reference_id: Optional[str] = None,
                                     module: Optional[str] = None,
-                                    notification_type: NotificationType = NotificationType.APPROVAL_REQUIRED) -> int:
+                                    notification_type: NotificationType = NotificationType.APPROVAL_REQUIRED,
+                                    commit: bool = True) -> int:
     """In-app notification to every active user whose roles grant `permission` (exact code or its *_all / own-scope
-    variants) — e.g. 'sales.edit' for the people who confirm incoming orders. Commits; returns how many were sent."""
+    variants) — e.g. 'sales.edit' for the people who confirm incoming orders. Commits (only flushes with commit=False, for a
+    caller that is in the middle of its own unit of work); returns how many were sent."""
     from app.models.role import Permission, Role, role_permission
     from app.models.user import User, user_role
 
@@ -600,7 +602,10 @@ async def notify_permission_holders(db: AsyncSession, permission: str, title: st
                             notification_type=notification_type, priority=NotificationPriority.HIGH,
                             channel=NotificationChannel.IN_APP, reference_type=reference_type, reference_id=reference_id,
                             module=module, status=NotificationStatus.SENT, sent_at=now))
-    await db.commit()
+    if commit:
+        await db.commit()
+    else:
+        await db.flush()
     return len(rows)
 
 

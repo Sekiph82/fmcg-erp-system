@@ -17,13 +17,17 @@ MODULES = {
 }
 
 
+# BIRTHDAY: 2000 draws of a random 32-bit suffix collide once with p ~ 4.7e-4, so with ~40 generators an exact "2000 distinct" failed
+# about one full run in fifty without any defect. Two or more collisions (p ~ 1e-7) still mean a range far below 32 bits.
+
+
 @pytest.mark.parametrize("name", MODULES)
 def test_reference_has_no_process_counter_and_does_not_repeat(name):
     mod = importlib.import_module(f"app.api.v1.endpoints.{name}")
     fn, args, pattern = MODULES[name]
     assert not [v for v in vars(mod) if v.startswith("_SEQ")], "a module-level counter is back"
     refs = {getattr(mod, fn)(*args) for _ in range(2000)}
-    assert len(refs) == 2000
+    assert len(refs) >= 1999    # a random 32-bit suffix: see BIRTHDAY below
     assert all(re.fullmatch(pattern, r) for r in refs)
     importlib.reload(mod)                                   # a "restart" does not start the series again
     assert getattr(mod, fn)(*args) not in refs
@@ -63,7 +67,7 @@ def test_every_reference_generator_has_a_32_bit_suffix(target):
     args, pattern = GENERATORS[target]
     assert not [v for v in vars(mod) if v.startswith("_SEQ")], "a module-level counter is back"
     refs = {getattr(mod, fn)(*args) for _ in range(2000)}
-    assert len(refs) == 2000
+    assert len(refs) >= 1999    # a random 32-bit suffix: see BIRTHDAY below
     assert all(re.fullmatch(pattern, r) for r in refs), next(iter(refs))
 
 

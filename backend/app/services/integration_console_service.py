@@ -8,10 +8,11 @@ Secrets are never returned (credential status is set / not set only) and error t
 from __future__ import annotations
 
 import re
+from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -165,6 +166,24 @@ async def _ads_runs(db: AsyncSession, key: str) -> dict:
             "error": scrub(bad.last_error or bad.status) if bad else None}
 
 
+async def _ecosystem_runs(db: AsyncSession, key: str) -> Optional[dict]:
+    """M60 INT-R014: the ecosystem servers keep their own sync state (no integration_logs rows): the Brand Vault its feed poll,
+    FormuLab/PackLab their service accounts' feed reads."""
+    if key == "BRAND_VAULT":
+        from app.models.m60_brand_vault import VaultSyncState
+        st = (await db.execute(select(VaultSyncState).limit(1))).scalar_one_or_none()
+        if st is None:
+            return {"connected": None, "last_ok": None, "error": None}
+        failing = bool(st.last_error) and (st.last_ok_at is None or (st.last_poll_at and st.last_poll_at > st.last_ok_at))
+        return {"connected": None, "last_ok": st.last_ok_at, "error": scrub(st.last_error) if failing else None}
+    if key in ("FORMULAB", "PACKLAB"):
+        from app.models.ecosystem_identity import ServiceAccount
+        rows = (await db.execute(select(ServiceAccount).where(ServiceAccount.app == key.lower(), ServiceAccount.is_active.is_(True),
+                                                              ServiceAccount.company_id == text("app_default_company_id()")))).scalars().all()
+        return {"connected": bool(rows), "last_ok": max((a.last_feed_at for a in rows if a.last_feed_at), default=None), "error": None}
+    return None
+
+
 async def overview(db: AsyncSession) -> dict:
     from app.services.provider_credentials import status as creds_status
     creds = {p["provider"]: p["configured"] for p in await creds_status(db)}
@@ -188,9 +207,11 @@ async def overview(db: AsyncSession) -> dict:
             streak = 0  # mailboxes synced fine after the failed manual run
         if key == "EMAIL_SYNC" and mail["connected"]:  # the mailbox loop records its result on each account
             last_ok = mail["last_sync_at"] or last_ok
-        ads = await _ads_runs(db, key) if key in ADS_ADAPTER else None
+        ads = await _ads_runs(db, key) if key in ADS_ADAPTER else await _ecosystem_runs(db, key)
         if ads and ads["last_ok"] and (last_ok is None or ads["last_ok"] > last_ok):
             last_ok = ads["last_ok"]
+        if ads and ads.get("connected") is not None:
+            configured = ads["connected"]
         if status == Cap.DISABLED:
             health = "DISABLED"   # off by default (owner decision) until enabled
         elif status == Cap.STUB_ONLY:
@@ -449,22 +470,38 @@ class SyncRefused(Exception):
         self.status, self.detail, self.retry_at = status, detail, retry_at
 
 
-async def acquire_run_lock(db: AsyncSession, key: str) -> bool:
-    """Transaction-scoped advisory lock for one connector run, keyed by company + connector (INT-039): two companies
-    running the same connector never block each other; two runs of one company's connector do."""
+@asynccontextmanager
+async def console_run_lock(db: AsyncSession, key: str):
+    """Advisory lock for one connector run, keyed by company + connector (INT-039): two companies running the same connector never
+    block each other; two runs of one company's connector do. Yields True when held.
+    M60 INT-R016: the lock is session-level and lives on its OWN connection for the whole run. A transaction-scoped lock on the work
+    session was released by the first commit or rollback inside the operation (most operations commit), letting a second run in."""
     from sqlalchemy import text as _sql
-    return bool((await db.execute(_sql(
-        "SELECT pg_try_advisory_xact_lock(hashtext('integration-console:' || "
-        "coalesce(nullif(current_setting('app.company_id', true), ''), app_default_company_id()::text) || ':' || :k))"),
-        {"k": key.upper()})).scalar_one())
+    from app.db.session import engine
+    company = (await db.execute(_sql("SELECT coalesce(nullif(current_setting('app.company_id', true), ''), "
+                                     "app_default_company_id()::text)"))).scalar_one()
+    k = f"integration-console:{company}:{key.upper()}"
+    async with engine.connect() as conn:
+        got = bool((await conn.execute(_sql("SELECT pg_try_advisory_lock(hashtext(:k))"), {"k": k})).scalar())
+        try:
+            yield got
+        finally:
+            if got:
+                await conn.execute(_sql("SELECT pg_advisory_unlock(hashtext(:k))"), {"k": k})
+            await conn.rollback()
 
 
 async def run_sync(db: AsyncSession, key: str, user, target: Optional[str] = None) -> dict:
     """Manual sync of one connector. Refuses stubs (501), unconnected (409) and runs inside backoff (429).
     Each run is recorded; a run that did nothing is never reported as synced."""
     key = key.upper()
-    if not await acquire_run_lock(db, key):
-        raise SyncRefused(409, "A sync of this connector is already running.")
+    async with console_run_lock(db, key) as got:
+        if not got:
+            raise SyncRefused(409, "A sync of this connector is already running.")
+        return await _run_sync_locked(db, key, user, target)
+
+
+async def _run_sync_locked(db: AsyncSession, key: str, user, target: Optional[str]) -> dict:
     rows = {r["provider"]: r for r in (await overview(db))["connectors"]}
     row = rows.get(key)
     if row is None:
@@ -486,6 +523,7 @@ async def run_sync(db: AsyncSession, key: str, user, target: Optional[str] = Non
     allowed, retry_at = await res.before_call(db, key)
     if not allowed:
         raise SyncRefused(503, "This connector is paused after repeated failures (circuit open); it is tried again automatically.", retry_at)
+    await db.commit()      # INT-R017: a HALF_OPEN probe claim survives an operation that rolls back, so only one probe runs
 
     started = datetime.now(timezone.utc)
     prov = LOG_PROVIDER.get(key, IntegrationProvider.GENERIC)

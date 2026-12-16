@@ -1,0 +1,240 @@
+{
+  "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+  "code_state_start": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_proposals.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_commands.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/sms_sender.py",
+      " M backend/app/services/voice_carrier.py",
+      " M backend/tests/test_m56_sms_sender.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_proposals_db.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r015_connector_test.py",
+      "?? backend/tests/test_m60_r017_voice_retry.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "ee51968920174c0cf40b0454205d5521aa971362",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_proposals.py",
+      " M backend/app/api/v1/endpoints/ecosystem_sync.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_commands.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/sms_sender.py",
+      " M backend/app/services/voice_carrier.py",
+      " M backend/tests/test_m56_sms_sender.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_proposals_db.py",
+      " M backend/tests/test_m60_g3_sync_engine_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r015_connector_test.py",
+      "?? backend/tests/test_m60_r017_voice_retry.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m70_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 6,
+    "FAIL": 2
+  },
+  "results": [
+    {
+      "file": "test_m36_s05_t003_integration_console_db.py",
+      "flags": [
+        "M36_S05_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M36_S05_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m36_s05_t003_5c4b043f1d79c7a4f8bf05b6",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m36_s05_t003_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "2 passed, 1 warning in 5.99s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m49_s01_t004_contact_center.py",
+      "flags": [
+        "M49_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_6f9e6bbd2bdd009b05cd",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 failed, 13 passed, 23 warnings in 15.17s",
+      "counts": {
+        "failed": 1,
+        "passed": 13
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m49_s01_t004_contact_center.py:401: in test_place_call_retries_then_fails_clean_and_unknown_is_reconciled\napp\\services\\voice_service.py:83: in place_call\nE   app.services.voice_service.VoiceError: Twilio 20500: simulated (outcome unknown; not re-sent)\ntests/test_m49_s01_t004_contact_center.py: 10 warnings",
+      "status": "FAIL",
+      "tail": "............F.                                                           [100%]\n================================== FAILURES ===================================\n_____ test_place_call_retries_then_fails_clean_and_unknown_is_reconciled ______\ntests\\test_m49_s01_t004_contact_center.py:401: in test_place_call_retries_then_fails_clean_and_unknown_is_reconciled\n    await voice.place_call(db, ok, \"+254711111111\")\napp\\services\\voice_service.py:83: in place_call\n    raise VoiceError(str(e), 502 if e.status_code != 504 else 504) from None\nE   app.services.voice_service.VoiceError: Twilio 20500: simulated (outcome unknown; not re-sent)\n============================== warnings summary ===============================\ntests/test_m49_s01_t004_contact_center.py::test_bad_or_missing_signature_is_403_and_nothing_changes\n  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)\n\ntests/test_m49_s01_t004_contact_center.py: 10 warnings\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\services\\contact_center_service.py:287: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    call = CallLog(call_ref=f\"CALL-{uuid.uuid4().hex[:10].upper()}\", direction=\"INBOUND\", started_at=datetime.utcnow(),\n\ntests/test_m49_s01_t004_contact_center.py::test_unanswered_inbound_stays_no_answer_after_completed_status\ntests/test_m49_s01_t004_contact_center.py::test_longest_idle_routing_busy_hold_and_release\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\services\\contact_center_service.py:274: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    call.ended_at = datetime.utcnow()\n\ntests/test_m49_s01_t004_contact_center.py::test_cold_and_warm_transfer\ntests/test_m49_s01_t004_contact_center.py::test_cold_and_warm_transfer\ntests/test_m49_s01_t004_contact_center.py::test_cold_and_warm_transfer\ntests/test_m49_s01_t004_contact_center.py::test_transfer_refused_when_unsupported_or_target_unavailable\ntests/test_m49_s01_t004_contact_center.py::test_transfer_refused_when_unsupported_or_target_unavailable\n  <home>\\Desktop\\fmcg-erp-system\\backend\\tests\\test_m49_s01_t004_contact_center.py:315: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    provider=\"twilio\", provider_session_id=sid, status=\"ANSWERED\", started_at=datetime.utcnow())\n\ntests/test_m49_s01_t004_contact_center.py::test_place_call_retries_then_fails_clean_and_unknown_is_reconciled\n  <home>\\Desktop\\fmcg-erp-system\\backend\\tests\\test_m49_s01_t004_contact_center.py:395: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    started_at=datetime.utcnow(), status=\"QUEUED\")\n\ntests/test_m49_s01_t004_contact_center.py::test_outbound_queue_disposition_and_at_queue_routing\ntests/test_m49_s01_t004_contact_center.py::test_outbound_queue_disposition_and_at_queue_routing\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\api\\v1\\endpoints\\voice_cc.py:248: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    agent_id=current_user.id, started_at=datetime.utcnow(), outcome=\"DIALED\", status=\"QUEUED\")\n\ntests/test_m49_s01_t004_contact_center.py::test_outbound_queue_disposition_and_at_queue_routing\ntests/test_m49_s01_t004_contact_center.py::test_outbound_queue_disposition_and_at_queue_routing\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\services\\voice_service.py:162: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    phone_number=_digits(form.get(\"callerNumber\", \"\"))[:50] or \"unknown\", started_at=datetime.utcnow(),\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 13 passed, 23 warnings in 15.17s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    },
+    {
+      "file": "test_m49_s01_t013_review_fixes.py",
+      "flags": [
+        "M48_DB",
+        "M49_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_b6327c0ee68a1ecbcead",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "26 passed, 94 warnings in 28.59s",
+      "counts": {
+        "passed": 26
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m53_connect_phone_otp.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_5939d85c8ba074c66089",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "7 passed, 82 warnings in 14.78s",
+      "counts": {
+        "passed": 7
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m56_textback_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_f56e7158ef6fbadb092b",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 failed, 5 passed, 102 warnings in 17.96s",
+      "counts": {
+        "failed": 1,
+        "passed": 5
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m56_textback_db.py:265: in test_carrier_failure_keeps_callback_and_retries_with_backoff\nE   AssertionError: assert ('FAILED' == 'PENDING'\nE     \nE     - PENDING\nE     + FAILED)\ntests/test_m56_textback_db.py: 13 warnings",
+      "status": "FAIL",
+      "tail": "  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleRunLogRead(BaseModel):\n\ntests/test_m56_textback_db.py::test_one_sms_per_window_answered_and_disposition_send_nothing\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NotificationOut(BaseModel):\n\ntests/test_m56_textback_db.py::test_one_sms_per_window_answered_and_disposition_send_nothing\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class PreferenceOut(BaseModel):\n\ntests/test_m56_textback_db.py::test_one_sms_per_window_answered_and_disposition_send_nothing\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class TemplateOut(BaseModel):\n\ntests/test_m56_textback_db.py::test_one_sms_per_window_answered_and_disposition_send_nothing\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m56_textback_db.py::test_one_sms_per_window_answered_and_disposition_send_nothing\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NCNotifAIRecOut(BaseModel):\n\ntests/test_m56_textback_db.py::test_one_sms_per_window_answered_and_disposition_send_nothing\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRecordRead(BaseModel):\n\ntests/test_m56_textback_db.py::test_one_sms_per_window_answered_and_disposition_send_nothing\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRequestRead(BaseModel):\n\ntests/test_m56_textback_db.py::test_one_sms_per_window_answered_and_disposition_send_nothing\ntests/test_m56_textback_db.py::test_one_sms_per_window_answered_and_disposition_send_nothing\ntests/test_m56_textback_db.py::test_opted_out_number_gets_nothing\ntests/test_m56_textback_db.py::test_carrier_failure_keeps_callback_and_retries_with_backoff\ntests/test_m56_textback_db.py::test_language_preset_and_booking_link\ntests/test_m56_textback_db.py::test_cost_timeline_inbox_inbound_reply_and_stop\ntests/test_m56_textback_db.py::test_company_isolation_and_rls\n  <home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\jwt\\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.\n    return self._jws.encode(\n\ntests/test_m56_textback_db.py::test_one_sms_per_window_answered_and_disposition_send_nothing\ntests/test_m56_textback_db.py::test_opted_out_number_gets_nothing\ntests/test_m56_textback_db.py::test_carrier_failure_keeps_callback_and_retries_with_backoff\ntests/test_m56_textback_db.py::test_language_preset_and_booking_link\ntests/test_m56_textback_db.py::test_cost_timeline_inbox_inbound_reply_and_stop\ntests/test_m56_textback_db.py::test_company_isolation_and_rls\n  <home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\jwt\\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.\n    decoded = self.decode_complete(\n\ntests/test_m56_textback_db.py: 13 warnings\n  <home>\\Desktop\\fmcg-erp-system\\backend\\tests\\test_m56_textback_db.py:170: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    started_at=datetime.utcnow(), status=\"ANSWERED\", outcome=\"ANSWERED\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 5 passed, 102 warnings in 17.96s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    },
+    {
+      "file": "test_m60_g1b_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_537bb84874039ccc0942",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 1 warning in 8.14s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g3_sync_engine_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_b85026e89ce2d7f4be4c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "36 passed, 87 warnings in 19.92s",
+      "counts": {
+        "passed": 36
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_integration_platform_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_4c1cfec85fe41718e60e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "12 passed, 6 warnings in 7.83s",
+      "counts": {
+        "passed": 12
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

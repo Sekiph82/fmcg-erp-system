@@ -108,24 +108,33 @@ def _auth() -> tuple[str, str]:
 
 
 async def _request(method: str, url: str, data: Optional[dict] = None) -> dict:
-    """One Twilio REST call with retry/backoff on 429/5xx. Never retried after a 4xx (other than 429)."""
+    """One Twilio REST call with retry/backoff. Never retried after a 4xx (other than 429).
+    M60 INT-R017: a POST (create a call, change a call) is retried only when it surely never reached Twilio (no connection) or was
+    throttled (429). After a 5xx or a broken connection the outcome is unknown: re-sending could ring the person twice."""
     last: Optional[CarrierError] = None
+    safe = method.upper() in ("GET", "HEAD")
     for attempt in range(MAX_TRIES):
         try:
             async with provider_client() as c:
                 r = await c.request(method, url, data=data, auth=_auth(), headers={"Accept": "application/json"})
         except EgressBlocked as e:
             raise CarrierError(str(e), 503) from None
+        except (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout):
+            last = CarrierError("The carrier could not be reached.", 503, True)      # nothing was sent
         except httpx.TimeoutException:
             # the request may have reached Twilio: the outcome is unknown and must be reconciled, not re-sent
             raise CarrierError("The carrier did not answer in time; the call outcome is unknown.", 504) from None
         except httpx.HTTPError:
+            if not safe:
+                raise CarrierError("The connection to the carrier broke; the call outcome is unknown.", 504) from None
             last = CarrierError("The carrier could not be reached.", 503, True)
         else:
             body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
             if r.status_code < 300:
                 return body
             msg = f"Twilio {body.get('code', r.status_code)}: {str(body.get('message') or '')[:120]}"
+            if r.status_code >= 500 and not safe:
+                raise CarrierError(f"{msg} (outcome unknown; not re-sent)", 502)
             if r.status_code == 429 or r.status_code >= 500:
                 last = CarrierError(msg, 503, True)
             else:

@@ -1,0 +1,9 @@
+FAILED tests/test_m60_r015_connector_test.py::test_enabled_default_off_connector_is_probed_per_company
+FAILED tests/test_m60_r017_voice_retry.py::test_post_after_a_5xx_is_not_sent_again[500]
+FAILED tests/test_m60_r017_voice_retry.py::test_post_after_a_5xx_is_not_sent_again[503]
+FAILED tests/test_m60_r017_voice_retry.py::test_post_after_a_broken_connection_is_not_sent_again[RemoteProtocolError]
+FAILED tests/test_m60_r017_voice_retry.py::test_post_after_a_broken_connection_is_not_sent_again[ReadError]
+FAILED tests/test_m56_sms_sender.py::test_errors_say_whether_a_retry_helps - ...
+FAILED tests/test_m56_sms_sender.py::test_r017_only_a_request_that_never_left_is_sent_again[RemoteProtocolError-False]
+FAILED tests/test_m56_sms_sender.py::test_r017_only_a_request_that_never_left_is_sent_again[ReadError-False]
+8 failed, 5 passed, 1 warning in 5.44s

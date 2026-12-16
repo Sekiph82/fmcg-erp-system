@@ -1,0 +1,12 @@
+code: ee51968920174c0cf40b0454205d5521aa971362 tree_dirty=True
+[1/8] PASS             test_m36_s05_t003_integration_console_db.py: 2 passed, 1 warning in 5.99s
+[2/8] FAIL             test_m49_s01_t004_contact_center.py: 1 failed, 13 passed, 23 warnings in 15.17s
+[3/8] PASS             test_m49_s01_t013_review_fixes.py: 26 passed, 94 warnings in 28.59s
+[4/8] PASS             test_m53_connect_phone_otp.py: 7 passed, 82 warnings in 14.78s
+[5/8] FAIL             test_m56_textback_db.py: 1 failed, 5 passed, 102 warnings in 17.96s
+[6/8] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.14s
+[7/8] PASS             test_m60_g3_sync_engine_db.py: 36 passed, 87 warnings in 19.92s
+[8/8] PASS             test_m60_integration_platform_db.py: 12 passed, 6 warnings in 7.83s
+TOTAL files=8 FAIL=2 PASS=6
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r016g\db_results_20261217_013040.md
+exit 1

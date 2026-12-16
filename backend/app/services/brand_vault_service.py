@@ -19,6 +19,8 @@ import hashlib
 import hmac
 import json
 import logging
+import os
+import tempfile
 import time
 import uuid
 from datetime import date, datetime, timedelta, timezone
@@ -29,6 +31,7 @@ from typing import Any, Optional
 import httpx
 from fastapi import HTTPException
 from sqlalchemy import and_, func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -121,11 +124,13 @@ def verify_signature(secret: str, header: str, body: bytes, now: Optional[int] =
 
 
 async def _notify(db: AsyncSession, title: str, message: str, ref: str) -> None:
-    """In-app notice to the responsible managers (marketing.approve). Never fails the sync."""
+    """In-app notice to the responsible managers (marketing.approve). Never fails the sync. M60 INT-R010: part of the caller's unit of
+    work (flushed, not committed), so an intake step stays one transaction."""
     try:
         from app.services.notifications_service import notify_permission_holders
-        await notify_permission_holders(db, "marketing.approve", title, message, reference_type="brand_vault",
-                                        reference_id=ref, module="marketing")
+        async with db.begin_nested():
+            await notify_permission_holders(db, "marketing.approve", title, message, reference_type="brand_vault",
+                                            reference_id=ref, module="marketing", commit=False)
     except Exception:  # noqa: BLE001
         log.exception("brand vault notice failed")
 
@@ -147,30 +152,86 @@ async def _mismatch(db: AsyncSession, kind: str, sku: Optional[str], severity: s
 
 
 # ── intake ──────────────────────────────────────────────────────────────────────────────────────────
+class _TooLarge(Exception):
+    pass
+
+
+async def _download(path: str, limit: int, tmp: str) -> tuple[Optional[int], str, int, str]:
+    """M60 INT-R011: stream the file into `tmp` (never the whole body in memory) and stop past `limit` bytes.
+    -> (HTTP status, sha256, bytes, x-content-sha256 header). _TooLarge when the declared or received size passes the limit."""
+    h, n = hashlib.sha256(), 0
+    try:
+        async with _client() as c, c.stream("GET", path) as r:
+            if r.status_code != 200:
+                return r.status_code, "", 0, ""
+            declared = r.headers.get("content-length")
+            if declared is not None and declared.isdigit() and int(declared) > limit:
+                raise _TooLarge(int(declared))
+            with open(tmp, "wb") as fh:
+                async for chunk in r.aiter_bytes(1 << 16):
+                    n += len(chunk)
+                    if n > limit:
+                        raise _TooLarge(n)
+                    h.update(chunk)
+                    fh.write(chunk)
+            return 200, h.hexdigest(), n, (r.headers.get("x-content-sha256") or "").lower()
+    except (httpx.HTTPError, EgressBlocked) as e:
+        raise VaultError(502, f"The Brand Vault cannot be reached ({type(e).__name__}).") from e
+
+
+async def _content_failed(db: AsyncSession, v: VaultAssetVersion, note: str, details: dict) -> None:
+    v.erp_status, v.storage_key = "checksum_failed", None
+    v.erp_decision_note = note[:400]
+    await _mismatch(db, "checksum_failed", v.sku, "critical", {"vault_version_id": v.vault_version_id, **details})
+    await _notify(db, "Brand Vault file failed its checksum", f"{v.kind} {v.sku or '(brand)'} revision {v.revision} was not stored.", str(v.id))
+
+
 async def _fetch_content(db: AsyncSession, v: VaultAssetVersion, path: str) -> bool:
     """Download, verify sha256 + size against what the Vault published, store content-addressed.
-    False = could not fetch (retried later). A checksum mismatch is final for that copy: checksum_failed + manager difference."""
-    try:
-        r = await _call("GET", path)
-    except VaultError:
-        return False
-    if r.status_code != 200:
-        return False
-    data = r.content
-    got = hashlib.sha256(data).hexdigest()
-    header = (r.headers.get("x-content-sha256") or "").lower()
-    if got != v.sha256 or len(data) != v.size or (header and header != got):
-        v.erp_status, v.storage_key = "checksum_failed", None
-        v.erp_decision_note = f"expected {v.sha256[:12]}, received {got[:12]} ({len(data)} bytes)"[:400]
-        await _mismatch(db, "checksum_failed", v.sku, "critical",
-                        {"vault_version_id": v.vault_version_id, "expected": v.sha256, "received": got, "bytes": len(data)})
-        await _notify(db, "Brand Vault file failed its checksum", f"{v.kind} {v.sku or '(brand)'} revision {v.revision} was not stored.", str(v.id))
+    False = could not fetch (retried later). A checksum mismatch is final for that copy: checksum_failed + manager difference.
+    M60 INT-R010/R011: streamed with a byte cap (the published size, at most BRAND_VAULT_MAX_BYTES) into a private temporary file
+    that is renamed into place, so two processes fetching the same file never share a partial file."""
+    max_bytes = int(getattr(settings, "BRAND_VAULT_MAX_BYTES", 0) or 200 * 1024 * 1024)
+    if v.size > max_bytes:
+        await _content_failed(db, v, f"the published size ({v.size} bytes) is above the {max_bytes}-byte limit",
+                              {"expected": v.sha256, "bytes": v.size, "limit": max_bytes})
         return True
-    p = blob_path(got)
-    if not p.exists() or _sha_file(p) != got:   # a damaged stored copy is replaced by the freshly verified bytes
-        tmp = p.with_name(p.name + ".part")
-        tmp.write_bytes(data)
-        tmp.replace(p)
+    try:
+        root = blob_root()
+        fd, tmp = tempfile.mkstemp(dir=root, prefix=".dl-", suffix=".part")
+        os.close(fd)
+    except OSError:
+        log.exception("brand vault: no temporary file for a download")
+        return False
+    try:
+        try:
+            status, got, n, header = await _download(path, v.size, tmp)
+        except VaultError:
+            return False
+        except _TooLarge as e:
+            await _content_failed(db, v, f"expected {v.size} bytes, the Vault sent more ({e.args[0]}+)",
+                                  {"expected": v.sha256, "bytes": e.args[0], "size": v.size})
+            return True
+        if status != 200:
+            return False
+        if got != v.sha256 or n != v.size or (header and header != got):
+            await _content_failed(db, v, f"expected {v.sha256[:12]}, received {got[:12]} ({n} bytes)",
+                                  {"expected": v.sha256, "received": got, "bytes": n})
+            return True
+        p = blob_path(got)
+        try:
+            if not p.exists() or _sha_file(p) != got:   # a damaged stored copy is replaced by the freshly verified bytes
+                os.replace(tmp, p)
+        except OSError:
+            log.exception("brand vault: could not store a verified download")
+            return False
+    finally:
+        try:
+            os.unlink(tmp)
+        except FileNotFoundError:
+            pass
+        except OSError:
+            log.warning("brand vault: temporary download file left behind")
     v.storage_key, v.verified_at = got, _now()
     if v.erp_status == "checksum_failed":
         v.erp_status = "pending_approval"
@@ -192,8 +253,12 @@ async def ingest_event(db: AsyncSession, ev: dict) -> str:
                                       slot=(data.get("meta") or {}).get("slot"), sha256=data["sha256"], size=data["size"],
                                       mime=data["mime"], vault_status="approved", vault_approver=data.get("approver"),
                                       erp_status="pending_approval", last_event_seq=seq)
-                db.add(v)
-                await db.flush()
+                try:   # M60 INT-R010: the webhook and the poller may take the same event at once; the unique key decides
+                    async with db.begin_nested():
+                        db.add(v)
+                        await db.flush()
+                except IntegrityError:
+                    return "duplicate"
                 await _fetch_content(db, v, data.get("download_path") or f"/v1/assets/versions/{vid}/download")
                 await _notify(db, "New Brand Vault asset waiting for your approval",
                               f"{v.kind} {v.sku or '(brand)'} revision {v.revision} was published in the Vault.", str(v.id))
@@ -270,7 +335,12 @@ async def poll_feed(db: AsyncSession, page: int = 200, max_pages: int = 50) -> d
                 raise VaultError(502, f"Vault feed answered {r.status_code}")
             body = r.json()
             for ev in body["events"]:
-                await ingest_event(db, ev)
+                try:   # M60 INT-R010: one malformed event is parked as a manager difference, it never blocks the feed
+                    async with db.begin_nested():
+                        await ingest_event(db, ev)
+                except (KeyError, ValueError, TypeError) as e:
+                    await _mismatch(db, "bad_event", None, "warning",
+                                    {"seq": ev.get("seq"), "event": str(ev.get("event"))[:80], "error": f"{type(e).__name__}: {e}"[:300]})
                 st.feed_cursor = max(st.feed_cursor, ev["seq"])
                 n += 1
             if len(body["events"]) < page:
@@ -530,11 +600,15 @@ ALL_FIELDS = frozenset({"name", "price", "image", "listing"})
 
 
 async def reconcile_cards(db: AsyncSession, source: str, cards: list[dict], fields=frozenset({"name", "price", "image"}),
-                          price_basis: str = "selling") -> dict:
+                          price_basis: str = "selling", expected_skus: Optional[set] = None) -> dict:
     """Compare a product card list [{sku, name, price, image_sha256}] of CONNECT, the Shop or a web-shop channel with ERP (name, price)
     and the active Vault media (image). Name/price/stock belong to ERP, images to the Vault: any difference is reported, never corrected.
     `fields` limits the comparison to what the channel really carries ("listing" also reports a listed product that is no longer active).
-    `price_basis` "rrp" compares against the company RRP (dealer tier / retail prices are never compared) and skips a card or product without one."""
+    `price_basis` "rrp" compares against the company RRP (dealer tier / retail prices are never compared) and skips a card or product without one.
+    M60 INT-R013: a SKU carried by more than one card is card_duplicate_sku; a SKU of `expected_skus` (what the channel should list) without
+    any card is card_missing."""
+    from collections import Counter
+
     from app.models.dealer_network import DealerPriceGuide
     from app.models.master import Product
     if source not in CARD_SOURCES:
@@ -565,6 +639,12 @@ async def reconcile_cards(db: AsyncSession, source: str, cards: list[dict], fiel
         for kind, sev, d in found:
             if await _mismatch(db, kind, sku, sev, d, source=source):
                 new += 1
+    seen = Counter(c.get("sku") for c in cards if c.get("sku"))
+    whole = [(sku, "card_duplicate_sku", {"cards": n}) for sku, n in sorted(seen.items()) if n > 1]
+    whole += [(sku, "card_missing", {"expected": True}) for sku in sorted((expected_skus or set()) - set(seen))]
+    for sku, kind, d in whole:
+        if await _mismatch(db, kind, sku, "warning", d, source=source):
+            new += 1
     if new:
         await _notify(db, f"{source.title()} product cards differ from ERP / Brand Vault",
                       f"{new} new difference(s). Open Brand Vault > Differences to decide.", source)
@@ -595,25 +675,48 @@ async def channel_cards(db: AsyncSession, platform: str) -> tuple[list[dict], fr
     cards = []
     for m in maps:
         p = prods.get(m.product_id) if m.product_id else None
-        cards.append({"sku": p.sku if p else (m.external_sku or m.external_product_id), "name": None,
+        cards.append({"sku": p.sku if p else (m.external_sku or m.external_product_id), "name": None, "active": bool(p and p.is_active),
                       "price": str(p.selling_price) if p is not None and push_price and p.selling_price is not None else None})
     return cards, frozenset({"listing", "price"} if push_price else {"listing"})
 
 
+async def _live_listing(platform: str) -> Optional[list[str]]:
+    """M60 INT-R012: the SKUs the channel really lists, read back from the channel. None = it cannot be read back (not set up, or no
+    read API in the ERP: Jumia). A read failure raises (the channel's result shows the error; nothing is assumed)."""
+    from app.services import ecommerce_platforms as ep
+    p = ep.get(platform)
+    if platform not in ("SHOPIFY", "WOOCOMMERCE") or p is None or not p.configured():
+        return None
+    client = p.client()
+    try:
+        items = await (client.variants() if platform == "SHOPIFY" else client.stock_keepers())
+    finally:
+        await client.aclose()
+    return [s for s in ((i.get("sku") or "").strip() for i in items) if s]
+
+
 async def reconcile_published(db: AsyncSession, sources=PUBLISHED_SOURCES, builders: Optional[dict] = None) -> dict:
     """Compare the cards the ERP publishes (see above) with ERP and the Brand Vault, for the current company. Idempotent: a difference is
-    raised once (fingerprint), a decided one is not raised again. `builders` lets a test swap a channel's card source."""
+    raised once (fingerprint), a decided one is not raised again. `builders` lets a test swap a channel's card source.
+    M60 INT-R012: Shopify and WooCommerce are read back (what the shop really lists: unknown, inactive, duplicate and missing SKUs);
+    `read_back` says what each result is based on: "live" (the channel's own answer), "erp_database" (CONNECT reads the ERP's own
+    tables) or "not_available" (only what the ERP sent: Jumia has no read API here, or the channel is not set up)."""
     out: dict[str, Any] = {}
     for src in sources:
         try:
+            expected, read_back = None, "not_available"
             if builders and src in builders:
                 cards, fields, basis = await builders[src](db)
             elif src == "connect":
-                cards, fields, basis = await connect_cards(db), frozenset({"name", "price", "image"}), "rrp"
+                cards, fields, basis, read_back = await connect_cards(db), frozenset({"name", "price", "image"}), "rrp", "erp_database"
             else:
                 cards, fields = await channel_cards(db, src.upper())
                 basis = "selling"
-            out[src] = await reconcile_cards(db, src, cards, fields, basis)
+                live = await _live_listing(src.upper())
+                if live is not None:
+                    expected = {c["sku"] for c in cards if c.get("active")}
+                    cards, fields, read_back = [{"sku": sku, "name": None, "price": None} for sku in live], frozenset({"listing"}), "live"
+            out[src] = {**await reconcile_cards(db, src, cards, fields, basis, expected), "read_back": read_back}
         except Exception as e:  # noqa: BLE001 - one channel never stops the others
             log.exception("published card reconcile failed for %s", src)
             out[src] = {"error": type(e).__name__}

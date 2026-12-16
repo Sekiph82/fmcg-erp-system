@@ -155,3 +155,13 @@ def test_commerce_and_regulatory_entries_follow_the_code():
     assert g("BANK_API").status == St.SIMULATED_ONLY and g("BANK_API_DIRECT").live_capable and "not built" in g("BANK_API_DIRECT").notes
     assert g("EDGE_COLLECTOR").status == St.LIVE_READY and "simulators" in g("EDGE_COLLECTOR").notes
     assert g("KEBS").credential_store == "none" and "no external API" in g("KEBS").notes
+
+
+def test_r014_ecosystem_servers_are_registered_internal_connectors():
+    """INT-R014: the Brand Vault, FormuLab and PackLab are in the registry (monitored on the console), not marketplace items."""
+    g = get_integration_capability
+    vault, fl, pl = g("BRAND_VAULT"), g("FORMULAB"), g("PACKLAB")
+    assert vault.credential_provider == "brand_vault" and vault.live_capable and vault.requires_signature_validation
+    assert fl.depends_on == ("ECOSYSTEM",) and pl.depends_on == ("ECOSYSTEM",) and not fl.live_capable and not pl.live_capable
+    assert not {vault.connector_code, fl.connector_code, pl.connector_code} - {""}
+    assert {"BRAND_VAULT", "FORMULAB", "PACKLAB"}.isdisjoint({c.provider for c in marketplace_capabilities()})

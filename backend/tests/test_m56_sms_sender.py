@@ -49,8 +49,12 @@ async def test_errors_say_whether_a_retry_helps(sim):
     await fault(app, 503)
     with pytest.raises(sms_sender.SmsError) as e:
         await sms_sender.send_text("+254711000002", "x")
-    assert e.value.retry is True
+    assert e.value.retry is False          # M60 INT-R017: a 5xx may have been taken by the carrier; never a second text
     use(mp, "twilio")
+    await fault(app, 429)
+    with pytest.raises(sms_sender.SmsError) as e:
+        await sms_sender.send_text("+254711000002", "x")
+    assert e.value.retry is True           # throttled: nothing was sent
     await fault(app, "timeout")
     with pytest.raises(sms_sender.SmsError) as e:
         await sms_sender.send_text("+254711000002", "x")
@@ -62,3 +66,24 @@ async def test_errors_say_whether_a_retry_helps(sim):
     with pytest.raises(sms_sender.SmsError) as e:
         await sms_sender.send_text("+254711000002", "x")
     assert e.value.retry is False and "not set up" in str(e.value)
+
+
+class _Raise(httpx.AsyncBaseTransport):
+    def __init__(self, exc):
+        self.exc, self.calls = exc, 0
+
+    async def handle_async_request(self, request):
+        self.calls += 1
+        raise self.exc("synthetic", request=request)
+
+
+@pytest.mark.parametrize("exc,retry", [(httpx.ConnectError, True), (httpx.ConnectTimeout, True),
+                                       (httpx.RemoteProtocolError, False), (httpx.ReadError, False)])
+async def test_r017_only_a_request_that_never_left_is_sent_again(sim, exc, retry):
+    """M60 INT-R017: no connection -> safe to retry; a connection that broke mid-request -> the text may be out, no retry."""
+    app, mp = sim
+    use(mp, "africastalking")
+    provider_http.set_test_transport(_Raise(exc))
+    with pytest.raises(sms_sender.SmsError) as e:
+        await sms_sender.send_text("+254711000003", "x")
+    assert e.value.retry is retry

@@ -4929,6 +4929,47 @@ Execution model:
     - Browser/phone run of the CONNECT dealer screens.
     - Dealer M-Pesa till: asked the owner; cash on delivery until then.
 
+## M60.S04 — Post-remediation audit INT-R001..R030 (2026-12-17, audit of 64fade6f)
+
+Audit text: `docs/audits/POVU_M60_POST_REMEDIATION_AUDIT_20261217_TR.md`. Each finding was checked against the code first; fixed ones get a failing test first (red on the old code, green on the new). Contract 1.8.0 stays backward compatible. Evidence: `coordination/milestones/M60/evidence/r_audit_20261217/` (`*red` = old code, `*g` = fixed code; disposable DBs from m70_tmpl). Plan agreed with the owner: targeted tests per fix, then an own independent audit of the integrator areas, then one full gate on the final SHA.
+
+- [x] M60.S04.T001 — INT-R001..R006 data sync OUT delivery
+  - R001: a 202 with no count, or a partial acknowledgement, confirms nothing beyond what the destination counted; a partly acknowledged chunk quarantines the run and the cursor stays at the last fully confirmed chunk.
+  - R002: the OUT run is committed before delivery and checkpointed per chunk, so a worker crash leaves a run that resumes under the same idempotency keys.
+  - R003/R004/R006: a lease on the sync (own session, fenced checkpoints, heartbeat). A second run of the same sync gets 409; resume skips a held lease; a lost lease stops delivery. Re-entrant inside one transaction (several files in one run).
+  - R005: no API changes the destination today, but a resume to a changed address or token is quarantined.
+  - Tests: `test_m60_g3_sync_engine_db.py` 7 new tests, red 7 failed on the old code (`r001red`), green 36/36. The 17 touched-module DB files are all PASS (`r001g`). No-DB suite: 2770 passed, 0 failed (`nodb_after_r001.log`).
+- [x] M60.S04.T002 — INT-R007 change-feed version check under a concurrent writer
+  - The command handler and the proposal approval lock the target row (its table is read from the `sync_capture` trigger) before numbering and reading the current version, so an uncommitted change is waited for and seen.
+  - Tests: one in `test_m60_g2_commands_db.py` (409 version_conflict, current_version 2) and one in `test_m60_g2_proposals_db.py` (stale, current_version 2). Red: both fail on the old code (`r007red`). Green: 6 feed/command/proposal files PASS (`r007g`).
+- [x] M60.S04.T003 — INT-R008/R009 feed acknowledgement and pruned cursors
+  - R008: an ack beyond what this account was handed (feed page or snapshot) is refused (422). With the optional `cursor`, an ack from before a restore is 410 cursor_expired, and a sequence past the given cursor is 422. An epoch bump clears the read and acked positions of the company's service accounts. The contract is unchanged: `cursor` is optional and additive.
+  - R009: no count(*) over the rest of the feed on every page. A kept pruned-through watermark (seeded once from existing gaps) decides cursor_expired.
+  - Tests: 2 new in `test_m60_g2_feed_db.py`, red 2 failed (`r008red`). Green: 12 files PASS (`r008g`), covering feed, commands, proposals, crosswalks, the chain feed, the release spec, contact center, textback and the integration platform.
+- [x] M60.S04.T004 — INT-R015..R017 connection test, console lock, unsafe resends
+  - R015: the connection test uses the company's effective status (a default-off connector the company switched on is tested).
+  - R016: the console run lock is a session-level advisory lock on its own connection, held across the operation's own commits and rollbacks.
+  - R017, POST resends: voice and SMS POSTs are re-sent only when nothing left (connect error, pool timeout) or on 429. A 5xx or read error on a POST is "outcome unknown, not re-sent".
+  - R017, half-open claim: the console commits the half-open claim before the operation.
+  - Tests: `test_m60_r015_connector_test.py` and `test_m60_r017_voice_retry.py` (new); `test_m56_sms_sender.py` updated; 2 DB tests in `test_m60_integration_platform_db.py`.
+  - Red runs: the unit tests had 8 failures on the old code (`r015_r017_unit_red.txt`); the 2 DB tests failed on the old code (`r016red`).
+  - Green: `r016g` and `r008g` (the 5xx-resend expectations in the contact-center and textback tests were changed to the new rule).
+- [x] M60.S04.T005 — INT-R010..R014 Brand Vault intake, downloads, card read-back, registry
+  - R010: the webhook and the poller can take the same event at once. The loser now answers "duplicate" (savepoint + unique key) instead of failing its batch. A malformed feed event is parked as a `bad_event` manager difference and the feed moves on. Downloads go to a private temporary file renamed into place (no shared `.part`).
+  - Found while testing R010: `notify_permission_holders` committed in the middle of intake, which broke the savepoint. It now takes `commit=False` (default unchanged); vault notices are part of the caller's unit of work.
+  - R011: downloads are streamed with a byte cap (the published size, at most `BRAND_VAULT_MAX_BYTES`, default 200 MB). Content-Length is checked first and the body is never fully buffered.
+  - R012: Shopify and WooCommerce cards are read back from the shop. Jumia (no read API) and unconfigured channels say `read_back: not_available`. CONNECT reads the ERP's own tables (`erp_database`).
+  - R013: `card_duplicate_sku` and `card_missing` are raised.
+  - R014: BRAND_VAULT, FORMULAB and PACKLAB are in the registry as internal connectors. The console reads their health from the vault sync state and the service accounts' feed reads.
+  - Red on the old code: 3 unit tests (`r010_r014_unit_red.txt`) and 5 DB tests (`r010red`). Green: `r010g` (vault 10/10, console, claims vault, integration platform 13/13).
+  - The no-DB guards caught 3 uncatalogued texts and one unreviewed dynamic SQL (`nodb_guard_failures_before_fix.log`). Fixed: catalogue en/sw/tr and the allowlist with a review note.
+  - Last no-DB run: 2783 passed, 1 failed (`nodb_after_r014_one_birthday_collision.log`). The failure was a birthday collision in the random 32-bit reference test (one in 2000 draws, p ~ 4.7e-4 per generator); it is not a defect. The test now allows one collision (two would have p ~ 1e-7) and the file passes 22/22. Frontend tsc is clean and the i18n unit tests pass 5/5.
+- [ ] M60.S04.T006 — INT-R018 cost metering
+- [ ] M60.S04.T007 — INT-R019..R024 payments, eTIMS, adjustments, snapshots, PII, viewer
+- [ ] M60.S04.T008 — INT-R025..R028 edge collector, readings, internal state, registry semantics
+- [ ] M60.S04.T009 — Own independent audit of the integrator areas, fixes
+- [ ] M60.S04.T010 — Deliverables (second deep audit, INT-001..165 closure matrix, R001..R030 CSV, final acceptance, remaining commissioning), INT-R029 full gate on the final SHA, INT-R030 TASKS cleanup
+
 ## M60.S02 — Owner / commissioning (built to activate on data entry, then waiting)
 
 - [!] M60.S02.T001 — Owner checklist
