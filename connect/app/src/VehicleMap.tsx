@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { TILES } from "./VanMap";
+import { addBaseMap } from "./baseMap";
 
 export default function VehicleMap({ lat, lng, label }: { lat: number; lng: number; label: string }) {
   const box = useRef<HTMLDivElement>(null);
@@ -11,7 +11,7 @@ export default function VehicleMap({ lat, lng, label }: { lat: number; lng: numb
   const marker = useRef<L.CircleMarker>(undefined);
   useEffect(() => {
     const m = L.map(box.current!, { center: [lat, lng], zoom: 14 });
-    L.tileLayer(TILES, { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(m);
+    addBaseMap(m);   // our own PMTiles file; the marker shows on a plain background when it is not installed
     marker.current = L.circleMarker([lat, lng], { radius: 9, color: "#fff", weight: 2, fillColor: "#0b6e4f", fillOpacity: 1 })
       .bindTooltip(label, { permanent: true, direction: "top", offset: [0, -8] }).addTo(m);
     map.current = m;
@@ -21,5 +21,5 @@ export default function VehicleMap({ lat, lng, label }: { lat: number; lng: numb
     marker.current?.setLatLng([lat, lng]);
     map.current?.panTo([lat, lng]);
   }, [lat, lng]);
-  return <div ref={box} className="vehicle-map" role="img" aria-label={label} />;
+  return <div ref={box} className="vehicle-map" role="group" aria-label={label} />;
 }

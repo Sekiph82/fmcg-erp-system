@@ -48,7 +48,7 @@ try {
   detail.tracking.vehicle_position = { lat: -1.2921, lng: 36.8219, at: new Date().toISOString() };
   await page.goto(`${APP}/?order=${id}`);   // the app drops ?order= from the address once read
   await page.getByRole("heading", { name: detail.order_no }).waitFor({ timeout: 30000 });
-  const map = page.getByRole("img", { name: "Your delivery is here" });
+  const map = page.getByRole("group", { name: "Your delivery is here" });
   check("live position: map with the vehicle shown", await map.isVisible() && (await page.locator(".leaflet-tooltip", { hasText: "Your delivery is here" }).count()) === 1);
   const pane = () => page.evaluate(() => document.querySelector(".leaflet-map-pane")?.getAttribute("style") ?? "");
   let reads = 0;

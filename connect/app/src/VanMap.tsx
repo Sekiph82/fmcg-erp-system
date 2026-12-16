@@ -1,13 +1,13 @@
 // Live map of POVU street-sales vans for customers (owner 2026-12-07). The ERP gives on-duty vans that reported in the last
-// 15 minutes, van code and position only; the map refreshes itself. Tiles: OpenStreetMap unless VITE_MAP_TILES names another server.
+// 15 minutes, van code and position only; the map refreshes itself. Base map: our own PMTiles file (baseMap.ts), none when it is not installed.
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { BASE_URL, getClient } from "./matrix";
+import { addBaseMap, type BaseMap } from "./baseMap";
 import { t, useLang } from "./i18n";
 
 type Van = { van_code: string; lat: number; lng: number; last_seen_at: string };
-export const TILES = (import.meta.env.VITE_MAP_TILES as string | undefined) ?? "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const NAIROBI: L.LatLngExpression = [-1.2921, 36.8219];
 
 export default function VanMap() {
@@ -16,12 +16,14 @@ export default function VanMap() {
   const layer = useRef<L.LayerGroup>(undefined);
   const [vans, setVans] = useState<Van[]>();
   const [err, setErr] = useState(false);
+  const [base, setBase] = useState<BaseMap>();
 
   useEffect(() => {
+    let gone = false;
     const m = L.map(box.current!, { center: NAIROBI, zoom: 11 });
-    L.tileLayer(TILES, { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(m);
+    addBaseMap(m).then((b) => { if (!gone) setBase(b); });
     layer.current = L.layerGroup().addTo(m);
-    let timer: ReturnType<typeof setTimeout>, first = true, gone = false;
+    let timer: ReturnType<typeof setTimeout>, first = true;
     const load = async () => {
       let wait = 30;
       try {
@@ -48,6 +50,7 @@ export default function VanMap() {
     <section className="van-map">
       <p className="van-map-note" role="status">
         {err ? t("vans.failed") : vans === undefined ? t("chats.loading") : vans.length === 0 ? t("vans.none") : `${t("vans.live")}: ${vans.length}`}
+        {base === "none" && ` ${t("map.noTiles")}`}
       </p>
       <div ref={box} className="van-map-box" aria-label={t("vans.map")} />
     </section>
