@@ -1,0 +1,533 @@
+"""M60.G6 Brand Vault connector (INT-131..137, INT-163, G-09) on a disposable DB (ECO_DB=1), app as a NON-superuser role (RLS on),
+against the REAL Vault server code (POVU-Brand-Vault/server) running in-process (ASGI), no network. Synthetic POVU SKUs only.
+
+Vault location: env POVU_VAULT_SERVER_DIR, default C:/Users/sekip/Desktop/POVU-Brand-Vault/server (sibling checkout; the Vault is
+its own repository). The test fails loudly if it is missing.
+
+Covers: credentials via Provider keys; SKU push (ERP is master); signed webhook intake (bad/old signature 401, duplicate no-op) and
+the feed-poll fallback; sha256 verification (tampered Vault blob -> checksum_failed + critical difference, never active); ERP approval
+step (only marketing.approve; pending is never served by the Shop/product API); supersede + full history + re-published old revision
+decided again; local tamper detected; requests ERP -> Vault -> delivered -> accepted/rejected, Vault down -> retried; reconciliation
+differences routed to the manager (no auto-fix, no duplicates, decisions kept); CONNECT/Shop card comparison; automatic requests
+(new SKU without packshot, SKU discontinued) idempotent; RBAC."""
+import asyncio
+import hashlib
+import json
+import os
+import shutil
+import sys
+import tempfile
+import time
+import uuid
+from pathlib import Path
+
+import httpx
+import pytest
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+
+RUN = os.environ.get("ECO_DB") == "1"
+DB = pytest.mark.skipif(not RUN, reason="requires the task-owned disposable PostgreSQL (ECO_DB=1)")
+ROLE, ROLE_PW = "m60bv_app", "m60bvapp"
+if RUN:
+    SUPER_URL = os.environ["DATABASE_URL"]
+    os.environ["DATABASE_URL"] = SUPER_URL.replace("postgres@", f"{ROLE}:{ROLE_PW}@", 1)   # before any app import
+    VAULT_DIR = os.environ.get("POVU_VAULT_SERVER_DIR", "C:/Users/sekip/Desktop/POVU-Brand-Vault/server")
+    assert Path(VAULT_DIR, "povu_vault", "app.py").is_file(), f"Brand Vault server code not found at {VAULT_DIR}"
+    sys.path.insert(0, VAULT_DIR)
+
+B = "/api/v1/brand-vault"
+PNG = b"\x89PNG\r\n\x1a\n" + b"POVU-ALC-1L-front" * 40
+ADMIN_KEY, WEBHOOK_SECRET = "m60-vault-admin-key-0123456789", "m60-webhook-secret-0123456789"
+
+
+def _migrate():
+    """The shared template DB predates this milestone's migration: apply everything newer (this also exercises the migration)."""
+    import subprocess
+    r = subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=Path(__file__).resolve().parents[1],
+                       env={**os.environ, "DATABASE_URL": SUPER_URL}, capture_output=True, text=True)
+    assert r.returncode == 0, (r.stderr or r.stdout)[-1500:]
+
+
+async def _setup():
+    await asyncio.to_thread(_migrate)
+    eng = create_async_engine(SUPER_URL)
+    async with eng.begin() as c:
+        await c.execute(text(f"DO $$ BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '{ROLE}') THEN "
+                             f"CREATE ROLE {ROLE} LOGIN PASSWORD '{ROLE_PW}' NOSUPERUSER NOBYPASSRLS; END IF; END $$"))
+        for g in ("GRANT USAGE ON SCHEMA public TO {r}", "GRANT ALL ON ALL TABLES IN SCHEMA public TO {r}",
+                  "GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO {r}", "GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO {r}"):
+            await c.execute(text(g.format(r=ROLE)))
+        from app.db import tenancy as T
+        await c.run_sync(lambda b: T.revoke_app_role_writes(b, ROLE))
+
+    from sqlalchemy import select
+
+    from app.core.security import hash_password
+    from app.db import tenancy as T
+    from app.db.base import Base
+    from app.models.company import Company, UserCompanyAccess
+    from app.models.master import Product, ProductCategory
+    from app.models.role import Permission, Role
+    from app.models.user import User
+    T.install_orm_defaults(Base.metadata)
+    s = uuid.uuid4().hex[:6]
+    w = {"s": s}
+    async with AsyncSession(eng, expire_on_commit=False) as db:
+        A = (await db.execute(select(Company).order_by(Company.is_default.desc()).limit(1))).scalar_one()
+
+        async def perm(code):
+            p = (await db.execute(select(Permission).where(Permission.code == code))).scalar_one_or_none()
+            return p or Permission(code=code, name=code, module=code.split(".")[0], action=code.split(".", 1)[1])
+        view, edit, appr = [await perm(c) for c in ("marketing.view", "marketing.edit", "marketing.approve")]
+        roles = {"viewer": Role(name=f"m60-viewer-{s}", description="synthetic", permissions=[view]),
+                 "editor": Role(name=f"m60-editor-{s}", description="synthetic", permissions=[view, edit]),
+                 "manager": Role(name=f"m60-manager-{s}", description="synthetic", permissions=[view, edit, appr]),
+                 "none": Role(name=f"m60-none-{s}", description="synthetic", permissions=[])}
+        users = {}
+        for key, role, sup in (("root", "none", True), ("viewer", "viewer", False), ("editor", "editor", False),
+                               ("manager", "manager", False), ("none", "none", False)):
+            u = User(email=f"m60-{key}-{s}@example.com", username=f"m60{key}{s}", full_name=f"POVU {key.title()} {s}",
+                     hashed_password=hash_password(uuid.uuid4().hex), is_active=True, is_superuser=sup, roles=[roles[role]])
+            db.add(u)
+            users[key] = u
+        await db.flush()
+        for u in users.values():
+            db.add(UserCompanyAccess(user_id=u.id, company_id=A.id, is_default=True))
+        for sku, name in ((f"POVU-ALC-1L-{s}", "POVU Alcohol Gel 1L"), (f"POVU-AFM-30ML-{s}", "POVU Antifoam 30ML"),
+                          (f"POVU-BBW-48-{s}", "POVU Bubble Wash 48"), (f"POVU-CRD-10G-{s}", "POVU Cord 10G"),
+                          (f"POVU-DSC-5L-{s}", "POVU Disc 5L")):
+            db.add(Product(sku=sku, name=name, category=ProductCategory.HOUSEHOLD, selling_price=100, is_active=True))
+        await db.commit()
+        w.update(A=A.id, **{k: u.id for k, u in users.items()})
+    await eng.dispose()
+    return w
+
+
+@pytest.fixture(scope="module")
+def world():
+    if not RUN:
+        pytest.skip("ECO_DB not set")
+    return asyncio.run(_setup())
+
+
+@pytest.fixture(autouse=True)
+async def _env():
+    yield
+    from app.db.session import engine
+    await engine.dispose()
+
+
+def client(user_id=None):
+    from app.core.config import settings
+    from app.core.security import create_access_token
+    from app.main import app
+    kw = {"cookies": {settings.AUTH_COOKIE_NAME: create_access_token(user_id, session_version=0)}} if user_id else {}
+    return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://m60bv.test",
+                             headers={"Origin": "http://localhost:3000"}, **kw)
+
+
+async def _sql(q, **kw):
+    eng = create_async_engine(SUPER_URL)
+    async with eng.begin() as c:
+        res = await c.execute(text(q), kw)
+        r = res.all() if res.returns_rows else []
+    await eng.dispose()
+    return r
+
+
+# ── the real Vault, in-process ─────────────────────────────────────────────────────────────────────────
+class Vault:
+    def __init__(self):
+        from povu_vault.app import create_app
+        from povu_vault.config import Settings
+        self.tmp = tempfile.mkdtemp(prefix="m60-vault-")
+        self.sent: list[tuple[bytes, dict]] = []
+        self.down = False
+        s = Settings(database_url=f"sqlite:///{self.tmp}/v.db", storage_path=f"{self.tmp}/blobs", bootstrap_admin_key=ADMIN_KEY,
+                     webhook_worker=False)
+        self.app = create_app(s)
+        self.engine = self.app.state.engine
+        self.blobs = Path(self.tmp) / "blobs"
+
+    def http(self, key=None):
+        outer = self
+
+        class T(httpx.AsyncBaseTransport):
+            async def handle_async_request(self, request):
+                if outer.down:
+                    raise httpx.ConnectError("vault down")
+                return await httpx.ASGITransport(app=outer.app).handle_async_request(request)
+        return httpx.AsyncClient(transport=T(), base_url="http://vault.test", headers={"Authorization": f"Bearer {key or ADMIN_KEY}"})
+
+    async def key(self, role):
+        async with self.http() as c:
+            return (await c.post("/v1/admin/api-keys", json={"name": role, "role": role})).json()["api_key"]
+
+    async def deliver(self, to_erp_client):
+        """Run the Vault's webhook worker once; capture what it sends and POST it to the ERP like the network would."""
+        from povu_vault import webhooks
+        captured = []
+
+        def handler(req: httpx.Request):
+            captured.append(req)
+            return httpx.Response(200)
+        await asyncio.to_thread(webhooks.deliver_pending, self.engine, httpx.Client(transport=httpx.MockTransport(handler)))
+        out = []
+        for r in captured:
+            out.append(await to_erp_client.post("/api/v1/public/brand-vault/webhook", content=r.content,
+                                                headers={"X-Vault-Signature": r.headers["x-vault-signature"]}))
+        return out
+
+
+@pytest.fixture(scope="module")
+def vault():
+    if not RUN:
+        pytest.skip("ECO_DB not set")
+    v = Vault()
+    yield v
+    from app.core import provider_http
+    provider_http.set_test_transport(None)
+    v.engine.dispose()
+    shutil.rmtree(v.tmp, ignore_errors=True)
+    from app.services import brand_vault_service as S
+    shutil.rmtree(S.blob_root(), ignore_errors=True)   # disk hygiene: only this feature's test copies live here
+
+
+async def _connect(w, vault):
+    """Enter the Vault settings like the owner would (Integrations > Provider keys) and plug the in-process Vault in as its network."""
+    from app.core import provider_http
+    keys = w.setdefault("vk", {})
+    if not keys:
+        for r in ("erp", "designer", "approver"):
+            keys[r] = await vault.key(r)
+
+    class _Net(httpx.AsyncBaseTransport):
+        async def handle_async_request(self, request):
+            return await _via(vault, request)
+    provider_http.set_test_transport(_Net())
+    await _save_creds(w, {"base_url": "http://vault.test", "api_key": keys["erp"], "webhook_secret": WEBHOOK_SECRET})
+    return keys
+
+
+async def _save_creds(w, values):
+    """What Integrations > Provider keys > Brand Vault does (the superuser UI needs 2FA, so the service is called directly)."""
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import provider_credentials as pc
+    with company_context(w["A"]):
+        async with AsyncSessionLocal() as db:
+            await pc.save(db, "brand_vault", values, None)
+            await db.commit()
+
+
+async def _via(vault, req):
+    if vault.down:
+        raise httpx.ConnectError("vault down")
+    return await httpx.ASGITransport(app=vault.app).handle_async_request(req)
+
+
+async def _vault_publish(vault, keys, sku, kind="packshot", slot="front", body=PNG, approve=True):
+    async with vault.http(keys["designer"]) as d, vault.http(keys["approver"]) as a:
+        r = await d.post("/v1/assets/versions", params={"kind": kind, "slot": slot, "sku": sku}, content=body,
+                         headers={"Content-Type": "image/png"})
+        assert r.status_code == 201, r.text
+        v = r.json()
+        if approve:
+            assert (await a.post(f"/v1/assets/versions/{v['id']}/status", json={"status": "approved"})).status_code == 200
+        return v
+
+
+async def _push(w, vault):
+    async with client(w["editor"]) as c:
+        r = await c.post(f"{B}/sync")
+        assert r.status_code == 200, r.text
+        return r.json()
+
+
+async def _vers(w, **q):
+    async with client(w["viewer"]) as c:
+        return (await c.get(f"{B}/versions", params=q)).json()
+
+
+@DB
+async def test_credentials_status_and_rbac(world, vault):
+    w = world
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import provider_credentials as pc
+
+    async def _bv():
+        with company_context(w["A"]):
+            async with AsyncSessionLocal() as db:
+                return next(p for p in await pc.status(db) if p["provider"] == "brand_vault")
+    assert not (await _bv())["configured"]
+    async with client(w["editor"]) as c:   # not configured yet: a clear message, not a crash
+        r = await c.post(f"{B}/sync")
+        assert r.status_code == 200 and r.json() == {"configured": False}
+    await _connect(w, vault)
+    bv = await _bv()
+    assert bv["configured"] and all(f["value"] is None for f in bv["fields"] if f["secret"])   # secrets never come back
+    from fastapi import HTTPException
+    with pytest.raises(HTTPException) as ei:
+        await _save_creds(w, {"base_url": "ftp://x"})
+    assert ei.value.status_code == 422
+    for who, path, code in (("none", "/status", 403), ("viewer", "/status", 200)):
+        async with client(w[who]) as c:
+            assert (await c.get(B + path)).status_code == code
+    async with client(w["viewer"]) as c:
+        assert (await c.post(f"{B}/sync")).status_code == 403
+        assert (await c.post(f"{B}/requests", json={"type": "image_needed", "sku": "X"})).status_code == 403
+        assert (await c.post(f"{B}/reconcile")).status_code == 403
+    async with client() as c:
+        assert (await c.get(f"{B}/status")).status_code in (401, 403)
+
+
+@DB
+async def test_sku_push_and_webhook_intake_and_checksum(world, vault):
+    w, s = world, world["s"]
+    keys = await _connect(w, vault)
+    sku = f"POVU-ALC-1L-{s}"
+    out = await _push(w, vault)
+    assert out["sku_push"]["skus"] >= 5
+    async with vault.http(keys["erp"]) as v:
+        got = (await v.get(f"/v1/skus/{sku}")).json()
+        assert got["name"] == "POVU Alcohol Gel 1L" and got["status"] == "active"
+    ver = await _vault_publish(vault, keys, sku)
+    async with client() as pub:
+        # bad / missing signature, stale timestamp, tampered body
+        assert (await pub.post("/api/v1/public/brand-vault/webhook", content=b"{}")).status_code == 401
+        assert (await pub.post("/api/v1/public/brand-vault/webhook", content=b"{}", headers={"X-Vault-Signature": "t=1,v1=00"})).status_code == 401
+        res = await vault.deliver(pub)
+        assert res and all(r.status_code == 200 for r in res), [r.text for r in res]
+    vs = [v for v in await _vers(w, sku=sku)]
+    assert len(vs) == 1
+    v = vs[0]
+    assert v["erp_status"] == "pending_approval" and v["content_verified"] and v["sha256"] == hashlib.sha256(PNG).hexdigest()
+    assert v["vault_version_id"] == ver["id"] and v["kind"] == "packshot"
+    # pending is NOT served: product card API and the public media route both refuse it
+    async with client(w["viewer"]) as c:
+        assert (await c.get(f"{B}/products/{sku}/media")).json() == []
+    async with client() as pub:
+        assert (await pub.get(f"/api/v1/public/brand-vault/media/{v['id']}")).status_code == 404
+    # the manager got a notice
+    assert (await _sql("SELECT count(*) FROM nc_notifications WHERE reference_type = 'brand_vault' AND CAST(user_id AS text) = :u", u=str(w["manager"])))[0][0] >= 1
+    # duplicate delivery (same events again through the feed poll) changes nothing
+    again = await _push(w, vault)
+    assert len(await _vers(w, sku=sku)) == 1 and again["feed"]["events"] >= 0
+    # only marketing.approve may decide
+    for who in ("viewer", "editor"):
+        async with client(w[who]) as c:
+            assert (await c.post(f"{B}/versions/{v['id']}/approve", json={})).status_code == 403
+    async with client(w["manager"]) as c:
+        r = await c.post(f"{B}/versions/{v['id']}/approve", json={"note": "ok"})
+        assert r.status_code == 200 and r.json()["erp_status"] == "active" and r.json()["erp_decided_by"].startswith("POVU Manager")
+        assert (await c.post(f"{B}/versions/{v['id']}/approve", json={})).status_code == 409   # not twice
+        media = (await c.get(f"{B}/products/{sku}/media")).json()
+        assert [m["id"] for m in media] == [v["id"]]
+        body = await c.get(f"{B}/versions/{v['id']}/content")
+        assert body.content == PNG and body.headers["x-content-sha256"] == v["sha256"]
+    async with client() as pub:
+        r = await pub.get(media[0]["url"])
+        assert r.status_code == 200 and r.content == PNG
+
+
+@DB
+async def test_tampered_vault_blob_is_checksum_failed_and_reported(world, vault):
+    w, s = world, world["s"]
+    keys = await _connect(w, vault)
+    sku = f"POVU-AFM-30ML-{s}"
+    await _push(w, vault)
+    ver = await _vault_publish(vault, keys, sku, body=PNG + b"original")
+    blob = next(p for p in vault.blobs.rglob(ver["sha256"]))
+    blob.write_bytes(PNG + b"CORRUPTED!")                     # storage damaged after the Vault hashed it
+    await _push(w, vault)                                      # feed poll fetches and verifies
+    v = (await _vers(w, sku=sku))[0]
+    assert v["erp_status"] == "checksum_failed" and not v["content_verified"]
+    async with client(w["manager"]) as c:
+        assert (await c.post(f"{B}/versions/{v['id']}/approve", json={})).status_code == 409
+        assert (await c.get(f"{B}/products/{sku}/media")).json() == []
+        diffs = (await c.get(f"{B}/differences")).json()
+    crit = [d for d in diffs if d["kind"] == "checksum_failed" and d["sku"] == sku]
+    assert crit and crit[0]["severity"] == "critical"
+    # the manager may reject it, with a reason
+    async with client(w["manager"]) as c:
+        assert (await c.post(f"{B}/versions/{v['id']}/reject", json={"note": ""})).status_code == 422
+        assert (await c.post(f"{B}/versions/{v['id']}/reject", json={"note": "damaged file"})).json()["erp_status"] == "rejected"
+
+
+@DB
+async def test_revisions_supersede_history_reactivation_and_local_tamper(world, vault):
+    w, s = world, world["s"]
+    keys = await _connect(w, vault)
+    sku = f"POVU-BBW-48-{s}"
+    await _push(w, vault)
+    p1 = PNG + b"rev1"
+    p2 = PNG + b"rev2"
+    v1 = await _vault_publish(vault, keys, sku, body=p1)
+    await _push(w, vault)
+    row1 = (await _vers(w, sku=sku))[0]
+    async with client(w["manager"]) as c:
+        ra = await c.post(f"{B}/versions/{row1['id']}/approve", json={})
+        assert ra.status_code == 200, (ra.text, row1)
+    v2 = await _vault_publish(vault, keys, sku, body=p2)       # Vault retires rev 1 ("superseded") and publishes rev 2
+    await _push(w, vault)
+    by_rev = {v["revision"]: v for v in await _vers(w, sku=sku)}
+    assert by_rev[1]["erp_status"] == "active" and by_rev[2]["erp_status"] == "pending_approval"   # old stays in use until decided
+    assert by_rev[1]["vault_status"] == "retired"
+    async with client(w["manager"]) as c:
+        await c.post(f"{B}/versions/{by_rev[2]['id']}/approve", json={})
+        hist = (await c.get(f"{B}/versions/{by_rev[2]['id']}/history")).json()
+        assert [h["revision"] for h in hist] == [2, 1] and {h["erp_status"] for h in hist} == {"active", "superseded"}
+        assert [m["revision"] for m in (await c.get(f"{B}/products/{sku}/media")).json()] == [2]
+    # Vault re-activates revision 1 -> ERP decides again (nothing automatic)
+    async with vault.http(keys["approver"]) as a:
+        assert (await a.post(f"/v1/assets/versions/{v1['id']}/status", json={"status": "approved"})).status_code == 200
+    await _push(w, vault)
+    by_rev = {v["revision"]: v for v in await _vers(w, sku=sku)}
+    assert by_rev[1]["erp_status"] == "pending_approval" and by_rev[2]["erp_status"] == "active"
+    async with client(w["manager"]) as c:
+        assert (await c.post(f"{B}/versions/{by_rev[1]['id']}/approve", json={})).status_code == 200
+    by_rev = {v["revision"]: v for v in await _vers(w, sku=sku)}
+    assert by_rev[1]["erp_status"] == "active" and by_rev[2]["erp_status"] == "superseded"
+    # nothing was deleted
+    assert (await _sql("SELECT count(*) FROM vault_asset_versions WHERE sku = :s", s=sku))[0][0] == 2
+    # the stored copy is altered on disk: content is refused and reconciliation raises a critical difference
+    from app.services import brand_vault_service as S
+    S.blob_path(by_rev[1]["sha256"]).write_bytes(b"tampered")
+    async with client(w["viewer"]) as c:
+        assert (await c.get(f"{B}/versions/{by_rev[1]['id']}/content")).status_code == 409
+    async with client(w["editor"]) as c:
+        assert (await c.post(f"{B}/reconcile")).status_code == 200
+    async with client(w["manager"]) as c:
+        d = [x for x in (await c.get(f"{B}/differences")).json() if x["kind"] == "local_file_changed" and x["sku"] == sku]
+    assert d and d[0]["severity"] == "critical"
+
+
+@DB
+async def test_requests_flow_vault_down_and_roles(world, vault):
+    w, s = world, world["s"]
+    keys = await _connect(w, vault)
+    sku = f"POVU-CRD-10G-{s}"
+    await _push(w, vault)
+    async with client(w["editor"]) as c:
+        assert (await c.post(f"{B}/requests", json={"type": "bogus", "sku": sku})).status_code == 422
+        r = await c.post(f"{B}/requests", json={"type": "label_design_needed", "sku": sku, "due_date": "2027-02-15", "notes": "new label"})
+        assert r.status_code == 201
+        req = r.json()
+        assert req["status"] == "open" and req["vault_request_id"] and not req["push_pending"] and req["due_date"] == "2027-02-15"
+        assert (await c.get(f"{B}/request-types")).json().count("reprint") == 1
+        # Vault unreachable: the request is kept and retried
+        vault.down = True
+        r2 = await c.post(f"{B}/requests", json={"type": "reprint", "sku": sku})
+        vault.down = False
+        assert r2.status_code == 201 and r2.json()["push_pending"] and r2.json()["vault_request_id"] is None
+        assert (await c.post(f"{B}/requests/{r2.json()['id']}/accept")).status_code == 409   # not delivered
+        out = (await c.post(f"{B}/sync")).json()
+        assert out["requests_pushed"] >= 1
+    # the Vault side works the request and delivers a version
+    ver = await _vault_publish(vault, keys, sku, kind="label_design", slot="label-front", body=PNG + b"label")
+    async with vault.http(keys["designer"]) as d:
+        assert (await d.patch(f"/v1/requests/{req['vault_request_id']}", json={"status": "in_progress"})).status_code == 200
+        assert (await d.patch(f"/v1/requests/{req['vault_request_id']}", json={"status": "delivered", "delivered_version_id": ver["id"]})).status_code == 200
+    await _push(w, vault)
+    async with client(w["editor"]) as c:
+        got = next(r for r in (await c.get(f"{B}/requests", params={"sku": sku})).json() if r["id"] == req["id"])
+        assert got["status"] == "delivered" and got["delivered_version"]["kind"] == "label_design"   # linked asset version
+        assert (await c.post(f"{B}/requests/{req['id']}/reject", json={"reason": ""})).status_code == 422
+        acc = await c.post(f"{B}/requests/{req['id']}/accept")
+        assert acc.status_code == 200 and acc.json()["status"] == "accepted"
+        assert (await c.post(f"{B}/requests/{req['id']}/accept")).status_code == 409
+    async with vault.http(keys["erp"]) as v:
+        assert (await v.get(f"/v1/requests/{req['vault_request_id']}")).json()["status"] == "accepted"
+    # a stale echo from the Vault never undoes an ERP decision
+    await _push(w, vault)
+    async with client(w["editor"]) as c:
+        assert next(r for r in (await c.get(f"{B}/requests", params={"sku": sku})).json() if r["id"] == req["id"])["status"] == "accepted"
+
+
+@DB
+async def test_reconciliation_routes_to_manager_never_auto_fixes_and_cards(world, vault):
+    w, s = world, world["s"]
+    await _connect(w, vault)
+    sku = f"POVU-DSC-5L-{s}"
+    await _push(w, vault)
+    await _sql("UPDATE products SET name = 'POVU Disc 5L renamed' WHERE sku = :s", s=sku)   # ERP changed after the push
+    async with client(w["editor"]) as c:
+        r = await c.post(f"{B}/reconcile")
+        assert r.status_code == 200 and r.json()["vault_checked"] and r.json()["new"] >= 1
+        again = (await c.post(f"{B}/reconcile")).json()
+        assert again["new"] == 0                                            # no duplicates
+    async with client(w["manager"]) as c:
+        diffs = [d for d in (await c.get(f"{B}/differences")).json() if d["sku"] == sku and d["kind"] == "name_mismatch"]
+        assert len(diffs) == 1 and diffs[0]["details"] == {"erp": "POVU Disc 5L renamed", "vault": "POVU Disc 5L"}
+        assert (await c.post(f"{B}/differences/{diffs[0]['id']}/decide", json={"decision": "nope"})).status_code == 422
+        d = (await c.post(f"{B}/differences/{diffs[0]['id']}/decide", json={"decision": "accept_erp", "note": "ERP is master"})).json()
+        assert d["status"] == "resolved" and d["decided_by"].startswith("POVU Manager")
+        assert (await c.post(f"{B}/differences/{diffs[0]['id']}/decide", json={"decision": "dismiss"})).status_code == 409
+    for who in ("viewer", "editor"):
+        async with client(w[who]) as c:
+            assert (await c.post(f"{B}/differences/{diffs[0]['id']}/decide", json={"decision": "dismiss"})).status_code == 403
+    # nothing was changed automatically
+    assert (await _sql("SELECT name FROM products WHERE sku = :s", s=sku))[0][0] == "POVU Disc 5L renamed"
+    async with client(w["editor"]) as c:
+        assert (await c.post(f"{B}/reconcile")).json()["new"] == 0           # the decided difference is not raised again
+    assert (await _sql("SELECT count(*) FROM nc_notifications WHERE reference_type = 'brand_vault' AND CAST(user_id AS text) = :u AND title LIKE 'Brand Vault reconciliation%'",
+                       u=str(w["manager"])))[0][0] >= 1
+    # CONNECT / Shop card against ERP + active Vault media
+    async with client(w["editor"]) as c:
+        card = {"sku": sku, "name": "POVU Disc 5L renamed", "price": "100.00", "image_sha256": None}
+        assert (await c.post(f"{B}/reconcile/cards", json={"source": "connect", "cards": [card]})).json()["new"] == 0
+        bad = {**card, "name": "POVU Disc 5 L", "price": "120.00", "image_sha256": "ab" * 32}
+        out = (await c.post(f"{B}/reconcile/cards", json={"source": "shop", "cards": [bad, {"sku": "POVU-NOPE-1L", "name": "x", "price": "1"}]})).json()
+        assert out["new"] == 4          # name, price, image not approved, unknown SKU
+        assert (await c.post(f"{B}/reconcile/cards", json={"source": "shop", "cards": [bad]})).json()["new"] == 0
+        assert (await c.post(f"{B}/reconcile/cards", json={"source": "pos", "cards": []})).status_code == 422
+    async with client(w["manager"]) as c:
+        kinds = {(d["kind"], d["source"]) for d in (await c.get(f"{B}/differences")).json() if d["sku"] == sku}
+    assert {("card_price_mismatch", "shop"), ("card_name_mismatch", "shop"), ("card_image_not_approved", "shop")} <= kinds
+
+
+@DB
+async def test_automatic_requests_are_idempotent_and_discontinue_retires_assets(world, vault):
+    w, s = world, world["s"]
+    keys = await _connect(w, vault)
+    from app.db.session import AsyncSessionLocal
+    from app.services import brand_vault_service as S
+    # a new SKU without a packshot gets exactly one "image needed"
+    sku_new = f"POVU-NEW-2L-{s}"
+    await _sql("INSERT INTO products (id, sku, name, category, uom, units_per_carton, reorder_point, is_active, selling_price, created_at, updated_at) "
+               "VALUES (gen_random_uuid(), :s, 'POVU New 2L', 'HOUSEHOLD', 'PCS', 1, 0, true, 50, now(), now())", s=sku_new)
+    for _ in range(3):
+        out = await _push(w, vault)
+    assert out["triggers"]["packaging"] == 0 and out["triggers"]["claims"] == 0   # scans run cleanly with no PackLab/FormuLab rows
+    async with client(w["viewer"]) as c:
+        reqs = [r for r in (await c.get(f"{B}/requests", params={"sku": sku_new})).json() if r["type"] == "image_needed"]
+    assert len(reqs) == 1 and reqs[0]["source"] == "trigger" and reqs[0]["vault_request_id"] and reqs[0]["due_date"]
+    async with vault.http(keys["erp"]) as v:
+        assert (await v.get(f"/v1/requests/{reqs[0]['vault_request_id']}")).json()["type"] == "image_needed"
+    # PackLab release approved / claims changed: the thin hooks create one request per release / change
+    async with AsyncSessionLocal() as db:
+        a = await S.on_packaging_release_approved(db, sku_new, "PKG-BTL-2L", "rev-3")
+        b = await S.on_packaging_release_approved(db, sku_new, "PKG-BTL-2L", "rev-3")
+        c_ = await S.on_claims_changed(db, sku_new, hashlib.sha256(b"claims-v2").hexdigest())
+        d = await S.on_claims_changed(db, sku_new, hashlib.sha256(b"claims-v2").hexdigest())
+        await db.commit()
+    assert a and b is None and c_ and d is None
+    # a SKU with an ACTIVE packshot is discontinued: asset retired in ERP (history kept) + retire_assets request
+    sku = f"POVU-ALC-1L-{s}"
+    async with client(w["manager"]) as c:
+        act = [m for m in (await c.get(f"{B}/products/{sku}/media")).json()]
+    assert act, "earlier test left an active packshot"
+    await _sql("UPDATE products SET is_active = false WHERE sku = :s", s=sku)
+    out = await _push(w, vault)
+    assert out["triggers"]["discontinued"] >= 1
+    async with client(w["manager"]) as c:
+        assert (await c.get(f"{B}/products/{sku}/media")).json() == []
+    assert (await _sql("SELECT erp_status FROM vault_asset_versions WHERE sku = :s", s=sku))[0][0] == "retired"
+    async with client(w["viewer"]) as c:
+        assert [r for r in (await c.get(f"{B}/requests", params={"sku": sku})).json() if r["type"] == "retire_assets"]
+    out2 = await _push(w, vault)
+    assert out2["triggers"]["discontinued"] == 0                       # idempotent
+    async with vault.http(keys["erp"]) as v:
+        assert (await v.get(f"/v1/skus/{sku}")).json()["status"] == "discontinued"

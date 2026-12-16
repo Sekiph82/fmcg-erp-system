@@ -369,6 +369,11 @@ class Settings(BaseSettings):
     MPESA_REVERSAL_RESULT_URL: str = ""      # https://<host>/api/v1/integrations/mpesa/reversal-result (the ?token= and &cid= parts are appended)
     # Meta app secret used to verify X-Hub-Signature-256 on WhatsApp webhooks.
     WHATSAPP_APP_SECRET: str = ""
+    # M60 Brand Vault server (own server, entered from Integrations -> Provider keys): base URL, service API key and the shared
+    # secret that signs its "asset_version.published" webhooks.
+    BRAND_VAULT_URL: str = ""
+    BRAND_VAULT_API_KEY: str = ""
+    BRAND_VAULT_WEBHOOK_SECRET: str = ""
     # Meta WhatsApp Cloud API sender for customer notices (set from Integrations → Provider keys or .env)
     WHATSAPP_PHONE_NUMBER_ID: str = ""
     WHATSAPP_ACCESS_TOKEN: str = ""

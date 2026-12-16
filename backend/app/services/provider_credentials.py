@@ -91,6 +91,11 @@ PROVIDERS: dict[str, dict[str, Any]] = {
     "stripe": {"label": "Stripe webhook", "fields": [
         ("webhook_secret", "STRIPE_WEBHOOK_SECRET", "Webhook signing secret (whsec_...)", True),
     ]},
+    "brand_vault": {"label": "POVU Brand Vault server (approved brand and product images)", "fields": [
+        ("base_url", "BRAND_VAULT_URL", "Vault server address (https://vault.example.com)", False),
+        ("api_key", "BRAND_VAULT_API_KEY", "Service API key (role erp)", True),
+        ("webhook_secret", "BRAND_VAULT_WEBHOOK_SECRET", "Webhook signing secret", True),
+    ]},
     # M43.S00.T004: delegated OAuth apps (mail + calendar). Client registration with Google / Microsoft is a future
     # activation step (M47.S02.T002); until then these stay empty and the connectors report NOT_CONFIGURED.
     "google": {"label": "Google OAuth app (Gmail, Google Calendar)", "fields": [
@@ -106,7 +111,8 @@ PROVIDERS: dict[str, dict[str, Any]] = {
 REQUIRED = {"voice": ("provider", "username", "api_key", "phone_number", "callback_secret"), "google": ("client_id", "client_secret"), "microsoft": ("client_id", "client_secret"), "mpesa": ("shortcode", "consumer_key", "consumer_secret", "passkey"), "sms": ("provider", "account", "api_key"),
             "whatsapp": ("phone_number_id", "access_token"), "email": ("host", "from_email"),
             "shopify": ("shop_domain", "access_token"), "woocommerce": ("site_url", "consumer_key", "consumer_secret"),
-            "jumia": ("base_url", "user_id", "api_key"), "stripe": ("webhook_secret",)}
+            "jumia": ("base_url", "user_id", "api_key"), "stripe": ("webhook_secret",),
+            "brand_vault": ("base_url", "api_key")}
 
 
 def _cipher() -> Fernet:
@@ -199,6 +205,8 @@ async def save(db, provider: str, values: dict, user_id) -> None:
         merged[field] = value
     if provider == "mpesa" and merged.get("environment") not in (None, "", "sandbox", "production"):
         raise HTTPException(422, "environment must be sandbox or production")
+    if provider == "brand_vault" and merged.get("base_url") and not str(merged["base_url"]).startswith(("http://", "https://")):
+        raise HTTPException(422, "base_url must start with http:// or https://")
     if provider == "sms" and merged.get("provider") not in (None, "", "twilio", "africastalking"):
         raise HTTPException(422, "SMS provider must be africastalking or twilio")
     key = KEY_PREFIX + provider
