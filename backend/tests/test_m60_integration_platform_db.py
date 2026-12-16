@@ -1,0 +1,468 @@
+"""M60 integration platform on a disposable PostgreSQL (M60_DB=1): log masking (request, response, error), retention."""
+import os
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+pytestmark = pytest.mark.skipif(os.environ.get("M60_DB") != "1", reason="requires the disposable PostgreSQL")
+
+
+@pytest.fixture(autouse=True)
+async def _dispose_engine():
+    yield
+    if os.environ.get("M60_DB") == "1":
+        from app.db.session import engine
+        await engine.dispose()
+
+
+async def test_log_call_masks_request_response_and_error_and_purge_keeps_recent():
+    from sqlalchemy import select, update
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import IntegrationLog, IntegrationLogStatus, IntegrationProvider
+    from app.services import integration_service as svc
+
+    async with AsyncSessionLocal() as db:
+        log = await svc.log_call(
+            db, provider=IntegrationProvider.GENERIC, integration_type="SYNC", reference="m60-mask",
+            request_payload={"lines": [{"sku": "POVU-ALC-1L", "auth": {"access_token": "tok-req"}}]},
+            response_payload={"data": {"client_secret": "sec-resp", "items": [{"password": "pw-resp"}]}},
+            status=IntegrationLogStatus.FAILED,
+            error_message="401 for https://u:pw-err@x.example with Authorization: Bearer bear-err")
+        old = await svc.log_call(db, provider=IntegrationProvider.GENERIC, integration_type="SYNC", reference="m60-old")
+        await db.commit()
+        for leak in ("tok-req", "sec-resp", "pw-resp", "pw-err", "bear-err"):
+            assert leak not in (log.request_payload or "") + (log.response_payload or "") + (log.error_message or "")
+        assert "POVU-ALC-1L" in log.request_payload
+        await db.execute(update(IntegrationLog).where(IntegrationLog.id == old.id).values(
+            created_at=datetime.now(timezone.utc) - timedelta(days=181)))
+        await db.commit()
+        deleted = await svc.purge_old_logs(db)            # default 180 days
+        await db.commit()
+        assert deleted >= 1
+        left = {r.reference for r in (await db.execute(select(IntegrationLog))).scalars()}
+        assert "m60-old" not in left and "m60-mask" in left
+        assert await svc.purge_old_logs(db, days=365) == 0
+        with pytest.raises(ValueError):
+            await svc.purge_old_logs(db, days=0)
+
+
+async def test_daily_retention_step_registered():
+    from app.services import hub_tick
+    assert "integration_log_retention" in hub_tick.DAILY
+
+
+async def test_connector_run_lock_is_per_company_and_provider():
+    """INT-153 / INT-039: same connector, two companies, concurrent: neither blocks the other; same company blocks."""
+    import uuid
+    from sqlalchemy import text
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services.integration_console_service import acquire_run_lock
+
+    ids = [uuid.uuid4(), uuid.uuid4()]
+    async with AsyncSessionLocal() as db:
+        for i, cid in enumerate(ids):
+            await db.execute(text(
+                "INSERT INTO companies (id, name, short_code, country, base_currency, is_active, is_default, created_at, updated_at) "
+                "VALUES (:i, :n, :c, 'Kenya', 'KES', TRUE, FALSE, now(), now())"),
+                {"i": cid, "n": f"M60 lock co {i}", "c": f"L{uuid.uuid4().hex[:6]}"})
+        await db.commit()
+    try:
+        sessions = [AsyncSessionLocal() for _ in range(3)]
+        a, b, a2 = sessions
+        try:
+            with company_context(ids[0]):
+                assert await acquire_run_lock(a, "EMAIL_SYNC") is True
+            with company_context(ids[1]):
+                assert await acquire_run_lock(b, "EMAIL_SYNC") is True            # other company: not blocked
+            with company_context(ids[0]):
+                assert await acquire_run_lock(a2, "EMAIL_SYNC") is False          # same company + connector: blocked
+                assert await acquire_run_lock(a2, "ECOMMERCE_SYNC") is True       # other connector: not blocked
+        finally:
+            for s in sessions:
+                await s.rollback()
+                await s.close()
+    finally:
+        async with AsyncSessionLocal() as db:
+            await db.execute(text("DELETE FROM companies WHERE id = ANY(:ids)"), {"ids": ids})
+            await db.commit()
+
+
+async def test_marketplace_catalog_is_derived_from_registry_and_heals_stale_rows():
+    from sqlalchemy import select, update
+    from app.api.v1.endpoints.integrations import _ensure_seed
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import ConnectorRegistry, ConnectorStatus
+    from app.core.integration_capabilities import marketplace_capabilities
+
+    async with AsyncSessionLocal() as db:
+        await _ensure_seed(db)
+        # the old hand-written seed said QuickBooks = beta and PesaPal = coming_soon; simulate it
+        await db.execute(update(ConnectorRegistry).where(ConnectorRegistry.connector_code == "quickbooks").values(status=ConnectorStatus.BETA))
+        await db.execute(update(ConnectorRegistry).where(ConnectorRegistry.connector_code == "pesapal").values(status=ConnectorStatus.COMING_SOON))
+        await db.commit()
+        await _ensure_seed(db)
+        rows = {r.connector_code: r for r in (await db.execute(select(ConnectorRegistry))).scalars()}
+        assert rows["quickbooks"].status == ConnectorStatus.COMING_SOON and rows["woocommerce"].status == ConnectorStatus.BETA
+        assert rows["pesapal"].status == ConnectorStatus.BETA
+        assert {c.connector_code for c in marketplace_capabilities()} <= set(rows)
+
+
+async def test_connector_config_secrets_go_to_the_encrypted_store_not_config_json():
+    import json
+    from sqlalchemy import select
+    from app.api.v1.endpoints.integrations import _ensure_seed
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import PluginInstallation
+    from app.models.utilities import SystemConfig
+    from app.services import integration_service as svc, provider_credentials as pc
+
+    async with AsyncSessionLocal() as db:
+        await _ensure_seed(db)
+        row = await svc.install_plugin(db, connector_code="mpesa_daraja", tenant_key="m60-cred", environment="sandbox", config={
+            "consumer_key": "ck-SECRET-1", "consumer_secret": "cs-SECRET-2", "passkey": "pk-SECRET-3", "shortcode": "174379",
+            "label": "POVU Nairobi"})
+        await db.commit()
+        cfg = json.loads(row.config_json)
+        assert "SECRET" not in row.config_json and cfg["label"] == "POVU Nairobi"
+        assert cfg["credentials"] == {"store": "provider_credentials", "provider": "mpesa"}
+        stored = (await db.execute(select(SystemConfig).where(SystemConfig.key == pc.KEY_PREFIX + "mpesa"))).scalar_one()
+        assert "SECRET" not in stored.value                       # encrypted at rest
+        assert (await pc._load(db))["mpesa"]["consumer_secret"] == "cs-SECRET-2"
+        assert await svc.credentials_state(db, "mpesa_daraja", row.config_json) == "SET"
+        # a later config update with the "***" placeholder keeps the stored secret
+        row = await svc.update_plugin_config(db, connector_code="mpesa_daraja", tenant_key="m60-cred",
+                                             config={"consumer_secret": "***", "label": "POVU Mombasa"})
+        await db.commit()
+        assert (await pc._load(db))["mpesa"]["consumer_secret"] == "cs-SECRET-2"
+        assert json.loads(row.config_json)["label"] == "POVU Mombasa"
+        assert await svc.credentials_state(db, "webhooks") == "NOT_REQUIRED"
+        states = await svc.credential_states(db)
+        assert states["mpesa_daraja"] == "SET" and states["webhooks"] == "NOT_REQUIRED" and states["meta_ads"] == "NOT_SET"
+        # cleanup so other tests see no stored M-Pesa keys
+        await db.delete(stored)
+        for inst in (await db.execute(select(PluginInstallation).where(PluginInstallation.tenant_key == "m60-cred"))).scalars():
+            await db.delete(inst)
+        await db.commit()
+        await pc.apply(db)
+
+
+async def test_pesapal_probe_and_marketplace_test_endpoint_are_not_blanket_ok():
+    import httpx
+    from types import SimpleNamespace
+    from sqlalchemy import select
+    from app.api.v1.endpoints.integrations import _ensure_seed, test_connector
+    from app.core.provider_http import set_test_transport
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import PluginInstallation
+    from app.services import card_payment_service as cps, connector_test_service as cts, integration_service as svc
+
+    user = SimpleNamespace(id=None)
+    async with AsyncSessionLocal() as db:
+        await _ensure_seed(db)
+        assert (await cts.test_connection(db, "PESAPAL"))["state"] == cts.NOT_CONFIGURED
+        await cps.save_config(db, SimpleNamespace(id=None, username="t", email="t@povu.example"), "SANDBOX",
+                              "ck-m60", "cs-m60", base_url="http://pesapal.test/pesapalv3")
+        await db.commit()
+        try:
+            set_test_transport(httpx.MockTransport(lambda r: httpx.Response(200, json={
+                "token": "t-1", "expiryDate": "2099-01-01T00:00:00Z", "status": "200"})))
+            assert (await cts.test_connection(db, "PESAPAL"))["state"] == cts.OK
+            set_test_transport(httpx.MockTransport(lambda r: httpx.Response(200, json={
+                "error": {"code": "invalid_consumer_key_or_secret_provided"}, "status": "500"})))
+            assert (await cts.test_connection(db, "PESAPAL"))["state"] == cts.AUTH_FAILED
+            # the marketplace endpoint reports the probe result, not a blanket OK
+            await svc.install_plugin(db, connector_code="pesapal", tenant_key="m60-t", environment="sandbox")
+            await db.commit()
+            out = await test_connector("pesapal", tenant_key="m60-t", db=db, current_user=user)
+            assert out["result"] == cts.AUTH_FAILED and out["probe"] == "adapter"
+            none = await test_connector("pesapal", tenant_key="m60-nobody", db=db, current_user=user)
+            assert none["result"] == cts.NOT_CONFIGURED
+        finally:
+            set_test_transport(None)
+            for inst in (await db.execute(select(PluginInstallation).where(PluginInstallation.tenant_key == "m60-t"))).scalars():
+                await db.delete(inst)
+            await db.commit()
+
+
+async def test_console_covers_every_registry_connector_with_test_and_manual_sync(monkeypatch):
+    import httpx
+    from types import SimpleNamespace
+    from sqlalchemy import select
+    from app.core.config import settings
+    from app.core.integration_capabilities import IntegrationCapabilityStatus as St, CAPABILITIES
+    from app.core.provider_http import set_test_transport
+    from app.db.session import AsyncSessionLocal
+    from app.models.crm import AdAccount
+    from app.services import ads_service, integration_console_service as console
+
+    sync_caps = {c.provider for c in CAPABILITIES if c.sync_op}
+    assert set(console.SYNC_OPS) == sync_caps                       # a sync operation exists exactly where the registry says
+    async with AsyncSessionLocal() as db:
+        ov = await console.overview(db)
+        rows = {r["provider"]: r for r in ov["connectors"]}
+        assert set(rows) == {c.provider for c in CAPABILITIES if c.status != St.PLANNED}   # nothing hidden, nothing invented
+        assert rows["GMAIL_SYNC"]["health"] == "DISABLED" and rows["META_ADS"]["credentials"] == "NOT_SET"
+        assert rows["META_ADS"]["can_test"] and rows["AFRICAS_TALKING_SMS"]["credentials"] == "NOT_SET"
+        assert all({"health", "last_success_at", "last_error", "credentials", "can_test", "last_test"} <= set(r) for r in rows.values())
+
+        # connection test: not configured -> NOT_CONFIGURED and nothing logged; configured -> recorded
+        r = await console.run_connection_test(db, "META_ADS")
+        assert r["state"] == "NOT_CONFIGURED"
+        monkeypatch.setattr(settings, "META_ADS_ACCESS_TOKEN", "EAAB-secret-1")
+        monkeypatch.setattr(settings, "META_ADS_API_URL", "http://graph.test")
+        set_test_transport(httpx.MockTransport(lambda req: httpx.Response(400, json={"error": {"code": 190, "message": "bad token"}})))
+        try:
+            r = await console.run_connection_test(db, "META_ADS")
+            assert r["state"] == "AUTH_FAILED" and "EAAB-secret-1" not in str(r)
+        finally:
+            set_test_transport(None)
+        row = next(x for x in (await console.overview(db))["connectors"] if x["provider"] == "META_ADS")
+        assert row["last_test"]["state"] == "AUTH_FAILED"
+        with pytest.raises(console.SyncRefused):
+            await console.run_connection_test(db, "QUICKBOOKS")        # planned: not a connector yet
+
+        # manual sync of an ads connector goes to the ads service for each registered account
+        acct = AdAccount(provider="meta", external_id="act_m60", name="POVU Meta", currency="KES")
+        db.add(acct)
+        await db.commit()
+        calls = []
+
+        async def fake_sync(db_, a, since, until):
+            calls.append(a.external_id)
+            a.last_sync_at = __import__("datetime").datetime.now(__import__("datetime").timezone.utc)
+            return {"rows": 3}
+        monkeypatch.setattr(ads_service, "sync", fake_sync)
+        out = await console.run_sync(db, "META_ADS", SimpleNamespace(id=None, is_superuser=True))
+        assert out["status"] == "SUCCESS" and out["result"] == {"accounts": 1, "rows": 3} and calls == ["act_m60"]
+        with pytest.raises(console.SyncRefused) as e:
+            await console.run_sync(db, "WEBHOOKS", SimpleNamespace(id=None))
+        assert e.value.status == 409                                  # no sync operation: refused, never faked
+        await db.delete(acct)
+        await db.commit()
+
+
+async def test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins(monkeypatch):
+    import uuid
+    from datetime import datetime, timedelta, timezone
+    from types import SimpleNamespace
+    from sqlalchemy import text, select
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import integration_console_service as console, integration_resilience as res
+
+    t0 = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+    other = uuid.uuid4()
+    async with AsyncSessionLocal() as db:
+        await db.execute(text("INSERT INTO companies (id, name, short_code, country, base_currency, is_active, is_default, created_at, updated_at) "
+                              "VALUES (:i, 'M60 breaker co', :c, 'Kenya', 'KES', TRUE, FALSE, now(), now())"),
+                         {"i": other, "c": "B" + uuid.uuid4().hex[:6]})
+        await db.commit()
+    try:
+        async with AsyncSessionLocal() as db:
+            assert (await res.before_call(db, "META_ADS", t0))[0] is True
+            opened = [await res.record_failure(db, "META_ADS", "HTTP 503 token=abc123", t0) for _ in range(res.FAILURE_THRESHOLD)]
+            assert opened == [False] * (res.FAILURE_THRESHOLD - 1) + [True]        # opens exactly once, at the threshold
+            await db.commit()
+            ok, retry_at = await res.before_call(db, "META_ADS", t0 + timedelta(seconds=30))
+            assert ok is False and retry_at == t0 + timedelta(seconds=60)
+            circ = (await res.circuit_view(db))["META_ADS"]
+            assert circ["state"] == "OPEN" and "abc123" not in circ["last_error"]
+            await db.commit()
+            # another company's breaker for the same connector is untouched
+            with company_context(other):
+                async with AsyncSessionLocal() as db2:
+                    assert (await res.before_call(db2, "META_ADS", t0))[0] is True
+                    assert (await res.circuit_view(db2))["META_ADS"]["state"] == "CLOSED"
+                    await db2.commit()
+            # cooldown over: one probe goes through; its failure re-opens with a doubled cooldown and does not alert again
+            assert (await res.before_call(db, "META_ADS", t0 + timedelta(seconds=61)))[0] is True
+            assert await res.record_failure(db, "META_ADS", "again", t0 + timedelta(seconds=62)) is False
+            assert (await res.before_call(db, "META_ADS", t0 + timedelta(seconds=63)))[0] is False
+            assert (await res.circuit_view(db))["META_ADS"]["next_attempt_at"] == t0 + timedelta(seconds=62 + 120)
+            # a probe that succeeds closes it
+            assert (await res.before_call(db, "META_ADS", t0 + timedelta(seconds=300)))[0] is True
+            await res.record_success(db, "META_ADS", t0 + timedelta(seconds=301))
+            assert (await res.circuit_view(db))["META_ADS"]["state"] == "CLOSED"
+            await db.commit()
+
+            # a console run that fails as the 5th failure opens the breaker and alerts integrations.edit holders once
+            told = []
+
+            async def fake_tell(db_, permission, title, message, **kw):
+                told.append((permission, title, message))
+                return 1
+            from app.services import notifications_service
+            monkeypatch.setattr(notifications_service, "notify_permission_holders", fake_tell)
+
+            async def failing(db_, user):
+                return False, {}, "HTTP 503 api_key=zzz-secret"
+            monkeypatch.setitem(console.SYNC_OPS, "CBK_FOREX", failing)
+            for _ in range(res.FAILURE_THRESHOLD - 1):
+                await res.record_failure(db, "CBK_FOREX", "down")
+            await db.commit()
+            out = await console.run_sync(db, "CBK_FOREX", SimpleNamespace(id=None))
+            assert out["status"] == "FAILED"
+            assert len(told) == 1 and told[0][0] == "integrations.edit" and "zzz-secret" not in told[0][2]
+            row = next(r for r in (await console.overview(db))["connectors"] if r["provider"] == "CBK_FOREX")
+            assert row["circuit"] == "OPEN" and row["circuit_retry_at"] is not None
+            with pytest.raises(console.SyncRefused) as e:                 # next manual sync: refused while open
+                await console.run_sync(db, "CBK_FOREX", SimpleNamespace(id=None))
+            assert e.value.status in (429, 503) and e.value.retry_at is not None
+            await db.rollback()
+    finally:
+        async with AsyncSessionLocal() as db:
+            await db.execute(text("DELETE FROM integration_circuit_state"))
+            await db.execute(text("DELETE FROM integration_logs WHERE reference LIKE 'console:%'"))
+            await db.execute(text("DELETE FROM companies WHERE id = :i"), {"i": other})
+            await db.commit()
+
+
+async def test_sla_check_alerts_once_per_day_for_connected_connector_past_target(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import text, update
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import IntegrationLog
+    from app.services import integration_resilience as res, notifications_service
+
+    told = []
+
+    async def fake_tell(db_, permission, title, message, **kw):
+        told.append((permission, title))
+        return 1
+    monkeypatch.setattr(notifications_service, "notify_permission_holders", fake_tell)
+    now = datetime.now(timezone.utc)
+    async with AsyncSessionLocal() as db:
+        from app.services.integration_service import log_call
+        from app.models.integrations import IntegrationLogStatus, IntegrationProvider
+        old = await log_call(db, provider=IntegrationProvider.GENERIC, integration_type="SYNC", reference="console:PESAPAL",
+                             status=IntegrationLogStatus.SUCCESS)
+        await db.flush()
+        await db.execute(update(IntegrationLog).where(IntegrationLog.id == old.id).values(created_at=now - timedelta(minutes=500)))
+        await db.commit()
+        assert await res.check_sla(db, now) == ["PESAPAL"]               # target 60 min, last success 500 min ago
+        assert told == [("integrations.edit", "Pesapal card payments: SLA missed")] or told[0][0] == "integrations.edit"
+        assert await res.check_sla(db, now + timedelta(hours=1)) == []   # already alerted today
+        assert await res.check_sla(db, now + timedelta(hours=25)) == ["PESAPAL"]
+        await db.execute(text("DELETE FROM integration_circuit_state"))
+        await db.execute(text("DELETE FROM integration_logs WHERE reference = 'console:PESAPAL'"))
+        await db.commit()
+
+
+async def test_usage_metering_cost_ledger_and_volume_reconciliation():
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import text
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import IntegrationLogStatus, IntegrationProvider
+    from app.services import integration_service as svc, integration_usage_service as usage
+
+    now = datetime.now(timezone.utc)
+    async with AsyncSessionLocal() as db:
+        await svc.log_call(db, provider=IntegrationProvider.MPESA, integration_type="PAYMENT", request_payload={"a": 1},
+                           response_payload={"ok": True}, status=IntegrationLogStatus.SUCCESS)
+        await svc.log_call(db, provider=IntegrationProvider.MPESA, integration_type="PAYMENT", status=IntegrationLogStatus.FAILED,
+                           error_message="boom")
+        await usage.record_usage(db, "EMAIL_SYNC", calls=1, rows=40, bytes_=2048)
+        await db.commit()
+        rep = {r["connector"]: r for r in await usage.usage_report(db, 7)}
+        assert rep["MPESA"]["calls"] == 2 and rep["MPESA"]["errors"] == 1 and rep["MPESA"]["bytes"] > 0
+        assert rep["EMAIL_SYNC"]["rows"] == 40 and rep["EMAIL_SYNC"]["bytes"] == 2048
+
+        await usage.record_cost(db, "AFRICAS_TALKING_SMS", "sms", "0.8000", "KES", "msg-1")
+        await usage.record_cost(db, "AFRICAS_TALKING_SMS", "sms", "1.2000", "KES", "msg-2")
+        await usage.record_cost(db, "TWILIO_SMS", "sms", "0.05", "USD", "msg-3")
+        with pytest.raises(ValueError):
+            await usage.record_cost(db, "X", "api", "-1")
+        await db.commit()
+        rpt = await usage.cost_report(db, 30)
+        sms = {(r["connector"], r["currency"]): r["amount"] for r in rpt["by_source"] if r["source"] == "sms"}
+        assert sms == {("AFRICAS_TALKING_SMS", "KES"): "2.0000", ("TWILIO_SMS", "USD"): "0.0500"}
+        assert rpt["totals"]["KES"] == "2.0000" and rpt["totals"]["USD"] == "0.0500"          # currencies are never mixed
+
+        r1 = await usage.reconcile(db, "META_ADS", 10, 10, now - timedelta(days=1), now)
+        r2 = await usage.reconcile(db, "WEBHOOKS", 10, 7, now - timedelta(days=1), now, {"dead_letter": 3})
+        r3 = await usage.reconcile(db, "WEBHOOKS", 5, 6, now - timedelta(days=1), now)
+        assert (r1.status, r2.status, r2.difference, r3.status) == ("MATCHED", "MISMATCH", 3, "MISMATCH")
+        defaults = await usage.collect_defaults(db, 1)
+        assert {d.connector for d in defaults} == {"WEBHOOKS", "ECOMMERCE_SYNC"}
+        await db.commit()
+        rep2 = await usage.reconciliation_report(db, 7)
+        assert any(r["connector"] == "WEBHOOKS" and r["detail"] == {"dead_letter": 3} for r in rep2)
+        for t in ("integration_usage", "integration_cost_ledger", "integration_reconciliation"):
+            await db.execute(text(f"DELETE FROM {t}"))
+        await db.execute(text("DELETE FROM integration_logs WHERE provider = 'MPESA'"))
+        await db.commit()
+
+
+async def test_config_versioning_upgrade_rollback_compatibility_and_dependency_guard(monkeypatch):
+    import json
+    from types import SimpleNamespace
+    from fastapi import HTTPException
+    from sqlalchemy import select, text, update
+    from app.api.v1.endpoints.integrations import _ensure_seed
+    from app.core import integration_capabilities as caps
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import ConnectorRegistry, PluginLifecycleAction as A
+    from app.services import integration_service as svc
+
+    async with AsyncSessionLocal() as db:
+        await _ensure_seed(db)
+        row = await svc.install_plugin(db, connector_code="woocommerce", tenant_key="m60-v", environment="sandbox",
+                                       config={"note": "v1"})
+        await svc.update_plugin_config(db, connector_code="woocommerce", tenant_key="m60-v", config={"note": "v2"})
+        await db.commit()
+        versions = await svc.list_config_versions(db, "woocommerce", "m60-v")
+        assert [v.version_no for v in versions] == [2, 1] and json.loads(versions[1].config_json)["note"] == "v1"
+
+        # connector upgrade: a new connector version is installed and recorded as version 3
+        await db.execute(update(ConnectorRegistry).where(ConnectorRegistry.connector_code == "woocommerce").values(current_version="1.1.0"))
+        await db.commit()
+        up = await svc.transition_plugin(db, connector_code="woocommerce", action=A.UPDATE, tenant_key="m60-v")
+        await db.commit()
+        assert up.installed_version == "1.1.0" and (await svc.list_config_versions(db, "woocommerce", "m60-v"))[0].version_no == 3
+
+        # rollback to version 1: config and connector version are restored, history keeps growing
+        rb = await svc.rollback_plugin_config(db, connector_code="woocommerce", version_no=1, tenant_key="m60-v")
+        await db.commit()
+        assert json.loads(rb.config_json)["note"] == "v1" and rb.installed_version == "1.0.0"
+        newest = (await svc.list_config_versions(db, "woocommerce", "m60-v"))[0]
+        assert newest.version_no == 4 and newest.reason == "rollback to version 1"
+        with pytest.raises(HTTPException) as e:
+            await svc.rollback_plugin_config(db, connector_code="woocommerce", version_no=99, tenant_key="m60-v")
+        assert e.value.status_code == 404
+
+        # compatibility: a connector that needs a newer ERP is refused on install and on upgrade
+        from dataclasses import replace
+        woo = caps.get_integration_capability("WOOCOMMERCE")
+        monkeypatch.setitem(caps._CAPABILITY_BY_PROVIDER, "WOOCOMMERCE", replace(woo, min_erp_version="9.0.0"))
+        monkeypatch.setattr(caps, "CAPABILITIES", tuple(replace(woo, min_erp_version="9.0.0") if c.provider == "WOOCOMMERCE" else c for c in caps.CAPABILITIES))
+        with pytest.raises(HTTPException) as e:
+            await svc.transition_plugin(db, connector_code="woocommerce", action=A.UPDATE, tenant_key="m60-v")
+        assert e.value.status_code == 400 and "9.0.0" in str(e.value.detail)
+        await db.rollback()
+        monkeypatch.undo()
+        assert svc.parse_version("1.10.0") > svc.parse_version("1.9.9") and svc.parse_version("0.1.0") < svc.parse_version("1.0")
+
+        # dependency map + guard: audience sync needs the ad platforms; a needed connector cannot be removed
+        dm = await svc.dependency_map(db, "m60-v")
+        nodes = {n["connector_code"]: n for n in dm["nodes"]}
+        assert "meta_ads" in nodes["audience_sync"]["depends_on"] and "audience_sync" in nodes["meta_ads"]["required_by"]
+        assert {"from": "audience_sync", "to": "meta_ads"} in dm["edges"]
+        await svc.install_plugin(db, connector_code="meta_ads", tenant_key="m60-v", environment="sandbox")
+        for dep in ("google_ads", "linkedin_ads", "tiktok_ads"):
+            await svc.install_plugin(db, connector_code=dep, tenant_key="m60-v", environment="sandbox")
+        await svc.install_plugin(db, connector_code="audience_sync", tenant_key="m60-v", environment="sandbox")
+        await db.commit()
+        with pytest.raises(HTTPException) as e:
+            await svc.transition_plugin(db, connector_code="meta_ads", action=A.DISABLE, tenant_key="m60-v")
+        assert e.value.status_code == 400 and "audience_sync" in str(e.value.detail)
+        await db.rollback()
+        await svc.transition_plugin(db, connector_code="audience_sync", action=A.UNINSTALL, tenant_key="m60-v")
+        await svc.transition_plugin(db, connector_code="meta_ads", action=A.DISABLE, tenant_key="m60-v")     # now allowed
+        await db.commit()
+        for t in ("integration_config_versions", "integration_plugin_installations", "integration_plugin_lifecycle_events"):
+            try:
+                await db.execute(text(f"DELETE FROM {t} WHERE tenant_key = 'm60-v'"))
+            except Exception:
+                await db.rollback()
+        await db.commit()

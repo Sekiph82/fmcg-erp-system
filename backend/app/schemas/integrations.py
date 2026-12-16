@@ -188,33 +188,6 @@ class PrintResponse(BaseModel):
     message: str
 
 
-# ── CRM ───────────────────────────────────────────────────────────────────────
-
-class CrmSyncRequest(BaseModel):
-    direction: str = "PUSH"      # PUSH | PULL | BIDIRECTIONAL
-    customer_ids: Optional[List[str]] = None   # None = sync all
-
-
-class CrmSyncResult(BaseModel):
-    total: int
-    synced: int
-    failed: int
-    errors: List[str]
-
-
-class CrmMappingRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: str
-    customer_id: str
-    crm_provider: str
-    external_crm_id: str
-    sync_status: SyncStatus
-    sync_direction: str
-    last_sync_at: Optional[datetime]
-    created_at: datetime
-
-
 # ── E-commerce ────────────────────────────────────────────────────────────────
 
 class EcommerceImportRequest(BaseModel):
@@ -313,6 +286,7 @@ class MarketplaceConnectorRead(BaseModel):
     installation_status: Optional[PluginInstallStatus] = None
     installed_version: Optional[str] = None
     tenant_key: Optional[str] = None
+    credentials_state: Optional[str] = None   # SET | NOT_SET | NOT_REQUIRED: entered in the central encrypted store?
 
 
 class PluginInstallRequest(BaseModel):
@@ -347,6 +321,7 @@ class PluginInstallationRead(BaseModel):
     notes: Optional[str]
     created_at: datetime
     updated_at: datetime
+    credentials_state: Optional[str] = None   # SET | NOT_SET | NEEDS_REENTRY | NOT_REQUIRED (central store; never the values)
 
 
 class PluginLifecycleEventRead(BaseModel):

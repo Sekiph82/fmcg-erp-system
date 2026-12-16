@@ -4,7 +4,6 @@ import { apiClient } from "./api";
 
 export type IntegrationProvider =
   | "MPESA"
-  | "CRM"
   | "SHOPIFY"
   | "WOOCOMMERCE"
   | "BARCODE"
@@ -166,31 +165,6 @@ export interface BarcodeScanResult {
   details: Record<string, unknown>;
 }
 
-// ── CRM ───────────────────────────────────────────────────────────────────────
-
-export interface CrmSyncRequest {
-  direction?: "PUSH" | "PULL";
-  customer_ids?: string[];
-  crm_provider?: string;
-}
-
-export interface CrmSyncResult {
-  total: number;
-  synced: number;
-  errors: string[];
-}
-
-export interface CrmCustomerMapping {
-  id: string;
-  customer_id: string;
-  crm_provider: string;
-  external_crm_id: string;
-  sync_status: SyncStatus;
-  sync_direction: string;
-  last_sync_at?: string;
-  created_at: string;
-}
-
 // ── E-commerce ────────────────────────────────────────────────────────────────
 
 export interface EcommerceImportRequest {
@@ -272,6 +246,16 @@ export interface MarketplaceConnector {
   installation_status?: PluginInstallStatus | null;
   installed_version?: string | null;
   tenant_key?: string | null;
+  credentials_state?: string | null;
+}
+
+export interface DependencyNode {
+  connector_code: string; label: string; status: string; depends_on: string[]; required_by: string[];
+  min_erp_version: string; installed: boolean; installed_status: string | null;
+}
+export interface DependencyMap { nodes: DependencyNode[]; edges: { from: string; to: string }[] }
+export interface ConfigVersion {
+  version_no: number; environment: string; installed_version: string; reason: string | null; config_json: string | null; created_at: string;
 }
 
 export interface MarketplaceCategory {
@@ -303,6 +287,7 @@ export interface PluginInstallation {
   notes?: string | null;
   created_at: string;
   updated_at: string;
+  credentials_state?: string | null;
 }
 
 export interface PluginLifecycleEvent {
@@ -317,23 +302,6 @@ export interface PluginLifecycleEvent {
   message?: string | null;
   metadata_json?: string | null;
   created_at: string;
-}
-
-// ── Marketing sync types ──────────────────────────────────────────────────────
-
-export interface MarketingSyncStatus {
-  provider: string;
-  status: "PENDING" | "SUCCESS" | "FAILED" | "NOT_CONFIGURED";
-  message: string;
-  records_synced: number;
-  last_sync: string | null;
-}
-
-export interface MarketingProviderSyncRow {
-  provider: string;
-  status: string;
-  last_sync: string | null;
-  error: string | null;
 }
 
 // ── API client ────────────────────────────────────────────────────────────────
@@ -432,22 +400,6 @@ export const integrationsApi = {
     return res.data;
   },
 
-  // CRM
-  syncCrm: async (data: CrmSyncRequest): Promise<CrmSyncResult> => {
-    const res = await apiClient.post<CrmSyncResult>(`${BASE}/crm/sync/customers`, data);
-    return res.data;
-  },
-
-  listCrmMappings: async (): Promise<CrmCustomerMapping[]> => {
-    const res = await apiClient.get<CrmCustomerMapping[]>(`${BASE}/crm/mappings`);
-    return res.data;
-  },
-
-  getCrmStatus: async (): Promise<Record<string, unknown>> => {
-    const res = await apiClient.get<Record<string, unknown>>(`${BASE}/crm/status`);
-    return res.data;
-  },
-
   // E-commerce
   importOrders: async (data: EcommerceImportRequest): Promise<EcommerceImportResult> => {
     const res = await apiClient.post<EcommerceImportResult>(`${BASE}/ecommerce/import-orders`, data);
@@ -485,28 +437,6 @@ export const integrationsApi = {
     return res.data;
   },
 
-  // ── Marketing sync (placeholder hooks) ─────────────────────────────────────
-
-  triggerAdsSync: async (provider: string = "META_ADS") => {
-    const res = await apiClient.post<MarketingSyncStatus>(`${BASE}/marketing/ads-sync`, null, { params: { provider } });
-    return res.data;
-  },
-
-  triggerSocialSync: async (provider: string = "SOCIAL_ANALYTICS") => {
-    const res = await apiClient.post<MarketingSyncStatus>(`${BASE}/marketing/social-sync`, null, { params: { provider } });
-    return res.data;
-  },
-
-  triggerEcommerceSync: async (provider: string = "SHOPIFY") => {
-    const res = await apiClient.post<MarketingSyncStatus>(`${BASE}/marketing/ecommerce-sync`, null, { params: { provider } });
-    return res.data;
-  },
-
-  getMarketingSyncStatus: async (): Promise<MarketingProviderSyncRow[]> => {
-    const res = await apiClient.get<MarketingProviderSyncRow[]>(`${BASE}/marketing/sync-status`);
-    return res.data;
-  },
-
   // Marketplace / plugin lifecycle
   listMarketplace: async (params?: {
     category?: string;
@@ -537,6 +467,22 @@ export const integrationsApi = {
       null,
       { params: { tenant_key: tenantKey } },
     );
+    return res.data;
+  },
+
+  getDependencyMap: async (tenantKey = "default"): Promise<DependencyMap> => {
+    const res = await apiClient.get<DependencyMap>(`${BASE}/marketplace/dependency-map`, { params: { tenant_key: tenantKey } });
+    return res.data;
+  },
+
+  listConfigVersions: async (connectorCode: string, tenantKey = "default"): Promise<ConfigVersion[]> => {
+    const res = await apiClient.get<ConfigVersion[]>(`${BASE}/marketplace/${connectorCode}/config-versions`, { params: { tenant_key: tenantKey } });
+    return res.data;
+  },
+
+  rollbackConfig: async (connectorCode: string, versionNo: number, tenantKey = "default"): Promise<PluginInstallation> => {
+    const res = await apiClient.post<PluginInstallation>(`${BASE}/marketplace/${connectorCode}/config-rollback`, null,
+      { params: { version_no: versionNo, tenant_key: tenantKey } });
     return res.data;
   },
 

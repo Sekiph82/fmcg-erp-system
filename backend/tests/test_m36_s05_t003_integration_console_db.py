@@ -56,11 +56,11 @@ async def test_console_health_sync_refusals_backoff(monkeypatch):
         rows = {r["provider"]: r for r in (await console.overview(db))["connectors"]}
         # nothing connected and nothing run: never reported as working
         assert rows["EMAIL_SYNC"]["health"] == "NOT_CONNECTED" and rows["EMAIL_SYNC"]["credentials"] == "NOT_SET"
-        assert rows["CRM_SYNC"]["health"] == "STUB_ONLY" and rows["MARKETING_SYNC"]["health"] == "STUB_ONLY"
+        assert "CRM_SYNC" not in rows and "MARKETING_SYNC" not in rows and rows["BANK_API"]["health"] == "SIMULATED"
         assert not any(r["health"] == "HEALTHY" for r in rows.values())
         assert all("secret" not in str(r).lower() or r["notes"] for r in rows.values())
 
-        for key, code in (("CRM_SYNC", 501), ("EMAIL_SYNC", 409), ("MPESA_DARAJA", 409), ("NOPE", 404)):
+        for key, code in (("BANK_API", 409), ("EMAIL_SYNC", 409), ("MPESA_DARAJA", 409), ("NOPE", 404)):
             with pytest.raises(console.SyncRefused) as e:
                 await console.run_sync(db, key, user)
             assert e.value.status == code, key

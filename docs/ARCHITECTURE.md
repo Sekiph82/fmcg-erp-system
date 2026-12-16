@@ -95,13 +95,11 @@ Credentials are stored encrypted per provider (`provider_credentials.py`, Integr
 | `WHATSAPP` | WhatsApp | SANDBOX_READY | yes | yes | /dashboard/whatsapp |
 | `ETIMS` | KRA eTIMS (Kenya e-Invoice) | SANDBOX_READY | yes | yes | /dashboard/finance/etims |
 | `IOT` | IoT / Machine Streaming (MQTT) | SANDBOX_READY | no | no | /dashboard/iot |
-| `CRM_SYNC` | External CRM Sync (optional) | STUB_ONLY | no | yes | /dashboard/crm |
 | `ECOMMERCE_SYNC` | E-commerce Sync (Shopify) | SANDBOX_READY | no | no | /dashboard/integrations/sync |
 | `BARCODE_PRINTING` | Barcode / Label Printing (ZPL / TSPL over TCP 9100) | SANDBOX_READY | no | no | /dashboard/gs1/print-queue |
 | `BANK_API` | Bank API / Open Banking | SIMULATED_ONLY | no | yes | /dashboard/bank-api |
 | `BANK_STATEMENT_FILES` | Bank statement files (camt.053 / MT940 / OFX / CSV) | LIVE_READY | no | no | /dashboard/bank-reconciliation/import |
 | `GRAPHQL_API` | GraphQL API (read-only) | LIVE_READY | no | no | /dashboard/developer/graphql |
-| `MARKETING_SYNC` | Marketing Sync | STUB_ONLY | no | yes | /dashboard/integrations/marketing-sync |
 
 ## i18n runtime
 

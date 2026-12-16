@@ -19,6 +19,7 @@ from app.core.deps import get_db, get_current_user, require_permission
 from app.core.config import settings
 from app.core.integration_capabilities import (
     can_execute_in_environment,
+    get_integration_capability,
     effective_capability_status,
     list_integration_capabilities,
     production_block_reason,
@@ -26,7 +27,7 @@ from app.core.integration_capabilities import (
 from app.models.integrations import (
     IntegrationConfig, IntegrationLog, IntegrationMpesaTransaction,
     IntegrationProvider, IntegrationLogStatus, BarcodeLabel,
-    CrmCustomerMapping, EcommerceOrderMapping, MachineEvent,
+    EcommerceOrderMapping, MachineEvent,
     ConnectorRegistry, ConnectorStatus, PluginInstallStatus, PluginLifecycleAction,
     PluginInstallation,
 )
@@ -37,7 +38,6 @@ from app.schemas.integrations import (
     MpesaInitiateRequest, MpesaTransactionRead, MpesaCallbackPayload, MpesaStatusResponse,
     BarcodeGenerateRequest, BarcodeGenerateResponse, BarcodeScanRequest, BarcodeScanResult,
     BarcodeLabelRead, PrintRequest, PrintResponse,
-    CrmSyncRequest, CrmSyncResult, CrmMappingRead,
     EcommerceImportRequest, EcommerceImportResult, EcommerceOrderMappingRead, InventorySyncResult,
     MachineEventCreate, MachineEventRead, MachineStatusRow,
     MarketplaceConnectorRead, PluginInstallRequest, PluginConfigUpdate,
@@ -46,9 +46,10 @@ from app.schemas.integrations import (
 from app.services import integration_service as svc
 from app.services import mpesa_daraja_service as mpesa_svc
 from app.services import barcode_service as barcode_svc
-from app.services import crm_service as crm_svc
 from app.services import ecommerce_service as ecomm_svc
 from app.services import iot_service as iot_svc
+
+from app.core.secret_masking import mask_json_text, mask_text
 
 router = APIRouter()
 
@@ -98,14 +99,14 @@ def _log_read(log: IntegrationLog, include_payloads: bool = False) -> Integratio
         integration_type=log.integration_type,
         endpoint=log.endpoint,
         status=log.status,
-        error_message=log.error_message,
+        error_message=mask_text(log.error_message),
         retry_count=log.retry_count,
         duration_ms=log.duration_ms,
         reference=log.reference,
         idempotency_key=log.idempotency_key,
         created_at=log.created_at,
-        request_payload=log.request_payload if include_payloads else None,
-        response_payload=log.response_payload if include_payloads else None,
+        request_payload=mask_json_text(log.request_payload) if include_payloads else None,
+        response_payload=mask_json_text(log.response_payload) if include_payloads else None,
     )
 
 
@@ -517,58 +518,9 @@ async def print_label(
     )
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# CRM
-# ═══════════════════════════════════════════════════════════════════════════════
-
 def _reject_unconnected(provider: str, detail: str) -> None:
     """Stub-only providers must not report success or write mapping rows."""
     raise HTTPException(status_code=501, detail={"provider": provider, "status": "STUB_ONLY", "detail": detail})
-
-
-@router.post("/crm/sync/customers", response_model=CrmSyncResult,
-             dependencies=[Depends(require_permission("integrations", "edit"))])
-async def sync_crm_customers(
-    body: CrmSyncRequest,
-    db: AsyncSession = Depends(get_db),
-):
-    _reject_unconnected("CRM_SYNC", "No CRM provider connector is implemented; no customers were synchronised.")
-
-
-@router.get("/crm/mappings", response_model=List[CrmMappingRead],
-            dependencies=[Depends(require_permission("integrations", "view"))])
-async def list_crm_mappings(
-    db: AsyncSession = Depends(get_db),
-):
-    mappings = await crm_svc.list_mappings(db)
-    return [
-        CrmMappingRead(
-            id=str(m.id),
-            customer_id=str(m.customer_id),
-            crm_provider=m.crm_provider,
-            external_crm_id=m.external_crm_id,
-            sync_status=m.sync_status,
-            sync_direction=m.sync_direction,
-            last_sync_at=m.last_sync_at,
-            created_at=m.created_at,
-        )
-        for m in mappings
-    ]
-
-
-@router.get("/crm/status",
-            dependencies=[Depends(require_permission("integrations", "view"))])
-async def crm_status(
-    db: AsyncSession = Depends(get_db),
-):
-    cfg = await svc.get_config(db, IntegrationProvider.CRM)
-    stats = await svc.get_provider_stats(db, IntegrationProvider.CRM, hours=24)
-    return {
-        "configured": cfg is not None,
-        "active": cfg.is_active if cfg else False,
-        "environment": cfg.environment if cfg else "—",
-        "stats_24h": stats,
-    }
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -783,217 +735,40 @@ async def machine_status(
     return [MachineStatusRow(**r) for r in rows]
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# MARKETING SYNC HOOKS (placeholders — swap body for real API calls in v2)
-# ═══════════════════════════════════════════════════════════════════════════════
-
-from app.models.integrations import IntegrationStatus
-from pydantic import BaseModel as _BaseModel
-
-
-class MarketingSyncStatus(_BaseModel):
-    provider: str
-    status: str
-    message: str
-    records_synced: int
-    last_sync: Optional[str]
-
-
-@router.post("/marketing/ads-sync",
-             dependencies=[Depends(require_permission("integrations", "edit"))])
-async def sync_ads_performance(
-    provider: str = Query("META_ADS", description="META_ADS | GOOGLE_ADS | TIKTOK_ADS"),
-    db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Placeholder: trigger an ads performance sync from the given ad platform.
-    In v2: call provider API, upsert AdPerformance rows, log to IntegrationLog.
-    """
-    log = IntegrationLog(
-        provider=provider,
-        integration_type="ads_sync",
-        endpoint=f"/integrations/marketing/ads-sync?provider={provider}",
-        status=IntegrationLogStatus.PENDING,
-        reference=f"ads_sync_{provider.lower()}",
-    )
-    db.add(log)
-    await db.commit()
-    return MarketingSyncStatus(
-        provider=provider,
-        status="PENDING",
-        message="Ads sync queued. Connect ad platform credentials in Integration Config to activate.",
-        records_synced=0,
-        last_sync=None,
-    )
-
-
-@router.post("/marketing/social-sync",
-             dependencies=[Depends(require_permission("integrations", "edit"))])
-async def sync_social_analytics(
-    provider: str = Query("SOCIAL_ANALYTICS", description="SOCIAL_ANALYTICS | ECOMMERCE_ANALYTICS"),
-    db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Placeholder: trigger a social media analytics sync.
-    In v2: call social API, upsert SocialMediaActivity rows.
-    """
-    log = IntegrationLog(
-        provider=provider,
-        integration_type="social_sync",
-        endpoint=f"/integrations/marketing/social-sync?provider={provider}",
-        status=IntegrationLogStatus.PENDING,
-        reference=f"social_sync_{provider.lower()}",
-    )
-    db.add(log)
-    await db.commit()
-    return MarketingSyncStatus(
-        provider=provider,
-        status="PENDING",
-        message="Social sync queued. Connect social analytics credentials to activate.",
-        records_synced=0,
-        last_sync=None,
-    )
-
-
-@router.post("/marketing/ecommerce-sync",
-             dependencies=[Depends(require_permission("integrations", "edit"))])
-async def sync_ecommerce_analytics(
-    provider: str = Query("SHOPIFY", description="SHOPIFY | WOOCOMMERCE | ECOMMERCE_ANALYTICS"),
-    db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Placeholder: trigger an e-commerce store performance sync.
-    In v2: fetch orders and performance metrics, upsert StorePerformance rows.
-    """
-    log = IntegrationLog(
-        provider=provider,
-        integration_type="ecommerce_sync",
-        endpoint=f"/integrations/marketing/ecommerce-sync?provider={provider}",
-        status=IntegrationLogStatus.PENDING,
-        reference=f"ecomm_sync_{provider.lower()}",
-    )
-    db.add(log)
-    await db.commit()
-    return MarketingSyncStatus(
-        provider=provider,
-        status="PENDING",
-        message="E-commerce sync queued. Configure store credentials to activate.",
-        records_synced=0,
-        last_sync=None,
-    )
-
-
-@router.get("/marketing/sync-status",
-            dependencies=[Depends(require_permission("integrations", "view"))])
-async def marketing_sync_status(db: AsyncSession = Depends(get_db)):
-    """
-    Returns the last known sync status for all marketing integration providers.
-    """
-    marketing_providers = ["META_ADS", "GOOGLE_ADS", "TIKTOK_ADS", "SOCIAL_ANALYTICS",
-                           "ECOMMERCE_ANALYTICS", "CRM", "SHOPIFY", "WOOCOMMERCE"]
-    results = []
-    for prov in marketing_providers:
-        last_log = (await db.execute(
-            select(IntegrationLog)
-            .where(IntegrationLog.provider == prov)
-            .order_by(IntegrationLog.created_at.desc())
-            .limit(1)
-        )).scalar_one_or_none()
-        results.append({
-            "provider": prov,
-            "status": last_log.status.value if last_log else "NOT_CONFIGURED",
-            "last_sync": str(last_log.created_at) if last_log else None,
-            "error": last_log.error_message if last_log else None,
-        })
-    return results
-
-
 # ── Integration Marketplace ───────────────────────────────────────────────────
 
-# Static connector catalog seeded on first call
-_CONNECTOR_SEED = [
-    # Payment
-    {"code": "mpesa_daraja", "name": "M-Pesa Daraja API", "category": "Payment", "icon": "📱", "auth": "API_KEY", "status": "active", "guide": "Set MPESA_CONSUMER_KEY, MPESA_CONSUMER_SECRET in env. Use sandbox for testing."},
-    {"code": "stripe", "name": "Stripe Payments", "category": "Payment", "icon": "💳", "auth": "API_KEY", "status": "coming_soon"},
-    {"code": "pesapal", "name": "PesaPal", "category": "Payment", "icon": "💰", "auth": "API_KEY", "status": "coming_soon"},
-    # Communication
-    {"code": "twilio_sms", "name": "Twilio SMS", "category": "Communication", "icon": "📨", "auth": "API_KEY", "status": "beta"},
-    {"code": "africas_talking", "name": "Africa's Talking SMS", "category": "Communication", "icon": "📡", "auth": "API_KEY", "status": "beta"},
-    {"code": "whatsapp_cloud", "name": "WhatsApp Cloud API", "category": "Communication", "icon": "💬", "auth": "OAUTH2", "status": "active"},
-    {"code": "sendgrid", "name": "SendGrid Email", "category": "Communication", "icon": "📧", "auth": "API_KEY", "status": "beta"},
-    {"code": "mailgun", "name": "Mailgun", "category": "Communication", "icon": "📮", "auth": "API_KEY", "status": "coming_soon"},
-    # E-Commerce
-    {"code": "shopify", "name": "Shopify", "category": "E-Commerce", "icon": "🛒", "auth": "OAUTH2", "status": "beta"},
-    {"code": "woocommerce", "name": "WooCommerce", "category": "E-Commerce", "icon": "🛍️", "auth": "API_KEY", "status": "beta"},
-    {"code": "jumia_seller", "name": "Jumia Seller API", "category": "E-Commerce", "icon": "🏪", "auth": "API_KEY", "status": "coming_soon"},
-    # Accounting / ERP
-    {"code": "quickbooks", "name": "QuickBooks Online", "category": "Accounting", "icon": "📊", "auth": "OAUTH2", "status": "coming_soon"},
-    {"code": "xero", "name": "Xero", "category": "Accounting", "icon": "📈", "auth": "OAUTH2", "status": "coming_soon"},
-    {"code": "sage", "name": "Sage 300", "category": "Accounting", "icon": "🗂️", "auth": "API_KEY", "status": "coming_soon"},
-    # Logistics
-    {"code": "google_maps", "name": "Google Maps Platform", "category": "Logistics", "icon": "🗺️", "auth": "API_KEY", "status": "beta"},
-    {"code": "dhl_express", "name": "DHL Express API", "category": "Logistics", "icon": "📦", "auth": "API_KEY", "status": "coming_soon"},
-    {"code": "sendy", "name": "Sendy Logistics (Kenya)", "category": "Logistics", "icon": "🚚", "auth": "API_KEY", "status": "coming_soon"},
-    # IoT
-    {"code": "mqtt_broker", "name": "MQTT Broker (Factory IoT)", "category": "IoT", "icon": "🏭", "auth": "BASIC", "status": "beta"},
-    {"code": "opc_ua", "name": "OPC-UA (PLC/SCADA)", "category": "IoT", "icon": "⚙️", "auth": "BASIC", "status": "coming_soon"},
-    # Analytics
-    {"code": "google_analytics", "name": "Google Analytics 4", "category": "Analytics", "icon": "📉", "auth": "OAUTH2", "status": "coming_soon"},
-    {"code": "meta_ads", "name": "Meta Ads Manager", "category": "Analytics", "icon": "📲", "auth": "OAUTH2", "status": "beta"},
-    # KRA / Regulatory
-    {"code": "kra_etims", "name": "KRA eTIMS (e-Invoicing)", "category": "Regulatory", "icon": "🏛️", "auth": "API_KEY", "status": "beta", "guide": "Kenya Revenue Authority eTIMS API for invoice signing. Required for VAT-registered businesses."},
-    {"code": "kebs", "name": "KEBS Standards API", "category": "Regulatory", "icon": "✅", "auth": "API_KEY", "status": "coming_soon"},
-    # Banking
-    {"code": "cbk_forex", "name": "CBK Forex Rates", "category": "Banking", "icon": "💱", "auth": "API_KEY", "status": "coming_soon"},
-    {"code": "equity_bank", "name": "Equity Bank API", "category": "Banking", "icon": "🏦", "auth": "API_KEY", "status": "coming_soon"},
-]
-
-
 async def _ensure_seed(db: AsyncSession):
-    """Seed the connector registry once, without failing concurrent first requests."""
-    count_r = await db.execute(select(ConnectorRegistry))
-    existing = {r.connector_code for r in count_r.scalars().all()}
-    if existing:
-        return
+    """Make the marketplace catalog mirror the capability registry (single source of truth, M60 INT-041): missing connectors
+    are inserted and name/category/status/auth/guide of existing rows follow the registry on every call."""
+    from app.core.integration_capabilities import marketplace_capabilities, marketplace_status
     from datetime import datetime, timezone
-    from sqlalchemy.dialects.postgresql import insert as postgres_insert
-    from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
-    seed_rows = [
-        {
-            "connector_code": c["code"],
-            "name": c["name"],
-            "category": c["category"],
-            "icon_emoji": c.get("icon"),
-            "auth_type": c.get("auth"),
-            "status": ConnectorStatus(c.get("status", "coming_soon")),
-            "config_guide": c.get("guide"),
-            "current_version": c.get("version", "1.0.0"),
-            "module_key": c.get("module_key", c["code"]),
-            "dependency_codes": json.dumps(c.get("dependencies", [])),
-            "required_permissions": json.dumps(c.get("permissions", ["integrations.view"])),
-            "supports_tenant_config": c.get("supports_tenant_config", True),
-            "is_core": c.get("is_core", False),
-            "created_at": datetime.now(timezone.utc).replace(tzinfo=None),
+    rows = {r.connector_code: r for r in (await db.execute(select(ConnectorRegistry))).scalars().all()}
+    changed = False
+    for cap in marketplace_capabilities():
+        want = {
+            "name": cap.label[:200], "category": cap.category, "icon_emoji": cap.icon, "auth_type": cap.auth_type,
+            "status": ConnectorStatus(marketplace_status(cap)), "config_guide": cap.guide or cap.notes,
+            "current_version": cap.version, "module_key": cap.connector_code,
         }
-        for c in _CONNECTOR_SEED
-    ]
-    dialect = db.get_bind().dialect.name
-    if dialect == "postgresql":
-        insert_seed = postgres_insert
-    elif dialect == "sqlite":
-        insert_seed = sqlite_insert
-    else:
-        raise RuntimeError(f"Unsupported database dialect for connector seed: {dialect}")
-
-    statement = insert_seed(ConnectorRegistry).values(seed_rows).on_conflict_do_nothing(
-        index_elements=[ConnectorRegistry.connector_code]
-    )
-    await db.execute(statement)
-    await db.commit()
+        row = rows.get(cap.connector_code)
+        if row is None:
+            db.add(ConnectorRegistry(
+                connector_code=cap.connector_code, dependency_codes=json.dumps([
+                    c.connector_code for d in cap.depends_on if (c := get_integration_capability(d)) and c.connector_code]),
+                required_permissions=json.dumps(["integrations.view"]), supports_tenant_config=True, is_core=False,
+                created_at=datetime.now(timezone.utc).replace(tzinfo=None), **want))
+            changed = True
+            continue
+        for k, v in want.items():
+            if getattr(row, k) != v:
+                setattr(row, k, v)
+                changed = True
+    if changed:
+        try:
+            await db.commit()
+        except Exception:  # a concurrent first request inserted the same codes: the catalog is then already complete
+            await db.rollback()
 
 
 def _json_list(raw: Optional[str]) -> list[str]:
@@ -1015,7 +790,7 @@ def _installation_read(obj) -> dict:
         "installed_version": obj.installed_version,
         "status": obj.status,
         "environment": obj.environment,
-        "config_json": obj.config_json,
+        "config_json": mask_json_text(obj.config_json),
         "installed_by_id": str(obj.installed_by_id) if obj.installed_by_id else None,
         "installed_at": obj.installed_at,
         "disabled_at": obj.disabled_at,
@@ -1023,7 +798,23 @@ def _installation_read(obj) -> dict:
         "notes": obj.notes,
         "created_at": obj.created_at,
         "updated_at": obj.updated_at,
+        "credentials_state": None,
     }
+
+
+async def _installation_view(db: AsyncSession, obj) -> dict:
+    out = _installation_read(obj)
+    out["credentials_state"] = await svc.credentials_state(db, obj.connector_code, obj.config_json)
+    return out
+
+
+def _require_key_admin_for_credentials(current_user, connector_code: str, config) -> None:
+    """Credential values in a connector config are written to the encrypted store: same right as Provider keys."""
+    if not config:
+        return
+    _plain, creds = svc.split_connector_config(connector_code, config)
+    if creds:
+        _superuser_only(current_user)
 
 
 def _event_read(obj) -> dict:
@@ -1069,6 +860,7 @@ async def list_marketplace(
 
     result = await db.execute(q)
     connectors = result.scalars().all()
+    cred_states = await svc.credential_states(db)
 
     return [
         {
@@ -1094,6 +886,7 @@ async def list_marketplace(
             "installation_status": installations[c.connector_code].status if c.connector_code in installations else None,
             "installed_version": installations[c.connector_code].installed_version if c.connector_code in installations else None,
             "tenant_key": tenant_key if c.connector_code in installations else None,
+            "credentials_state": cred_states.get(c.connector_code),
         }
         for c in connectors
     ]
@@ -1113,6 +906,29 @@ async def marketplace_categories(db: AsyncSession = Depends(get_db)):
     return [{"category": row.category, "total": row.total, "active": int(row.active or 0)} for row in r.all()]
 
 
+@router.get("/marketplace/dependency-map", dependencies=[Depends(require_permission("integrations", "view"))])
+async def marketplace_dependency_map(tenant_key: str = "default", db: AsyncSession = Depends(get_db)):
+    """Which connector needs which (and what needs it), with the installed state; disabling or removing a needed one is refused."""
+    return await svc.dependency_map(db, tenant_key)
+
+
+@router.get("/marketplace/{connector_code}/config-versions", dependencies=[Depends(require_permission("integrations", "view"))])
+async def marketplace_config_versions(connector_code: str, tenant_key: str = "default", db: AsyncSession = Depends(get_db)):
+    rows = await svc.list_config_versions(db, connector_code, tenant_key)
+    return [{"version_no": r.version_no, "environment": r.environment, "installed_version": r.installed_version,
+             "reason": r.reason, "config_json": mask_json_text(r.config_json), "created_at": r.created_at} for r in rows]
+
+
+@router.post("/marketplace/{connector_code}/config-rollback", dependencies=[Depends(require_permission("integrations", "edit"))])
+async def marketplace_config_rollback(connector_code: str, version_no: int = Query(..., ge=1), tenant_key: str = "default",
+                                      db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    row = await svc.rollback_plugin_config(db, connector_code=connector_code, version_no=version_no, tenant_key=tenant_key,
+                                           actor_id=current_user.id)
+    out = await _installation_view(db, row)
+    await db.commit()
+    return out
+
+
 @router.get("/marketplace/installations", response_model=List[PluginInstallationRead],
             dependencies=[Depends(require_permission("integrations", "view"))])
 async def list_marketplace_installations(
@@ -1121,7 +937,7 @@ async def list_marketplace_installations(
     db: AsyncSession = Depends(get_db),
 ):
     rows = await svc.list_installations(db, tenant_key=tenant_key, status=status)
-    return [_installation_read(row) for row in rows]
+    return [await _installation_view(db, row) for row in rows]
 
 
 @router.get("/marketplace/events", response_model=List[PluginLifecycleEventRead],
@@ -1144,6 +960,7 @@ async def install_marketplace_connector(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    _require_key_admin_for_credentials(current_user, connector_code, payload.config)
     row = await svc.install_plugin(
         db,
         connector_code=connector_code,
@@ -1153,7 +970,7 @@ async def install_marketplace_connector(
         notes=payload.notes,
         actor_id=current_user.id,
     )
-    out = _installation_read(row)
+    out = await _installation_view(db, row)
     await db.commit()
     return out
 
@@ -1166,6 +983,7 @@ async def update_marketplace_connector_config(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    _require_key_admin_for_credentials(current_user, connector_code, payload.config)
     row = await svc.update_plugin_config(
         db,
         connector_code=connector_code,
@@ -1175,7 +993,7 @@ async def update_marketplace_connector_config(
         notes=payload.notes,
         actor_id=current_user.id,
     )
-    out = _installation_read(row)
+    out = await _installation_view(db, row)
     await db.commit()
     return out
 
@@ -1203,7 +1021,7 @@ async def transition_marketplace_connector(
         tenant_key=tenant_key,
         actor_id=current_user.id,
     )
-    out = _installation_read(row)
+    out = await _installation_view(db, row)
     await db.commit()
     return out
 
@@ -1216,21 +1034,23 @@ async def test_connector(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    """Test a configured connector (stub — real tests wired per connector)."""
-    r = await db.execute(
-        select(ConnectorRegistry).where(ConnectorRegistry.connector_code == connector_code)
-    )
-    connector = r.scalar_one_or_none()
-    if not connector:
-        raise HTTPException(404, f"Connector '{connector_code}' not found in registry")
+    """Real connection test: the connector's adapter makes its own lightweight authenticated call.
+    result: OK | AUTH_FAILED | PERMISSION_MISSING | UNREACHABLE | NOT_CONFIGURED (never a blanket OK)."""
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    from app.services import connector_test_service as cts
 
-    if connector.status == ConnectorStatus.COMING_SOON:
-        return {"connector_code": connector_code, "result": "NOT_AVAILABLE", "message": "Connector not yet available. Coming soon."}
+    connector = (await db.execute(
+        select(ConnectorRegistry).where(ConnectorRegistry.connector_code == connector_code))).scalar_one_or_none()
+    cap = get_capability_by_connector_code(connector_code)
+    if not connector or cap is None:
+        raise HTTPException(404, f"Connector '{connector_code}' not found in registry")
 
     installation = await svc.get_installation(db, connector_code, tenant_key=tenant_key)
     if not installation or installation.status in (PluginInstallStatus.DISABLED, PluginInstallStatus.UNINSTALLED):
-        return {"connector_code": connector_code, "result": "NOT_CONFIGURED", "message": "No active marketplace installation found. Install or enable the connector first."}
+        return {"connector_code": connector_code, "result": cts.NOT_CONFIGURED,
+                "message": "No active marketplace installation found. Install or enable the connector first."}
 
+    outcome = await cts.test_connection(db, cap.provider)
     await svc.record_plugin_event(
         db,
         installation=installation,
@@ -1240,10 +1060,12 @@ async def test_connector(
         previous_status=installation.status.value,
         new_status=installation.status.value,
         actor_id=current_user.id,
-        message="Connector configuration metadata test passed",
+        message=f"Connection test: {outcome['state']}",
+        metadata={"state": outcome["state"], "probe": outcome["probe"]},
     )
     await db.commit()
-    return {"connector_code": connector_code, "result": "OK", "message": "Marketplace installation is active. Live credential test is connector-specific.", "installation_id": str(installation.id)}
+    return {"connector_code": connector_code, "result": outcome["state"], "message": outcome["detail"],
+            "probe": outcome["probe"], "latency_ms": outcome.get("latency_ms"), "installation_id": str(installation.id)}
 
 
 # ── Provider keys (M-Pesa, SMS, WhatsApp, e-mail) entered from the app ───────────────────────────────────────────
@@ -1285,6 +1107,46 @@ async def integration_console(db: AsyncSession = Depends(get_db)):
     """Evidence-based health per connector, credential status (set / not set), mapping health, retry times."""
     from app.services import integration_console_service as console
     return await console.overview(db)
+
+
+@router.get("/usage", dependencies=[Depends(require_permission("integrations", "view"))])
+async def integration_usage(days: int = Query(30, ge=1, le=366), db: AsyncSession = Depends(get_db)):
+    """Calls, rows, bytes and errors per integration over the last `days` days."""
+    from app.services import integration_usage_service as usage
+    return {"days": days, "connectors": await usage.usage_report(db, days)}
+
+
+@router.get("/costs", dependencies=[Depends(require_permission("integrations", "view"))])
+async def integration_costs(days: int = Query(30, ge=1, le=366), db: AsyncSession = Depends(get_db)):
+    """Central API cost report: ledger entries plus AI usage and ad spend, per currency (never summed across currencies)."""
+    from app.services import integration_usage_service as usage
+    return await usage.cost_report(db, days)
+
+
+@router.get("/reconciliation", dependencies=[Depends(require_permission("integrations", "view"))])
+async def integration_reconciliation(days: int = Query(30, ge=1, le=366), db: AsyncSession = Depends(get_db)):
+    """Sent vs acknowledged volume per integration."""
+    from app.services import integration_usage_service as usage
+    return await usage.reconciliation_report(db, days)
+
+
+@router.post("/reconciliation/run", dependencies=[Depends(require_permission("integrations", "edit"))])
+async def integration_reconciliation_run(days: int = Query(1, ge=1, le=31), db: AsyncSession = Depends(get_db)):
+    from app.services import integration_usage_service as usage
+    rows = await usage.collect_defaults(db, days)
+    await db.commit()
+    return [{"connector": r.connector, "sent": r.sent, "acknowledged": r.acknowledged, "difference": r.difference, "status": r.status}
+            for r in rows]
+
+
+@router.post("/console/{provider}/test", dependencies=[Depends(require_permission("integrations", "edit"))])
+async def integration_console_test(provider: str, db: AsyncSession = Depends(get_db)):
+    """Real connection test of one connector: OK | AUTH_FAILED | PERMISSION_MISSING | UNREACHABLE | NOT_CONFIGURED."""
+    from app.services import integration_console_service as console
+    try:
+        return await console.run_connection_test(db, provider)
+    except console.SyncRefused as e:
+        raise HTTPException(e.status, e.detail)
 
 
 @router.post("/console/{provider}/sync", dependencies=[Depends(require_permission("integrations", "edit"))])

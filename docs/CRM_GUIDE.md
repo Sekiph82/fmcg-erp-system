@@ -1,7 +1,7 @@
 # POVU ERP — CRM guide (M36, updated 2026-11-21)
 
 The CRM is part of the ERP: customers, sales orders, invoices, the distributor/shop portal and the field app share
-one database. External CRMs (HubSpot, Salesforce, Zoho) are optional future connectors, never required.
+one database. No external CRM connector exists or is planned: the ERP replaces them (owner decision 2026-12-16).
 
 ## Feature matrix
 

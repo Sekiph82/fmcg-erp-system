@@ -66,10 +66,23 @@ async def _step_kebs_expiry_alerts(db) -> None:   # M60 INT-097: 90/60/30 day KE
     await run_expiry_alerts(db)
 
 
+async def _step_integration_log_retention(db) -> None:   # M60 INT-001: integration_logs kept INTEGRATION_LOG_RETENTION_DAYS
+    from app.core.tenant_context import for_each_company
+    from app.db.session import AsyncSessionLocal
+    from app.services.integration_service import purge_old_logs
+
+    async def _one():
+        async with AsyncSessionLocal() as s:
+            await purge_old_logs(s)
+            await s.commit()
+    await for_each_company(_one)
+
+
 DAILY = {"customer_intel": _step_customer_intel, "source_retention": _step_source_retention,
          "sensitive_retention": _step_sensitive_retention, "dq_snapshot": _step_dq_snapshot,
          "renewals": _step_renewals, "billing": _step_billing, "smart_properties": _step_smart_properties,
-         "field_timing_retention": _step_field_timing_retention, "kebs_expiry_alerts": _step_kebs_expiry_alerts}
+         "field_timing_retention": _step_field_timing_retention, "kebs_expiry_alerts": _step_kebs_expiry_alerts,
+         "integration_log_retention": _step_integration_log_retention}
 
 
 async def run_daily_steps(db, today: date | None = None) -> dict:
@@ -186,6 +199,17 @@ async def _voice_campaigns(db) -> None:
     await voice_campaign_service.tick(db)
 
 
+async def _integration_sla(db) -> None:   # M60 INT-055: connectors past their SLA target alert the integration admins
+    from app.core.tenant_context import for_each_company
+    from app.db.session import AsyncSessionLocal
+    from app.services.integration_resilience import check_sla
+
+    async def _one():
+        async with AsyncSessionLocal() as s:
+            await check_sla(s)
+    await for_each_company(_one)
+
+
 async def _ecommerce_reconcile(db) -> None:
     """M60 INT-080: web-shop orders cancelled / edited / refunded after import (webhooks are the fast path, this is the safety net)."""
     from app.services import ecommerce_jobs
@@ -203,7 +227,7 @@ async def _etims_retry(db) -> None:
 
 
 JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm, _textbacks,
-        _voice_ai_stale, _voice_campaigns, _ecommerce_reconcile, _etims_retry]
+        _voice_ai_stale, _voice_campaigns, _ecommerce_reconcile, _etims_retry, _integration_sla]
 
 
 async def tick() -> None:

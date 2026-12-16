@@ -7,7 +7,8 @@ import { tx, lx } from "@/lib/i18n/core";
 interface Row {
   provider: string; label: string; capability: string; health: string; credentials: "SET" | "NOT_SET" | null;
   last_success_at: string | null; last_failure_at: string | null; last_error: string | null;
-  consecutive_failures: number; next_retry_at: string | null; can_sync: boolean; screen: string | null; notes: string;
+  consecutive_failures: number; next_retry_at: string | null; can_sync: boolean; can_test?: boolean; screen: string | null; notes: string;
+  last_test?: { state: string | null; at: string; detail: string | null } | null; category?: string; sla_minutes?: number;
 }
 interface Console { connectors: Row[]; mappings: Record<string, Record<string, unknown>>; generated_at: string }
 
@@ -18,6 +19,7 @@ const HEALTH: Record<string, [string, string]> = lx(() => ({
   NOT_CONNECTED: [tx("Not connected"), "bg-amber-100 text-amber-800"],
   STUB_ONLY: [tx("Not available"), "bg-gray-100 text-gray-500"],
   SIMULATED: [tx("Simulation only"), "bg-blue-50 text-blue-700"],
+  DISABLED: [tx("Disabled by default"), "bg-gray-100 text-gray-500"],
 }));
 const when = (v: string | null) => (v ? new Date(v).toLocaleString() : "—");
 
@@ -45,6 +47,15 @@ export default function IntegrationConsolePage() {
     } finally { setBusy(null); await load(); }
   };
 
+  const test = async (r: Row) => {
+    setBusy(r.provider); setMsg(null);
+    try {
+      const res = (await apiClient.post(`/api/v1/integrations/console/${r.provider}/test`)).data as { state: string; detail: string };
+      setMsg({ ok: res.state === "OK", text: `${r.label}: ${res.state} - ${res.detail}` });
+    } catch { setMsg({ ok: false, text: tx("The connection test could not be run.") }); }
+    finally { setBusy(null); await load(); }
+  };
+
   const m = data?.mappings;
   const tally = (o?: Record<string, unknown>) => o && Object.keys(o).length ? Object.entries(o).map(([k, v]) => `${k} ${v}`).join(" · ") : "none";
   return (
@@ -68,6 +79,7 @@ export default function IntegrationConsolePage() {
                   <dl className="text-xs text-gray-600 grid grid-cols-2 gap-x-2 gap-y-1">
                     <dt>{tx("Credentials")}</dt><dd>{r.credentials === null ? tx("not needed") : r.credentials === "SET" ? tx("set") : tx("not set")}</dd>
                     <dt>{tx("Last success")}</dt><dd>{when(r.last_success_at)}</dd>
+                    {r.last_test && <><dt>{tx("Last test")}</dt><dd>{r.last_test.state} · {when(r.last_test.at)}</dd></>}
                     {r.consecutive_failures > 0 && <><dt>{tx("Failures in a row")}</dt><dd>{r.consecutive_failures}</dd></>}
                     {r.next_retry_at && <><dt>{tx("Next retry")}</dt><dd>{when(r.next_retry_at)}</dd></>}
                   </dl>
@@ -77,6 +89,12 @@ export default function IntegrationConsolePage() {
                       <button onClick={() => sync(r)} disabled={busy !== null || !!r.next_retry_at}
                         className="text-xs rounded bg-blue-600 text-white px-3 py-1.5 disabled:opacity-50">
                         {busy === r.provider ? tx("Syncing…") : tx("Sync now")}
+                      </button>
+                    )}
+                    {r.can_test && (
+                      <button onClick={() => test(r)} disabled={busy !== null}
+                        className="text-xs rounded border border-blue-600 text-blue-700 px-3 py-1.5 disabled:opacity-50">
+                        {tx("Test connection")}
                       </button>
                     )}
                     {r.screen && <a href={r.screen} className="text-xs rounded border px-3 py-1.5 text-gray-700">{tx("Open")}</a>}
@@ -89,7 +107,6 @@ export default function IntegrationConsolePage() {
             <p className="font-semibold text-gray-900 text-sm mb-1">{tx("Mapping health")}</p>
             <p>{tx("Shop orders:")} {tally(m?.ecommerce_orders)}</p>
             <p>{tx("Shop products:")} {tally(m?.ecommerce_products)}</p>
-            <p>{tx("External CRM customers:")} {tally(m?.crm_customers)}</p>
             <p>{tx("Mailboxes:")} {String(m?.mailboxes?.connected ?? 0)} {tx("connected,")} {String(m?.mailboxes?.with_errors ?? 0)} {tx("with errors")}</p>
             <p>{tx("Webhook deliveries:")} {tally(m?.webhooks?.by_status as Record<string, unknown>)}</p>
           </div>

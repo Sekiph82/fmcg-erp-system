@@ -13,11 +13,12 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import select, func, and_, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.secret_masking import mask_json_text, mask_secrets, mask_text
 from app.models.integrations import (
     IntegrationConfig, IntegrationLog, IntegrationProvider,
     IntegrationLogStatus, IntegrationStatus,
     ConnectorRegistry, ConnectorStatus, PluginInstallation,
-    PluginInstallStatus, PluginLifecycleEvent, PluginLifecycleAction,
+    PluginInstallStatus, PluginLifecycleEvent, PluginLifecycleAction, IntegrationConfigVersion,
 )
 
 
@@ -38,26 +39,14 @@ async def log_call(
 ) -> IntegrationLog:
     """Write one integration audit log row. Call at every external API boundary."""
 
-    def _sanitise(payload: Optional[Dict[str, Any]]) -> Optional[str]:
-        if payload is None:
-            return None
-        # Mask sensitive keys
-        sensitive = {"Password", "ConsumerSecret", "ConsumerKey", "access_token",
-                     "token", "secret", "key", "passkey"}
-        clean = {
-            k: ("***" if any(s.lower() in k.lower() for s in sensitive) else v)
-            for k, v in payload.items()
-        }
-        return json.dumps(clean)
-
     log = IntegrationLog(
         provider=provider,
         integration_type=integration_type,
         endpoint=endpoint,
-        request_payload=_sanitise(request_payload),
-        response_payload=json.dumps(response_payload) if response_payload else None,
+        request_payload=json.dumps(mask_secrets(request_payload)) if request_payload is not None else None,
+        response_payload=json.dumps(mask_secrets(response_payload)) if response_payload else None,
         status=status,
-        error_message=error_message,
+        error_message=mask_text(error_message),
         duration_ms=duration_ms,
         reference=reference,
         idempotency_key=idempotency_key,
@@ -65,7 +54,24 @@ async def log_call(
     )
     db.add(log)
     await db.flush()
+    if not (reference or "").startswith(("console:", "console-test:")):    # console runs meter themselves with their row counts
+        from app.services.integration_usage_service import record_usage
+        await record_usage(db, provider.value, bytes_=len(log.request_payload or "") + len(log.response_payload or ""),
+                           errors=1 if status == IntegrationLogStatus.FAILED else 0)
     return log
+
+
+async def purge_old_logs(db: AsyncSession, days: Optional[int] = None) -> int:
+    """Delete integration_logs older than `days` (default settings.INTEGRATION_LOG_RETENTION_DAYS, 180). Returns rows deleted."""
+    from datetime import timedelta
+    from sqlalchemy import delete
+    from app.core.config import settings
+    keep = int(days if days is not None else settings.INTEGRATION_LOG_RETENTION_DAYS)
+    if keep < 1:
+        raise ValueError("retention days must be at least 1")
+    res = await db.execute(delete(IntegrationLog).where(
+        IntegrationLog.created_at < datetime.now(timezone.utc) - timedelta(days=keep)))
+    return res.rowcount or 0
 
 
 async def get_config(
@@ -161,15 +167,170 @@ def _loads_list(value: Optional[str]) -> list[str]:
     return [str(item) for item in parsed] if isinstance(parsed, list) else []
 
 
-def _dumps_config(value: Optional[Dict[str, Any]]) -> Optional[str]:
-    if value is None:
+NEEDS_REENTRY = "NEEDS_REENTRY"
+
+
+def split_connector_config(connector_code: str, config: Optional[Dict[str, Any]]) -> tuple[dict, dict]:
+    """Split marketplace config into (non-secret settings, credential values for the central encrypted store).
+
+    A key that names a field of the connector's provider-credentials form (field name or settings attribute) goes to the
+    store; any other secret-looking key is refused (HTTP 400): secrets are never kept in config_json (INT-002 / INT-043)."""
+    from fastapi import HTTPException
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    from app.core.secret_masking import is_secret_key
+    from app.services.provider_credentials import PROVIDERS
+
+    plain: dict = {}
+    creds: dict = {}
+    cap = get_capability_by_connector_code(connector_code)
+    fields = {}
+    if cap is not None and cap.credential_provider in PROVIDERS:
+        for field, attr, _label, _secret in PROVIDERS[cap.credential_provider]["fields"]:
+            fields[field.lower()] = field
+            fields[attr.lower()] = field
+    for key, value in (config or {}).items():
+        if str(key).lower() in fields:
+            if value not in (None, "", MASK_PLACEHOLDER):
+                creds[fields[str(key).lower()]] = value
+        elif key == "credentials":
+            continue                      # reference block written by the server
+        elif is_secret_key(key) or (isinstance(value, (dict, list)) and mask_secrets(value) != value):
+            raise HTTPException(400, f"'{key}' is a secret: enter credentials under Integrations > Provider keys, not in the connector config.")
+        else:
+            plain[key] = value
+    return plain, creds
+
+
+MASK_PLACEHOLDER = "***"
+
+
+async def store_connector_config(db: AsyncSession, connector_code: str, config: Optional[Dict[str, Any]],
+                                 actor_id: Optional[uuid.UUID], previous: Optional[str] = None) -> Optional[str]:
+    """JSON for config_json: non-secret settings plus a credential REFERENCE; credential values go to the encrypted store."""
+    if config is None:
         return None
-    sensitive = {"password", "secret", "token", "key", "client_secret", "consumer_secret"}
-    clean = {
-        k: ("***" if any(s in k.lower() for s in sensitive) else v)
-        for k, v in value.items()
-    }
-    return json.dumps(clean)
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    from app.services import provider_credentials as pc
+
+    plain, creds = split_connector_config(connector_code, config)
+    cap = get_capability_by_connector_code(connector_code)
+    if creds:
+        await pc.save(db, cap.credential_provider, creds, actor_id, commit=False)
+    if cap is not None and cap.credential_provider:
+        plain["credentials"] = {"store": "provider_credentials", "provider": cap.credential_provider}
+    return json.dumps(mask_secrets(plain))
+
+
+async def credential_states(db: AsyncSession) -> Dict[str, str]:
+    """connector_code -> SET | NOT_SET | NOT_REQUIRED for every marketplace connector (one read of the central store)."""
+    from app.core.integration_capabilities import marketplace_capabilities
+    from app.services import provider_credentials as pc
+    configured = {p["provider"]: p["configured"] for p in await pc.status(db)}
+    return {c.connector_code: ("NOT_REQUIRED" if not c.credential_provider else
+                               "SET" if configured.get(c.credential_provider) else "NOT_SET")
+            for c in marketplace_capabilities()}
+
+
+async def credentials_state(db: AsyncSession, connector_code: str, config_json: Optional[str] = None) -> str:
+    """SET | NOT_SET | NEEDS_REENTRY | NOT_REQUIRED for a connector, from the central store (never the values)."""
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    from app.services import provider_credentials as pc
+
+    cap = get_capability_by_connector_code(connector_code)
+    if cap is None or not cap.credential_provider:
+        return "NOT_REQUIRED"
+    row = next((p for p in await pc.status(db) if p["provider"] == cap.credential_provider), None)
+    if row and row["configured"]:
+        return "SET"
+    try:
+        marker = (json.loads(config_json or "{}").get("credentials") or {}).get("needs_reentry")
+    except ValueError:
+        marker = None
+    return NEEDS_REENTRY if marker else "NOT_SET"
+
+
+def parse_version(v: str) -> tuple[int, ...]:
+    out = []
+    for part in str(v or "0").split("."):
+        digits = "".join(ch for ch in part if ch.isdigit())
+        out.append(int(digits or 0))
+    return tuple(out)
+
+
+def check_compatibility(connector_code: str, erp_version: Optional[str] = None) -> None:
+    """The connector's minimum ERP version must not be above this server's version (INT-045)."""
+    from fastapi import HTTPException
+    from app.core.config import settings
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    cap = get_capability_by_connector_code(connector_code)
+    have = erp_version or settings.VERSION
+    if cap is not None and parse_version(cap.min_erp_version) > parse_version(have):
+        raise HTTPException(400, f"This connector needs ERP version {cap.min_erp_version} or newer; this server runs {have}.")
+
+
+async def record_config_version(db: AsyncSession, installation: PluginInstallation, reason: str,
+                                actor_id: Optional[uuid.UUID]) -> IntegrationConfigVersion:
+    last = (await db.execute(select(func.max(IntegrationConfigVersion.version_no)).where(
+        IntegrationConfigVersion.connector_code == installation.connector_code,
+        IntegrationConfigVersion.tenant_key == installation.tenant_key))).scalar() or 0
+    row = IntegrationConfigVersion(connector_code=installation.connector_code, tenant_key=installation.tenant_key,
+                                   version_no=last + 1, config_json=installation.config_json, environment=installation.environment,
+                                   installed_version=installation.installed_version, reason=reason[:200], created_by_id=actor_id)
+    db.add(row)
+    await db.flush()
+    return row
+
+
+async def list_config_versions(db: AsyncSession, connector_code: str, tenant_key: str = "default") -> List[IntegrationConfigVersion]:
+    return list((await db.execute(select(IntegrationConfigVersion).where(
+        IntegrationConfigVersion.connector_code == connector_code, IntegrationConfigVersion.tenant_key == tenant_key)
+        .order_by(IntegrationConfigVersion.version_no.desc()))).scalars().all())
+
+
+async def rollback_plugin_config(db: AsyncSession, *, connector_code: str, version_no: int, tenant_key: str = "default",
+                                 actor_id: Optional[uuid.UUID] = None) -> PluginInstallation:
+    """Restore config, environment and connector version of an earlier version (kept as a NEW version, history is never rewritten).
+    Secrets are not versioned: they stay in the encrypted store."""
+    from fastapi import HTTPException
+    installation = await get_installation(db, connector_code, tenant_key=tenant_key)
+    if not installation or installation.status == PluginInstallStatus.UNINSTALLED:
+        raise HTTPException(404, "Plugin installation not found")
+    target = (await db.execute(select(IntegrationConfigVersion).where(
+        IntegrationConfigVersion.connector_code == connector_code, IntegrationConfigVersion.tenant_key == tenant_key,
+        IntegrationConfigVersion.version_no == version_no))).scalar_one_or_none()
+    if target is None:
+        raise HTTPException(404, "Config version not found")
+    installation.config_json, installation.environment = target.config_json, target.environment
+    installation.installed_version = target.installed_version
+    installation.last_updated_at = datetime.now(timezone.utc)
+    await db.flush()
+    new = await record_config_version(db, installation, f"rollback to version {version_no}", actor_id)
+    await record_plugin_event(db, installation=installation, connector_code=connector_code, tenant_key=tenant_key,
+                              action=PluginLifecycleAction.CONFIGURE, previous_status=installation.status.value,
+                              new_status=installation.status.value, actor_id=actor_id,
+                              message=f"Config rolled back to version {version_no}", metadata={"restored": version_no, "new_version": new.version_no})
+    await db.refresh(installation)
+    return installation
+
+
+async def dependency_map(db: AsyncSession, tenant_key: str = "default") -> dict:
+    """Connector graph from the registry: what each needs, what needs it, and the installed state."""
+    from app.core.integration_capabilities import get_integration_capability, marketplace_capabilities, marketplace_status
+    installed = {i.connector_code: i for i in await list_installations(db, tenant_key=tenant_key)
+                 if i.status in (PluginInstallStatus.INSTALLED, PluginInstallStatus.UPDATE_AVAILABLE, PluginInstallStatus.DISABLED)}
+    nodes: dict[str, dict] = {}
+    for cap in marketplace_capabilities():
+        needs = [c.connector_code for d in cap.depends_on if (c := get_integration_capability(d)) and c.connector_code]
+        nodes[cap.connector_code] = {"connector_code": cap.connector_code, "label": cap.label, "status": marketplace_status(cap),
+                                     "depends_on": needs, "required_by": [], "min_erp_version": cap.min_erp_version,
+                                     "installed": cap.connector_code in installed,
+                                     "installed_status": installed[cap.connector_code].status.value if cap.connector_code in installed else None}
+    for code, n in nodes.items():
+        for need in n["depends_on"]:
+            if need in nodes:
+                nodes[need]["required_by"].append(code)
+    edges = [{"from": c, "to": d} for c, n in nodes.items() for d in n["depends_on"]]
+    return {"nodes": list(nodes.values()), "edges": edges}
 
 
 async def get_connector(db: AsyncSession, connector_code: str) -> ConnectorRegistry:
@@ -233,11 +394,25 @@ async def record_plugin_event(
         new_status=new_status,
         actor_id=actor_id,
         message=message,
-        metadata_json=json.dumps(metadata) if metadata else None,
+        metadata_json=json.dumps(mask_secrets(metadata)) if metadata else None,
     )
     db.add(event)
     await db.flush()
     return event
+
+
+def enforce_production_allowed(connector_code: str, environment: Optional[str] = None) -> None:
+    """production_execution_allowed is enforced for live-capable connectors (M60 YENİ-2): a connector whose registry entry is
+    not approved for production cannot be installed or run in a production environment."""
+    from fastapi import HTTPException
+    from app.core.integration_capabilities import (
+        can_execute_in_environment, get_capability_by_connector_code, production_block_reason)
+    cap = get_capability_by_connector_code(connector_code) or None
+    if cap is None or not cap.live_capable:
+        return
+    env = (environment or "").lower()
+    if env == "production" and not can_execute_in_environment(cap, environment="production"):
+        raise HTTPException(400, production_block_reason(cap) or "Connector is not approved for production execution.")
 
 
 async def install_plugin(
@@ -256,6 +431,9 @@ async def install_plugin(
     if connector.status in (ConnectorStatus.COMING_SOON, ConnectorStatus.DEPRECATED):
         raise HTTPException(400, "Connector is not installable in its current lifecycle status")
 
+    enforce_production_allowed(connector_code, environment)
+    check_compatibility(connector_code)
+
     missing = []
     for dep_code in _loads_list(connector.dependency_codes):
         dep = await get_installation(db, dep_code, tenant_key=tenant_key)
@@ -271,7 +449,7 @@ async def install_plugin(
         installation.status = PluginInstallStatus.INSTALLED
         installation.installed_version = connector.current_version
         installation.environment = environment
-        installation.config_json = _dumps_config(config)
+        installation.config_json = await store_connector_config(db, connector_code, config, actor_id)
         installation.installed_by_id = actor_id
         installation.installed_at = installation.installed_at or now
         installation.disabled_at = None
@@ -285,7 +463,7 @@ async def install_plugin(
             installed_version=connector.current_version,
             status=PluginInstallStatus.INSTALLED,
             environment=environment,
-            config_json=_dumps_config(config),
+            config_json=await store_connector_config(db, connector_code, config, actor_id),
             installed_by_id=actor_id,
             installed_at=now,
             last_updated_at=now,
@@ -294,6 +472,7 @@ async def install_plugin(
         db.add(installation)
     connector.is_configured = True
     await db.flush()
+    await record_config_version(db, installation, "install", actor_id)
     await record_plugin_event(
         db,
         installation=installation,
@@ -326,6 +505,11 @@ async def transition_plugin(
 
     previous = installation.status.value
     now = datetime.now(timezone.utc)
+    if action in (PluginLifecycleAction.DISABLE, PluginLifecycleAction.UNINSTALL):
+        needed_by = [n["connector_code"] for n in (await dependency_map(db, tenant_key))["nodes"]
+                     if connector_code in n["depends_on"] and n["installed_status"] in ("installed", "update_available")]
+        if needed_by:
+            raise HTTPException(400, f"Other installed connectors need this one: {', '.join(needed_by)}.")
     if action == PluginLifecycleAction.DISABLE:
         installation.status = PluginInstallStatus.DISABLED
         installation.disabled_at = now
@@ -336,6 +520,7 @@ async def transition_plugin(
         installation.status = PluginInstallStatus.UNINSTALLED
         installation.disabled_at = now
     elif action == PluginLifecycleAction.UPDATE:
+        check_compatibility(connector_code)
         connector = await get_connector(db, connector_code)
         installation.installed_version = connector.current_version
         installation.status = PluginInstallStatus.INSTALLED
@@ -344,6 +529,8 @@ async def transition_plugin(
 
     installation.last_updated_at = now
     await db.flush()
+    if action == PluginLifecycleAction.UPDATE:
+        await record_config_version(db, installation, f"upgrade to {installation.installed_version}", actor_id)
     await record_plugin_event(
         db,
         installation=installation,
@@ -378,11 +565,12 @@ async def update_plugin_config(
     if environment is not None:
         installation.environment = environment
     if config is not None:
-        installation.config_json = _dumps_config(config)
+        installation.config_json = await store_connector_config(db, connector_code, config, actor_id, installation.config_json)
     if notes is not None:
         installation.notes = notes
     installation.last_updated_at = datetime.now(timezone.utc)
     await db.flush()
+    await record_config_version(db, installation, "configuration changed", actor_id)
     await record_plugin_event(
         db,
         installation=installation,

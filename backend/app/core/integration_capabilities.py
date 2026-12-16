@@ -13,6 +13,7 @@ class IntegrationCapabilityStatus(str, Enum):
     SIMULATED_ONLY = "SIMULATED_ONLY"
     STUB_ONLY = "STUB_ONLY"
     DISABLED = "DISABLED"
+    PLANNED = "PLANNED"          # catalog entry only: no adapter code exists yet
 
 
 @dataclass(frozen=True)
@@ -27,17 +28,34 @@ class IntegrationCapability:
     requires_signature_validation: bool = False
     frontend_route: str | None = None
     notes: str = ""
+    # --- marketplace catalog (M60 INT-041): the catalog is DERIVED from this registry ---
+    connector_code: str = ""          # marketplace code; empty = internal capability, not listed in the marketplace
+    category: str = "Other"
+    icon: str = "🔌"
+    auth_type: str | None = None      # API_KEY | OAUTH2 | BASIC | WEBHOOK | NONE
+    guide: str | None = None
+    credential_provider: str | None = None   # key in provider_credentials.PROVIDERS (the central encrypted store)
+    credential_store: str = "none"    # provider_credentials | own_table (adapter keeps its own encrypted row) | env_only | none
+    live_capable: bool = False        # a real adapter that can send/receive on a live account once credentials are entered
+    sync_op: str | None = None        # name of the console manual-sync operation, when one exists
+    sla_minutes: int = 60             # target: a connector with no success for this long is a missed SLA (INT-055)
+    version: str = "1.0.0"
+    min_erp_version: str = "0.1.0"        # lowest ERP (settings.VERSION) this connector runs on
+    depends_on: tuple[str, ...] = ()  # capability providers this one needs (dependency map, INT-051)
 
     def to_dict(self) -> dict:
         data = asdict(self)
         data["status"] = self.status.value
         data["live_env_vars"] = list(self.live_env_vars)
+        data["depends_on"] = list(self.depends_on)
         return data
 
 
 CAPABILITIES: tuple[IntegrationCapability, ...] = (
     IntegrationCapability(
         provider="MPESA_DARAJA",
+        connector_code="mpesa_daraja", category="Payment", icon="📱", auth_type="API_KEY", credential_provider="mpesa", credential_store="provider_credentials", live_capable=True, sla_minutes=30,
+        guide="Enter shortcode, consumer key/secret, passkey and callback URL under Integrations > Provider keys. Use sandbox first.",
         label="M-Pesa Daraja",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         live_env_vars=(
@@ -56,16 +74,19 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="WEBHOOKS",
+        connector_code="webhooks", category="Platform", icon="🪝", auth_type="WEBHOOK", live_capable=True, sla_minutes=15,
         label="Webhook / Event Engine",
-        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        status=IntegrationCapabilityStatus.LIVE_READY,
         sandbox_supported=True,
-        production_execution_allowed=False,
+        production_execution_allowed=True,
         requires_signature_validation=True,
         frontend_route="/dashboard/webhooks",
-        notes="Internal event/subscription model exists; production delivery and inbound signature hardening still need review.",
+        notes="Outbound delivery is HMAC-signed with per-subscription secrets (rotation supported), retried with "
+              "exponential backoff and a dead-letter state; inbound callbacks verify signatures per provider.",
     ),
     IntegrationCapability(
         provider="AI_PROVIDERS",
+        connector_code="ai_providers", category="AI", icon="🧠", auth_type="API_KEY", credential_store="own_table", live_capable=True, sla_minutes=60,
         label="AI Providers",
         status=IntegrationCapabilityStatus.SIMULATED_ONLY,
         live_env_vars=("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"),
@@ -77,14 +98,17 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="EMAIL_SYNC",
-        label="Email Sync",
+        connector_code="email_sync", category="Communication", icon="📧", auth_type="BASIC", credential_store="own_table", live_capable=True, sync_op="EMAIL_SYNC", sla_minutes=30,
+        guide="Connect each mailbox (IMAP/SMTP app password) from the E-mail screen.",
+        label="Mailboxes (Microsoft 365 Graph, IMAP/SMTP)",
         status=IntegrationCapabilityStatus.LIVE_READY,
         frontend_route="/dashboard/email",
-        notes="Real IMAP in / SMTP out per connected mailbox (M36.S01.T001); Gmail and Microsoft 365 work with an "
-              "app password. Google/Microsoft OAuth sign-in is a live gate.",
+        notes="Real IMAP in / SMTP out per connected mailbox (M36.S01.T001); Microsoft 365 (Graph) is the default mail provider (owner decision 2026-12-16); the Gmail adapter stays but is disabled by default (GMAIL_SYNC). Microsoft OAuth sign-in is a live gate.",
     ),
     IntegrationCapability(
         provider="WHATSAPP",
+        connector_code="whatsapp_cloud", category="Communication", icon="💬", auth_type="OAUTH2", credential_provider="whatsapp", credential_store="provider_credentials", live_capable=True, sla_minutes=30,
+        guide="Phone number ID and permanent access token from Meta Business Manager; app secret verifies inbound webhooks.",
         label="WhatsApp",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         live_env_vars=(),  # credentials stored in DB per WhatsAppConfig row, not env vars
@@ -102,6 +126,8 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="ETIMS",
+        connector_code="kra_etims", category="Regulatory", icon="🏛️", auth_type="API_KEY", credential_provider="etims", credential_store="provider_credentials", live_capable=True, sla_minutes=60,
+        guide="Kenya Revenue Authority eTIMS API for invoice signing. Required for VAT-registered businesses.",
         label="KRA eTIMS (Kenya e-Invoice)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         live_env_vars=(
@@ -115,18 +141,13 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
         production_execution_allowed=False,
         requires_signature_validation=True,
         frontend_route="/dashboard/finance/etims",
-        notes=(
-            "Connector-ready skeleton implemented. "
-            "SimulationETIMSConnector active when ETIMS_PROVIDER=simulation (default). "
-            "HttpETIMSConnector skeleton prepared for KRA OSCU/VSCU or certified middleware. "
-            "Final provider/middleware decision still pending. "
-            "KRA sandbox credentials, official API spec, and device registration required before live use. "
-            "Set ETIMS_PROVIDER=http and all ETIMS_* vars to enable HTTP connector. "
-            "Not production-ready — production_execution_allowed=False until KRA validation is complete."
-        ),
+        notes=("Providers: oscu (direct KRA OSCU, live-capable once configured; field names are unverified against the KRA sandbox), "
+               "http (third-party middleware) and simulation (default). Not production-approved: production_execution_allowed stays False "
+               "until KRA sandbox validation is complete."),
     ),
     IntegrationCapability(
         provider="IOT",
+        connector_code="mqtt_broker", category="IoT", icon="🏭", auth_type="BASIC", credential_provider="mqtt", credential_store="provider_credentials", live_capable=True, sla_minutes=15,
         label="IoT / Machine Streaming (MQTT)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         live_env_vars=("MQTT_BROKER_URL", "MQTT_USERNAME", "MQTT_PASSWORD", "MQTT_TOPICS"),
@@ -138,25 +159,15 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
               "broker. TLS (mqtts) required in production. OPC-UA needs an edge gateway publishing to MQTT.",
     ),
     IntegrationCapability(
-        provider="CRM_SYNC",
-        label="External CRM Sync (optional)",
-        status=IntegrationCapabilityStatus.STUB_ONLY,
-        simulation_supported=True,
-        frontend_route="/dashboard/crm",
-        notes="CRM is native to the ERP (customers, pipeline, CRM profiles, interactions). External CRMs "
-              "(HubSpot/Salesforce/Zoho) are optional future connectors by owner decision; sync answers 501.",
-    ),
-    IntegrationCapability(
         provider="ECOMMERCE_SYNC",
-        label="E-commerce Sync (Shopify)",
+        connector_code="shopify", category="E-Commerce", icon="🛒", auth_type="OAUTH2", credential_provider="shopify", credential_store="provider_credentials", live_capable=True, sync_op="ECOMMERCE_SYNC", sla_minutes=60,
+        label="E-commerce sync (Shopify, WooCommerce, Jumia)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         live_env_vars=("SHOPIFY_SHOP_DOMAIN", "SHOPIFY_ACCESS_TOKEN", "SHOPIFY_LOCATION_ID",
                        "SHOPIFY_CUSTOMER_ID", "SHOPIFY_WAREHOUSE_ID"),
         production_execution_allowed=True,
         frontend_route="/dashboard/integrations/sync",
-        notes="Shopify Admin API connector: orders import as draft sales orders (SKU-matched, once per order) and "
-              "warehouse stock is pushed to a Shopify location; verified against a mocked Admin API. Live store "
-              "acceptance needs the store's custom-app token. WooCommerce has no connector.",
+        notes="Order import and stock push dispatch to every configured store (Shopify, WooCommerce, Jumia; several can be active). Shopify is beta and becomes live-ready after its first real-store run; each store keeps its own credentials in Provider keys.",
     ),
     IntegrationCapability(
         provider="BARCODE_PRINTING",
@@ -173,8 +184,8 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
         status=IntegrationCapabilityStatus.SIMULATED_ONLY,
         simulation_supported=True,
         frontend_route="/dashboard/bank-api",
-        notes="Direct bank API sync is simulated (mock Kenyan transactions) and refused in production; "
-              "use statement file import (BANK_STATEMENT_FILES) for real bank data.",
+        notes=("Mock Kenyan sync stays simulated and is refused in production. Real bank connections are BANK_API_DIRECT; "
+               "statement file import (BANK_STATEMENT_FILES) works with no bank credentials."),
     ),
     IntegrationCapability(
         provider="BANK_STATEMENT_FILES",
@@ -194,15 +205,577 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
         notes="POST /api/v1/graphql: read-only queries for products, materials, customers, suppliers, sales, "
               "purchase and production orders and stock; same permissions as REST; mutations stay on REST.",
     ),
+)
+
+
+# Real adapters found in backend/app/services (M60 INT-041 / G-16).
+_ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     IntegrationCapability(
-        provider="MARKETING_SYNC",
-        label="Marketing Sync",
-        status=IntegrationCapabilityStatus.STUB_ONLY,
+        provider="META_ADS",
+        sync_op="META_ADS",
+        label="Meta Ads (Facebook / Instagram)",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="meta_ads",
+        category="Marketing",
+        icon="📲",
+        auth_type="OAUTH2",
+        credential_provider='meta_ads',
+        credential_store='provider_credentials',
+        frontend_route='/dashboard/marketing/ads',
+        sla_minutes=240,
+        live_capable=True,
+        sandbox_supported=True,
         simulation_supported=True,
-        frontend_route="/dashboard/integrations/marketing-sync",
-        notes="Frontend and backend mark marketing sync hooks as placeholders.",
+        production_execution_allowed=True,
+        notes='Read/report, campaign create/budget/pause and audience sync through ads_adapters; LIVE vs SIMULATED is decided fail-closed in ads_service. Needs a Marketing API access token and ad account.',
+    ),
+    IntegrationCapability(
+        provider="GOOGLE_ADS",
+        sync_op="GOOGLE_ADS",
+        label="Google Ads",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="google_ads",
+        category="Marketing",
+        icon="🔎",
+        auth_type="OAUTH2",
+        credential_provider='google_ads',
+        credential_store='provider_credentials',
+        frontend_route='/dashboard/marketing/ads',
+        sla_minutes=240,
+        live_capable=True,
+        sandbox_supported=True,
+        simulation_supported=True,
+        production_execution_allowed=True,
+        notes='Google Ads API reporting and campaign mutations plus Data Manager audience ingest. Needs developer token, access token and customer id.',
+    ),
+    IntegrationCapability(
+        provider="LINKEDIN_ADS",
+        sync_op="LINKEDIN_ADS",
+        label="LinkedIn Ads",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="linkedin_ads",
+        category="Marketing",
+        icon="💼",
+        auth_type="OAUTH2",
+        credential_provider='linkedin_ads',
+        credential_store='provider_credentials',
+        frontend_route='/dashboard/marketing/ads',
+        sla_minutes=240,
+        live_capable=True,
+        sandbox_supported=True,
+        simulation_supported=True,
+        production_execution_allowed=True,
+        notes='LinkedIn Marketing API reporting, campaign mutations and predictive audiences.',
+    ),
+    IntegrationCapability(
+        provider="TIKTOK_ADS",
+        sync_op="TIKTOK_ADS",
+        label="TikTok Ads",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="tiktok_ads",
+        category="Marketing",
+        icon="🎵",
+        auth_type="OAUTH2",
+        credential_provider='tiktok_ads',
+        credential_store='provider_credentials',
+        frontend_route='/dashboard/marketing/ads',
+        sla_minutes=240,
+        live_capable=True,
+        sandbox_supported=True,
+        simulation_supported=True,
+        production_execution_allowed=True,
+        notes='TikTok Business API reporting, campaign mutations and lookalike audiences.',
+    ),
+    IntegrationCapability(
+        provider="SOCIAL_PUBLISHING",
+        sync_op="SOCIAL_PUBLISHING",
+        label="Social publishing (Facebook, Instagram, LinkedIn, TikTok, YouTube, X)",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="social_publishing",
+        category="Marketing",
+        icon="📣",
+        auth_type="OAUTH2",
+        credential_provider='social',
+        credential_store='provider_credentials',
+        frontend_route='/dashboard/marketing/social',
+        sla_minutes=240,
+        depends_on=('META_ADS',),
+        live_capable=True,
+        sandbox_supported=True,
+        simulation_supported=True,
+        production_execution_allowed=True,
+        notes='Organic publishing state machine through documented platform APIs plus comment-to-DM automation.',
+    ),
+    IntegrationCapability(
+        provider="AUDIENCE_SYNC",
+        label="Audience sync (customer lists to ad platforms)",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="audience_sync",
+        category="Marketing",
+        icon="👥",
+        auth_type="OAUTH2",
+        credential_store='provider_credentials',
+        credential_provider='meta_ads',
+        frontend_route='/dashboard/marketing/audiences',
+        sla_minutes=240,
+        depends_on=('META_ADS', 'GOOGLE_ADS', 'LINKEDIN_ADS', 'TIKTOK_ADS'),
+        live_capable=True,
+        sandbox_supported=True,
+        simulation_supported=True,
+        production_execution_allowed=True,
+        notes='Hashed customer-list create/add/remove/lookalike through the ad platform adapters; only SHA-256 hashes leave the ERP.',
+    ),
+    IntegrationCapability(
+        provider="CALENDAR_SYNC",
+        label="Calendar sync (Microsoft 365 / Outlook)",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="calendar_sync",
+        category="Productivity",
+        icon="📅",
+        auth_type="OAUTH2",
+        credential_provider='microsoft',
+        credential_store='provider_credentials',
+        frontend_route='/dashboard/calendar',
+        sla_minutes=60,
+        live_capable=True,
+        sandbox_supported=True,
+        simulation_supported=True,
+        production_execution_allowed=True,
+        notes='Default calendar provider (owner decision 2026-12-16): two-way meeting sync through Microsoft Graph; each user connects through the Microsoft Entra app. The Google adapter stays in code but is disabled by default (CALENDAR_SYNC_GOOGLE).',
+    ),
+    IntegrationCapability(
+        provider="ECOSYSTEM",
+        label="POVU ecosystem feed and commands",
+        status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="povu_ecosystem",
+        category="Platform",
+        icon="🌐",
+        auth_type="API_KEY",
+        credential_store='own_table',
+        live_capable=True,
+        sandbox_supported=True,
+        production_execution_allowed=True,
+        requires_signature_validation=True,
+        sla_minutes=60,
+        notes='Per-company change feed, snapshots and idempotent commands for ecosystem apps (contract v1); partner access is by ecosystem identity.',
+    ),
+    IntegrationCapability(
+        provider="DATA_SYNC",
+        label="No-code data sync",
+        status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="data_sync",
+        category="Platform",
+        icon="🔄",
+        auth_type="API_KEY",
+        credential_store='own_table',
+        live_capable=True,
+        sandbox_supported=True,
+        production_execution_allowed=True,
+        frontend_route='/dashboard/integrations/sync',
+        sla_minutes=120,
+        notes='CSV/JSON/HTTP IN and OUT syncs with versioned mappings, dry runs, replay and rollback.',
+    ),
+    IntegrationCapability(
+        provider="SSO",
+        label="Single sign-on (OpenID Connect and SAML 2.0)",
+        status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="sso",
+        category="Identity",
+        icon="🔐",
+        auth_type="OAUTH2",
+        credential_store='own_table',
+        live_capable=True,
+        sandbox_supported=True,
+        production_execution_allowed=True,
+        requires_signature_validation=True,
+        sla_minutes=1440,
+        notes='Staff SSO with PKCE (OIDC) or signed assertions (SAML). Needs the identity provider issuer / client or metadata and certificate.',
+    ),
+    IntegrationCapability(
+        provider="WAREHOUSE_EXPORT",
+        label="Warehouse export (own MinIO / S3-compatible, PostgreSQL)",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="warehouse_export",
+        category="Analytics",
+        icon="🏢",
+        auth_type="API_KEY",
+        credential_store='own_table',
+        live_capable=True,
+        sandbox_supported=True,
+        production_execution_allowed=True,
+        sla_minutes=1440,
+        notes='Default targets (owner decision 2026-12-16): S3-compatible store (own MinIO) and PostgreSQL; Snowflake / BigQuery are disabled by default (WAREHOUSE_EXPORT_CLOUD). Incremental dataset export with watermark, deletes and manifest; targets are configured per job.',
+    ),
+    IntegrationCapability(
+        provider="PESAPAL",
+        sync_op="PESAPAL",
+        label="PesaPal card payments",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="pesapal",
+        category="Payment",
+        icon="💰",
+        auth_type="API_KEY",
+        credential_store='own_table',
+        live_capable=True,
+        sandbox_supported=True,
+        production_execution_allowed=True,
+        requires_signature_validation=True,
+        sla_minutes=60,
+        notes='Pesapal API 3.0 hosted checkout on customer payment links, IPN and polling; keys are stored encrypted in the card provider config.',
+    ),
+    IntegrationCapability(
+        provider="FLUTTERWAVE",
+        label="Flutterwave card payments",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="flutterwave",
+        category="Payment",
+        icon="🦋",
+        auth_type="API_KEY",
+        credential_store='own_table',
+        live_capable=True,
+        sandbox_supported=True,
+        production_execution_allowed=True,
+        requires_signature_validation=True,
+        sla_minutes=60,
+        notes='Flutterwave v3 hosted checkout behind the same card payment service.',
+    ),
+    IntegrationCapability(
+        provider="TWILIO_SMS",
+        label="Twilio SMS",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="twilio_sms",
+        category="Communication",
+        icon="📨",
+        auth_type="API_KEY",
+        credential_provider='sms',
+        credential_store='provider_credentials',
+        live_capable=True,
+        sandbox_supported=True,
+        simulation_supported=True,
+        production_execution_allowed=True,
+        sla_minutes=60,
+        notes="Fallback SMS adapter: select it in Provider keys (SMS provider = twilio) when Africa's Talking is not used.",
+    ),
+    IntegrationCapability(
+        provider="AFRICAS_TALKING_SMS",
+        label="Africa's Talking SMS",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="africas_talking",
+        category="Communication",
+        icon="📡",
+        auth_type="API_KEY",
+        credential_provider='sms',
+        credential_store='provider_credentials',
+        live_capable=True,
+        sandbox_supported=True,
+        simulation_supported=True,
+        production_execution_allowed=True,
+        sla_minutes=60,
+        notes="Default SMS provider (owner decision 2026-12-16): transactional SMS and OTP through Africa's Talking.",
+    ),
+    IntegrationCapability(
+        provider="SMTP_EMAIL",
+        label="Outgoing e-mail (SMTP)",
+        status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="smtp_email",
+        category="Communication",
+        icon="✉️",
+        auth_type="BASIC",
+        credential_provider='email',
+        credential_store='provider_credentials',
+        live_capable=True,
+        production_execution_allowed=True,
+        sla_minutes=60,
+        notes='Invoices, campaigns and notifications through the configured SMTP server.',
+    ),
+    IntegrationCapability(
+        provider="VOICE",
+        label="Voice calls (Africa's Talking / Twilio)",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="voice_calls",
+        category="Communication",
+        icon="☎️",
+        auth_type="API_KEY",
+        credential_provider='voice',
+        credential_store='provider_credentials',
+        live_capable=True,
+        sandbox_supported=True,
+        production_execution_allowed=True,
+        requires_signature_validation=True,
+        sla_minutes=60,
+        notes='Click-to-call, call logs and recordings for the contact center.',
+    ),
+    IntegrationCapability(
+        provider="ESIGN",
+        label="E-signature (DocuSign)",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="esign",
+        category="Documents",
+        icon="✍️",
+        auth_type="OAUTH2",
+        credential_store='own_table',
+        live_capable=True,
+        sandbox_supported=True,
+        production_execution_allowed=True,
+        requires_signature_validation=True,
+        sla_minutes=240,
+        notes='DocuSign JWT grant envelopes with signed callbacks; the ERP internal signature (ESIGN_INTERNAL) is active beside it, the Adobe adapter stays but is disabled by default; credentials are kept encrypted in the e-sign provider config.',
+    ),
+    IntegrationCapability(
+        provider="OBJECT_STORAGE",
+        label="S3-compatible object storage (MinIO, AWS S3)",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="object_storage",
+        category="Platform",
+        icon="🗄️",
+        auth_type="API_KEY",
+        credential_store='own_table',
+        live_capable=True,
+        sandbox_supported=True,
+        production_execution_allowed=True,
+        sla_minutes=120,
+        notes='Media and export storage through a SigV4 client.',
+    ),
+    IntegrationCapability(
+        provider="SEARCH_CONSOLE",
+        label="Google Search Console",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="google_search_console",
+        category="Marketing",
+        icon="📈",
+        auth_type="OAUTH2",
+        credential_provider='google',
+        credential_store='provider_credentials',
+        live_capable=True,
+        sandbox_supported=True,
+        production_execution_allowed=True,
+        sla_minutes=1440,
+        notes='Search analytics, sitemaps and URL inspection.',
+    ),
+    IntegrationCapability(
+        provider="WEB_PUSH",
+        label="Web Push (PWA notifications)",
+        status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="web_push",
+        category="Communication",
+        icon="🔔",
+        auth_type="NONE",
+        credential_store='own_table',
+        live_capable=True,
+        production_execution_allowed=True,
+        sla_minutes=120,
+        notes='RFC 8291/8292 push to installed devices; the VAPID key pair is created and stored encrypted by the ERP itself.',
+    ),
+    IntegrationCapability(
+        provider="CBK_FOREX",
+        sync_op="CBK_FOREX",
+        label="CBK daily forex rates",
+        status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="cbk_forex",
+        category="Banking",
+        icon="💱",
+        auth_type="NONE",
+        credential_store='none',
+        live_capable=True,
+        production_execution_allowed=True,
+        sla_minutes=1440,
+        notes='Daily USD/GBP/EUR to KES read from the Central Bank of Kenya page; nothing to configure.',
+    ),
+    IntegrationCapability(
+        provider="CALENDAR_SYNC_GOOGLE", label="Google Calendar sync", status=IntegrationCapabilityStatus.DISABLED,
+        connector_code="google_calendar", category="Productivity", icon="📆", auth_type="OAUTH2",
+        credential_provider="google", credential_store="provider_credentials", live_capable=True, depends_on=("CALENDAR_SYNC",),
+        notes="Adapter exists but is disabled by default (owner decision: Microsoft 365 is the calendar provider).",
+    ),
+    IntegrationCapability(
+        provider="GMAIL_SYNC", label="Gmail mailbox sync", status=IntegrationCapabilityStatus.DISABLED,
+        connector_code="gmail", category="Communication", icon="📬", auth_type="OAUTH2",
+        credential_provider="google", credential_store="provider_credentials", live_capable=True,
+        notes="Adapter exists but is disabled by default (owner decision: Microsoft 365 is the mail provider).",
+    ),
+    IntegrationCapability(
+        provider="ESIGN_INTERNAL", label="ERP internal e-signature", status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="erp_esign", category="Documents", icon="🖋️", auth_type="NONE", live_capable=True,
+        production_execution_allowed=True, sla_minutes=1440,
+        notes="The ERP's own signature flow (esignature_service) stays active beside DocuSign; nothing to configure.",
+    ),
+    IntegrationCapability(
+        provider="WAREHOUSE_EXPORT_CLOUD", label="Warehouse export to Snowflake / BigQuery", status=IntegrationCapabilityStatus.DISABLED,
+        connector_code="warehouse_cloud", category="Analytics", icon="☁️", auth_type="API_KEY", live_capable=True, depends_on=("WAREHOUSE_EXPORT",),
+        notes="Adapters exist but are disabled by default (owner decision 2026-12-16).",
+    ),
+    IntegrationCapability(
+        provider="BANK_API_DIRECT", label="Bank API (direct connections)", status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="bank_api_direct", category="Banking", icon="🏦", auth_type="OAUTH2", credential_store="env_only",
+        live_capable=True, sandbox_supported=True, production_execution_allowed=True, frontend_route="/dashboard/bank-api",
+        sla_minutes=240, notes="Generic OAuth2 REST adapter configured by BANK_API_CONFIGS_JSON (one entry per bank); live-capable once configured. Payment initiation is not built: statements and balances only.",
+    ),
+    IntegrationCapability(
+        provider="EDGE_COLLECTOR", label="Factory edge collector", status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="edge_collector", category="IoT", icon="🏭", auth_type="API_KEY", credential_store="own_table",
+        live_capable=True, sandbox_supported=True, production_execution_allowed=True, frontend_route="/dashboard/iot", sla_minutes=15,
+        depends_on=("IOT",), notes="Modbus TCP, ASCII scales, REST poll and file drop are live-ready; OPC-UA, Modbus RTU and serial devices are pending packages.",
     ),
 )
+
+# Catalog entries with no adapter code yet: listed as coming soon, never executable.
+_PLANNED_CAPABILITIES: tuple[IntegrationCapability, ...] = (
+    IntegrationCapability(
+        provider="STRIPE",
+        label="Stripe Payments",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="stripe",
+        category="Payment",
+        icon="💳",
+        auth_type="API_KEY",
+        notes='Stripe is a card provider beside Pesapal (beta): routing KES to Pesapal and USD to Stripe via /payment-links/card/routing. API keys are saved in Finance > card payments; the webhook signing secret in Provider keys.',
+        credential_provider='stripe', credential_store='provider_credentials', live_capable=True, sandbox_supported=True, production_execution_allowed=True, requires_signature_validation=True, sla_minutes=60,
+    ),
+    IntegrationCapability(
+        provider="WOOCOMMERCE",
+        label="WooCommerce",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="woocommerce",
+        category="E-Commerce",
+        icon="🛍️",
+        auth_type="API_KEY",
+        notes='WooCommerce REST API v3 order import, stock push and signed webhooks, behind the shared e-commerce dispatch (beta: not yet run against a live store).',
+        credential_provider='woocommerce', credential_store='provider_credentials', live_capable=True, sandbox_supported=True, production_execution_allowed=True, requires_signature_validation=True, sync_op=None, sla_minutes=60,
+    ),
+    IntegrationCapability(
+        provider="JUMIA_SELLER",
+        label="Jumia Seller API",
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="jumia_seller",
+        category="E-Commerce",
+        icon="🏪",
+        auth_type="API_KEY",
+        notes='Jumia Seller Center API (HMAC-signed): order polling and stock push only. Unverified against a live Jumia account (beta).',
+        credential_provider='jumia', credential_store='provider_credentials', live_capable=True, production_execution_allowed=True, sla_minutes=120,
+    ),
+    IntegrationCapability(
+        provider="SENDGRID",
+        label="SendGrid Email",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="sendgrid",
+        category="Communication",
+        icon="📧",
+        auth_type="API_KEY",
+        notes='Only inbound delivery-event webhooks are verified; sending through the SendGrid API is not built.',
+    ),
+    IntegrationCapability(
+        provider="MAILGUN",
+        label="Mailgun",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="mailgun",
+        category="Communication",
+        icon="📮",
+        auth_type="API_KEY",
+        notes='Only inbound delivery-event webhooks are verified; sending through the Mailgun API is not built.',
+    ),
+    IntegrationCapability(
+        provider="QUICKBOOKS",
+        label="QuickBooks Online",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="quickbooks",
+        category="Accounting",
+        icon="📊",
+        auth_type="OAUTH2",
+        notes='Not built.',
+    ),
+    IntegrationCapability(
+        provider="XERO",
+        label="Xero",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="xero",
+        category="Accounting",
+        icon="📈",
+        auth_type="OAUTH2",
+        notes='Not built.',
+    ),
+    IntegrationCapability(
+        provider="SAGE",
+        label="Sage 300",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="sage",
+        category="Accounting",
+        icon="🗂️",
+        auth_type="API_KEY",
+        notes='Not built.',
+    ),
+    IntegrationCapability(
+        provider="GOOGLE_MAPS",
+        label="Google Maps Platform",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="google_maps",
+        category="Logistics",
+        icon="🗺️",
+        auth_type="API_KEY",
+        notes='Not built (only map links are generated).',
+    ),
+    IntegrationCapability(
+        provider="DHL_EXPRESS",
+        label="DHL Express API",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="dhl_express",
+        category="Logistics",
+        icon="📦",
+        auth_type="API_KEY",
+        notes='Not built.',
+    ),
+    IntegrationCapability(
+        provider="SENDY",
+        label="Sendy Logistics (Kenya)",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="sendy",
+        category="Logistics",
+        icon="🚚",
+        auth_type="API_KEY",
+        notes='Not built.',
+    ),
+    IntegrationCapability(
+        provider="OPC_UA",
+        label="OPC-UA (PLC/SCADA)",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="opc_ua",
+        category="IoT",
+        icon="⚙️",
+        auth_type="BASIC",
+        notes='Pending a package: OPC-UA, Modbus RTU and serial devices are not built yet; the edge collector (EDGE_COLLECTOR) covers Modbus TCP, ASCII scales, REST poll and file drop.',
+    ),
+    IntegrationCapability(
+        provider="GOOGLE_ANALYTICS",
+        label="Google Analytics 4",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="google_analytics",
+        category="Analytics",
+        icon="📉",
+        auth_type="OAUTH2",
+        notes='Not built.',
+    ),
+    IntegrationCapability(
+        provider="KEBS",
+        label="KEBS Standards API",
+        status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="kebs",
+        category="Regulatory",
+        icon="✅",
+        auth_type="API_KEY",
+        notes='Permit tracking only, inside the ERP: KEBS offers no external API, so there is nothing to connect.',
+    ),
+    IntegrationCapability(
+        provider="EQUITY_BANK",
+        label="Equity Bank API",
+        status=IntegrationCapabilityStatus.PLANNED,
+        connector_code="equity_bank",
+        category="Banking",
+        icon="🏦",
+        auth_type="API_KEY",
+        notes='Not built; use statement file import.',
+    ),
+)
+
+CAPABILITIES = CAPABILITIES + _ADAPTER_CAPABILITIES + _PLANNED_CAPABILITIES
 
 _CAPABILITY_BY_PROVIDER = {capability.provider: capability for capability in CAPABILITIES}
 
@@ -234,7 +807,7 @@ def can_execute_in_environment(
 ) -> bool:
     env = (environment or settings.ENVIRONMENT).lower()
     status = effective_capability_status(capability)
-    if status == IntegrationCapabilityStatus.DISABLED:
+    if status in {IntegrationCapabilityStatus.DISABLED, IntegrationCapabilityStatus.PLANNED}:
         return False
     if env == "production" and status in {
         IntegrationCapabilityStatus.SIMULATED_ONLY,
@@ -252,6 +825,8 @@ def production_block_reason(capability: IntegrationCapability) -> str | None:
         return None
     if status == IntegrationCapabilityStatus.DISABLED:
         return "Provider is disabled."
+    if status == IntegrationCapabilityStatus.PLANNED:
+        return "Provider is planned: no adapter exists yet."
     if status == IntegrationCapabilityStatus.STUB_ONLY:
         return "Provider is stub-only and must not execute in production."
     if status == IntegrationCapabilityStatus.SIMULATED_ONLY:
@@ -269,3 +844,23 @@ def iter_blocked_production_capabilities(
         for capability in capabilities
         if not can_execute_in_environment(capability, environment="production")
     )
+
+
+def marketplace_status(capability: IntegrationCapability) -> str:
+    """Marketplace badge DERIVED from the registry: active = live-ready, beta = sandbox/simulated, coming_soon = stub/planned/disabled."""
+    status = effective_capability_status(capability)
+    if status == IntegrationCapabilityStatus.LIVE_READY:
+        return "active"
+    if status in {IntegrationCapabilityStatus.SANDBOX_READY, IntegrationCapabilityStatus.SIMULATED_ONLY}:
+        return "beta"
+    return "coming_soon"
+
+
+def marketplace_capabilities() -> tuple[IntegrationCapability, ...]:
+    """Capabilities listed in the integration marketplace (those with a connector code)."""
+    return tuple(c for c in CAPABILITIES if c.connector_code)
+
+
+def get_capability_by_connector_code(code: str) -> IntegrationCapability | None:
+    code = (code or "").lower()
+    return next((c for c in CAPABILITIES if c.connector_code == code), None)

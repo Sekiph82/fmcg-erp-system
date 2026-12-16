@@ -16,11 +16,13 @@ async def send_otp_sms(to_number: str, otp: str) -> None:
 
     if not settings.SMS_PROVIDER or not settings.SMS_ACCOUNT_SID:
         raise RuntimeError(
-            "SMS OTP delivery not configured. Set SMS_PROVIDER=twilio and SMS_ACCOUNT_SID/SMS_AUTH_TOKEN."
+            "SMS OTP delivery not configured. Enter the Africa's Talking (or Twilio) credentials under Integrations > Provider keys."
         )
 
     if settings.SMS_PROVIDER == "twilio":
         await _send_twilio(to_number, otp)
+    elif settings.SMS_PROVIDER == "africastalking":
+        await send_text(to_number, f"Your {settings.PROJECT_NAME} code: {otp}. Expires in 5 minutes.")
     else:
         raise RuntimeError(f"Unknown SMS provider: {settings.SMS_PROVIDER!r}")
 

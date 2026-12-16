@@ -16613,7 +16613,15 @@
   "plant manager also approves": "plant manager also approves",
   "Note (required to reject)": "Note (required to reject)",
   "Count, transfer, scrap and sample draw by scanning": "Count, transfer, scrap and sample draw by scanning",
-  "Managers approve counts, transfers, scrap and samples": "Managers approve counts, transfers, scrap and samples"
+  "Managers approve counts, transfers, scrap and samples": "Managers approve counts, transfers, scrap and samples",
+  "Credentials missing": "Credentials missing",
+  "Disabled by default": "Disabled by default",
+  "The connection test could not be run.": "The connection test could not be run.",
+  "Last test": "Last test",
+  "E-commerce and IoT machine sync": "E-commerce and IoT machine sync",
+  "Could not load the version history.": "Could not load the version history.",
+  "The rollback was refused.": "The rollback was refused.",
+  "Needed by:": "Needed by:"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33229,7 +33237,15 @@
   "plant manager also approves": "meneja wa kiwanda pia anaidhinisha",
   "Note (required to reject)": "Maelezo (yanahitajika kukataa)",
   "Count, transfer, scrap and sample draw by scanning": "Hesabu, uhamisho, uharibifu na uchukuzi wa sampuli kwa kuchanganua",
-  "Managers approve counts, transfers, scrap and samples": "Mameneja huidhinisha hesabu, uhamisho, uharibifu na sampuli"
+  "Managers approve counts, transfers, scrap and samples": "Mameneja huidhinisha hesabu, uhamisho, uharibifu na sampuli",
+  "Credentials missing": "Vitambulisho havipo",
+  "Disabled by default": "Imezimwa awali",
+  "The connection test could not be run.": "Jaribio la muunganisho halikuweza kuendeshwa.",
+  "Last test": "Jaribio la mwisho",
+  "E-commerce and IoT machine sync": "Usawazishaji wa biashara ya mtandaoni na mashine za IoT",
+  "Could not load the version history.": "Historia ya matoleo haikuweza kupakiwa.",
+  "The rollback was refused.": "Urejeshaji ulikataliwa.",
+  "Needed by:": "Inahitajika na:"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49845,6 +49861,14 @@
   "plant manager also approves": "fabrika müdürü de onaylar",
   "Note (required to reject)": "Not (reddetmek için gerekli)",
   "Count, transfer, scrap and sample draw by scanning": "Tarayarak sayım, transfer, hurda ve numune alma",
-  "Managers approve counts, transfers, scrap and samples": "Yöneticiler sayım, transfer, hurda ve numuneleri onaylar"
+  "Managers approve counts, transfers, scrap and samples": "Yöneticiler sayım, transfer, hurda ve numuneleri onaylar",
+  "Credentials missing": "Kimlik bilgileri eksik",
+  "Disabled by default": "Varsayılan olarak kapalı",
+  "The connection test could not be run.": "Bağlantı testi çalıştırılamadı.",
+  "Last test": "Son test",
+  "E-commerce and IoT machine sync": "E-ticaret ve IoT makine senkronizasyonu",
+  "Could not load the version history.": "Sürüm geçmişi yüklenemedi.",
+  "The rollback was refused.": "Geri alma reddedildi.",
+  "Needed by:": "Gerekli olduğu yer:"
  }
 }

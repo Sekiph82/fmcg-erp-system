@@ -8,7 +8,7 @@ from __future__ import annotations
 import uuid
 import enum
 from sqlalchemy import (
-    Column, String, Text, Numeric, Boolean, Integer,
+    Column, String, Text, Numeric, Boolean, Integer, BigInteger,
     ForeignKey, Enum, DateTime, Date, UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import UUID
@@ -21,7 +21,6 @@ from app.db.base import Base, TimestampMixin
 
 class IntegrationProvider(str, enum.Enum):
     MPESA = "MPESA"
-    CRM = "CRM"
     SHOPIFY = "SHOPIFY"
     WOOCOMMERCE = "WOOCOMMERCE"
     BARCODE = "BARCODE"
@@ -109,6 +108,87 @@ class IntegrationLog(Base, TimestampMixin):
     idempotency_key = Column(String(200), nullable=True, index=True)  # replay prevention
 
 
+# ── Circuit breaker state (M60 INT-052) ──────────────────────────────────────
+
+class IntegrationCircuit(Base, TimestampMixin):
+    """Circuit breaker of one connector for one company: CLOSED (calls allowed), OPEN (refused until next_attempt_at) or
+    HALF_OPEN (one probe call allowed). Tenant table; (company_id, connector) is unique."""
+    __tablename__ = "integration_circuit_state"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    connector = Column(String(60), nullable=False)           # capability key, e.g. META_ADS
+    state = Column(String(10), nullable=False, default="CLOSED")
+    consecutive_failures = Column(Integer, nullable=False, default=0)
+    trip_count = Column(Integer, nullable=False, default=0)  # consecutive trips without a success: the cooldown doubles
+    opened_at = Column(DateTime(timezone=True), nullable=True)
+    next_attempt_at = Column(DateTime(timezone=True), nullable=True)
+    last_error = Column(Text, nullable=True)
+    last_success_at = Column(DateTime(timezone=True), nullable=True)
+    sla_alerted_at = Column(DateTime(timezone=True), nullable=True)
+
+
+# ── Connector config versions (M60 INT-046) ───────────────────────────────────
+
+class IntegrationConfigVersion(Base, TimestampMixin):
+    """Every change of an installation's config / environment / connector version is kept, so it can be rolled back.
+    config_json holds only non-secret settings and the credential reference; secrets live in the encrypted store."""
+    __tablename__ = "integration_config_versions"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    connector_code = Column(String(100), nullable=False, index=True)
+    tenant_key = Column(String(100), nullable=False, default="default")
+    version_no = Column(Integer, nullable=False)
+    config_json = Column(Text, nullable=True)
+    environment = Column(String(20), nullable=False, default="sandbox")
+    installed_version = Column(String(40), nullable=False, default="1.0.0")
+    reason = Column(String(200), nullable=True)
+    created_by_id = Column(UUID(as_uuid=True), nullable=True)
+
+
+# ── Usage metering, cost ledger and volume reconciliation (M60 INT-053/054/056) ───────────────────────────────
+
+class IntegrationUsage(Base, TimestampMixin):
+    """Per connector and day: calls, rows moved, bytes and errors (tenant table; (company, connector, day) unique)."""
+    __tablename__ = "integration_usage"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    connector = Column(String(60), nullable=False)
+    day = Column(Date, nullable=False)
+    calls = Column(Integer, nullable=False, default=0)
+    rows = Column(Integer, nullable=False, default=0)
+    bytes = Column(BigInteger, nullable=False, default=0)
+    errors = Column(Integer, nullable=False, default=0)
+
+
+class IntegrationCostEntry(Base, TimestampMixin):
+    """Central cost ledger: one row per billed API cost (SMS, image generation, ...). AI usage and ad spend are read from their own
+    tables by the cost report, so they are never double counted here."""
+    __tablename__ = "integration_cost_ledger"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    connector = Column(String(60), nullable=False, index=True)
+    source = Column(String(20), nullable=False)               # sms | image | voice | api | other
+    amount = Column(Numeric(16, 6), nullable=False)
+    currency = Column(String(3), nullable=False, default="USD")
+    reference = Column(String(200), nullable=True)
+    occurred_at = Column(DateTime(timezone=True), nullable=False)
+
+
+class IntegrationReconciliation(Base, TimestampMixin):
+    """Applied-volume reconciliation: what the ERP sent to a target against what the target acknowledged."""
+    __tablename__ = "integration_reconciliation"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    connector = Column(String(60), nullable=False, index=True)
+    period_start = Column(DateTime(timezone=True), nullable=False)
+    period_end = Column(DateTime(timezone=True), nullable=False)
+    sent = Column(Integer, nullable=False)
+    acknowledged = Column(Integer, nullable=False)
+    difference = Column(Integer, nullable=False)
+    status = Column(String(10), nullable=False)               # MATCHED | MISMATCH
+    detail = Column(Text, nullable=True)
+
+
 # ── M-Pesa Transaction (Integration layer) ───────────────────────────────────
 
 class IntegrationMpesaTransaction(Base, TimestampMixin):
@@ -166,7 +246,7 @@ class CrmCustomerMapping(Base, TimestampMixin):
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     customer_id = Column(UUID(as_uuid=True), ForeignKey("customers.id", ondelete="CASCADE"), nullable=False, index=True)
-    crm_provider = Column(String(100), nullable=False)   # "salesforce" | "hubspot" | "zoho"
+    crm_provider = Column(String(100), nullable=False)   # "SHOPIFY": the platform whose buyer id this row links
     external_crm_id = Column(String(200), nullable=False)
     sync_status = Column(Enum(SyncStatus), nullable=False, default=SyncStatus.PENDING)
     sync_direction = Column(String(20), nullable=False, default="BIDIRECTIONAL")  # PUSH|PULL|BIDIRECTIONAL

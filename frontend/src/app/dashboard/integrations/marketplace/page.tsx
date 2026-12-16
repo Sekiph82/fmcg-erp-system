@@ -8,6 +8,8 @@ import {
   MarketplaceConnector,
   PluginLifecycleEvent,
   PluginLifecycleAction,
+  ConfigVersion,
+  DependencyMap,
 } from "@/lib/integrations";
 import { tx } from "@/lib/i18n/core";
 
@@ -33,6 +35,29 @@ const AUTH_COLOR: Record<string, string> = {
   WEBHOOK: "bg-orange-50 text-orange-600",
 };
 
+function ConfigHistory({ code, tenantKey, onDone }: { code: string; tenantKey: string; onDone: () => void }) {
+  const [rows, setRows] = useState<ConfigVersion[] | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  useEffect(() => {
+    integrationsApi.listConfigVersions(code, tenantKey).then(setRows).catch(() => setMsg(tx("Could not load the version history.")));
+  }, [code, tenantKey]);
+  const rollback = async (n: number) => {
+    try { await integrationsApi.rollbackConfig(code, n, tenantKey); onDone(); }
+    catch { setMsg(tx("The rollback was refused.")); }
+  };
+  return (
+    <div className="text-xs border rounded p-2 space-y-1 bg-gray-50">
+      {msg && <p className="text-red-700">{msg}</p>}
+      {(rows ?? []).map((r, i) => (
+        <div key={r.version_no} className="flex items-center justify-between gap-2">
+          <span>v{r.version_no} · {r.installed_version} · {r.reason ?? "-"} · {new Date(r.created_at).toLocaleString()}</span>
+          {i > 0 && <button onClick={() => rollback(r.version_no)} className="border rounded px-2 py-0.5 text-blue-700 border-blue-300">{tx("Roll back")}</button>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function IntegrationMarketplacePage() {
   const [connectors, setConnectors] = useState<MarketplaceConnector[]>([]);
   const [categories, setCategories] = useState<MarketplaceCategory[]>([]);
@@ -45,12 +70,14 @@ export default function IntegrationMarketplacePage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [testResult, setTestResult] = useState<Record<string, { result: string; message: string }>>({});
   const [error, setError] = useState<string | null>(null);
+  const [deps, setDeps] = useState<DependencyMap | null>(null);
+  const [historyOf, setHistoryOf] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const [items, cats, audit] = await Promise.all([
+      const [items, cats, audit, depMap] = await Promise.all([
         integrationsApi.listMarketplace({
           category: filterCat || undefined,
           status: filterStatus || undefined,
@@ -58,7 +85,9 @@ export default function IntegrationMarketplacePage() {
         }),
         integrationsApi.listMarketplaceCategories(),
         integrationsApi.listPluginEvents({ tenant_key: tenantKey, limit: 12 }),
+        integrationsApi.getDependencyMap(tenantKey),
       ]);
+      setDeps(depMap);
       setConnectors(items);
       setCategories(cats);
       setEvents(audit);
@@ -221,6 +250,9 @@ export default function IntegrationMarketplacePage() {
                           </div>
                           <div className="flex flex-col items-end gap-1">
                             <span className={`text-xs rounded-full px-2 py-0.5 ${STATUS_COLOR[connector.status]}`}>{connector.status.replace("_", " ")}</span>
+                            {connector.credentials_state === "NOT_SET" && (
+                              <span className="text-xs rounded-full px-2 py-0.5 bg-amber-100 text-amber-800">{tx("Credentials missing")}</span>
+                            )}
                             {connector.installation_status && (
                               <span className={`text-xs rounded-full px-2 py-0.5 ${INSTALL_COLOR[connector.installation_status]}`}>
                                 {connector.installation_status.replace("_", " ")}
@@ -239,6 +271,9 @@ export default function IntegrationMarketplacePage() {
                         {connector.dependency_codes.length > 0 && (
                           <p className="text-xs text-gray-500">{tx("Requires:")} {connector.dependency_codes.join(", ")}</p>
                         )}
+                        {(deps?.nodes.find((n) => n.connector_code === connector.connector_code)?.required_by.length ?? 0) > 0 && (
+                          <p className="text-xs text-gray-500">{tx("Needed by:")} {deps?.nodes.find((n) => n.connector_code === connector.connector_code)?.required_by.join(", ")}</p>
+                        )}
                         {connector.config_guide && <p className="text-xs text-gray-500 leading-relaxed">{connector.config_guide}</p>}
 
                         {result && (
@@ -247,6 +282,7 @@ export default function IntegrationMarketplacePage() {
                           </div>
                         )}
 
+                        {historyOf === connector.connector_code && <ConfigHistory code={connector.connector_code} tenantKey={tenantKey} onDone={load} />}
                         <div className="flex flex-wrap gap-2">
                           {!installed && !disabled && installable && (
                             <button onClick={() => runAction(connector, "install")} disabled={busy === `${connector.connector_code}:install`} className="text-xs border rounded px-3 py-1.5 text-green-700 border-green-300 bg-green-50 hover:bg-green-100 disabled:opacity-50">{tx("Install")}</button>
@@ -259,6 +295,12 @@ export default function IntegrationMarketplacePage() {
                           )}
                           {(installed || disabled) && (
                             <button onClick={() => runAction(connector, "uninstall")} disabled={busy === `${connector.connector_code}:uninstall`} className="text-xs border rounded px-3 py-1.5 text-red-700 border-red-300 bg-red-50 hover:bg-red-100 disabled:opacity-50">{tx("Uninstall")}</button>
+                          )}
+                          {installed && connector.installed_version && connector.installed_version !== connector.current_version && (
+                            <button onClick={() => runAction(connector, "update")} disabled={busy === `${connector.connector_code}:update`} className="text-xs border rounded px-3 py-1.5 text-blue-700 border-blue-300 bg-blue-50 hover:bg-blue-100 disabled:opacity-50">{tx("Update")}</button>
+                          )}
+                          {(installed || disabled) && (
+                            <button onClick={() => setHistoryOf(historyOf === connector.connector_code ? null : connector.connector_code)} className="text-xs border rounded px-3 py-1.5 text-gray-600 border-gray-300 hover:bg-gray-50">{tx("History")}</button>
                           )}
                           {connector.status !== "coming_soon" && (
                             <button onClick={() => handleTest(connector.connector_code)} disabled={busy === `${connector.connector_code}:test`} className="text-xs border rounded px-3 py-1.5 text-gray-600 border-gray-300 hover:bg-gray-50 disabled:opacity-50">{tx("Test")}</button>

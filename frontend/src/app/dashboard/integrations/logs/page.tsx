@@ -11,7 +11,7 @@ import {
 import { tx } from "@/lib/i18n/core";
 
 const PROVIDERS: (IntegrationProvider | "")[] = [
-  "", "MPESA", "CRM", "SHOPIFY", "WOOCOMMERCE", "BARCODE", "IOT", "GENERIC",
+  "", "MPESA", "SHOPIFY", "WOOCOMMERCE", "BARCODE", "IOT", "GENERIC",
 ];
 const STATUSES: (IntegrationLogStatus | "")[] = ["", "SUCCESS", "FAILED", "PENDING", "RETRYING"];
 
@@ -23,7 +23,7 @@ const STATUS_CFG: Record<string, string> = {
 };
 
 const PROVIDER_ICONS: Record<string, string> = {
-  MPESA: "📱", CRM: "👥", SHOPIFY: "🛒", WOOCOMMERCE: "🛍️",
+  MPESA: "📱", SHOPIFY: "🛒", WOOCOMMERCE: "🛍️",
   BARCODE: "📷", IOT: "🏭", GENERIC: "🔌",
 };
 
