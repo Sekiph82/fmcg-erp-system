@@ -16682,7 +16682,10 @@
   "The 3D viewer could not load; download the file to open it.": "The 3D viewer could not load; download the file to open it.",
   "Loading the 3D viewer…": "Loading the 3D viewer…",
   "download only": "download only",
-  "This file contains active content and is not shown; download it instead.": "This file contains active content and is not shown; download it instead."
+  "This file contains active content and is not shown; download it instead.": "This file contains active content and is not shown; download it instead.",
+  "Standardization Mark (SM)": "Standardization Mark (SM)",
+  "Diamond Mark (DM)": "Diamond Mark (DM)",
+  "Import Standardization Mark (ISM)": "Import Standardization Mark (ISM)"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33367,7 +33370,10 @@
   "The 3D viewer could not load; download the file to open it.": "Kitazamaji cha 3D hakikuweza kupakia; pakua faili ili kuifungua.",
   "Loading the 3D viewer…": "Inapakia kitazamaji cha 3D…",
   "download only": "vya kupakua tu",
-  "This file contains active content and is not shown; download it instead.": "Faili hii ina maudhui amilifu na haionyeshwi; ipakue badala yake."
+  "This file contains active content and is not shown; download it instead.": "Faili hii ina maudhui amilifu na haionyeshwi; ipakue badala yake.",
+  "Standardization Mark (SM)": "Alama ya Viwango (SM)",
+  "Diamond Mark (DM)": "Alama ya Almasi (DM)",
+  "Import Standardization Mark (ISM)": "Alama ya Viwango vya Uagizaji (ISM)"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -50052,6 +50058,9 @@
   "The 3D viewer could not load; download the file to open it.": "3B görüntüleyici yüklenemedi; açmak için dosyayı indirin.",
   "Loading the 3D viewer…": "3B görüntüleyici yükleniyor…",
   "download only": "yalnızca indirme",
-  "This file contains active content and is not shown; download it instead.": "Bu dosya etkin içerik barındırıyor ve gösterilmiyor; bunun yerine indirin."
+  "This file contains active content and is not shown; download it instead.": "Bu dosya etkin içerik barındırıyor ve gösterilmiyor; bunun yerine indirin.",
+  "Standardization Mark (SM)": "Standardizasyon İşareti (SM)",
+  "Diamond Mark (DM)": "Elmas İşareti (DM)",
+  "Import Standardization Mark (ISM)": "İthalat Standardizasyon İşareti (ISM)"
  }
 }

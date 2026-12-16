@@ -1,0 +1,4 @@
+No-DB suite (backend/tests, DATABASE_URL unset): 2710 passed, 1263 skipped (DB-gated), 0 failed, 0 errors.
+Includes message catalogue (test_m52_backend_message_catalog) and authz inventory (test_m52_s01_t006_authz_inventory).
+Frontend: tsc --noEmit clean; eslint 0 errors on every touched file; node unit tests all pass except tests/unit/i18n.test.mjs "codemod is idempotent"
+(would_wrap 24, all in other groups' files: crm/data-sync, developer/keys, integrations/marketplace, marketing/brand-vault, DashboardShell, DocumentPanel; none in files touched here).

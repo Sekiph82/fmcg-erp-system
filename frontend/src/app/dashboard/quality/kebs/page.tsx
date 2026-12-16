@@ -5,13 +5,13 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api";
-import { tx } from "@/lib/i18n/core";
+import { tx, lx } from "@/lib/i18n/core";
 
 type Req = { product_id: string; sku: string; name: string; note: string | null };
 type Cert = { id: string; certificate_number: string | null; permit_type: string | null; entity_id: string | null; expiry_date: string | null; days_to_expiry: number | null; status: string; document_url: string | null; is_active: boolean };
 type Prod = { id: string; sku: string; name: string };
 const base = "/api/v1/regulatory-certs";
-const MARKS: Record<string, string> = { SM: "Standardization Mark (SM)", DM: "Diamond Mark (DM)", ISM: "Import Standardization Mark (ISM)" };
+const MARKS: Record<string, string> = lx(() => ({ SM: tx("Standardization Mark (SM)"), DM: tx("Diamond Mark (DM)"), ISM: tx("Import Standardization Mark (ISM)") }));
 const detail = (e: unknown) => { const d = (e as { response?: { data?: { detail?: unknown } } } | null)?.response?.data?.detail; return typeof d === "string" ? d : null; };
 
 function standing(certs: Cert[]): { key: "ok" | "soon" | "expired" | "missing"; cert: Cert | null } {
