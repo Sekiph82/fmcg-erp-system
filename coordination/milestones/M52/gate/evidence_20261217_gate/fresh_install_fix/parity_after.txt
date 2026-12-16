@@ -1,0 +1,2 @@
+{"lineage_db": "m70l_tmpl", "fresh_db": "m70_tmpl", "columns_only_one_side": 0, "type": 0, "default": 0, "nullable": 0, "check_only_lineage": 0, "check_only_fresh": 0, "plain_index_only_lineage": 0, "plain_index_only_fresh": 0, "unique_only_lineage": 0, "unique_only_fresh": 0, "accepted_unique_shape_global_vs_per_company": 20}
+exit 0

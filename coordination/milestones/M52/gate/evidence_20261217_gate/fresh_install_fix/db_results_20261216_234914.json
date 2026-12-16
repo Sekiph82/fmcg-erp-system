@@ -1,0 +1,635 @@
+{
+  "sha": "64fade6f0e685db797373e608d776d76d30316d0",
+  "code_state_start": {
+    "sha": "64fade6f0e685db797373e608d776d76d30316d0",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/alembic/versions/20270102_0145_so_line_backorder_production.py",
+      " M backend/app/db/tenancy.py",
+      "?? backend/alembic/versions/20270126_0310_fresh_install_schema_parity.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "64fade6f0e685db797373e608d776d76d30316d0",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/alembic/versions/20270102_0145_so_line_backorder_production.py",
+      " M backend/app/db/tenancy.py",
+      "?? backend/alembic/versions/20270126_0310_fresh_install_schema_parity.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m70l_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 25
+  },
+  "results": [
+    {
+      "file": "test_m08_s03_t001_transition_guards_db.py",
+      "flags": [
+        "M08_S03_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M08_S03_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m08_s03_t001_9b4a6dbe93dbba8814898695",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m08_s03_t001_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "15 passed, 12 warnings in 5.63s",
+      "counts": {
+        "passed": 15
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m20_v03_acceptance.py",
+      "flags": [
+        "M20_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M20_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m20_cjx9jq_e192d7bd91821aaf799b099b",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m20_[a-z0-9]+_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "20 passed, 76 warnings in 25.45s",
+      "counts": {
+        "passed": 20
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m23_s03_t003_execution_idempotency.py",
+      "flags": [
+        "M23_S03_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M23_S03_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m23_s03_t003_4d85770c33052130a84256b7",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m23_s03_t003_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "8 passed, 15 warnings in 4.98s",
+      "counts": {
+        "passed": 8
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m23_s04_t003_shop_floor_integration_db.py",
+      "flags": [
+        "M23_S04_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M23_S04_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m23_s04_t003_fea7a6a998d378d10df2049e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m23_s04_t003_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "3 passed, 15 warnings in 4.54s",
+      "counts": {
+        "passed": 3
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m25_s02_t003_landed_cost_actuals.py",
+      "flags": [
+        "M25_S02_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M25_S02_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m25_s02_t003_dc935deb5b3a00cc4732",
+      "needs_db2": false,
+      "prep": true,
+      "services": [],
+      "class": "RUN",
+      "note": "legacy prep: downgrade/seed/upgrade",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m25_s02_t003_[a-f0-9]{20}"
+        ],
+        "startswith": []
+      },
+      "summary": "4 passed, 1 warning in 4.48s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m25_s02_t004_currency_rates.py",
+      "flags": [
+        "M25_S02_T004_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M25_S02_T004_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m25_s02_t004_62288958e4473ff5fe41",
+      "needs_db2": false,
+      "prep": true,
+      "services": [],
+      "class": "RUN",
+      "note": "legacy prep: downgrade/seed/upgrade",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m25_s02_t004_[a-f0-9]{20}"
+        ],
+        "startswith": []
+      },
+      "summary": "8 passed, 1 warning in 4.37s",
+      "counts": {
+        "passed": 8
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m31_s01_t001_api_client_registry.py",
+      "flags": [
+        "M31_S01_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M31_S01_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m31_s01_t001_11f2d2505964b84a72d26550",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m31_s01_t001_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "4 passed, 77 warnings in 50.17s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m31_s01_t002_credential_lifecycle.py",
+      "flags": [
+        "M31_S01_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M31_S01_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m31_s01_t002_25eb309adb1c9cab8549fc33",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m31_s01_t002_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "2 passed, 79 warnings in 49.80s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m31_s02_t002_event_schema_governance_db.py",
+      "flags": [
+        "M31_S02_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M31_S02_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m31_s02_t002_84aa82f97dbf779064816466",
+      "needs_db2": false,
+      "prep": true,
+      "services": [],
+      "class": "RUN",
+      "note": "legacy prep: downgrade/seed/upgrade",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m31_s02_t002_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "4 passed, 76 warnings in 11.79s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m34_s01_t001_sourcing_event.py",
+      "flags": [
+        "M34_S01_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M34_S01_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m34_s01_t001_5bd7ecbbd73227be6d35ad74",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m34_s01_t001_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "11 passed, 1 warning in 85.78s (0:01:25)",
+      "counts": {
+        "passed": 11
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m38_s02_field_app_db.py",
+      "flags": [
+        "M38_S02_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M38_S02_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m38_s02_32035d00f0b4c8e0a06029ca",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m38_s02_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 96 warnings in 13.61s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m40_s01_t002_technician_jobs_db.py",
+      "flags": [
+        "M40_S01_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M40_S01_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m40_s01_t002_5bad88720c0b5b257250f8c4",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m40_s01_t002_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 1 warning in 5.10s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m43_s01_t007_quotas_db.py",
+      "flags": [
+        "M43_S01_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_9e3c909edbe9bd200685",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 1 warning in 4.57s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m43_s01_t010_playbooks_db.py",
+      "flags": [
+        "M43_S01_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_ed520318b91e9207474e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 76 warnings in 13.24s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m43_s01_t015_contacts_db.py",
+      "flags": [
+        "M43_S01_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_6c6e5d7fb811c744030b",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 1 warning in 4.51s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m45_s01_t014_cpq.py",
+      "flags": [
+        "M45_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_850aa9931ae1c0bd158f",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 78 warnings in 14.70s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_rf_se4_populated_downgrade.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_2e562010ba4df5167157",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 2 warnings in 73.16s (0:01:13)",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t017_tenancy_db.py",
+      "flags": [
+        "M52_T017_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c1972d84ce63d38be96b",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "46 passed, 131 warnings in 141.94s (0:02:21)",
+      "counts": {
+        "passed": 46
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m54_ops_alerts_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_a5c21c3eef85c98465ba",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 15 warnings in 5.63s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m56_document_templates_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_9db40ecc0bcd20262f19",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 88 warnings in 36.06s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_canonical_downtime.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_d2915c4f89e08eac3259",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 76 warnings in 31.01s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_canonical_links.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_26546012d19e03f3c0fc",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 76 warnings in 30.90s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_layered_stores.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_83f27a57227e6b696279",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 84 warnings in 29.80s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_supplier_price_revisions.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_b61ba8df587b2181e68c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 77 warnings in 29.88s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g1b_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_27be7d3afd33f961a5ed",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 1 warning in 8.81s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

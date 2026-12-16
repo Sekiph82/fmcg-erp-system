@@ -1,0 +1,31 @@
+SHA 64fade6f0e685db797373e608d776d76d30316d0 tree_dirty=[]
+code: 64fade6f0e685db797373e608d776d76d30316d0 tree_dirty=False
+[1/25] PASS             test_m08_s03_t001_transition_guards_db.py: 15 passed, 12 warnings in 5.67s
+[2/25] PASS             test_m20_v03_acceptance.py: 20 passed, 76 warnings in 26.03s
+[3/25] PASS             test_m23_s03_t003_execution_idempotency.py: 8 passed, 15 warnings in 4.91s
+[4/25] PASS             test_m23_s04_t003_shop_floor_integration_db.py: 3 passed, 15 warnings in 4.67s
+[5/25] PASS             test_m25_s02_t003_landed_cost_actuals.py: 4 passed, 1 warning in 4.55s
+[6/25] PASS             test_m25_s02_t004_currency_rates.py: 8 passed, 1 warning in 4.53s
+[7/25] PASS             test_m31_s01_t001_api_client_registry.py: 4 passed, 77 warnings in 50.70s
+[8/25] PASS             test_m31_s01_t002_credential_lifecycle.py: 2 passed, 79 warnings in 51.05s
+[9/25] PASS             test_m31_s02_t002_event_schema_governance_db.py: 4 passed, 76 warnings in 12.30s
+[10/25] PASS             test_m34_s01_t001_sourcing_event.py: 11 passed, 1 warning in 87.13s (0:01:27)
+[11/25] PASS             test_m38_s02_field_app_db.py: 1 passed, 96 warnings in 14.02s
+[12/25] PASS             test_m40_s01_t002_technician_jobs_db.py: 1 passed, 1 warning in 4.94s
+[13/25] PASS             test_m43_s01_t007_quotas_db.py: 1 passed, 1 warning in 4.80s
+[14/25] PASS             test_m43_s01_t010_playbooks_db.py: 4 passed, 76 warnings in 13.86s
+[15/25] PASS             test_m43_s01_t015_contacts_db.py: 2 passed, 1 warning in 4.59s
+[16/25] PASS             test_m45_s01_t014_cpq.py: 2 passed, 78 warnings in 14.82s
+[17/25] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed, 2 warnings in 74.64s (0:01:14)
+[18/25] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 144.41s (0:02:24)
+[19/25] PASS             test_m54_ops_alerts_db.py: 1 passed, 15 warnings in 5.58s
+[20/25] PASS             test_m56_document_templates_db.py: 6 passed, 88 warnings in 30.30s
+[21/25] PASS             test_m57_canonical_downtime.py: 1 passed, 76 warnings in 27.15s
+[22/25] PASS             test_m57_canonical_links.py: 1 passed, 76 warnings in 27.80s
+[23/25] PASS             test_m57_layered_stores.py: 1 passed, 84 warnings in 27.10s
+[24/25] PASS             test_m57_supplier_price_revisions.py: 2 passed, 77 warnings in 25.97s
+[25/25] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.23s
+TOTAL files=25 PASS=25
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M52\gate\evidence_20261217_gate\partA\db_results\db_results_20261216_230415.md
+exit 0
+SHA end 64fade6f0e685db797373e608d776d76d30316d0 tree_dirty=[]

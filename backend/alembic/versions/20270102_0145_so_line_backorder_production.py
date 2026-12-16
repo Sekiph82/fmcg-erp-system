@@ -29,5 +29,11 @@ def upgrade() -> None:
 def downgrade() -> None:
     op.drop_index("ix_so_lines_production_order_id", table_name="so_lines")
     op.drop_column("so_lines", "production_plan_note")
-    op.drop_column("so_lines", "production_order_id")
+    # a database installed from empty (baseline create_all) had this column when 0090 built the company-reference triggers
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("m57_0096", Path(__file__).with_name("20261205_0096_m57_stock_movement_reversal.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    m.drop_column_under_company_triggers("so_lines", "production_order_id")
     op.drop_column("so_lines", "production_planned_qty")

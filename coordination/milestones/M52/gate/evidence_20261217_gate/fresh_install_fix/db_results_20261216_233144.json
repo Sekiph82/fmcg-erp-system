@@ -1,0 +1,630 @@
+{
+  "sha": "64fade6f0e685db797373e608d776d76d30316d0",
+  "code_state_start": {
+    "sha": "64fade6f0e685db797373e608d776d76d30316d0",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/alembic/versions/20270102_0145_so_line_backorder_production.py",
+      "?? backend/alembic/versions/20270126_0310_fresh_install_schema_parity.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "64fade6f0e685db797373e608d776d76d30316d0",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/alembic/versions/20270102_0145_so_line_backorder_production.py",
+      " M backend/app/db/tenancy.py",
+      "?? backend/alembic/versions/20270126_0310_fresh_install_schema_parity.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m70_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 19,
+    "ERROR": 3,
+    "FAIL": 3
+  },
+  "results": [
+    {
+      "file": "test_m08_s03_t001_transition_guards_db.py",
+      "flags": [
+        "M08_S03_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M08_S03_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m08_s03_t001_c745f0cc04228a3da4801af6",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m08_s03_t001_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "15 passed, 12 warnings in 5.85s",
+      "counts": {
+        "passed": 15
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m20_v03_acceptance.py",
+      "flags": [
+        "M20_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M20_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m20_f9kt2a_434b7cb46a033edbe88612ee",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m20_[a-z0-9]+_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "20 passed, 76 warnings in 27.05s",
+      "counts": {
+        "passed": 20
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m23_s03_t003_execution_idempotency.py",
+      "flags": [
+        "M23_S03_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M23_S03_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m23_s03_t003_ea9b7a7751bae2be59304551",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m23_s03_t003_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "8 passed, 15 warnings in 5.35s",
+      "counts": {
+        "passed": 8
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m23_s04_t003_shop_floor_integration_db.py",
+      "flags": [
+        "M23_S04_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M23_S04_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m23_s04_t003_86244322b13785180e989389",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m23_s04_t003_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "3 passed, 15 warnings in 5.32s",
+      "counts": {
+        "passed": 3
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m25_s02_t003_landed_cost_actuals.py",
+      "flags": [
+        "M25_S02_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M25_S02_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m25_s02_t003_0ef6a2747b92cab985a7",
+      "needs_db2": false,
+      "prep": true,
+      "services": [],
+      "class": "RUN",
+      "note": "legacy prep: downgrade/seed/upgrade",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m25_s02_t003_[a-f0-9]{20}"
+        ],
+        "startswith": []
+      },
+      "status": "ERROR",
+      "summary": "prep downgrade 20261029_0038 failed: ion(error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 583, in _handle_exception\n    self._adapt_connection._handle_exception(error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 862, in _handle_exception\n    super()._handle_exception(error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\connectors\\asyncio.py\", line 430, in _handle_exception\n    self._handle_exception_no_connection(self.dbapi, error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 855, in _handle_exception_no_connection\n    raise translated_error from error\nsqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) relation \"field_screen_timings\" does not exist\n[SQL: SELECT a.attname FROM pg_index i JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey) WHERE i.indrelid = CAST($1 AS regclass) AND i.indisprimary ORDER BY a.attnum]\n[parameters: ('\"field_screen_timings\"',)]\n(Background on this error at: https://sqlalche.me/e/21/f405)"
+    },
+    {
+      "file": "test_m25_s02_t004_currency_rates.py",
+      "flags": [
+        "M25_S02_T004_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M25_S02_T004_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m25_s02_t004_9b91ad6201e24c4b1df2",
+      "needs_db2": false,
+      "prep": true,
+      "services": [],
+      "class": "RUN",
+      "note": "legacy prep: downgrade/seed/upgrade",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m25_s02_t004_[a-f0-9]{20}"
+        ],
+        "startswith": []
+      },
+      "status": "ERROR",
+      "summary": "prep downgrade 20261029_0038 failed: ion(error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 583, in _handle_exception\n    self._adapt_connection._handle_exception(error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 862, in _handle_exception\n    super()._handle_exception(error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\connectors\\asyncio.py\", line 430, in _handle_exception\n    self._handle_exception_no_connection(self.dbapi, error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 855, in _handle_exception_no_connection\n    raise translated_error from error\nsqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) relation \"field_screen_timings\" does not exist\n[SQL: SELECT a.attname FROM pg_index i JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey) WHERE i.indrelid = CAST($1 AS regclass) AND i.indisprimary ORDER BY a.attnum]\n[parameters: ('\"field_screen_timings\"',)]\n(Background on this error at: https://sqlalche.me/e/21/f405)"
+    },
+    {
+      "file": "test_m31_s01_t001_api_client_registry.py",
+      "flags": [
+        "M31_S01_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M31_S01_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m31_s01_t001_ef0e211aa34ea81a987f04d8",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m31_s01_t001_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 failed, 3 passed, 77 warnings in 49.75s",
+      "counts": {
+        "failed": 1,
+        "passed": 3
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m31_s01_t001_api_client_registry.py:175: in test_registry_crud_is_owner_scoped_and_does_not_create_credentials\nE   assert 'application record(s) would be lost' in '\\nINFO  [alembic.runtime.migration] Context impl PostgresqlImpl.\\nINFO  [alembic.runtime.migration] Will assume trans...a.attnum]\\n[parameters: (\\'\"field_screen_timings\"\\',)]\\n(Background on this error at: https://sqlalche.me/e/21/f405)\\n'\nWARNING  app.main:main.py:244 Slow request\napp\\crud\\chemical_treatment.py:151\napp\\schemas\\machine_operator.py:63\napp\\schemas\\machine_operator.py:87\napp\\schemas\\machine_operator.py:112\napp\\schemas\\machine_operator.py:120\napp\\schemas\\machine_operator.py:147\napp\\schemas\\machine_operator.py:177\napp\\schemas\\machine_operator.py:225\napp\\schemas\\machine_operator.py:237\napp\\schemas\\machine_operator.py:265\napp\\schemas\\machine_operator.py:308\napp\\schemas\\machine_operator.py:322\napp\\schemas\\machine_operator.py:553\napp\\schemas\\machine_operator.py:576\napp\\schemas\\machine_operator.py:587\napp\\schemas\\material_flow.py:31\napp\\schemas\\material_flow.py:68\napp\\schemas\\material_flow.py:95\napp\\schemas\\material_flow.py:224\napp\\schemas\\material_flow.py:247\napp\\schemas\\material_flow.py:301\napp\\schemas\\material_flow.py:351\napp\\schemas\\material_flow.py:391\napp\\schemas\\material_flow.py:421\napp\\schemas\\material_flow.py:443\napp\\schemas\\material_flow.py:474\napp\\schemas\\qms.py:23\napp\\schemas\\qms.py:24\napp\\schemas\\qms.py:25\napp\\schemas\\qms.py:54\napp\\schemas\\qms.py:55\napp\\schemas\\qms.py:126\napp\\schemas\\qms.py:127\napp\\api\\v1\\endpoints\\allergen.py:133\napp\\api\\v1\\endpoints\\allergen.py:402\napp\\schemas\\appraisals.py:38\napp\\schemas\\appraisals.py:69\napp\\schemas\\appraisals.py:107\napp\\schemas\\appraisals.py:142\napp\\schemas\\appraisals.py:176\napp\\schemas\\appraisals.py:234\napp\\schemas\\appraisals.py:285\napp\\schemas\\training.py:32\napp\\schemas\\training.py:65\napp\\schemas\\training.py:112\napp\\schemas\\training.py:154\napp\\schemas\\training.py:192\napp\\schemas\\training.py:236\napp\\schemas\\training.py:270\napp\\schemas\\training.py:307\napp\\schemas\\timesheets.py:45\napp\\schemas\\timesheets.py:68\napp\\schemas\\timesheets.py:130\napp\\schemas\\timesheets.py:183\napp\\schemas\\kanban.py:34\napp\\schemas\\kanban.py:58\napp\\schemas\\kanban.py:72\napp\\schemas\\kanban.py:121\napp\\schemas\\kanban.py:166\napp\\schemas\\kanban.py:200\napp\\schemas\\report_builder.py:28\napp\\schemas\\report_builder.py:54\napp\\schemas\\report_builder.py:75\napp\\schemas\\report_builder.py:96\napp\\schemas\\report_builder.py:137\napp\\schemas\\report_builder.py:195\napp\\schemas\\report_builder.py:223\napp\\schemas\\report_builder.py:240\napp\\schemas\\report_builder.py:261\napp\\schemas\\notifications.py:51\napp\\schemas\\notifications.py:86\napp\\schemas\\notifications.py:112\napp\\schemas\\notifications.py:144\napp\\schemas\\notifications.py:180\napp\\schemas\\esign.py:13\napp\\schemas\\esign.py:58",
+      "status": "FAIL",
+      "tail": "    class ScheduleOut(BaseModel):\n\napp\\schemas\\report_builder.py:137\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ReportOut(BaseModel):\n\napp\\schemas\\report_builder.py:195\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class WidgetOut(BaseModel):\n\napp\\schemas\\report_builder.py:223\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class DashboardOut(BaseModel):\n\napp\\schemas\\report_builder.py:240\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class RBAIRecOut(BaseModel):\n\napp\\schemas\\report_builder.py:261\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleRunLogRead(BaseModel):\n\napp\\schemas\\notifications.py:51\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NotificationOut(BaseModel):\n\napp\\schemas\\notifications.py:86\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class PreferenceOut(BaseModel):\n\napp\\schemas\\notifications.py:112\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class TemplateOut(BaseModel):\n\napp\\schemas\\notifications.py:144\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\napp\\schemas\\notifications.py:180\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NCNotifAIRecOut(BaseModel):\n\napp\\schemas\\esign.py:13\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRecordRead(BaseModel):\n\napp\\schemas\\esign.py:58\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRequestRead(BaseModel):\n\ntests/test_m31_s01_t001_api_client_registry.py::test_registry_crud_is_owner_scoped_and_does_not_create_credentials\n  <home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\starlette\\_exception_handler.py:59: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.\n    response = await handler(conn, exc)  # type: ignore[arg-type]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 3 passed, 77 warnings in 49.75s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    },
+    {
+      "file": "test_m31_s01_t002_credential_lifecycle.py",
+      "flags": [
+        "M31_S01_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M31_S01_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m31_s01_t002_dcf507814e42fac0aadb85a7",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m31_s01_t002_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 failed, 1 passed, 79 warnings in 44.46s",
+      "counts": {
+        "failed": 1,
+        "passed": 1
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m31_s01_t002_credential_lifecycle.py:324: in test_api_key_and_oauth_client_secret_lifecycle_is_owner_scoped_and_hash_only\nE   assert 'credential record(s) would be lost' in '\\nINFO  [alembic.runtime.migration] Context impl PostgresqlImpl.\\nINFO  [alembic.runtime.migration] Will assume trans...a.attnum]\\n[parameters: (\\'\"field_screen_timings\"\\',)]\\n(Background on this error at: https://sqlalche.me/e/21/f405)\\n'\nWARNING  app.main:main.py:244 Slow request\napp\\crud\\chemical_treatment.py:151\napp\\schemas\\machine_operator.py:63\napp\\schemas\\machine_operator.py:87\napp\\schemas\\machine_operator.py:112\napp\\schemas\\machine_operator.py:120\napp\\schemas\\machine_operator.py:147\napp\\schemas\\machine_operator.py:177\napp\\schemas\\machine_operator.py:225\napp\\schemas\\machine_operator.py:237\napp\\schemas\\machine_operator.py:265\napp\\schemas\\machine_operator.py:308\napp\\schemas\\machine_operator.py:322\napp\\schemas\\machine_operator.py:553\napp\\schemas\\machine_operator.py:576\napp\\schemas\\machine_operator.py:587\napp\\schemas\\material_flow.py:31\napp\\schemas\\material_flow.py:68\napp\\schemas\\material_flow.py:95\napp\\schemas\\material_flow.py:224\napp\\schemas\\material_flow.py:247\napp\\schemas\\material_flow.py:301\napp\\schemas\\material_flow.py:351\napp\\schemas\\material_flow.py:391\napp\\schemas\\material_flow.py:421\napp\\schemas\\material_flow.py:443\napp\\schemas\\material_flow.py:474\napp\\schemas\\qms.py:23\napp\\schemas\\qms.py:24\napp\\schemas\\qms.py:25\napp\\schemas\\qms.py:54\napp\\schemas\\qms.py:55\napp\\schemas\\qms.py:126\napp\\schemas\\qms.py:127\napp\\api\\v1\\endpoints\\allergen.py:133\napp\\api\\v1\\endpoints\\allergen.py:402\napp\\schemas\\appraisals.py:38\napp\\schemas\\appraisals.py:69\napp\\schemas\\appraisals.py:107\napp\\schemas\\appraisals.py:142\napp\\schemas\\appraisals.py:176\napp\\schemas\\appraisals.py:234\napp\\schemas\\appraisals.py:285\napp\\schemas\\training.py:32\napp\\schemas\\training.py:65\napp\\schemas\\training.py:112\napp\\schemas\\training.py:154\napp\\schemas\\training.py:192\napp\\schemas\\training.py:236\napp\\schemas\\training.py:270\napp\\schemas\\training.py:307\napp\\schemas\\timesheets.py:45\napp\\schemas\\timesheets.py:68\napp\\schemas\\timesheets.py:130\napp\\schemas\\timesheets.py:183\napp\\schemas\\kanban.py:34\napp\\schemas\\kanban.py:58\napp\\schemas\\kanban.py:72\napp\\schemas\\kanban.py:121\napp\\schemas\\kanban.py:166\napp\\schemas\\kanban.py:200\napp\\schemas\\report_builder.py:28\napp\\schemas\\report_builder.py:54\napp\\schemas\\report_builder.py:75\napp\\schemas\\report_builder.py:96\napp\\schemas\\report_builder.py:137\napp\\schemas\\report_builder.py:195\napp\\schemas\\report_builder.py:223\napp\\schemas\\report_builder.py:240\napp\\schemas\\report_builder.py:261\napp\\schemas\\notifications.py:51\napp\\schemas\\notifications.py:86\napp\\schemas\\notifications.py:112\napp\\schemas\\notifications.py:144\napp\\schemas\\notifications.py:180\napp\\schemas\\esign.py:13\napp\\schemas\\esign.py:58",
+      "status": "FAIL",
+      "tail": "app\\schemas\\report_builder.py:137\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ReportOut(BaseModel):\n\napp\\schemas\\report_builder.py:195\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class WidgetOut(BaseModel):\n\napp\\schemas\\report_builder.py:223\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class DashboardOut(BaseModel):\n\napp\\schemas\\report_builder.py:240\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class RBAIRecOut(BaseModel):\n\napp\\schemas\\report_builder.py:261\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleRunLogRead(BaseModel):\n\napp\\schemas\\notifications.py:51\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NotificationOut(BaseModel):\n\napp\\schemas\\notifications.py:86\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class PreferenceOut(BaseModel):\n\napp\\schemas\\notifications.py:112\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class TemplateOut(BaseModel):\n\napp\\schemas\\notifications.py:144\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\napp\\schemas\\notifications.py:180\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NCNotifAIRecOut(BaseModel):\n\napp\\schemas\\esign.py:13\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRecordRead(BaseModel):\n\napp\\schemas\\esign.py:58\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRequestRead(BaseModel):\n\ntests/test_m31_s01_t002_credential_lifecycle.py::test_api_key_and_oauth_client_secret_lifecycle_is_owner_scoped_and_hash_only\ntests/test_m31_s01_t002_credential_lifecycle.py::test_api_key_and_oauth_client_secret_lifecycle_is_owner_scoped_and_hash_only\ntests/test_m31_s01_t002_credential_lifecycle.py::test_api_key_and_oauth_client_secret_lifecycle_is_owner_scoped_and_hash_only\n  <home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\sql\\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 1 passed, 79 warnings in 44.46s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    },
+    {
+      "file": "test_m31_s02_t002_event_schema_governance_db.py",
+      "flags": [
+        "M31_S02_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M31_S02_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m31_s02_t002_4cc359f24980fa7fa09c3ce5",
+      "needs_db2": false,
+      "prep": true,
+      "services": [],
+      "class": "RUN",
+      "note": "legacy prep: downgrade/seed/upgrade",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m31_s02_t002_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "status": "ERROR",
+      "summary": "prep downgrade 20261029_0043 failed: ion(error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 583, in _handle_exception\n    self._adapt_connection._handle_exception(error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 862, in _handle_exception\n    super()._handle_exception(error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\connectors\\asyncio.py\", line 430, in _handle_exception\n    self._handle_exception_no_connection(self.dbapi, error)\n  File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 855, in _handle_exception_no_connection\n    raise translated_error from error\nsqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) relation \"field_screen_timings\" does not exist\n[SQL: SELECT a.attname FROM pg_index i JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey) WHERE i.indrelid = CAST($1 AS regclass) AND i.indisprimary ORDER BY a.attnum]\n[parameters: ('\"field_screen_timings\"',)]\n(Background on this error at: https://sqlalche.me/e/21/f405)"
+    },
+    {
+      "file": "test_m34_s01_t001_sourcing_event.py",
+      "flags": [
+        "M34_S01_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M34_S01_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m34_s01_t001_6ac9c4b109a53deac90cf885",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m34_s01_t001_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 failed, 10 passed, 1 warning in 37.03s",
+      "counts": {
+        "failed": 1,
+        "passed": 10
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "            ^^^^^^^^^^^^^^^^^^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\base.py\", line 1868, in _execute_context\nE       return self._exec_single_context(\nE              ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\base.py\", line 1996, in _exec_single_context\nE       self._handle_dbapi_exception(\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\base.py\", line 2351, in _handle_dbapi_exception\nE       raise sqlalchemy_exception.with_traceback(exc_info[2]) from e\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\base.py\", line 1977, in _exec_single_context\nE       self.dialect.do_execute(\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\default.py\", line 1192, in do_execute\nE       cursor.execute(statement, parameters)\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 671, in execute\nE       await_(self._prepare_and_execute(operation, parameters))\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\util\\concurrency.py\", line 171, in await_\nE       return current.parent.switch(awaitable)  # type: ignore[no-any-return]\nE              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\util\\concurrency.py\", line 209, in greenlet_spawn\nE       value = await result\nE               ^^^^^^^^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 633, in _prepare_and_execute\nE       self._handle_exception(error)\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 583, in _handle_exception\nE       self._adapt_connection._handle_exception(error)\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 862, in _handle_exception\nE       super()._handle_exception(error)\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\connectors\\asyncio.py\", line 430, in _handle_exception\nE       self._handle_exception_no_connection(self.dbapi, error)\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 855, in _handle_exception_no_connection\nE       raise translated_error from error\nE   sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) relation \"field_screen_timings\" does not exist\nE   [SQL: SELECT a.attname FROM pg_index i JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey) WHERE i.indrelid = CAST($1 AS regclass) AND i.indisprimary ORDER BY a.attnum]\nE   [parameters: ('\"field_screen_timings\"',)]\nE   (Background on this error at: https://sqlalche.me/e/21/f405)",
+      "status": "FAIL",
+      "tail": "E     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\alembic\\runtime\\migration.py\", line 616, in run_migrations\nE       step.migration_fn(**kw)\nE     File \"<home>\\Desktop\\fmcg-erp-system\\backend\\alembic\\versions\\20261202_0088_m52_tenancy.py\", line 63, in downgrade\nE       _downgrade(bind)\nE     File \"<home>\\Desktop\\fmcg-erp-system\\backend\\alembic\\versions\\20261202_0088_m52_tenancy.py\", line 93, in _downgrade\nE       pk = bind.execute(sa.text(\nE            ^^^^^^^^^^^^^^^^^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\base.py\", line 1494, in execute\nE       return meth(\nE              ^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\sql\\elements.py\", line 534, in _execute_on_connection\nE       return connection._execute_clauseelement(\nE              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\base.py\", line 1714, in _execute_clauseelement\nE       ret = self._execute_context(\nE             ^^^^^^^^^^^^^^^^^^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\base.py\", line 1868, in _execute_context\nE       return self._exec_single_context(\nE              ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\base.py\", line 1996, in _exec_single_context\nE       self._handle_dbapi_exception(\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\base.py\", line 2351, in _handle_dbapi_exception\nE       raise sqlalchemy_exception.with_traceback(exc_info[2]) from e\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\base.py\", line 1977, in _exec_single_context\nE       self.dialect.do_execute(\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\engine\\default.py\", line 1192, in do_execute\nE       cursor.execute(statement, parameters)\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 671, in execute\nE       await_(self._prepare_and_execute(operation, parameters))\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\util\\concurrency.py\", line 171, in await_\nE       return current.parent.switch(awaitable)  # type: ignore[no-any-return]\nE              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\util\\concurrency.py\", line 209, in greenlet_spawn\nE       value = await result\nE               ^^^^^^^^^^^^\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 633, in _prepare_and_execute\nE       self._handle_exception(error)\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 583, in _handle_exception\nE       self._adapt_connection._handle_exception(error)\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 862, in _handle_exception\nE       super()._handle_exception(error)\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\connectors\\asyncio.py\", line 430, in _handle_exception\nE       self._handle_exception_no_connection(self.dbapi, error)\nE     File \"<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\dialects\\postgresql\\asyncpg.py\", line 855, in _handle_exception_no_connection\nE       raise translated_error from error\nE   sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) relation \"field_screen_timings\" does not exist\nE   [SQL: SELECT a.attname FROM pg_index i JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey) WHERE i.indrelid = CAST($1 AS regclass) AND i.indisprimary ORDER BY a.attnum]\nE   [parameters: ('\"field_screen_timings\"',)]\nE   (Background on this error at: https://sqlalche.me/e/21/f405)\n============================== warnings summary ===============================\ntests/test_m34_s01_t001_sourcing_event.py::test_sourcing_event_lines_persist_and_return_through_existing_rfq_routes\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\api\\v1\\endpoints\\procurement.py:1000: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)\n    rfq = RFQRequest(**rfq_data, created_by_id=current_user.id)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 10 passed, 1 warning in 37.03s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    },
+    {
+      "file": "test_m38_s02_field_app_db.py",
+      "flags": [
+        "M38_S02_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M38_S02_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m38_s02_2dc593bee364cf2f4789b82f",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m38_s02_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 96 warnings in 16.38s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m40_s01_t002_technician_jobs_db.py",
+      "flags": [
+        "M40_S01_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M40_S01_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m40_s01_t002_460fa03d58ef80733ab0bf58",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m40_s01_t002_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 1 warning in 5.40s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m43_s01_t007_quotas_db.py",
+      "flags": [
+        "M43_S01_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_93710f66f4859cef3b2b",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 1 warning in 4.92s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m43_s01_t010_playbooks_db.py",
+      "flags": [
+        "M43_S01_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_6471ea3030661f211be3",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 76 warnings in 15.53s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m43_s01_t015_contacts_db.py",
+      "flags": [
+        "M43_S01_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_87e0205de77d589b9be4",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 1 warning in 5.45s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m45_s01_t014_cpq.py",
+      "flags": [
+        "M45_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_45aa1598108ac671cda4",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 78 warnings in 16.83s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_rf_se4_populated_downgrade.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_e62f18ea55b0ade94d0f",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 2 warnings in 80.20s (0:01:20)",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t017_tenancy_db.py",
+      "flags": [
+        "M52_T017_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_5d17be99acf7c58d66bd",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "46 passed, 131 warnings in 142.22s (0:02:22)",
+      "counts": {
+        "passed": 46
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m54_ops_alerts_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_9ebb88c68d3f31bf0cba",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 15 warnings in 5.50s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m56_document_templates_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c7898e207c47e9c2cdd6",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 88 warnings in 30.41s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_canonical_downtime.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_8c4a48b80ea1d359691a",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 76 warnings in 26.83s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_canonical_links.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_a3505ed39ae180e2a49b",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 76 warnings in 27.21s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_layered_stores.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_4abcd10a5339294767b4",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 84 warnings in 26.64s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_supplier_price_revisions.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_2228f17fd9983386d4ee",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 77 warnings in 25.96s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g1b_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_363d0074d825337f58be",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 1 warning in 7.89s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

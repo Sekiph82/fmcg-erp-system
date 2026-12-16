@@ -1,0 +1,33 @@
+SHA 64fade6f tree_dirty=[]
+  "dashboard/warehouses": {
+   "files": 1,
+   "would_wrap": 0,
+   "module_level": 0,
+   "other_skipped": 0,
+   "sentence_literals": 0
+  },
+  "dashboard/webhooks": {
+   "files": 7,
+   "would_wrap": 0,
+   "module_level": 0,
+   "other_skipped": 0,
+   "sentence_literals": 0
+  },
+  "dashboard/whatsapp": {
+   "files": 1,
+   "would_wrap": 0,
+   "module_level": 0,
+   "other_skipped": 0,
+   "sentence_literals": 0
+  },
+  "dashboard/wms": {
+   "files": 6,
+   "would_wrap": 0,
+   "module_level": 0,
+   "other_skipped": 0,
+   "sentence_literals": 0
+  }
+ }
+}
+exit 0
+SHA 64fade6f tree_dirty=[]

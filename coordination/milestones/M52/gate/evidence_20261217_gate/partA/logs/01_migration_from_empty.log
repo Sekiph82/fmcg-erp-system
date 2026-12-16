@@ -1,0 +1,359 @@
+SHA 64fade6f0e685db797373e608d776d76d30316d0  tree_dirty=[]
+NOTICE:  database "m69_tmpl" does not exist, skipping
+## alembic upgrade head from empty DB m69_tmpl (backend/, exit 0)
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20260517_0000, squashed baseline — creates all tables for fresh-DB initialisation via alembic upgrade head.
+INFO  [alembic.runtime.migration] Running upgrade 20260517_0000 -> 3c45d9071c98, initial schema
+INFO  [alembic.runtime.migration] Running upgrade 3c45d9071c98 -> a1b2c3d4e5f6, finance accounting module - purchase invoices, purchase payments, payment method
+INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> b2c3d4e5f6a7, ai intelligence module - predictions, recommendations, formulations, scenarios
+INFO  [alembic.runtime.migration] Running upgrade b2c3d4e5f6a7 -> d4e5f6a7b8c9, Advanced Production Module — 11 sub-modules
+INFO  [alembic.runtime.migration] Running upgrade d4e5f6a7b8c9 -> e5f6a7b8c9d0, utilities module - system configs, uom conversions, number series, currencies
+INFO  [alembic.runtime.migration] Running upgrade e5f6a7b8c9d0 -> f6a7b8c9d0e1, utility management module — full utility infrastructure schema
+INFO  [alembic.runtime.migration] Running upgrade d4e5f6a7b8c9 -> a2b3c4d5e6f7, Extend boiler_steam_records with period-total and operational columns.
+INFO  [alembic.runtime.migration] Running upgrade a2b3c4d5e6f7 -> b7c8d9e0f1a2, compressor_air_extended
+INFO  [alembic.runtime.migration] Running upgrade b7c8d9e0f1a2 -> c8d9e0f1a2b3, production_costing
+INFO  [alembic.runtime.migration] Running upgrade c8d9e0f1a2b3 -> d9e0f1a2b3c4, production_ai_intelligence
+INFO  [alembic.runtime.migration] Running upgrade d9e0f1a2b3c4 -> e0f1a2b3c4d5, chemical_water_treatment
+INFO  [alembic.runtime.migration] Running upgrade e0f1a2b3c4d5 -> f1a2b3c4d5e6, QMS + HACCP / Food Safety System
+INFO  [alembic.runtime.migration] Running upgrade f1a2b3c4d5e6 -> a3b4c5d6e7f8, GS1 Barcode + Label Printing System
+INFO  [alembic.runtime.migration] Running upgrade a3b4c5d6e7f8 -> b4c5d6e7f8a9, Allergen + Nutrition Management System
+INFO  [alembic.runtime.migration] Running upgrade f6a7b8c9d0e1 -> b1c2d3e4f5a0, extend utility_devices and utility_readings with device-typing and reading-validation columns
+INFO  [alembic.runtime.migration] Running upgrade b1c2d3e4f5a0 -> c2d3e4f5a0b1, utility_transactions backbone — add transaction_time, reference linkage, variance columns
+INFO  [alembic.runtime.migration] Running upgrade c2d3e4f5a0b1 -> d4e5f6a7b8cc, Extend soft_water_records with additional operational columns.
+INFO  [alembic.runtime.migration] Running upgrade f6a7b8c9d0e1 -> a0b1c2d3e4f5, extend utility asset categories and utility assets with additional fields
+INFO  [alembic.runtime.migration] Running upgrade a0b1c2d3e4f5, b4c5d6e7f8a9, d4e5f6a7b8cc -> 87ad3195d2c5, merge_all_heads
+INFO  [alembic.runtime.migration] Running upgrade 87ad3195d2c5 -> 4cddbd375e74, procurement_suggestion_engine
+INFO  [alembic.runtime.migration] Running upgrade 4cddbd375e74 -> 4a1b1eba5eed, subcontracting_system
+INFO  [alembic.runtime.migration] Running upgrade 4a1b1eba5eed -> c5d6e7f8a9b0, Landed Cost Allocation System
+INFO  [alembic.runtime.migration] Running upgrade c5d6e7f8a9b0 -> d6e7f8a9b0c1, 3-Way Invoice Matching System
+INFO  [alembic.runtime.migration] Running upgrade d6e7f8a9b0c1 -> e7f8a9b0c1d2, bank_reconciliation
+INFO  [alembic.runtime.migration] Running upgrade e7f8a9b0c1d2 -> f9a0b1c2d3e4, crm_pipeline
+INFO  [alembic.runtime.migration] Running upgrade f9a0b1c2d3e4 -> a9b0c1d2e3f4, customer_distributor_portal
+INFO  [alembic.runtime.migration] Running upgrade a9b0c1d2e3f4 -> b1c2d3e4f5a6, supplier_portal
+INFO  [alembic.runtime.migration] Running upgrade b1c2d3e4f5a6 -> c2d3e4f5a6b7, dunning_overdue_collection
+INFO  [alembic.runtime.migration] Running upgrade c2d3e4f5a6b7 -> d3e4f5a6b7c8, price_list_enhancement
+INFO  [alembic.runtime.migration] Running upgrade d3e4f5a6b7c8 -> e4f5a6b7c8d9, subscription_recurring_orders
+INFO  [alembic.runtime.migration] Running upgrade e4f5a6b7c8d9 -> f5a6b7c8d9e0, van_sales_mobile_pos
+INFO  [alembic.runtime.migration] Running upgrade f5a6b7c8d9e0 -> a6b7c8d9e0f1, contract_management
+INFO  [alembic.runtime.migration] Running upgrade a6b7c8d9e0f1 -> b8c9d0e1f2a3, moto_sales_mpesa_fraud_performance
+INFO  [alembic.runtime.migration] Running upgrade b8c9d0e1f2a3 -> c9d0e1f2a3b4, sales_commission_tracking
+INFO  [alembic.runtime.migration] Running upgrade c9d0e1f2a3b4 -> d0e1f2a3b4c5, expense_claims
+INFO  [alembic.runtime.migration] Running upgrade d0e1f2a3b4c5 -> e1f2a3b4c5d6, recruitment_ats
+INFO  [alembic.runtime.migration] Running upgrade e1f2a3b4c5d6 -> f2a3b4c5d6e7, employee_self_service
+INFO  [alembic.runtime.migration] Running upgrade f2a3b4c5d6e7 -> a3b4c5d6e8f7, performance_appraisals
+INFO  [alembic.runtime.migration] Running upgrade a3b4c5d6e8f7 -> b4c5d6e7a8f9, training_skills_management
+INFO  [alembic.runtime.migration] Running upgrade b4c5d6e7a8f9 -> c5d6e7f8b0a9, timesheet_approval_workflow
+INFO  [alembic.runtime.migration] Running upgrade c5d6e7f8b0a9 -> d6e7f8a9c0b1, notification_center
+INFO  [alembic.runtime.migration] Running upgrade d6e7f8a9c0b1 -> e7f8a9b0d1c2, kanban_boards
+INFO  [alembic.runtime.migration] Running upgrade e7f8a9b0d1c2 -> f8a9b0c1d2e3, custom_report_builder
+INFO  [alembic.runtime.migration] Running upgrade f8a9b0c1d2e3 -> a9b0c1d2f3e4, calendar_resource_scheduling
+INFO  [alembic.runtime.migration] Running upgrade a9b0c1d2f3e4 -> b0c1d2e3f4a5, chatter_activity_timeline
+INFO  [alembic.runtime.migration] Running upgrade b0c1d2e3f4a5 -> c1d2e3f4a5b6, custom_fields
+INFO  [alembic.runtime.migration] Running upgrade c1d2e3f4a5b6 -> d2e3f4a5b6c7, two_factor_auth
+INFO  [alembic.runtime.migration] Running upgrade d2e3f4a5b6c7 -> e3f4a5b6c7d8, webhook_event_engine
+INFO  [alembic.runtime.migration] Running upgrade e3f4a5b6c7d8 -> f4a5b6c7d8e9, fleet_management
+INFO  [alembic.runtime.migration] Running upgrade f4a5b6c7d8e9 -> a5b6c7d8e9f0, cycle_count
+INFO  [alembic.runtime.migration] Running upgrade a5b6c7d8e9f0 -> b6c7d8e9f0a1, putaway_rules
+INFO  [alembic.runtime.migration] Running upgrade b6c7d8e9f0a1 -> c7d8e9f0a1b2, secondary_sales_distributor_sell_through
+INFO  [alembic.runtime.migration] Running upgrade c7d8e9f0a1b2 -> d8e9f0a1b2c3, esg_sustainability_reporting
+INFO  [alembic.runtime.migration] Running upgrade d8e9f0a1b2c3 -> e9f0a1b2c3d4, kenya_payroll_localization
+INFO  [alembic.runtime.migration] Running upgrade e9f0a1b2c3d4 -> f0a1b2c3d4e5, esg_intelligence_gap69
+INFO  [alembic.runtime.migration] Running upgrade f0a1b2c3d4e5 -> f1a2b3c4e5d6, plugin_marketplace_gap70
+INFO  [alembic.runtime.migration] Running upgrade f1a2b3c4e5d6 -> 1a2b3c4d5e6f, audit_logs_schema_repair
+INFO  [alembic.runtime.migration] Running upgrade 1a2b3c4d5e6f -> 20260510_0700, add user must_change_password flag
+INFO  [alembic.runtime.migration] Running upgrade 20260510_0700 -> 20260510_0710, fix fixed asset depreciation schedule enum type
+INFO  [alembic.runtime.migration] Running upgrade 20260510_0710 -> 20260511_0010, enterprise accounting core foundations
+INFO  [alembic.runtime.migration] Running upgrade 20260511_0010 -> 20260511_0020, operational posting integration foundations
+INFO  [alembic.runtime.migration] Running upgrade 20260511_0020 -> 20260511_0030, erp-wide access scopes
+INFO  [alembic.runtime.migration] Running upgrade 20260511_0030 -> 20260511_0040, Add scoped access fields to finance journals.
+INFO  [alembic.runtime.migration] Running upgrade 20260511_0040 -> 20260514_0010, Add APS planning tables.
+INFO  [alembic.runtime.migration] Running upgrade 20260514_0010 -> 20260514_0020, Add WMS depth reconciliation tables.
+INFO  [alembic.runtime.migration] Running upgrade 20260514_0020 -> 20260514_0030, Add procurement scope and supplier governance reconciliation.
+INFO  [alembic.runtime.migration] Running upgrade 20260514_0030 -> 20260515_0010, crm sales scope reconciliation
+INFO  [alembic.runtime.migration] Running upgrade 20260515_0010 -> 20260515_0020, hrms payroll reconciliation
+INFO  [alembic.runtime.migration] Running upgrade 20260515_0020 -> 20260515_0030, document knowledge reconciliation
+INFO  [alembic.runtime.migration] Running upgrade 20260515_0030 -> 20260515_0050, haccp pdca audit scheduling
+INFO  [alembic.runtime.migration] Running upgrade 20260515_0050 -> 20260515_0060, gs1 product config fields
+INFO  [alembic.runtime.migration] Running upgrade 20260515_0030 -> 20260515_0040, report builder schedule run log
+INFO  [alembic.runtime.migration] Running upgrade 20260515_0040, 20260515_0060 -> 20260516_0010, npd formula governance reconciliation
+INFO  [alembic.runtime.migration] Running upgrade 20260516_0010 -> 20260516_0020, iot machine streaming reconciliation
+INFO  [alembic.runtime.migration] Running upgrade 20260516_0020 -> 20260516_0030, maintenance predictive reconciliation
+INFO  [alembic.runtime.migration] Running upgrade 20260516_0030 -> 20260516_0040, AI Prompt Registry reconciliation (GAP-024C)
+INFO  [alembic.runtime.migration] Running upgrade 20260516_0040 -> 20260516_0050, Multi-company warehouse reconciliation (GAP-025C)
+INFO  [alembic.runtime.migration] Running upgrade 20260516_0050 -> 20260516_0060, Add performance indexes for FK/date/status fields
+INFO  [alembic.runtime.migration] Running upgrade 20260516_0060 -> 20260518_0001, OTP delivery: expand challenge_code column to store bcrypt hash
+INFO  [alembic.runtime.migration] Running upgrade 20260518_0001 -> 20260602_0001, eTIMS provider config model + submission tracking fields (TASK-005.1A)
+INFO  [alembic.runtime.migration] Running upgrade 20260602_0001 -> 20261019_0010, Add a monotonic allocator for MPS production-order numbers.
+INFO  [alembic.runtime.migration] Running upgrade 20261019_0010 -> 20261020_0010, Persist reproducible MPS constraint and what-if evidence.
+INFO  [alembic.runtime.migration] Running upgrade 20261020_0010 -> 20261021_0010, Create storage for Developer Portal API keys and usage logs.
+INFO  [alembic.runtime.migration] Running upgrade 20261021_0010 -> 20261022_0011, Use database sequences for globally unique MPS plan and line numbers.
+INFO  [alembic.runtime.migration] Running upgrade 20261022_0011 -> 20261023_0012, persist hashed refresh tokens for single-use rotation
+INFO  [alembic.runtime.migration] Running upgrade 20261023_0012 -> 20261023_0013, track auth session activity for inactivity expiry
+INFO  [alembic.runtime.migration] Running upgrade 20261023_0013 -> 20261023_0014, add user-wide authentication session version
+INFO  [alembic.runtime.migration] Running upgrade 20261023_0014 -> 20261027_0015, standardize master merge and deactivation semantics
+INFO  [alembic.runtime.migration] Running upgrade 20261027_0015 -> 20261028_0016, govern recipe version identifiers and effective date windows
+INFO  [alembic.runtime.migration] Running upgrade 20261028_0016 -> 20261028_0017, Enforce warehouse branch/company ownership across master references.
+INFO  [alembic.runtime.migration] Running upgrade 20261028_0017 -> 20261028_0018, add conversion profile versions and inclusive effective-date windows
+INFO  [alembic.runtime.migration] Running upgrade 20261028_0018 -> 20261028_0019, store expected process yield against BOM input base quantity
+INFO  [alembic.runtime.migration] Running upgrade 20261028_0019 -> 20261028_0020, add a distinct spillage yield/loss category
+INFO  [alembic.runtime.migration] Running upgrade 20261028_0020 -> 20261028_0021, snapshot recipe standard loss on waste records
+INFO  [alembic.runtime.migration] Running upgrade 20261028_0021 -> 20261028_0022, add batch-specific BOM substitution approvals
+INFO  [alembic.runtime.migration] Running upgrade 20261028_0022 -> 20261028_0023, add MPS minimum-run and CIP transition inputs
+INFO  [alembic.runtime.migration] Running upgrade 20261028_0023 -> 20261028_0024, persist scenario cost currency for truthful API and UI labels
+INFO  [alembic.runtime.migration] Running upgrade 20261028_0024 -> 20261029_0025, require alphabetic ISO currency codes for MPS costs
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0025 -> 20261029_0026, govern Advanced BOM version identifiers and effective date windows
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0026 -> 20261029_0027, add configurable quality gate definitions
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0027 -> 20261029_0028, link quality gates to required QC specifications
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0028 -> 20261029_0029, add quality gate severity, mandatory, and waiver safeguards
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0029 -> 20261029_0030, add versioned quality gate definitions with inclusive effective dates
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0030 -> 20261029_0031, link QC results to their exact template parameter
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0031 -> 20261029_0032, add auditable quality gate waiver approval records
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0032 -> 20261029_0033, persist append-only quality gate evaluation history
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0033 -> 20261029_0034, make purchase-order links unique within an international shipment
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0034 -> 20261029_0035, track evidence-backed inventory ownership for shipment PO links
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0035 -> 20261029_0036, add evidence-linked customs clearance status history
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0036 -> 20261029_0037, record immutable Kenya warehouse receipt closure against posted GRNs
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0037 -> 20261029_0038, record accepted receipt volume for volume-based landed-cost allocation
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0038 -> 20261029_0039, track estimated and actual landed-cost line amounts
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0039 -> 20261029_0040, snapshot dated finance exchange rates on landed-cost documents
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0040 -> 20261029_0041, post landed-cost actual variances without rewriting original postings
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0041 -> 20261029_0042, add owner-scoped API client application registry
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0042 -> 20261029_0043, add application-linked API keys and one-time OAuth client secret records
+INFO  [alembic.runtime.migration] Running upgrade 20261029_0043 -> 20261030_0001, Add governed, immutable webhook event schema versions.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0001 -> 20261030_0002, Persist event idempotency keys and request fingerprints.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0002 -> 20261030_0003, Link a delivery attempt to its explicitly replayed successor.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0003 -> 20261030_0004, Add versioned webhook secret rotation with a bounded previous-key window.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0004 -> 20261030_0005, Add multi-line sourcing-event requirements to the existing RFQ aggregate.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0005 -> 20261030_0006, Track issued RFQ invitations and attributed supplier quotations.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0006 -> 20261030_0007, Add weighted technical/commercial RFQ bid evaluation matrices.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0007 -> 20261030_0008, Add RFQ award allocation proposals and configured approval routing.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0008 -> 20261030_0009, Add dated quantity price breaks to blanket purchase agreements.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0009 -> 20261030_0010, Link BPA release purchase orders to their source agreement.
+INFO  [alembic.runtime.migration] Running upgrade 20261030_0010 -> 20261104_0001, Link QMS corrective actions to supplier records and evaluations.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0001 -> 20261104_0002, Record production-order approval before release.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0002 -> 20261104_0003, Add attributable append-only production transition history.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0003 -> 20261104_0004, Preserve canonical routing-step identity on production work orders.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0004 -> 20261104_0005, Add immutable work-order split/merge lineage.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0005 -> 20261104_0006, Record partial production-order completion and linked backorders.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0006 -> 20261104_0007, Track canonical work-order rework without losing operation quantity lineage.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0007 -> 20261104_0008, Link subcontracting orders to canonical production work orders.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0008 -> 20261104_0009, Record the authenticated actor who completes a subcontracting order.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0009 -> 20261104_0010, Persist operator session context on shop-floor activity and downtime records.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0010 -> 20261104_0011, Persist authenticated ERP actors for shop-floor sessions and decisions.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0011 -> 20261104_0012, Persist operation-scoped Shop Floor idempotency keys.
+INFO  [alembic.runtime.migration] Running upgrade 20261104_0012 -> 20261108_0013, Add source and staging locations to material reservation lines.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0013 -> 20261108_0014, Link material issues to exact reservation and stock rows.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0014 -> 20261108_0015, Add an idempotency key to actual material consumption events.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0015 -> 20261108_0016, Link a production return event to its posted return flow line.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0016 -> 20261108_0017, Link production scrap events to their issue line and scrap flow line.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0017 -> 20261108_0018, Add canonical machine/operator skill qualification links.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0018 -> 20261108_0019, Link maintenance assets and explicit PM windows to production schedules.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0019 -> 20261108_0020, Add explicit PM spare-part requirements and scheduling reservations.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0020 -> 20261108_0021, Link QMS calibration instruments to the maintenance asset register.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0021 -> 20261108_0022, Link CCP monitoring records to calibration instruments.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0022 -> 20261108_0023, Add append-only calibration certificate history.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0023 -> 20261108_0024, Recalculate stored OEE components from recorded source facts.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0024 -> 20261108_0025, Add a shared, two-level downtime reason taxonomy and optional record links.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0025 -> 20261108_0026, Link reviewed predictive-maintenance actions to planned PM work orders.
+INFO  [alembic.runtime.migration] Running upgrade 20261108_0026 -> 20261110_0027, M30: AI decision governance tables (type registry, approval policy, provider config, decision log).
+INFO  [alembic.runtime.migration] Running upgrade 20261110_0027 -> 20261110_0027b, Create tables of model modules that were never registered on Base.metadata.
+INFO  [alembic.runtime.migration] Running upgrade 20261110_0027b -> 20261110_0028, M35: QC/QA enterprise — specs, QC plans, test methods, SPC signals, concessions,
+quality costs, retain samples, change control; audit closure and AQL integrity.
+INFO  [alembic.runtime.migration] Running upgrade 20261110_0028 -> 20261110_0029, M35: supplier audit lifecycle - supplier-scoped audits and audited approval decisions.
+INFO  [alembic.runtime.migration] Running upgrade 20261110_0029 -> 20261110_0030, Reconcile tables left behind by stamp-based bootstraps.
+INFO  [alembic.runtime.migration] Running upgrade 20261110_0030 -> 20261111_0031, Bank statement file import: widen import_source for MT940 / CAMT053 sources.
+INFO  [alembic.runtime.migration] Running upgrade 20261111_0031 -> 20261111_0032, Network label printers and print-job dispatch tracking.
+INFO  [alembic.runtime.migration] Running upgrade 20261111_0032 -> 20261111_0033, Shopify connector: one mapping per platform order (idempotent imports).
+INFO  [alembic.runtime.migration] Running upgrade 20261111_0033 -> 20261111_0034, One ERP customer per external customer id (Shopify buyers link to native customers).
+INFO  [alembic.runtime.migration] Running upgrade 20261111_0034 -> 20261112_0035, MQTT bridge: an accepted device message is stored once (redelivery to two workers).
+INFO  [alembic.runtime.migration] Running upgrade 20261112_0035 -> 20261112_0036, M36.S02 sales intelligence: score rules + history, stage history, forecast snapshots.
+INFO  [alembic.runtime.migration] Running upgrade 20261112_0036 -> 20261112_0037, M36.S02.T001 website lead capture: forms and submissions.
+INFO  [alembic.runtime.migration] Running upgrade 20261112_0037 -> 20261112_0038, M36.S01.T004 CRM automation run log (idempotent per rule + event).
+INFO  [alembic.runtime.migration] Running upgrade 20261112_0038 -> 20261112_0039, M36.S01.T004 automation rule activation time and enqueue watermark on cf_workflow_rules.
+INFO  [alembic.runtime.migration] Running upgrade 20261112_0039 -> 20261112_0040, M36.S04.T005 knowledge-base article feedback.
+INFO  [alembic.runtime.migration] Running upgrade 20261112_0040 -> 20261119_0041, M36 consent register and outbound e-mail outbox.
+INFO  [alembic.runtime.migration] Running upgrade 20261119_0041 -> 20261119_0042, M36.S01.T002 sales sequences.
+INFO  [alembic.runtime.migration] Running upgrade 20261119_0042 -> 20261119_0043, M36.S02.T005 segment e-mail campaigns.
+INFO  [alembic.runtime.migration] Running upgrade 20261119_0043 -> 20261119_0044, Per-employee registered e-signatures (recorded by IT, visible only to their owner).
+INFO  [alembic.runtime.migration] Running upgrade 20261119_0044 -> 20261119_0045, Supplier portal users get a one-time set-password token (stored as a SHA-256 digest) — M38.S01.T001.
+INFO  [alembic.runtime.migration] Running upgrade 20261119_0045 -> 20261119_0046, M38 field operations: collections, outlet audits, driver/visit/POD links, supplier document scan status.
+INFO  [alembic.runtime.migration] Running upgrade 20261119_0046 -> 20261119_0047, M38 field review guards: one POD per trip stop; M-Pesa code unique only among live collections.
+INFO  [alembic.runtime.migration] Running upgrade 20261119_0047 -> 20261120_0048, M36.S01.T003 unified conversations inbox: conversation index and per-user read markers.
+INFO  [alembic.runtime.migration] Running upgrade 20261120_0048 -> 20261121_0049, M36.S01.T001 two-way e-mail: IMAP/SMTP mailbox settings, attachment metadata and reply headers.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0049 -> 20261121_0050, M36.S01.T005 meeting scheduling: booking time zone, iCalendar sequence, personal calendar feeds.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0050 -> 20261121_0051, M36.S03.T001 sales document engagement: quotation share links and privacy-aware view events.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0051 -> 20261121_0052, M36.S04.T003 customer quote acceptance with signed, tamper-evident decision record.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0052 -> 20261121_0053, M36.S04.T004 helpdesk ticket attachments (customer portal and staff, scanned, shared on approval).
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0053 -> 20261121_0054, M36.S03.T003 mobile quick notes: idempotency key so a phone retry never creates a second note.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0054 -> 20261121_0055, M36.S03.T005 website live chat: sessions (visitor token as digest) and messages.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0055 -> 20261121_0056, M36.S04.T002 telephony: recording consent, retention date and transcript on call logs.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0056 -> 20261121_0057, M40.S01.T001 customer feedback: one-time NPS links; loyalty points once per paid invoice.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0057 -> 20261121_0058, M40.S01.T002 technician work: assignee user on PM work orders and breakdowns, completion photos.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0058 -> 20261121_0059, M40.S01.T004 merchandiser shelf checks per visit.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0059 -> 20261121_0060, M37.S03.T001 Web Push subscriptions for the installed PWA.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0060 -> 20261121_0061, M40.S01.T002 review: jobs assigned by name get the user id when exactly one active user has that name.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0061 -> 20261121_0062, M36.S05.T005 account-based marketing: target-account groups, members, buying-committee contacts.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0062 -> 20261121_0063, M36.S05.T002 landing pages, variants and once-per-visitor view/conversion events.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0063 -> 20261121_0064, M36.S05.T004 conversation intelligence findings and coaching review.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0064 -> 20261121_0065, M36.S03.T004 visual workflow designer: workflows, versioned graphs, runs.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0065 -> 20261121_0066, M36.S05.T002 review: keyed connection hash on landing events for the per-connection view limit.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0066 -> 20261121_0067, M36 review: make sure the named unique constraints/indexes exist even where tables were created from the models.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0067 -> 20261121_0068, M41: one-time e-mail codes for quote signers (S01.T002) and KRA eTIMS item codes on products (S01.T003).
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0068 -> 20261121_0069, M41 review: quotation totals counted tax twice (line_total already includes tax). Recompute stored totals for quotes
+that are still open (DRAFT, or SENT without a customer decision). Answered/accepted/converted quotes keep their numbers:
+the signed content and its evidence hash must not change.
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0069 -> 20261121_0070, M41 review: who last set a discount (may not approve it), and open drafts created before the discount approval
+existed are checked once against the limit (SystemConfig sales.discount_approval_limit_pct, default 10 %).
+INFO  [alembic.runtime.migration] Running upgrade 20261121_0070 -> 20261124_0071, M42: employee digital business cards; every current employee gets a card (published unless terminated/archived).
+INFO  [alembic.runtime.migration] Running upgrade 20261124_0071 -> 20261125_0072, M43.S00.T004: delegated OAuth connections and single-use OAuth states.
+INFO  [alembic.runtime.migration] Running upgrade 20261125_0072 -> 20261125_0073, M43.S01 Advanced CRM & Sales: OAuth mailboxes and calendars, booking pages, tracking, quotas, voice,
+playbooks, pipelines, deal scoring, workspace, routing, contacts/associations, teams and views.
+INFO  [alembic.runtime.migration] Running upgrade 20261125_0073 -> 20261125_0074, M44 Advanced Marketing Hub: e-mail designs, deliverability, governance, analytics, audiences, ads, social, channels.
+INFO  [alembic.runtime.migration] Running upgrade 20261125_0074 -> 20261126_0075, M45 AI Agent & Customer Data Hub.
+INFO  [alembic.runtime.migration] Running upgrade 20261126_0075 -> 20261127_0076, M46 Content & Digital Experience Hub.
+INFO  [alembic.runtime.migration] Running upgrade 20261127_0076 -> 20261127_0077, M47 depth tasks (T007–T011) and audit fixes.
+INFO  [alembic.runtime.migration] Running upgrade 20261127_0077 -> 20261128_0078, M48 critical software completion: ad mutation ledger/tree, social publish states, card payments, e-signature
+providers, warehouse run mode.
+INFO  [alembic.runtime.migration] Running upgrade 20261128_0078 -> 20261129_0079, M49 CRM, advertising and social marketing excellence: recurring meetings, calendar webhooks, shared mailboxes,
+contact center and transcription, social formats and listening, ad lifecycle edits, audience synchronisation.
+INFO  [alembic.runtime.migration] Running upgrade 20261129_0079 -> 20261130_0080, M50 AI and data platform: prospecting agent (ICP, research, enrichment, intent), grounded customer-service agent
+and support QA, agent workflow gates/templates, atomic AI budgets and usage log, AI evaluation runs, common data sync
+proposals/conflicts, SAML SSO, business-card OCR drafts and Gmail/Outlook add-in grants.
+INFO  [alembic.runtime.migration] Running upgrade 20261130_0080 -> 20261201_0081, M51 web, media and localization platform: CMS nested layout library (components, versions, site layouts),
+Search Console snapshots and sitemap submissions, technical SEO crawls and keywords, AEO measurement, visitor e-mail
+verification, AI image jobs, pluggable object storage (objects, upload sessions, quotas, backups) and media jobs.
+INFO  [alembic.runtime.migration] Running upgrade 20261201_0081 -> 20261202_0082, M52 reliability: central dead-letter store (m52_dead_letters) and its decision trail (m52_dead_letter_events).
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0082 -> 20261202_0083, M52.S01.T005 query-tuning indexes, found with EXPLAIN (ANALYZE, BUFFERS) on the T001 synthetic scale
+(100k contacts, 25k customers, 250k orders/invoices, 500k stock movements, 500k CRM activities; see
+coordination/milestones/M52/perf/QUERY_TUNING.md for before/after plans).
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0083 -> 20261202_0086, M52 job safety: natural unique keys that make retries and concurrent workers harmless.
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0086 -> 20261202_0087, M52.S01.T016 review fixes: explicit payment idempotency keys.
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0087 -> 20261202_0088, M52.S01.T017: multi-company row-level tenancy.
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0088 -> 20261202_0089, M52.S01.T017 remediation after the independent review of the tenancy work.
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0089 -> 20261202_0090, M52.S01.T017 second review: the application role can no longer step outside its company.
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0090 -> 20261202_0091, M52.S01.T018 gate remediation (final review of 23f8c00).
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0091 -> 20261202_0092, M52 R-E22: mpesa_reversals (Daraja Reversal API results), a tenant table: company_id + FORCE ROW LEVEL SECURITY like every other
+tenant table (app.db.tenancy.apply_tenant_table). Created from the ORM definition (checkfirst). Downgrade archives the table (it is payment evidence).
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0092 -> 20261202_0093, M52 MK-2 + AU-7 follow-up.
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0093 -> 20261203_0094, M52 perf: give back the foreign-key lookups that the multi-company re-keying took away.
+INFO  [alembic.runtime.migration] Running upgrade 20261203_0094 -> 20261204_0095, M57.S01.T003 (audit D4): artwork approval stages record the deciding user id, not only a display name.
+INFO  [alembic.runtime.migration] Running upgrade 20261204_0095 -> 20261205_0096, M57.S01.T009 (audit E11): the stock movement ledger is immutable; a mistaken movement is undone by a reversal movement.
+INFO  [alembic.runtime.migration] Running upgrade 20261205_0096 -> 20261206_0097, M57.S01.T012 (audit D5): webhook_event_logs.sequence_no is filled from a database sequence (it was never written).
+INFO  [alembic.runtime.migration] Running upgrade 20261206_0097 -> 20261207_0098, M57.S01.T016: one definition of available stock, enforced in the database for every writer.
+INFO  [alembic.runtime.migration] Running upgrade 20261207_0098 -> 20261208_0099, M57.S01.T002 (audit E1): a recipe links the exact immutable BOM version it produces from; production orders snapshot it.
+INFO  [alembic.runtime.migration] Running upgrade 20261208_0099 -> 20261209_0100, M57.S01.T014 (audit X3): supplier-item prices keep an effective-dated revision history with UoM, MOQ and currency.
+INFO  [alembic.runtime.migration] Running upgrade 20261209_0100 -> 20261210_0101, M57.S03.T003: IdP subject links, registered desktops and service accounts for the FormuLab/PackLab Bearer path.
+INFO  [alembic.runtime.migration] Running upgrade 20261210_0101 -> 20261211_0102, M57.S03.T005: formula_release_imports (FormuLab release -> DRAFT recipe import record; tenant table).
+INFO  [alembic.runtime.migration] Running upgrade 20261211_0102 -> 20261212_0103, M57.S03.T006: packaging_specs (PackLab release -> DRAFT ERP packaging specification + first-article gate; tenant table).
+INFO  [alembic.runtime.migration] Running upgrade 20261212_0103 -> 20261213_0104, M57.S03.T007: ecosystem_artifacts (content-addressed engineering files; tenant table) and its public-resolver key (signed link).
+INFO  [alembic.runtime.migration] Running upgrade 20261213_0104 -> 20261214_0105, M57.S01.T015 (audit E12): exchange_rates is the one effective-dated FX source.
+INFO  [alembic.runtime.migration] Running upgrade 20261214_0105 -> 20261215_0106, M57.S03.T001: commit-ordered per-company change feed for the contract entities.
+INFO  [alembic.runtime.migration] Running upgrade 20261215_0106 -> 20261216_0107, M57.S01.T006 (audit E9): one M-Pesa STK transaction ledger across the three payment paths.
+INFO  [alembic.runtime.migration] Running upgrade 20261216_0107 -> 20261217_0108, M57.S03.T002: sync_commands (accepted specialist commands and their outcomes; idempotency per company and key). Tenant table.
+INFO  [alembic.runtime.migration] Running upgrade 20261217_0108 -> 20261218_0109, M57.S03.T004: ecosystem_crosswalks (ERP UUID + code <-> FormuLab/PackLab id, created only by an ERP decision); published in the
+change feed as entity `crosswalk` by the S03.T001 capture trigger. Tenant table.
+INFO  [alembic.runtime.migration] Running upgrade 20261218_0109 -> 20261219_0110, M57.S01.T019 (audit E2 + E3).
+INFO  [alembic.runtime.migration] Running upgrade 20261219_0110 -> 20261220_0111, M57.S01.T020 (audit E4, E5, E6, E10). Nothing is collapsed or deleted; every link is kept by the database for every writer
+(API, services, imports, scripts) and existing rows are backfilled.
+INFO  [alembic.runtime.migration] Running upgrade 20261220_0111 -> 20261221_0112, M57.S01.T021 (audit E7, E13). Additive; nothing is collapsed or deleted.
+INFO  [alembic.runtime.migration] Running upgrade 20261221_0112 -> 20261222_0113, M57.S03.T009: sync health facts on the identity tables (global, like the tables themselves): when a service account or a desktop
+was last seen and with which client version (X-Client-Version), and how far a service account has read its company's change feed.
+INFO  [alembic.runtime.migration] Running upgrade 20261222_0113 -> 20261223_0114, M53.S01.T003: when an ERP user is deactivated, their POVU CONNECT (Matrix) account is deactivated too; this records when the
+CONNECT side was done for each identity link so the reconciler does each account once.
+INFO  [alembic.runtime.migration] Running upgrade 20261223_0114 -> 20261224_0115, M53.S01.T003: POVU CONNECT business rooms per ERP access scope (department, sales region/team, branch, warehouse) per company.
+INFO  [alembic.runtime.migration] Running upgrade 20261224_0115 -> 20261225_0116, M53.S01.T003: ERP web step-up through the company IdP (forced re-authentication with a second factor for one action).
+INFO  [alembic.runtime.migration] Running upgrade 20261225_0116 -> 20261226_0117, Contract 1.3.0: packaging_qc_results (PackLab QC measurements + the ERP verdict against the released tolerances; tenant table).
+INFO  [alembic.runtime.migration] Running upgrade 20261226_0117 -> 20261227_0118, Contract 1.4.0: feed entity product_barcode (GS1 product config: GTIN + barcode symbology) and symbologies UPC_A / ITF14.
+INFO  [alembic.runtime.migration] Running upgrade 20261227_0118 -> 20261228_0119, Contract 1.5.0: symbology of the carton and pallet GTINs on the GS1 product config, published in product_barcode.
+INFO  [alembic.runtime.migration] Running upgrade 20261228_0119 -> 20261229_0120, M53.S01.T003: phone OTP sign-in to POVU CONNECT for customer/distributor portal users.
+INFO  [alembic.runtime.migration] Running upgrade 20261229_0120 -> 20261230_0121, M53.S01.T003: portal_users.connect_deprovisioned_at (partner CONNECT account closed while the person or account is not active),
+and app_resolve_company rebuilt with the current resolver keys: its allow-list is compiled into the function (migration 0091), so the
+keys added later only in m52_resolver_keys (ecosystem_artifacts.id in 0104, portal_users.phone_e164 in 0120) never resolved.
+INFO  [alembic.runtime.migration] Running upgrade 20261230_0121 -> 20261231_0122, M54.S01.T001: web push delivery status (queued / accepted / shown / clicked / failed / held / gone, one row per device and
+message) and per-person push settings (lock-screen preview, quiet hours).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0122 -> 20261231_0123, M54.S01.T001: connect_notices (POVU CONNECT notice of one ERP notification; tenant table).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0123 -> 20261231_0124, M54.S01.T001: connect_partner_events (customer/distributor business events posted to the customer CONNECT room; tenant table).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0124 -> 20261231_0125, M54.S01.T001: connect_push_subscriptions (POVU CONNECT app browser push behind the ERP Matrix push gateway; per-person device,
+global like web_push_subscriptions).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0125 -> 20261231_0126, M54.S01.T003: connect_assistant_rooms (POVU Assistant chat per portal user -> CRM chat session) and connect_sync_state (Matrix
+/sync position of CONNECT workers). Global tables (company resolved per row).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0126 -> 20261231_0127, M54 gate regression: supplier_item_price_revisions.price_id lost its leading index when the tenancy re-keying turned
+uq_sip_revision_no into (company_id, price_id, revision_no); a plain index keeps price -> revisions lookups and the
+cascade off a full scan (test_m52_fk_indexes_after_tenancy).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0127 -> 20261231_0128, M54.S01.T003: consented offers in POVU CONNECT. portal_accounts.connect_offers (+ when it last changed): the partner's own
+opt-in to promotions/announcements in their CONNECT business room (off by default); crm_email_campaigns.connect: the segment
+campaign is also posted there (consented accounts only, quiet hours respected).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0128 -> 20261231_0129, M54.S02.T001: phone OTP sign-in to POVU CONNECT for supplier portal users (same rule as partners, migration 0120).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0129 -> 20261231_0130, M56.S01.T001: document_templates (pdfme template JSON per company, doc type, locale and version; two-person approval; tenant table).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0130 -> 20261231_0131, M56.S02.T001: POS returns, holds, split tenders, fixed line discounts, register warehouse (pos_payments is a tenant table).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0131 -> 20261231_0132, M56.S02.T002: POS cash drops / paid-outs, X and Z reports with variance approval, eTIMS fields on POS sales.
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0132 -> 20261231_0133, M56.S02.T003: order crates (one crate set per shipment, labelled, scanned onto the trip) and returnable crate movements.
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0133 -> 20261231_0134, M56.S03.T001: real receipt / supplier-invoice OCR fields on receipt_ocr_records (already a tenant table with FORCE RLS).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0134 -> 20261231_0135, M56.S04.T001: Instagram comment-to-DM automations (social_automations) and their send log (social_dm_log), both tenant tables;
+social_automations.link_slug becomes a public-resolver key (tracked link redirect) and app_resolve_company is rebuilt with it.
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0135 -> 20261231_0136, M56.S04.T002: missed-call text-back (voice_textbacks, a tenant table), queue language / booking page / text overrides and the
+agent's availability preset. voice_textbacks.phone_number becomes a public-resolver key (an inbound SMS reply finds its company).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0136 -> 20261231_0137, M56.S05.T001: ops_job_heartbeats, last success / failure per background job for the monitoring sidecar (global table).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0137 -> 20261231_0138, M56.S06.T001: voice AI agent sessions (voice_ai_sessions, a tenant table) and the dialled number (DID) a voice queue answers
+on, with an opt-in for the AI agent. voice_queues.did and voice_ai_sessions.id become public-resolver keys: the voice-agent
+worker's internal calls find their company from the DID at call start and from the session id afterwards.
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0138 -> 20261231_0139, M56.S06.T002: voice flows (versioned, approved), outbound AI campaigns with contacts, an idempotent attempt ledger and a DNC
+list; voice AI sessions can follow a flow. All tenant tables (company_id + FORCE RLS). voice_campaign_attempts.id becomes a
+public-resolver key: the voice-agent worker reports a dial result and opens the answered call by attempt id.
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0139 -> 20261231_0140, M58.S01.T001: attendance at a registered gate reader using the existing M42 business-card QR and a fresh GPS fix.
+Sites (geofence + time zone), direction-specific terminals, single-use location evidence, punches (never deleted, voided by an
+approved exception) and manager-approved exceptions. All tenant tables (company_id + FORCE RLS).
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0140 -> 20261231_0141, Live van position: the driver's phone reports where the van is, so customers can see vans on a map in POVU CONNECT.
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0141 -> 20261231_0142, Live delivery tracking: the driver's phone reports where the trip's vehicle is, so the customer sees it and a live arrival time.
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0142 -> 20261231_0143, Van day-end (owner 2026-12-07): the cash the driver owes, the cash counted, the difference and the day's journal entry.
+INFO  [alembic.runtime.migration] Running upgrade 20261231_0143 -> 20270101_0144, Contract 1.6.0 (PackLab PL-0508): feed entities bom, bom_line, lot, stock_balance and filling_target.
+INFO  [alembic.runtime.migration] Running upgrade 20270101_0144 -> 20270102_0145, Sales order line backorder handed to production.
+INFO  [alembic.runtime.migration] Running upgrade 20270102_0145 -> 20270103_0146, Field app screen timings (P-5, Kenya pilot).
+INFO  [alembic.runtime.migration] Running upgrade 20270103_0146 -> 20270104_0147, Field app screen timings belong to a company (fix for 20270103_0146).
+INFO  [alembic.runtime.migration] Running upgrade 20270104_0147 -> 20270105_0148, CRM inbox: per-company sync position, so an inbox load reads only what changed (Kenya load target).
+INFO  [alembic.runtime.migration] Running upgrade 20270105_0148 -> 20270115_0200, M60 Brand Vault connector: Vault asset versions (full history), ERP approval state, requests to the Vault, reconciliation findings.
+INFO  [alembic.runtime.migration] Running upgrade 20270115_0200 -> 20270118_0230, IoT edge collector: domain events (checkweigher, weighbridge, vision, lab, RFID) reported by the factory edge.
+INFO  [alembic.runtime.migration] Running upgrade 20270118_0230 -> 20270118_0231, KEBS permit tracking: permit type on regulatory certificates, a table of products that need a KEBS permit (tenant table).
+INFO  [alembic.runtime.migration] Running upgrade 20270118_0231 -> 20270119_0240, Dealer network in POVU CONNECT (M60.G10, INT-138): tiers, retailer assignment, dealer prices, stock and orders.
+INFO  [alembic.runtime.migration] Running upgrade 20270119_0240 -> 20270112_0170, M60 INT-004/012: sync run statuses SUCCESS / PARTIAL_SUCCESS / FAILED / RETRY_PENDING / QUARANTINED / CANCELLED / ROLLED_BACK.
+INFO  [alembic.runtime.migration] Running upgrade 20270112_0170 -> 20270112_0171, M60 INT-007/028/029: outbound sync batch id and per-chunk delivery record on ds_runs.
+INFO  [alembic.runtime.migration] Running upgrade 20270112_0171 -> 20270112_0172, M60 INT-008: outbound sync cursor is (updated_at, id). Existing timestamp-only watermarks keep working (id NULL).
+INFO  [alembic.runtime.migration] Running upgrade 20270112_0172 -> 20270112_0173, M60 INT-005/006/011: a sync run keeps the mapping version it used and its complete input (gzip + sha256) so a replay is
+faithful; inputs over the hard cap keep only a truncated flag and the original row count (replay is refused).
+INFO  [alembic.runtime.migration] Running upgrade 20270112_0173 -> 20270112_0174, M60 INT-009/030: ds_state remembers a fingerprint of the ERP record as the sync last left it, so an unchanged source row is
+skipped only while the ERP record still matches (a changed ERP value is re-applied under the conflict rule).
+INFO  [alembic.runtime.migration] Running upgrade 20270112_0174 -> 20270112_0175, M60 INT-026/027: durable lease on scheduled syncs (token, expiry, heartbeat, claimed slot); next_run_at advances only on
+completion, so a crashed worker's slot is recovered when its lease expires. Run trigger SCHEDULE is renamed SCHEDULED.
+INFO  [alembic.runtime.migration] Running upgrade 20270112_0175 -> 20270112_0176, M60 INT-151: RETRY_PENDING sync runs (target or source down): retries counter, next retry time, and the end cursor of an
+outbound payload so a resumed run can move the watermark when it finally completes.
+INFO  [alembic.runtime.migration] Running upgrade 20270112_0176 -> 20270113_0180, M60.G4 data-sync channels (Google Sheets / SFTP): saved connections with an encrypted credential.
+INFO  [alembic.runtime.migration] Running upgrade 20270113_0180 -> 20270113_0181, M60.G4 accountant package: scheduled export jobs (what, when, where it is delivered).
+INFO  [alembic.runtime.migration] Running upgrade 20270113_0181 -> 20270111_0160, M60 INT-014/YENI-1: command idempotency is unique per company and key (a second company may reuse a key; the atomic claim in
+ecosystem_commands relies on ON CONFLICT (company_id, idempotency_key)). Data is kept; only a global unique is rebuilt.
+INFO  [alembic.runtime.migration] Running upgrade 20270111_0160 -> 20270111_0161, M60 D2/D3/D4: stock_adjustments (pending count/transfer/scrap/sample differences awaiting manager approval). Tenant table.
+INFO  [alembic.runtime.migration] Running upgrade 20270111_0161 -> 20270111_0162, M60 INT-019: sync_commands keeps the expected target version and the payload digest as submitted, so an approval can detect a
+stale proposal (the target changed since) and a changed payload.
+INFO  [alembic.runtime.migration] Running upgrade 20270111_0162 -> 20270111_0163, M60 INT-023: service_accounts.acked_sequence / acked_at - the highest change-feed sequence a client confirmed it APPLIED
+(sync health measures this, not how far it read).
+INFO  [alembic.runtime.migration] Running upgrade 20270111_0163 -> 20270110_0150, Remove the unused external-CRM provider value (HubSpot / Salesforce / Zoho) from integrationprovider (M60, owner decision).
+INFO  [alembic.runtime.migration] Running upgrade 20270110_0150 -> 20270110_0151, Marketplace connector configs: secrets live in the encrypted provider-credentials store, never in config_json (M60 INT-002).
+INFO  [alembic.runtime.migration] Running upgrade 20270110_0151 -> 20270110_0152, Per-company, per-connector circuit breaker state for integrations (M60 INT-052/055). Tenant table.
+INFO  [alembic.runtime.migration] Running upgrade 20270110_0152 -> 20270110_0153, Integration usage metering, central cost ledger and volume reconciliation (M60 INT-053/054/056). Three tenant tables.
+INFO  [alembic.runtime.migration] Running upgrade 20270110_0153 -> 20270110_0154, Connector config versions with rollback (M60 INT-046). Tenant table.
+INFO  [alembic.runtime.migration] Running upgrade 20270110_0154 -> 20270116_0210, M60 (INT-121 / C2): supplier CoA per lot (retest date, results) and the automatic retest sweep columns.
+INFO  [alembic.runtime.migration] Running upgrade 20270116_0210 -> 20270116_0211, M60 (INT-120 / C1): sds_records, versioned safety data sheets for products and raw materials.
+INFO  [alembic.runtime.migration] Running upgrade 20270116_0211 -> 20270116_0212, M60 (INT-123 / C4, INT-119): PILOT production orders, pilot batch records and published results, release decision columns.
+INFO  [alembic.runtime.migration] Running upgrade 20270116_0212 -> 20270116_0213, M60 (INT-120..122): stability studies from FormuLab, CoA feed entity, lot retest / QC status in the lot feed projection.
+INFO  [alembic.runtime.migration] Running upgrade 20270116_0213 -> 20270116_0214, M60 (INT-122 / C3): approved product claims (versioned from FormuLab releases) and claim-use flags.
+INFO  [alembic.runtime.migration] Running upgrade 20270116_0214 -> 20270116_0215, M60 (INT-118 / C5): FormuLab reconciliation findings and the release composition fingerprint.
+INFO  [alembic.runtime.migration] Running upgrade 20270116_0215 -> 20270123_0280, M60 G7b: per-company pilot batch maximum (250 kg or 2000 pcs by default). Tenant table.
+INFO  [alembic.runtime.migration] Running upgrade 20270123_0280 -> 20270123_0281, M60 G7b: finished-product release specifications for FormuLab and the lot QC status on stock balances.
+INFO  [alembic.runtime.migration] Running upgrade 20270123_0281 -> 20270121_0260, Dealer M-Pesa (M60.G10b, owner decision 2026-12-16): per-dealer receiving number with encrypted Daraja credentials, one receipt ledger.
+INFO  [alembic.runtime.migration] Running upgrade 20270121_0260 -> 20270125_0300, M60 (contract 1.8.0, FormuLab ask): a corrected stability study names the study it replaces (supersedes_study_id); the old study
+keeps its content and points to its replacement (superseded_by_id). Idempotent.
+head: 20270125_0300
+tables: 1098
+force-rls tables: 1045
+tables with company_id column: 1054
+company_id tables checked: 1053, tables with NULL company_id rows: 0 (empty DB, so 0 rows expected)

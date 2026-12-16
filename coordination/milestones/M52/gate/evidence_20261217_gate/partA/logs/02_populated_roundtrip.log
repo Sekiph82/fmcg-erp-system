@@ -1,0 +1,36 @@
+SHA 64fade6f tree_dirty=[]
+NOTICE:  database "m69_pop" does not exist, skipping
+start head: 20270125_0300
+customers/products/companies/uom: 2/1/1/16197cols
+null company_id customers: 0
+--- round 1: downgrade -4
+INFO  [alembic.runtime.migration] Running downgrade 20270125_0300 -> 20270121_0260, M60 (contract 1.8.0, FormuLab ask): a corrected stability study names the study it replaces (supersedes_study_id); the old study
+INFO  [alembic.runtime.migration] Running downgrade 20270121_0260 -> 20270123_0281, Dealer M-Pesa (M60.G10b, owner decision 2026-12-16): per-dealer receiving number with encrypted Daraja credentials, one receipt ledger.
+INFO  [alembic.runtime.migration] Running downgrade 20270123_0281 -> 20270123_0280, M60 G7b: finished-product release specifications for FormuLab and the lot QC status on stock balances.
+INFO  [alembic.runtime.migration] Running downgrade 20270123_0280 -> 20270116_0215, M60 G7b: per-company pilot batch maximum (250 kg or 2000 pcs by default). Tenant table.
+at: 20270116_0215
+customers/products/companies/uom: 2/1/1/16145cols
+--- upgrade head
+INFO  [alembic.runtime.migration] Running upgrade 20270116_0215 -> 20270123_0280, M60 G7b: per-company pilot batch maximum (250 kg or 2000 pcs by default). Tenant table.
+INFO  [alembic.runtime.migration] Running upgrade 20270123_0280 -> 20270123_0281, M60 G7b: finished-product release specifications for FormuLab and the lot QC status on stock balances.
+INFO  [alembic.runtime.migration] Running upgrade 20270123_0281 -> 20270121_0260, Dealer M-Pesa (M60.G10b, owner decision 2026-12-16): per-dealer receiving number with encrypted Daraja credentials, one receipt ledger.
+INFO  [alembic.runtime.migration] Running upgrade 20270121_0260 -> 20270125_0300, M60 (contract 1.8.0, FormuLab ask): a corrected stability study names the study it replaces (supersedes_study_id); the old study
+at: 20270125_0300
+customers/products/companies/uom: 2/1/1/16197cols
+null company_id customers: 0
+--- round 2: downgrade -4
+INFO  [alembic.runtime.migration] Running downgrade 20270125_0300 -> 20270121_0260, M60 (contract 1.8.0, FormuLab ask): a corrected stability study names the study it replaces (supersedes_study_id); the old study
+INFO  [alembic.runtime.migration] Running downgrade 20270121_0260 -> 20270123_0281, Dealer M-Pesa (M60.G10b, owner decision 2026-12-16): per-dealer receiving number with encrypted Daraja credentials, one receipt ledger.
+INFO  [alembic.runtime.migration] Running downgrade 20270123_0281 -> 20270123_0280, M60 G7b: finished-product release specifications for FormuLab and the lot QC status on stock balances.
+INFO  [alembic.runtime.migration] Running downgrade 20270123_0280 -> 20270116_0215, M60 G7b: per-company pilot batch maximum (250 kg or 2000 pcs by default). Tenant table.
+at: 20270116_0215
+customers/products/companies/uom: 2/1/1/16145cols
+--- upgrade head
+INFO  [alembic.runtime.migration] Running upgrade 20270116_0215 -> 20270123_0280, M60 G7b: per-company pilot batch maximum (250 kg or 2000 pcs by default). Tenant table.
+INFO  [alembic.runtime.migration] Running upgrade 20270123_0280 -> 20270123_0281, M60 G7b: finished-product release specifications for FormuLab and the lot QC status on stock balances.
+INFO  [alembic.runtime.migration] Running upgrade 20270123_0281 -> 20270121_0260, Dealer M-Pesa (M60.G10b, owner decision 2026-12-16): per-dealer receiving number with encrypted Daraja credentials, one receipt ledger.
+INFO  [alembic.runtime.migration] Running upgrade 20270121_0260 -> 20270125_0300, M60 (contract 1.8.0, FormuLab ask): a corrected stability study names the study it replaces (supersedes_study_id); the old study
+at: 20270125_0300
+customers/products/companies/uom: 2/1/1/16197cols
+null company_id customers: 0
+SHA end 64fade6f tree_dirty=[]

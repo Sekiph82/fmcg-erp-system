@@ -1,0 +1,43 @@
+SHA 64fade6f tree_dirty=[]
+├ ○ /dashboard/wms
+├ ○ /dashboard/wms/counts
+├ ƒ /dashboard/wms/counts/[id]
+├ ○ /dashboard/wms/picking
+├ ○ /dashboard/wms/replenishment
+├ ○ /dashboard/wms/reports
+├ ƒ /docs/[token]
+├ ƒ /forms/[slug]
+├ ƒ /kartvizit/[slug]
+├ ○ /kb
+├ ƒ /kb/[slug]
+├ ○ /kb/members
+├ ○ /login
+├ ƒ /lp/[slug]
+├ ○ /manifest.webmanifest
+├ ƒ /nps/[token]
+├ ƒ /pay/[token]
+├ ƒ /plan/[token]
+├ ○ /portal
+├ ○ /portal/activate
+├ ○ /portal/login
+├ ○ /portal/signup
+├ ƒ /site/[key]
+├ ƒ /site/[key]/[locale]/[[...path]]
+├ ƒ /site/[key]/[locale]/blog
+├ ○ /supplier
+├ ○ /supplier/activate
+├ ○ /supplier/login
+├ ƒ /survey/[token]
+├ ○ /unsubscribe
+├ ƒ /v/[token]
+├ ○ /verify-email
+└ ƒ /verify/[token]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit 0
+SHA 64fade6f tree_dirty=[]

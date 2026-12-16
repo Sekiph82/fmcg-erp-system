@@ -1,0 +1,96 @@
+== template m70_tmpl
+code: 64fade6f0e685db797373e608d776d76d30316d0 tree_dirty=True
+[1/25] PASS             test_m08_s03_t001_transition_guards_db.py: 15 passed, 12 warnings in 5.85s
+[2/25] PASS             test_m20_v03_acceptance.py: 20 passed, 76 warnings in 27.05s
+[3/25] PASS             test_m23_s03_t003_execution_idempotency.py: 8 passed, 15 warnings in 5.35s
+[4/25] PASS             test_m23_s04_t003_shop_floor_integration_db.py: 3 passed, 15 warnings in 5.32s
+[5/25] ERROR            test_m25_s02_t003_landed_cost_actuals.py: prep downgrade 20261029_0038 failed: ion(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 583, in _handle_exception
+    self._adapt_connection._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 862, in _handle_exception
+    super()._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) relation "field_screen_timings" does not exist
+[SQL: SELECT a.attname FROM pg_index i JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey) WHERE i.indrelid = CAST($1 AS regclass) AND i.indisprimary ORDER BY a.attnum]
+[parameters: ('"field_screen_timings"',)]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+[6/25] ERROR            test_m25_s02_t004_currency_rates.py: prep downgrade 20261029_0038 failed: ion(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 583, in _handle_exception
+    self._adapt_connection._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 862, in _handle_exception
+    super()._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) relation "field_screen_timings" does not exist
+[SQL: SELECT a.attname FROM pg_index i JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey) WHERE i.indrelid = CAST($1 AS regclass) AND i.indisprimary ORDER BY a.attnum]
+[parameters: ('"field_screen_timings"',)]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+[7/25] FAIL             test_m31_s01_t001_api_client_registry.py: 1 failed, 3 passed, 77 warnings in 49.75s
+[8/25] FAIL             test_m31_s01_t002_credential_lifecycle.py: 1 failed, 1 passed, 79 warnings in 44.46s
+[9/25] ERROR            test_m31_s02_t002_event_schema_governance_db.py: prep downgrade 20261029_0043 failed: ion(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 583, in _handle_exception
+    self._adapt_connection._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 862, in _handle_exception
+    super()._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) relation "field_screen_timings" does not exist
+[SQL: SELECT a.attname FROM pg_index i JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey) WHERE i.indrelid = CAST($1 AS regclass) AND i.indisprimary ORDER BY a.attnum]
+[parameters: ('"field_screen_timings"',)]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+[10/25] FAIL             test_m34_s01_t001_sourcing_event.py: 1 failed, 10 passed, 1 warning in 37.03s
+[11/25] PASS             test_m38_s02_field_app_db.py: 1 passed, 96 warnings in 16.38s
+[12/25] PASS             test_m40_s01_t002_technician_jobs_db.py: 1 passed, 1 warning in 5.40s
+[13/25] PASS             test_m43_s01_t007_quotas_db.py: 1 passed, 1 warning in 4.92s
+[14/25] PASS             test_m43_s01_t010_playbooks_db.py: 4 passed, 76 warnings in 15.53s
+[15/25] PASS             test_m43_s01_t015_contacts_db.py: 2 passed, 1 warning in 5.45s
+[16/25] PASS             test_m45_s01_t014_cpq.py: 2 passed, 78 warnings in 16.83s
+[17/25] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed, 2 warnings in 80.20s (0:01:20)
+[18/25] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 142.22s (0:02:22)
+[19/25] PASS             test_m54_ops_alerts_db.py: 1 passed, 15 warnings in 5.50s
+[20/25] PASS             test_m56_document_templates_db.py: 6 passed, 88 warnings in 30.41s
+[21/25] PASS             test_m57_canonical_downtime.py: 1 passed, 76 warnings in 26.83s
+[22/25] PASS             test_m57_canonical_links.py: 1 passed, 76 warnings in 27.21s
+[23/25] PASS             test_m57_layered_stores.py: 1 passed, 84 warnings in 26.64s
+[24/25] PASS             test_m57_supplier_price_revisions.py: 2 passed, 77 warnings in 25.96s
+[25/25] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 7.89s
+TOTAL files=25 ERROR=3 FAIL=3 PASS=19
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\fix25\db_results_20261216_233144.md
+exit 1
+== template m70l_tmpl
+code: 64fade6f0e685db797373e608d776d76d30316d0 tree_dirty=True
+[1/25] PASS             test_m08_s03_t001_transition_guards_db.py: 15 passed, 12 warnings in 5.63s
+[2/25] PASS             test_m20_v03_acceptance.py: 20 passed, 76 warnings in 25.45s
+[3/25] PASS             test_m23_s03_t003_execution_idempotency.py: 8 passed, 15 warnings in 4.98s
+[4/25] PASS             test_m23_s04_t003_shop_floor_integration_db.py: 3 passed, 15 warnings in 4.54s
+[5/25] PASS             test_m25_s02_t003_landed_cost_actuals.py: 4 passed, 1 warning in 4.48s
+[6/25] PASS             test_m25_s02_t004_currency_rates.py: 8 passed, 1 warning in 4.37s
+[7/25] PASS             test_m31_s01_t001_api_client_registry.py: 4 passed, 77 warnings in 50.17s
+[8/25] PASS             test_m31_s01_t002_credential_lifecycle.py: 2 passed, 79 warnings in 49.80s
+[9/25] PASS             test_m31_s02_t002_event_schema_governance_db.py: 4 passed, 76 warnings in 11.79s
+[10/25] PASS             test_m34_s01_t001_sourcing_event.py: 11 passed, 1 warning in 85.78s (0:01:25)
+[11/25] PASS             test_m38_s02_field_app_db.py: 1 passed, 96 warnings in 13.61s
+[12/25] PASS             test_m40_s01_t002_technician_jobs_db.py: 1 passed, 1 warning in 5.10s
+[13/25] PASS             test_m43_s01_t007_quotas_db.py: 1 passed, 1 warning in 4.57s
+[14/25] PASS             test_m43_s01_t010_playbooks_db.py: 4 passed, 76 warnings in 13.24s
+[15/25] PASS             test_m43_s01_t015_contacts_db.py: 2 passed, 1 warning in 4.51s
+[16/25] PASS             test_m45_s01_t014_cpq.py: 2 passed, 78 warnings in 14.70s
+[17/25] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed, 2 warnings in 73.16s (0:01:13)
+[18/25] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 141.94s (0:02:21)
+[19/25] PASS             test_m54_ops_alerts_db.py: 1 passed, 15 warnings in 5.63s
+[20/25] PASS             test_m56_document_templates_db.py: 6 passed, 88 warnings in 36.06s
+[21/25] PASS             test_m57_canonical_downtime.py: 1 passed, 76 warnings in 31.01s
+[22/25] PASS             test_m57_canonical_links.py: 1 passed, 76 warnings in 30.90s
+[23/25] PASS             test_m57_layered_stores.py: 1 passed, 84 warnings in 29.80s
+[24/25] PASS             test_m57_supplier_price_revisions.py: 2 passed, 77 warnings in 29.88s
+[25/25] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.81s
+TOTAL files=25 PASS=25
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\fix25\db_results_20261216_234914.md
+exit 0

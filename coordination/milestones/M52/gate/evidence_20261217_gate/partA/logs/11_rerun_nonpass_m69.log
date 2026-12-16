@@ -1,0 +1,68 @@
+SHA 64fade6f0e685db797373e608d776d76d30316d0 tree_dirty=[]
+code: 64fade6f0e685db797373e608d776d76d30316d0 tree_dirty=False
+[1/26] FAIL             test_m08_s03_t001_transition_guards_db.py: 1 failed, 14 passed, 1 warning in 5.92s
+[2/26] FAIL             test_m20_v03_acceptance.py: 2 failed, 18 passed, 76 warnings in 25.77s
+[3/26] FAIL             test_m23_s03_t003_execution_idempotency.py: 1 failed, 7 passed, 15 warnings in 5.30s
+[4/26] FAIL             test_m23_s04_t003_shop_floor_integration_db.py: 1 failed, 2 passed, 15 warnings in 4.76s
+[5/26] ERROR            test_m25_s02_t003_landed_cost_actuals.py: prep downgrade 20261029_0038 failed: atchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 633, in _prepare_and_execute
+    self._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 583, in _handle_exception
+    self._adapt_connection._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 862, in _handle_exception
+    super()._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.exc.InternalError: (sqlalchemy.dialects.postgresql.asyncpg.InternalError) cannot drop column production_order_id of table so_lines because other objects depend on it
+[SQL: ALTER TABLE so_lines DROP COLUMN production_order_id]
+(Background on this error at: https://sqlalche.me/e/21/2j85)
+[6/26] ERROR            test_m25_s02_t004_currency_rates.py: prep downgrade 20261029_0038 failed: atchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 633, in _prepare_and_execute
+    self._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 583, in _handle_exception
+    self._adapt_connection._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 862, in _handle_exception
+    super()._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.exc.InternalError: (sqlalchemy.dialects.postgresql.asyncpg.InternalError) cannot drop column production_order_id of table so_lines because other objects depend on it
+[SQL: ALTER TABLE so_lines DROP COLUMN production_order_id]
+(Background on this error at: https://sqlalche.me/e/21/2j85)
+[7/26] FAIL             test_m31_s01_t001_api_client_registry.py: 1 failed, 3 passed, 77 warnings in 19.60s
+[8/26] FAIL             test_m31_s01_t002_credential_lifecycle.py: 1 failed, 1 passed, 79 warnings in 19.06s
+[9/26] ERROR            test_m31_s02_t002_event_schema_governance_db.py: prep downgrade 20261029_0043 failed: atchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 633, in _prepare_and_execute
+    self._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 583, in _handle_exception
+    self._adapt_connection._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 862, in _handle_exception
+    super()._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.exc.InternalError: (sqlalchemy.dialects.postgresql.asyncpg.InternalError) cannot drop column production_order_id of table so_lines because other objects depend on it
+[SQL: ALTER TABLE so_lines DROP COLUMN production_order_id]
+(Background on this error at: https://sqlalche.me/e/21/2j85)
+[10/26] FAIL             test_m34_s01_t001_sourcing_event.py: 1 failed, 10 passed, 1 warning in 9.14s
+[11/26] FAIL             test_m38_s02_field_app_db.py: 1 failed, 92 warnings in 14.01s
+[12/26] FAIL             test_m40_s01_t002_technician_jobs_db.py: 1 failed, 1 warning in 5.10s
+[13/26] FAIL             test_m43_s01_t007_quotas_db.py: 1 warning, 1 error in 4.48s
+[14/26] FAIL             test_m43_s01_t010_playbooks_db.py: 1 failed, 3 passed, 76 warnings in 13.46s
+[15/26] FAIL             test_m43_s01_t015_contacts_db.py: 1 failed, 1 passed, 1 warning in 4.69s
+[16/26] FAIL             test_m45_s01_t014_cpq.py: 1 failed, 1 passed, 76 warnings in 12.12s
+[17/26] PASS             test_m49_s01_t011_audience_lifecycle.py: 9 passed, 95 warnings in 39.82s
+[18/26] FAIL             test_m52_rf_se4_populated_downgrade.py: 1 failed, 2 warnings in 8.85s
+[19/26] FAIL             test_m52_s01_t017_tenancy_db.py: 1 failed, 45 passed, 131 warnings in 32.95s
+[20/26] FAIL             test_m54_ops_alerts_db.py: 1 failed, 2 warnings in 4.85s
+[21/26] FAIL             test_m56_document_templates_db.py: 1 warning, 6 errors in 7.78s
+[22/26] FAIL             test_m57_canonical_downtime.py: 1 failed, 76 warnings in 12.10s
+[23/26] FAIL             test_m57_canonical_links.py: 1 failed, 76 warnings in 12.11s
+[24/26] FAIL             test_m57_layered_stores.py: 1 failed, 84 warnings in 19.10s
+[25/26] FAIL             test_m57_supplier_price_revisions.py: 1 failed, 1 passed, 77 warnings in 17.76s
+[26/26] FAIL             test_m60_g1b_db.py: 1 failed, 5 passed, 1 warning in 7.83s
+TOTAL files=26 ERROR=3 FAIL=22 PASS=1
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M52\gate\evidence_20261217_gate\partA\db_results\db_results_20261216_224643.md
+exit 1
+SHA end 64fade6f0e685db797373e608d776d76d30316d0 tree_dirty=[]

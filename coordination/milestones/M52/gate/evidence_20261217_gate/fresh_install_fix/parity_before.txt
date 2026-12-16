@@ -1,0 +1,1 @@
+{"lineage_db": "m68_tmpl", "fresh_db": "m69_tmpl", "columns_only_one_side": 0, "type": 5, "default": 130, "nullable": 6, "check_only_lineage": 50, "check_only_fresh": 0, "plain_index_only_lineage": 2, "plain_index_only_fresh": 0, "unique_only_lineage": 2, "unique_only_fresh": 0, "accepted_unique_shape_global_vs_per_company": 20}

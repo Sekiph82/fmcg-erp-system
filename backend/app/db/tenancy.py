@@ -324,6 +324,8 @@ def downgrade_preflight(bind) -> None:
     bad = []
     if not bind.execute(sa.text("SELECT to_regclass('m52_tenancy_log') IS NOT NULL")).scalar():
         return
+    # a database installed from empty had later tables when 0088 ran; their own downgrades dropped them since (forget_tenant_table)
+    bind.exec_driver_sql("DELETE FROM m52_tenancy_log WHERE to_regclass(quote_ident(table_name)) IS NULL")
     for kind, table, name, definition in bind.execute(sa.text(
             "SELECT kind, table_name, name, definition FROM m52_tenancy_log WHERE kind IN ('unique_constraint','unique_index','primary_key')")).all():
         if kind == "unique_index":
