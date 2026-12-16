@@ -86,3 +86,23 @@ async def test_connector_run_lock_is_per_company_and_provider():
         async with AsyncSessionLocal() as db:
             await db.execute(text("DELETE FROM companies WHERE id = ANY(:ids)"), {"ids": ids})
             await db.commit()
+
+
+async def test_marketplace_catalog_is_derived_from_registry_and_heals_stale_rows():
+    from sqlalchemy import select, update
+    from app.api.v1.endpoints.integrations import _ensure_seed
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import ConnectorRegistry, ConnectorStatus
+    from app.core.integration_capabilities import marketplace_capabilities
+
+    async with AsyncSessionLocal() as db:
+        await _ensure_seed(db)
+        # the old hand-written seed said WooCommerce = beta and PesaPal = coming_soon; simulate it
+        await db.execute(update(ConnectorRegistry).where(ConnectorRegistry.connector_code == "woocommerce").values(status=ConnectorStatus.BETA))
+        await db.execute(update(ConnectorRegistry).where(ConnectorRegistry.connector_code == "pesapal").values(status=ConnectorStatus.COMING_SOON))
+        await db.commit()
+        await _ensure_seed(db)
+        rows = {r.connector_code: r for r in (await db.execute(select(ConnectorRegistry))).scalars()}
+        assert rows["woocommerce"].status == ConnectorStatus.COMING_SOON
+        assert rows["pesapal"].status == ConnectorStatus.BETA
+        assert {c.connector_code for c in marketplace_capabilities()} <= set(rows)

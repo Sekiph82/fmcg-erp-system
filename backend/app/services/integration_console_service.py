@@ -125,6 +125,8 @@ async def overview(db: AsyncSession) -> dict:
     for cap in list_integration_capabilities():
         key = cap.provider
         status = effective_capability_status(cap)
+        if status == Cap.PLANNED:
+            continue  # catalog-only entries have no adapter: nothing to monitor
         configured = _configured(key, creds, mail)
         runs = await _runs(db, key)
         last_ok = next((r.created_at for r in runs if _ok(r.status)), None)
@@ -211,6 +213,10 @@ async def run_sync(db: AsyncSession, key: str, user) -> dict:
         raise SyncRefused(409, "This connector has no manual sync; it runs on its own events.")
     if row["health"] == "NOT_CONNECTED":
         raise SyncRefused(409, "Connect this provider first (credentials are not set); nothing was synchronised.")
+    from app.core.integration_capabilities import can_execute_in_environment, get_integration_capability, production_block_reason
+    cap = get_integration_capability(key)
+    if cap is not None and cap.live_capable and not can_execute_in_environment(cap):
+        raise SyncRefused(409, production_block_reason(cap) or "Connector is not approved for this environment.")
     if row["next_retry_at"]:
         raise SyncRefused(429, "Waiting before the next retry after failures.", row["next_retry_at"])
 

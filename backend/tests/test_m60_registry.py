@@ -1,0 +1,48 @@
+"""M60 INT-041/G-03/G-05/G-16/G-17/YENİ-2/INT-084: the capability registry is the single source of truth (no database)."""
+import pytest
+from fastapi import HTTPException
+
+from app.core.integration_capabilities import (
+    CAPABILITIES, IntegrationCapabilityStatus as St, can_execute_in_environment, get_capability_by_connector_code,
+    get_integration_capability, marketplace_capabilities, marketplace_status)
+from app.services.integration_service import enforce_production_allowed
+
+REAL_ADAPTERS = {"META_ADS", "GOOGLE_ADS", "LINKEDIN_ADS", "TIKTOK_ADS", "SOCIAL_PUBLISHING", "AUDIENCE_SYNC", "CALENDAR_SYNC",
+                 "ECOSYSTEM", "DATA_SYNC", "SSO", "WAREHOUSE_EXPORT", "PESAPAL", "TWILIO_SMS", "AFRICAS_TALKING_SMS", "ESIGN"}
+
+
+def test_registry_has_every_real_adapter_and_unique_codes():
+    providers = {c.provider for c in CAPABILITIES}
+    assert REAL_ADAPTERS <= providers
+    assert len(providers) == len(CAPABILITIES)
+    codes = [c.connector_code for c in CAPABILITIES if c.connector_code]
+    assert len(codes) == len(set(codes))
+
+
+def test_marketplace_status_is_derived_from_registry():
+    assert marketplace_status(get_integration_capability("PESAPAL")) == "beta"          # was a hand-written coming_soon
+    assert marketplace_status(get_integration_capability("WEBHOOKS")) == "active"
+    assert marketplace_status(get_integration_capability("CBK_FOREX")) == "active"
+    for c in marketplace_capabilities():
+        want = {St.LIVE_READY: "active", St.SANDBOX_READY: "beta", St.SIMULATED_ONLY: "beta"}.get(c.status, "coming_soon")
+        assert marketplace_status(c) == want, c.provider
+
+
+def test_catalog_entries_without_code_are_coming_soon_and_never_executable():
+    for code in ("woocommerce", "jumia_seller", "stripe", "quickbooks"):
+        cap = get_capability_by_connector_code(code)
+        assert cap.status == St.PLANNED and marketplace_status(cap) == "coming_soon"
+        assert not can_execute_in_environment(cap, environment="development")
+        assert not can_execute_in_environment(cap, environment="production")
+
+
+def test_webhooks_flag_not_stale_and_production_flag_enforced():
+    wh = get_integration_capability("WEBHOOKS")
+    assert wh.production_execution_allowed and can_execute_in_environment(wh, environment="production")
+    enforce_production_allowed("webhooks", "production")                      # allowed
+    enforce_production_allowed("kra_etims", "sandbox")                        # sandbox is fine
+    with pytest.raises(HTTPException) as e:
+        enforce_production_allowed("kra_etims", "production")                 # eTIMS stays blocked in production
+    assert e.value.status_code == 400
+    enforce_production_allowed("mpesa_daraja", "production")                  # M-Pesa unchanged
+    assert not can_execute_in_environment(get_integration_capability("BANK_API"), environment="production")

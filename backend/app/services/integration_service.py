@@ -237,6 +237,20 @@ async def record_plugin_event(
     return event
 
 
+def enforce_production_allowed(connector_code: str, environment: Optional[str] = None) -> None:
+    """production_execution_allowed is enforced for live-capable connectors (M60 YENİ-2): a connector whose registry entry is
+    not approved for production cannot be installed or run in a production environment."""
+    from fastapi import HTTPException
+    from app.core.integration_capabilities import (
+        can_execute_in_environment, get_capability_by_connector_code, production_block_reason)
+    cap = get_capability_by_connector_code(connector_code) or None
+    if cap is None or not cap.live_capable:
+        return
+    env = (environment or "").lower()
+    if env == "production" and not can_execute_in_environment(cap, environment="production"):
+        raise HTTPException(400, production_block_reason(cap) or "Connector is not approved for production execution.")
+
+
 async def install_plugin(
     db: AsyncSession,
     *,
@@ -252,6 +266,8 @@ async def install_plugin(
     connector = await get_connector(db, connector_code)
     if connector.status in (ConnectorStatus.COMING_SOON, ConnectorStatus.DEPRECATED):
         raise HTTPException(400, "Connector is not installable in its current lifecycle status")
+
+    enforce_production_allowed(connector_code, environment)
 
     missing = []
     for dep_code in _loads_list(connector.dependency_codes):
