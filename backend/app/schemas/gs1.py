@@ -279,6 +279,7 @@ class PrintJobCreate(_Base):
     printer_name: Optional[str] = None
     printed_by: Optional[str] = None
     notes: Optional[str] = None
+    kebs_override_reason: Optional[str] = Field(None, max_length=500)   # M60: continue despite a missing/expired KEBS permit (manager)
     items: List[PrintJobItemIn] = Field(default_factory=list, max_length=500)
 
 

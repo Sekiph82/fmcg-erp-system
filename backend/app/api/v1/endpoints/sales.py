@@ -416,6 +416,7 @@ async def update_order(
 @router.post("/orders/{so_id}/confirm", response_model=SODetailRead)
 async def confirm_order(
     so_id: uuid.UUID,
+    kebs_override_reason: Optional[str] = Query(None, max_length=500),
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
@@ -424,6 +425,8 @@ async def confirm_order(
     if not so:
         raise HTTPException(404, "Sales order not found")
     _require_so_action(current_user, so, "edit")
+    from app.services.kebs_compliance import enforce_or_override   # M60 INT-097: warn on a missing/expired KEBS permit
+    await enforce_or_override(db, current_user, [l.product_id for l in so.lines], kebs_override_reason, "sales_order", str(so.id))
     so = await svc.confirm_so(db, so, current_user.id)
     await db.commit()
     so = await crud.get_so(db, so_id)

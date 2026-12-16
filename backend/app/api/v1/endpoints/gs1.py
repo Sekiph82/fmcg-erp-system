@@ -374,9 +374,17 @@ async def update_template(
 async def create_print_job(
     payload: PrintJobCreate,
     db: AsyncSession = Depends(get_db),
-    _=Depends(require_permission("gs1", "print")),
+    current_user=Depends(require_permission("gs1", "print")),
 ):
     data = payload.model_dump()
+    override_reason = data.pop("kebs_override_reason", None)
+    from sqlalchemy import select as _select
+    from app.models.gs1 import LotBarcodeRecord, ProductGS1Config
+    from app.services.kebs_compliance import enforce_or_override   # M60 INT-097: warn on a missing/expired KEBS permit
+    lot_ids = [i.lot_barcode_id for i in payload.items if i.lot_barcode_id]
+    product_ids = (await db.execute(_select(ProductGS1Config.product_id).join(
+        LotBarcodeRecord, LotBarcodeRecord.product_config_id == ProductGS1Config.id).where(LotBarcodeRecord.id.in_(lot_ids)))).scalars().all() if lot_ids else []
+    await enforce_or_override(db, current_user, product_ids, override_reason, "label_print_job", ",".join(str(i) for i in lot_ids[:5]))
     job = await svc.create_print_job(db, data)
     await db.commit()
     await db.refresh(job)

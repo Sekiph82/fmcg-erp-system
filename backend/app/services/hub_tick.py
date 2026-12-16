@@ -61,10 +61,15 @@ async def _step_field_timing_retention(db) -> None:   # P-5: phone screen timing
     await db.execute(delete(FieldScreenTiming).where(FieldScreenTiming.measured_at < datetime.now(timezone.utc) - TIMING_KEEP))
 
 
+async def _step_kebs_expiry_alerts(db) -> None:   # M60 INT-097: 90/60/30 day KEBS permit alerts
+    from app.services.kebs_compliance import run_expiry_alerts
+    await run_expiry_alerts(db)
+
+
 DAILY = {"customer_intel": _step_customer_intel, "source_retention": _step_source_retention,
          "sensitive_retention": _step_sensitive_retention, "dq_snapshot": _step_dq_snapshot,
          "renewals": _step_renewals, "billing": _step_billing, "smart_properties": _step_smart_properties,
-         "field_timing_retention": _step_field_timing_retention}
+         "field_timing_retention": _step_field_timing_retention, "kebs_expiry_alerts": _step_kebs_expiry_alerts}
 
 
 async def run_daily_steps(db, today: date | None = None) -> dict:
@@ -177,8 +182,18 @@ async def _voice_campaigns(db) -> None:
     await voice_campaign_service.tick(db)
 
 
+async def _etims_retry(db) -> None:
+    """M60 INT-077: invoices KRA could not take (offline) are resent; does nothing in simulation mode."""
+    from app.core.config import settings
+    if (settings.ETIMS_PROVIDER or "simulation") == "simulation":
+        return
+    from app.services.etims_connector import get_etims_connector
+    from app.services.etims_retry_queue import run_retry_queue
+    await run_retry_queue(db, get_etims_connector(settings))
+
+
 JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm, _textbacks,
-        _voice_ai_stale, _voice_campaigns]
+        _voice_ai_stale, _voice_campaigns, _etims_retry]
 
 
 async def tick() -> None:
