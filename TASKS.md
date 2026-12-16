@@ -10,7 +10,7 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 
 - Current Milestone: M55 local acceptance done 2026-12-05 (M48, M49, M50 ACCEPTED 2026-11-26; M51 ACCEPTED 2026-11-27)
 - Current Sprint: M55.S02
-- Current Task: M58.S01.T002 [v] (M58 gate, issue #3 awaiting owner acceptance); next: backlog order per policy
+- Current Task: M60 (integrator audit remediation, owner decisions 2026-12-16) — 9 parallel worker groups in progress; M58.S01.T002 [v] still awaiting owner acceptance
 - Current Task Status: M52 re-score 25 at 0f92f4c9 (2026-12-14, independent read-only Opus, `coordination/milestones/M52/gate/25_rescore_0f92f4c9.json`): 29 of 29 categories at or above 9.0, average 9.25. Still open: owner-only items (Kenya server perf run and pilot, live Twilio phone, PDL key, native Kiswahili/Turkish review, real phones) and the re-score 25 discrepancies listed under 'Re-score 25'. (History: M52 NOT DONE 2026-11-28, remediation M52.S01.T019.)
 - Next Task/Action: Claude autonomously executes all 60 audit recommendations plus mandatory full persona/mobile acceptance, fixes any newly verified software defect and closes M48–M52 only through consolidated milestone gates. No real company accounts or factory needed. After M52 acceptance and synchronization, continue autonomously with M53–M55 POVU CONNECT.
 - Required Actor: CLAUDE (sole active autonomous task runner and tracker writer)
@@ -20,6 +20,26 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 
 ## Owner Decisions
 
+- 2026-12-16 — **INTEGRATOR AUDIT REMEDIATION (owner decisions, M60):** two external integrator audits verified claim by claim in `docs/audits/POVU_INTEGRATOR_CLAIM_VERIFICATION_20261216_TR.md`. Decisions:
+  - **Hosting:** no POVU project stays on GitHub; everything moves to own servers. Nothing may depend on GitHub at runtime.
+  - **Parallel execution:** independent work runs in parallel worker agents (own worktrees); the coordinator merges, tests and tracks. This overrides the 2026-11-29 one-task-at-a-time rule for M60 only; per-task test/commit discipline still applies inside each worker chain.
+  - **Data Sync:** external systems are the accountant, distributor/dealer software and Excel/Google Sheets. All 15 extra data groups are in scope with the proposed modes (read / propose / write), at the same priority. Personnel data is off by default. Images go via Brand Vault.
+  - **Brand Vault:** gets its own server/API, written by Claude, ready to go live once server settings are entered. It holds logos/characters plus per-SKU photos, packaging, labels, videos and ads. Every asset has a SKU field; the SKU master is ERP.
+    - ERP is the management point: a Vault-approved asset also needs approval by the ERP manager.
+    - ERP→Vault requests: image, label, video/ad needed, plus Claude's additions.
+    - Product-card mismatches are reported to the responsible ERP manager, who decides.
+    - Old versions are never deleted.
+  - **FormuLab — contract and SDS:** contract stays v1 with additive optional fields. ERP stores only the final SDS PDF, for finished products (from FormuLab) and raw materials (ERP/supplier side).
+  - **FormuLab — retest and stability:** retest comes from the supplier CoA. When it is due, the lot gets a warning, automatic quarantine and an automatic QC task. Stability results flow FormuLab→ERP.
+  - **FormuLab — claims and pilot:** claims are the same for all markets; Claude chose where they are routed. PILOT production runs in ERP and results go back to FormuLab. Pilot pass is a precondition for ERP approval for regular production; the QA manager may waive it with a reason.
+  - **FormuLab — reconciliation:** real-time via the change feed, report + alarm. ERP wins prices/suppliers/stock; FormuLab wins formula content.
+  - **Raw-material stock:** external commands are limited to count/transfer/scrap/sample, and lot is mandatory. Every difference goes to the responsible manager's approval. Escalation to the plant manager at ≥ KES 25,000 or ≥ 2% of book quantity (Claude's threshold, configurable).
+    - Handheld terminals in ERP are the primary channel. PackLab sends no stock moves; FormuLab sends lab sample/trial/stability draws.
+  - **Shared:** F5 live items are built to work once real credentials/endpoints are entered, then wait (owner checklist).
+  - **Commerce:** WooCommerce, Shopify, Jumia and Stripe are built.
+  - **External CRM:** HubSpot/Salesforce/Zoho connectors are never used and are removed everywhere.
+  - **Deferred:** dynamic plugin loading and INT-047/048/049/050/058/059 are on hold.
+  - **Dropped:** INT-154 is removed from the register.
 - 2026-11-29 — **PERFORMANCE THRESHOLD (owner decision):** for M52 on the shared development machine, the acceptance threshold is 25 users, p95 ≤ 1.5 s (reports ≤ 2.5 s), 0 errors. The production budgets in `docs/PERFORMANCE_BUDGETS.md` remain the target and **must be measured on the real server before go-live** (M47.S02.T011, go-live blocked).
 - 2026-11-28 — **OPEN-SOURCE REUSE (owner directive):** M56 adapts the valuable parts of the provided open-source projects (pdfme, PaddleOCR, LiveKit Agents, Uptime Kuma, CampaignCue comment-to-DM, call-centre designs, missed-call text-back, POS behaviours). Ready code is reused, never written from scratch, and only the needed parts are taken (see M56).
 - 2026-11-27 — **MULTI-COMPANY (owner directive):** the ERP must support multiple companies with row-level data isolation (M52.S01.T017). The .env files were never shared, so the Gemini key does not need to be rotated.
@@ -36,8 +56,8 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 - 2026-11-25 — **HubSpot parity-plus:** Native POVU ERP must reach or exceed the applicable HubSpot CRM product-family capabilities at the software level, then exceed them through integrated FMCG/ERP/MES operations. Compare official current edition/feature documentation, record evidence and scope/limits, and add every additional verified gap as an executable task; the prior 40 recommendations are a minimum, not a ceiling. External proprietary datasets, approval tiers, ecosystem size and live-provider behavior cannot be declared equivalent without access. Provide supported equivalents or explicit limitation and future activation evidence; do not omit difficult features or claim parity solely from feature names. No external CRM subscription required.
 - 2026-11-25 — **Autonomous execution cadence:** Claude updates root TASKS.md after EVERY task attempt/implementation, before selecting the next task. No routine per-task test runs: implement tasks and prepare tests without executing them; execute consolidated tests only after each major milestone's implementation is complete. Never mark a newly implemented task [x] until its applicable milestone tests and independent review pass. Synchronize GitHub main and the existing Desktop working copy after EACH completed major milestone. Detailed binding rules in the following section supersede older workflow instructions; reconcile historical records and contradictory agent instructions without rewriting history.
 
-- 2026-11-11 — Native CRM: the ERP's own customer, sales, distributor and CRM modules are the CRM. HubSpot,
-  Salesforce, Zoho and other external CRMs are optional future connectors, never required infrastructure;
+- 2026-11-11 — Native CRM: the ERP's own customer, sales, distributor and CRM modules are the CRM. External CRM
+  connectors are not used (removed by owner decision 2026-12-16);
   Shopify customers and orders integrate into native customer and sales records. Recorded in `PLANS.md`
   ("Owner Architecture Decision — Native CRM").
 
@@ -573,8 +593,8 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 
   Done (2026-11-12, native CRM): audit — native CRM already covers customer master and commercial scope, leads/opportunities pipeline with stages, territories, activities, competitors, win/loss and AI recommendations, CRM profiles, interactions, visits and segments, loyalty, field-sales visits/routes, distributors and secondary sales, helpdesk, NPS and consumer complaints; the gap was channel buyers all landing on one web account. Shopify buyers now become native customers (channel ONLINE, prepaid, scoped like the web-store account, CRM profile with acquisition channel SHOPIFY) linked by Shopify customer id through `crm_customer_mappings` (unique per provider + external id, migration 20261111_0034); repeat buyers reuse their customer and refresh the profile's last contact; guest checkouts stay on the web-store customer; no e-mail matching (checkout e-mails are unverified). Import also enforces the importer's commercial scope on the web-store account. External CRM sync still answers 501. Tests: Shopify PostgreSQL test extended (buyer linkage, repeat buyer, guest).
   Done (2026-11-12, MQTT): broker-agnostic MQTT bridge (`MQTT_*` settings, paho-mqtt, QoS 1, auto-reconnect, `$share` subscriptions so API workers split the stream, TLS required in production) feeding the native IoT ingest now shared with `/iot/ingest` and `/iot/machines/state` (`services/iot_ingest.py`): readings, batches (<=1000), machine states and bare values on `.../<machine>/<metric>` topics; threshold alerts; every message audited as an `IoTIngestMessage` (ACCEPTED/DUPLICATE/REJECTED, payload hash), `message_id` redelivery is idempotent per device (partial unique index, migration 20261112_0035, so two workers cannot both store a redelivery), `device_code` links a registered device; failures to store are audited too; buffer bounded to 64 MiB; device timestamps (readings and state `changed_at`) stored as UTC; `GET /iot/bridge/status`; HTTP batch ingest now raises threshold alerts like single readings. Delivery is at-most-once across a crash (QoS 1 acked into the in-memory buffer, clean sessions) — documented; devices needing guarantees resend with a message_id. Tests: bridge unit 13; end to end with a real local Mosquitto 2.0.20 broker into disposable PostgreSQL 1 (readings, bare value, duplicate, per-device ids, state durations from device time, threshold alert, rejected audit, device link); existing IoT tests 22. Independent review findings fixed. Remaining: plant broker acceptance (external gate).
-- [D] M17.S02.T006 — Optional external connectors: external CRM (HubSpot/Salesforce/Zoho) sync, WooCommerce store, native OPC-UA client
-  Deferred by owner decision 2026-11-11 (native CRM; external CRMs are optional, never required). Not implemented: CRM sync endpoints answer 501, WooCommerce answers 501, OPC-UA sources publish through an edge gateway to the MQTT bridge. Any future CRM connector must use `crm_customer_mappings` and must not become the source of truth for customer, pricing, credit or order data.
+- [D] M17.S02.T006 — Optional external connectors: WooCommerce store, native OPC-UA client
+  Superseded 2026-12-16: external CRM connectors removed by owner decision; WooCommerce moved to M60.G5 and OPC-UA/Modbus edge collector to M60.G9.
 ---
 
 # M18 — Kenya Localization
@@ -1480,7 +1500,7 @@ Parallel work is allowed where dependencies are satisfied, but dependency integr
 # M36 — Native CRM HubSpot Capability Gap Audit & Delivery (Owner-approved 2026-11-12)
 
 **Status: IMPLEMENTED [v] — pending M43 consolidated gate (reconciled 2026-11-25, M43.S00.T001).** S00 is [x]. All 25 feature rows are [v]: implemented and tested with recorded evidence (M36.S06 regression, walkthrough and reviews of 2026-11-21), but there has been no gate under the 2026-11-25 protocol. The OAuth, two-way calendar and e-sign provider remainders moved to M43.S01.T001–T005 and M45.S01.T014. Historical heading: "PLANNED — 25 candidate gaps; none is presumed absent or DONE without current-source and runtime evidence."
-**Active actor: Claude only.** Follow `coordination/CLAUDE_AUTONOMOUS_EXECUTION_POLICY.md`. Keep native CRM the source of truth; HubSpot/Salesforce/Zoho remain optional connectors, never dependencies. Preserve all M01–M35 acceptance and historical evidence.
+**Active actor: Claude only.** Follow `coordination/CLAUDE_AUTONOMOUS_EXECUTION_POLICY.md`. Keep native CRM the source of truth; no external CRM connectors (owner decision 2026-12-16). Preserve all M01–M35 acceptance and historical evidence.
 
 ## M36.S00 — Mandatory source-to-screen audit (execute before implementing feature tasks)
 - [x] M36.S00.T001 — Inventory actual backend CRM/sales/customer/marketing/support modules, services, background jobs, frontend routes/components, SQLAlchemy models, Alembic migrations, API contracts, RBAC and audit hooks at exact main SHA. Record source paths, functions and missing surfaces; inspect existing native leads/opportunities/territories/visits/segments/NPS/helpdesk/AI to avoid duplicate implementations.
@@ -4690,3 +4710,95 @@ Source: issue #3 (owner's clarified scope; supersedes the earlier DEID credentia
 - [x] M59.S02.T001 — Van day-end per owner design 2026-12-07. Done 2026-12-07: loading a van issues the stock from its home warehouse (a van without one is refused, 409; short stock 422). One customer `CASH-STREET` ("Cash customer (street sales)") is offered first in the van POS customer picker. M-Pesa STK push sends the van code as AccountReference and the sale number as description. Day end (driver or supervisor): count what is left and the cash; sold = loaded - remaining, missing = book - counted, cash due = sales - returns - M-Pesa - credit (credit = named customers' unpaid balance + on-account payments; a cash-customer sale is always cash), cash difference = counted - due (migration 0143). Approval (field.supervise / logistics.edit) returns the counted stock to the warehouse, empties the van and posts ONE journal `van_sales/VAN_DAY_END`: Dr cash handed in, M-Pesa clearing, receivables; Cr revenue, VAT; Dr COGS / Cr stock (FIFO, then standard cost); missing stock Dr shrinkage / Cr stock; cash short/over on the driver's staff account. Proposed rules VAN_DAY_END, VAN_CREDIT_SALES, VAN_COGS, VAN_STOCK_SHORTAGE, VAN_CASH_DIFFERENCE added to the posting-rule catalogue (finance reviews/approves; until then an approval without rules is saved and logged, after approval it is refused). Supervisors and logistics now open the stock and day-end screens (they load vans and approve; before they could not reach the screen). Evidence: `coordination/milestones/M52/gate/evidence_20261207/van_day_end/` (DB `test_m59_van_day_end_db.py` with exact journal lines + 8 neighbouring DB files, no-DB suite 2484 passed, UI run as field supervisor: count, submit 201, approve 200, screenshots, persona van screens, matrix audit). Limit: the walk DB has no active van_sales rules, so the UI approval there posted no journal (expected before finance approval); no C2B paybill callback exists, so only STK push carries the van code. Proposed 2026-12-07 (owner yes): the catalogue was proposed in the walk DB's POVU company (23 inactive draft rules incl. the 5 van_sales rules on 1020/1030/4100/2200, 1100, 5100/1220, 5410/1220, 2320; `van_day_end/posting_rules_propose.txt`); finance approves them on Finance -> Posting Rules. Found: the walk personas work in the demo companies, which have no chart of accounts, so Propose there answers 422 'Account 1100 is missing' (a company created without the seeded chart cannot use posting rules until its chart is set up).
 - [x] M59.S00.T002 — Standard books for every company (owner 2026-12-07, yes): companies created outside the company API (seed scripts, companies older than M52.S01.T017) had no chart of accounts, so Finance -> Posting Rules -> Propose answered 422 'Account 1100 is missing'. Startup now runs `seed_all_company_books()` (standard chart, cost centres, fiscal year and periods, idempotent) for every active company, and the seed and the rule catalogue look up accounts of the transaction's company only (a table-owner session no longer sees another company's account). Evidence: `coordination/milestones/M52/gate/evidence_20261207/company_books/` (tenancy DB 46 passed incl. new `test_startup_gives_every_company_the_standard_books`, finance DB tests 5/5, no-DB suite 2484 passed; walk DB after restart: 36 accounts in each of the 3 companies; finance manager in the demo company clicks Propose: 200, the van day-end rules are listed as proposed, screenshot).
 - [x] M59.S00.T001 — Mailbox sync: one failing mailbox no longer stops the scheduled sync of the others (expired ORM object after rollback raised MissingGreenlet; found in the walk backend log). Commit c4e347c9, regression test fails on the old code. Evidence: `coordination/milestones/M52/gate/evidence_20261207/mailbox_sync/`.
+
+---
+
+# M60 — Integrator audit remediation (owner decisions 2026-12-16)
+
+Source: `docs/audits/POVU_INTEGRATOR_CLAIM_VERIFICATION_20261216_TR.md`. That file verifies the claims of two external audits one by one: G-01..17 and INT-001..165, with INT-154 dropped. New findings are YENİ-1..4.
+
+Execution model:
+- The owner approved parallel workers (G1–G9). Each runs in its own git worktree and keeps per-task test/commit discipline.
+- The coordinator merges, re-chains migrations, runs the full DB suite, the no-DB suite, the frontend build and the targeted persona cells, then pushes.
+- Status per row is updated only from merged and verified work.
+
+## M60.S01 — Worker groups (in progress since 2026-12-16)
+
+- [~] M60.S01.G1 — Integrator platform
+  - Recursive secret masking and log retention: INT-001/036/037/038/155.
+  - Per-company connector lock: INT-039/153.
+  - Single derived registry and catalog: INT-041, G-03/05/16/17, YENİ-2, INT-084 catalog.
+  - HubSpot/Salesforce/Zoho removal from code and docs.
+  - MARKETING_SYNC: INT-093, G-12.
+  - Encrypted credential store: INT-002/043, YENİ-4.
+  - Real connection tests: INT-003, G-02.
+  - Console for all connectors: INT-042, G-01.
+  - Shared retry, circuit breaker and SLA alarms: INT-052/055.
+  - Usage/cost metering and reconciliation: INT-053/054/056.
+  - Config versioning, compatibility and dependency map: INT-045/046/051/165.
+- [~] M60.S01.G2 — Ecosystem commands and material stock
+  - Version check and atomic idempotency: INT-013/014/021/144/150, YENİ-1.
+  - Unit, location and lot: INT-015/016/157/158.
+  - Raw-material count/transfer/scrap/sample with mandatory lot, plus FormuLab lab draws.
+  - Manager approval for every difference, with plant-manager escalation.
+  - Handheld terminal screens.
+  - Proposals:
+    - real DRAFT BOM: INT-018;
+    - version re-check: INT-019/159;
+    - per-quantity price: INT-020;
+    - row lock: INT-022;
+    - permissions: INT-034.
+  - Feed ack, background sequencing and snapshot pin: INT-023/024/025/160/164.
+- [~] M60.S01.G3 — Data sync engine
+  - Snapshot deactivation and statuses: INT-004/012/148.
+  - Outbound idempotency, backoff and counters: INT-007/028/029/145.
+  - Composite cursor: INT-008/147.
+  - Run-time permission checks and webhook token revocation: INT-031/032/033/152.
+  - Replay direction, mapping and input: INT-005/006/011/161.
+  - Target hash, rollback and optimistic concurrency: INT-009/010/030.
+  - Job lease and trigger type: INT-026/027/149.
+  - Sync definition packages: INT-057.
+  - Scale and outage: INT-146/151.
+- [~] M60.S01.G4 — Data sync targets and channels
+  - Targets INT-061..073 and 075 with the owner modes.
+  - Channels: Excel/CSV, Google Sheets, SFTP (INT-060) and generic HTTP for dealer software.
+  - Accountant export package.
+  - Warehouse export datasets: YENİ-3.
+- [~] M60.S01.G5 — Commerce connectors
+  - Shopify cancel/edit/refund reconciliation: INT-080.
+  - WooCommerce, Jumia and Stripe connectors.
+  - ECOMMERCE_SYNC dispatch.
+- [~] M60.S01.G6 — Brand Vault
+  - Vault server/API, new code under POVU-Brand-Vault `server/`. Assets are never modified.
+  - ERP connector: SKU master push, history, ERP approval, ERP→Vault requests, checksum, card reconciliation report.
+  - Claims: INT-131..137, INT-163, G-09.
+- [~] M60.S01.G7 — FormuLab chain, ERP side
+  - CoA retest → auto quarantine + QC task; lot retest/QC status in the feed.
+  - SDS PDF documents (products and materials).
+  - PILOT order, pilot_batch_result and approval precondition.
+  - Stability results; approved-claims routing and AI guard.
+  - CoA results and release decision in the feed.
+  - Reconciliation report and alarm.
+  - Claims: INT-118/120/121/122/123.
+- [~] M60.S01.G8 — PackLab technical files
+  - Atomic upload claim: INT-040/156.
+  - Resumable upload: INT-126.
+  - Safe viewer for GLB/PDF/SVG/PNG/JPEG (STL if feasible), STEP/DXF download only: INT-127, G-08.
+  - Packaging BOM line check: INT-125.
+- [~] M60.S01.G9 — Live readiness
+  - Edge collector (OPC-UA, Modbus, serial scales, store-and-forward): INT-094, 101..115.
+  - eTIMS live connector with selectable provider: INT-077, G-10.
+  - Bank API adapter interface: INT-078, G-11.
+  - KEBS permit tracking: INT-097.
+  - API key module scopes: INT-035.
+
+## M60.S02 — Owner / commissioning (built to activate on data entry, then waiting)
+
+- [!] M60.S02.T001 — Owner checklist
+  - Covers live accounts and credentials, hardware and protocols, the real FormuLab/PackLab/Brand Vault servers and CONNECT phones/network.
+  - Covers: INT-076..079, 084..091, 095, 096, 098..100, 116, 117, 119, 124, 128..130, 138..143, 162; G-06/07/10/11/13/14/15.
+  - List: `docs/audits/POVU_OWNER_CHECKLIST_20261216_TR.md`.
+
+## M60.S03 — On hold (owner 2026-12-16)
+
+- [D] M60.S03.T001 — INT-044 dynamic plugin loading, INT-047 OpenAPI connector generator, INT-048 visual flow designer, INT-049 conditional flows, INT-050 integration chaining, INT-058 field-level lineage, INT-059 generic XML/SOAP — on hold by owner decision.
