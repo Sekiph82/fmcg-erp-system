@@ -14,10 +14,10 @@ const VPS = { desktop: { width: 1366, height: 768 }, mobile: { width: 375, heigh
 const b32 = (s) => { const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; let bits = ""; for (const c of s.replace(/=+$/, "").toUpperCase()) bits += A.indexOf(c).toString(2).padStart(5, "0"); const o = []; for (let i = 0; i + 8 <= bits.length; i += 8) o.push(parseInt(bits.slice(i, i + 8), 2)); return Buffer.from(o); };
 const totp = (seed) => { const c = Buffer.alloc(8); c.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000))); const h = createHmac("sha1", b32(seed)).update(c).digest(); const o = h[h.length - 1] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, "0"); };
 
-async function login(page) {
+async function login(page, user) {
   await page.goto(`${FE}/login`, { waitUntil: "load" });
   await page.waitForTimeout(2500);
-  await page.getByTestId("login-username").fill(process.env.UIX_USER || "m52_owner");
+  await page.getByTestId("login-username").fill(user || process.env.UIX_USER || "m52_owner");
   await page.getByTestId("login-password").fill(process.env.UIX_PW);
   await page.getByTestId("login-submit").click();
   await page.waitForURL(/\/auth\/2fa|\/dashboard/, { timeout: 90000 });
@@ -47,7 +47,7 @@ async function runCheck(name, vpName) {
   page.on("response", (r) => { if (r.status() >= 400 && /\/api\//.test(r.url())) badResponses.push(`${r.status()} ${r.request().method()} ${new URL(r.url()).pathname}`); });
   const res = { check: name, viewport: vpName, route: chk.route, ok: false };
   try {
-    await login(page);
+    await login(page, chk.user);
     const BE = process.env.UIX_BE || "http://localhost:8271";
     const api = async (method, p, data) => {
       const company = await page.evaluate(() => localStorage.getItem("erp_company"));

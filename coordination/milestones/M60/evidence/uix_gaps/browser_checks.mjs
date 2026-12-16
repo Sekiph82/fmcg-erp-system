@@ -133,6 +133,57 @@ export const checks = {
   },
 };
 
+checks["g2-handheld-stock"] = {
+  user: "m52_warehouse_operator",
+  route: "/dashboard/handheld/stock",
+  ready: "Handheld stock work",
+  async action(page) {
+    const scan = async (id, code) => { await page.getByTestId(id).fill(code); await page.getByTestId(id).press("Enter"); };
+    const flows = [
+      { tab: "Count", qty: "98", reason: "Cycle count, two kilos short (synthetic)", bin2: null },
+      { tab: "Transfer", qty: "5", reason: "Move to the dispensing bin (synthetic)", bin2: "BIN-UX-B1" },
+      { tab: "Scrap", qty: "1", reason: "Spilled during decanting (synthetic)", bin2: null },
+      { tab: "Sample draw", qty: "0.5", reason: "QC sample for batch release (synthetic)", bin2: null },
+    ];
+    const done = [];
+    for (const f of flows) {
+      await page.getByRole("tab", { name: f.tab, exact: true }).click();
+      await scan("scan-item", "M52-MAT-LABSA");
+      await page.getByTestId("picked-item").waitFor({ timeout: 15000 });
+      await scan("scan-lot", "LOT-UX-0001");
+      await page.getByTestId("picked-lot").waitFor();
+      await scan("scan-bin", "BIN-UX-A1");
+      await page.getByTestId("picked-bin").waitFor({ timeout: 15000 });
+      if (f.bin2) { await scan("scan-bin-to", f.bin2); await page.getByTestId("picked-bin-to").waitFor({ timeout: 15000 }); }
+      await page.getByTestId("qty").fill(f.qty);
+      await page.getByLabel("Reason", { exact: true }).fill(f.reason);
+      await page.getByRole("button", { name: "Send for approval" }).click();
+      await page.getByText(/Sent for approval as/).waitFor({ timeout: 20000 });
+      done.push(f.tab);
+    }
+    return "each of " + done.join(", ") + " scanned item, lot and bin and was sent for approval";
+  },
+};
+
+checks["g2-handheld-approvals"] = {
+  user: "m52_warehouse_manager",
+  route: "/dashboard/handheld/approvals",
+  ready: "Stock adjustment approvals",
+  allow: ["409 ", "403 "],
+  async action(page) {
+    await page.getByTestId("adjustment").first().waitFor({ timeout: 20000 });
+    const before = await page.getByTestId("adjustment").count();
+    await page.getByRole("button", { name: "Approve" }).first().click();
+    await page.waitForTimeout(2500);
+    const after = await page.getByTestId("adjustment").count();
+    const err = await page.locator("p[role=alert]").count();
+    if (err) return "FAIL approve answered an error: " + (await page.locator("p[role=alert]").first().innerText());
+    if (after >= before) return `FAIL the approved request is still in the inbox (${before} -> ${after})`;
+    await page.getByRole("tab", { name: "My requests" }).click();
+    return `inbox ${before} -> ${after} after one approval; My requests tab opens`;
+  },
+};
+
 function makeGlb(draco) {
   // one triangle: 3 vertices (float32 xyz) = 36 bytes
   const bin = Buffer.alloc(36);

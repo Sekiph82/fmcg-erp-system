@@ -1,0 +1,24 @@
+[
+ {
+  "check": "g2-handheld-approvals",
+  "viewport": "desktop",
+  "route": "/dashboard/handheld/approvals",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "inbox 2 -> 1 after one approval; My requests tab opens",
+  "console_errors": [],
+  "bad_api_responses": []
+ },
+ {
+  "check": "g2-handheld-approvals",
+  "viewport": "mobile",
+  "route": "/dashboard/handheld/approvals",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "inbox 1 -> 0 after one approval; My requests tab opens",
+  "console_errors": [],
+  "bad_api_responses": []
+ }
+]

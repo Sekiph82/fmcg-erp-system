@@ -59,6 +59,7 @@ Enabling PITR for production is an operations/hosting activation, recorded separ
 
 - A restore only ever targets a **new** database and an **empty** directory; the previous state is untouched, so rollback is "stop using the restored stack and point the application back at the original DB".
 - To switch production to a restored DB: stop writers, take a final `dr.py backup` of the old DB (that is the rollback point), swap `DATABASE_URL`, start, smoke-test. To roll back, swap `DATABASE_URL` back (data written to the restored DB since the switch must be exported separately).
+- After the switch, bump the change-feed epoch (section 5, step 5) before FormuLab / PackLab / CONNECT sync again.
 - Alembic: a restored dump carries its `alembic_version`; run `alembic upgrade head` only after verification, never as part of restore.
 
 ## 5. Acceptance checks after a restore (gate)
@@ -67,6 +68,13 @@ Enabling PITR for production is an operations/hosting activation, recorded separ
 2. Backend starts against the restored DB (`/ready` OK) with the owner-provided keys.
 3. Sign in; open an order, its invoice, a stock line, a document (download and compare hash), a CRM record with activities, and the AI agent settings page; values equal the source.
 4. Encrypted value round-trip (for example a stored webhook secret) decrypts, proving the key is the right one.
+5. **Bump the change-feed epoch (FormuLab / PackLab / CONNECT feed clients).** A restore rewinds the change-feed sequence, so a cursor a client got before the restore may point at history that no longer exists. Right after the backend is up on the restored database, and before any ecosystem app is allowed to sync again, run once per company (a staff user with `users.edit`; the company id is the `X-Company-Id` header):
+
+   ```
+   curl -sS -X POST "https://<erp-host>/api/v1/identity/sync-epoch/bump" -H "Authorization: Bearer <staff access token>" -H "X-Company-Id: <company id>"
+   ```
+
+   Expected answer: `{"epoch": "<new value>"}` (also written to the audit log as `SYNC_FEED_EPOCH_BUMPED`). From then on every cursor issued before the restore answers `cursor_expired` (HTTP 410); the client takes a snapshot and resumes from its `resume_cursor`, so no app trusts a position of the lost history. The endpoint is safe to repeat. The same step belongs after any switch of production to a restored database (section 4).
 
 ## 6. Measured RPO / RTO (local drill, 2026-11-27)
 

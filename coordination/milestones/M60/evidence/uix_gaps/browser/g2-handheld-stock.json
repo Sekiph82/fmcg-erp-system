@@ -1,0 +1,24 @@
+[
+ {
+  "check": "g2-handheld-stock",
+  "viewport": "desktop",
+  "route": "/dashboard/handheld/stock",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "each of Count, Transfer, Scrap, Sample draw scanned item, lot and bin and was sent for approval",
+  "console_errors": [],
+  "bad_api_responses": []
+ },
+ {
+  "check": "g2-handheld-stock",
+  "viewport": "mobile",
+  "route": "/dashboard/handheld/stock",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "each of Count, Transfer, Scrap, Sample draw scanned item, lot and bin and was sent for approval",
+  "console_errors": [],
+  "bad_api_responses": []
+ }
+]
