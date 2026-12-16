@@ -416,9 +416,9 @@ async def update_order(
 @router.post("/orders/{so_id}/confirm", response_model=SODetailRead)
 async def confirm_order(
     so_id: uuid.UUID,
-    kebs_override_reason: Optional[str] = Query(None, max_length=500),
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
+    kebs_override_reason: Optional[str] = Query(None, max_length=500),
 ):
     await _lock_so(db, so_id)
     so = await crud.get_so(db, so_id)
