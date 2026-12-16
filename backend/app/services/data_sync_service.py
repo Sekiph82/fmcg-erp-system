@@ -104,6 +104,21 @@ def store_input(run: SyncRun, rows: list[dict]) -> None:
             run.input_blob = blob
 
 
+async def purge_old_inputs(db: AsyncSession, days: Optional[int] = None) -> int:
+    """M60 INT-R023: a run's stored input holds the source rows (customer phones, e-mails ...) for replay. It is kept
+    SYNC_INPUT_RETENTION_DAYS (default 90) after the run finished, then dropped; the count and checksum stay, and a replay after that
+    is refused honestly (load_input: "not stored"). Runs still going or waiting to resume keep their input. -> runs purged."""
+    from sqlalchemy import or_, update
+    keep = int(days if days is not None else settings.SYNC_INPUT_RETENTION_DAYS)
+    if keep < 1:
+        raise ValueError("retention days must be at least 1")
+    res = await db.execute(update(SyncRun).where(
+        SyncRun.finished_at < _now() - timedelta(days=keep), SyncRun.status.notin_(("RUNNING", "RETRY_PENDING")),
+        or_(SyncRun.input.isnot(None), SyncRun.input_blob.isnot(None))).values(input=None, input_blob=None)
+        .execution_options(synchronize_session=False))
+    return res.rowcount or 0
+
+
 async def load_input(db: AsyncSession, run: SyncRun) -> list[dict]:
     """The complete input of a run for replay, verified against its sha256; refuses (never replays partially)."""
     import gzip

@@ -1,0 +1,2 @@
+E       AttributeError: module 'app.services.connector_test_service' has no attribute 'INTERNAL_OK'
+1 failed in 0.58s

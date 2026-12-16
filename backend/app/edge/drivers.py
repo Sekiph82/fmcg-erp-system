@@ -88,7 +88,10 @@ class ModbusTcpDriver(Driver):
         writer.write(struct.pack(">HHHBBHH", tid, 0, 6, self.cfg.unit_id, func, start, count))
         await writer.drain()
         head = await asyncio.wait_for(reader.readexactly(7), self.timeout)
-        _tid, _proto, length, _unit = struct.unpack(">HHHB", head)
+        r_tid, proto, length, unit = struct.unpack(">HHHB", head)
+        if r_tid != tid or proto != 0 or unit != self.cfg.unit_id or not 3 <= length <= 254:
+            # INT-R025: an answer to another (late, retried) request or a foreign frame is never read as this tag's value
+            raise IOError(f"modbus answer does not match the request (transaction {r_tid} != {tid}, unit {unit}, length {length})")
         body = await asyncio.wait_for(reader.readexactly(length - 1), self.timeout)
         if body[0] & 0x80:
             raise IOError(f"modbus exception code {body[1]}")
@@ -288,6 +291,15 @@ class OpcUaDriver(Driver):
                 await client.disconnect()
         if self._client is None:
             await self._subscribe()
+        else:
+            # INT-R025: a subscription whose server went away (PLC restart, network) would answer "nothing new" for ever; one cheap
+            # read of the server clock per poll detects it, the lost connection is closed and the next poll subscribes again
+            try:
+                from asyncua import ua
+                await asyncio.wait_for(self._client.get_node(ua.ObjectIds.Server_ServerStatus_CurrentTime).read_value(), self.timeout)
+            except Exception as exc:
+                await self.close()
+                raise IOError(f"OPC-UA connection lost ({type(exc).__name__}); subscribing again on the next poll") from exc
         out, self._pending = self._pending, []
         return out
 
@@ -320,7 +332,7 @@ class OpcUaDriver(Driver):
         c, self._client, self._sub = self._client, None, None
         if c is not None:
             try:
-                await c.disconnect()
+                await asyncio.wait_for(c.disconnect(), self.timeout)
             except Exception:
                 pass
 
@@ -365,8 +377,7 @@ class SerialDriver(Driver):
                         break
                     raise
                 if not raw or not raw.endswith(eol):
-                    if raw.strip():
-                        lines.append(raw.decode("ascii", "replace"))        # last frame without terminator
+                    # INT-R025: a frame cut off before its terminator (idle timeout mid-frame) may be half a number: dropped, not parsed
                     break
                 lines.append(raw[:-len(eol)].decode("ascii", "replace"))
             return lines

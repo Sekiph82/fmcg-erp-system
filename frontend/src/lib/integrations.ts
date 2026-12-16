@@ -247,6 +247,8 @@ export interface MarketplaceConnector {
   installed_version?: string | null;
   tenant_key?: string | null;
   credentials_state?: string | null;
+  implementation?: "external" | "internal" | "catalog_only" | null;  // INT-R028
+  live_verified?: boolean;
 }
 
 export interface DependencyNode {

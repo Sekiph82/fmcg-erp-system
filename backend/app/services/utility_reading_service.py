@@ -76,6 +76,28 @@ class IoTIngestionAdapter(abc.ABC):
         return count
 
 
+# ── Units (M60 INT-R026) ─────────────────────────────────────────────────────
+# a reading in another unit of the same quantity is converted to the meter's unit; any other unit is refused (never read as-is)
+_UNIT_BASE = {"wh": ("energy", Decimal("0.001")), "kwh": ("energy", Decimal(1)), "mwh": ("energy", Decimal(1000)),
+              "l": ("volume", Decimal("0.001")), "m³": ("volume", Decimal(1))}
+_UNIT_ALIAS = {"m3": "m³", "m^3": "m³", "cubic metre": "m³", "cubic meter": "m³", "litre": "l", "liter": "l", "litres": "l", "liters": "l"}
+
+
+def _norm_unit(u: Optional[str]) -> str:
+    n = (u or "").strip().lower()
+    return _UNIT_ALIAS.get(n, n)
+
+
+def unit_factor(given: Optional[str], meter_unit: str) -> Optional[Decimal]:
+    """Factor that turns a value in `given` into `meter_unit`; None when they are different quantities (or unknown and unequal)."""
+    g, m = _norm_unit(given), _norm_unit(meter_unit)
+    if g == m:
+        return Decimal(1)
+    if g in _UNIT_BASE and m in _UNIT_BASE and _UNIT_BASE[g][0] == _UNIT_BASE[m][0]:
+        return _UNIT_BASE[g][1] / _UNIT_BASE[m][1]
+    return None
+
+
 # ── Auto-generated reading number ────────────────────────────────────────────
 
 def _generate_reading_no() -> str:
@@ -115,8 +137,13 @@ async def ingest_reading(
             f"at {data.reading_datetime.isoformat()}"
         )
 
-    # ── 3. Inherit unit from device if not provided ───────────────────────────
-    unit = data.unit_of_measure or device.unit_of_measure
+    # ── 3. Unit: the meter's own; another unit of the same quantity is converted, a different quantity refused (INT-R026) ──
+    unit = device.unit_of_measure
+    if data.unit_of_measure and _norm_unit(data.unit_of_measure) != _norm_unit(unit):
+        factor = unit_factor(data.unit_of_measure, unit)
+        if factor is None:
+            raise ValueError(f"Reading unit {data.unit_of_measure} does not match the meter's unit {unit}")
+        data = data.model_copy(update={"raw_value": Decimal(str(data.raw_value)) * factor})
     data = data.model_copy(update={"unit_of_measure": unit})
 
     # ── 4. Range validation ───────────────────────────────────────────────────
@@ -160,6 +187,11 @@ async def ingest_reading(
         if device.reading_type == ReadingType.CUMULATIVE:
             delta = raw - prev_val
             interval_consumption = delta if delta >= 0 else None
+            if delta < 0:   # INT-R026: reset, rollover or a new meter: no consumption is guessed, a person reviews it
+                anomaly = True
+                anomaly_parts.append(f"Counter went backwards ({prev_val} → {raw}): reset, rollover or meter change; "
+                                     "no consumption is taken from this reading")
+                quality = DataQuality.SUSPECT
 
     anomaly_note = "; ".join(anomaly_parts) if anomaly_parts else None
 

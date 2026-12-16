@@ -1,0 +1,5 @@
+code: 736e657122271884497ed0b1cbc61ff80059fed7 tree_dirty=True
+[1/1] FAIL             test_m60_edge_ingest_db.py: 2 failed, 1 passed, 47 warnings in 8.48s
+TOTAL files=1 FAIL=1
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r025red_edge\db_results_20261217_022216.md
+exit 1

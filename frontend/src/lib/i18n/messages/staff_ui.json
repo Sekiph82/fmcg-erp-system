@@ -16868,7 +16868,13 @@
   "ERP estimate": "ERP estimate",
   "Provider figure": "Provider figure",
   "Not metered": "Not metered",
-  "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.": "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them."
+  "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.": "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.",
+  "This file is too large to open in the page; download it instead.": "This file is too large to open in the page; download it instead.",
+  "Works inside the ERP (no provider contacted)": "Works inside the ERP (no provider contacted)",
+  "Simulation (no provider contacted)": "Simulation (no provider contacted)",
+  "Provider answered": "Provider answered",
+  "Inside the ERP (no outside provider)": "Inside the ERP (no outside provider)",
+  "Not yet accepted on a live account": "Not yet accepted on a live account"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33739,7 +33745,13 @@
   "ERP estimate": "Makadirio ya ERP",
   "Provider figure": "Kiasi cha mtoa huduma",
   "Not metered": "Haipimwi",
-  "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.": "ERP hairekodi gharama kwa viunganishi hivi: huenda ni bure au vinatozwa nje ya ERP, kwa hiyo jumla zilizo juu hazivijumuishi."
+  "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.": "ERP hairekodi gharama kwa viunganishi hivi: huenda ni bure au vinatozwa nje ya ERP, kwa hiyo jumla zilizo juu hazivijumuishi.",
+  "This file is too large to open in the page; download it instead.": "Faili hii ni kubwa mno kufunguliwa kwenye ukurasa; ipakue badala yake.",
+  "Works inside the ERP (no provider contacted)": "Inafanya kazi ndani ya ERP (hakuna mtoa huduma aliyewasiliana)",
+  "Simulation (no provider contacted)": "Uigaji (hakuna mtoa huduma aliyewasiliana)",
+  "Provider answered": "Mtoa huduma alijibu",
+  "Inside the ERP (no outside provider)": "Ndani ya ERP (hakuna mtoa huduma wa nje)",
+  "Not yet accepted on a live account": "Bado haijakubaliwa kwenye akaunti halisi"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -50610,6 +50622,12 @@
   "ERP estimate": "ERP tahmini",
   "Provider figure": "Sağlayıcı tutarı",
   "Not metered": "Ölçülmüyor",
-  "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.": "ERP bu bağlayıcılar için maliyet kaydetmez: ücretsiz olabilir ya da ERP dışında faturalanabilir; yukarıdaki toplamlar bunları içermez."
+  "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.": "ERP bu bağlayıcılar için maliyet kaydetmez: ücretsiz olabilir ya da ERP dışında faturalanabilir; yukarıdaki toplamlar bunları içermez.",
+  "This file is too large to open in the page; download it instead.": "Bu dosya sayfada açılamayacak kadar büyük; bunun yerine indirin.",
+  "Works inside the ERP (no provider contacted)": "ERP içinde çalışıyor (sağlayıcıya bağlanılmadı)",
+  "Simulation (no provider contacted)": "Simülasyon (sağlayıcıya bağlanılmadı)",
+  "Provider answered": "Sağlayıcı yanıt verdi",
+  "Inside the ERP (no outside provider)": "ERP içinde (dış sağlayıcı yok)",
+  "Not yet accepted on a live account": "Henüz canlı hesapta kabul edilmedi"
  }
 }

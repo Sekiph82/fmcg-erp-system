@@ -62,11 +62,15 @@ class Collector:
             log.warning("poll %s failed: %s", dev.device_code, exc)
             return 0
         state = self.states[dev.device_code]
-        for s in samples:
-            msg = build_message(dev, s, state)
-            if msg and self.buffer.put(msg):
-                queued += 1
-        self.buffer.set_state("dev:" + dev.device_code, state)
+        try:
+            for s in samples:
+                msg = build_message(dev, s, state)
+                if msg and self.buffer.put(msg):
+                    queued += 1
+            self.buffer.set_state("dev:" + dev.device_code, state)
+        except Exception as exc:  # INT-R025: buffer write failed (disk full, locked file): report it, keep polling the others
+            self.last_error = f"buffer: {exc}"[:300]
+            log.error("buffering %s failed: %s", dev.device_code, exc)
         return queued
 
     async def poll_due(self, now: Optional[float] = None) -> int:
@@ -130,12 +134,12 @@ def main() -> None:
         cfg = asyncio.run(fetch_remote_config(args.erp_url, token, args.collector_id))
     if args.erp_url:
         cfg.erp_url = args.erp_url
-    if args.check_connections:
+    if args.test_connections:
         from app.edge.drivers import check_connection
         results = {d.device_code: asyncio.run(check_connection(d)) for d in cfg.devices}
         print(json.dumps(results, indent=2))
         raise SystemExit(0 if all(r["ok"] for r in results.values()) else 1)
-    collector = Collector(cfg, EdgeBuffer(cfg.buffer_path), http_transport(cfg, token))
+    collector = Collector(cfg, EdgeBuffer(cfg.buffer_path, max_messages=cfg.buffer_max_messages), http_transport(cfg, token))
     asyncio.run(collector.run())
 
 

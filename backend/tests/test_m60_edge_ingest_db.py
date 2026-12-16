@@ -19,6 +19,14 @@ def migrated():
     assert r.returncode == 0, r.stderr[-1500:]
 
 
+@pytest.fixture(autouse=True)
+async def fresh_pool():
+    """Each test runs on its own event loop: pooled connections of the previous loop are dropped after every test."""
+    yield
+    from app.db.session import engine
+    await engine.dispose()
+
+
 @pytest.mark.asyncio
 async def test_edge_batch_idempotent_events_review_and_summary():
     from sqlalchemy import func, select
@@ -64,3 +72,78 @@ async def test_edge_batch_idempotent_events_review_and_summary():
         assert done["review_status"] == "LINKED"
         with pytest.raises(Exception):
             await ep.edge_event_review(uuid.UUID(mine["id"]), ep.EdgeEventReviewIn(action="dismiss"), db=db, _=None)
+
+
+@pytest.mark.asyncio
+async def test_r025_each_device_is_polled_by_one_collector_only():
+    """INT-R025: a device without a collector binding was handed to every collector that asked, so two collectors polled the same
+    meter and its readings were counted twice. An unbound device now goes to the default collector only (EDGE_DEFAULT_COLLECTOR_ID,
+    edge-1); a bound device to its own collector only. Without a collector id (staff overview) every device is listed."""
+    from app.api.v1.endpoints import iot as ep
+    from app.db.session import AsyncSessionLocal
+    s = uuid.uuid4().hex[:6]
+    free, bound = f"POVU-EM-{s}", f"POVU-WB-{s}"
+    async with AsyncSessionLocal() as db:
+        await ep.edge_configure_device(free, ep.EdgeDeviceConfigIn(template="energy_meter", protocol="modbus_tcp", host="10.0.0.7", port=502),
+                                       db=db, _=None)
+        await ep.edge_configure_device(bound, ep.EdgeDeviceConfigIn(template="weighbridge", protocol="tcp_ascii", host="10.0.0.8", port=4001,
+                                                                    collector_id=f"edge-gate-{s}"), db=db, _=None)
+        await db.commit()
+
+        async def codes(cid):
+            got = {d["device_code"] for d in (await ep.edge_config(collector_id=cid, db=db, _=None))["devices"]}
+            return got & {free, bound}
+        assert await codes("edge-1") == {free}
+        assert await codes(f"edge-gate-{s}") == {bound}
+        assert await codes(f"edge-other-{s}") == set()
+        assert await codes(None) == {free, bound}
+
+
+@pytest.mark.asyncio
+async def test_r026_meter_readings_reach_the_utility_meter_in_its_unit_and_counter_resets_are_not_consumption():
+    """INT-R026: only the first reading of a meter message was forwarded (a voltage could land on the kWh meter), units were not
+    checked (Wh read as kWh), and a cumulative counter that went backwards (reset, meter swap) gave no interval, after which a
+    transaction from that reading took the whole counter value as consumption. Now every reading in (or convertible to) the
+    meter's unit is forwarded and converted, other quantities are not, and a counter that went backwards is flagged for review
+    with no consumption; a transaction is never made from it."""
+    from datetime import datetime, timedelta, timezone
+    from decimal import Decimal
+    from sqlalchemy import select
+    from sqlalchemy.orm import selectinload
+    from app.api.v1.endpoints import iot as ep
+    from app.db.session import AsyncSessionLocal
+    from app.models.utility_management import DeviceType, ReadingType, UtilityDevice, UtilityReading, UtilityType
+    from app.services.edge_ingest import EdgeBatchIn
+    from app.services.utility_transaction_service import create_from_reading
+    s = uuid.uuid4().hex[:6]
+    code = f"POVU-EM-{s}"
+    t0 = datetime(2026, 12, 17, 6, 0, tzinfo=timezone.utc)
+    async with AsyncSessionLocal() as db:
+        meter = UtilityDevice(device_code=f"UM-{s}", name=f"POVU main incomer {s}", device_type=DeviceType.METER,
+                              utility_type=UtilityType.ELECTRICITY, unit_of_measure="kWh", reading_type=ReadingType.CUMULATIVE)
+        db.add(meter)
+        await db.flush()
+        await ep.edge_configure_device(code, ep.EdgeDeviceConfigIn(template="energy_meter", protocol="modbus_tcp", host="10.0.0.9", port=502,
+                                       machine_id=f"INC-{s}", utility_device_id=meter.id), db=db, _=None)
+
+        def msg(i, *readings):
+            ts = (t0 + timedelta(hours=i)).isoformat()
+            return {"message_id": f"r026-{i}-{s}", "device_code": code, "template": "energy_meter",
+                    "readings": [{"machine_id": f"INC-{s}", "metric_name": m, "value": v, "unit": u, "recorded_at": ts} for m, v, u in readings]}
+        batch = EdgeBatchIn(items=[msg(0, ("voltage", 230, "V"), ("energy", 1000, "kWh")),
+                                   msg(1, ("energy", 1500000, "Wh"), ("flow", 3, "m³")),
+                                   msg(2, ("energy", 20, "kWh"))])
+        assert [x["status"] for x in (await ep.edge_ingest(batch, db=db, _=None))["results"]] == ["accepted"] * 3
+        rows = (await db.execute(select(UtilityReading).where(UtilityReading.device_id == meter.id)
+                                 .options(selectinload(UtilityReading.device)).order_by(UtilityReading.reading_datetime))).scalars().all()
+        assert [(Decimal(r.raw_value), r.unit_of_measure) for r in rows] == [(Decimal(1000), "kWh"), (Decimal(1500), "kWh"), (Decimal(20), "kWh")]
+        assert rows[0].interval_consumption is None and Decimal(rows[1].interval_consumption) == 500
+        reset = rows[2]
+        assert reset.interval_consumption is None and reset.is_anomaly and "went backwards" in reset.anomaly_note
+        assert reset.validated_status.value == "PENDING"
+        tx = await create_from_reading(db, rows[1])
+        assert Decimal(str(tx.quantity)) == 500
+        for no_consumption in (rows[0], reset):
+            with pytest.raises(ValueError, match="no consumption"):
+                await create_from_reading(db, no_consumption)
+        await db.rollback()

@@ -97,7 +97,7 @@ def _log_read(log: IntegrationLog, include_payloads: bool = False) -> Integratio
         id=str(log.id),
         provider=log.provider,
         integration_type=log.integration_type,
-        endpoint=log.endpoint,
+        endpoint=mask_text(log.endpoint),
         status=log.status,
         error_message=mask_text(log.error_message),
         retry_count=log.retry_count,
@@ -887,9 +887,16 @@ async def list_marketplace(
             "installed_version": installations[c.connector_code].installed_version if c.connector_code in installations else None,
             "tenant_key": tenant_key if c.connector_code in installations else None,
             "credentials_state": cred_states.get(c.connector_code),
+            **_semantics(c.connector_code),
         }
         for c in connectors
     ]
+
+
+def _semantics(code: str) -> dict:
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    cap = get_capability_by_connector_code(code)
+    return {"implementation": cap.implementation, "live_verified": cap.live_verified} if cap else {}
 
 
 @router.get("/marketplace/categories", dependencies=[Depends(require_permission("integrations", "view"))])

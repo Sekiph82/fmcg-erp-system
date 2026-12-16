@@ -68,11 +68,14 @@ export default function IntegrationConsolePage() {
     } finally { setBusy(null); await load(); }
   };
 
+  // INT-R027: a test that reached no provider is labelled as such, never as a provider OK
+  const testState = (st: string | null) => st === "INTERNAL_OK" ? tx("Works inside the ERP (no provider contacted)")
+    : st === "SIMULATED" ? tx("Simulation (no provider contacted)") : st === "OK" ? tx("Provider answered") : (st ?? "");
   const test = async (r: Row) => {
     setBusy(r.provider); setMsg(null);
     try {
       const res = (await apiClient.post(`/api/v1/integrations/console/${r.provider}/test`)).data as { state: string; detail: string };
-      setMsg({ ok: res.state === "OK", text: `${r.label}: ${res.state} - ${res.detail}` });
+      setMsg({ ok: ["OK", "INTERNAL_OK", "SIMULATED"].includes(res.state), text: `${r.label}: ${testState(res.state)} - ${res.detail}` });
     } catch { setMsg({ ok: false, text: tx("The connection test could not be run.") }); }
     finally { setBusy(null); await load(); }
   };
@@ -101,7 +104,7 @@ export default function IntegrationConsolePage() {
                     {r.configured_in && <><dt>{tx("Set up in")}</dt><dd><a href={r.configured_in.route} className="text-blue-700 underline">{CONFIGURED_IN[r.configured_in.key] ?? r.configured_in.key}</a></dd></>}
                     <dt>{tx("Credentials")}</dt><dd>{r.credentials === null ? tx("not needed") : r.credentials === "SET" ? tx("set") : tx("not set")}</dd>
                     <dt>{tx("Last success")}</dt><dd>{when(r.last_success_at)}</dd>
-                    {r.last_test && <><dt>{tx("Last test")}</dt><dd>{r.last_test.state} · {when(r.last_test.at)}</dd></>}
+                    {r.last_test && <><dt>{tx("Last test")}</dt><dd>{testState(r.last_test.state)} · {when(r.last_test.at)}</dd></>}
                     {r.consecutive_failures > 0 && <><dt>{tx("Failures in a row")}</dt><dd>{r.consecutive_failures}</dd></>}
                     {r.next_retry_at && <><dt>{tx("Next retry")}</dt><dd>{when(r.next_retry_at)}</dd></>}
                   </dl>

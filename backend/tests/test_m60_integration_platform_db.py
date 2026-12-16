@@ -617,3 +617,57 @@ async def test_r014_brand_vault_formulab_packlab_health_comes_from_their_own_syn
             assert (await rows(db))["BRAND_VAULT"]["health"] == "HEALTHY"
         finally:
             await db.rollback()
+
+
+async def test_r023_stored_payloads_mask_personal_data_and_old_sync_inputs_are_dropped():
+    """INT-R023: integration log payloads masked credentials only (an M-Pesa callback kept the payer's phone, a request the
+    customer's e-mail) and a data-sync run kept its source rows for ever. Now log payloads, endpoint and error are masked for
+    personal data too, and a finished run's stored input is dropped after SYNC_INPUT_RETENTION_DAYS (replay is then refused)."""
+    import json
+    import uuid
+    from sqlalchemy import select, update
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition, SyncRun
+    from app.models.integrations import IntegrationLog, IntegrationLogStatus, IntegrationProvider
+    from app.services import data_sync_service as dss
+    from app.services import hub_tick
+    from app.services import integration_service as svc
+    from app.services.data_sync_service import SyncError
+    ref = f"r023-{uuid.uuid4().hex[:8]}"
+    async with AsyncSessionLocal() as db:
+        await svc.log_call(db, provider=IntegrationProvider.MPESA, integration_type="PAYMENT", endpoint="callback?token=s3cr3tvalue",
+                           request_payload={"phone": "254712345678", "email": "duka@povu.example", "amount": 1500},
+                           response_payload={"Body": {"CallbackMetadata": {"Item": [{"Name": "PhoneNumber", "Value": 254708374149}]}}},
+                           status=IntegrationLogStatus.FAILED, error_message="payer 0712345678 not found", reference=ref)
+        await db.commit()
+        row = (await db.execute(select(IntegrationLog).where(IntegrationLog.reference == ref))).scalar_one()
+        stored = " ".join([row.endpoint, row.request_payload, row.response_payload, row.error_message])
+        for leak in ("254712345678", "duka@", "254708374149", "0712345678", "s3cr3tvalue"):
+            assert leak not in stored, (leak, stored)
+        assert json.loads(row.request_payload)["amount"] == 1500 and "***678" in row.request_payload
+
+        sync = SyncDefinition(name=f"POVU r023 {ref}", source_kind="UPLOAD", target="customers", key_field="code",
+                              mapping=[{"target": "code", "source": "code"}])
+        db.add(sync)
+        await db.flush()
+        runs = []
+        for status, age in (("SUCCESS", 91), ("SUCCESS", 10), ("RETRY_PENDING", 91)):
+            r = SyncRun(sync_id=sync.id, version=1, status=status, counts={})
+            dss.store_input(r, [{"code": "C-POVU-1", "phone": "0712345678"}])
+            db.add(r)
+            await db.flush()
+            await db.execute(update(SyncRun).where(SyncRun.id == r.id).values(finished_at=dss._now() - timedelta(days=age)))
+            runs.append(r.id)
+        await db.commit()
+    async with AsyncSessionLocal() as db:
+        assert await dss.purge_old_inputs(db) >= 1
+        await db.commit()
+        got = {r.id: r for r in (await db.execute(select(SyncRun).where(SyncRun.id.in_(runs)))).scalars()}
+        assert got[runs[0]].input is None and got[runs[0]].input_rows == 1 and got[runs[0]].input_sha256
+        assert got[runs[1]].input and got[runs[2]].input                      # recent, and still waiting to resume: kept
+        with pytest.raises(SyncError) as e:
+            await dss.load_input(db, got[runs[0]])
+        assert e.value.status == 409 and "not stored" in str(e.value)
+        with pytest.raises(ValueError):
+            await dss.purge_old_inputs(db, days=0)
+    assert "sync_input_retention" in hub_tick.DAILY

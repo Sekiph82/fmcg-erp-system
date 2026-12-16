@@ -1,0 +1,10 @@
+ERROR    asyncua.client.ua_session.UaSession:ua_session.py:484 Publish iteration crashed; retrying in 1s
+ERROR    asyncua.common.subscription:subscription.py:336 DataChange subscription has no status_change_notification method
+ERROR    asyncua.client.ua_session.UaSession:ua_session.py:484 Publish iteration crashed; retrying in 1s
+FAILED tests/test_m60_r025_edge_hardening.py::test_test_connections_flag_runs_the_check_and_exits
+FAILED tests/test_m60_r025_edge_hardening.py::test_buffer_uses_wal_is_capped_and_counts_what_it_dropped
+FAILED tests/test_m60_r025_edge_hardening.py::test_a_failing_buffer_write_does_not_stop_the_poll_loop
+FAILED tests/test_m60_r025_edge_hardening.py::test_modbus_tcp_refuses_an_answer_to_another_request
+FAILED tests/test_m60_r025_edge_hardening.py::test_serial_frame_without_its_terminator_is_not_a_reading
+FAILED tests/test_m60_r025_edge_hardening.py::test_opcua_subscription_reports_a_lost_server_and_subscribes_again
+6 failed in 3.36s

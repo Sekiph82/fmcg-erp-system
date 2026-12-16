@@ -21,7 +21,7 @@ from app.core.config import settings
 from app.core.provider_http import EgressBlocked, _is_local_host, egress_mode, provider_client
 from app.core.secret_masking import mask_text
 from app.services.connector_test_service import (
-    AUTH_FAILED, NOT_CONFIGURED, OK, PERMISSION_MISSING, UNREACHABLE, Result, _from_status, _send)
+    AUTH_FAILED, INTERNAL_OK, NOT_CONFIGURED, OK, PERMISSION_MISSING, SIMULATED, UNREACHABLE, Result, _from_status, _send)
 
 
 def _json(r: httpx.Response) -> dict:
@@ -243,7 +243,7 @@ async def _object_storage(db) -> Result:
                 pass
         except OSError as e:
             return UNREACHABLE, f"The media directory is not writable ({type(e).__name__})."
-        return OK, "Local disk storage is writable (no external account involved)."
+        return INTERNAL_OK, "Local disk storage is writable (no external account involved)."
     from app.services.m51_s3 import S3Client, S3Error
     try:
         client = S3Client(cfg("M51_S3_ENDPOINT", ""), cfg("M51_S3_BUCKET", ""), cfg("M51_S3_ACCESS_KEY", ""), cfg("M51_S3_SECRET_KEY", ""),
@@ -258,7 +258,7 @@ async def _object_storage(db) -> Result:
 async def _etims(db) -> Result:
     provider = str(getattr(settings, "ETIMS_PROVIDER", "simulation")).lower()
     if provider not in ("oscu", "http"):
-        return OK, "Simulation mode: invoices are signed inside the ERP and no KRA account is involved."
+        return SIMULATED, "Simulation mode: invoices are signed inside the ERP and no KRA account is involved."
     if not settings.ETIMS_CONFIGURED:
         return NOT_CONFIGURED, "eTIMS API address, PIN and branch id are not entered."
     if provider == "http":

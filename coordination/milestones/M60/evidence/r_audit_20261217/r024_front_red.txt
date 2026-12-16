@@ -1,0 +1,12 @@
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.3366
+
+✖ failing tests:
+
+test at tests\unit\artifact-view.test.mjs:61:1
+✖ INT-R024: files too large to open in the page are download-only (the browser would hold them whole in memory) (0.3128ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'model')
+      at TestContext.<anonymous> (file:///<home>/Desktop/fmcg-erp-system/frontend/tests/unit/artifact-view.test.mjs:64:55)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

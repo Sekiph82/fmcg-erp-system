@@ -1,0 +1,7 @@
+code: 736e657122271884497ed0b1cbc61ff80059fed7 tree_dirty=True
+[1/3] PASS             test_m20_v03_acceptance.py: 20 passed, 76 warnings in 35.42s
+[2/3] PASS             test_m39_invoicing_db.py: 6 passed, 1 warning in 9.22s
+[3/3] PASS             test_m60_g5_shopify_reconcile_db.py: 4 passed, 82 warnings in 20.53s
+TOTAL files=3 PASS=3
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r028g\db_results_20261217_025113.md
+exit 0

@@ -1,0 +1,4 @@
+FAILED tests/test_m60_r028_registry_semantics.py::test_every_connector_says_how_it_is_implemented_and_none_claims_live_acceptance
+FAILED tests/test_m60_r028_registry_semantics.py::test_kebs_is_an_internal_permit_register_not_an_api
+FAILED tests/test_m60_r028_registry_semantics.py::test_marketplace_rows_carry_the_semantics
+3 failed in 2.99s

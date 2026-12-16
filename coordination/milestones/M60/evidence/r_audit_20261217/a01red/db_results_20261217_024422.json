@@ -1,0 +1,168 @@
+{
+  "sha": "736e657122271884497ed0b1cbc61ff80059fed7",
+  "code_state_start": {
+    "sha": "736e657122271884497ed0b1cbc61ff80059fed7",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/api/v1/endpoints/iot.py",
+      " M backend/app/core/config.py",
+      " M backend/app/core/log_redaction.py",
+      " M backend/app/core/secret_masking.py",
+      " M backend/app/edge/buffer.py",
+      " M backend/app/edge/collector.py",
+      " M backend/app/edge/config.py",
+      " M backend/app/edge/drivers.py",
+      " M backend/app/services/connector_probes.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_artifacts.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/edge_ingest.py",
+      " M backend/app/services/hub_tick.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/integration_service.py",
+      " M backend/app/services/mpesa_daraja_service.py",
+      " M backend/app/services/stock_adjustments.py",
+      " M backend/app/services/utility_reading_service.py",
+      " M backend/app/services/utility_transaction_service.py",
+      " M backend/tests/test_m60_artifact_upload_db.py",
+      " M backend/tests/test_m60_connector_test.py",
+      " M backend/tests/test_m60_edge_ingest_db.py",
+      " M backend/tests/test_m60_g1b_probes.py",
+      " M backend/tests/test_m60_g2_adjustments_db.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r023_pii.py",
+      "?? backend/tests/test_m60_r025_edge_hardening.py",
+      "?? backend/tests/test_m60_r027_internal_states.py",
+      "?? backend/tests/test_m60_r028_registry_semantics.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "736e657122271884497ed0b1cbc61ff80059fed7",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/api/v1/endpoints/iot.py",
+      " M backend/app/core/config.py",
+      " M backend/app/core/log_redaction.py",
+      " M backend/app/core/secret_masking.py",
+      " M backend/app/edge/buffer.py",
+      " M backend/app/edge/collector.py",
+      " M backend/app/edge/config.py",
+      " M backend/app/edge/drivers.py",
+      " M backend/app/services/connector_probes.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_artifacts.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/edge_ingest.py",
+      " M backend/app/services/hub_tick.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/integration_service.py",
+      " M backend/app/services/mpesa_daraja_service.py",
+      " M backend/app/services/stock_adjustments.py",
+      " M backend/app/services/utility_reading_service.py",
+      " M backend/app/services/utility_transaction_service.py",
+      " M backend/tests/test_m60_artifact_upload_db.py",
+      " M backend/tests/test_m60_connector_test.py",
+      " M backend/tests/test_m60_edge_ingest_db.py",
+      " M backend/tests/test_m60_g1b_probes.py",
+      " M backend/tests/test_m60_g2_adjustments_db.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r023_pii.py",
+      "?? backend/tests/test_m60_r025_edge_hardening.py",
+      "?? backend/tests/test_m60_r027_internal_states.py",
+      "?? backend/tests/test_m60_r028_registry_semantics.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m72_tmpl",
+  "s3_service": "",
+  "totals": {
+    "FAIL": 2,
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m60_g2_adjustments_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_d7c89e1eed85e8ae9a36",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 failed, 3 passed, 117 warnings in 16.68s",
+      "counts": {
+        "failed": 1,
+        "passed": 3
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m60_g2_adjustments_db.py:312: in test_r021_scrap_sample_and_count_are_costed_fifo_journalled_and_quarantined_lots_can_be_scrapped\nE   assert (None is not None)\nE    +  where None = <app.models.inventory.StockMovement object at 0x00000214A7E62F60>.journal_entry_id\ntests/test_m60_g2_adjustments_db.py: 41 warnings",
+      "status": "FAIL",
+      "tail": "    class ScheduleOut(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ReportOut(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class WidgetOut(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class DashboardOut(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class RBAIRecOut(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleRunLogRead(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NotificationOut(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class PreferenceOut(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class TemplateOut(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NCNotifAIRecOut(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRecordRead(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py::test_material_commands_limited_lot_mandatory_and_pending_d2_d3_d4\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRequestRead(BaseModel):\n\ntests/test_m60_g2_adjustments_db.py: 41 warnings\n  <home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\sql\\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 3 passed, 117 warnings in 16.68s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    },
+    {
+      "file": "test_m60_g2_commands_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_5fe46e791f49c3f0ae22",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "7 passed, 76 warnings in 19.04s",
+      "counts": {
+        "passed": 7
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_feed_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_56013a5455f25c408e58",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 failed, 6 passed, 76 warnings in 17.27s",
+      "counts": {
+        "failed": 1,
+        "passed": 6
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m60_g2_feed_db.py:357: in test_r022_prune_waits_for_a_snapshot_being_created_and_then_keeps_what_it_pins\nE   AssertionError: assert not True\nE    +  where True = <built-in method done of _asyncio.Task object at 0x000002904F907B80>()\nE    +    where <built-in method done of _asyncio.Task object at 0x000002904F907B80> = <Task finished name='Task-129' coro=<prune() done, defined at <home>\\Desktop\\fmcg-erp-system\\backend\\app\\services\\ecosystem_feed.py:202> result=3>.done",
+      "status": "FAIL",
+      "tail": "    class CalcFieldOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ReportOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class WidgetOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class DashboardOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class RBAIRecOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleRunLogRead(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NotificationOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class PreferenceOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class TemplateOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NCNotifAIRecOut(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRecordRead(BaseModel):\n\ntests/test_m60_g2_feed_db.py::test_ack_drives_health_background_numbers_events_and_read_path_stays_correct_int023_024\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRequestRead(BaseModel):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 6 passed, 76 warnings in 17.27s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    }
+  ]
+}

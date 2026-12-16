@@ -400,12 +400,16 @@ async def edge_ingest(payload: EdgeBatchIn, db: AsyncSession = Depends(get_db),
 @router.get("/edge/config")
 async def edge_config(collector_id: Optional[str] = None, db: AsyncSession = Depends(get_db),
                       _=Depends(require_permission("iot", "ingest"))):
-    """Device list for a collector: active devices that have an edge configuration."""
+    """Device list for a collector: active devices that have an edge configuration. INT-R025: every device is polled by exactly one
+    collector: a bound device (edge.collector_id) by its own, an unbound one by the default collector (EDGE_DEFAULT_COLLECTOR_ID);
+    two collectors never read the same meter. Without a collector id (staff overview) every device is listed."""
+    from app.core.config import settings
+    default = getattr(settings, "EDGE_DEFAULT_COLLECTOR_ID", "edge-1") or "edge-1"
     rows = (await db.execute(select(IoTDevice).where(IoTDevice.status == "ACTIVE"))).scalars().all()
     devices = []
     for d in rows:
         edge = (d.metadata_json or {}).get("edge")
-        if not edge or (collector_id and edge.get("collector_id") not in (None, collector_id)):
+        if not edge or (collector_id and (edge.get("collector_id") or default) != collector_id):
             continue
         devices.append({**{k: v for k, v in edge.items() if k != "collector_id"}, "device_code": d.device_code,
                         "machine_id": d.machine_id})

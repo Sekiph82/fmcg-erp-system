@@ -102,6 +102,8 @@ async def bump_epoch(db: AsyncSession, user: str) -> str:
         row.value, row.updated_by = {"epoch": new}, user
     await db.execute(update(ServiceAccount).where(text("company_id = app_default_company_id()"))
                      .values(last_feed_sequence=None, acked_sequence=None, acked_at=None))
+    # INT-R022: a snapshot of the lost history must not go on serving pages: the company's open snapshots close now (410, take a new one)
+    await db.execute(text("UPDATE sync_snapshots SET expires_at = now() WHERE company_id = app_default_company_id() AND expires_at > now()"))
     await db.flush()
     return new
 
@@ -201,6 +203,7 @@ async def prune(db: AsyncSession, company_id, retention_days: int | None = None)
     """Retention: delete events superseded for longer than the retention, except those an unexpired snapshot still reads."""
     days = _cfg("SYNC_FEED_RETENTION_DAYS", 30) if retention_days is None else retention_days
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+    await _snapshot_lock(db, company_id)          # INT-R022: never prune beside a snapshot that is being created (not yet visible)
     n, top = (await db.execute(text("""
         WITH d AS (
         DELETE FROM sync_change_events e WHERE e.company_id = :c AND e.sequence IS NOT NULL
@@ -254,9 +257,12 @@ async def pruned_through(db: AsyncSession, company_id) -> int:
 
 
 async def maintain(db: AsyncSession, company_id) -> tuple[int, int]:
-    """One background pass for a company: number pending events, prune. -> (high watermark, pruned)."""
+    """One background pass for a company: number pending events, prune, and delete snapshots that expired more than a day ago
+    (INT-R022; an expired snapshot pins nothing and only answers 410). -> (high watermark, pruned)."""
     high = await sequence_pending(db, company_id)
-    return high, await prune(db, company_id)
+    pruned = await prune(db, company_id)
+    await db.execute(text("DELETE FROM sync_snapshots WHERE company_id = :c AND expires_at < now() - interval '1 day'"), {"c": company_id})
+    return high, pruned
 
 
 async def run_feed_maintainer(interval: float = 30.0) -> None:
@@ -301,8 +307,15 @@ async def feed_page(db: AsyncSession, company_id, cursor: str | None, limit: int
             "has_more": last < high, "high_watermark": high}
 
 
+async def _snapshot_lock(db: AsyncSession, company_id) -> None:
+    """INT-R022: snapshot creation and pruning of one company take turns. A snapshot row is invisible to a concurrent prune until it
+    commits, so without this a prune could delete an event the new snapshot pins. Held until the transaction ends."""
+    await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"sync-feed-snapshot:{company_id}"})
+
+
 async def create_snapshot(db: AsyncSession, company_id) -> dict:
     from app.models.ecosystem_sync import SyncSnapshot
+    await _snapshot_lock(db, company_id)
     high = await sequence_pending(db, company_id)
     counts = dict((await db.execute(text("""
     SELECT entity, count(*) FROM (SELECT DISTINCT ON (record_id) entity, op FROM sync_change_events

@@ -1,0 +1,345 @@
+{
+  "sha": "736e657122271884497ed0b1cbc61ff80059fed7",
+  "code_state_start": {
+    "sha": "736e657122271884497ed0b1cbc61ff80059fed7",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/api/v1/endpoints/iot.py",
+      " M backend/app/core/config.py",
+      " M backend/app/core/integration_capabilities.py",
+      " M backend/app/core/log_redaction.py",
+      " M backend/app/core/secret_masking.py",
+      " M backend/app/edge/buffer.py",
+      " M backend/app/edge/collector.py",
+      " M backend/app/edge/config.py",
+      " M backend/app/edge/drivers.py",
+      " M backend/app/schemas/integrations.py",
+      " M backend/app/services/connector_probes.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_artifacts.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/edge_ingest.py",
+      " M backend/app/services/hub_tick.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/integration_service.py",
+      " M backend/app/services/mpesa_daraja_service.py",
+      " M backend/app/services/stock_adjustments.py",
+      " M backend/app/services/utility_reading_service.py",
+      " M backend/app/services/utility_transaction_service.py",
+      " M backend/tests/test_m60_artifact_upload_db.py",
+      " M backend/tests/test_m60_connector_test.py",
+      " M backend/tests/test_m60_edge_ingest_db.py",
+      " M backend/tests/test_m60_g1b_probes.py",
+      " M backend/tests/test_m60_g2_adjustments_db.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r023_pii.py",
+      "?? backend/tests/test_m60_r025_edge_hardening.py",
+      "?? backend/tests/test_m60_r027_internal_states.py",
+      "?? backend/tests/test_m60_r028_registry_semantics.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "736e657122271884497ed0b1cbc61ff80059fed7",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/api/v1/endpoints/iot.py",
+      " M backend/app/core/config.py",
+      " M backend/app/core/integration_capabilities.py",
+      " M backend/app/core/log_redaction.py",
+      " M backend/app/core/secret_masking.py",
+      " M backend/app/edge/buffer.py",
+      " M backend/app/edge/collector.py",
+      " M backend/app/edge/config.py",
+      " M backend/app/edge/drivers.py",
+      " M backend/app/schemas/integrations.py",
+      " M backend/app/services/connector_probes.py",
+      " M backend/app/services/connector_test_service.py",
+      " M backend/app/services/data_sync_service.py",
+      " M backend/app/services/ecosystem_artifacts.py",
+      " M backend/app/services/ecosystem_feed.py",
+      " M backend/app/services/edge_ingest.py",
+      " M backend/app/services/hub_tick.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/integration_service.py",
+      " M backend/app/services/mpesa_daraja_service.py",
+      " M backend/app/services/stock_adjustments.py",
+      " M backend/app/services/utility_reading_service.py",
+      " M backend/app/services/utility_transaction_service.py",
+      " M backend/tests/test_m60_artifact_upload_db.py",
+      " M backend/tests/test_m60_connector_test.py",
+      " M backend/tests/test_m60_edge_ingest_db.py",
+      " M backend/tests/test_m60_g1b_probes.py",
+      " M backend/tests/test_m60_g2_adjustments_db.py",
+      " M backend/tests/test_m60_g2_commands_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/tests/test_m60_r023_pii.py",
+      "?? backend/tests/test_m60_r025_edge_hardening.py",
+      "?? backend/tests/test_m60_r027_internal_states.py",
+      "?? backend/tests/test_m60_r028_registry_semantics.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m72_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 12
+  },
+  "results": [
+    {
+      "file": "test_m48_s01_t018_t019_transfer_replay_count_ambiguity.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_11de4cf8f93bdbec3e60",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 87 warnings in 15.94s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t006_authz_db.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_22fab34acd20dceb600c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "9 passed, 86 warnings in 16.67s",
+      "counts": {
+        "passed": 9
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_change_feed.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_0c19435772abea152597",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 76 warnings in 14.75s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_stock_movement_reversal.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_e4cb2ea7e400e5abcfaa",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 80 warnings in 15.00s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g1b_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_18e78e438eeec096e4b2",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 1 warning in 8.25s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_adjustments_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_0b2846b373ccd9f1c273",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 122 warnings in 16.69s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_commands_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c6c4b2783767906d0417",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "7 passed, 76 warnings in 18.67s",
+      "counts": {
+        "passed": 7
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_feed_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_2282313f7bb4d59e7ed2",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "7 passed, 76 warnings in 16.82s",
+      "counts": {
+        "passed": 7
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_proposals_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_bf8883bf7212483d7042",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 76 warnings in 15.19s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7_chain_feed_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_76e331039dbfd04195f6",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 99 warnings in 20.45s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7b_release_spec_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_9168939450ecab19a720",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 85 warnings in 20.44s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_integration_platform_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_394d98e023fe157425e9",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "15 passed, 6 warnings in 8.44s",
+      "counts": {
+        "passed": 15
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

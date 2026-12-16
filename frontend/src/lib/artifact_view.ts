@@ -3,6 +3,15 @@ export type ViewMode = "image" | "pdf" | "model" | "download";
 
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/svg+xml"];
 
+// M60 INT-R024: the page holds a viewed file whole in memory (blob, and a 3D model again in the GPU), so above these sizes a file is
+// download-only; an unknown size is not opened blindly. The upload limit itself stays ECOSYSTEM_ARTIFACT_MAX_BYTES (1 GB).
+const MB = 1024 * 1024;
+export const VIEW_MAX_BYTES: Record<Exclude<ViewMode, "download">, number> = { image: 25 * MB, pdf: 50 * MB, model: 50 * MB };
+export function tooLargeToView(mode: ViewMode, byteSize: number | null | undefined): boolean {
+  if (mode === "download") return false;
+  return typeof byteSize !== "number" || byteSize > VIEW_MAX_BYTES[mode];
+}
+
 export function viewMode(mediaType: string | undefined): ViewMode {
   if (mediaType && IMAGE_TYPES.includes(mediaType)) return "image";
   if (mediaType === "application/pdf") return "pdf";

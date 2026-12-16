@@ -43,6 +43,11 @@ class IntegrationCapability:
     min_erp_version: str = "0.1.0"        # lowest ERP (settings.VERSION) this connector runs on
     depends_on: tuple[str, ...] = ()  # capability providers this one needs (dependency map, INT-051)
     cost_metering: str = "none"       # actual (provider-reported cost) | estimated (ERP-computed) | none (no cost recorded; INT-R018)
+    # INT-R028: what the connector really is. external = talks to an outside provider or device; internal = works inside the ERP with
+    # no outside account; catalog_only = listed, nothing built. live_verified: accepted against a live provider account (none is yet:
+    # every adapter is tested against simulators; live commissioning is the owner's).
+    implementation: str = "external"
+    live_verified: bool = False
 
     def to_dict(self) -> dict:
         data = asdict(self)
@@ -643,7 +648,8 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
 )
 
-# Catalog entries with no adapter code yet: listed as coming soon, never executable.
+# Catalog entries added after the first registry. Several now have adapters (Stripe, WooCommerce, Jumia, OPC-UA: see their status and
+# live_capable); the PLANNED ones have none and are never executable (INT-R028: the old "never executable" note was wrong for those).
 _PLANNED_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     IntegrationCapability(
         provider="STRIPE",
@@ -782,12 +788,12 @@ _PLANNED_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="KEBS",
-        label="KEBS Standards API",
+        label="KEBS permit register (internal)",
         status=IntegrationCapabilityStatus.LIVE_READY,
         connector_code="kebs",
         category="Regulatory",
         icon="✅",
-        auth_type="API_KEY",
+        auth_type="NONE",
         notes='Permit tracking only, inside the ERP: KEBS offers no external API, so there is nothing to connect.',
     ),
     IntegrationCapability(
@@ -809,6 +815,12 @@ CAPABILITIES = CAPABILITIES + _ADAPTER_CAPABILITIES + _PLANNED_CAPABILITIES
 _COST_METERING = {"AFRICAS_TALKING_SMS": "actual", "TWILIO_SMS": "actual", "AI_PROVIDERS": "estimated", "META_ADS": "actual",
                   "GOOGLE_ADS": "actual", "LINKEDIN_ADS": "actual", "TIKTOK_ADS": "actual"}
 CAPABILITIES = tuple(replace(c, cost_metering=_COST_METERING[c.provider]) if c.provider in _COST_METERING else c for c in CAPABILITIES)
+
+# INT-R028: implementation per connector (see the field). Internal: no outside party is involved at all.
+_INTERNAL = {"WEBHOOKS", "BARCODE_PRINTING", "BANK_STATEMENT_FILES", "GRAPHQL_API", "ESIGN_INTERNAL", "KEBS"}
+CAPABILITIES = tuple(replace(c, implementation="catalog_only" if c.status in (IntegrationCapabilityStatus.PLANNED,
+                                                                           IntegrationCapabilityStatus.STUB_ONLY)
+                             else "internal" if c.provider in _INTERNAL else "external") for c in CAPABILITIES)
 
 _CAPABILITY_BY_PROVIDER = {capability.provider: capability for capability in CAPABILITIES}
 

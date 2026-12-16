@@ -209,3 +209,121 @@ async def test_handheld_api_enter_list_and_decide():
             assert r.status_code == 403
     finally:
         app.dependency_overrides.pop(get_current_user, None)
+
+
+async def _ledger_world(s):
+    """An open period and the inventory/STOCK_ADJUSTMENT rule (expense / inventory), as the cycle count uses it."""
+    from datetime import date, timedelta
+    from sqlalchemy import select, update
+    from app.db.session import AsyncSessionLocal
+    from app.models.finance import AccountingPeriod, AccountingPostingRule, AccountType, ChartOfAccount, PeriodStatus
+    today = date.today()
+    async with AsyncSessionLocal() as db:
+        loss = ChartOfAccount(code=f"XSA{s}", name="POVU stock adjustment expense", account_type=AccountType.EXPENSE, currency="KES")
+        stock = ChartOfAccount(code=f"XIN{s}", name="POVU raw material inventory", account_type=AccountType.ASSET, currency="KES")
+        db.add_all([loss, stock])
+        await db.flush()
+        await db.execute(update(AccountingPostingRule).where(AccountingPostingRule.source_event == "STOCK_ADJUSTMENT").values(is_active=False))
+        db.add(AccountingPostingRule(source_module="inventory", source_event="STOCK_ADJUSTMENT", rule_name=f"adj {s}",
+                                     debit_account_id=loss.id, credit_account_id=stock.id, priority=1, is_active=True))
+        if not await db.scalar(select(AccountingPeriod.id).where(AccountingPeriod.period_ym == today.strftime("%Y-%m"))):
+            db.add(AccountingPeriod(period_ym=today.strftime("%Y-%m"), period_start=today.replace(day=1),
+                                    period_end=(today.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1),
+                                    status=PeriodStatus.OPEN, notes="Synthetic R021 period."))
+        await db.commit()
+        return loss.id, stock.id
+
+
+async def _journal(adj_id):
+    from sqlalchemy import select
+    from app.db.session import AsyncSessionLocal
+    from app.models.finance import JournalEntry, JournalLine
+    async with AsyncSessionLocal() as db:
+        e = (await db.execute(select(JournalEntry).where(JournalEntry.source_id == UUID(str(adj_id))))).scalar_one_or_none()
+        if e is None:
+            return None
+        return {(ln.account_id, Decimal(ln.debit), Decimal(ln.credit))
+                for ln in (await db.execute(select(JournalLine).where(JournalLine.entry_id == e.id))).scalars()}
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r021_scrap_sample_and_count_are_costed_fifo_journalled_and_quarantined_lots_can_be_scrapped():
+    """INT-R021: an approved scrap / sample draw / count used to change the stock only: no cost on the movement, the FIFO layers
+    kept the stock's value and no journal was posted, unlike a cycle count. A quarantined lot (available = 0) could not be scrapped
+    at all. Now the movement is costed from the FIFO layers, the layers are consumed (a count surplus adds a standard-cost layer)
+    and the inventory/STOCK_ADJUSTMENT journal is posted; scrap and sample draws work on quarantined stock."""
+    from datetime import date
+    from sqlalchemy import select, update
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.inventory import CostLayer, Lot, StockMovement, StockType
+    from app.models.master import UnitOfMeasure
+    from app.services import inventory_service as inv
+    env = await seed()
+    loss, stock = await _ledger_world(env["s"])
+    mat = await add_material(env, UnitOfMeasure.KG, "SLS", cost=Decimal("50"), lots=("LOT-F",), qty=100)
+    lot, lot_no = mat[2]["LOT-F"], f"LOT-F-{env['s']}"
+    async with AsyncSessionLocal() as db:                    # received at KES 40/kg: the FIFO value, not the KES 50 standard
+        await inv.create_cost_layer(db, stock_type=StockType.MATERIAL, product_id=None, material_id=mat[0], lot_id=lot,
+                                    warehouse_id=env["ids"]["wh"], movement_id=None, receipt_date=date.today(), qty=Decimal(100),
+                                    unit_cost=Decimal(40))
+        await db.commit()
+
+    async def layer_left():
+        async with AsyncSessionLocal() as db:
+            return sum(Decimal(x.qty_remaining) for x in (await db.execute(select(CostLayer).where(CostLayer.material_id == mat[0]))).scalars())
+
+    async def movement(adj):
+        async with AsyncSessionLocal() as db:
+            return await db.get(StockMovement, (await _adj(adj)).movement_id)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+        sc = await _post(c, env, env["cmd"]("stock.movement", _mv(env, mat, 10, reason_code="SCRAP", lot_no=lot_no)))
+        assert (await approve_all(sc["approval_request_id"]))["status"] == "APPROVED"
+        mv = await movement(sc["approval_request_id"])
+        assert (Decimal(mv.unit_cost), Decimal(mv.total_cost)) == (Decimal(40), Decimal(400))
+        assert await layer_left() == 90
+        assert await _journal(sc["approval_request_id"]) == {(loss, Decimal(400), Decimal(0)), (stock, Decimal(0), Decimal(400))}
+
+        async with AsyncSessionLocal() as db:                # QC puts the lot in quarantine: available drops to 0
+            await db.execute(update(Lot).where(Lot.id == lot).values(is_quarantine=True, qc_status="quarantine"))
+            await db.commit()
+        sd = await _post(c, env, env["cmd"]("stock.movement", _mv(env, mat, 5, reason_code="SAMPLE_DRAW", lot_no=lot_no)))
+        assert sd.get("approval_request_id"), sd                 # a QC sample of quarantined stock can be entered ...
+        assert (await approve_all(sd["approval_request_id"]))["status"] == "APPROVED"
+        q = await _post(c, env, env["cmd"]("stock.movement", _mv(env, mat, 20, reason_code="SCRAP", lot_no=lot_no)))
+        assert (await approve_all(q["approval_request_id"]))["status"] == "APPROVED"   # ... and the rejected rest scrapped
+        assert await _on_hand(mat, lot) == 65 and await layer_left() == 65
+        assert (await _journal(q["approval_request_id"])) == {(loss, Decimal(800), Decimal(0)), (stock, Decimal(0), Decimal(800))}
+
+        async with AsyncSessionLocal() as db:
+            await db.execute(update(Lot).where(Lot.id == lot).values(is_quarantine=False, qc_status="released"))
+            await db.commit()
+        ct = await _post(c, env, env["cmd"]("stock.count", _mv(env, mat, 70, lot_no=lot_no)))     # 5 kg found: surplus at standard
+        assert (await approve_all(ct["approval_request_id"]))["status"] == "APPROVED"
+        mv = await movement(ct["approval_request_id"])
+        assert Decimal(mv.total_cost) == Decimal(250) and await layer_left() == 70
+        assert await _journal(ct["approval_request_id"]) == {(stock, Decimal(250), Decimal(0)), (loss, Decimal(0), Decimal(250))}
+
+        # own audit A02: the journalled movement cannot be undone by a plain stock reversal (that would leave the journal standing)
+        from fastapi import HTTPException
+        async with AsyncSessionLocal() as db:
+            mv = await db.get(StockMovement, (await _adj(sc["approval_request_id"])).movement_id)
+            assert mv.journal_entry_id is not None and mv.accounting_status.value == "POSTED"
+            with pytest.raises(HTTPException) as ei:
+                await inv.reverse_movement_record(db, mv.id, env["ids"]["boss"])
+            assert ei.value.status_code == 409 and ei.value.detail["code"] == "MOVEMENT_POSTED_TO_GL"
+
+        # own audit A01: a WMS quarantine holds the whole row as reserved (is_blocked, reserved = on hand). Scrapping it used to be
+        # refused (nothing "movable"); now it is booked, the hold shrinks with the stock and the row stays unavailable.
+        from app.models.inventory import Stock
+        async with AsyncSessionLocal() as db:
+            await db.execute(update(Stock).where(Stock.material_id == mat[0], Stock.lot_id == lot).values(
+                is_blocked=True, quantity_reserved=Stock.quantity_on_hand, quantity_available=0))
+            await db.commit()
+        wq = await _post(c, env, env["cmd"]("stock.movement", _mv(env, mat, 10, reason_code="SCRAP", lot_no=lot_no)))
+        assert wq.get("approval_request_id"), wq
+        assert (await approve_all(wq["approval_request_id"]))["status"] == "APPROVED"
+        async with AsyncSessionLocal() as db:
+            row = (await db.execute(select(Stock).where(Stock.material_id == mat[0], Stock.lot_id == lot))).scalar_one()
+            assert (Decimal(row.quantity_on_hand), Decimal(row.quantity_reserved), Decimal(row.quantity_available)) == (60, 60, 0)

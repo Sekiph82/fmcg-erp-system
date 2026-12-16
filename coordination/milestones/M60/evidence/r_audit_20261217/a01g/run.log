@@ -1,0 +1,16 @@
+code: 736e657122271884497ed0b1cbc61ff80059fed7 tree_dirty=True
+[1/12] PASS             test_m48_s01_t018_t019_transfer_replay_count_ambiguity.py: 5 passed, 87 warnings in 15.94s
+[2/12] PASS             test_m52_s01_t006_authz_db.py: 9 passed, 86 warnings in 16.67s
+[3/12] PASS             test_m57_change_feed.py: 4 passed, 76 warnings in 14.75s
+[4/12] PASS             test_m57_stock_movement_reversal.py: 2 passed, 80 warnings in 15.00s
+[5/12] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.25s
+[6/12] PASS             test_m60_g2_adjustments_db.py: 4 passed, 122 warnings in 16.69s
+[7/12] PASS             test_m60_g2_commands_db.py: 7 passed, 76 warnings in 18.67s
+[8/12] PASS             test_m60_g2_feed_db.py: 7 passed, 76 warnings in 16.82s
+[9/12] PASS             test_m60_g2_proposals_db.py: 4 passed, 76 warnings in 15.19s
+[10/12] PASS             test_m60_g7_chain_feed_db.py: 4 passed, 99 warnings in 20.45s
+[11/12] PASS             test_m60_g7b_release_spec_db.py: 2 passed, 85 warnings in 20.44s
+[12/12] PASS             test_m60_integration_platform_db.py: 15 passed, 6 warnings in 8.44s
+TOTAL files=12 PASS=12
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\a01g\db_results_20261217_024939.md
+exit 0

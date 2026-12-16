@@ -287,6 +287,8 @@ class MarketplaceConnectorRead(BaseModel):
     installed_version: Optional[str] = None
     tenant_key: Optional[str] = None
     credentials_state: Optional[str] = None   # SET | NOT_SET | NOT_REQUIRED: entered in the central encrypted store?
+    implementation: Optional[str] = None      # INT-R028: external | internal | catalog_only (from the capability registry)
+    live_verified: bool = False               # INT-R028: accepted against a live provider account
 
 
 class PluginInstallRequest(BaseModel):

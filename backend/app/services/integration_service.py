@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import select, func, and_, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.secret_masking import mask_json_text, mask_secrets, mask_text
+from app.core.secret_masking import mask_json_text, mask_pii, mask_pii_text, mask_secrets, mask_text
 from app.models.integrations import (
     IntegrationConfig, IntegrationLog, IntegrationProvider,
     IntegrationLogStatus, IntegrationStatus,
@@ -42,11 +42,12 @@ async def log_call(
     log = IntegrationLog(
         provider=provider,
         integration_type=integration_type,
-        endpoint=endpoint,
-        request_payload=json.dumps(mask_secrets(request_payload)) if request_payload is not None else None,
-        response_payload=json.dumps(mask_secrets(response_payload)) if response_payload else None,
+        endpoint=mask_text(endpoint),
+        # M60 INT-R023: personal data (phones, e-mails, names, M-Pesa callback items) is masked as well as credentials
+        request_payload=json.dumps(mask_pii(mask_secrets(request_payload))) if request_payload is not None else None,
+        response_payload=json.dumps(mask_pii(mask_secrets(response_payload))) if response_payload else None,
         status=status,
-        error_message=mask_text(error_message),
+        error_message=mask_pii_text(mask_text(error_message)),
         duration_ms=duration_ms,
         reference=reference,
         idempotency_key=idempotency_key,

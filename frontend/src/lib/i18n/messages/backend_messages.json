@@ -4016,7 +4016,13 @@
   "SMS provider connection failed: {__name__}": "SMS provider connection failed: {__name__}",
   "The connection to the carrier broke; the call outcome is unknown.": "The connection to the carrier broke; the call outcome is unknown.",
   "{msg} (outcome unknown; not re-sent)": "{msg} (outcome unknown; not re-sent)",
-  "basis must be one of {BASES}": "basis must be one of {BASES}"
+  "basis must be one of {BASES}": "basis must be one of {BASES}",
+  "Daraja STK Push failed (HTTP {status_code}); the details are in the server log.": "Daraja STK Push failed (HTTP {status_code}); the details are in the server log.",
+  "OPC-UA connection lost ({__name__}); subscribing again on the next poll": "OPC-UA connection lost ({__name__}); subscribing again on the next poll",
+  "Reading unit {unit_of_measure} does not match the meter's unit {unit}": "Reading unit {unit_of_measure} does not match the meter's unit {unit}",
+  "The partial upload of this artifact is being cleaned up; start the upload again in a moment.": "The partial upload of this artifact is being cleaned up; start the upload again in a moment.",
+  "This reading has no consumption to post (first reading of the meter, or the counter went backwards).": "This reading has no consumption to post (first reading of the meter, or the counter went backwards).",
+  "modbus answer does not match the request (transaction {r_tid} != {tid}, unit {unit}, length {length})": "modbus answer does not match the request (transaction {r_tid} != {tid}, unit {unit}, length {length})"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -8035,7 +8041,13 @@
   "SMS provider connection failed: {__name__}": "Muunganisho na mtoa huduma wa SMS umeshindwa: {__name__}",
   "The connection to the carrier broke; the call outcome is unknown.": "Muunganisho na mtoa huduma wa mawasiliano ulikatika; matokeo ya simu hayajulikani.",
   "{msg} (outcome unknown; not re-sent)": "{msg} (matokeo hayajulikani; haikutumwa tena)",
-  "basis must be one of {BASES}": "msingi lazima uwe mmoja wa {BASES}"
+  "basis must be one of {BASES}": "msingi lazima uwe mmoja wa {BASES}",
+  "Daraja STK Push failed (HTTP {status_code}); the details are in the server log.": "Daraja STK Push imeshindwa (HTTP {status_code}); maelezo yako kwenye kumbukumbu ya seva.",
+  "OPC-UA connection lost ({__name__}); subscribing again on the next poll": "Muunganisho wa OPC-UA umepotea ({__name__}); unajiandikisha tena kwenye usomaji ujao",
+  "Reading unit {unit_of_measure} does not match the meter's unit {unit}": "Kipimo cha usomaji {unit_of_measure} hakilingani na kipimo cha mita {unit}",
+  "The partial upload of this artifact is being cleaned up; start the upload again in a moment.": "Upakiaji wa sehemu wa faili hii unasafishwa; anza kupakia tena baada ya muda mfupi.",
+  "This reading has no consumption to post (first reading of the meter, or the counter went backwards).": "Usomaji huu hauna matumizi ya kuchapisha (usomaji wa kwanza wa mita, au kihesabu kilirudi nyuma).",
+  "modbus answer does not match the request (transaction {r_tid} != {tid}, unit {unit}, length {length})": "jibu la modbus halilingani na ombi (muamala {r_tid} != {tid}, kitengo {unit}, urefu {length})"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -12054,6 +12066,12 @@
   "SMS provider connection failed: {__name__}": "SMS sağlayıcısıyla bağlantı kurulamadı: {__name__}",
   "The connection to the carrier broke; the call outcome is unknown.": "Operatörle bağlantı koptu; arama sonucu bilinmiyor.",
   "{msg} (outcome unknown; not re-sent)": "{msg} (sonuç bilinmiyor; yeniden gönderilmedi)",
-  "basis must be one of {BASES}": "esas şunlardan biri olmalıdır: {BASES}"
+  "basis must be one of {BASES}": "esas şunlardan biri olmalıdır: {BASES}",
+  "Daraja STK Push failed (HTTP {status_code}); the details are in the server log.": "Daraja STK Push başarısız (HTTP {status_code}); ayrıntılar sunucu günlüğünde.",
+  "OPC-UA connection lost ({__name__}); subscribing again on the next poll": "OPC-UA bağlantısı koptu ({__name__}); bir sonraki okumada yeniden abone olunuyor",
+  "Reading unit {unit_of_measure} does not match the meter's unit {unit}": "Okuma birimi {unit_of_measure} sayacın birimi {unit} ile uyuşmuyor",
+  "The partial upload of this artifact is being cleaned up; start the upload again in a moment.": "Bu dosyanın yarım yüklemesi temizleniyor; birazdan yüklemeyi yeniden başlatın.",
+  "This reading has no consumption to post (first reading of the meter, or the counter went backwards).": "Bu okumada kaydedilecek tüketim yok (sayacın ilk okuması ya da sayaç geriye gitti).",
+  "modbus answer does not match the request (transaction {r_tid} != {tid}, unit {unit}, length {length})": "modbus yanıtı istekle eşleşmiyor (işlem {r_tid} != {tid}, birim {unit}, uzunluk {length})"
  }
 }

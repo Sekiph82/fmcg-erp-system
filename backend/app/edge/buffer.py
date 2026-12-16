@@ -9,8 +9,15 @@ from typing import Any, Dict, List, Optional
 
 
 class EdgeBuffer:
-    def __init__(self, path: str = ":memory:"):
+    """INT-R025: WAL journal (a crash mid-write never corrupts the queue; readers do not block the writer) and a size cap: during a
+    very long ERP outage the oldest messages are dropped first, counted under kv 'dropped' so the loss is visible, never silent."""
+
+    def __init__(self, path: str = ":memory:", max_messages: int = 500_000):
+        self.max_messages = max_messages
         self.db = sqlite3.connect(path)
+        if path != ":memory:":
+            self.db.execute("PRAGMA journal_mode=WAL")
+            self.db.execute("PRAGMA synchronous=NORMAL")
         self.db.executescript(
             "CREATE TABLE IF NOT EXISTS queue(message_id TEXT PRIMARY KEY, body TEXT NOT NULL, created REAL NOT NULL,"
             " attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT);"
@@ -21,8 +28,21 @@ class EdgeBuffer:
         """Queue a message ({message_id, device_code, readings, events}); False when that id is already queued."""
         cur = self.db.execute("INSERT OR IGNORE INTO queue(message_id, body, created) VALUES (?,?,?)",
                               (message["message_id"], json.dumps(message), time.time()))
+        added = cur.rowcount == 1
+        if added:
+            over = self.db.execute("SELECT count(*) FROM queue").fetchone()[0] - self.max_messages
+            if over > 0:
+                self.db.execute("DELETE FROM queue WHERE message_id IN (SELECT message_id FROM queue ORDER BY created, message_id LIMIT ?)",
+                                (over,))
+                self.db.execute("INSERT INTO kv(k,v) VALUES('dropped', ?) ON CONFLICT(k) DO UPDATE SET v = CAST(v AS INTEGER) + ?",
+                                (str(over), over))
         self.db.commit()
-        return cur.rowcount == 1
+        return added
+
+    def dropped(self) -> int:
+        """Messages dropped by the size cap since the buffer was created."""
+        row = self.db.execute("SELECT v FROM kv WHERE k='dropped'").fetchone()
+        return int(row[0]) if row else 0
 
     def peek(self, limit: int) -> List[Dict[str, Any]]:
         rows = self.db.execute("SELECT body FROM queue ORDER BY created, message_id LIMIT ?", (limit,)).fetchall()

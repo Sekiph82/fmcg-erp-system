@@ -457,8 +457,8 @@ async def run_connection_test(db: AsyncSession, key: str) -> dict:
         from app.services.integration_service import log_call
         await log_call(db, provider=LOG_PROVIDER.get(key, IntegrationProvider.GENERIC), integration_type="TEST",
                        endpoint=f"console-test/{key}", response_payload={"state": out["state"]}, reference=TEST_REF + key,
-                       status=IntegrationLogStatus.SUCCESS if out["state"] == cts.OK else IntegrationLogStatus.FAILED,
-                       error_message=None if out["state"] == cts.OK else scrub(out["detail"]),
+                       status=IntegrationLogStatus.SUCCESS if cts.works(out["state"]) else IntegrationLogStatus.FAILED,
+                       error_message=None if cts.works(out["state"]) else scrub(out["detail"]),
                        duration_ms=out.get("latency_ms"))
         await db.commit()
     return {**out, "detail": scrub(out["detail"])}

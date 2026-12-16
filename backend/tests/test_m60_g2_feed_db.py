@@ -296,3 +296,69 @@ async def test_r009_feed_pages_use_the_pruned_watermark_not_a_count_and_still_ex
         assert not [s for s in seen if "count(*)" in s.lower() and "sync_change_events" in s], seen
         r = await c.get(FEED, params={"cursor": before}, headers=env["hdr"])
         assert top > 0 and r.status_code == 410 and r.json()["code"] == "cursor_expired"
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r022_a_restore_closes_open_snapshots_and_expired_snapshots_are_deleted():
+    """INT-R022: a snapshot taken before a restore (epoch bump) still served pages of the lost history until it expired, and expired
+    snapshot rows were never deleted. Now the bump closes the company's open snapshots (410: take a new one) and the background
+    maintenance deletes snapshots that expired more than a day ago."""
+    from sqlalchemy import text
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.services.ecosystem_feed import bump_epoch, maintain
+    env = await seed()
+    co = await _company()
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+        sid = (await c.post(SNAP, headers=env["hdr"])).json()["snapshot_id"]
+        assert (await c.get(f"{SNAP}/{sid}/supplier_price", headers=env["hdr"])).status_code == 200
+        async with AsyncSessionLocal() as db:
+            await bump_epoch(db, "r022")
+            await db.commit()
+        r = await c.get(f"{SNAP}/{sid}/supplier_price", headers=env["hdr"])
+        assert r.status_code == 410 and r.json()["code"] == "cursor_expired"
+        fresh = (await c.post(SNAP, headers=env["hdr"])).json()["snapshot_id"]                  # one of the new epoch works
+        assert (await c.get(f"{SNAP}/{fresh}/supplier_price", headers=env["hdr"])).status_code == 200
+    async with AsyncSessionLocal() as db:
+        await db.execute(text("UPDATE sync_snapshots SET expires_at = now() - interval '2 days' WHERE id = :i"), {"i": sid})
+        await db.commit()
+    async with AsyncSessionLocal() as db:
+        await maintain(db, co)
+        await db.commit()
+        left = {str(r[0]) for r in (await db.execute(text("SELECT id FROM sync_snapshots WHERE id IN (:a, :b)"),
+                                                     {"a": sid, "b": fresh})).all()}
+    assert left == {fresh}                                         # the long-expired one is gone, the open one stays
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r022_prune_waits_for_a_snapshot_being_created_and_then_keeps_what_it_pins():
+    """INT-R022: a snapshot row is invisible to other transactions until it commits. A prune running beside an uncommitted snapshot
+    deleted an event that snapshot pins (its page then lost the record). Creation and pruning now take turns per company."""
+    import asyncio
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.services.ecosystem_feed import create_snapshot, prune, sequence_pending
+    env = await seed()
+    co = await _company()
+    pid = await _price()
+    await _set_price(pid, 191)
+    async with AsyncSessionLocal() as db:                                       # number what is pending, so the snapshot holds no
+        await sequence_pending(db, co)                                          # sequencing lock of its own
+        await db.commit()
+    async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+        snap = await create_snapshot(a, co)                                     # not committed yet
+        await _set_price(pid, 192)                                              # the snapshot's version is now superseded
+        await sequence_pending(b, co)
+        await b.commit()
+        pruning = asyncio.ensure_future(prune(b, co, retention_days=-1))
+        await asyncio.sleep(1.0)
+        assert not pruning.done()                                               # waits for the snapshot's transaction
+        await a.commit()
+        await asyncio.wait_for(pruning, 30)
+        await b.commit()
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+        page = (await c.get(f"{SNAP}/{snap['snapshot_id']}/supplier_price", headers=env["hdr"])).json()
+    got = {e["record_id"]: e for e in page["events"]}.get(str(pid))
+    assert got is not None and got["data"]["unit_price"] == 191.0, got

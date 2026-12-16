@@ -253,6 +253,12 @@ export default function IntegrationMarketplacePage() {
                           </div>
                           <div className="flex flex-col items-end gap-1">
                             <span className={`text-xs rounded-full px-2 py-0.5 ${STATUS_COLOR[connector.status]}`}>{connector.status.replace("_", " ")}</span>
+                            {connector.implementation === "internal" && (
+                              <span className="text-xs rounded-full px-2 py-0.5 bg-blue-50 text-blue-700">{tx("Inside the ERP (no outside provider)")}</span>
+                            )}
+                            {connector.implementation === "external" && connector.status !== "coming_soon" && !connector.live_verified && (
+                              <span className="text-xs rounded-full px-2 py-0.5 bg-gray-100 text-gray-600">{tx("Not yet accepted on a live account")}</span>
+                            )}
                             {connector.credentials_state === "NOT_SET" && (
                               <span className="text-xs rounded-full px-2 py-0.5 bg-amber-100 text-amber-800">{tx("Credentials missing")}</span>
                             )}
@@ -280,7 +286,7 @@ export default function IntegrationMarketplacePage() {
                         {connector.config_guide && <p className="text-xs text-gray-500 leading-relaxed">{connector.config_guide}</p>}
 
                         {result && (
-                          <div className={`text-xs rounded p-2 ${result.result === "OK" ? "bg-green-50 text-green-700" : result.result === "NOT_AVAILABLE" ? "bg-gray-50 text-gray-500" : "bg-amber-50 text-amber-700"}`}>
+                          <div className={`text-xs rounded p-2 ${result.result === "OK" ? "bg-green-50 text-green-700" : result.result === "INTERNAL_OK" || result.result === "SIMULATED" ? "bg-blue-50 text-blue-700" : result.result === "NOT_AVAILABLE" ? "bg-gray-50 text-gray-500" : "bg-amber-50 text-amber-700"}`}>
                             <span className="font-medium">{result.result}:</span> {result.message}
                           </div>
                         )}

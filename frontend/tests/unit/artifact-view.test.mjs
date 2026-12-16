@@ -57,3 +57,16 @@ test("compressed, external and malformed GLBs are refused", () => {
   assert.deepEqual(glbCheck(new ArrayBuffer(8)), { ok: false, reason: "not_glb" });
   assert.deepEqual(glbCheck(new TextEncoder().encode("<html><script>alert(1)</script></html> padding padding").buffer), { ok: false, reason: "not_glb" });
 });
+
+test("INT-R024: files too large to open in the page are download-only (the browser would hold them whole in memory)", async () => {
+  const { tooLargeToView, VIEW_MAX_BYTES } = await import("../../src/lib/artifact_view.ts");
+  const MB = 1024 * 1024;
+  assert.equal(tooLargeToView("model", VIEW_MAX_BYTES.model), false);
+  assert.equal(tooLargeToView("model", VIEW_MAX_BYTES.model + 1), true);
+  assert.equal(tooLargeToView("pdf", 49 * MB), false);
+  assert.equal(tooLargeToView("pdf", 51 * MB), true);
+  assert.equal(tooLargeToView("image", 30 * MB), true);
+  assert.equal(tooLargeToView("model", undefined), true);          // size unknown: not opened blindly
+  assert.equal(tooLargeToView("download", 1), false);
+  assert.ok(VIEW_MAX_BYTES.model <= 50 * MB && VIEW_MAX_BYTES.image <= 25 * MB);
+});

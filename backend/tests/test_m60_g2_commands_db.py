@@ -240,3 +240,26 @@ async def test_r007_command_version_check_waits_for_an_uncommitted_writer_of_the
             await ui.commit()
         r = await sent
         assert r.status_code == 409 and r.json()["code"] == "version_conflict" and r.json()["current_version"] == 2, r.text
+
+
+@DB
+@pytest.mark.asyncio
+async def test_100_concurrent_http_requests_of_one_command_apply_it_once_and_100_distinct_commands_lose_nothing():
+    """Audit 64fade6f section 7.5: at least 100 concurrent HTTP requests carrying the same command. Exactly one applies it (one
+    `Idempotent-Replay: false`), the other 99 get the stored result, the stock moves once. Then 100 different commands on the same
+    stock row at once: every one applies and none of the increments is lost."""
+    from app.main import app
+    env = await seed()
+    doc = env["cmd"]("stock.movement", env["move"]("in", 50))
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=300) as c:
+        rs = await asyncio.gather(*[c.post(URL, json=doc, headers=env["hdr"]) for _ in range(100)])
+        assert {r.status_code for r in rs} == {200}, [r.text for r in rs if r.status_code != 200][:2]
+        assert [r.headers["Idempotent-Replay"] for r in rs].count("false") == 1
+        assert len({r.json()["record_id"] for r in rs}) == 1 and all(r.json()["status"] == "applied" for r in rs)
+        assert await stock_qty(env["ids"]) == Decimal("50")
+        docs = [env["cmd"]("stock.movement", env["move"]("in", 1)) for _ in range(100)]
+        assert len({d["command_id"] for d in docs}) == 100
+        rs = await asyncio.gather(*[c.post(URL, json=d, headers=env["hdr"]) for d in docs])
+        assert {r.status_code for r in rs} == {200} and all(r.json()["status"] == "applied" for r in rs), \
+            [r.text for r in rs if r.status_code != 200 or r.json()["status"] != "applied"][:2]
+        assert await stock_qty(env["ids"]) == Decimal("150")

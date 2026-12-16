@@ -159,7 +159,7 @@ async def request(db: AsyncSession, *, reason_code: str, item_kind: str, item, w
         if delta == 0:
             return None
     else:
-        avail = Decimal(row.quantity_available) if row else ZERO
+        avail = _movable(row, kind)
         if avail < quantity:
             raise HTTPException(422, f"Not enough stock in that warehouse/bin/lot: {avail} available, {quantity} requested.")
         delta, counted = -quantity, None
@@ -187,6 +187,78 @@ async def request(db: AsyncSession, *, reason_code: str, item_kind: str, item, w
     return adj
 
 
+def _movable(row, kind: str) -> Decimal:
+    """What an adjustment may take from a stock row. Scrap and QC sample draws are exactly what happens to quarantined or blocked
+    stock (INT-R021): on an unblocked row they may take everything not reserved; on a blocked row everything on hand, because
+    nothing on it can ship and a WMS quarantine holds the whole row as reserved. A transfer keeps the available rule (a blocked row
+    is not moved out of its block). The stored available quantity is never set here: the Stock listener and the database trigger
+    keep a blocked row at 0."""
+    if row is None:
+        return ZERO
+    if kind in ("SCRAP", "SAMPLE_DRAW"):
+        if row.is_blocked:
+            return max(Decimal(row.quantity_on_hand), ZERO)
+        return max(Decimal(row.quantity_on_hand) - Decimal(row.quantity_reserved), ZERO)
+    return Decimal(row.quantity_available)
+
+
+async def _value(db: AsyncSession, adj, mv, signed_qty: Decimal, item) -> None:
+    """INT-R021: the stock value moves with the quantity, as for every other stock movement. A decrease consumes the FIFO cost layers
+    (this warehouse first, then the item's other layers, the rest at standard cost); a count surplus becomes a standard-cost layer.
+    The movement carries the cost and the inventory/STOCK_ADJUSTMENT journal is posted (the cycle-count rule: expense / inventory).
+    A missing rule is reported like every unposted event; a closed period refuses the booking (422)."""
+    from app.models.inventory import StockType
+    from app.services import inventory_service as inv
+    st = StockType.PRODUCT if adj.stock_type == "PRODUCT" else StockType.MATERIAL
+    qty = abs(Decimal(signed_qty))
+    std = Decimal(getattr(item, "standard_cost", None) or 0)
+    if signed_qty < 0:
+        got, value = await inv.consume_fifo_value(db, stock_type=st, product_id=adj.product_id, material_id=adj.material_id,
+                                                  warehouse_id=adj.warehouse_id, qty_to_consume=qty)
+        if got < qty:
+            more, more_value = await inv.consume_fifo_value(db, stock_type=st, product_id=adj.product_id, material_id=adj.material_id,
+                                                            warehouse_id=None, qty_to_consume=qty - got)
+            got, value = got + more, value + more_value
+        value += (qty - got) * std
+    else:
+        value = qty * std
+        await inv.create_cost_layer(db, stock_type=st, product_id=adj.product_id, material_id=adj.material_id, lot_id=adj.lot_id,
+                                    warehouse_id=adj.warehouse_id, movement_id=mv.id, receipt_date=date.today(), qty=qty, unit_cost=std)
+    value = value.quantize(Decimal("0.01"))
+    mv.unit_cost, mv.total_cost = (value / qty).quantize(Decimal("0.0001")) if qty else ZERO, value
+    from app.models.finance import OperationalPostingStatus
+    mv.accounting_status = OperationalPostingStatus.NOT_REQUIRED if value == 0 else OperationalPostingStatus.PENDING
+    await db.flush()
+    if value == 0:
+        return
+    from app.models.finance import AccountingPostingRule, AccountType
+    from app.services.sales_service import _post_sales_journal, _require_sales_account_types
+    rule = (await db.execute(select(AccountingPostingRule).where(
+        AccountingPostingRule.source_module == "inventory", AccountingPostingRule.source_event == "STOCK_ADJUSTMENT",
+        AccountingPostingRule.is_active.is_(True)).order_by(AccountingPostingRule.priority).limit(1))).scalar_one_or_none()
+    if rule is None:
+        from app.services.posting_rules_catalog import missing_rule
+        await missing_rule(db, "inventory", "STOCK_ADJUSTMENT", f"stock adjustment {adj.number}")
+        return
+    if not rule.debit_account_id or not rule.credit_account_id:
+        raise HTTPException(422, "The stock adjustment rule needs the adjustment expense and inventory accounts.")
+    await _require_sales_account_types(db, [(rule.debit_account_id, AccountType.EXPENSE, "stock adjustment expense"),
+                                            (rule.credit_account_id, AccountType.ASSET, "inventory")])
+    loss, stock = rule.debit_account_id, rule.credit_account_id
+    out = signed_qty < 0
+    what = {"SCRAP": "Scrap", "SAMPLE_DRAW": "Sample draw", "COUNT": "Count difference"}.get(adj.kind, adj.kind)
+    je = await _post_sales_journal(
+        db, source_event="STOCK_ADJUSTMENT", source_id=adj.id, source_ref=adj.number, entry_date=date.today(),
+        description=f"{what} {adj.number}", amount=value, currency="KES",
+        debit_lines=[(loss if out else stock, value, f"{what} {adj.number}")],
+        credit_lines=[(stock if out else loss, value, f"{what} {adj.number}")],
+        user_id=adj.l2_by or adj.l1_by, source_module="inventory", entry_prefix="AUTO-ADJ")
+    # the movement is tied to its journal: a plain stock reversal would put the quantity back but leave the journal and the consumed
+    # cost layers, so it is refused and the adjustment is undone by an opposite adjustment
+    mv.journal_entry_id, mv.accounting_status = je.id, OperationalPostingStatus.POSTED
+    await db.flush()
+
+
 async def _book(db: AsyncSession, adj, user_id):
     """Post the adjustment to the ledger. Raises HTTPException when the stock cannot bear it now."""
     from app.models.inventory import MovementType, Stock, StockMovement, StockType
@@ -211,12 +283,14 @@ async def _book(db: AsyncSession, adj, user_id):
         if new < 0:
             raise HTTPException(422, "The count difference would take the stock below zero (stock changed since the count).")
         mv = await inv.adjust_stock_record(db, r.id, new, note, adj.number, user_id)
+        await _value(db, adj, mv, Decimal(adj.delta), await _item(db, adj))
         return mv.id
     src = await row_at(adj.location_id)
     qty = Decimal(adj.quantity)
-    if src is None or Decimal(src.quantity_available) < qty:
+    if src is None or _movable(src, adj.kind) < qty:
         raise HTTPException(422, "Not enough stock any more for this adjustment (stock changed since it was entered).")
     src.quantity_on_hand = Decimal(src.quantity_on_hand) - qty
+    src.quantity_reserved = min(Decimal(src.quantity_reserved), src.quantity_on_hand)   # scrapped held stock takes its hold with it
     src.quantity_available = src.quantity_on_hand - Decimal(src.quantity_reserved)
     mv = StockMovement(reference_number=adj.number, stock_type=st, movement_date=date.today(), product_id=adj.product_id,
                        material_id=adj.material_id, lot_id=adj.lot_id, quantity=qty, notes=note, created_by_id=user_id)
@@ -232,7 +306,14 @@ async def _book(db: AsyncSession, adj, user_id):
         mv.source_warehouse_id, mv.source_location_id = adj.warehouse_id, adj.location_id
     db.add(mv)
     await db.flush()
+    if adj.kind != "TRANSFER":                 # a bin-to-bin transfer keeps its value; scrap and samples leave the books
+        await _value(db, adj, mv, -qty, await _item(db, adj))
     return mv.id
+
+
+async def _item(db: AsyncSession, adj):
+    from app.models.master import Material, Product
+    return await db.get(Product, adj.product_id) if adj.product_id else await db.get(Material, adj.material_id)
 
 
 async def _finish_command(db: AsyncSession, adj) -> None:

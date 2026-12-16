@@ -4970,7 +4970,7 @@ Audit text: `docs/audits/POVU_M60_POST_REMEDIATION_AUDIT_20261217_TR.md`. Each f
   - Connectors that can run live but meter no cost are listed as "Not metered", so a total is never read as complete.
   - Usage counts `runs` (console runs) apart from `calls`. M-Pesa usage is metered under its registry name MPESA_DARAJA (the migration merges the old MPESA rows).
   - Tests: one new DB test plus updated assertions in `test_m60_integration_platform_db.py` and `test_m60_g1b_db.py`. Red on the old code (`r018red`: 4 failed). Migration data check (`mk_m71.log`): duplicates folded, MPESA merged, downgrade and re-upgrade work. Fresh install vs lineage parity: 0 differences (`r018_parity.txt`). Frontend tsc 0 (`r018_tsc.log`), eslint 0, unit tests 37/37.
-- [ ] M60.S04.T007 — INT-R019..R024 payments, eTIMS, adjustments, snapshots, PII, viewer
+- [x] M60.S04.T007 — INT-R019..R024 payments, eTIMS, adjustments, snapshots, PII, viewer
   - [x] R019 Stripe refunds and per-company payment jobs.
     - A `charge.refunded` event carries the payment intent, not our id. The public resolver now also finds the company by `card_payments.confirmation_code` (new resolver key; migration 20270127_0330 with an index). An event that resolves to no company answers 503 retry, never 200 "ignored".
     - A refund event forces a fresh status query (it used to be answered from the cached COMPLETED state within a minute).
@@ -4987,8 +4987,63 @@ Audit text: `docs/audits/POVU_M60_POST_REMEDIATION_AUDIT_20261217_TR.md`. Each f
     - Left for commissioning (owner KRA details): credit-note path, real ETIMS_DUPLICATE_CODES, integrator auth/status/cancel.
   - Green for R018..R020: 18 DB files on fresh m72 databases, all PASS (`r018_020g`), covering the integration platform, image costs, the populated downgrade, tenancy, textback, contact center, every G5 channel file, Stripe, card payments, payment links, Flutterwave, POS and dealer M-Pesa.
   - No-DB suite after R020: 2792 passed, 1 failed (`nodb_after_r020_catalogue_gap.log`). The failure was the catalogue guard: the new internal text "basis must be one of {BASES}" had no en/sw/tr entry. Added; the guard passes 4/4 (`nodb_after_r020_catalogue_rerun.txt`).
-- [ ] M60.S04.T008 — INT-R025..R028 edge collector, readings, internal state, registry semantics
+  - [x] R021 stock adjustments go through the inventory value rules.
+    - A decrease (scrap, sample draw, count shortage) consumes the FIFO cost layers (this warehouse first, then the item's other layers, the rest at standard cost); a count surplus adds a standard-cost layer. The movement carries unit and total cost.
+    - The inventory/STOCK_ADJUSTMENT journal is posted (expense / inventory, account types checked; a closed period refuses with 422; a missing rule is reported like every unposted event).
+    - Scrap and QC sample draws may take quarantined stock; a transfer keeps the available rule.
+    - Own audit (T009) A01/A02, fixed here before the commit: a WMS quarantine holds the whole row as reserved, so scrap of it was still refused; now a blocked row can be scrapped and the hold shrinks with the stock (available stays 0). The movement is linked to its journal (POSTED), so a plain stock reversal is refused (409 MOVEMENT_POSTED_TO_GL) instead of leaving the journal and the consumed layers behind.
+  - [x] R022 snapshots: a restore (epoch bump) closes the company's open snapshots, expired snapshots are deleted a day after expiry, and snapshot creation and pruning take turns per company (advisory lock), so a prune never deletes an event that an uncommitted snapshot pins.
+  - [x] R023 personal data. Phone numbers and e-mail addresses in stored integration payloads, endpoints and errors are masked (last 3 digits kept), as are M-Pesa {"Name","Value"} items. App loggers scrub arguments through a log record factory. The Daraja 502 no longer returns the provider body. Finished data-sync run inputs are dropped after SYNC_INPUT_RETENTION_DAYS (90) by a daily hub step. Tracebacks and the worker process are not covered yet (own audit A09, T009).
+  - [x] R024 technical file upload and viewer.
+    - The abandoned-part cleanup and an upload in progress take the same advisory lock, so the cleanup never removes parts of a live upload. A finish whose part has disappeared answers 409 with offset 0.
+    - The viewer refuses files above its in-page limits (image 25 MB, PDF and model 50 MB; unknown size counts as too large) and offers the download.
+    - PDF sandbox: not possible. Chromium shows a blank frame for its PDF viewer inside any sandboxed iframe, with or without allow-scripts (`r024_pdf_sandbox_probe.jpg`/`.html`). The PDF stays in an iframe without sandbox, from the signed download URL; the comment in ArtifactViewer says why. STEP/STL/DXF stay download-only.
+  - Red on the old code: `r021red` (artifact 1, edge 2, adjustments 1, feed 1, platform 1 failed); unit `r023_r025_unit_red.txt`, frontend `r024_front_red.txt`; own-audit tests `a01red` (adjustments and the snapshot race failed, the 100-request test passed already).
+- [x] M60.S04.T008 — INT-R025..R028 edge collector, readings, internal state, registry semantics
+  - [x] R025 edge collector, without hardware (fault injection).
+    - Modbus TCP answers must match the request (transaction id, protocol, unit, length).
+    - A serial read drops an unterminated last frame.
+    - OPC-UA subscribe mode checks the server clock each poll and re-subscribes after a lost connection.
+    - The SQLite buffer runs in WAL with a size cap (oldest messages dropped and counted).
+    - A buffer write failure marks the device in error instead of crashing the loop.
+    - `--test-connections` works again.
+    - Each device is in exactly one collector's config (unbound devices go to EDGE_DEFAULT_COLLECTOR_ID).
+    - Not done without hardware: 24/72 h outages, power loss and full disk on a real edge PC (commissioning list).
+  - [x] R026 utility readings.
+    - A reading in another unit of the same quantity (Wh/kWh/MWh, L/m³) is converted; another quantity is refused.
+    - A cumulative counter going backwards is an anomaly (SUSPECT, no consumption) and cannot be posted as consumption.
+    - Edge meter messages forward only readings convertible to the meter's unit.
+    - `create_from_reading` has no caller; it was made safe and posting stays manual.
+    - Own audit A04 (two kWh registers in one message) and A05 (a backdated reading) are open in T009.
+  - [x] R027 honest connection-test states.
+    - An internal check answers INTERNAL_OK and the eTIMS simulation answers SIMULATED; neither is shown as "Provider answered".
+    - The log status uses `works()`.
+    - The console and marketplace label the three states apart.
+  - [x] R028 registry semantics.
+    - Every capability has `implementation` (external / internal / catalog_only) and `live_verified` (false for all: no connector is accepted on a live account yet). The marketplace rows return both and the cards show "Inside the ERP" or "Not yet accepted on a live account".
+    - KEBS is "KEBS permit register (internal)" with auth NONE.
+    - The wrong "never executable" comment on the later catalogue entries is corrected.
+    - Matrix of test kind per connector: `docs/audits/POVU_INTEGRATOR_PROBE_MATRIX.csv`.
+  - [x] Section 7.5 of the audit: 100 concurrent HTTP requests of one command apply it once (one `Idempotent-Replay: false`, stock +50 once); then 100 different commands at once on the same stock row all apply with no lost increment (`test_m60_g2_commands_db.py`).
+  - Red: `r021red`, `r025red` (edge binding + meter forwarding), unit `r025_unit_red.txt` (6 failed), `r027_unit_red.txt`, `r028_unit_red.txt` (3 failed).
+  - Green:
+    - `r021g`: 46 DB files on fresh m72 databases, all PASS. They cover every touched module: adjustments, feed, commands, proposals, artifacts, edge ingest, data sync incl. scale, sync targets, integration platform, console, M-Pesa, POS, cycle counts, change feed and crosswalks.
+    - After the own-audit fixes: `a01g` 12/12 and `r028g` 3/3 (marketplace).
+    - Unit: `r021_027_unit_green.txt` 78 passed; R028 and registry 20 passed.
+    - Frontend: tsc 0, eslint 0, unit 38/38 (`r028_*`).
+    - No-DB suite: 2806 passed, 0 failed (`nodb_after_r028.log`).
 - [ ] M60.S04.T009 — Own independent audit of the integrator areas, fixes
+  - Read-only Opus review of every integrator area, including the uncommitted R021..R027 work; 10 findings.
+  - A01, A02: fixed in T007/R021 (see above).
+  - Open:
+    - A03: a second Stripe refund after a partial one is ignored.
+    - A04: several kWh registers in one meter message.
+    - A05: a backdated cumulative reading double-counts.
+    - A06: an M-Pesa retry loses the first push's late callback.
+    - A07: the crosswalk unique key is global across companies.
+    - A08: the feed read position can move backwards.
+    - A09: tracebacks and the worker process are not scrubbed.
+    - A10: the eTIMS retry queue has no row claim.
 - [ ] M60.S04.T010 — Deliverables (second deep audit, INT-001..165 closure matrix, R001..R030 CSV, final acceptance, remaining commissioning), INT-R029 full gate on the final SHA, INT-R030 TASKS cleanup
 
 ## M60.S02 — Owner / commissioning (built to activate on data entry, then waiting)

@@ -21,7 +21,15 @@ from app.core.secret_masking import mask_text
 
 OK, AUTH_FAILED, PERMISSION_MISSING, UNREACHABLE, NOT_CONFIGURED = (
     "OK", "AUTH_FAILED", "PERMISSION_MISSING", "UNREACHABLE", "NOT_CONFIGURED")
-STATES = (OK, AUTH_FAILED, PERMISSION_MISSING, UNREACHABLE, NOT_CONFIGURED)
+# M60 INT-R027: a test that contacted no provider is never shown as a provider OK. INTERNAL_OK: the connector works inside the ERP
+# (no outside account); SIMULATED: simulation mode, nothing real is reached.
+INTERNAL_OK, SIMULATED = "INTERNAL_OK", "SIMULATED"
+STATES = (OK, INTERNAL_OK, SIMULATED, AUTH_FAILED, PERMISSION_MISSING, UNREACHABLE, NOT_CONFIGURED)
+
+
+def works(state: str) -> bool:
+    """The test found nothing wrong (provider answered, or internal / simulated as configured)."""
+    return state in (OK, INTERNAL_OK, SIMULATED)
 
 Result = tuple[str, str]   # (state, short human detail; never a secret)
 
@@ -202,7 +210,7 @@ async def test_connection(db, provider: str) -> dict:
         state, detail = await PROBES[cap.provider](db)
         probe = "adapter"
     elif cap.credential_store == "none" or not cap.live_capable:
-        state, detail, probe = OK, "No external account is involved.", "internal"
+        state, detail, probe = INTERNAL_OK, "No external account is involved.", "internal"
     else:
         state, detail, probe = NOT_CONFIGURED, "This connector has no automatic connection test yet; check its own screen.", None
     return {"provider": cap.provider, "state": state, "detail": detail, "probe": probe,

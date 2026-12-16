@@ -235,3 +235,41 @@ async def test_chunked_limits_and_abandoned_parts_expire(monkeypatch):
         open(stray, "wb").write(b"x")
         os.utime(stray, (old, old))
         assert art.cleanup_abandoned() >= 3 and not os.path.exists(stray)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r024_cleanup_never_removes_the_parts_of_an_upload_in_progress():
+    """INT-R024: a new upload request sweeps abandoned parts (older than the part TTL). A chunk that is still streaming (a slow link
+    that crossed the TTL) had its committed-offset file and, on Linux, its part file deleted under it: the upload ended in a 500 or
+    restarted. The sweep now skips any artifact whose upload holds its claim, and still sweeps truly abandoned parts."""
+    from app.core.config import settings
+    from app.main import app
+    svc = await _service_headers()
+    data = _stl(400, tag=b"POVU slow chunk")
+    other = _stl(5, tag=b"POVU other request")
+    n = len(data)
+    parts = os.path.join(settings.ECOSYSTEM_ARTIFACT_PATH, ".parts")
+    seen = {}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=30) as c:
+        grant = await _grant(c, svc, data)
+        up, aid = _local(grant["upload_url"]), grant["artifact_id"]
+        assert (await c.put(up, content=data[:n // 2], headers=_rng(data, 0, n // 2))).status_code == 202
+        abandoned = _stl(9, tag=b"POVU abandoned")
+        stale = await _grant(c, svc, abandoned)                                              # a truly abandoned upload
+        sup = _local(stale["upload_url"])
+        assert (await c.put(sup, content=abandoned[:100], headers=_rng(abandoned, 0, 100))).status_code == 202
+
+        async def slow_last_chunk():
+            yield data[n // 2:n // 2 + 100]
+            old = time.time() - 3 * 86400                                                   # the chunk has been streaming "for days"
+            for f in os.listdir(parts):
+                os.utime(os.path.join(parts, f), (old, old))
+            r = await c.post(f"{BASE}/upload-requests", json=_req(other, name="o.stl"), headers=svc)   # runs the sweep
+            seen["sweep"] = r.status_code
+            seen["off_kept"] = os.path.exists(os.path.join(parts, f"{aid}.off"))
+            seen["stale_gone"] = not os.path.exists(os.path.join(parts, f"{stale['artifact_id']}.off"))
+            yield data[n // 2 + 100:]
+        r = await c.put(up, content=slow_last_chunk(), headers=_rng(data, n // 2, n))
+        assert seen == {"sweep": 201, "off_kept": True, "stale_gone": True}, seen
+        assert r.status_code == 200 and r.json()["status"] == "READY", r.text

@@ -78,11 +78,23 @@ async def _step_integration_log_retention(db) -> None:   # M60 INT-001: integrat
     await for_each_company(_one)
 
 
+async def _step_sync_input_retention(db) -> None:   # M60 INT-R023: stored sync inputs kept SYNC_INPUT_RETENTION_DAYS
+    from app.core.tenant_context import for_each_company
+    from app.db.session import AsyncSessionLocal
+    from app.services.data_sync_service import purge_old_inputs
+
+    async def _one():
+        async with AsyncSessionLocal() as s:
+            await purge_old_inputs(s)
+            await s.commit()
+    await for_each_company(_one)
+
+
 DAILY = {"customer_intel": _step_customer_intel, "source_retention": _step_source_retention,
          "sensitive_retention": _step_sensitive_retention, "dq_snapshot": _step_dq_snapshot,
          "renewals": _step_renewals, "billing": _step_billing, "smart_properties": _step_smart_properties,
          "field_timing_retention": _step_field_timing_retention, "kebs_expiry_alerts": _step_kebs_expiry_alerts,
-         "integration_log_retention": _step_integration_log_retention}
+         "integration_log_retention": _step_integration_log_retention, "sync_input_retention": _step_sync_input_retention}
 
 
 async def run_daily_steps(db, today: date | None = None) -> dict:

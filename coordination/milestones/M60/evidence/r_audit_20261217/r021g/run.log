@@ -1,0 +1,50 @@
+code: 736e657122271884497ed0b1cbc61ff80059fed7 tree_dirty=True
+[1/46] PASS             test_m36_s05_t003_integration_console_db.py: 2 passed, 1 warning in 6.56s
+[2/46] PASS             test_m39_payroll_gl_db.py: 10 passed, 3 warnings in 6.68s
+[3/46] PASS             test_m45_s01_t011_data_sync.py: 4 passed, 76 warnings in 15.95s
+[4/46] PASS             test_m45_s01_t021_payment_links.py: 1 passed, 76 warnings in 16.28s
+[5/46] PASS             test_m46_s01_t008_carryovers.py: 4 passed, 10 warnings in 4.97s
+[6/46] PASS             test_m47_s01_t002_integrated_flow.py: 5 passed, 106 warnings in 20.25s
+[7/46] PASS             test_m48_s01_t010_card_payments.py: 10 passed, 76 warnings in 21.16s
+[8/46] PASS             test_m48_s01_t014_scan_flows.py: 3 passed, 84 warnings in 16.73s
+[9/46] PASS             test_m48_s01_t018_t019_transfer_replay_count_ambiguity.py: 5 passed, 87 warnings in 16.21s
+[10/46] PASS             test_m50_s01_t009_common_data_sync.py: 11 passed, 2 warnings in 7.16s
+[11/46] PASS             test_m50_s01_t010_parquet_ocr.py: 7 passed, 1 warning in 7.96s
+[12/46] PASS             test_m50_s01_t013_review_fixes.py: 18 passed, 12 warnings in 8.55s
+[13/46] PASS             test_m52_re22_mpesa_reversal.py: 3 passed, 1 warning in 4.85s
+[14/46] PASS             test_m52_s01_t003_followups_db.py: 11 passed, 1 warning in 15.91s
+[15/46] PASS             test_m52_s01_t003_job_claims.py: 6 passed, 1 warning in 5.32s
+[16/46] PASS             test_m52_s01_t013_integrated_regression.py: 4 passed, 90 warnings in 20.50s
+[17/46] PASS             test_m52_s01_t016_mpesa_so_db.py: 7 passed, 1 warning in 5.47s
+[18/46] PASS             test_m52_s01_t016_review_fixes_db.py: 14 passed, 1 warning in 14.20s
+[19/46] PASS             test_m56_pos_completion_db.py: 7 passed, 91 warnings in 20.90s
+[20/46] PASS             test_m57_artifact_storage.py: 1 passed, 76 warnings in 14.35s
+[21/46] PASS             test_m57_change_feed.py: 4 passed, 76 warnings in 15.92s
+[22/46] PASS             test_m57_commands.py: 1 passed, 77 warnings in 15.59s
+[23/46] PASS             test_m57_crosswalks.py: 1 passed, 76 warnings in 15.11s
+[24/46] PASS             test_m57_mpesa_callback_checks.py: 4 passed, 4 warnings in 4.62s
+[25/46] PASS             test_m57_mpesa_ledger.py: 1 passed, 79 warnings in 13.17s
+[26/46] PASS             test_m57_packaging_qc_evidence.py: 1 passed, 76 warnings in 14.59s
+[27/46] PASS             test_m57_packaging_release_import.py: 1 passed, 79 warnings in 14.36s
+[28/46] PASS             test_m57_review_fixes.py: 2 passed, 76 warnings in 14.02s
+[29/46] PASS             test_m57_sync_health.py: 1 passed, 76 warnings in 14.16s
+[30/46] PASS             test_m60_artifact_upload_db.py: 6 passed, 76 warnings in 17.02s
+[31/46] PASS             test_m60_edge_ingest_db.py: 3 passed, 47 warnings in 8.56s
+[32/46] PASS             test_m60_g10b_dealer_mpesa_db.py: 7 passed, 171 warnings in 59.68s
+[33/46] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.04s
+[34/46] PASS             test_m60_g2_adjustments_db.py: 4 passed, 117 warnings in 16.59s
+[35/46] PASS             test_m60_g2_commands_db.py: 6 passed, 76 warnings in 16.48s
+[36/46] PASS             test_m60_g2_feed_db.py: 6 passed, 76 warnings in 16.42s
+[37/46] PASS             test_m60_g2_proposals_db.py: 4 passed, 76 warnings in 15.81s
+[38/46] PASS             test_m60_g3_sync_engine_db.py: 36 passed, 87 warnings in 20.07s
+[39/46] PASS             test_m60_g3_sync_scale_db.py: 1 passed, 1 warning in 199.47s (0:03:19)
+[40/46] PASS             test_m60_g4_sync_targets_db.py: 8 passed, 1 warning in 6.84s
+[41/46] PASS             test_m60_g4_warehouse_datasets.py: 4 passed, 1 warning in 7.58s
+[42/46] PASS             test_m60_g5_dispatch_db.py: 2 passed, 1 warning in 5.65s
+[43/46] PASS             test_m60_g5_jumia_db.py: 2 passed, 9 warnings in 5.44s
+[44/46] PASS             test_m60_g7_chain_feed_db.py: 4 passed, 99 warnings in 21.02s
+[45/46] PASS             test_m60_g7b_release_spec_db.py: 2 passed, 85 warnings in 20.08s
+[46/46] PASS             test_m60_integration_platform_db.py: 15 passed, 6 warnings in 8.34s
+TOTAL files=46 PASS=46
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r021g\db_results_20261217_024301.md
+exit 0

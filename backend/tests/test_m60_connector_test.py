@@ -99,7 +99,7 @@ async def test_ads_adapters_probe_maps_platform_errors(monkeypatch):
 
 
 async def test_no_blanket_ok_for_unprobed_or_disabled_connectors():
-    assert (await cts.test_connection(None, "WEBHOOKS"))["state"] == cts.OK                 # internal: no external party
+    assert (await cts.test_connection(None, "WEBHOOKS"))["state"] == cts.INTERNAL_OK        # internal: no external party (INT-R027)
     assert (await cts.test_connection(None, "GMAIL_SYNC"))["state"] == cts.NOT_CONFIGURED     # disabled by default
     assert (await cts.test_connection(None, "WOOCOMMERCE"))["state"] == cts.NOT_CONFIGURED    # planned
     assert (await cts.test_connection(None, "NOPE"))["state"] == cts.NOT_CONFIGURED

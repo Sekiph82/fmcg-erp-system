@@ -36,6 +36,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.crud import utility_management as crud
 from app.models.utility_management import (
     DataQuality,
+    ReadingType,
     SourceMethod,
     TxReferenceType,
     UtilityReading,
@@ -165,13 +166,13 @@ async def create_from_reading(
     Variance = actual − standard if standard_consumption provided.
     """
     device = reading.device
-    quantity = (
-        reading.interval_consumption
-        if reading.interval_consumption is not None
-        else reading.raw_value
-    )
-    if quantity is None:
-        quantity = reading.raw_value
+    if device is not None and device.reading_type == ReadingType.CUMULATIVE:
+        # INT-R026: a counter's consumption is the interval, never the counter value itself
+        if reading.interval_consumption is None:
+            raise ValueError("This reading has no consumption to post (first reading of the meter, or the counter went backwards).")
+        quantity = reading.interval_consumption
+    else:
+        quantity = reading.interval_consumption if reading.interval_consumption is not None else reading.raw_value
 
     variance = None
     if standard_consumption is not None:

@@ -1,0 +1,59 @@
+provider,label,registry_status,implementation,connection_test,live_capable,credential_store,cost_metering,live_verified,production_acceptance
+MPESA_DARAJA,M-Pesa Daraja,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+WEBHOOKS,Webhook / Event Engine,LIVE_READY,internal,"internal check (INTERNAL_OK, no provider)",True,none,none,False,not applicable
+AI_PROVIDERS,AI Providers,SIMULATED_ONLY,external,no automatic test (manual commissioning),True,provider_credentials,estimated,False,owner commissioning
+EMAIL_SYNC,"Mailboxes (Microsoft 365 Graph, IMAP/SMTP)",LIVE_READY,external,adapter probe (contacts the provider; tested against simulators),True,own_table,none,False,owner commissioning
+WHATSAPP,WhatsApp,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+ETIMS,KRA eTIMS (Kenya e-Invoice),SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators); SIMULATED in simulation mode,True,provider_credentials,none,False,owner commissioning
+IOT,IoT / Machine Streaming (MQTT),SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+ECOMMERCE_SYNC,"E-commerce sync (Shopify, WooCommerce, Jumia)",SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+BARCODE_PRINTING,Barcode / Label Printing (ZPL / TSPL over TCP 9100),SANDBOX_READY,internal,"internal check (INTERNAL_OK, no provider)",False,none,none,False,not applicable
+BANK_API,Bank API / Open Banking,SIMULATED_ONLY,external,"internal check (INTERNAL_OK, no provider)",False,none,none,False,owner commissioning
+BANK_STATEMENT_FILES,Bank statement files (camt.053 / MT940 / OFX / CSV),LIVE_READY,internal,"internal check (INTERNAL_OK, no provider)",False,none,none,False,not applicable
+GRAPHQL_API,GraphQL API (read-only),LIVE_READY,internal,"internal check (INTERNAL_OK, no provider)",False,none,none,False,not applicable
+META_ADS,Meta Ads (Facebook / Instagram),SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,actual,False,owner commissioning
+GOOGLE_ADS,Google Ads,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,actual,False,owner commissioning
+LINKEDIN_ADS,LinkedIn Ads,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,actual,False,owner commissioning
+TIKTOK_ADS,TikTok Ads,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,actual,False,owner commissioning
+SOCIAL_PUBLISHING,"Social publishing (Facebook, Instagram, LinkedIn, TikTok, YouTube, X)",SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+AUDIENCE_SYNC,Audience sync (customer lists to ad platforms),SANDBOX_READY,external,no automatic test (manual commissioning),True,provider_credentials,none,False,owner commissioning
+CALENDAR_SYNC,Calendar sync (Microsoft 365 / Outlook),SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+ECOSYSTEM,POVU ecosystem feed and commands,LIVE_READY,external,no automatic test (manual commissioning),True,own_table,none,False,owner commissioning
+DATA_SYNC,No-code data sync,LIVE_READY,external,no automatic test (manual commissioning),True,own_table,none,False,owner commissioning
+SSO,Single sign-on (OpenID Connect and SAML 2.0),LIVE_READY,external,adapter probe (contacts the provider; tested against simulators),True,own_table,none,False,owner commissioning
+WAREHOUSE_EXPORT,"Warehouse export (own MinIO / S3-compatible, PostgreSQL)",SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,own_table,none,False,owner commissioning
+PESAPAL,PesaPal card payments,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,own_table,none,False,owner commissioning
+FLUTTERWAVE,Flutterwave card payments,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,own_table,none,False,owner commissioning
+TWILIO_SMS,Twilio SMS,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,actual,False,owner commissioning
+AFRICAS_TALKING_SMS,Africa's Talking SMS,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,actual,False,owner commissioning
+SMTP_EMAIL,Outgoing e-mail (SMTP),LIVE_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+VOICE,Voice calls (Africa's Talking / Twilio),SANDBOX_READY,external,no automatic test (manual commissioning),True,provider_credentials,none,False,owner commissioning
+ESIGN,E-signature (DocuSign),SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,own_table,none,False,owner commissioning
+OBJECT_STORAGE,"S3-compatible object storage (MinIO, AWS S3)",SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+SEARCH_CONSOLE,Google Search Console,SANDBOX_READY,external,no automatic test (manual commissioning),True,provider_credentials,none,False,owner commissioning
+WEB_PUSH,Web Push (PWA notifications),LIVE_READY,external,no automatic test (manual commissioning),True,own_table,none,False,owner commissioning
+CBK_FOREX,CBK daily forex rates,LIVE_READY,external,"internal check (INTERNAL_OK, no provider)",True,none,none,False,owner commissioning
+CALENDAR_SYNC_GOOGLE,Google Calendar sync,DISABLED,external,none (not enabled / not built),True,provider_credentials,none,False,owner commissioning
+GMAIL_SYNC,Gmail mailbox sync,DISABLED,external,none (not enabled / not built),True,provider_credentials,none,False,owner commissioning
+ESIGN_INTERNAL,ERP internal e-signature,LIVE_READY,internal,"internal check (INTERNAL_OK, no provider)",True,none,none,False,not applicable
+WAREHOUSE_EXPORT_CLOUD,Warehouse export to Snowflake / BigQuery,DISABLED,external,none (not enabled / not built),True,none,none,False,owner commissioning
+BANK_API_DIRECT,Bank API (direct connections),SANDBOX_READY,external,no automatic test (manual commissioning),True,provider_credentials,none,False,owner commissioning
+EDGE_COLLECTOR,Factory edge collector,LIVE_READY,external,no automatic test (manual commissioning),True,own_table,none,False,owner commissioning
+BRAND_VAULT,POVU Brand Vault,LIVE_READY,external,no automatic test (manual commissioning),True,provider_credentials,none,False,owner commissioning
+FORMULAB,"FormuLab (formulas, SDS, stability)",LIVE_READY,external,"internal check (INTERNAL_OK, no provider)",False,own_table,none,False,owner commissioning
+PACKLAB,"PackLab (packaging, BOM proposals)",LIVE_READY,external,"internal check (INTERNAL_OK, no provider)",False,own_table,none,False,owner commissioning
+STRIPE,Stripe Payments,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+WOOCOMMERCE,WooCommerce,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+JUMIA_SELLER,Jumia Seller API,SANDBOX_READY,external,adapter probe (contacts the provider; tested against simulators),True,provider_credentials,none,False,owner commissioning
+SENDGRID,SendGrid Email,PLANNED,catalog_only,none (not enabled / not built),False,none,none,False,not built
+MAILGUN,Mailgun,PLANNED,catalog_only,none (not enabled / not built),False,none,none,False,not built
+QUICKBOOKS,QuickBooks Online,PLANNED,catalog_only,none (not enabled / not built),False,none,none,False,not built
+XERO,Xero,PLANNED,catalog_only,none (not enabled / not built),False,none,none,False,not built
+SAGE,Sage 300,PLANNED,catalog_only,none (not enabled / not built),False,none,none,False,not built
+GOOGLE_MAPS,Google Maps Platform,PLANNED,catalog_only,none (not enabled / not built),False,none,none,False,not built
+DHL_EXPRESS,DHL Express API,PLANNED,catalog_only,none (not enabled / not built),False,none,none,False,not built
+SENDY,Sendy Logistics (Kenya),PLANNED,catalog_only,none (not enabled / not built),False,none,none,False,not built
+OPC_UA,OPC-UA (PLC/SCADA),LIVE_READY,external,"internal check (INTERNAL_OK, no provider)",True,none,none,False,owner commissioning
+GOOGLE_ANALYTICS,Google Analytics 4,PLANNED,catalog_only,none (not enabled / not built),False,none,none,False,not built
+KEBS,KEBS permit register (internal),LIVE_READY,internal,"internal check (INTERNAL_OK, no provider)",False,none,none,False,not applicable
+EQUITY_BANK,Equity Bank API,PLANNED,catalog_only,none (not enabled / not built),False,none,none,False,not built

@@ -215,7 +215,7 @@ async def test_object_storage_local_backend_checks_the_directory(monkeypatch, tm
     setv(monkeypatch, "M51_STORAGE_BACKEND", "local")
     monkeypatch.setattr(settings, "MEDIA_STORAGE_PATH", str(tmp_path / "media"))
     r = await cts.test_connection(None, "OBJECT_STORAGE")
-    assert r["state"] == S.OK and "Local disk" in r["detail"] and (tmp_path / "media").is_dir()
+    assert r["state"] == S.INTERNAL_OK and "Local disk" in r["detail"] and (tmp_path / "media").is_dir()   # INT-R027
 
 
 # ── eTIMS ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -232,7 +232,7 @@ async def test_etims_probe_is_provider_aware(monkeypatch):
     from tests.provider_sim.etims_oscu_app import CMC_KEY, create_etims_oscu_app
     _etims(monkeypatch, ETIMS_PROVIDER="simulation")
     r = await cts.test_connection(None, "ETIMS")
-    assert r["state"] == S.OK and "Simulation" in r["detail"]
+    assert r["state"] == S.SIMULATED and "Simulation" in r["detail"]                                   # INT-R027
     app = create_etims_oscu_app()
     sim(app)
     _etims(monkeypatch)

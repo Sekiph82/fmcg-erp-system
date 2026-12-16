@@ -70,6 +70,7 @@ class EdgeConfig(BaseModel):
     collector_id: str = "edge-1"
     erp_url: str = "http://localhost:8000"
     buffer_path: str = "edge_buffer.sqlite"
+    buffer_max_messages: int = Field(500_000, ge=1000)   # INT-R025: beyond this the oldest buffered messages are dropped (and counted)
     batch_size: int = Field(100, ge=1, le=500)
     flush_interval_s: float = 5.0
     devices: List[DeviceConfig] = []

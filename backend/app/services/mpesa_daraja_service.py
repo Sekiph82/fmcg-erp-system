@@ -184,7 +184,7 @@ async def _stk_push_request(
         )
     except httpx.HTTPStatusError as exc:
         logger.error("STK Push HTTP error %s: %s", exc.response.status_code, exc.response.text)
-        raise HTTPException(502, f"Daraja STK Push failed: {exc.response.text}")
+        raise HTTPException(502, f"Daraja STK Push failed (HTTP {exc.response.status_code}); the details are in the server log.")
     except httpx.RequestError as exc:
         logger.error("STK Push request error: %s", exc)
         raise HTTPException(504, "Daraja unreachable — network error")

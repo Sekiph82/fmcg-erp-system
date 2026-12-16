@@ -1,0 +1,18 @@
+<!doctype html><html><body>
+<p>A none</p><iframe id="a" style="width:300px;height:200px"></iframe>
+<p>B sandbox=""</p><iframe id="b" sandbox="" style="width:300px;height:200px"></iframe>
+<p>C sandbox="allow-scripts"</p><iframe id="c" sandbox="allow-scripts" style="width:300px;height:200px"></iframe>
+<script>
+const pdf = `%PDF-1.4
+1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
+2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj
+3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 100]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj
+4 0 obj<</Length 44>>stream
+BT /F1 18 Tf 20 40 Td (POVU PDF OK) Tj ET
+endstream endobj
+5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj
+trailer<</Root 1 0 R>>
+%%EOF`;
+const u = URL.createObjectURL(new Blob([pdf], {type: "application/pdf"}));
+for (const id of ["a","b","c"]) document.getElementById(id).src = u;
+</script></body></html>

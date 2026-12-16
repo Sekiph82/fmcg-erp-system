@@ -1,0 +1,9 @@
+code: 736e657122271884497ed0b1cbc61ff80059fed7 tree_dirty=True
+[1/5] FAIL             test_m60_artifact_upload_db.py: 1 failed, 5 passed, 76 warnings in 17.43s
+[2/5] FAIL             test_m60_edge_ingest_db.py: 2 failed, 1 passed, 43 warnings in 9.14s
+[3/5] FAIL             test_m60_g2_adjustments_db.py: 1 failed, 3 passed, 103 warnings in 16.30s
+[4/5] FAIL             test_m60_g2_feed_db.py: 1 failed, 5 passed, 76 warnings in 16.59s
+[5/5] FAIL             test_m60_integration_platform_db.py: 1 failed, 14 passed, 6 warnings in 9.28s
+TOTAL files=5 FAIL=5
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r021red\db_results_20261217_022138.md
+exit 1

@@ -69,6 +69,19 @@ async def _forward_to_utility(db: AsyncSession, device: IoTDevice, reading: Sens
         logger.info("edge meter reading not forwarded to utility: %s", exc)
 
 
+async def _forward_meter_readings(db: AsyncSession, device: IoTDevice, readings: List[SensorIn], key: str) -> None:
+    """INT-R026: every reading of the message in (or convertible to) the utility meter's unit goes to the meter, not only the first
+    one (which could be a voltage); a reading without a unit only when it is the message's single reading."""
+    from app.models.utility_management import UtilityDevice
+    from app.services.utility_reading_service import unit_factor
+    meter = await db.get(UtilityDevice, device.utility_device_id)
+    if meter is None:
+        return
+    for r in readings:
+        if (r.unit and unit_factor(r.unit, meter.unit_of_measure) is not None) or (not r.unit and len(readings) == 1):
+            await _forward_to_utility(db, device, r, key)
+
+
 async def process_message(db: AsyncSession, raw: Dict[str, Any]) -> Dict[str, str]:
     digest = hashlib.sha256(json.dumps(raw, sort_keys=True, default=str).encode()).hexdigest()
     mid = str(raw.get("message_id") or "")
@@ -104,7 +117,7 @@ async def process_message(db: AsyncSession, raw: Dict[str, Any]) -> Dict[str, st
         device.last_seen_at = datetime.now(timezone.utc)
         device.last_message_id = msg.message_id
         if device.utility_device_id and msg.template in METER_TEMPLATES and readings:
-            await _forward_to_utility(db, device, readings[0], key)
+            await _forward_meter_readings(db, device, readings, key)
     return {"message_id": mid, "status": "accepted"}
 
 

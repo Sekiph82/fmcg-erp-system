@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -80,7 +80,7 @@ async def request_upload(db: AsyncSession, doc: dict, service) -> dict:
     _ext_for(doc["file_name"], doc["media_type"])
     if doc["byte_size"] > int(_cfg("ECOSYSTEM_ARTIFACT_MAX_BYTES", 1024 * 1024 * 1024)):
         raise HTTPException(413, detail="The file exceeds the artifact size limit.")
-    cleanup_abandoned()
+    await sweep_abandoned(db)
     a = (await db.execute(select(EcosystemArtifact).where(EcosystemArtifact.content_sha256 == doc["content_sha256"]))).scalar_one_or_none()
     ttl = int(_cfg("ECOSYSTEM_UPLOAD_TTL_SECONDS", 900))
     if a is not None and a.status == "READY":
@@ -116,7 +116,14 @@ async def claim_upload(db: AsyncSession, artifact_id):
         raise HTTPException(404, detail="Artifact not found")
     if a.status == "READY":
         raise HTTPException(409, detail="This artifact is already stored; an upload link is used once.")
+    # INT-R024: the upload's files are this claim's until the transaction ends; the sweep of abandoned parts takes the same lock
+    if not (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtextextended(:k, 0))"), {"k": _upload_key(a.id)})).scalar():
+        raise HTTPException(409, detail="The partial upload of this artifact is being cleaned up; start the upload again in a moment.")
     return a
+
+
+def _upload_key(artifact_id) -> str:
+    return f"ecosystem-artifact-upload:{artifact_id}"
 
 
 async def _commit_file(db_row, tmp: Path, size: int, hexdigest: str) -> None:
@@ -201,13 +208,16 @@ def received_bytes(a) -> int:
         return 0
 
 
-def cleanup_abandoned() -> int:
-    """Delete partial uploads and crashed single-PUT temp files older than the part TTL; returns how many files were removed."""
+def cleanup_abandoned(skip: frozenset | set = frozenset()) -> int:
+    """Delete partial uploads and crashed single-PUT temp files older than the part TTL; returns how many files were removed.
+    `skip`: artifact ids whose parts are in use (sweep_abandoned)."""
     cutoff, n = time.time() - _part_ttl(), 0
     for folder, pattern in ((_parts_dir(), "*"), (root(), ".upload.*")):
         if not folder.is_dir():
             continue
         for f in folder.glob(pattern):
+            if folder == _parts_dir() and f.name.split(".", 1)[0] in skip:
+                continue
             try:
                 if f.is_file() and f.stat().st_mtime < cutoff:
                     f.unlink()
@@ -215,6 +225,28 @@ def cleanup_abandoned() -> int:
             except OSError:
                 pass
     return n
+
+
+async def sweep_abandoned(db: AsyncSession) -> int:
+    """cleanup_abandoned, but never under an upload in progress (INT-R024): a stale part belongs to an artifact; the sweep takes that
+    artifact's upload lock (held by a claiming upload until its transaction ends) and skips the artifact when it is taken. The lock is
+    keyed by id only, so the parts of every company are covered without reading their rows."""
+    folder = _parts_dir()
+    busy: set[str] = set()
+    if folder.is_dir():
+        cutoff = time.time() - _part_ttl()
+        stale = set()
+        for f in folder.iterdir():
+            try:
+                if f.is_file() and f.stat().st_mtime < cutoff:
+                    stale.add(f.name.split(".", 1)[0])
+            except OSError:
+                pass
+        for aid in sorted(stale):
+            if not (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtextextended(:k, 0))"),
+                                     {"k": _upload_key(aid)})).scalar():
+                busy.add(aid)
+    return cleanup_abandoned(skip=busy)
 
 
 def _sha256_file(path: Path) -> str:
@@ -231,6 +263,9 @@ def _offset_error(off: int, detail: str) -> HTTPException:
 
 async def _finish_parts(a) -> dict:
     part = _part(a)
+    if not part.is_file():              # INT-R024: the part is gone (expired): an honest restart, never a 500
+        _drop_parts(a)
+        raise _offset_error(0, "The partial upload expired; start the upload again from byte 0.")
     try:
         size = part.stat().st_size
         digest = await asyncio.to_thread(_sha256_file, part)
