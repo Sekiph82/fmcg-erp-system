@@ -1,0 +1,116 @@
+{
+  "sha": "8ecb226ef77be21af138e0574d8010315e4b4fd2",
+  "code_state_start": {
+    "sha": "8ecb226ef77be21af138e0574d8010315e4b4fd2",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/models/__init__.py",
+      " M backend/app/models/distribution.py",
+      "?? backend/alembic/versions/20270119_0240_dealer_network.py",
+      "?? backend/app/models/dealer_network.py",
+      "?? backend/app/services/dealer_network.py",
+      "?? backend/tests/m60_g10_support.py",
+      "?? backend/tests/test_m60_g10_dealer_model_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "8ecb226ef77be21af138e0574d8010315e4b4fd2",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/core/module_registry.py",
+      " M backend/app/models/__init__.py",
+      " M backend/app/models/distribution.py",
+      "?? backend/alembic/versions/20270119_0240_dealer_network.py",
+      "?? backend/app/api/v1/endpoints/dealer_network.py",
+      "?? backend/app/api/v1/endpoints/dealer_self.py",
+      "?? backend/app/models/dealer_network.py",
+      "?? backend/app/services/dealer_network.py",
+      "?? backend/tests/m60_g10_support.py",
+      "?? backend/tests/test_m60_g10_dealer_model_db.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "g10_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 3
+  },
+  "results": [
+    {
+      "file": "test_m52_fk_indexes_after_tenancy.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_b285eea718a8f246f964",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed in 2.52s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t017_tenancy_db.py",
+      "flags": [
+        "M52_T017_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_24fe99002cf2b1a32451",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "46 passed, 131 warnings in 582.50s (0:09:42)",
+      "counts": {
+        "passed": 46
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g10_dealer_model_db.py",
+      "flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "m48r_ba778b88e6118b889f0a",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [],
+        "startswith": []
+      },
+      "summary": "4 passed, 1 warning in 35.64s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}
