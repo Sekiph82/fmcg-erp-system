@@ -264,6 +264,7 @@ const WebsitePage             = dynamic(() => import("@/app/dashboard/marketing/
 const ContentStudioPage       = dynamic(() => import("@/app/dashboard/marketing/content-studio/page"), { ssr: false });
 const MarketingStudioPage     = dynamic(() => import("@/app/dashboard/marketing/studio/page"), { ssr: false });   // M49.S01.T012
 const SeoProPage            = dynamic(() => import("@/app/dashboard/marketing/seo-pro/page"), { ssr: false });   // M51.S01.T003-T005/T009
+const BrandVaultPage        = dynamic(() => import("@/app/dashboard/marketing/brand-vault/page"), { ssr: false });   // M60 Brand Vault connector
 const MediaStudioPage        = dynamic(() => import("@/app/dashboard/marketing/media-studio/page"), { ssr: false });   // M51.S01.T006/T007/T010
 const MembersMediaPage        = dynamic(() => import("@/app/dashboard/marketing/members-media/page"), { ssr: false });
 
@@ -289,6 +290,7 @@ export default function MarketingPage() {
     { key: "content-studio", label: tx("Content studio"),  permission: "marketing.view", content: <ContentStudioPage /> },
     { key: "media-studio", label: tx("Media studio"),     permission: "marketing.view", content: <MediaStudioPage /> },
     { key: "seo-pro",      label: tx("SEO & AEO"),        permission: "marketing.view", content: <SeoProPage /> },
+    { key: "brand-vault",  label: tx("Brand Vault"),     permission: "marketing.view", content: <BrandVaultPage /> },
     { key: "members-media", label: tx("Members & media"),  permission: "marketing.view", content: <MembersMediaPage /> },
   ];
   return (

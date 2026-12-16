@@ -17,6 +17,7 @@ def job_factories():
     keeps its own (app.main.run_provider_credentials_refresh)."""
     from app.services.approval_inbox_service import run_approval_notifier
     from app.services.booking_service import run_reminders
+    from app.services.brand_vault_service import run_brand_vault_sync
     from app.services.calendar_sync_service import run_calendar_sync
     from app.services.cbk_rates import run_cbk_rates
     from app.services.connect_assistant import run_connect_assistant
@@ -39,6 +40,7 @@ def job_factories():
         ("connect-deprovision", run_connect_deprovision),
         ("connect-team-rooms", run_connect_team_rooms), ("web-push-retry", run_push_retry),
         ("connect-assistant", run_connect_assistant), ("field-daily-summary", run_field_daily_summary),
+        ("brand-vault-sync", run_brand_vault_sync),
     ]
 
 
