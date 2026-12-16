@@ -1,0 +1,118 @@
+{
+  "sha": "9f92c70a67ec0dc2ca67d53025074b74a3619513",
+  "code_state_start": {
+    "sha": "9f92c70a67ec0dc2ca67d53025074b74a3619513",
+    "tree_dirty": false,
+    "dirty_paths": []
+  },
+  "code_state_end": {
+    "sha": "9f92c70a67ec0dc2ca67d53025074b74a3619513",
+    "tree_dirty": false,
+    "dirty_paths": []
+  },
+  "env_var_names": [
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m64_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 4
+  },
+  "results": [
+    {
+      "file": "test_m41_s01_db.py",
+      "flags": [
+        "M41_S01_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M41_S01_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m41_s01_2a016eb3dcee73beedaf2b8c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m41_s01_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "5 passed, 17 warnings in 8.23s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m56_pos_completion_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_a92b5fbd330aecf7051a",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "7 passed, 91 warnings in 22.86s",
+      "counts": {
+        "passed": 7
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_kebs_permits_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_a59b368c234de6e1db26",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "3 passed, 20 warnings in 9.80s",
+      "counts": {
+        "passed": 3
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_r24_order_stock_integrity_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_f734ccbcb31b3b87b62e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "10 passed, 3 warnings in 8.32s",
+      "counts": {
+        "passed": 10
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

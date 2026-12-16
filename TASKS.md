@@ -4776,7 +4776,16 @@ Execution model:
     - Stripe config/routing UI not built (backend endpoints exist).
     - `charge.refunded` resolves its company only on a single-company server.
     - Live credentials are owner items (checklist C).
-- [~] M60.S01.G6 — Brand Vault
+- [~] M60.S01.G6 — Brand Vault. **Merged 2026-12-16 (b8e4f2f5).**
+  - **Done:**
+    - Vault server in POVU-Brand-Vault `server/`: registry, feed, signed webhooks, requests inbox. Committed locally; no remote until our servers exist.
+    - ERP connector: SKU push, ERP approval, full history, sha256, mismatch to manager, ERP→Vault requests (INT-131..137, G-09).
+  - **Tests on main (merged G6+G9+G10, template m64_tmpl at 20270119_0240):** DB 29 files, 28 PASS first run; test_m41_s01_db failed because G9 put the KEBS override param before db in confirm_order, fixed (9f92c70a), rerun 4/4 PASS plus m47/m52 integrated flows 2/2 PASS. Tenancy 46/46, document templates 6/6. No-DB 2601 passed / 0 failed; ERP + CONNECT tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g6_g9_g10/.
+  - **Open:**
+    - INT-163: CONNECT/Shop do not call the card reconciliation endpoint yet.
+    - PackLab/FormuLab triggers tested with fake data only.
+    - Server install values are owner items.
+  - Earlier plan line (kept):
   - Vault server/API, new code under POVU-Brand-Vault `server/`. Assets are never modified.
   - ERP connector: SKU master push, history, ERP approval, ERP→Vault requests, checksum, card reconciliation report.
   - Claims: INT-131..137, INT-163, G-09.
@@ -4801,7 +4810,20 @@ Execution model:
   - Resumable upload: INT-126.
   - Safe viewer for GLB/PDF/SVG/PNG/JPEG (STL if feasible), STEP/DXF download only: INT-127, G-08.
   - Packaging BOM line check: INT-125.
-- [~] M60.S01.G9 — Live readiness
+- [~] M60.S01.G9 — Live readiness. **Merged 2026-12-16 (505b9462).**
+  - **Done:**
+    - Edge collector: Modbus TCP, ASCII scales, REST, file-drop, store-and-forward, idempotent ingest.
+    - eTIMS OSCU connector with retry queue; KRA field names unverified.
+    - Generic OAuth2 bank adapter (read only).
+    - KEBS permit tracking with 90/60/30 alerts and audited override.
+    - API key module scopes.
+  - **Tests on main (merged G6+G9+G10, template m64_tmpl at 20270119_0240):** DB 29 files, 28 PASS first run; test_m41_s01_db failed because G9 put the KEBS override param before db in confirm_order, fixed (9f92c70a), rerun 4/4 PASS plus m47/m52 integrated flows 2/2 PASS. Tenancy 46/46, document templates 6/6. No-DB 2601 passed / 0 failed; ERP + CONNECT tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g6_g9_g10/.
+  - **Open:**
+    - OPC-UA, Modbus RTU and serial need asyncua, pymodbus and pyserial.
+    - eTIMS credit note.
+    - KEBS requirements UI.
+    - Owner hardware and KRA data.
+  - Earlier plan line (kept):
   - Edge collector (OPC-UA, Modbus, serial scales, store-and-forward): INT-094, 101..115.
   - eTIMS live connector with selectable provider: INT-077, G-10.
   - Bank API adapter interface: INT-078, G-11.
@@ -4814,12 +4836,21 @@ Execution model:
   - Unblocks the tile-provider part of M59.S01.T001 and INT-139.
   - Coordinator does this after the G1–G9 merges; it needs an npm dependency.
 
-- [ ] M60.S01.T011 — Dealer network in CONNECT (owner A11 2026-12-16: distributor + sub-dealer models together; INT-138)
+- [~] M60.S01.T011 — Dealer network in CONNECT (owner A11 2026-12-16: distributor + sub-dealer models together; INT-138)
   - **Dealer:** buys from us at its tier price list, holds secondary stock and sells to its own customers.
   - **Retailers:** each retailer in a territory is assigned to one dealer (soft exclusivity, changeable by the sales manager). Its CONNECT orders route to that dealer for fulfilment; with no dealer, the order routes to us.
   - **Commercial terms:** credit limit and terms per dealer from finance. The dealer sets its own retail price list, with RRP shown and an optional floor.
   - **Visibility:** the dealer sees only its own territory's orders. ERP reports dealer stock and sell-out.
-  - Starts when a worker slot frees up.
+  - **Merged 2026-12-16 (a0a09cea):** both models built.
+    - Dealer tiers, retailer→dealer assignment with history.
+    - Order routing with company fallback; dealer accept/deliver from its own stock.
+    - RRP/floor, isolation between dealers, sell-out and dealer-stock reports.
+    - CONNECT dealer tab and ERP Dealer network screen.
+    - Dealer stock and dealer sales are kept outside company stock and ledger (Claude decision).
+  - **Tests on main (merged G6+G9+G10, template m64_tmpl at 20270119_0240):** DB 29 files, 28 PASS first run; test_m41_s01_db failed because G9 put the KEBS override param before db in confirm_order, fixed (9f92c70a), rerun 4/4 PASS plus m47/m52 integrated flows 2/2 PASS. Tenancy 46/46, document templates 6/6. No-DB 2601 passed / 0 failed; ERP + CONNECT tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g6_g9_g10/.
+  - **Open:**
+    - Browser/phone run of the CONNECT dealer screens.
+    - Dealer M-Pesa till: asked the owner; cash on delivery until then.
 
 ## M60.S02 — Owner / commissioning (built to activate on data entry, then waiting)
 
