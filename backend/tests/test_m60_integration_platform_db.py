@@ -240,3 +240,110 @@ async def test_console_covers_every_registry_connector_with_test_and_manual_sync
         assert e.value.status == 409                                  # no sync operation: refused, never faked
         await db.delete(acct)
         await db.commit()
+
+
+async def test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins(monkeypatch):
+    import uuid
+    from datetime import datetime, timedelta, timezone
+    from types import SimpleNamespace
+    from sqlalchemy import text, select
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import integration_console_service as console, integration_resilience as res
+
+    t0 = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+    other = uuid.uuid4()
+    async with AsyncSessionLocal() as db:
+        await db.execute(text("INSERT INTO companies (id, name, short_code, country, base_currency, is_active, is_default, created_at, updated_at) "
+                              "VALUES (:i, 'M60 breaker co', :c, 'Kenya', 'KES', TRUE, FALSE, now(), now())"),
+                         {"i": other, "c": "B" + uuid.uuid4().hex[:6]})
+        await db.commit()
+    try:
+        async with AsyncSessionLocal() as db:
+            assert (await res.before_call(db, "META_ADS", t0))[0] is True
+            opened = [await res.record_failure(db, "META_ADS", "HTTP 503 token=abc123", t0) for _ in range(res.FAILURE_THRESHOLD)]
+            assert opened == [False] * (res.FAILURE_THRESHOLD - 1) + [True]        # opens exactly once, at the threshold
+            await db.commit()
+            ok, retry_at = await res.before_call(db, "META_ADS", t0 + timedelta(seconds=30))
+            assert ok is False and retry_at == t0 + timedelta(seconds=60)
+            circ = (await res.circuit_view(db))["META_ADS"]
+            assert circ["state"] == "OPEN" and "abc123" not in circ["last_error"]
+            await db.commit()
+            # another company's breaker for the same connector is untouched
+            with company_context(other):
+                async with AsyncSessionLocal() as db2:
+                    assert (await res.before_call(db2, "META_ADS", t0))[0] is True
+                    assert (await res.circuit_view(db2))["META_ADS"]["state"] == "CLOSED"
+                    await db2.commit()
+            # cooldown over: one probe goes through; its failure re-opens with a doubled cooldown and does not alert again
+            assert (await res.before_call(db, "META_ADS", t0 + timedelta(seconds=61)))[0] is True
+            assert await res.record_failure(db, "META_ADS", "again", t0 + timedelta(seconds=62)) is False
+            assert (await res.before_call(db, "META_ADS", t0 + timedelta(seconds=63)))[0] is False
+            assert (await res.circuit_view(db))["META_ADS"]["next_attempt_at"] == t0 + timedelta(seconds=62 + 120)
+            # a probe that succeeds closes it
+            assert (await res.before_call(db, "META_ADS", t0 + timedelta(seconds=300)))[0] is True
+            await res.record_success(db, "META_ADS", t0 + timedelta(seconds=301))
+            assert (await res.circuit_view(db))["META_ADS"]["state"] == "CLOSED"
+            await db.commit()
+
+            # a console run that fails as the 5th failure opens the breaker and alerts integrations.edit holders once
+            told = []
+
+            async def fake_tell(db_, permission, title, message, **kw):
+                told.append((permission, title, message))
+                return 1
+            from app.services import notifications_service
+            monkeypatch.setattr(notifications_service, "notify_permission_holders", fake_tell)
+
+            async def failing(db_, user):
+                return False, {}, "HTTP 503 api_key=zzz-secret"
+            monkeypatch.setitem(console.SYNC_OPS, "CBK_FOREX", failing)
+            for _ in range(res.FAILURE_THRESHOLD - 1):
+                await res.record_failure(db, "CBK_FOREX", "down")
+            await db.commit()
+            out = await console.run_sync(db, "CBK_FOREX", SimpleNamespace(id=None))
+            assert out["status"] == "FAILED"
+            assert len(told) == 1 and told[0][0] == "integrations.edit" and "zzz-secret" not in told[0][2]
+            row = next(r for r in (await console.overview(db))["connectors"] if r["provider"] == "CBK_FOREX")
+            assert row["circuit"] == "OPEN" and row["circuit_retry_at"] is not None
+            with pytest.raises(console.SyncRefused) as e:                 # next manual sync: refused while open
+                await console.run_sync(db, "CBK_FOREX", SimpleNamespace(id=None))
+            assert e.value.status in (429, 503) and e.value.retry_at is not None
+            await db.rollback()
+    finally:
+        async with AsyncSessionLocal() as db:
+            await db.execute(text("DELETE FROM integration_circuit_state"))
+            await db.execute(text("DELETE FROM integration_logs WHERE reference LIKE 'console:%'"))
+            await db.execute(text("DELETE FROM companies WHERE id = :i"), {"i": other})
+            await db.commit()
+
+
+async def test_sla_check_alerts_once_per_day_for_connected_connector_past_target(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import text, update
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import IntegrationLog
+    from app.services import integration_resilience as res, notifications_service
+
+    told = []
+
+    async def fake_tell(db_, permission, title, message, **kw):
+        told.append((permission, title))
+        return 1
+    monkeypatch.setattr(notifications_service, "notify_permission_holders", fake_tell)
+    now = datetime.now(timezone.utc)
+    async with AsyncSessionLocal() as db:
+        from app.services.integration_service import log_call
+        from app.models.integrations import IntegrationLogStatus, IntegrationProvider
+        old = await log_call(db, provider=IntegrationProvider.GENERIC, integration_type="SYNC", reference="console:PESAPAL",
+                             status=IntegrationLogStatus.SUCCESS)
+        await db.flush()
+        await db.execute(update(IntegrationLog).where(IntegrationLog.id == old.id).values(created_at=now - timedelta(minutes=500)))
+        await db.commit()
+        assert await res.check_sla(db, now) == ["PESAPAL"]               # target 60 min, last success 500 min ago
+        assert told == [("integrations.edit", "Pesapal card payments: SLA missed")] or told[0][0] == "integrations.edit"
+        assert await res.check_sla(db, now + timedelta(hours=1)) == []   # already alerted today
+        assert await res.check_sla(db, now + timedelta(hours=25)) == ["PESAPAL"]
+        await db.execute(text("DELETE FROM integration_circuit_state"))
+        await db.execute(text("DELETE FROM integration_logs WHERE reference = 'console:PESAPAL'"))
+        await db.commit()

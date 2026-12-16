@@ -190,8 +190,19 @@ async def _voice_campaigns(db) -> None:
     await voice_campaign_service.tick(db)
 
 
+async def _integration_sla(db) -> None:   # M60 INT-055: connectors past their SLA target alert the integration admins
+    from app.core.tenant_context import for_each_company
+    from app.db.session import AsyncSessionLocal
+    from app.services.integration_resilience import check_sla
+
+    async def _one():
+        async with AsyncSessionLocal() as s:
+            await check_sla(s)
+    await for_each_company(_one)
+
+
 JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm, _textbacks,
-        _voice_ai_stale, _voice_campaigns]
+        _voice_ai_stale, _voice_campaigns, _integration_sla]
 
 
 async def tick() -> None:

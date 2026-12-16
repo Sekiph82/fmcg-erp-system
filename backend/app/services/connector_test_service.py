@@ -37,11 +37,17 @@ def _from_status(code: int, what: str, auth_codes=(401,), perm_codes=(403,)) -> 
 
 
 async def _get(url: str, what: str, *, headers=None, auth=None, params=None, auth_codes=(401,), perm_codes=(403,)) -> Result:
-    try:
+    from app.services import integration_resilience as res
+
+    async def once() -> httpx.Response:
         async with provider_client(timeout=10.0) as c:
-            r = await c.get(url, headers=headers, auth=auth, params=params)
+            return res.raise_for_transient(await c.get(url, headers=headers, auth=auth, params=params))
+    try:
+        r = await res.call_with_retry(once, res.RetryPolicy(attempts=2, base=0.3))   # shared retry: backoff + jitter + Retry-After
     except EgressBlocked as e:
         return UNREACHABLE, f"Blocked by the egress policy: {mask_text(str(e), 120)}"
+    except res.TransientError as e:
+        return UNREACHABLE, f"{what} is busy or failing (HTTP {e})."
     except httpx.HTTPError as e:
         return UNREACHABLE, f"{what} is not reachable ({type(e).__name__})."
     return _from_status(r.status_code, what, auth_codes, perm_codes)

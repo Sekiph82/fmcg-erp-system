@@ -149,6 +149,8 @@ async def overview(db: AsyncSession) -> dict:
     from app.services.provider_credentials import status as creds_status
     creds = {p["provider"]: p["configured"] for p in await creds_status(db)}
     mail = await _mailboxes(db)
+    from app.services.integration_resilience import circuit_view, sla_missed
+    circuits = await circuit_view(db)
     now = datetime.now(timezone.utc)
     rows = []
     for cap in list_integration_capabilities():
@@ -202,6 +204,9 @@ async def overview(db: AsyncSession) -> dict:
             "last_test": await _last_test(db, key),
             "connector_code": cap.connector_code or None, "category": cap.category,
             "sla_minutes": cap.sla_minutes, "version": cap.version,
+            "sla_missed": bool(last_ok and sla_missed(last_ok, cap.sla_minutes, now)) or health == "FAILING",
+            "circuit": circuits.get(key, {}).get("state", "CLOSED"),
+            "circuit_retry_at": (circuits.get(key) or {}).get("next_attempt_at") if circuits.get(key, {}).get("state") == "OPEN" else None,
             "screen": cap.frontend_route, "notes": cap.notes,
         })
     mappings = {
@@ -333,10 +338,15 @@ async def run_sync(db: AsyncSession, key: str, user) -> dict:
     if row["next_retry_at"]:
         raise SyncRefused(429, "Waiting before the next retry after failures.", row["next_retry_at"])
 
+    from app.services import integration_resilience as res
+    allowed, retry_at = await res.before_call(db, key)
+    if not allowed:
+        raise SyncRefused(503, "This connector is paused after repeated failures (circuit open); it is tried again automatically.", retry_at)
+
     started = datetime.now(timezone.utc)
     prov = LOG_PROVIDER.get(key, IntegrationProvider.GENERIC)
     try:
-        ok, result, err = await SYNC_OPS[key](db, user)
+        ok, result, err = await res.call_with_retry(lambda: SYNC_OPS[key](db, user), res.RetryPolicy(attempts=2))
     except Exception as e:  # provider error: record it, never claim success
         await db.rollback()
         ok, result, err = False, {}, f"{type(e).__name__}: {e}"
@@ -346,5 +356,12 @@ async def run_sync(db: AsyncSession, key: str, user) -> dict:
                    status=IntegrationLogStatus.SUCCESS if ok else IntegrationLogStatus.FAILED,
                    error_message=scrub(err), reference=LOG_REF + key,
                    duration_ms=int((datetime.now(timezone.utc) - started).total_seconds() * 1000))
+    opened = False
+    if ok:
+        await res.record_success(db, key)
+    else:
+        opened = await res.record_failure(db, key, err)
     await db.commit()
+    if opened:   # the breaker just opened: tell the integration admins once
+        await res.alert_outage(db, key, rows[key]["label"], err)
     return {"provider": key, "status": "SUCCESS" if ok else "FAILED", "result": result, "error": scrub(err)}

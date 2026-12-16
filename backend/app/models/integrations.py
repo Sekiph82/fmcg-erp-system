@@ -108,6 +108,25 @@ class IntegrationLog(Base, TimestampMixin):
     idempotency_key = Column(String(200), nullable=True, index=True)  # replay prevention
 
 
+# ── Circuit breaker state (M60 INT-052) ──────────────────────────────────────
+
+class IntegrationCircuit(Base, TimestampMixin):
+    """Circuit breaker of one connector for one company: CLOSED (calls allowed), OPEN (refused until next_attempt_at) or
+    HALF_OPEN (one probe call allowed). Tenant table; (company_id, connector) is unique."""
+    __tablename__ = "integration_circuit_state"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    connector = Column(String(60), nullable=False)           # capability key, e.g. META_ADS
+    state = Column(String(10), nullable=False, default="CLOSED")
+    consecutive_failures = Column(Integer, nullable=False, default=0)
+    trip_count = Column(Integer, nullable=False, default=0)  # consecutive trips without a success: the cooldown doubles
+    opened_at = Column(DateTime(timezone=True), nullable=True)
+    next_attempt_at = Column(DateTime(timezone=True), nullable=True)
+    last_error = Column(Text, nullable=True)
+    last_success_at = Column(DateTime(timezone=True), nullable=True)
+    sla_alerted_at = Column(DateTime(timezone=True), nullable=True)
+
+
 # ── M-Pesa Transaction (Integration layer) ───────────────────────────────────
 
 class IntegrationMpesaTransaction(Base, TimestampMixin):

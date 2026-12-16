@@ -89,3 +89,55 @@ def test_connector_config_secrets_are_split_off_and_unknown_secrets_refused():
     assert e.value.status_code == 400 and "zzz" not in str(e.value.detail)
     with pytest.raises(HTTPException):
         split_connector_config("mpesa_daraja", {"extra": {"nested": {"password": "x"}}})
+
+
+# ── M60 INT-052/055: shared retry policy and circuit breaker maths (no database) ─────────────────────────────────
+
+def test_retry_delay_exponential_jitter_and_retry_after():
+    from app.services.integration_resilience import RetryPolicy, retry_delay, parse_retry_after
+    p = RetryPolicy(base=1.0, cap=10.0, jitter=False)
+    assert [retry_delay(n, p) for n in (1, 2, 3, 4, 5)] == [1.0, 2.0, 4.0, 8.0, 10.0]
+    j = RetryPolicy(base=1.0, cap=10.0)
+    assert retry_delay(3, j, rng=lambda: 0.5) == 2.0 and retry_delay(3, j, rng=lambda: 0.0) == 0.0
+    assert retry_delay(1, p, retry_after=7) == 7 and retry_delay(1, p, retry_after=99999) == 300.0   # Retry-After wins, bounded
+    assert parse_retry_after("30") == 30.0 and parse_retry_after("nonsense") is None and parse_retry_after(None) is None
+
+
+async def test_call_with_retry_retries_only_safe_errors():
+    import httpx
+    from app.services.integration_resilience import RetryPolicy, TransientError, call_with_retry
+    slept = []
+
+    async def sleep(s):
+        slept.append(s)
+    n = {"c": 0}
+
+    async def flaky():
+        n["c"] += 1
+        if n["c"] < 3:
+            raise TransientError("HTTP 503", retry_after=2 if n["c"] == 1 else None)
+        return "ok"
+    assert await call_with_retry(flaky, RetryPolicy(attempts=3, base=1.0, jitter=False), sleep=sleep) == "ok"
+    assert slept == [2, 2.0]                                         # Retry-After first, then exponential
+    n["c"] = 0
+
+    async def timeout_unknown():                                      # outcome unknown: never retried
+        n["c"] += 1
+        raise httpx.ReadTimeout("slow")
+    with pytest.raises(httpx.ReadTimeout):
+        await call_with_retry(timeout_unknown, RetryPolicy(attempts=3), sleep=sleep)
+    assert n["c"] == 1
+
+    async def connect_down():
+        raise httpx.ConnectError("down")
+    with pytest.raises(httpx.ConnectError):
+        await call_with_retry(connect_down, RetryPolicy(attempts=2, base=0.0), sleep=sleep)
+
+
+def test_circuit_cooldown_doubles_and_sla_rule():
+    from datetime import datetime, timedelta, timezone
+    from app.services.integration_resilience import cooldown_seconds, sla_missed
+    assert [cooldown_seconds(n) for n in (1, 2, 3, 7)] == [60, 120, 240, 3600]
+    now = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+    assert sla_missed(now - timedelta(minutes=61), 60, now) and not sla_missed(now - timedelta(minutes=59), 60, now)
+    assert not sla_missed(None, 60, now)                              # never ran: unknown, not a missed SLA

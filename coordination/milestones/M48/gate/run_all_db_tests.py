@@ -108,6 +108,8 @@ PREP = {
         "20261029_0038", _LC_FX_SNAPSHOT + _LC_LEGACY_ROWS.format(tag="T004"), {}),
     "test_m31_s02_t002_event_schema_governance_db.py": _prep_m31_s02_t002,
     # M60 G1: migrations newer than the template (20270110_015x) are applied by `alembic upgrade head` after the legacy row is seeded.
+    "test_m60_integration_platform_db.py": lambda n: ("20270105_0148", "SELECT 1;\n", {}),   # applies 20270110_0152 (circuit state table)
+    "test_m36_s05_t003_integration_console_db.py": lambda n: ("20270105_0148", "SELECT 1;\n", {}),   # console reads 20270110_0152
     "test_m60_integration_migrations_db.py": lambda n: (
         "20270105_0148",
         "INSERT INTO integration_logs (id, provider, integration_type, status, retry_count, reference) "
