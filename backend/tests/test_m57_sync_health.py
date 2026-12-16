@@ -109,7 +109,8 @@ async def test_sync_health_shows_lag_client_versions_dead_letters_and_pending_pr
             h = (await c.get("/api/v1/identity/sync-health")).json()
             acc = next(a for a in h["accounts"] if a["client_id"] == f"packlab-{s}")
             assert acc["client_version"] == "packlab-server/0.5.8" and acc["last_seen_at"] and acc["last_feed_at"]
-            assert acc["last_feed_sequence"] == h["head_sequence"] and acc["lag"] == 0
+            assert acc["last_feed_sequence"] == h["head_sequence"] and acc["read_lag"] == 0     # M60: lag = head - ACKNOWLEDGED sequence
+            assert acc["acked_sequence"] is None and acc["lag"] == h["head_sequence"]
             assert any(d["type"] == "stock.movement" for d in h["dead_letters"])
             assert h["pending_proposals"] >= 1 and h["commands_7d"].get("rejected", 0) >= 1
 

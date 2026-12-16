@@ -208,6 +208,10 @@ async def test_change_feed_commit_order_tombstones_versions_snapshot_and_expiry(
             await db.execute(text("UPDATE sync_snapshots SET expires_at = now() - interval '1 second' WHERE id = :i"),
                              {"i": manifest["snapshot_id"]})
             await db.commit()
+        from app.services.ecosystem_feed import maintain
+        async with AsyncSessionLocal() as db:                 # M60: retention runs in the background task, not on feed reads
+            await maintain(db, cid)
+            await db.commit()
         expired = await feed("", ok=410)
         assert expired["code"] == "cursor_expired" and expired["retryable"] is False
         assert (await feed(end))["events"] == []                                     # a recent cursor is unaffected

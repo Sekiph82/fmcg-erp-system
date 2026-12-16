@@ -119,7 +119,9 @@ async def sync_health(db: AsyncSession = Depends(get_db)):
     accounts = [{**_sa_out(s), "last_seen_at": s.last_seen_at.isoformat() if s.last_seen_at else None,
                  "client_version": s.client_version, "last_feed_sequence": s.last_feed_sequence,
                  "last_feed_at": s.last_feed_at.isoformat() if s.last_feed_at else None,
-                 "lag": max(int(head) - int(s.last_feed_sequence or 0), 0)} for s in (await db.execute(q)).scalars().all()]
+                 "acked_sequence": s.acked_sequence, "acked_at": s.acked_at.isoformat() if s.acked_at else None,
+                 "read_lag": max(int(head) - int(s.last_feed_sequence or 0), 0),
+                 "lag": max(int(head) - int(s.acked_sequence or 0), 0)} for s in (await db.execute(q)).scalars().all()]
     devices = [{**_device_out(d), "username": u, "client_version": d.client_version} for d, u in (await db.execute(
         select(IdentityDevice, User.username).join(User, User.id == IdentityDevice.user_id)
         .where(IdentityDevice.revoked_at.is_(None)).order_by(IdentityDevice.last_seen_at.desc().nulls_last()).limit(200))).all()]
@@ -136,6 +138,17 @@ async def sync_health(db: AsyncSession = Depends(get_db)):
             "commands_7d": outcomes, "dead_letters": [{**dict(r), "command_id": str(r["command_id"]),
                                                        "received_at": r["received_at"].isoformat()} for r in dead],
             "pending_proposals": int(waiting)}
+
+
+@router.post("/sync-epoch/bump", dependencies=[Depends(require_permission("users", "edit"))])
+async def bump_sync_epoch(db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    """M60 INT-164: run after a database restore. Every change-feed cursor issued before is then cursor_expired, so FormuLab and
+    PackLab take a snapshot and resume from it instead of trusting a position of the lost history."""
+    from app.services.ecosystem_feed import bump_epoch
+    epoch = await bump_epoch(db, user.username)
+    await _audit(db, user, "SYNC_FEED_EPOCH_BUMPED", "sync_feed", epoch, "change-feed epoch bumped (restore)")
+    await db.commit()
+    return {"epoch": epoch}
 
 
 @router.get("/links", dependencies=[Depends(require_permission("users", "view"))])

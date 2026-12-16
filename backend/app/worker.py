@@ -23,6 +23,7 @@ def job_factories():
     from app.services.connect_directory import run_connect_deprovision, run_connect_team_rooms
     from app.services.crm_automation_service import run_crm_automation
     from app.services.crm_chat_service import run_purge
+    from app.services.ecosystem_feed import run_feed_maintainer
     from app.services.email_mailbox_service import run_mailbox_sync
     from app.services.field_daily_summary import run_field_daily_summary
     from app.services.mqtt_bridge import run_mqtt_bridge
@@ -39,6 +40,7 @@ def job_factories():
         ("connect-deprovision", run_connect_deprovision),
         ("connect-team-rooms", run_connect_team_rooms), ("web-push-retry", run_push_retry),
         ("connect-assistant", run_connect_assistant), ("field-daily-summary", run_field_daily_summary),
+        ("sync-feed-maintainer", run_feed_maintainer),
     ]
 
 
