@@ -116,8 +116,8 @@ def _configured(key: str, creds: dict, mail: dict) -> Optional[bool]:
     if key == "EMAIL_SYNC":
         return mail["connected"] > 0
     if key == "ECOMMERCE_SYNC":
-        from app.services.shopify_service import shopify_configured
-        return shopify_configured()
+        from app.services import ecommerce_platforms
+        return bool(ecommerce_platforms.configured_platforms())
     if key == "ETIMS":
         return bool(settings.ETIMS_CONFIGURED)
     if key == "AI_PROVIDERS":
@@ -223,16 +223,28 @@ async def run_sync(db: AsyncSession, key: str, user) -> dict:
             ok = r["failed"] == 0
             result = {"accounts": r["accounts"], "imported": r["imported"], "failed": r["failed"]}
             err = None if ok else f"{r['failed']} mailbox(es) failed; see the mailbox error."
-        else:  # ECOMMERCE_SYNC: Shopify order import
-            from app.services import shopify_service as shopify
-            client = shopify.ShopifyClient.from_settings()
-            try:
-                res = await shopify.import_orders(db, client, None, user.id, limit=50)
-            finally:
-                await client.aclose()
-            ok = not res.errors and not res.failed  # a partial import is reported as failed, with its errors
-            result = {"imported": res.imported, "failed": res.failed}
-            err = None if ok else "; ".join(res.errors[:3])
+        else:  # ECOMMERCE_SYNC: order import for every configured store (Shopify, WooCommerce, Jumia: several can be active)
+            from app.services import ecommerce_platforms
+            imported = failed = 0
+            errors: list[str] = []
+            for plat in ecommerce_platforms.configured_platforms():
+                client = None
+                try:
+                    client = plat.client()
+                    res = await plat.module.import_orders(db, client, None, user.id, limit=50)
+                    await db.commit()
+                    imported, failed = imported + res.imported, failed + res.failed
+                    errors += [f"{plat.label}: {e}" for e in res.errors[:3]]
+                except Exception as e:  # one store failing never hides the others
+                    await db.rollback()
+                    failed += 1
+                    errors.append(f"{plat.label}: {type(e).__name__}: {e}")
+                finally:
+                    if client is not None:
+                        await client.aclose()
+            ok = not errors and not failed  # a partial import is reported as failed, with its errors
+            result = {"imported": imported, "failed": failed}
+            err = None if ok else "; ".join(errors[:3])
     except Exception as e:  # provider error: record it, never claim success
         await db.rollback()
         ok, result, err = False, {}, f"{type(e).__name__}: {e}"
