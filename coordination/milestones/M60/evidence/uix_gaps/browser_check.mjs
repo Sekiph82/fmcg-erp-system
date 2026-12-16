@@ -58,6 +58,7 @@ async function runCheck(name, vpName) {
     const seed = chk.seed ? await chk.seed({ api, vpName }) : {};
     const route = typeof chk.route === "function" ? chk.route(seed) : chk.route;
     res.route = route;
+    if (chk.mock) await chk.mock(page, { FE, BE, seed });
     await page.goto(`${FE}${route}`, { waitUntil: "load", timeout: 120000 });
     await page.getByText(typeof chk.ready === "function" ? chk.ready(seed) : chk.ready).first().waitFor({ timeout: 60000 });
     await page.waitForTimeout(1500);

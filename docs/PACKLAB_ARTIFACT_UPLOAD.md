@@ -31,5 +31,6 @@ Partial uploads not touched for 24 hours (`ECOSYSTEM_UPLOAD_PART_TTL_SECONDS`) a
 
 ## Viewing in the ERP (INT-127)
 Staff open files in the packaging specification screen. In page: PNG/JPEG and SVG (SVG only if it has no script, event handler or
-external reference; shown as an image, so nothing runs) and PDF (browser viewer). GLB 3D follows once the 3D viewer library is added.
+external reference; shown as an image, so nothing runs), PDF (browser viewer) and GLB 3D (`@google/model-viewer`, loaded on demand from the app bundle,
+no CDN; a GLB with Draco/Meshopt/KTX2 compression or an external buffer/image link is not shown, because their decoders or files would load from outside).
 STEP, DXF, STL, OBJ are download-only. The download link always carries nosniff and a restrictive CSP.

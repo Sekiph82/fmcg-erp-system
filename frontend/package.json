@@ -33,6 +33,7 @@
     "audit:workspace-tabs": "node ../scripts/check-workspace-tabs.js"
   },
   "dependencies": {
+    "@google/model-viewer": "4.4.0",
     "@pdfme/common": "6.2.8",
     "@pdfme/schemas": "6.2.8",
     "@pdfme/ui": "6.2.8",

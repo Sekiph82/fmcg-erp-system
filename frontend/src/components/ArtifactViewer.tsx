@@ -2,11 +2,14 @@
 // M60 INT-127: safe in-page viewing of PackLab engineering files. Nothing is rendered from the signed download URL directly (that
 // response is an attachment under a default-src 'none' CSP); the bytes are fetched, wrapped in a Blob of a FIXED type and shown as
 // an <img> (PNG/JPEG/SVG: scripts and external references never run in image mode) or, for PDF, in the browser's own PDF viewer.
-// GLB 3D needs a 3D library that is not installed yet; STEP/DXF/STL/OBJ are download-only.
+// GLB 3D is shown with <model-viewer> (lazy, bundled, no CDN) after glbCheck(); STEP/DXF/STL/OBJ are download-only.
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
-import { svgIsPassive, viewMode } from "@/lib/artifact_view";
+import { glbCheck, svgIsPassive, viewMode } from "@/lib/artifact_view";
+
+const ModelViewer3D = dynamic(() => import("@/components/ModelViewer3D"), { ssr: false });
 
 export type ArtifactRef = { id: string; file_name: string; kind: string | null; media_type?: string };
 const localPath = (url: string) => { const u = new URL(url); return `${u.pathname}${u.search}`; };
@@ -21,6 +24,7 @@ export function ArtifactViewer({ artifact, onError }: { artifact: ArtifactRef; o
   const mode = viewMode(artifact.media_type);
   const [src, setSrc] = useState<string | null>(null);
   const [refused, setRefused] = useState(false);
+  const [modelRefused, setModelRefused] = useState(false);
   useEffect(() => () => { if (src) URL.revokeObjectURL(src); }, [src]);
 
   const download = async () => {
@@ -33,6 +37,7 @@ export function ArtifactViewer({ artifact, onError }: { artifact: ArtifactRef; o
     try {
       const { blob, mediaType } = await fetchBlob(artifact.id);
       if (mediaType === "image/svg+xml" && !svgIsPassive(await blob.text())) { setRefused(true); return; }
+      if (mode === "model" && !glbCheck(await blob.arrayBuffer()).ok) { setModelRefused(true); return; }
       setSrc(URL.createObjectURL(new Blob([blob], { type: mediaType })));   // type fixed from the server's record, never from the file
     } catch (e) { onError(e); }
   };
@@ -43,12 +48,14 @@ export function ArtifactViewer({ artifact, onError }: { artifact: ArtifactRef; o
         onKeyDown={(e) => { if (e.key === "Enter") void download(); }}>{artifact.file_name}</span>
       {mode !== "download" && !src && <button className="ml-1 text-xs border rounded px-1" onClick={view}>{tx("View")}</button>}
       {mode === "download" && <span className="ml-1 text-xs text-gray-500">({tx("download only")})</span>}
+      {modelRefused && <div className="text-xs text-red-700">{tx("This 3D file is compressed or refers to outside files, so it is not shown; download it instead.")}</div>}
       {refused && <div className="text-xs text-red-700">{tx("This file contains active content and is not shown; download it instead.")}</div>}
       {src && (
         <div className="mt-1 border rounded p-1 bg-white">
           {/* eslint-disable-next-line @next/next/no-img-element -- a blob: URL, nothing for next/image to optimise */}
           {mode === "image" && <img src={src} alt={artifact.file_name} className="max-h-96 max-w-full" />}
           {mode === "pdf" && <iframe src={src} title={artifact.file_name} referrerPolicy="no-referrer" className="w-full h-96" />}
+          {mode === "model" && <ModelViewer3D src={src} alt={artifact.file_name} fallback={<button className="underline" onClick={download}>{tx("Download")}</button>} />}
           <button className="text-xs underline" onClick={() => setSrc(null)}>{tx("Close")}</button>
         </div>
       )}

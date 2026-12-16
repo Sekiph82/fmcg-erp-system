@@ -1,0 +1,24 @@
+[
+ {
+  "check": "g8-glb-viewer",
+  "viewport": "desktop",
+  "route": "/dashboard/quality/packaging-specs?open=spec-glb-1",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "plain GLB rendered by model-viewer (desktop); Draco GLB refused with a download hint; no third-party host contacted",
+  "console_errors": [],
+  "bad_api_responses": []
+ },
+ {
+  "check": "g8-glb-viewer",
+  "viewport": "mobile",
+  "route": "/dashboard/quality/packaging-specs?open=spec-glb-1",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "plain GLB rendered by model-viewer (mobile); Draco GLB refused with a download hint; no third-party host contacted",
+  "console_errors": [],
+  "bad_api_responses": []
+ }
+]

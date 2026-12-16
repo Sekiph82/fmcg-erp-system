@@ -87,4 +87,68 @@ export const checks = {
       return "409 warning listed the SKU; continue needs a reason; confirmed with the override reason";
     },
   },
+  // G8 3D view: API answers are mocked (one spec, a plain GLB and a Draco-compressed GLB), the viewer is real.
+  "g8-glb-viewer": {
+    route: "/dashboard/quality/packaging-specs?open=spec-glb-1",
+    ready: "POVU-PKG-BOTTLE-1L",
+    mock: async (page, { FE }) => {
+      const cors = { "access-control-allow-origin": FE, "access-control-allow-credentials": "true", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,OPTIONS" };
+      const art = [{ id: "art-glb-ok", file_name: "bottle-1l.glb", kind: "model", media_type: "model/gltf-binary" }, { id: "art-glb-draco", file_name: "bottle-draco.glb", kind: "model", media_type: "model/gltf-binary" }];
+      const spec = { id: "spec-glb-1", status: "DRAFT", family: "bottle", content_sha256: "0".repeat(64), source_revision_id: "rev-1", designed_dimensions: 0, first_article_recorded: false, approved_by: null,
+        material: { code: "POVU-PKG-BOTTLE-1L", name: "POVU 1 L bottle (synthetic)" }, dimensions: [], first_article: null, artifacts: art };
+      const json = (body) => ({ status: 200, contentType: "application/json", headers: cors, body: JSON.stringify(body) });
+      await page.route(/\/api\/v1\/packaging-specs(\/.*)?(\?.*)?$/, async (route) => {
+        const req = route.request(), u = new URL(req.url());
+        if (req.method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
+        if (u.pathname.endsWith("/api/v1/packaging-specs")) return route.fulfill(json([spec]));
+        if (u.pathname.endsWith("/packaging-specs/spec-glb-1")) return route.fulfill(json(spec));
+        const m = u.pathname.match(/artifacts\/([^/]+)\/download-url$/);
+        if (m) return route.fulfill(json({ url: `${u.origin}/mock/glb/${m[1]}`, media_type: "model/gltf-binary" }));
+        return route.fulfill({ status: 404, headers: cors, body: "{}" });
+      });
+      await page.route(/\/mock\/glb\//, async (route) => {
+        if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
+        const draco = route.request().url().endsWith("art-glb-draco");
+        return route.fulfill({ status: 200, contentType: "model/gltf-binary", headers: cors, body: makeGlb(draco) });
+      });
+    },
+    allow: ["404 "],
+    async action(page, { vpName }) {
+      const ok = page.locator("span", { hasText: "bottle-1l.glb" }).first();
+      await ok.getByRole("button", { name: "View" }).click();
+      await page.getByTestId("model-viewer").waitFor({ timeout: 30000 });
+      const info = await page.evaluate(async () => {
+        const el = document.querySelector("model-viewer");
+        await new Promise((r) => (el.loaded ? r() : el.addEventListener("load", r, { once: true })));
+        return { defined: !!customElements.get("model-viewer"), loaded: !!el.loaded, h: el.getBoundingClientRect().height };
+      });
+      if (!info.defined || !info.loaded) return "FAIL model-viewer not loaded " + JSON.stringify(info);
+      const draco = page.locator("span", { hasText: "bottle-draco.glb" }).first();
+      await draco.getByRole("button", { name: "View" }).click();
+      await page.getByText("compressed or refers to outside files").waitFor({ timeout: 10000 });
+      const external = (await page.evaluate(() => performance.getEntriesByType("resource").map((e) => new URL(e.name).host))).filter((h) => !["localhost:3271", "localhost:8271"].includes(h));
+      if (external.length) return "FAIL third-party requests: " + [...new Set(external)].join(",");
+      return `plain GLB rendered by model-viewer (${vpName}); Draco GLB refused with a download hint; no third-party host contacted`;
+    },
+  },
 };
+
+function makeGlb(draco) {
+  // one triangle: 3 vertices (float32 xyz) = 36 bytes
+  const bin = Buffer.alloc(36);
+  [0, 0, 0, 1, 0, 0, 0, 1, 0].forEach((v, i) => bin.writeFloatLE(v, i * 4));
+  const gltf = { asset: { version: "2.0" }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0 }],
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+    accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: "VEC3", min: [0, 0, 0], max: [1, 1, 0] }],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 36 }], buffers: [{ byteLength: 36 }],
+    ...(draco ? { extensionsUsed: ["KHR_draco_mesh_compression"] } : {}) };
+  let js = JSON.stringify(gltf); while (js.length % 4) js += " ";
+  const jb = Buffer.from(js);
+  const total = 12 + 8 + jb.length + 8 + bin.length;
+  const out = Buffer.alloc(total);
+  out.writeUInt32LE(0x46546c67, 0); out.writeUInt32LE(2, 4); out.writeUInt32LE(total, 8);
+  out.writeUInt32LE(jb.length, 12); out.writeUInt32LE(0x4e4f534a, 16); jb.copy(out, 20);
+  const o = 20 + jb.length;
+  out.writeUInt32LE(bin.length, o); out.writeUInt32LE(0x004e4942, o + 4); bin.copy(out, o + 8);
+  return out;
+}
