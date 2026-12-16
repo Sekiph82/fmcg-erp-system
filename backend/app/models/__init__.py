@@ -658,6 +658,7 @@ from app.models import (  # noqa: F401,E402
     m50_prospecting, m50_service_agent, m50_ai_platform, m50_data_sso,  # M50
     m51_cms_layout, m51_seo, m51_media,  # M51
     m52_reliability, m52_payments, m52_sms,  # M52
+    m60_channels,  # M60
 )
 
 __all__ = [

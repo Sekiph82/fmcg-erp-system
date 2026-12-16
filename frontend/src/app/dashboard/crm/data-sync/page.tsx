@@ -4,6 +4,7 @@
 // M50.S01.T009: every ERP object (dependency order), staged order proposals needing a second person, read-only stock/invoices,
 // conflicts, reconciliation, Parquet input.
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
 import { enumLabel } from "@/lib/enum-labels";
@@ -43,7 +44,7 @@ export default function DataSyncPage() {
   const fields = Object.keys(o.targets[form.target].fields);
   return (
     <div className="p-4 space-y-4 text-sm">
-      <h2 className="text-lg font-semibold">{tx("Data sync & quality")}</h2>
+      <div className="flex items-center justify-between"><h2 className="text-lg font-semibold">{tx("Data sync & quality")}</h2><Link className="text-xs underline" href="/dashboard/crm/data-sync/channels">{tx("Files and channels")}</Link></div>
       {msg && <p role="status" className="text-xs break-all">{msg}</p>}
       {q && <section className="grid md:grid-cols-2 gap-2">{Object.entries(q.now).map(([k, v]) => <div key={k} className="border rounded p-3 bg-white text-xs space-y-1">
         <div className="flex justify-between"><b>{k.replace("_", " ")}</b><span className="text-lg font-semibold">{v.score ?? "—"}</span></div>
