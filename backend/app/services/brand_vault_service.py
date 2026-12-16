@@ -524,13 +524,23 @@ def _dec(x) -> Optional[Decimal]:
         return None
 
 
-async def reconcile_cards(db: AsyncSession, source: str, cards: list[dict]) -> dict:
-    """Compare a CONNECT or Shop product card list [{sku, name, price, image_sha256}] with ERP (name, price) and the active Vault
-    media (image). Name/price/stock belong to ERP, images to the Vault: any difference is reported, never corrected."""
+CARD_SOURCES = ("connect", "shop", "shopify", "woocommerce", "jumia")
+PUBLISHED_SOURCES = ("connect", "shopify", "woocommerce", "jumia")   # the channels the ERP itself publishes product cards to
+ALL_FIELDS = frozenset({"name", "price", "image", "listing"})
+
+
+async def reconcile_cards(db: AsyncSession, source: str, cards: list[dict], fields=frozenset({"name", "price", "image"}),
+                          price_basis: str = "selling") -> dict:
+    """Compare a product card list [{sku, name, price, image_sha256}] of CONNECT, the Shop or a web-shop channel with ERP (name, price)
+    and the active Vault media (image). Name/price/stock belong to ERP, images to the Vault: any difference is reported, never corrected.
+    `fields` limits the comparison to what the channel really carries ("listing" also reports a listed product that is no longer active).
+    `price_basis` "rrp" compares against the company RRP (dealer tier / retail prices are never compared) and skips a card or product without one."""
+    from app.models.dealer_network import DealerPriceGuide
     from app.models.master import Product
-    if source not in ("connect", "shop"):
-        raise HTTPException(422, "source must be connect or shop")
+    if source not in CARD_SOURCES:
+        raise HTTPException(422, "source must be connect, shop, shopify, woocommerce or jumia")
     products = {p.sku: p for p in (await db.execute(select(Product))).scalars()}
+    rrp = ({g.product_id: g.rrp for g in (await db.execute(select(DealerPriceGuide))).scalars()} if price_basis == "rrp" else {})
     packshots = {v.sku: v for v in await active_media(db, None) if v.kind in PACKSHOT_KINDS and v.sku}
     new = 0
     for c in cards:
@@ -539,15 +549,18 @@ async def reconcile_cards(db: AsyncSession, source: str, cards: list[dict]) -> d
         if p is None:
             found.append(("card_unknown_sku", "warning", {"card_name": c.get("name")}))
         else:
-            if (c.get("name") or "") != p.name:
+            if "listing" in fields and not p.is_active:
+                found.append(("card_inactive_product", "warning", {"erp_active": False}))
+            if "name" in fields and (c.get("name") or "") != p.name:
                 found.append(("card_name_mismatch", "warning", {"erp": p.name, "card": c.get("name")}))
-            if _dec(c.get("price")) != _dec(p.selling_price):
-                found.append(("card_price_mismatch", "critical", {"erp": str(_dec(p.selling_price)), "card": str(_dec(c.get("price")))}))
+            expected = _dec(rrp.get(p.id)) if price_basis == "rrp" else _dec(p.selling_price)
+            if "price" in fields and (price_basis != "rrp" or (expected is not None and c.get("price") is not None)) and _dec(c.get("price")) != expected:
+                found.append(("card_price_mismatch", "critical", {"erp": str(expected), "card": str(_dec(c.get("price")))}))
             ps = packshots.get(sku)
             img = (c.get("image_sha256") or "").lower() or None
-            if ps and img != ps.sha256:
+            if "image" in fields and ps and img != ps.sha256:
                 found.append(("card_image_mismatch", "warning", {"erp_active": ps.sha256, "card": img}))
-            if not ps and img:
+            if "image" in fields and not ps and img:
                 found.append(("card_image_not_approved", "warning", {"card": img}))
         for kind, sev, d in found:
             if await _mismatch(db, kind, sku, sev, d, source=source):
@@ -556,6 +569,55 @@ async def reconcile_cards(db: AsyncSession, source: str, cards: list[dict]) -> d
         await _notify(db, f"{source.title()} product cards differ from ERP / Brand Vault",
                       f"{new} new difference(s). Open Brand Vault > Differences to decide.", source)
     return {"cards": len(cards), "new": new}
+
+
+# ── the cards the ERP publishes outward (INT-163): CONNECT's dealer catalogue and the web-shop channels ─────────────────────
+async def connect_cards(db: AsyncSession) -> list[dict]:
+    """What CONNECT's dealer catalogue shows per active product: SKU, name, the company RRP (the consumer price; the dealer's own tier /
+    retail price is never part of a card) and the active Vault packshot."""
+    from app.models.dealer_network import DealerPriceGuide
+    from app.models.master import Product
+    guides = {g.product_id: g.rrp for g in (await db.execute(select(DealerPriceGuide))).scalars()}
+    packs = {v.sku: v.sha256 for v in await active_media(db, None) if v.kind in PACKSHOT_KINDS and v.sku}
+    prods = (await db.execute(select(Product).where(Product.is_active.is_(True)).order_by(Product.sku))).scalars().all()
+    return [{"sku": p.sku, "name": p.name, "price": str(guides[p.id]) if guides.get(p.id) is not None else None,
+             "image_sha256": packs.get(p.sku)} for p in prods]
+
+
+async def channel_cards(db: AsyncSession, platform: str) -> tuple[list[dict], frozenset]:
+    """The listing data the ERP sends to a web-shop channel, from its product mappings: Shopify and WooCommerce get stock only, Jumia also
+    the selling price when JUMIA_PUSH_PRICE is on. A mapping whose ERP product is gone or inactive is reported."""
+    from app.models.integrations import EcommerceProductMapping
+    from app.models.master import Product
+    maps = (await db.execute(select(EcommerceProductMapping).where(EcommerceProductMapping.source_platform == platform))).scalars().all()
+    prods = {p.id: p for p in (await db.execute(select(Product).where(Product.id.in_([m.product_id for m in maps if m.product_id])))).scalars()} if maps else {}
+    push_price = platform == "JUMIA" and bool(settings.JUMIA_PUSH_PRICE)
+    cards = []
+    for m in maps:
+        p = prods.get(m.product_id) if m.product_id else None
+        cards.append({"sku": p.sku if p else (m.external_sku or m.external_product_id), "name": None,
+                      "price": str(p.selling_price) if p is not None and push_price and p.selling_price is not None else None})
+    return cards, frozenset({"listing", "price"} if push_price else {"listing"})
+
+
+async def reconcile_published(db: AsyncSession, sources=PUBLISHED_SOURCES, builders: Optional[dict] = None) -> dict:
+    """Compare the cards the ERP publishes (see above) with ERP and the Brand Vault, for the current company. Idempotent: a difference is
+    raised once (fingerprint), a decided one is not raised again. `builders` lets a test swap a channel's card source."""
+    out: dict[str, Any] = {}
+    for src in sources:
+        try:
+            if builders and src in builders:
+                cards, fields, basis = await builders[src](db)
+            elif src == "connect":
+                cards, fields, basis = await connect_cards(db), frozenset({"name", "price", "image"}), "rrp"
+            else:
+                cards, fields = await channel_cards(db, src.upper())
+                basis = "selling"
+            out[src] = await reconcile_cards(db, src, cards, fields, basis)
+        except Exception as e:  # noqa: BLE001 - one channel never stops the others
+            log.exception("published card reconcile failed for %s", src)
+            out[src] = {"error": type(e).__name__}
+    return out
 
 
 async def decide_mismatch(db: AsyncSession, mid: uuid.UUID, decision: str, note: str, who: str) -> VaultMismatch:
@@ -659,11 +721,31 @@ async def scan_triggers(db: AsyncSession) -> dict:
     return out
 
 
+CARDS_EVERY_S = 3 * 3600
+_cards_last: dict[Any, float] = {}
+
+
+def _cards_due(db: AsyncSession) -> bool:
+    """The published cards are compared every few hours per company (the sync loop itself runs every few minutes). Per process; a restart
+    only means one extra, idempotent comparison."""
+    from app.core.tenant_context import current_company_id
+    key, now = current_company_id.get(), time.monotonic()
+    if now - _cards_last.get(key, -CARDS_EVERY_S) < CARDS_EVERY_S:
+        return False
+    _cards_last[key] = now
+    return True
+
+
 async def run_cycle(db: AsyncSession) -> dict:
     """One sync: SKU push, feed poll, retry of pending downloads/requests, triggers, reconciliation. Safe to repeat."""
     if not configured():
         return {"configured": False}
     out: dict[str, Any] = {"configured": True}
+    if _cards_due(db):
+        try:
+            out["published_cards"] = await reconcile_published(db)
+        except Exception:  # noqa: BLE001
+            log.exception("published card reconcile failed")
     for name, fn in (("sku_push", push_skus), ("webhook", register_webhook), ("feed", poll_feed), ("downloads", retry_downloads),
                      ("requests_pushed", push_pending_requests), ("triggers", scan_triggers), ("reconcile", reconcile)):
         try:

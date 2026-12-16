@@ -531,3 +531,78 @@ async def test_automatic_requests_are_idempotent_and_discontinue_retires_assets(
     assert out2["triggers"]["discontinued"] == 0                       # idempotent
     async with vault.http(keys["erp"]) as v:
         assert (await v.get(f"/v1/skus/{sku}")).json()["status"] == "discontinued"
+
+
+# ── INT-163: the cards the ERP publishes (CONNECT dealer catalogue, web-shop listings) are compared on a schedule / on demand ─────────
+@DB
+async def test_published_cards_reconcile_per_channel_rrp_only_idempotent_and_per_company(world, vault, monkeypatch):
+    w, s = world, world["s"]
+    from app.core.config import settings
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import brand_vault_service as S
+    sku = f"POVU-PUB-1L-{s}"
+    await _sql("INSERT INTO products (id, sku, name, category, uom, units_per_carton, reorder_point, is_active, selling_price, created_at, updated_at) "
+               "VALUES (gen_random_uuid(), :s, 'POVU Publish 1L', 'HOUSEHOLD', 'PCS', 1, 0, true, 100, now(), now())", s=sku)
+    await _sql("INSERT INTO dealer_price_guides (id, product_id, rrp, price_floor, created_at, updated_at) "
+               "SELECT gen_random_uuid(), id, 150, 120, now(), now() FROM products WHERE sku = :s", s=sku)
+    for plat in ("SHOPIFY", "WOOCOMMERCE", "JUMIA"):
+        await _sql("INSERT INTO ecommerce_product_mappings (id, source_platform, external_product_id, external_sku, product_id, sync_status, created_at, updated_at) "
+                   f"SELECT gen_random_uuid(), '{plat}', CAST(:s AS varchar), CAST(:s AS varchar), id, 'SYNCED', now(), now() FROM products WHERE sku = :s", s=sku)
+    monkeypatch.setattr(settings, "JUMIA_PUSH_PRICE", True)
+
+    async def run(**kw):
+        with company_context(w["A"]):
+            async with AsyncSessionLocal() as db:
+                out = await S.reconcile_published(db, **kw)
+                await db.commit()
+                return out
+
+    # what the ERP publishes equals ERP: no finding on any channel. The CONNECT card carries the RRP (150), not the selling price (100)
+    first = await run()
+    assert all(first[c].get("error") is None for c in S.PUBLISHED_SOURCES)
+    assert (await _sql("SELECT count(*) FROM vault_mismatches WHERE sku = :s", s=sku))[0][0] == 0
+    # changed name / RRP / image in CONNECT's card, a changed Jumia price, a Shopify listing of a product that is no longer active
+    changed = {"sku": sku, "name": "POVU Publish 1 L", "price": "999.00", "image_sha256": "ab" * 32}
+    jum = {"sku": sku, "name": None, "price": "1.00"}
+
+    async def connect_b(db):
+        return [changed], frozenset({"name", "price", "image"}), "rrp"
+
+    async def jumia_b(db):
+        return [jum], frozenset({"price"}), "selling"
+    out = await run(builders={"connect": connect_b, "jumia": jumia_b})
+    assert out["connect"]["new"] == 3 and out["jumia"]["new"] == 1          # name, RRP, image-not-approved / price
+    assert out["shopify"]["new"] == 0 and out["woocommerce"]["new"] == 0
+    again = await run(builders={"connect": connect_b, "jumia": jumia_b})
+    assert again["connect"]["new"] == 0 and again["jumia"]["new"] == 0       # idempotent
+    kinds = {(r[0], r[1]) for r in await _sql("SELECT kind, source FROM vault_mismatches WHERE sku = :s", s=sku)}
+    assert {("card_name_mismatch", "connect"), ("card_price_mismatch", "connect"), ("card_image_not_approved", "connect"),
+            ("card_price_mismatch", "jumia")} <= kinds
+    price = (await _sql("SELECT details FROM vault_mismatches WHERE sku = :s AND source = 'connect' AND kind = 'card_price_mismatch'", s=sku))[0][0]
+    assert price == {"erp": "150.00", "card": "999.00"}                      # compared with the RRP, never the selling / dealer price
+    # a product without an RRP is not price-compared at all
+    await _sql("DELETE FROM dealer_price_guides WHERE product_id IN (SELECT id FROM products WHERE sku = :s)", s=sku)
+    await run(builders={"connect": connect_b})
+    n_price = (await _sql("SELECT count(*) FROM vault_mismatches WHERE sku = :s AND source = 'connect' AND kind = 'card_price_mismatch'", s=sku))[0][0]
+    assert n_price == 1
+    # inactive product still listed on the channels
+    await _sql("UPDATE products SET is_active = false WHERE sku = :s", s=sku)
+    gone = await run(sources=("shopify", "woocommerce", "jumia"))
+    assert gone["shopify"]["new"] == 1 and gone["woocommerce"]["new"] == 1 and gone["jumia"]["new"] == 1
+    assert {r[0] for r in await _sql("SELECT kind FROM vault_mismatches WHERE sku = :s AND source = 'shopify'", s=sku)} == {"card_inactive_product"}
+    # another company sees none of it and writes nothing into this one
+    cb = uuid.uuid4()
+    await _sql("INSERT INTO companies (id, name, short_code, country, base_currency, is_active, is_default, created_at, updated_at) "
+               "VALUES (:i, 'POVU Demo Uganda Ltd', :c, 'Uganda', 'UGX', true, false, now(), now())", i=cb, c=f"UG{s[:4]}".upper())
+    with company_context(cb):
+        async with AsyncSessionLocal() as db:
+            other = await S.reconcile_published(db)
+            await db.commit()
+    assert other["connect"]["cards"] == 0 and other["shopify"]["cards"] == 0
+    assert (await _sql("SELECT count(*) FROM vault_mismatches WHERE company_id = :c", c=cb))[0][0] == 0
+    # on demand: marketing.edit only
+    async with client(w["viewer"]) as c:
+        assert (await c.post(f"{B}/reconcile/published")).status_code == 403
+    async with client(w["editor"]) as c:
+        assert (await c.post(f"{B}/reconcile/published")).status_code == 200
