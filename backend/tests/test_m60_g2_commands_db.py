@@ -74,11 +74,13 @@ async def test_concurrent_identical_commands_apply_once_and_keys_are_per_company
             await db.commit()
             other = str(co.id)
         hdr_b = {"Authorization": f"Bearer {token(str(uuid4()), azp=f'packlab-b-{env['s']}', scope='commands.write')}"}
-        doc_b = {**doc, "command_id": str(uuid4()), "company_id": other}
+        doc_b = {**doc, "command_id": str(uuid4()), "company_id": other,
+                 "payload": {**doc["payload"], "warehouse": {"id": str(uuid4()), "code": "WH-OTHER"}}}   # unknown there: a stored refusal
         r = await c.post(URL, json=doc_b, headers=hdr_b)
-        assert r.status_code == 200 and r.headers["Idempotent-Replay"] == "false", r.text
+        assert r.status_code == 200 and r.headers["Idempotent-Replay"] == "false" and r.json()["status"] == "rejected", r.text
+        assert r.json()["error"]["code"] == "validation_failed"
         r2 = await c.post(URL, json=doc_b, headers=hdr_b)
-        assert r2.headers["Idempotent-Replay"] == "true"
+        assert r2.headers["Idempotent-Replay"] == "true", (r.json(), r2.json())
 
 
 @DB
@@ -104,3 +106,84 @@ async def test_retryable_failure_is_not_stored_and_resend_runs_again_int021(monk
         assert r.json()["status"] == "applied" and r.headers["Idempotent-Replay"] == "false" and await stock_qty(env["ids"]) == 7
         r = await c.post(URL, json=doc, headers=env["hdr"])
         assert r.headers["Idempotent-Replay"] == "true" and await stock_qty(env["ids"]) == 7
+
+
+async def _post(c, env, doc, ok=200):
+    r = await c.post(URL, json=doc, headers=env["hdr"])
+    assert r.status_code == ok, r.text
+    from app.services.ecosystem_contract import validate
+    validate("command_result" if ok == 200 else "error", r.json())
+    return r.json()
+
+
+def _mv(env, item, wh, qty, unit, **extra):
+    return {"item": {"id": str(item[0]), "code": item[1]}, "warehouse": {"id": str(wh[0]), "code": wh[1]},
+            "quantity": {"value": str(qty), "unit": unit}, "reason": "Cycle count (synthetic)", **extra}
+
+
+@DB
+@pytest.mark.asyncio
+async def test_units_must_match_or_convert_within_one_dimension_int015():
+    from app.main import app
+    from app.models.inventory import Stock
+    from app.models.master import UnitOfMeasure
+    from tests.m60_g2_support import add_product, stock_rows
+    env = await seed()
+    wh = (env["ids"]["wh"], f"WH-FG-{env['s']}")
+    kg = await add_product(env, UnitOfMeasure.KG, "KGITEM")
+    pcs = (env["ids"]["prod"], f"POVU-DW-500-{env['s']}")
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+        r = await _post(c, env, env["cmd"]("stock.movement", _mv(env, kg, wh, 2, "kg", direction="in")))
+        assert r["status"] == "applied"
+        r = await _post(c, env, env["cmd"]("stock.movement", _mv(env, kg, wh, 500, "g", direction="in")))   # 0.5 kg
+        r = await _post(c, env, env["cmd"]("stock.movement", _mv(env, kg, wh, "0.001", "t", direction="in")))  # 1 kg
+        assert [row.quantity_on_hand for row in await stock_rows(Stock.product_id, kg[0])] == [Decimal("3.500")]
+        for bad_unit in ("L", "pcs", "mL"):     # other dimension
+            r = await _post(c, env, env["cmd"]("stock.movement", _mv(env, kg, wh, 1, bad_unit, direction="in")))
+            assert r["status"] == "rejected" and r["error"]["code"] == "unit_mismatch"
+        r = await _post(c, env, env["cmd"]("stock.movement", _mv(env, kg, wh, "0.0004", "kg", direction="in")))   # below stock precision
+        assert r["status"] == "rejected" and r["error"]["code"] == "unit_mismatch"
+        r = await _post(c, env, env["cmd"]("stock.movement", _mv(env, pcs, wh, 1, "kg", direction="in")))   # count item sent as mass
+        assert r["status"] == "rejected" and r["error"]["code"] == "unit_mismatch"
+        assert [row.quantity_on_hand for row in await stock_rows(Stock.product_id, kg[0])] == [Decimal("3.500")]
+
+
+@DB
+@pytest.mark.asyncio
+async def test_count_targets_the_row_of_warehouse_bin_and_lot_int016_157_158():
+    from app.main import app
+    from app.models.inventory import Stock
+    from app.models.master import UnitOfMeasure
+    from tests.m60_g2_support import add_bins, add_product, add_warehouse, stock_rows
+    env = await seed()
+    wh1 = (env["ids"]["wh"], f"WH-FG-{env['s']}")
+    wh2 = await add_warehouse(env, "B")
+    bins1, bins2 = await add_bins(env), await add_bins(env, ("A1",), wh_id=wh2[0])
+    pid = (env["ids"]["prod"], f"POVU-DW-500-{env['s']}")
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+        # INT-157: the same product counted in different warehouse / rack
+        for wh, loc, n in ((wh1, "A1", 10), (wh1, "B1", 20), (wh2, "A1", 30)):
+            r = await _post(c, env, env["cmd"]("stock.count", _mv(env, pid, wh, n, "pcs", location_code=loc)))
+            assert r["status"] == "applied", r
+        rows = {(r.warehouse_id, r.location_id): r.quantity_on_hand for r in await stock_rows(Stock.product_id, pid[0])}
+        assert rows == {(wh1[0], bins1["A1"]): 10, (wh1[0], bins1["B1"]): 20, (wh2[0], bins2["A1"]): 30}
+        await _post(c, env, env["cmd"]("stock.count", _mv(env, pid, wh1, 12, "pcs", location_code="A1")))     # recount: same row
+        rows = {(r.warehouse_id, r.location_id): r.quantity_on_hand for r in await stock_rows(Stock.product_id, pid[0])}
+        assert rows[(wh1[0], bins1["A1"])] == 12 and len(rows) == 3
+        r = await _post(c, env, env["cmd"]("stock.count", _mv(env, pid, wh1, 5, "pcs", location_code="ZZ9")))   # unknown bin
+        assert r["status"] == "rejected" and r["error"]["code"] == "validation_failed" and "location_code" in r["error"]["detail"]
+        r = await _post(c, env, env["cmd"]("stock.count", _mv(env, pid, wh2, 5, "pcs", location_code="B1")))    # bin of the other warehouse
+        assert r["status"] == "rejected"
+
+        # INT-158: lots - same product, same bin, different lots; a lot-tracked item needs a lot
+        lp = await add_product(env, UnitOfMeasure.PCS, "LOTITEM")
+        for lot, n in (("L-001", 40), ("L-002", 60)):
+            r = await _post(c, env, env["cmd"]("stock.movement", _mv(env, lp, wh1, n, "pcs", direction="in", lot_no=lot)))
+            assert r["status"] == "applied", r
+        r = await _post(c, env, env["cmd"]("stock.count", _mv(env, lp, wh1, 41, "pcs")))                        # no lot
+        assert r["status"] == "rejected" and "lot_no is required" in r["error"]["detail"]
+        r = await _post(c, env, env["cmd"]("stock.count", _mv(env, lp, wh1, 41, "pcs", lot_no="L-NOPE")))
+        assert r["status"] == "rejected" and "Unknown lot" in r["error"]["detail"]
+        r = await _post(c, env, env["cmd"]("stock.count", _mv(env, lp, wh1, 41, "pcs", lot_no="L-001")))
+        assert r["status"] == "applied"
+        assert sorted(x.quantity_on_hand for x in await stock_rows(Stock.product_id, lp[0])) == [41, 60]

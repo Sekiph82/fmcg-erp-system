@@ -81,9 +81,9 @@ async def current_version(db: AsyncSession, company_id, record_id) -> int:
                                   "AND sequence IS NOT NULL"), {"c": company_id, "r": record_id})).scalar()
 
 
-async def _stock(db: AsyncSession, cmd: dict, user_id) -> dict:
+async def _stock(db: AsyncSession, cmd: dict, user_id, service_company) -> dict:
     """stock.movement / stock.count / stock.correction on the ERP ledger (products)."""
-    from app.models.inventory import Stock
+    from app.models.inventory import Stock, StockType
     from app.models.master import Product, Warehouse
     from app.schemas.inventory import StockEntryRequest, StockIssueRequest
     from app.services import inventory_service as inv
@@ -104,20 +104,27 @@ async def _stock(db: AsyncSession, cmd: dict, user_id) -> dict:
     if item is None or item.sku != p["item"]["code"]:
         raise CommandError(422, "validation_failed", "Stock commands move ERP products (id and SKU must both match); materials are "
                                                      "received and issued through ERP goods receipt and production.")
-    qty = Decimal(p["quantity"]["value"])
+    from app.services import ecosystem_stock as es
+    qty = es.to_erp_unit(p["quantity"]["value"], p["quantity"]["unit"], item.uom)     # INT-015: unit_mismatch unless convertible
+    loc = await es.resolve_location(db, wh.id, p.get("location_code"))                  # INT-016: unknown bin -> 422
+    loc_id = loc.id if loc else None
     if cmd["type"] == "stock.count":
-        stock = (await db.execute(select(Stock).where(Stock.warehouse_id == wh.id, Stock.product_id == item.id,
-                                                      Stock.lot_id.is_(None)))).scalar_one_or_none()
+        lot = await es.resolve_lot(db, "product", item.id, p.get("lot_no"))             # lot required when the item is lot-tracked
+        stock = await es.stock_row(db, "product", wh.id, loc_id, item.id, lot.id if lot else None)
         if stock is None:
-            mv = await inv.stock_entry(db, StockEntryRequest(product_id=item.id, warehouse_id=wh.id, quantity=qty, reference=ref,
-                                                             notes=f"count: {p['reason']}"), user_id)
-        else:
-            mv = await inv.adjust_stock_record(db, stock.id, qty, p["reason"], ref, user_id)
+            stock = Stock(stock_type=StockType.PRODUCT, warehouse_id=wh.id, product_id=item.id, lot_id=lot.id if lot else None,
+                          location_id=loc_id, quantity_on_hand=Decimal(0), quantity_reserved=Decimal(0), quantity_available=Decimal(0))
+            db.add(stock)
+            await db.flush()
+        if stock.quantity_on_hand == qty:
+            return {"entity": "stock_balance", "record_id": str(stock.id)}              # counted = book: nothing to adjust
+        mv = await inv.adjust_stock_record(db, stock.id, qty, p["reason"], ref, user_id)
         return {"entity": "stock_balance", "record_id": str(mv.id)}
     if p.get("direction") not in ("in", "out"):
         raise CommandError(422, "validation_failed", "A stock movement needs direction in or out.")
+    lot = await es.resolve_lot(db, "product", item.id, p.get("lot_no"), create=p["direction"] == "in")
     req = dict(product_id=item.id, warehouse_id=wh.id, quantity=qty, lot_number=p.get("lot_no"), reference=ref, notes=p["reason"],
-               idempotency_key=cmd["idempotency_key"][:64])
+               location_id=loc_id, idempotency_key=es.stock_ref(str(service_company), cmd["idempotency_key"]))
     mv = await (inv.stock_entry(db, StockEntryRequest(**req), user_id) if p["direction"] == "in"
                 else inv.stock_issue(db, StockIssueRequest(**req), user_id))
     return {"entity": "stock_balance", "record_id": str(mv.id)}
@@ -183,7 +190,7 @@ async def _apply(db: AsyncSession, cmd: dict, service, user_id) -> dict:
     if t in PROPOSALS:
         return {"status": "pending_approval", "approval_request_id": cmd["command_id"]}
     if t.startswith("stock."):
-        return {"status": "applied", **await _stock(db, cmd, user_id)}
+        return {"status": "applied", **await _stock(db, cmd, user_id, service.company_id)}
     if t in PACKAGING_EVIDENCE:
         p = cmd["payload"]
         try:

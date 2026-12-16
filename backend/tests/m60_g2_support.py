@@ -98,3 +98,51 @@ async def stock_qty(ids):
         v = (await db.execute(select(func.sum(Stock.quantity_on_hand)).where(Stock.product_id == ids["prod"],
                                                                               Stock.warehouse_id == ids["wh"]))).scalar()
         return v or Decimal("0")
+
+
+async def add_bins(env, codes=("A1", "B1"), wh_id=None, zone_type="FINISHED_GOODS"):
+    """Storage locations `codes` in the seed warehouse (or wh_id); -> {code: location id}."""
+    from app.db.session import AsyncSessionLocal
+    from app.models.wms import StorageLocation, WarehouseZone, ZoneType
+    async with AsyncSessionLocal() as db:
+        z = WarehouseZone(warehouse_id=wh_id or env["ids"]["wh"], code=f"Z{uuid4().hex[:6]}", name="POVU zone",
+                          zone_type=ZoneType(zone_type))
+        db.add(z)
+        await db.flush()
+        locs = {c: StorageLocation(zone_id=z.id, code=c, name=f"Bin {c}") for c in codes}
+        db.add_all(locs.values())
+        await db.commit()
+        return {c: l.id for c, l in locs.items()}
+
+
+async def add_product(env, uom, suffix):
+    from app.db.session import AsyncSessionLocal
+    from app.models.master import Product, ProductCategory
+    async with AsyncSessionLocal() as db:
+        pr = Product(sku=f"POVU-{suffix}-{env['s']}", name=f"POVU {suffix} {env['s']}", category=ProductCategory.HOUSEHOLD, uom=uom)
+        db.add(pr)
+        await db.commit()
+        return pr.id, pr.sku
+
+
+async def add_warehouse(env, tag):
+    from sqlalchemy import select
+
+    from app.db.session import AsyncSessionLocal
+    from app.models.company import Company
+    from app.models.master import Warehouse, WarehouseType
+    async with AsyncSessionLocal() as db:
+        co = (await db.execute(select(Company).limit(1))).scalar_one()
+        w = Warehouse(code=f"WH-{tag}-{env['s']}", name=f"POVU {tag} {env['s']}", warehouse_type=WarehouseType.FINISHED_GOODS, company_id=co.id)
+        db.add(w)
+        await db.commit()
+        return w.id, w.code
+
+
+async def stock_rows(item_col, item_id):
+    from sqlalchemy import select
+
+    from app.db.session import AsyncSessionLocal
+    from app.models.inventory import Stock
+    async with AsyncSessionLocal() as db:
+        return (await db.execute(select(Stock).where(item_col == item_id))).scalars().all()
