@@ -129,8 +129,8 @@ async def get_portal_user(request: Request, db: AsyncSession = Depends(get_db)):
 
 
 # Portal routes the CONNECT app may use with the person's Matrix session (ordering and its status); everything else needs the portal cookie
-CONNECT_PORTAL_PATHS = re.compile(r"^/api/v1/portal-self/(me|assistant|catalog|payment-options|promotions|vans/live|orders(/quote|/[0-9a-f-]{36}(/cancel)?)?|invoices/[0-9a-f-]{36}/pay-link)$")
-CONNECT_DEALER_PATHS = re.compile(r"^/api/v1/dealer-self/(me|retailers|orders|orders/[0-9a-f-]{36}(/(accept|reject|deliver))?|stock|stock/adjust|purchases|purchases/[0-9a-f-]{36}/receive|prices|prices/[0-9a-f-]{36})$")   # M60.G10 dealer screens
+CONNECT_PORTAL_PATHS = re.compile(r"^/api/v1/portal-self/(me|assistant|catalog|payment-options|promotions|vans/live|orders(/quote|/[0-9a-f-]{36}(/(cancel|pay-mpesa))?)?|invoices/[0-9a-f-]{36}/pay-link)$")
+CONNECT_DEALER_PATHS = re.compile(r"^/api/v1/dealer-self/(me|retailers|orders|orders/[0-9a-f-]{36}(/(accept|reject|deliver|request-payment))?|stock|stock/adjust|purchases|purchases/[0-9a-f-]{36}/receive|prices|prices/[0-9a-f-]{36}|mpesa-account|mpesa-account/register-c2b|statement|payments|payments/review|payments/[0-9a-f-]{36}/(status|assign|resolve))$")   # M60.G10 dealer screens
 _PARTNER_MXID = re.compile(r"^@p-([0-9a-f]{32}):")
 
 

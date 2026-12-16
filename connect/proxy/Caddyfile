@@ -34,10 +34,24 @@ http://localhost:8448, http://livekit.localhost:8448 {
 	}
 	# Self-service ordering (M54.S01.T002): only the partner portal's ordering routes; the ERP accepts the person's Matrix token there
 	# (checked with Synapse) and only for @p-<portal user> accounts
-	@erporders path_regexp ^/erp-api/api/v1/portal-self/(me|assistant|catalog|payment-options|promotions|orders(/quote|/[0-9a-f-]{36}(/cancel)?)?|invoices/[0-9a-f-]{36}/pay-link)$
+	# (same list as CONNECT_PORTAL_PATHS in backend/app/core/external_auth.py: van map M52, M-Pesa payment of a dealer order M60.G10b)
+	@erporders path_regexp ^/erp-api/api/v1/portal-self/(me|assistant|catalog|payment-options|promotions|vans/live|orders(/quote|/[0-9a-f-]{36}(/(cancel|pay-mpesa))?)?|invoices/[0-9a-f-]{36}/pay-link)$
 	handle @erporders {
 		uri strip_prefix /erp-api
 		reverse_proxy {$ERP_API_UPSTREAM:host.docker.internal:8000}
+	}
+	# Dealer screens (M60.G10, M-Pesa M60.G10b): same list as CONNECT_DEALER_PATHS; Safaricom's callbacks are NOT proxied here (the ERP's own public address takes them)
+	@erpdealer path_regexp ^/erp-api/api/v1/dealer-self/(me|retailers|orders|orders/[0-9a-f-]{36}(/(accept|reject|deliver|request-payment))?|stock|stock/adjust|purchases|purchases/[0-9a-f-]{36}/receive|prices|prices/[0-9a-f-]{36}|mpesa-account|mpesa-account/register-c2b|statement|payments|payments/review|payments/[0-9a-f-]{36}/(status|assign|resolve))$
+	handle @erpdealer {
+		uri strip_prefix /erp-api
+		reverse_proxy {$ERP_API_UPSTREAM:host.docker.internal:8000}
+	}
+	# Base map (M60.S01.T010): the Kenya PMTiles file from our own disk (docker volume ./.local/maps -> /srv/maps); Caddy answers the
+	# byte-range requests the map makes. No file there = a 404 and the app shows positions without a base map.
+	handle /maps/* {
+		root * /srv
+		header Cache-Control "public, max-age=86400"
+		file_server
 	}
 	handle /_synapse/client/* {
 		reverse_proxy synapse:8008

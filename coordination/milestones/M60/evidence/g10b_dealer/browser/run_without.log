@@ -1,0 +1,83 @@
+PASS [desktop-1366x768] the shop sees its dealer's list (supplied by)
+PASS [desktop-1366x768] only M-Pesa is offered, no cash
+PASS [desktop-1366x768] new order: axe has no serious/critical issue
+PASS [desktop-1366x768] new order: no console / page errors, no failed request
+PASS [desktop-1366x768] new order: no sideways scrolling
+PASS [desktop-1366x768] order placed with a dealer order number
+PASS [desktop-1366x768] order placed: axe has no serious/critical issue
+PASS [desktop-1366x768] order placed: no console / page errors, no failed request
+PASS [desktop-1366x768] order placed: no sideways scrolling
+PASS [desktop-1366x768] dealer sees the order, unpaid, with its pay code
+PASS [desktop-1366x768] dealer order new: axe has no serious/critical issue
+PASS [desktop-1366x768] dealer order new: no console / page errors, no failed request
+PASS [desktop-1366x768] dealer order new: no sideways scrolling
+PASS [desktop-1366x768] after accepting, the dealer can ask for M-Pesa payment
+PASS [desktop-1366x768] order to pay: axe has no serious/critical issue
+PASS [desktop-1366x768] order to pay: no console / page errors, no failed request
+PASS [desktop-1366x768] order to pay: no sideways scrolling
+PASS [desktop-1366x768] the prompt went to the dealer's own shortcode with the order's pay code
+PASS [desktop-1366x768] the dealer's account view has no secret
+PASS [desktop-1366x768] Safaricom's callback is accepted without a session
+PASS [desktop-1366x768] the shop's screen shows Paid after the prompt is answered (it checks every 5 seconds)
+PASS [desktop-1366x768] the receipt number is shown to the shop
+PASS [desktop-1366x768] order paid: axe has no serious/critical issue
+PASS [desktop-1366x768] order paid: no console / page errors, no failed request
+PASS [desktop-1366x768] order paid: no sideways scrolling
+PASS [desktop-1366x768] the duplicate callback booked nothing twice
+PASS [desktop-1366x768] the dealer's statement lists the M-Pesa receipt
+PASS [desktop-1366x768] an unknown payment waits in the review list
+PASS [desktop-1366x768] the dealer sees how to pay POVU (Paybill and dealer code)
+PASS [desktop-1366x768] dealer M-Pesa: axe has no serious/critical issue
+PASS [desktop-1366x768] dealer M-Pesa: no console / page errors, no failed request
+PASS [desktop-1366x768] dealer M-Pesa: no sideways scrolling
+PASS [desktop-1366x768] closing the review item removes it from the list
+PASS [desktop-1366x768] the dealer's shops are drawn on the map
+PASS [desktop-1366x768] without the PMTiles file the markers still show and a note says so
+PASS [desktop-1366x768] dealer shops map: axe has no serious/critical issue
+PASS [desktop-1366x768] dealer shops map: no console / page errors, no failed request
+PASS [desktop-1366x768] dealer shops map: no sideways scrolling
+PASS [desktop-1366x768] van map: axe has no serious/critical issue
+PASS [desktop-1366x768] van map: no console / page errors, no failed request
+PASS [desktop-1366x768] van map: no sideways scrolling
+PASS [phone-375x812] the shop sees its dealer's list (supplied by)
+PASS [phone-375x812] only M-Pesa is offered, no cash
+PASS [phone-375x812] new order: axe has no serious/critical issue
+PASS [phone-375x812] new order: no console / page errors, no failed request
+PASS [phone-375x812] new order: no sideways scrolling
+PASS [phone-375x812] order placed with a dealer order number
+PASS [phone-375x812] order placed: axe has no serious/critical issue
+PASS [phone-375x812] order placed: no console / page errors, no failed request
+PASS [phone-375x812] order placed: no sideways scrolling
+PASS [phone-375x812] dealer sees the order, unpaid, with its pay code
+PASS [phone-375x812] dealer order new: axe has no serious/critical issue
+PASS [phone-375x812] dealer order new: no console / page errors, no failed request
+PASS [phone-375x812] dealer order new: no sideways scrolling
+PASS [phone-375x812] after accepting, the dealer can ask for M-Pesa payment
+PASS [phone-375x812] order to pay: axe has no serious/critical issue
+PASS [phone-375x812] order to pay: no console / page errors, no failed request
+PASS [phone-375x812] order to pay: no sideways scrolling
+PASS [phone-375x812] the prompt went to the dealer's own shortcode with the order's pay code
+PASS [phone-375x812] the dealer's account view has no secret
+PASS [phone-375x812] Safaricom's callback is accepted without a session
+PASS [phone-375x812] the shop's screen shows Paid after the prompt is answered (it checks every 5 seconds)
+PASS [phone-375x812] the receipt number is shown to the shop
+PASS [phone-375x812] order paid: axe has no serious/critical issue
+PASS [phone-375x812] order paid: no console / page errors, no failed request
+PASS [phone-375x812] order paid: no sideways scrolling
+PASS [phone-375x812] the duplicate callback booked nothing twice
+PASS [phone-375x812] the dealer's statement lists the M-Pesa receipt
+PASS [phone-375x812] an unknown payment waits in the review list
+PASS [phone-375x812] the dealer sees how to pay POVU (Paybill and dealer code)
+PASS [phone-375x812] dealer M-Pesa: axe has no serious/critical issue
+PASS [phone-375x812] dealer M-Pesa: no console / page errors, no failed request
+PASS [phone-375x812] dealer M-Pesa: no sideways scrolling
+PASS [phone-375x812] closing the review item removes it from the list
+PASS [phone-375x812] the dealer's shops are drawn on the map
+PASS [phone-375x812] without the PMTiles file the markers still show and a note says so
+PASS [phone-375x812] dealer shops map: axe has no serious/critical issue
+PASS [phone-375x812] dealer shops map: no console / page errors, no failed request
+PASS [phone-375x812] dealer shops map: no sideways scrolling
+PASS [phone-375x812] van map: axe has no serious/critical issue
+PASS [phone-375x812] van map: no console / page errors, no failed request
+PASS [phone-375x812] van map: no sideways scrolling
+ALL PASSED

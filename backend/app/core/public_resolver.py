@@ -300,6 +300,17 @@ rule(r"^/integrations/mpesa/reversal-result$", _query("mpesa_transactions", "mpe
 rule(r"^/(integrations|sales|moto-sales)/mpesa/callback", _checkout, "CheckoutRequestID in the body, else the company holding that callback secret")
 
 
+rule(r"^/dealer-self/mpesa/(?:stk-callback|c2b)/([^/]+)", _path("dealer_mpesa_accounts", "callback_token_hash", transform=sha256),
+     "the dealer M-Pesa account holding the token in the callback address (sha256 of it)")
+
+
+async def _company_c2b(request, m, db):
+    return _by_secret("MPESA_CALLBACK_SECRET", request.query_params.get("token", ""))
+
+
+rule(r"^/dealer-self/mpesa/company-c2b/", _company_c2b, "the company holding that M-Pesa callback secret (company Paybill, dealer pays)")
+
+
 async def _whatsapp(request, m, db):
     if request.method == "GET":
         token = request.query_params.get("hub.verify_token", "")

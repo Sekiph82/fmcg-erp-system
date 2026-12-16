@@ -78,6 +78,7 @@ services:
               "../frontend/public/favicon.ico:/srv/povu-brand/favicon.ico:ro",
               "./.upstream/banner:/srv/povu-modules/banner:ro",                  # Element banner module (scripts/fetch_sources.sh)
               "./i18n:/srv/povu-i18n:ro",                                      # Element Swahili + language list
+              "./.local/maps:/srv/maps:ro",                                    # Kenya base map kenya.pmtiles (docs/MAP_TILES.md), optional
               "./app/dist:/srv/povu-app:ro"]                                   # POVU CONNECT app (cd app && npm ci && npm run build)
     environment: ["ERP_API_UPSTREAM=${ERP_API_UPSTREAM:-host.docker.internal:8000}"]   # ERP API for partner phone sign-in only
     depends_on: [synapse, element, livekit, lk-jwt]

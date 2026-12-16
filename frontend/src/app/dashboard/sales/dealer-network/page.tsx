@@ -4,18 +4,18 @@
 // RRP and price floor, dealer stock and sell-out. The dealer's own screens are in POVU CONNECT.
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { dealerApi, type Dealer, type RetailerRow } from "@/lib/dealer-network";
+import { dealerApi, type Dealer, type MpesaAccountIn, type RetailerRow } from "@/lib/dealer-network";
 import { Table } from "@/components/ui/Table";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { tx } from "@/lib/i18n/core";
 
-type Tab = "dealers" | "retailers" | "guides" | "stock" | "sellout";
+type Tab = "dealers" | "retailers" | "guides" | "stock" | "sellout" | "mpesa";
 const errText = (e: unknown) => (e as { response?: { data?: { detail?: string } } })?.response?.data?.detail ?? tx("Something went wrong.");
 
 export default function DealerNetworkPage() {
   const [tab, setTab] = useState<Tab>("dealers");
-  const tabs: [Tab, string][] = [["dealers", tx("Dealers")], ["retailers", tx("Retailers")], ["guides", tx("RRP and price floor")], ["stock", tx("Dealer stock")], ["sellout", tx("Sell-out")]];
+  const tabs: [Tab, string][] = [["dealers", tx("Dealers")], ["retailers", tx("Retailers")], ["guides", tx("RRP and price floor")], ["stock", tx("Dealer stock")], ["sellout", tx("Sell-out")], ["mpesa", tx("M-Pesa")]];
   return (
     <div>
       <h1 className="text-2xl font-bold text-gray-900">{tx("Dealer network")}</h1>
@@ -30,6 +30,7 @@ export default function DealerNetworkPage() {
       {tab === "guides" && <Guides />}
       {tab === "stock" && <StockTab />}
       {tab === "sellout" && <SellOutTab />}
+      {tab === "mpesa" && <MpesaTab />}
     </div>
   );
 }
@@ -187,6 +188,104 @@ function SellOutTab() {
         { header: tx("Name"), accessor: "name" }, { header: tx("Orders"), accessor: "orders" }, { header: tx("Quantity"), accessor: "quantity" },
         { header: tx("Value"), accessor: (r) => r.value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) },
       ]} />
+    </div>
+  );
+}
+
+const EMPTY_ACCOUNT: MpesaAccountIn = { kind: "paybill", shortcode: "", till_number: "", account_rule: "order_code", environment: "sandbox", consumer_key: "", consumer_secret: "", passkey: "", is_active: true };
+
+// A dealer's own M-Pesa number (Paybill or Buy Goods till) with its Daraja keys, and the receipts nobody could be matched to.
+function MpesaTab() {
+  const qc = useQueryClient();
+  const [dealer, setDealer] = useState("");
+  const [form, setForm] = useState<MpesaAccountIn>(EMPTY_ACCOUNT);
+  const [err, setErr] = useState("");
+  const [note, setNote] = useState<Record<string, string>>({});
+  const [target, setTarget] = useState<Record<string, string>>({});
+  const dealers = useQuery({ queryKey: ["dn-dealers"], queryFn: dealerApi.dealers });
+  const acct = useQuery({ queryKey: ["dn-mpesa", dealer], queryFn: () => dealerApi.mpesaAccount(dealer), enabled: !!dealer });
+  const review = useQuery({ queryKey: ["dn-mpesa-review"], queryFn: dealerApi.mpesaReview });
+  const payments = useQuery({ queryKey: ["dn-mpesa-pay", dealer], queryFn: () => dealerApi.mpesaPayments(dealer || undefined) });
+  const a = acct.data;
+  const pick = (id: string) => {
+    setDealer(id);
+    setForm(EMPTY_ACCOUNT);
+    dealerApi.mpesaAccount(id).then((x) => x.configured && setForm({ ...EMPTY_ACCOUNT, kind: x.kind ?? "paybill", shortcode: x.shortcode ?? "", till_number: x.till_number ?? "",
+      account_rule: x.account_rule ?? "order_code", environment: x.environment ?? "sandbox", is_active: x.is_active ?? true })).catch(() => undefined);
+  };
+  const save = useMutation({
+    mutationFn: () => dealerApi.putMpesaAccount(dealer, { ...form, till_number: form.till_number || null }),
+    onSuccess: () => { setErr(""); setForm((f) => ({ ...f, consumer_key: "", consumer_secret: "", passkey: "" })); qc.invalidateQueries({ queryKey: ["dn-mpesa", dealer] }); },
+    onError: (e) => setErr(errText(e)),
+  });
+  const done = () => { setErr(""); qc.invalidateQueries({ queryKey: ["dn-mpesa-review"] }); qc.invalidateQueries({ queryKey: ["dn-mpesa-pay"] }); };
+  const give = useMutation({ mutationFn: (id: string) => dealerApi.assignPaymentDealer(id, target[id]), onSuccess: done, onError: (e) => setErr(errText(e)) });
+  const close = useMutation({ mutationFn: (id: string) => dealerApi.resolvePayment(id, note[id] ?? ""), onSuccess: done, onError: (e) => setErr(errText(e)) });
+  const set = (k: keyof MpesaAccountIn) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
+  const cls = "rounded border border-gray-300 px-2 py-1 text-sm";
+  return (
+    <div className="space-y-6">
+      {err && <p role="alert" className="text-sm text-red-600">{err}</p>}
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold text-gray-900">{tx("Dealer M-Pesa number")}</h2>
+        <p className="text-sm text-gray-500">{tx("Retailers pay a dealer into the dealer's own Paybill or till. The keys are kept encrypted and are never shown again.")}</p>
+        <select aria-label={tx("Dealer")} value={dealer} onChange={(e) => pick(e.target.value)} className={cls}>
+          <option value="">{tx("Choose a dealer")}</option>
+          {(dealers.data ?? []).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+        </select>
+        {dealer && (
+          <div className="space-y-3">
+            <p role="status" className="text-sm text-gray-700">{a?.ready ? tx("M-Pesa is ready for this dealer.") : tx("M-Pesa is not ready for this dealer yet.")}
+              {a?.credentials && ` ${tx("Keys saved")}: ${Object.entries(a.credentials).filter(([, v]) => v).length}/3`}</p>
+            <div className="flex flex-wrap items-end gap-2">
+              <label className="text-sm text-gray-700">{tx("Type")}
+                <select value={form.kind} onChange={set("kind")} className={`${cls} ml-1`}><option value="paybill">{tx("Paybill")}</option><option value="till">{tx("Buy Goods till")}</option></select></label>
+              <Input label={tx("Paybill or store number")} value={form.shortcode} onChange={set("shortcode")} />
+              {form.kind === "till" && <Input label={tx("Till number")} value={form.till_number ?? ""} onChange={set("till_number")} />}
+              <label className="text-sm text-gray-700">{tx("Payer types")}
+                <select value={form.account_rule} onChange={set("account_rule")} className={`${cls} ml-1`}><option value="order_code">{tx("Order pay code")}</option><option value="retailer_code">{tx("Retailer code")}</option></select></label>
+              <label className="text-sm text-gray-700">{tx("Environment")}
+                <select value={form.environment} onChange={set("environment")} className={`${cls} ml-1`}><option value="sandbox">{tx("Sandbox")}</option><option value="production">{tx("Production")}</option></select></label>
+            </div>
+            <div className="flex flex-wrap items-end gap-2">
+              <Input label={tx("Consumer key")} type="password" autoComplete="off" value={form.consumer_key ?? ""} onChange={set("consumer_key")} />
+              <Input label={tx("Consumer secret")} type="password" autoComplete="off" value={form.consumer_secret ?? ""} onChange={set("consumer_secret")} />
+              <Input label={tx("Passkey")} type="password" autoComplete="off" value={form.passkey ?? ""} onChange={set("passkey")} />
+              <Button disabled={!form.shortcode || save.isPending} onClick={() => save.mutate()}>{tx("Save M-Pesa number")}</Button>
+            </div>
+            {a?.urls && (
+              <div className="rounded border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700">
+                <p className="mb-1 font-medium">{tx("Addresses for the dealer's Daraja app")}</p>
+                <p className="font-mono break-all">{a.urls.stk_callback}</p>
+                <p className="font-mono break-all">{a.urls.c2b_validation}</p>
+                <p className="font-mono break-all">{a.urls.c2b_confirmation}</p>
+              </div>)}
+            {a && <p className="text-sm text-gray-600">{tx("The dealer pays the company Paybill {paybill} with the account {account}.", { paybill: a.company_paybill.shortcode ?? "-", account: a.company_paybill.account ?? "-" })}</p>}
+          </div>)}
+      </section>
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold text-gray-900">{tx("Payments waiting for review")}</h2>
+        <Table keyField={(r) => r.id} data={review.data ?? []} columns={[
+          { header: tx("Receipt"), accessor: (r) => r.receipt ?? "", className: "font-mono text-xs" }, { header: tx("Dealer"), accessor: (r) => r.dealer ?? "-" },
+          { header: tx("Amount"), accessor: (r) => r.amount ?? 0 }, { header: tx("Account typed"), accessor: (r) => r.bill_ref ?? "" }, { header: tx("Why"), accessor: (r) => r.review_note ?? "" },
+          { header: tx("Action"), accessor: (r) => (
+            <div className="flex flex-wrap items-center gap-1">
+              {r.direction === "upstream" && r.applied === 0 && (<>
+                <select aria-label={tx("Dealer")} value={target[r.id] ?? ""} onChange={(e) => setTarget({ ...target, [r.id]: e.target.value })} className={cls}>
+                  <option value="">{tx("Choose a dealer")}</option>{(dealers.data ?? []).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select>
+                <Button disabled={!target[r.id]} onClick={() => give.mutate(r.id)}>{tx("Book for dealer")}</Button></>)}
+              <input aria-label={tx("Note")} placeholder={tx("Note")} value={note[r.id] ?? ""} onChange={(e) => setNote({ ...note, [r.id]: e.target.value })} className={cls} />
+              <Button variant="secondary" disabled={(note[r.id] ?? "").trim().length < 3} onClick={() => close.mutate(r.id)}>{tx("Close")}</Button>
+            </div>) },
+        ]} />
+      </section>
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold text-gray-900">{tx("M-Pesa receipts")}</h2>
+        <Table keyField={(r) => r.id} data={payments.data ?? []} columns={[
+          { header: tx("Receipt"), accessor: (r) => r.receipt ?? "", className: "font-mono text-xs" }, { header: tx("Status"), accessor: "status" }, { header: tx("Match"), accessor: "match_status" },
+          { header: tx("Amount"), accessor: (r) => r.amount ?? 0 }, { header: tx("Applied"), accessor: "applied" }, { header: tx("Paid"), accessor: (r) => r.paid_at?.slice(0, 16).replace("T", " ") ?? "" },
+        ]} />
+      </section>
     </div>
   );
 }

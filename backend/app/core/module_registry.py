@@ -747,6 +747,11 @@ PUBLIC_ROUTES: frozenset[tuple[str, str]] = frozenset({
     ("/supplier-self/connect/otp/verify", "POST"),
     ("/integrations/mpesa/callback", "POST"),
     ("/integrations/mpesa/reversal-result", "POST"),   # Daraja Reversal result/timeout (shared-secret token + our own CheckoutRequestID)        # Safaricom Daraja callbacks (shared-secret token)
+    ("/dealer-self/mpesa/stk-callback/{token}", "POST"),   # M60.G10b a dealer's Daraja callbacks: the secret address (token) is the credential
+    ("/dealer-self/mpesa/c2b/{token}/validation", "POST"),
+    ("/dealer-self/mpesa/c2b/{token}/confirmation", "POST"),
+    ("/dealer-self/mpesa/company-c2b/validation", "POST"),   # the company Paybill (a dealer pays with its dealer code): shared callback secret
+    ("/dealer-self/mpesa/company-c2b/confirmation", "POST"),
     ("/sales/mpesa/callback", "POST"),
     ("/moto-sales/mpesa/callback", "POST"),
     ("/whatsapp/webhook", "GET"),                    # Meta verify-token handshake

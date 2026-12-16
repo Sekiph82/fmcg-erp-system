@@ -127,7 +127,10 @@ class DealerOrder(Base, TimestampMixin):
     order_date = Column(Date, nullable=False)
     requested_delivery_date = Column(Date, nullable=False)
     currency = Column(String(10), nullable=False, default="KES")
-    payment_method = Column(String(20), nullable=False, default="cash")
+    payment_method = Column(String(20), nullable=False, default="mpesa")   # dealers are paid through M-Pesa (owner decision 2026-12-16)
+    pay_code = Column(String(12), nullable=True)                           # short account number the payer types / the STK reference
+    paid_amount = Column(Numeric(16, 2), nullable=False, default=0)
+    payment_status = Column(String(10), nullable=False, default="UNPAID")  # UNPAID | PARTIAL | PAID | OVERPAID
     total = Column(Numeric(16, 2), nullable=False, default=0)
     notes = Column(Text, nullable=True)
     decision_reason = Column(String(300), nullable=True)

@@ -35,6 +35,12 @@ def _q3(v) -> Decimal:
     return Decimal(str(v)).quantize(Decimal("0.001"))
 
 
+def refresh_payment_status(order: DealerOrder) -> None:
+    """UNPAID / PARTIAL / PAID / OVERPAID from what M-Pesa has paid against the order total (a short delivery lowers the total)."""
+    paid, total, tol = Decimal(order.paid_amount or 0), Decimal(order.total or 0), Decimal("0.005")
+    order.payment_status = "UNPAID" if paid <= 0 else "OVERPAID" if paid > total + tol else "PAID" if paid >= total - tol else "PARTIAL"
+
+
 # ── tier and wholesale terms ─────────────────────────────────────────────────
 
 async def set_dealer_terms(db: AsyncSession, dist: Distributor, tier_id: Optional[uuid.UUID], customer_id: Optional[uuid.UUID]) -> Distributor:
@@ -313,7 +319,8 @@ async def place_order(db: AsyncSession, dist: Distributor, customer, priced, *, 
     total = sum((q * pr for _, q, pr in priced), ZERO).quantize(Decimal("0.01"))
     order = DealerOrder(order_no=f"DLR-{date.today():%y%m%d}-{secrets.token_hex(4).upper()}", distributor_id=dist.id, customer_id=customer.id,
                         client_ref=client_ref, status="PENDING", order_date=date.today(), requested_delivery_date=delivery_date,
-                        currency=customer.currency, payment_method=payment_method, total=total, notes=notes, placed_by_name=placed_by)
+                        currency=customer.currency, payment_method=payment_method, total=total, notes=notes, placed_by_name=placed_by,
+                        pay_code=secrets.token_hex(4).upper(), paid_amount=ZERO, payment_status="UNPAID")
     db.add(order)
     try:
         await db.flush()
@@ -408,6 +415,7 @@ async def deliver(db: AsyncSession, dist: Distributor, order_id: uuid.UUID, deli
         if qty > 0:
             await _record(db, dist.id, line.product_id, "SALE", -qty, reference=order.order_no, ref_key=f"deliver:{line.id}", order_id=order.id, by=by)
     order.status, order.delivered_at, order.total = "DELIVERED", _now(), total.quantize(Decimal("0.01"))
+    refresh_payment_status(order)
     await db.flush()
     return order
 
@@ -428,6 +436,8 @@ async def cancel_by_retailer(db: AsyncSession, customer_id: uuid.UUID, order_id:
 def order_out(o: DealerOrder, names: Optional[dict] = None, with_lines: bool = True, show_prices: bool = True) -> dict:
     out = {"id": str(o.id), "order_no": o.order_no, "order_date": o.order_date.isoformat(), "requested_delivery_date": o.requested_delivery_date.isoformat(),
            "status": o.status, "currency": o.currency, "payment_method": o.payment_method, "total": float(o.total) if show_prices else None,
+           "pay_code": o.pay_code, "payment_status": o.payment_status, "paid_amount": float(o.paid_amount or 0),
+           "amount_due": float(max(Decimal(o.total or 0) - Decimal(o.paid_amount or 0), ZERO)) if show_prices else None,
            "notes": o.notes, "decision_reason": o.decision_reason, "placed_by": o.placed_by_name,
            "delivered_at": o.delivered_at.isoformat() if o.delivered_at else None, "source": "dealer"}
     if with_lines:

@@ -15,7 +15,10 @@ type Quote = { currency: string; payment_method: string; total: number | null;
 type Detail = Order & { tracking: { stage: string; stages: string[]; eta_date: string | null; delivered_at: string | null;
   eta: string | null; stops_before: number | null; vehicle_position?: { lat: number; lng: number; at: string } | null };
   lines: { product_id: string; product_name: string; sku: string; ordered_quantity: number; unit: string; unit_price: number | null }[];
-  invoices: { id: string; invoice_no: string; status: string; total_amount: number | null }[] };
+  invoices: { id: string; invoice_no: string; status: string; total_amount: number | null }[];
+  // an order of the shop's dealer (M60.G10b): paid into the dealer's own M-Pesa number
+  supplied_by?: string; pay_code?: string; payment_status?: string; paid_amount?: number; amount_due?: number | null;
+  payments?: { id: string; status: string; receipt: string | null; amount: number | null; amount_requested: number | null }[] };
 type Order = { id: string; order_no: string; order_date: string; requested_delivery_date: string; status: string; currency: string; total: number | null };
 
 async function call<T>(path: string, body?: unknown): Promise<T> {
@@ -51,6 +54,7 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
   const [ref, setRef] = useState(() => crypto.randomUUID());   // one order per cart, however often Submit is sent
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [info, setInfo] = useState("");
 
   const lines = useMemo(() => Object.entries(cart).filter(([, q]) => q > 0).map(([product_id, quantity]) => ({ product_id, quantity })), [cart]);
   const body = () => ({ client_ref: ref, requested_delivery_date: date, payment_method: method || undefined, lines });
@@ -62,6 +66,12 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
 
   useEffect(() => { if (view === "list") run(async () => setOrders(await call<Order[]>("orders"))); }, [view]);
   useEffect(() => { if (open) run(async () => { setDetail(await call<Detail>(`orders/${open}`)); setView("detail"); }); }, [open]);
+  const waiting = view === "detail" && detail?.payments?.some((p) => p.status === "PENDING") ? detail.id : undefined;
+  useEffect(() => {   // an M-Pesa prompt is out: watch for the answer
+    if (!waiting) return;
+    const id = setInterval(() => { call<Detail>(`orders/${waiting}`).then(setDetail).catch(() => {}); }, 5_000);
+    return () => clearInterval(id);
+  }, [waiting]);
   const onWay = view === "detail" && detail?.tracking.stage === "on_the_way" ? detail.id : undefined;
   useEffect(() => {   // on the way: follow the vehicle and the arrival time
     if (!onWay) return;
@@ -153,6 +163,14 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
             && <VehicleMap lat={detail.tracking.vehicle_position.lat} lng={detail.tracking.vehicle_position.lng} label={t("orders.vehicleHere")} />}
           {detail.lines.map((l) => <span key={l.product_id}>{l.product_name} ({l.sku}) × {l.ordered_quantity} {l.unit}</span>)}
           <strong>{t("orders.total")}: {detail.total === null ? t("orders.priceHidden") : money(detail.currency, detail.total)}</strong>
+          {detail.pay_code && detail.payment_status && (<>
+            <span>{t("dealer.mpesa")}: {t(`dealer.pay.${detail.payment_status}` as "dealer.pay.PAID")}{detail.supplied_by && ` · ${t("orders.payTo")}: ${detail.supplied_by}`}</span>
+            <span className="muted">{t("dealer.payCode")}: <strong>{detail.pay_code}</strong> · {t("dealer.paidSoFar")}: {money(detail.currency, detail.paid_amount ?? 0)}{detail.amount_due !== null && ` · ${t("dealer.due")}: ${money(detail.currency, detail.amount_due ?? 0)}`}</span>
+            {(detail.payments ?? []).map((p) => <span key={p.id} className="muted">{p.receipt ?? "…"} · {money(detail.currency, p.amount ?? p.amount_requested)} · {t(`dealer.payStatus.${p.status}` as "dealer.payStatus.PENDING")}</span>)}
+            {info && <p role="status">{info}</p>}
+            {["ACCEPTED", "DELIVERED"].includes(status(detail.status)) && (detail.amount_due ?? 0) > 0 && !waiting && <Button size="md" kind="primary" disabled={busy}
+              onClick={() => run(async () => { await call(`orders/${detail.id}/pay-mpesa`, {}); setInfo(t("orders.payPrompt")); setDetail(await call<Detail>(`orders/${detail.id}`)); })}>{t("orders.payMpesa")}</Button>}
+          </>)}
           {detail.invoices.map((i) => (
             <span key={i.id}>{t("orders.invoice")} {i.invoice_no} · {status(i.status)} {money(detail.currency, i.total_amount)}
               {!["PAID", "CANCELLED", "DRAFT"].includes(status(i.status)) && <button className="link" disabled={busy}
@@ -172,7 +190,7 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
             setRef(crypto.randomUUID()); setQuote(undefined); setPlaced(undefined); setDate(tomorrow()); setView("new");
           }}>{t("orders.again")}</Button>
           <span className="muted">{t("orders.againNote")}</span>
-          <Button size="md" kind="secondary" onClick={() => setView("list")}>{t("orders.mine")}</Button>
+          <Button size="md" kind="secondary" onClick={() => { setInfo(""); setView("list"); }}>{t("orders.mine")}</Button>
         </div>)}
       {view === "done" && placed && (
         <div className="card" role="status">
