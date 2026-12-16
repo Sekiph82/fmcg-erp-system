@@ -89,6 +89,8 @@ of another company. A single-company installation keeps working unchanged.
 | `^/public/calendar-hooks/microsoft` | Microsoft clientState (SHA-256) |
 | `^/public/social/(meta\|tiktok)` | page / account id in the webhook body (social_channels.external_id) |
 | `^/(integrations\|sales\|moto-sales)/mpesa/callback` | CheckoutRequestID in the body, else the company holding that callback secret |
+| `^/dealer-self/mpesa/(?:stk-callback\|c2b)/([^/]+)` | the dealer M-Pesa account holding the token in the callback address (sha256 of it, dealer_mpesa_accounts.callback_token_hash) |
+| `^/dealer-self/mpesa/company-c2b/` | the company holding that M-Pesa callback secret (company Paybill, a dealer pays with its dealer code) |
 | `^/whatsapp/webhook` | phone_number_id in the body / verify token (whatsapp_configs) |
 | `^/calls/cc/twilio/webhook` | CallSid (call_logs) |
 | `^/calls/provider/callback` | the company holding that voice callback secret |

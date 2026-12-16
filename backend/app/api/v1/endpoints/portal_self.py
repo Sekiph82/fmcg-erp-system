@@ -476,7 +476,7 @@ async def quote_order(body: OrderIn, user: PortalUser = Depends(ext.get_portal_u
     serving = None if dist else await dealer_network.assigned_dealer(db, customer.id)
     if serving is not None:
         priced = await dealer_network.price_lines(db, serving, body.lines)
-        method = "cash"
+        method = "mpesa"   # dealers are paid through M-Pesa (owner decision 2026-12-16)
     else:
         priced, method = await _priced(db, body, customer, dist)
     show = bool(user.account.can_view_prices)
@@ -501,7 +501,7 @@ async def place_order(body: OrderIn, user: PortalUser = Depends(ext.get_portal_u
     if serving is not None:   # M60.G10: the retailer's dealer fulfils it; it is the dealer's sale, not a company sales order
         priced = await dealer_network.price_lines(db, serving, body.lines)
         order, dup = await dealer_network.place_order(
-            db, serving, customer, priced, client_ref=body.client_ref, delivery_date=body.requested_delivery_date, payment_method="cash",
+            db, serving, customer, priced, client_ref=body.client_ref, delivery_date=body.requested_delivery_date, payment_method="mpesa",
             notes=body.notes, placed_by=f"{user.full_name} ({'POVU CONNECT' if getattr(user, 'via_connect', False) else 'Portal'})")
         await svc._log_activity(db, str(user.id), str(user.portal_account_id), PortalActivityType.SUBMIT_ORDER, "dealer_order", str(order.id))
         await db.commit()
@@ -574,13 +574,44 @@ async def my_promotions(user: PortalUser = Depends(ext.get_portal_user), db: Asy
 @router.get("/payment-options")
 async def get_payment_options(user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
     customer = await _customer(db, user)
-    if _distributor_id(user) is None and await dealer_network.assigned_dealer(db, customer.id) is not None:
-        return {"allowed": ["cash"], "default": "cash", "prepaid": False, "terms_days": 0, "credit_limit": None}   # paid to the dealer on delivery
+    serving = await dealer_network.assigned_dealer(db, customer.id) if _distributor_id(user) is None else None
+    if serving is not None:   # paid to the dealer's own M-Pesa number; no cash for dealer orders (owner decision 2026-12-16)
+        from app.services import dealer_mpesa
+        return {"allowed": ["mpesa"], "default": "mpesa", "prepaid": False, "terms_days": 0, "credit_limit": None, "pay_to": serving.name,
+                "dealer_mpesa_ready": dealer_mpesa.ready(await dealer_mpesa.get_account(db, serving.id))}
     return payment_options(customer)
 
 
+class PayIn(BaseModel):
+    phone: Optional[str] = Field(default=None, max_length=30)   # the M-Pesa phone to prompt; blank = the shop's registered phone
+    amount: Optional[int] = Field(default=None, ge=1, le=10_000_000)
+
+
+async def _dealer_order_for_payment(db: AsyncSession, customer, order_id: uuid.UUID):
+    from app.models.dealer_network import DealerOrder
+    return (await db.execute(select(DealerOrder).where(DealerOrder.id == order_id, DealerOrder.customer_id == customer.id))).scalar_one_or_none()
+
+
+async def _pay_dealer_order(db: AsyncSession, user: PortalUser, customer, order, body: Optional[PayIn]):
+    from app.core.login_limiter import check_login_allowed, record_login_failure
+    from app.models.distribution import Distributor
+    from app.services import dealer_mpesa
+
+    dist = await db.get(Distributor, order.distributor_id)
+    await check_login_allowed(f"portal-pay:{user.id}")
+    await record_login_failure(f"portal-pay:{user.id}")
+    phone = (body.phone if body and body.phone else None) or customer.phone
+    if not phone:
+        raise HTTPException(422, "No phone number is registered for your account; please contact your sales representative.")
+    pay = await dealer_mpesa.request_payment(db, dist, order, phone, body.amount if body else None, f"{user.full_name} ({user.email})")
+    await svc._log_activity(db, str(user.id), str(user.portal_account_id), PortalActivityType.SUBMIT_ORDER, "dealer_mpesa_payment", str(pay.id))
+    await db.commit()
+    return {"status": pay.status, "amount": float(pay.amount_requested), "phone_hint": "…" + pay.phone[-3:], "payment_id": str(pay.id),
+            "pay_to": dist.name, "reference": pay.bill_ref}
+
+
 @router.post("/orders/{order_id}/pay-mpesa", status_code=201)
-async def pay_mpesa(order_id: uuid.UUID, user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
+async def pay_mpesa(order_id: uuid.UUID, body: Optional[PayIn] = None, user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
     """Send an M-Pesa payment request (STK push) for the order's open amount to the account's registered phone."""
     from app.models.sales import Invoice, InvoiceStatus, PaymentMethod, SalesOrder, SOLine
     from app.services import mpesa_service
@@ -588,6 +619,9 @@ async def pay_mpesa(order_id: uuid.UUID, user: PortalUser = Depends(ext.get_port
     if user.role_type not in ORDERING_ROLES | {PortalUserRole.FINANCE}:
         raise HTTPException(403, "Your portal role cannot make payments.")
     customer = await _customer(db, user)
+    dealer_order = await _dealer_order_for_payment(db, customer, order_id)
+    if dealer_order is not None:   # M60.G10b: an order of the retailer's dealer is paid into the dealer's own M-Pesa number
+        return await _pay_dealer_order(db, user, customer, dealer_order, body)
     so = (await db.execute(select(SalesOrder).where(SalesOrder.id == order_id, SalesOrder.customer_id == customer.id)
                            .with_for_update())).scalar_one_or_none()
     if so is None:
@@ -658,6 +692,15 @@ async def orders(status: Optional[str] = Query(None, max_length=20), page: int =
 DEALER_STAGE = {"PENDING": "received", "ACCEPTED": "confirmed", "DELIVERED": "delivered", "REJECTED": "cancelled", "CANCELLED": "cancelled"}
 
 
+async def _dealer_order_payments(db: AsyncSession, order_id: uuid.UUID) -> list[dict]:
+    """The M-Pesa pushes and receipts of a dealer order, newest first (a pending one means: check your phone)."""
+    from app.models.dealer_mpesa import DealerMpesaPayment
+    from app.services import dealer_mpesa
+    rows = (await db.execute(select(DealerMpesaPayment).where(DealerMpesaPayment.order_id == order_id)
+                             .order_by(DealerMpesaPayment.created_at.desc()).limit(20))).scalars().all()
+    return [dealer_mpesa.payment_out(p) for p in rows]
+
+
 async def _dealer_order_detail(db: AsyncSession, customer, order_id: uuid.UUID, show_prices: bool) -> Optional[dict]:
     """An order the retailer's dealer handles, shaped like a company order so CONNECT shows it the same way (no invoice, no van)."""
     from app.models.dealer_network import DealerOrder
@@ -672,6 +715,7 @@ async def _dealer_order_detail(db: AsyncSession, customer, order_id: uuid.UUID, 
     out["tracking"] = {"stage": DEALER_STAGE[o.status], "stages": ["received", "confirmed", "delivered"], "eta_date": o.requested_delivery_date.isoformat(),
                        "delivered_at": o.delivered_at.isoformat() if o.delivered_at else None, "eta": None, "stops_before": None}
     out["invoices"] = []
+    out["payments"] = await _dealer_order_payments(db, o.id)
     return out
 
 

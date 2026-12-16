@@ -17,6 +17,7 @@ from app.db.session import get_db
 from app.models.dealer_network import DealerOrder, DealerPriceGuide, DealerRetailerAssignment, DealerStock, DealerTier
 from app.models.distribution import Distributor
 from app.models.master import Product
+from app.services import dealer_mpesa as dm
 from app.services import dealer_network as dn
 
 router = APIRouter()
@@ -247,3 +248,76 @@ async def report_dealer_stock(distributor_id: Optional[uuid.UUID] = None, db: As
 async def report_sell_out(group_by: str = Query("dealer"), date_from: Optional[date] = None, date_to: Optional[date] = None,
                           distributor_id: Optional[uuid.UUID] = None, db: AsyncSession = Depends(get_db)):
     return await dn.sell_out(db, group_by, date_from, date_to, distributor_id)
+
+
+# ── M60.G10b dealer M-Pesa: the staff side (set up a dealer's number, review what no dealer could be found for) ──
+
+async def _dealer(db: AsyncSession, distributor_id: uuid.UUID) -> Distributor:
+    d = await db.get(Distributor, distributor_id)
+    if d is None:
+        raise HTTPException(404, "Distributor not found.")
+    return d
+
+
+@router.get("/dealers/{distributor_id}/mpesa-account", dependencies=VIEW)
+async def get_dealer_mpesa(distributor_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    d = await _dealer(db, distributor_id)
+    return dm.account_out(await dm.get_account(db, d.id), d)
+
+
+class MpesaAccountIn(BaseModel):
+    kind: str = Field(pattern=r"^(till|paybill)$")
+    shortcode: str = Field(min_length=5, max_length=8)
+    till_number: Optional[str] = Field(default=None, max_length=8)
+    account_rule: str = Field(default="order_code", pattern=r"^(order_code|retailer_code)$")
+    environment: str = Field(default="sandbox", pattern=r"^(sandbox|production)$")
+    consumer_key: Optional[str] = Field(default=None, max_length=500)
+    consumer_secret: Optional[str] = Field(default=None, max_length=500)
+    passkey: Optional[str] = Field(default=None, max_length=500)
+    is_active: bool = True
+    rotate_token: bool = False
+
+
+@router.put("/dealers/{distributor_id}/mpesa-account", dependencies=EDIT)
+async def put_dealer_mpesa(distributor_id: uuid.UUID, body: MpesaAccountIn, db: AsyncSession = Depends(get_db)):
+    d = await _dealer(db, distributor_id)
+    acct = await dm.save_account(db, d, **body.model_dump())
+    await db.commit()
+    return dm.account_out(acct, d)
+
+
+@router.get("/mpesa/payments", dependencies=VIEW)
+async def mpesa_payments(distributor_id: Optional[uuid.UUID] = None, page: int = Query(1, ge=1, le=500), db: AsyncSession = Depends(get_db)):
+    from app.models.dealer_mpesa import DealerMpesaPayment
+    q = select(DealerMpesaPayment)
+    if distributor_id:
+        q = q.where(DealerMpesaPayment.distributor_id == distributor_id)
+    rows = (await db.execute(q.order_by(DealerMpesaPayment.created_at.desc()).offset((page - 1) * 50).limit(50))).scalars().all()
+    return [dm.payment_out(p) for p in rows]
+
+
+@router.get("/mpesa/review", dependencies=VIEW)
+async def mpesa_review(db: AsyncSession = Depends(get_db)):
+    return await dm.review_queue(db, None)
+
+
+class AssignDealerIn(BaseModel):
+    distributor_id: uuid.UUID
+
+
+@router.post("/mpesa/review/{payment_id}/assign-dealer", dependencies=EDIT)
+async def mpesa_assign_dealer(payment_id: uuid.UUID, body: AssignDealerIn, user=Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    p = await dm.assign_to_dealer(db, payment_id, body.distributor_id, f"staff:{user.username}")
+    await db.commit()
+    return dm.payment_out(p)
+
+
+class ResolveIn(BaseModel):
+    note: str = Field(min_length=3, max_length=200)
+
+
+@router.post("/mpesa/review/{payment_id}/resolve", dependencies=EDIT)
+async def mpesa_resolve(payment_id: uuid.UUID, body: ResolveIn, user=Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    p = await dm.resolve(db, payment_id, None, body.note, f"staff:{user.username}")
+    await db.commit()
+    return dm.payment_out(p)

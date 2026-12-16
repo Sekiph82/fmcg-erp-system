@@ -10,17 +10,19 @@ import uuid
 from decimal import Decimal
 from typing import Dict, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import external_auth as ext
+from app.core.callback_security import verify_mpesa_callback
 from app.db.session import get_db
 from app.models.dealer_network import DealerOrder, DealerRetailerAssignment, DealerRetailPrice
 from app.models.distribution import Distributor, DistributorStatus
 from app.models.master import Product
 from app.models.portal import PortalUser, PortalUserRole
+from app.services import dealer_mpesa as dm
 from app.services import dealer_network as dn
 
 public = APIRouter()   # the external-realm loader expects it; the dealer has no sign-in routes of its own (portal sign-in is used)
@@ -66,7 +68,8 @@ async def my_retailers(dist: Distributor = Depends(dealer_of), db: AsyncSession 
     rows = (await db.execute(select(Customer, DealerRetailerAssignment).join(DealerRetailerAssignment, DealerRetailerAssignment.customer_id == Customer.id)
                              .where(DealerRetailerAssignment.distributor_id == dist.id, DealerRetailerAssignment.is_active.is_(True))
                              .order_by(Customer.name))).all()
-    return [{"customer_id": str(c.id), "name": c.name, "phone": c.phone, "city": c.city, "territory": a.territory} for c, a in rows]
+    return [{"customer_id": str(c.id), "name": c.name, "phone": c.phone, "city": c.city, "territory": a.territory,
+             "lat": float(c.gps_lat) if c.gps_lat is not None else None, "lng": float(c.gps_lng) if c.gps_lng is not None else None} for c, a in rows]
 
 
 # ── orders from my retailers ─────────────────────────────────────────────────
@@ -93,6 +96,9 @@ async def _detail(db: AsyncSession, dist: Distributor, order_id: uuid.UUID) -> d
     stock = {r["product_id"]: r for r in await dn.stock_rows(db, dist.id)}
     out = dn.order_out(o, names)
     out.update(retailer=c.name, retailer_phone=c.phone, delivery_address=c.delivery_address or c.address)
+    from app.models.dealer_mpesa import DealerMpesaPayment
+    out["payments"] = [dm.payment_out(p) for p in (await db.execute(select(DealerMpesaPayment).where(DealerMpesaPayment.order_id == o.id)
+                                                                      .order_by(DealerMpesaPayment.created_at.desc()).limit(20))).scalars()]
     for l in out["lines"]:
         s = stock.get(l["product_id"])
         l["available"] = s["available"] if s else 0.0
@@ -226,3 +232,171 @@ async def delete_price(product_id: uuid.UUID, user: PortalUser = Depends(ext.get
     removed = await dn.remove_retail_price(db, dist, product_id)
     await db.commit()
     return {"product_id": str(product_id), "removed": removed}
+
+
+# ── M-Pesa: the dealer's own number, payments in, review queue, statement ────
+
+def _mpesa_out(acct, dist: Distributor) -> dict:
+    return dm.account_out(acct, dist)
+
+
+@router.get("/mpesa-account")
+async def get_mpesa_account(dist: Distributor = Depends(dealer_of), db: AsyncSession = Depends(get_db)):
+    return _mpesa_out(await dm.get_account(db, dist.id), dist)
+
+
+class MpesaAccountIn(BaseModel):
+    kind: str = Field(pattern=r"^(till|paybill)$")
+    shortcode: str = Field(min_length=5, max_length=8)
+    till_number: Optional[str] = Field(default=None, max_length=8)
+    account_rule: str = Field(default="order_code", pattern=r"^(order_code|retailer_code)$")
+    environment: str = Field(default="sandbox", pattern=r"^(sandbox|production)$")
+    consumer_key: Optional[str] = Field(default=None, max_length=500)
+    consumer_secret: Optional[str] = Field(default=None, max_length=500)
+    passkey: Optional[str] = Field(default=None, max_length=500)
+    is_active: bool = True
+    rotate_token: bool = False
+
+
+@router.put("/mpesa-account")
+async def put_mpesa_account(body: MpesaAccountIn, user: PortalUser = Depends(ext.get_portal_user), dist: Distributor = Depends(dealer_of),
+                            db: AsyncSession = Depends(get_db)):
+    can_manage(user)
+    acct = await dm.save_account(db, dist, **body.model_dump())
+    await db.commit()
+    return _mpesa_out(acct, dist)
+
+
+@router.post("/mpesa-account/register-c2b")
+async def register_c2b(user: PortalUser = Depends(ext.get_portal_user), dist: Distributor = Depends(dealer_of), db: AsyncSession = Depends(get_db)):
+    can_manage(user)
+    out = await dm.register_c2b_urls(db, dist)
+    await db.commit()
+    return out
+
+
+class RequestPaymentIn(BaseModel):
+    amount: Optional[int] = Field(default=None, ge=1, le=10_000_000)
+    phone: Optional[str] = Field(default=None, max_length=30)
+
+
+@router.post("/orders/{order_id}/request-payment", status_code=201)
+async def request_payment(order_id: uuid.UUID, body: RequestPaymentIn, user: PortalUser = Depends(ext.get_portal_user), dist: Distributor = Depends(dealer_of),
+                          db: AsyncSession = Depends(get_db)):
+    """The dealer asks the retailer to pay the open amount of an accepted order: an M-Pesa prompt to the retailer's phone, paid into the dealer's number."""
+    from app.models.sales import Customer
+    can_manage(user)
+    order = (await db.execute(select(DealerOrder).where(DealerOrder.id == order_id, DealerOrder.distributor_id == dist.id))).scalar_one_or_none()
+    if order is None:
+        raise HTTPException(404, "Order not found.")
+    phone = body.phone or (await db.get(Customer, order.customer_id)).phone
+    if not phone:
+        raise HTTPException(422, "No phone number is registered for this retailer.")
+    pay = await dm.request_payment(db, dist, order, phone, body.amount, _by(user))
+    await db.commit()
+    return dm.payment_out(pay)
+
+
+@router.get("/payments")
+async def payments(status: Optional[str] = Query(None, max_length=12), page: int = Query(1, ge=1, le=500), dist: Distributor = Depends(dealer_of),
+                   db: AsyncSession = Depends(get_db)):
+    from app.models.dealer_mpesa import DealerMpesaPayment
+    q = select(DealerMpesaPayment).where(DealerMpesaPayment.distributor_id == dist.id)
+    if status:
+        q = q.where(DealerMpesaPayment.status == status.upper())
+    rows = (await db.execute(q.order_by(DealerMpesaPayment.created_at.desc()).offset((page - 1) * 50).limit(50))).scalars().all()
+    return [dm.payment_out(p) for p in rows]
+
+
+@router.get("/payments/review")
+async def payments_review(dist: Distributor = Depends(dealer_of), db: AsyncSession = Depends(get_db)):
+    return await dm.review_queue(db, dist.id)
+
+
+@router.post("/payments/{payment_id}/status")
+async def payment_status(payment_id: uuid.UUID, dist: Distributor = Depends(dealer_of), db: AsyncSession = Depends(get_db)):
+    """Ask M-Pesa about a prompt that has not been answered (the phone was off, the answer was lost)."""
+    p = await dm.query_status(db, dist, payment_id)
+    await db.commit()
+    return dm.payment_out(p)
+
+
+class AssignIn(BaseModel):
+    order_id: uuid.UUID
+
+
+@router.post("/payments/{payment_id}/assign")
+async def assign_payment(payment_id: uuid.UUID, body: AssignIn, user: PortalUser = Depends(ext.get_portal_user), dist: Distributor = Depends(dealer_of),
+                         db: AsyncSession = Depends(get_db)):
+    can_manage(user)
+    p = await dm.assign_to_order(db, dist, payment_id, body.order_id, _by(user))
+    await db.commit()
+    return dm.payment_out(p)
+
+
+class ResolveIn(BaseModel):
+    note: str = Field(min_length=3, max_length=200)
+
+
+@router.post("/payments/{payment_id}/resolve")
+async def resolve_payment(payment_id: uuid.UUID, body: ResolveIn, user: PortalUser = Depends(ext.get_portal_user), dist: Distributor = Depends(dealer_of),
+                          db: AsyncSession = Depends(get_db)):
+    can_manage(user)
+    p = await dm.resolve(db, payment_id, dist.id, body.note, _by(user))
+    await db.commit()
+    return dm.payment_out(p)
+
+
+@router.get("/statement")
+async def statement(dist: Distributor = Depends(dealer_of), db: AsyncSession = Depends(get_db)):
+    """Receipts from retailers (with the M-Pesa receipt numbers), payments to the company by Paybill and the invoices still open."""
+    return await dm.statement(db, dist)
+
+
+# ── Safaricom's callbacks (no session: the secret address is the credential; the company is found from it) ──
+
+async def _body(request: Request) -> dict:
+    try:
+        data = await request.json()
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+async def _account(db: AsyncSession, token: str):
+    acct = await dm.account_by_token(db, token)
+    if acct is None or not acct.is_active:
+        raise HTTPException(404, "Not found.")
+    return acct
+
+
+@public.post("/mpesa/stk-callback/{token}")
+async def stk_callback(token: str, request: Request, db: AsyncSession = Depends(get_db)):
+    out = await dm.handle_stk_callback(db, await _account(db, token), await _body(request))
+    await db.commit()
+    return out
+
+
+@public.post("/mpesa/c2b/{token}/validation")
+async def c2b_validation(token: str, request: Request, db: AsyncSession = Depends(get_db)):
+    return await dm.c2b_validation(db, await _account(db, token), await _body(request))
+
+
+@public.post("/mpesa/c2b/{token}/confirmation")
+async def c2b_confirmation(token: str, request: Request, db: AsyncSession = Depends(get_db)):
+    out = await dm.handle_c2b(db, await _account(db, token), await _body(request))
+    await db.commit()
+    return out
+
+
+@public.post("/mpesa/company-c2b/confirmation", dependencies=[Depends(verify_mpesa_callback)])
+async def company_c2b_confirmation(request: Request, db: AsyncSession = Depends(get_db)):
+    """The company's own Paybill: a dealer pays with its dealer code as the account number."""
+    out = await dm.company_c2b(db, await _body(request))
+    await db.commit()
+    return out
+
+
+@public.post("/mpesa/company-c2b/validation", dependencies=[Depends(verify_mpesa_callback)])
+async def company_c2b_validation(request: Request, db: AsyncSession = Depends(get_db)):
+    return dm.ACK

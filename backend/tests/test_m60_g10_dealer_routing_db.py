@@ -109,7 +109,7 @@ async def test_dealer_network_end_to_end():
     assert got[w.p1_sku]["unit_price"] == 130 and got[w.p1_sku]["availability"] == "in_stock"
     cat4 = {i["sku"]: i for i in (await r4.get(f"{P}/catalog", params={"search": w.s})).json()["items"]}
     assert cat4[w.p1_sku]["unit_price"] == 150
-    assert (await r1.get(f"{P}/payment-options")).json()["allowed"] == ["cash"]
+    assert (await r1.get(f"{P}/payment-options")).json()["allowed"] == ["mpesa"]   # dealers are paid by M-Pesa, no cash (2026-12-16)
     q = await r1.post(f"{P}/orders/quote", json=_order("quote-0001", [(w.p1, 30), (w.p2, 4)]))
     assert q.status_code == 200 and q.json()["total"] == 30 * 130 + 4 * 75
     await dx.delete(f"{D}/prices/{w.p2}")
