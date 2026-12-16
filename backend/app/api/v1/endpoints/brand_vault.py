@@ -210,6 +210,16 @@ async def reconcile(db: AsyncSession = Depends(get_db), user=Depends(get_current
     return out
 
 
+@router.post("/reconcile/published")
+async def reconcile_published(db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    """INT-163 on demand: compare the product cards the ERP publishes (CONNECT dealer catalogue, Shopify / WooCommerce / Jumia listings)
+    with ERP and the Vault, for the current company. The same comparison also runs every few hours in the Brand Vault sync loop."""
+    _need(user, "marketing.edit")
+    out = await S.reconcile_published(db)
+    await db.commit()
+    return out
+
+
 @router.post("/reconcile/cards")
 async def reconcile_cards(body: CardsIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     """CONNECT / Shop push their product cards [{sku, name, price, image_sha256}] for comparison with ERP and the Vault."""

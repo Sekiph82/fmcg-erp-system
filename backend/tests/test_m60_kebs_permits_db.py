@@ -151,3 +151,24 @@ async def test_sales_order_confirm_warns_then_continues_with_manager_override():
         assert out.status == SOStatus.CONFIRMED or str(out.status).endswith("CONFIRMED")
         log = (await db.execute(select(AuditLog).where(AuditLog.event_type == "kebs.permit_override", AuditLog.target_id == str(so.id)))).scalars().all()
         assert len(log) == 1
+
+
+@pytest.mark.asyncio
+async def test_registering_a_kebs_permit_through_the_api_function_writes_the_audit_entry():
+    """The KEBS screen registers permits with POST /regulatory-certs/; the audit entry needs the new certificate id (it used to be None: HTTP 500)."""
+    from sqlalchemy import select
+    from app.api.v1.endpoints import regulatory_certs as rc
+    from app.db.session import AsyncSessionLocal
+    from app.models.regulatory_certs import CertAuditEntry
+    from app.models.user import User
+
+    s = uuid.uuid4().hex[:6]
+    async with AsyncSessionLocal() as db:
+        u = User(email=f"kc-{s}@povu.test", username=f"kc{s}", full_name="POVU Compliance", hashed_password="x", is_superuser=True)
+        db.add(u)
+        await db.flush()
+        out = await rc.create_cert(rc.CertIn(entity_name="POVU-SYN-ALC-1L", entity_id=str(uuid.uuid4()), certificate_number=f"SM-{s}", permit_type="SM",
+                                             expiry_date=date.today() + timedelta(days=60)), db=db, current_user=u)
+        assert out["authority"] == "KEBS" and out["permit_type"] == "SM" and out["days_to_expiry"] == 60
+        entries = (await db.execute(select(CertAuditEntry).where(CertAuditEntry.cert_id == uuid.UUID(out["id"])))).scalars().all()
+        assert [e.action for e in entries] == ["ISSUED"]

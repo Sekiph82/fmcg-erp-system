@@ -1,0 +1,4 @@
+G8 GLB viewer browser check: the package @google/model-viewer 4.4.0 is not installed in the checkout (no npm install by workers). For the check the
+tarball was fetched with `npm pack` into a scratch folder and mapped with a temporary webpack alias (not committed). The API answers are mocked
+(one spec, a plain GLB and a Draco GLB); the viewer, the glbCheck() gate and the blob flow are the real code. Unit: tests/unit/artifact-view.test.mjs 5/5.
+After `npm install` (coordinator) the alias is not needed.

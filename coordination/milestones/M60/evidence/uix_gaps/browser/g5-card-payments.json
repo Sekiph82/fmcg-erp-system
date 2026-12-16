@@ -1,0 +1,24 @@
+[
+ {
+  "check": "g5-card-payments",
+  "viewport": "desktop",
+  "route": "/dashboard/integrations?tab=card-payments",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "routing saved and restored (was STRIPE); Stripe secret field masked",
+  "console_errors": [],
+  "bad_api_responses": []
+ },
+ {
+  "check": "g5-card-payments",
+  "viewport": "mobile",
+  "route": "/dashboard/integrations?tab=card-payments",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "routing saved and restored (was STRIPE); Stripe secret field masked",
+  "console_errors": [],
+  "bad_api_responses": []
+ }
+]

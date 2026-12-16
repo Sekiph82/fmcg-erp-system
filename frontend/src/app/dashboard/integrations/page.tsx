@@ -248,6 +248,7 @@ const IntegrationConsolePage      = dynamic(() => import("@/app/dashboard/integr
 const IntegrationCostsPage         = dynamic(() => import("@/app/dashboard/integrations/costs/page"),         { ssr: false });
 const IntegrationsMpesaPage        = dynamic(() => import("@/app/dashboard/integrations/mpesa/page"),         { ssr: false });
 const ProviderKeysPage             = dynamic(() => import("@/app/dashboard/integrations/provider-keys/page"), { ssr: false });
+const CardPaymentsPage             = dynamic(() => import("@/app/dashboard/integrations/card-payments/page"), { ssr: false });
 const IntegrationsSyncPage         = dynamic(() => import("@/app/dashboard/integrations/sync/page"),          { ssr: false });
 const IntegrationsMarketplacePage  = dynamic(() => import("@/app/dashboard/integrations/marketplace/page"),   { ssr: false });
 const IntegrationsBarcodePage      = dynamic(() => import("@/app/dashboard/integrations/barcode/page"),       { ssr: false });
@@ -265,6 +266,7 @@ export default function IntegrationsDashboardPage() {
     { key: "marketplace",     label: tx("Marketplace"),     permission: "integrations.view", content: <IntegrationsMarketplacePage /> },
     { key: "barcode",         label: tx("Barcode"),         permission: "integrations.view", content: <IntegrationsBarcodePage /> },
     { key: "logs",            label: tx("Logs"),            permission: "integrations.view", content: <IntegrationsLogsPage /> },
+    { key: "card-payments",   label: tx("Card payments"),  permission: "integrations.view&finance.approve", content: <CardPaymentsPage /> },
     { key: "provider-keys",   label: tx("Provider Keys"),   permission: "integrations.provider_keys", exact: true, content: <ProviderKeysPage /> },  // superuser or full-access ("*") only
     { key: "webhooks",        label: tx("Webhooks"),        permission: "self.superuser", content: <WebhooksPage /> },  // API is superuser-only
     { key: "developer",       label: tx("Developer"),       permission: "integrations.view", content: <DeveloperPage /> },

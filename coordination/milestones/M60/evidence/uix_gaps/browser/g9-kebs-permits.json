@@ -1,0 +1,24 @@
+[
+ {
+  "check": "g9-kebs-permits",
+  "viewport": "desktop",
+  "route": "/dashboard/quality?tab=kebs",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "gap and expiring rows shown; alerts sent; permit registered turns the gap Valid",
+  "console_errors": [],
+  "bad_api_responses": []
+ },
+ {
+  "check": "g9-kebs-permits",
+  "viewport": "mobile",
+  "route": "/dashboard/quality?tab=kebs",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "gap and expiring rows shown; alerts sent; permit registered turns the gap Valid",
+  "console_errors": [],
+  "bad_api_responses": []
+ }
+]

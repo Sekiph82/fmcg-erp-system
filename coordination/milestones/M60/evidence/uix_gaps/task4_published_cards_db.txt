@@ -1,0 +1,10 @@
+[1/7] PASS             test_m48_s01_t010_card_payments.py: 10 passed, 76 warnings in 34.86s
+[2/7] PASS             test_m60_brand_vault_db.py: 8 passed, 131 warnings in 43.43s
+[3/7] PASS             test_m60_g5_dispatch_db.py: 2 passed, 1 warning in 9.42s
+[4/7] PASS             test_m60_g5_jumia_db.py: 2 passed, 9 warnings in 9.81s
+[5/7] PASS             test_m60_g5_shopify_reconcile_db.py: 4 passed, 82 warnings in 25.82s
+[6/7] PASS             test_m60_g5_stripe.py: 9 passed, 1 warning in 9.52s
+[7/7] PASS             test_m60_g5_woocommerce_db.py: 4 passed, 79 warnings in 24.14s
+TOTAL files=7 PASS=7
+exit 0
+No-DB suite after INT-163: 2710 passed, 1264 skipped, 0 failed (catalogue and authz inventory included).

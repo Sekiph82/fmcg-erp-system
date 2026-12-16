@@ -3986,7 +3986,9 @@
   "A pilot batch may not exceed {max} kg: this order is {kg} kg.": "A pilot batch may not exceed {max} kg: this order is {kg} kg.",
   "A pilot batch may not exceed {max} pcs: this order is {pcs} pcs.": "A pilot batch may not exceed {max} pcs: this order is {pcs} pcs.",
   "A pilot order is planned in kg, g, L, mL, pcs or cartons.": "A pilot order is planned in kg, g, L, mL, pcs or cartons.",
-  "The pilot limits must be positive numbers.": "The pilot limits must be positive numbers."
+  "The pilot limits must be positive numbers.": "The pilot limits must be positive numbers.",
+  "No card provider is configured for {currency}. Set the card routing first.": "No card provider is configured for {currency}. Set the card routing first.",
+  "source must be connect, shop, shopify, woocommerce or jumia": "source must be connect, shop, shopify, woocommerce or jumia"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7975,7 +7977,9 @@
   "A pilot batch may not exceed {max} kg: this order is {kg} kg.": "Bechi ya majaribio haiwezi kuzidi kg {max}: agizo hili ni kg {kg}.",
   "A pilot batch may not exceed {max} pcs: this order is {pcs} pcs.": "Bechi ya majaribio haiwezi kuzidi vipande {max}: agizo hili ni vipande {pcs}.",
   "A pilot order is planned in kg, g, L, mL, pcs or cartons.": "Agizo la majaribio hupangwa kwa kg, g, L, mL, vipande au katoni.",
-  "The pilot limits must be positive numbers.": "Mipaka ya majaribio lazima iwe nambari chanya."
+  "The pilot limits must be positive numbers.": "Mipaka ya majaribio lazima iwe nambari chanya.",
+  "No card provider is configured for {currency}. Set the card routing first.": "Hakuna mtoa huduma wa kadi aliyewekwa kwa {currency}. Weka uelekezaji wa kadi kwanza.",
+  "source must be connect, shop, shopify, woocommerce or jumia": "chanzo lazima kiwe connect, shop, shopify, woocommerce au jumia"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11964,6 +11968,8 @@
   "A pilot batch may not exceed {max} kg: this order is {kg} kg.": "Pilot parti {max} kg'ı aşamaz: bu emir {kg} kg.",
   "A pilot batch may not exceed {max} pcs: this order is {pcs} pcs.": "Pilot parti {max} adedi aşamaz: bu emir {pcs} adet.",
   "A pilot order is planned in kg, g, L, mL, pcs or cartons.": "Pilot emri kg, g, L, mL, adet veya koli cinsinden planlanır.",
-  "The pilot limits must be positive numbers.": "Pilot sınırları pozitif sayılar olmalıdır."
+  "The pilot limits must be positive numbers.": "Pilot sınırları pozitif sayılar olmalıdır.",
+  "No card provider is configured for {currency}. Set the card routing first.": "{currency} için kart sağlayıcısı yapılandırılmamış. Önce kart yönlendirmesini ayarlayın.",
+  "source must be connect, shop, shopify, woocommerce or jumia": "kaynak connect, shop, shopify, woocommerce veya jumia olmalıdır"
  }
 }

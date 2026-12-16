@@ -1,0 +1,24 @@
+code: 0b94d26187c667f4682e1800339bc2ac4d81fd32 tree_dirty=False
+[1/21] PASS             test_m24_s03_t004_packaging_genealogy_db.py: 2 passed, 14 warnings in 10.03s
+[2/21] PASS             test_m41_s01_db.py: 5 passed, 17 warnings in 15.78s
+[3/21] PASS             test_m48_s01_t010_card_payments.py: 10 passed, 76 warnings in 44.83s
+[4/21] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.72s
+[5/21] PASS             test_m52_re22_flutterwave.py: 9 passed, 1 warning in 14.81s
+[6/21] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 398.68s (0:06:38)
+[7/21] PASS             test_m57_artifact_storage.py: 1 passed, 76 warnings in 27.25s
+[8/21] PASS             test_m57_packaging_qc_evidence.py: 1 passed, 76 warnings in 22.56s
+[9/21] PASS             test_m57_packaging_release_import.py: 1 passed, 79 warnings in 31.54s
+[10/21] PASS             test_m60_artifact_upload_db.py: 5 passed, 76 warnings in 31.32s
+[11/21] PASS             test_m60_brand_vault_db.py: 7 passed, 119 warnings in 46.32s
+[12/21] PASS             test_m60_g2_adjustments_db.py: 3 passed, 98 warnings in 31.39s
+[13/21] PASS             test_m60_g2_commands_db.py: 5 passed, 76 warnings in 37.54s
+[14/21] PASS             test_m60_g2_feed_db.py: 3 passed, 76 warnings in 35.16s
+[15/21] PASS             test_m60_g2_proposals_db.py: 3 passed, 76 warnings in 35.08s
+[16/21] PASS             test_m60_g5_dispatch_db.py: 2 passed, 1 warning in 10.65s
+[17/21] PASS             test_m60_g5_jumia_db.py: 2 passed, 9 warnings in 9.42s
+[18/21] PASS             test_m60_g5_shopify_reconcile_db.py: 4 passed, 82 warnings in 27.41s
+[19/21] PASS             test_m60_g5_stripe.py: 9 passed, 1 warning in 11.88s
+[20/21] PASS             test_m60_g5_woocommerce_db.py: 4 passed, 79 warnings in 24.93s
+[21/21] PASS             test_m60_kebs_permits_db.py: 4 passed, 24 warnings in 15.12s
+TOTAL files=21 PASS=21
+exit 0

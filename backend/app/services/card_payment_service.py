@@ -461,6 +461,9 @@ async def start_checkout(db: AsyncSession, link: PaymentLink, amount: Optional[D
         raise CardError(422, f"Currency mismatch: link {link.currency}, invoice {inv.currency}. Create a new link.")
     if inv.currency not in CURRENCIES:
         raise CardError(422, f"Card payments take {', '.join(sorted(CURRENCIES))} only.")
+    routing = await get_routing(db)                        # owner decision: a currency with no routing rule is refused, not guessed
+    if inv.currency not in routing["by_currency"] and not routing["default"] and str(link.id) not in routing["by_link"]:
+        raise CardError(422, f"No card provider is configured for {inv.currency}. Set the card routing first.")
     recent = (await db.execute(select(func.count()).select_from(CardPayment).where(
         CardPayment.link_id == link.id, CardPayment.created_at >= _now() - timedelta(hours=1)))).scalar_one()
     if recent >= 5:
