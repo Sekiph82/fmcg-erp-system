@@ -280,6 +280,7 @@ from app.models.ecosystem_packaging import PackagingQcResult, PackagingSpec  # n
 from app.models.ecosystem_artifacts import EcosystemArtifact  # noqa: F401  M57.S03.T007
 from app.models.sds import SdsRecord  # noqa: F401  M60 (INT-120)
 from app.models.formula_chain import PilotBatchRecord, PilotBatchResult, StabilityStudy  # noqa: F401  M60 INT-119..123
+from app.models.product_claims import ClaimUseFlag, ProductClaim  # noqa: F401  M60 INT-122
 from app.models.ecosystem_sync import EcosystemCrosswalk, SyncChangeEvent, SyncCommand, SyncSnapshot  # noqa: F401  M57.S03.T001-T004
 from app.models.sales_targets import SalesTarget  # noqa: F401  M57.S01.T020 (E4)
 

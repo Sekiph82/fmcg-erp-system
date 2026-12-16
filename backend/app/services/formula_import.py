@@ -104,7 +104,11 @@ async def import_release(db: AsyncSession, doc: dict, service) -> tuple[dict, bo
         shelf_life_days=doc.get("shelf_life_days"), approved_claims=doc.get("approved_claims"))
     db.add(record)
     await db.flush()
+    from app.services.formulab_reconciliation import composition_fingerprint   # C5: what was released = what is produced
+    record.composition_sha256 = composition_fingerprint((await db.execute(select(RecipeItem).where(RecipeItem.recipe_id == recipe.id))).scalars().all())
     await _link_sds(db, doc, product, record)
+    from app.services import claims_service   # M60 C3: the product's approved claims follow the latest release
+    await claims_service.apply_release(db, product.id, record.release_id, doc, record.released_at)
     return _out(record), True
 
 

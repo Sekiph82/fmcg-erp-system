@@ -40,4 +40,5 @@ class FormulaReleaseImport(Base):
     decided_at = Column(String(30), nullable=True)       # ISO-8601 UTC, Z
     reason = Column(Text, nullable=True)
     pilot_waiver = Column(JSON, nullable=True)           # {by, role, reason, at}
+    composition_sha256 = Column(String(64), nullable=True)   # fingerprint of the recipe lines at import (reconciliation)
 

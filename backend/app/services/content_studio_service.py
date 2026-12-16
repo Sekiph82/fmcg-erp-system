@@ -43,12 +43,18 @@ def _month() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m")
 
 
+def _norm_claim(text: str) -> str:
+    return re.sub(r"\s+", " ", CITE.sub("", text or "").strip().lower()).strip(" .!")
+
+
 def _sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
 
 
-def review(profile: CsBrandProfile, text: str, channel: str) -> tuple[str, list[dict]]:
-    """Apply terminology; report banned terms, uncited claims, unknown citations and length. Returns (text, findings)."""
+def review(profile: CsBrandProfile, text: str, channel: str, claims: Optional[dict] = None) -> tuple[str, list[dict]]:
+    """Apply terminology; report banned terms, uncited claims, unknown citations and length. Returns (text, findings).
+    M60 (C3): `claims` = {"approved": [...], "withdrawn": [...]} normalised claim texts (claims_service.guard_sets): a withdrawn claim is an
+    error, and a claim sentence passes only when cited evidence or an approved product claim backs it."""
     findings: list[dict] = []
     for wrong, right in (profile.terminology or {}).items():
         pat = re.compile(rf"\b{re.escape(wrong)}\b", re.I)
@@ -66,8 +72,22 @@ def review(profile: CsBrandProfile, text: str, channel: str) -> tuple[str, list[
             if c not in evidence:
                 findings.append({"level": "error", "code": "unknown_evidence", "message": f"Cites evidence E:{c} that is not approved."})
         is_claim = bool(NUMBER_CLAIM.search(CITE.sub("", s))) or any(w in s.lower() for w in claim_words)
+        if claims and any(w and w in _norm_claim(s) for w in claims["withdrawn"]):
+            findings.append({"level": "error", "code": "withdrawn_claim", "message": f"Uses a withdrawn product claim: “{s[:120]}”."})
+            continue
         if is_claim and not cites:
-            findings.append({"level": "error", "code": "uncited_claim", "message": f"Claim without approved evidence: “{s[:120]}”."})
+            rest = _norm_claim(s)
+            hit = False
+            for a in claims["approved"] if claims else ():
+                if a in rest:
+                    hit, rest = True, rest.replace(a, " ")
+            if hit and not (NUMBER_CLAIM.search(rest) or any(w in rest for w in claim_words)):
+                continue                      # M60: the whole sentence is an approved product claim (nothing else claimed with it)
+            if claims and (claims["approved"] or claims["withdrawn"]):
+                findings.append({"level": "error", "code": "unapproved_claim",
+                                 "message": f"Claim is not on the approved claims list: “{s[:120]}”."})
+            else:
+                findings.append({"level": "error", "code": "uncited_claim", "message": f"Claim without approved evidence: “{s[:120]}”."})
     limit = CHANNELS[channel]
     if len(CITE.sub("", text)) > limit:
         findings.append({"level": "error", "code": "too_long", "message": f"{len(text)} characters; {channel} allows {limit}."})
@@ -113,6 +133,9 @@ async def generate(db: AsyncSession, profile: CsBrandProfile, channel: str, temp
     if len(brief) < 10:
         raise StudioError("Write a brief of at least 10 characters")
     engine, cost, body = "rules", 0.0, None
+    from app.services import claims_service
+    claims = await claims_service.guard_sets(db)
+    allowed = await claims_service.approved_texts(db)
     budget = float(profile.monthly_budget or 0)
     if budget > 0:
         from app.services.ai_provider import get_ai_provider
@@ -125,6 +148,7 @@ async def generate(db: AsyncSession, profile: CsBrandProfile, channel: str, temp
             rng = bcs.range_text(await bcs.context(db), per_line=3, max_lines=40)    # M48.S01.T006: active catalogue only
             system = (f"You write marketing copy for {profile.name}. Voice: {profile.voice}\nNever use: {', '.join(profile.banned_terms or [])}.\n"
                       f"Product range (name no other products): {rng}.\n"
+                      f"Allowed product claims (state NO other claim): {'; '.join(allowed) or '(none approved)'}.\n"
                       f"Only state facts from the evidence list and cite them as [E:id]. Max {CHANNELS[channel]} characters. Draft only.")
             try:
                 r = await provider.generate_text(f"Task: {TEMPLATES[template]}\nChannel: {channel}\nBrief: {brief}\nEvidence:\n{facts or '(none)'}", system=system)
@@ -137,7 +161,7 @@ async def generate(db: AsyncSession, profile: CsBrandProfile, channel: str, temp
     if not body:
         engine, cost = "rules", 0.0
         body = _template_draft(profile, channel, template, brief, evidence_ids)
-    body, findings = review(profile, body, channel)
+    body, findings = review(profile, body, channel, claims)
     d = CsDraft(profile_id=profile.id, channel=channel, template=template, brief=brief, body=body, engine=engine,
                 cost=Decimal(str(round(cost, 4))), findings=findings, status="DRAFT", source_id=source.id if source else None,
                 created_by=user.username, history=[{"at": datetime.now(timezone.utc).isoformat(), "by": user.username,
@@ -184,10 +208,10 @@ async def translate_texts(db: AsyncSession, profile: CsBrandProfile, texts: list
     return out, getattr(r, "provider", name) or name, cost
 
 
-def edit(profile: CsBrandProfile, d: CsDraft, body: str, user) -> None:
+def edit(profile: CsBrandProfile, d: CsDraft, body: str, user, claims: Optional[dict] = None) -> None:
     if d.status not in ("DRAFT", "REJECTED"):
         raise StudioError("Only drafts can be edited")
-    body, findings = review(profile, body[:20000], d.channel)
+    body, findings = review(profile, body[:20000], d.channel, claims)
     d.history = [*(d.history or []), {"at": datetime.now(timezone.utc).isoformat(), "by": user.username, "action": "edited", "previous": d.body}]
     d.body, d.findings, d.status = body, findings, "DRAFT"
 
@@ -199,13 +223,13 @@ def submit(d: CsDraft, user) -> None:
     d.history = [*(d.history or []), {"at": datetime.now(timezone.utc).isoformat(), "by": user.username, "action": "submitted"}]
 
 
-def decide(d: CsDraft, user, ok: bool, note: str = "", profile: Optional[CsBrandProfile] = None) -> None:
+def decide(d: CsDraft, user, ok: bool, note: str = "", profile: Optional[CsBrandProfile] = None, claims: Optional[dict] = None) -> None:
     if d.status != "IN_REVIEW":
         raise StudioError("Only a draft in review can be decided")
     if d.created_by == user.username or any(h.get("by") == user.username and h.get("action") == "edited" for h in d.history or []):
         raise StudioError("A different person must approve (the author or an editor cannot)")
     if ok and profile is not None:                    # the brand rules may have changed since the draft was checked
-        d.body, d.findings = review(profile, d.body, d.channel)
+        d.body, d.findings = review(profile, d.body, d.channel, claims)
     if ok and any(f["level"] == "error" for f in d.findings or []):
         raise StudioError("Resolve the error findings before approving")
     d.status = "APPROVED" if ok else "REJECTED"

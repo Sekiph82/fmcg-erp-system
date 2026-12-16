@@ -121,3 +121,73 @@ async def recipe_stability(recipe_id: uuid.UUID, db: AsyncSession = Depends(get_
 async def product_stability(product_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(require_permission("recipe", "view"))):
     from app.services.formula_chain_service import studies_for_product
     return await studies_for_product(db, product_id)
+
+
+# ── approved product claims (C3) ──────────────────────────────────────────────────────────────────────────────────
+
+@router.get("/product/{product_id}/claims")
+async def product_claims(product_id: uuid.UUID, include_withdrawn: bool = False, db: AsyncSession = Depends(get_db),
+                         user=Depends(require_permission("recipe", "view"))):
+    """The product's approved claims (same in every market): for the shop, sales sheets, catalogue, labels."""
+    from app.models.product_claims import ProductClaim
+    q = select(ProductClaim).where(ProductClaim.product_id == product_id).order_by(ProductClaim.claim_text)
+    if not include_withdrawn:
+        q = q.where(ProductClaim.status == "approved")
+    return [{"claim": c.claim_text, "status": c.status, "detail": c.status_detail, "conditions": c.conditions or [],
+             "version": c.version, "withdrawn_at": c.withdrawn_at} for c in (await db.execute(q)).scalars()]
+
+
+@router.get("/claims/flags")
+async def claim_flags(status: str = "open", db: AsyncSession = Depends(get_db), user=Depends(require_permission("marketing", "view"))):
+    """For the brand manager: active uses of withdrawn claims and label-text update requests."""
+    from app.models.product_claims import ClaimUseFlag
+    rows = (await db.execute(select(ClaimUseFlag).where(ClaimUseFlag.status == status).order_by(ClaimUseFlag.created_at.desc()).limit(500))).scalars()
+    return [{"id": str(f.id), "product_id": str(f.product_id), "claim": f.claim_key, "kind": f.kind, "surface": f.surface,
+             "reference_type": f.reference_type, "reference_id": f.reference_id, "detail": f.detail, "status": f.status} for f in rows]
+
+
+@router.post("/claims/flags/{flag_id}/resolve")
+async def resolve_claim_flag(flag_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(require_permission("marketing", "approve"))):
+    from datetime import datetime, timezone
+
+    from app.models.product_claims import ClaimUseFlag
+    f = await db.get(ClaimUseFlag, flag_id)
+    if f is None:
+        raise HTTPException(404, "Flag not found")
+    f.status, f.resolved_at, f.resolved_by_id = "resolved", datetime.now(timezone.utc), user.id
+    await db.commit()
+    return {"id": str(f.id), "status": f.status}
+
+
+# ── C5 reconciliation report ──────────────────────────────────────────────────────────────────────────────────────
+
+@router.get("/reconciliation")
+async def reconciliation_report(status: str = "open", db: AsyncSession = Depends(get_db), user=Depends(require_permission("integrations", "view"))):
+    """Mismatches between the ERP and FormuLab (ERP wins prices / suppliers / stock; FormuLab wins formula content)."""
+    from app.models.formula_chain import ReconciliationFinding
+    q = select(ReconciliationFinding).order_by(ReconciliationFinding.first_seen_at.desc()).limit(500)
+    if status != "all":
+        q = q.where(ReconciliationFinding.status == status)
+    return [{"id": str(f.id), "kind": f.kind, "record_type": f.record_type, "record_id": f.record_id, "detail": f.detail, "status": f.status,
+             "first_seen_at": f.first_seen_at, "last_seen_at": f.last_seen_at, "alarmed_at": f.alarmed_at, "cleared_at": f.cleared_at}
+            for f in (await db.execute(q)).scalars()]
+
+
+@router.post("/reconciliation/run")
+async def reconciliation_run(db: AsyncSession = Depends(get_db), user=Depends(require_permission("integrations", "edit"))):
+    from app.services import formulab_reconciliation
+    return await formulab_reconciliation.run(db)
+
+
+@router.post("/reconciliation/{finding_id}/acknowledge")
+async def reconciliation_ack(finding_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(require_permission("integrations", "edit"))):
+    from datetime import datetime, timezone
+
+    from app.models.formula_chain import ReconciliationFinding
+    f = await db.get(ReconciliationFinding, finding_id)
+    if f is None:
+        raise HTTPException(404, "Finding not found")
+    if f.status == "open":
+        f.status, f.acknowledged_by_id, f.acknowledged_at = "acknowledged", user.id, datetime.now(timezone.utc)
+        await db.commit()
+    return {"id": str(f.id), "status": f.status}

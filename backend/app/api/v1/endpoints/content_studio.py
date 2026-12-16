@@ -186,7 +186,8 @@ async def edit(did: uuid.UUID, b: EditIn, db: AsyncSession = Depends(get_db), us
     _need(user, EDIT)
     d = await _draft(db, did)
     try:
-        cs.edit(await db.get(CsBrandProfile, d.profile_id), d, b.body, user)
+        from app.services import claims_service
+        cs.edit(await db.get(CsBrandProfile, d.profile_id), d, b.body, user, await claims_service.guard_sets(db))
     except cs.StudioError as e:
         raise HTTPException(422, str(e))
     await db.commit()
@@ -212,7 +213,8 @@ async def decide(did: uuid.UUID, b: DecideIn, db: AsyncSession = Depends(get_db)
     _need(user, APPROVE)
     d = await _draft(db, did)
     try:
-        cs.decide(d, user, b.ok, b.note, await db.get(CsBrandProfile, d.profile_id))
+        from app.services import claims_service
+        cs.decide(d, user, b.ok, b.note, await db.get(CsBrandProfile, d.profile_id), await claims_service.guard_sets(db))
     except cs.StudioError as e:
         raise HTTPException(422, str(e))
     cms.audit(db, user, "studio.draft.approved" if b.ok else "studio.draft.rejected", "cs_draft", d.id, {"note": b.note})

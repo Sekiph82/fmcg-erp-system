@@ -75,3 +75,22 @@ class StabilityStudy(Base, TimestampMixin):
     shelf_life_justification = Column(Text, nullable=True)
     shelf_life_days = Column(Integer, nullable=True)
     payload_sha256 = Column(String(64), nullable=False)
+
+
+class ReconciliationFinding(Base, TimestampMixin):
+    """M60 (INT-118): one open reconciliation condition between the ERP and FormuLab (see services/formulab_reconciliation)."""
+    __tablename__ = "formulab_reconciliation_findings"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    ref = Column(String(120), nullable=False)
+    kind = Column(String(30), nullable=False)
+    record_type = Column(String(40), nullable=False)
+    record_id = Column(String(60), nullable=False)
+    detail = Column(JSON, nullable=False)
+    status = Column(String(14), nullable=False, default="open")      # open | acknowledged | cleared
+    first_seen_at = Column(DateTime(timezone=True), nullable=False)
+    last_seen_at = Column(DateTime(timezone=True), nullable=False)
+    alarmed_at = Column(DateTime(timezone=True), nullable=True)
+    cleared_at = Column(DateTime(timezone=True), nullable=True)
+    acknowledged_by_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    acknowledged_at = Column(DateTime(timezone=True), nullable=True)

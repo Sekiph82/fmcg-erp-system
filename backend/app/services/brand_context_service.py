@@ -30,10 +30,12 @@ async def context(db: AsyncSession, *, target_kind: Optional[str] = None, target
 
     products = list((await db.execute(select(Product).where(Product.is_active.is_(True))
                                       .order_by(Product.category, Product.sku).limit(max_products))).scalars())
+    from app.services import claims_service
+    guard = await claims_service.guard_sets(db)        # M60 (C3): Shop / CONNECT text shows approved claims only
     groups: dict[tuple[str, str], list[dict]] = {}
     for p in products:
         cat = getattr(p.category, "value", p.category) or "OTHER"
-        line = (p.description or "").split(" · ")[0].strip() or p.name
+        line = claims_service.public_text((p.description or "").split(" · ")[0].strip(), guard) or p.name
         groups.setdefault((cat, line), []).append({"sku": p.sku, "name": p.name})
     lines = [{"category": c, "line": ln, "products": ps} for (c, ln), ps in groups.items()]
 
@@ -52,6 +54,7 @@ async def context(db: AsyncSession, *, target_kind: Optional[str] = None, target
                         "status": getattr(a.status, "value", a.status), "file_url": a.file_url} for a in assets],
             "lines": lines,
             "claims": claims,
+            "approved_claims": await claims_service.approved_texts(db),
             "target": await _target(db, target_kind, target_id)}
 
 
