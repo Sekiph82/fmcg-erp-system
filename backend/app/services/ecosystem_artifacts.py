@@ -94,14 +94,30 @@ async def request_upload(db: AsyncSession, doc: dict, service) -> dict:
     return {"artifact_id": str(a.id), "upload_url": url, "expires_at": exp.isoformat().replace("+00:00", "Z"), "already_stored": False}
 
 
-async def receive_upload(db: AsyncSession, artifact_id, chunks) -> dict:
-    """Store the uploaded bytes if they are exactly the announced file; `chunks` is an async iterator of bytes."""
+async def claim_upload(db: AsyncSession, artifact_id):
+    """INT-040/156 atomic single-use claim: lock the artifact row (FOR UPDATE NOWAIT) until the caller's transaction ends, so of any
+    number of concurrent uploads to one grant exactly one proceeds; the others get 409 at once (lock held) or after commit (READY).
+    A crashed upload releases the lock with its connection, so nothing can stay claimed."""
+    from sqlalchemy.exc import DBAPIError
+
     from app.models.ecosystem_artifacts import EcosystemArtifact
-    a = await db.get(EcosystemArtifact, artifact_id)
+    try:
+        a = (await db.execute(select(EcosystemArtifact).where(EcosystemArtifact.id == artifact_id)
+                              .with_for_update(nowait=True).execution_options(populate_existing=True))).scalar_one_or_none()
+    except DBAPIError as exc:
+        if getattr(exc.orig, "sqlstate", None) == "55P03" or "could not obtain lock" in str(exc.orig):
+            raise HTTPException(409, detail="Another upload to this artifact is in progress; an upload link is used once.") from exc
+        raise
     if a is None:
         raise HTTPException(404, detail="Artifact not found")
     if a.status == "READY":
         raise HTTPException(409, detail="This artifact is already stored; an upload link is used once.")
+    return a
+
+
+async def receive_upload(db: AsyncSession, artifact_id, chunks) -> dict:
+    """Store the uploaded bytes if they are exactly the announced file; `chunks` is an async iterator of bytes."""
+    a = await claim_upload(db, artifact_id)
     base = root()
     base.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=".upload.", dir=base)
