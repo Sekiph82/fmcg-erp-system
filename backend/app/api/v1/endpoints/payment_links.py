@@ -85,7 +85,7 @@ class CardConfigIn(BaseModel):
     base_url: Optional[str] = Field(None, max_length=200, pattern=r"^https?://")
 
 
-Provider = Literal["PESAPAL", "FLUTTERWAVE"]
+Provider = Literal["PESAPAL", "FLUTTERWAVE", "STRIPE"]
 
 
 @router.get("/card/config")
@@ -122,10 +122,50 @@ async def save_flutterwave_config(body: FlutterwaveConfigIn, db: AsyncSession = 
     return cards.view(cfg)
 
 
+class StripeConfigIn(BaseModel):
+    environment: str = Field(pattern=r"^(SANDBOX|LIVE)$")
+    publishable_key: str = Field(min_length=8, max_length=200)
+    secret_key: str = Field(min_length=8, max_length=200)
+    base_url: Optional[str] = Field(None, max_length=200, pattern=r"^https?://")
+
+
+@router.put("/card/stripe/config", dependencies=[Depends(require_any_permission(FIN_APPROVE))])
+async def save_stripe_config(body: StripeConfigIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    try:
+        cfg = await cards.save_stripe_config(db, current_user, body.environment, body.publishable_key, body.secret_key, body.base_url)
+    except cards.CardError as e:
+        await db.rollback()
+        _fail(e)
+    await db.commit()
+    return cards.view(cfg)
+
+
+class RoutingIn(BaseModel):
+    by_currency: dict[str, Provider] = Field(default_factory=dict)       # e.g. {"KES": "PESAPAL", "USD": "STRIPE"}
+    default: Optional[Provider] = None
+    by_link: dict[str, Provider] = Field(default_factory=dict)           # payment link id -> provider
+
+
+@router.get("/card/routing")
+async def card_routing(db: AsyncSession = Depends(get_db)):
+    return await cards.get_routing(db)
+
+
+@router.put("/card/routing", dependencies=[Depends(require_any_permission(FIN_APPROVE))])
+async def save_card_routing(body: RoutingIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    try:
+        out = await cards.save_routing(db, current_user, body.by_currency, body.default, body.by_link)
+    except cards.CardError as e:
+        await db.rollback()
+        _fail(e)
+    await db.commit()
+    return out
+
+
 @router.post("/card/config/{action}", dependencies=[Depends(require_any_permission(FIN_APPROVE))])
 async def card_config_action(action: str, provider: Provider = "PESAPAL", db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     fn = {"register-ipn": cards.register_ipn, "request-live": cards.request_live, "approve-live": cards.approve_live}.get(action)
-    if fn is None or (action == "register-ipn" and provider != "PESAPAL"):   # Flutterwave webhooks are set in its dashboard
+    if fn is None or (action == "register-ipn" and provider != "PESAPAL"):   # Flutterwave / Stripe webhooks are set in their dashboards
         raise HTTPException(404, "Unknown action")
     try:
         cfg = await (fn(db, current_user) if action == "register-ipn" else fn(db, current_user, provider))
@@ -142,7 +182,7 @@ class CardIn(BaseModel):
     amount: Optional[Decimal] = Field(None, gt=0, le=Decimal("100000000"))
     email: Optional[str] = Field(None, max_length=254, pattern=EMAIL)
     phone: Optional[str] = Field(None, min_length=9, max_length=20, pattern=r"^[+0-9 ]+$")
-    provider: Optional[Literal["PESAPAL", "FLUTTERWAVE"]] = None     # default: the provider the company has set up
+    provider: Optional[Literal["PESAPAL", "FLUTTERWAVE", "STRIPE"]] = None     # default: the provider the company has set up
 
 
 @router.get("/reconciliation")
@@ -204,7 +244,7 @@ async def staff_card(lid: uuid.UUID, body: CardIn, db: AsyncSession = Depends(ge
         raise HTTPException(404, "Link not found")
     try:
         p = await cards.start_checkout(db, link, body.amount, body.email, body.phone, current_user,
-                                       provider_name=await cards.active_provider(db, body.provider))
+                                       provider_name=await cards.active_provider(db, body.provider, link.currency, link.id))
     except cards.CardError as e:
         await db.commit()          # keep a FAILED attempt (counts toward the hourly limit, visible to finance)
         _fail(e)
@@ -257,7 +297,7 @@ async def card(token: str, body: CardIn, db: AsyncSession = Depends(get_db)):
     try:
         link = await pls.resolve(db, token, lock=True)
         p = await cards.start_checkout(db, link, body.amount, body.email, body.phone,
-                                       provider_name=await cards.active_provider(db, body.provider))
+                                       provider_name=await cards.active_provider(db, body.provider, link.currency, link.id))
     except pls.LinkError as e:
         await db.rollback()
         _fail(e)

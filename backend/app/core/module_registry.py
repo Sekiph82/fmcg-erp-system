@@ -591,6 +591,7 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="voice_ai_internal", route_prefix="/voice-ai", import_path="app.api.v1.endpoints.voice_ai_internal", tags=('voip',)),  # M56.S06.T001
     EndpointRouteDefinition(key="ops_heartbeats", route_prefix="/ops", import_path="app.api.v1.endpoints.ops_heartbeats", tags=('admin',)),  # M56.S05.T001
     EndpointRouteDefinition(key="card_payments_public", route_prefix="/public/card-ipn", import_path="app.api.v1.endpoints.card_payments_public", tags=('sales',)),  # M48.S01.T010
+    EndpointRouteDefinition(key="ecommerce_webhooks_public", route_prefix="/public/ecommerce", import_path="app.api.v1.endpoints.ecommerce_webhooks_public", tags=('sales',)),  # M60 web-shop webhooks
     EndpointRouteDefinition(key="esign_connect_public", route_prefix="/public/esign", import_path="app.api.v1.endpoints.esign_connect_public", tags=('esign',)),  # M48.S01.T009
     EndpointRouteDefinition(key="crm_consent_confirm_public", route_prefix="/public/consent-confirm", import_path="app.api.v1.endpoints.crm_consent_confirm_public", tags=('crm',)),  # M48.S01.T022 double opt-in
     EndpointRouteDefinition(key="meeting_series", route_prefix="/meeting-series", import_path="app.api.v1.endpoints.meeting_series", tags=('meetings',)),  # M49.S01.T001
@@ -807,6 +808,9 @@ PUBLIC_ROUTES: frozenset[tuple[str, str]] = frozenset({
     ("/public/card-ipn/pesapal", "GET"),                   # Pesapal IPN (unsigned): only re-queries GetTransactionStatus for our tracking ids
     ("/public/card-ipn/pesapal", "POST"),
     ("/public/card-ipn/flutterwave", "POST"),                # M52 R-E22 Flutterwave v3 webhook: verif-hash header, re-verified through the API
+    ("/public/card-ipn/stripe", "POST"),                     # M60 Stripe webhook: Stripe-Signature HMAC + timestamp window, re-verified through the API
+    ("/public/ecommerce/shopify/webhook", "POST"),         # M60 INT-080 X-Shopify-Hmac-Sha256 over the raw body
+    ("/public/ecommerce/woocommerce/webhook", "POST"),     # M60 X-WC-Webhook-Signature over the raw body
     ("/public/card-ipn/return", "GET"),                    # payer return page; same verification
     ("/public/social/tiktok", "POST"),                     # TikTok-Signature HMAC, 300 s window, replay ignored (M48.S01.T005)
     ("/public/esign/docusign", "POST"),                    # DocuSign Connect HMAC over raw body, replay-keyed (M48.S01.T009)

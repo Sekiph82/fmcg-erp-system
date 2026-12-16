@@ -1,0 +1,5 @@
+    db.add(batch)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2544 passed, 1149 skipped, 20160 warnings in 460.14s (0:07:40)

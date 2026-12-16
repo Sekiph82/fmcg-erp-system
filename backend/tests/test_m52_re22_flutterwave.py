@@ -264,12 +264,16 @@ async def test_kes_and_usd_order_to_cash_settle_in_their_own_currency(sim):
 @pytest.mark.asyncio
 async def test_active_provider_picks_the_configured_one_and_honours_a_valid_choice(monkeypatch):
     from app.services import card_payment_service as cards
-    modes = {"PESAPAL": "NOT_CONFIGURED", "FLUTTERWAVE": "SIMULATED"}
+    modes = {"PESAPAL": "NOT_CONFIGURED", "FLUTTERWAVE": "SIMULATED", "STRIPE": "NOT_CONFIGURED"}
 
     async def fake_config(db, lock=False, provider="PESAPAL"):
         return provider
 
+    async def no_routing(db):    # M60: the company routing is empty here (no DB); the original order applies
+        return {"by_currency": {}, "default": None, "by_link": {}}
+
     monkeypatch.setattr(cards, "config", fake_config)
+    monkeypatch.setattr(cards, "get_routing", no_routing)
     monkeypatch.setattr(cards, "mode", lambda cfg: modes[cfg])
     assert await cards.active_provider(None) == "FLUTTERWAVE"                 # only Flutterwave is set up
     assert await cards.active_provider(None, "PESAPAL") == "FLUTTERWAVE"      # a choice that is not set up is not honoured

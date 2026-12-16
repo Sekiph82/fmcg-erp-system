@@ -61,6 +61,36 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         ("phone_number", "VOICE_AT_PHONE_NUMBER", "Voice number (+254…)", False),
         ("callback_secret", "VOICE_CALLBACK_SECRET", "Callback secret token", True),
     ]},
+    # M60: web-shop connectors and the Stripe webhook signing secret (Stripe API keys are saved in Finance > card payments).
+    "shopify": {"label": "Shopify (custom app)", "fields": [
+        ("shop_domain", "SHOPIFY_SHOP_DOMAIN", "Shop domain (<name>.myshopify.com)", False),
+        ("access_token", "SHOPIFY_ACCESS_TOKEN", "Admin API access token", True),
+        ("webhook_secret", "SHOPIFY_WEBHOOK_SECRET", "Client secret (verifies webhooks)", True),
+        ("webhook_token", "SHOPIFY_WEBHOOK_TOKEN", "Webhook URL token (multi-company servers)", True),
+        ("location_id", "SHOPIFY_LOCATION_ID", "Shopify location id (stock)", False),
+        ("customer_id", "SHOPIFY_CUSTOMER_ID", "ERP web-store customer id", False),
+        ("warehouse_id", "SHOPIFY_WAREHOUSE_ID", "ERP warehouse id", False),
+    ]},
+    "woocommerce": {"label": "WooCommerce (REST API v3)", "fields": [
+        ("site_url", "WOOCOMMERCE_SITE_URL", "Shop address (https://...)", False),
+        ("consumer_key", "WOOCOMMERCE_CONSUMER_KEY", "Consumer key", True),
+        ("consumer_secret", "WOOCOMMERCE_CONSUMER_SECRET", "Consumer secret", True),
+        ("webhook_secret", "WOOCOMMERCE_WEBHOOK_SECRET", "Webhook secret (verifies webhooks)", True),
+        ("webhook_token", "WOOCOMMERCE_WEBHOOK_TOKEN", "Webhook URL token (multi-company servers)", True),
+        ("customer_id", "WOOCOMMERCE_CUSTOMER_ID", "ERP web-store customer id", False),
+        ("warehouse_id", "WOOCOMMERCE_WAREHOUSE_ID", "ERP warehouse id", False),
+    ]},
+    "jumia": {"label": "Jumia Seller Center", "fields": [
+        ("base_url", "JUMIA_BASE_URL", "Seller API address for your country", False),
+        ("user_id", "JUMIA_USER_ID", "UserID (seller e-mail)", False),
+        ("api_key", "JUMIA_API_KEY", "API key", True),
+        ("customer_id", "JUMIA_CUSTOMER_ID", "ERP marketplace customer id", False),
+        ("warehouse_id", "JUMIA_WAREHOUSE_ID", "ERP warehouse id", False),
+        ("push_price", "JUMIA_PUSH_PRICE", "Also push selling prices (true/false)", False),
+    ]},
+    "stripe": {"label": "Stripe webhook", "fields": [
+        ("webhook_secret", "STRIPE_WEBHOOK_SECRET", "Webhook signing secret (whsec_...)", True),
+    ]},
     # M43.S00.T004: delegated OAuth apps (mail + calendar). Client registration with Google / Microsoft is a future
     # activation step (M47.S02.T002); until then these stay empty and the connectors report NOT_CONFIGURED.
     "google": {"label": "Google OAuth app (Gmail, Google Calendar)", "fields": [
@@ -74,7 +104,9 @@ PROVIDERS: dict[str, dict[str, Any]] = {
     ]},
 }
 REQUIRED = {"voice": ("provider", "username", "api_key", "phone_number", "callback_secret"), "google": ("client_id", "client_secret"), "microsoft": ("client_id", "client_secret"), "mpesa": ("shortcode", "consumer_key", "consumer_secret", "passkey"), "sms": ("provider", "account", "api_key"),
-            "whatsapp": ("phone_number_id", "access_token"), "email": ("host", "from_email")}
+            "whatsapp": ("phone_number_id", "access_token"), "email": ("host", "from_email"),
+            "shopify": ("shop_domain", "access_token"), "woocommerce": ("site_url", "consumer_key", "consumer_secret"),
+            "jumia": ("base_url", "user_id", "api_key"), "stripe": ("webhook_secret",)}
 
 
 def _cipher() -> Fernet:

@@ -214,6 +214,7 @@ rule(r"^/public/data-sync/([^/]+)", _path("ds_syncs", "id"), "data sync id")
 rule(r"^/public/media-files/member/([^/]+)", _path("cms_media", "id"), "CMS media id")
 rule(r"^/webhooks/inbound/(.+)$", _path("webhook_inbound_endpoints", "endpoint_path"), "inbound endpoint path (globally unique)")
 rule(r"^/traceability/blockchain/public/([^/]+)", _path("trace_blockchain_anchors", "public_qr_token"), "QR token (globally unique)")
+rule(r"^/public/card-ipn/stripe$", _body("card_payments", "order_tracking_id", ("id",)), "Stripe Checkout Session id (= our tracking id, globally unique); charge.refunded events resolve only on a single-company server")
 rule(r"^/public/card-ipn/flutterwave$", _body("card_payments", "order_tracking_id", ("tx_ref",)), "Flutterwave tx_ref (= our tracking id, globally unique)")
 rule(r"^/public/card-ipn/", _query("card_payments", "order_tracking_id", "OrderTrackingId"), "Pesapal tracking id (globally unique)")
 rule(r"^/integrations/oauth/callback", _query("oauth_states", "state", "state"), "OAuth state (globally unique)")
@@ -317,6 +318,13 @@ async def _voice(request, m, db):
 
 
 rule(r"^/calls/provider/callback", _voice, "the company holding that voice callback secret")
+
+async def _shop(request, m, db):
+    """Web-shop webhooks: the company whose stored webhook token equals ?t= in the URL we gave the platform (one company: its own)."""
+    return _by_secret(f"{m.group(1).upper()}_WEBHOOK_TOKEN", request.query_params.get("t", ""))
+
+
+rule(r"^/public/ecommerce/(shopify|woocommerce)/", _shop, "the company holding that web-shop webhook token (?t=)")
 
 # anything else public: the site's domain
 rule(r"^/public/", lambda r, m, db: _by_host(db, r), "site domain (Host / Origin vs cms_sites.domain)")

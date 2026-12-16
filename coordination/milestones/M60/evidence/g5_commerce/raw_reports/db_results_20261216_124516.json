@@ -1,0 +1,74 @@
+{
+  "sha": "50fc1764dfc93c404bfc83ceaf0638b7fcddc0fc",
+  "code_state_start": {
+    "sha": "50fc1764dfc93c404bfc83ceaf0638b7fcddc0fc",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/core/config.py",
+      " M backend/app/core/module_registry.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/hub_tick.py",
+      " M backend/app/services/provider_credentials.py",
+      " M backend/app/services/shopify_service.py",
+      "?? backend/app/api/v1/endpoints/ecommerce_webhooks_public.py",
+      "?? backend/app/services/ecommerce_jobs.py",
+      "?? backend/app/services/ecommerce_reconcile.py",
+      "?? backend/tests/m60_commerce_world.py",
+      "?? backend/tests/test_m60_g5_shopify_reconcile_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "50fc1764dfc93c404bfc83ceaf0638b7fcddc0fc",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/core/config.py",
+      " M backend/app/core/module_registry.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/hub_tick.py",
+      " M backend/app/services/provider_credentials.py",
+      " M backend/app/services/shopify_service.py",
+      "?? backend/app/api/v1/endpoints/ecommerce_webhooks_public.py",
+      "?? backend/app/services/ecommerce_jobs.py",
+      "?? backend/app/services/ecommerce_reconcile.py",
+      "?? backend/tests/m60_commerce_world.py",
+      "?? backend/tests/test_m60_g5_shopify_reconcile_db.py"
+    ]
+  },
+  "env_var_names": [
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m63_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m60_g5_shopify_reconcile_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_748a927ec107d90c0aa3",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 82 warnings in 33.00s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}
