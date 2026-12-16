@@ -11,7 +11,7 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status, Request
 from app.core import rate_limit as rl
 from app.core.callback_security import verify_mpesa_callback
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import Integer, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -1022,6 +1022,31 @@ async def transition_marketplace_connector(
         actor_id=current_user.id,
     )
     out = await _installation_view(db, row)
+    await db.commit()
+    return out
+
+
+class EnablementIn(BaseModel):
+    enabled: bool
+    reason: str = Field(..., max_length=500)
+
+
+@router.get("/marketplace/enablement", dependencies=[Depends(require_permission("integrations", "view"))])
+async def marketplace_enablement(db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """Connectors that are off by default: switch, last written reason, who and when, and whether production would still be refused."""
+    from app.services import connector_enablement as ce
+    return {"can_administer": ce.may_administer(current_user), "connectors": await ce.states(db)}
+
+
+@router.post("/marketplace/{connector_code}/enablement", dependencies=[Depends(require_permission("integrations", "edit"))])
+async def marketplace_set_enablement(connector_code: str, payload: EnablementIn, db: AsyncSession = Depends(get_db),
+                                     current_user=Depends(get_current_user)):
+    """Enable or disable a connector that is off by default. Integrations administrators only; a written reason (10+ characters) is required
+    and the change is audited. Production execution stays gated by the connector's production flags."""
+    from app.services import connector_enablement as ce
+    if not ce.may_administer(current_user):
+        raise HTTPException(403, "Only an integrations administrator can switch connectors on or off.")
+    out = await ce.set_enabled(db, connector_code, payload.enabled, payload.reason, current_user)
     await db.commit()
     return out
 

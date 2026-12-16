@@ -3949,7 +3949,10 @@
   "Only report administrators run warehouse exports.": "Only report administrators run warehouse exports.",
   "Choose which export job to run.": "Choose which export job to run.",
   "Snowflake / BigQuery exports are disabled by default; use the own S3-compatible or PostgreSQL target.": "Snowflake / BigQuery exports are disabled by default; use the own S3-compatible or PostgreSQL target.",
-  "Connect your Microsoft calendar first; nothing was synchronised.": "Connect your Microsoft calendar first; nothing was synchronised."
+  "Connect your Microsoft calendar first; nothing was synchronised.": "Connect your Microsoft calendar first; nothing was synchronised.",
+  "Only an integrations administrator can switch connectors on or off.": "Only an integrations administrator can switch connectors on or off.",
+  "This connector is not off by default; there is nothing to enable.": "This connector is not off by default; there is nothing to enable.",
+  "Give a written reason of at least 10 characters.": "Give a written reason of at least 10 characters."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7901,7 +7904,10 @@
   "Only report administrators run warehouse exports.": "Ni wasimamizi wa ripoti pekee wanaoendesha uhamishaji wa ghala la data.",
   "Choose which export job to run.": "Chagua kazi ya uhamishaji wa kuendesha.",
   "Snowflake / BigQuery exports are disabled by default; use the own S3-compatible or PostgreSQL target.": "Uhamishaji wa Snowflake / BigQuery umezimwa kwa chaguo-msingi; tumia hifadhi yako ya S3 au PostgreSQL.",
-  "Connect your Microsoft calendar first; nothing was synchronised.": "Unganisha kalenda yako ya Microsoft kwanza; hakuna kilichosawazishwa."
+  "Connect your Microsoft calendar first; nothing was synchronised.": "Unganisha kalenda yako ya Microsoft kwanza; hakuna kilichosawazishwa.",
+  "Only an integrations administrator can switch connectors on or off.": "Ni msimamizi wa miunganisho pekee anayeweza kuwasha au kuzima viunganishi.",
+  "This connector is not off by default; there is nothing to enable.": "Kiunganishi hiki hakijazimwa kwa chaguo-msingi; hakuna cha kuwasha.",
+  "Give a written reason of at least 10 characters.": "Andika sababu ya angalau herufi 10."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11853,6 +11859,9 @@
   "Only report administrators run warehouse exports.": "Veri ambarı dışa aktarımlarını yalnızca rapor yöneticileri çalıştırabilir.",
   "Choose which export job to run.": "Çalıştırılacak dışa aktarma işini seçin.",
   "Snowflake / BigQuery exports are disabled by default; use the own S3-compatible or PostgreSQL target.": "Snowflake / BigQuery dışa aktarımları varsayılan olarak kapalıdır; kendi S3 uyumlu veya PostgreSQL hedefinizi kullanın.",
-  "Connect your Microsoft calendar first; nothing was synchronised.": "Önce Microsoft takviminizi bağlayın; hiçbir şey senkronize edilmedi."
+  "Connect your Microsoft calendar first; nothing was synchronised.": "Önce Microsoft takviminizi bağlayın; hiçbir şey senkronize edilmedi.",
+  "Only an integrations administrator can switch connectors on or off.": "Bağlayıcıları yalnızca bir entegrasyon yöneticisi açıp kapatabilir.",
+  "This connector is not off by default; there is nothing to enable.": "Bu bağlayıcı varsayılan olarak kapalı değil; açılacak bir şey yok.",
+  "Give a written reason of at least 10 characters.": "En az 10 karakterlik yazılı bir gerekçe girin."
  }
 }

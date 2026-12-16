@@ -16644,7 +16644,14 @@
   "Usage, costs and reconciliation": "Usage, costs and reconciliation",
   "What each integration used, what it cost, and whether what we sent was acknowledged. Costs are never added across currencies.": "What each integration used, what it cost, and whether what we sent was acknowledged. Costs are never added across currencies.",
   "Choose what to run": "Choose what to run",
-  "Nothing you may run": "Nothing you may run"
+  "Nothing you may run": "Nothing you may run",
+  "Not available in production yet.": "Not available in production yet.",
+  "Off by default": "Off by default",
+  "Reason (at least 10 characters)": "Reason (at least 10 characters)",
+  "These connectors are switched off until an integrations administrator turns them on with a written reason. Production use stays blocked until the connector is approved for it.": "These connectors are switched off until an integrations administrator turns them on with a written reason. Production use stays blocked until the connector is approved for it.",
+  "Turn off {name}": "Turn off {name}",
+  "Turn on": "Turn on",
+  "Turn on {name}": "Turn on {name}"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33291,7 +33298,14 @@
   "Usage, costs and reconciliation": "Matumizi, gharama na ulinganisho",
   "What each integration used, what it cost, and whether what we sent was acknowledged. Costs are never added across currencies.": "Kila muunganisho ulitumia nini, uligharimu kiasi gani, na kama tulichotuma kilithibitishwa. Gharama hazijumlishwi kati ya sarafu tofauti.",
   "Choose what to run": "Chagua cha kuendesha",
-  "Nothing you may run": "Hakuna unachoruhusiwa kuendesha"
+  "Nothing you may run": "Hakuna unachoruhusiwa kuendesha",
+  "Not available in production yet.": "Bado haipatikani kwenye uzalishaji.",
+  "Off by default": "Zimezimwa kwa chaguo-msingi",
+  "Reason (at least 10 characters)": "Sababu (angalau herufi 10)",
+  "These connectors are switched off until an integrations administrator turns them on with a written reason. Production use stays blocked until the connector is approved for it.": "Viunganishi hivi vimezimwa hadi msimamizi wa miunganisho aviwashe kwa sababu iliyoandikwa. Matumizi ya uzalishaji yanabaki yamezuiwa hadi kiunganishi kiidhinishwe.",
+  "Turn off {name}": "Zima {name}",
+  "Turn on": "Washa",
+  "Turn on {name}": "Washa {name}"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49938,6 +49952,13 @@
   "Usage, costs and reconciliation": "Kullanım, maliyet ve mutabakat",
   "What each integration used, what it cost, and whether what we sent was acknowledged. Costs are never added across currencies.": "Her entegrasyonun neyi kullandığı, maliyeti ve gönderdiğimizin onaylanıp onaylanmadığı. Maliyetler farklı para birimleri arasında toplanmaz.",
   "Choose what to run": "Çalıştırılacak öğeyi seçin",
-  "Nothing you may run": "Çalıştırabileceğiniz bir şey yok"
+  "Nothing you may run": "Çalıştırabileceğiniz bir şey yok",
+  "Not available in production yet.": "Üretimde henüz kullanılamaz.",
+  "Off by default": "Varsayılan olarak kapalı",
+  "Reason (at least 10 characters)": "Gerekçe (en az 10 karakter)",
+  "These connectors are switched off until an integrations administrator turns them on with a written reason. Production use stays blocked until the connector is approved for it.": "Bu bağlayıcılar, bir entegrasyon yöneticisi yazılı gerekçeyle açana kadar kapalıdır. Bağlayıcı üretim için onaylanana kadar üretim kullanımı engelli kalır.",
+  "Turn off {name}": "{name} bağlayıcısını kapat",
+  "Turn on": "Aç",
+  "Turn on {name}": "{name} bağlayıcısını aç"
  }
 }

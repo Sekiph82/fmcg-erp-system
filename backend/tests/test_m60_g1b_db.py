@@ -270,3 +270,64 @@ async def test_console_manual_sync_for_data_sync_warehouse_export_and_calendar(m
             await db.execute(delete(SyncDefinition).where(SyncDefinition.id == uuid.UUID(sync_id)))
             await db.execute(delete(OAuthConnection).where(OAuthConnection.user_id == admin.id))
             await db.commit()
+
+
+async def test_disabled_connectors_are_switched_on_and_off_with_a_written_reason_and_production_stays_gated():
+    from sqlalchemy import delete, select
+    from app.core import integration_capabilities as caps
+    from app.db.session import AsyncSessionLocal
+    from app.models.audit_log import AuditLog
+    from app.models.utilities import SystemConfig
+    from app.services import connector_enablement as ce, provider_credentials as pc
+    from tests.m51_media_common import staff
+
+    async with AsyncSessionLocal() as db:
+        owner = await staff(db, "g1bowner", ("integrations.view", "integrations.edit", "integrations.provider_keys"))
+        admin = await staff(db, "g1badmin2", ("integrations.view", "integrations.edit", "integrations.admin"))
+        plain = await staff(db, "g1bplain2", ("integrations.view", "integrations.edit"))
+        await db.execute(delete(SystemConfig).where(SystemConfig.key.like(ce.KEY_PREFIX + "%")))
+        await db.commit()
+    gmail = "/api/v1/integrations/marketplace/gmail/enablement"
+    try:
+        async with _integrations_client(admin) as a, _integrations_client(plain) as p, _integrations_client(owner) as o:
+            listing = (await a.get("/api/v1/integrations/marketplace/enablement")).json()
+            assert listing["can_administer"] is True and not (await p.get("/api/v1/integrations/marketplace/enablement")).json()["can_administer"]
+            by = {c["connector_code"]: c for c in listing["connectors"]}
+            assert {"gmail", "google_calendar", "warehouse_cloud"} <= set(by) and not any(c["enabled"] for c in by.values())
+            assert by["gmail"]["effective_status"] == "DISABLED"
+
+            body = {"enabled": True, "reason": "Pilot with the Nairobi sales office mailbox"}
+            assert (await p.post(gmail, json=body)).status_code == 403                                  # edit right alone is not enough
+            assert (await a.post(gmail, json={"enabled": True, "reason": "too short"})).status_code == 422       # 9 characters
+            assert (await a.post(gmail, json={"enabled": True, "reason": "   ok   "})).status_code == 422
+            assert (await a.post("/api/v1/integrations/marketplace/mpesa_daraja/enablement", json=body)).status_code == 409   # not off by default
+            assert (await a.post("/api/v1/integrations/marketplace/nope/enablement", json=body)).status_code == 404
+
+            on = await a.post(gmail, json=body)
+            assert on.status_code == 200 and on.json()["enabled"] and on.json()["effective_status"] == "SANDBOX_READY"
+            assert on.json()["reason"] == body["reason"] and on.json()["by"].startswith("g1badmin2")
+            assert on.json()["can_execute_in_production"] is False and on.json()["production_blocked_reason"]   # production still gated
+            cap = caps.get_integration_capability("GMAIL_SYNC")
+            assert caps.can_execute_in_environment(cap, environment="development") and not caps.can_execute_in_environment(cap, environment="production")
+
+            market = {m["connector_code"]: m for m in (await a.get("/api/v1/integrations/marketplace")).json()}
+            assert market["gmail"]["status"] == "beta" and market["google_calendar"]["status"] == "coming_soon"
+            async with AsyncSessionLocal() as db:                                                         # another worker: reload from the database
+                caps.ENABLED_OVERRIDES.clear()
+                await pc.apply(db)
+            assert caps.is_enabled_override("GMAIL_SYNC")
+
+            off = await o.post(gmail, json={"enabled": False, "reason": "Pilot finished, back to Microsoft 365"})   # provider-keys owner may too
+            assert off.status_code == 200 and not off.json()["enabled"] and off.json()["effective_status"] == "DISABLED"
+            assert not caps.can_execute_in_environment(cap, environment="development")
+        async with AsyncSessionLocal() as db:
+            ev = (await db.execute(select(AuditLog).where(AuditLog.target_id == "GMAIL_SYNC").order_by(AuditLog.created_at))).scalars().all()
+            assert [e.event_type for e in ev][-2:] == ["CONNECTOR_ENABLED", "CONNECTOR_DISABLED"]
+            assert ev[-2].details["reason"] == body["reason"] and ev[-2].details["enabled_before"] is False and ev[-1].details["enabled_before"] is True
+    finally:
+        async with AsyncSessionLocal() as db:
+            await db.execute(delete(SystemConfig).where(SystemConfig.key.like(ce.KEY_PREFIX + "%")))
+            await db.execute(delete(AuditLog).where(AuditLog.target_id == "GMAIL_SYNC", AuditLog.event_type.like("CONNECTOR_%")))
+            await db.commit()
+            caps.ENABLED_OVERRIDES.clear()
+            await pc.apply(db)

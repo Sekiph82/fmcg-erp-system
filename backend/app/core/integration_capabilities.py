@@ -792,7 +792,23 @@ def get_integration_capability(provider: str) -> IntegrationCapability | None:
     return _CAPABILITY_BY_PROVIDER.get(provider.upper())
 
 
+# A connector that is DISABLED by default can be switched on by an integrations administrator (with a written reason). company id ->
+# set of enabled providers; filled from system_configs by app.services.connector_enablement.refresh (startup, refresh loop, after a change).
+ENABLED_OVERRIDES: dict = {}
+
+
+def _company_key():
+    from app.core import tenant_context as tc
+    return tc.current_company_id.get() or tc._default_cache["id"]
+
+
+def is_enabled_override(provider: str) -> bool:
+    return provider in ENABLED_OVERRIDES.get(_company_key(), ())
+
+
 def effective_capability_status(capability: IntegrationCapability) -> IntegrationCapabilityStatus:
+    if capability.status == IntegrationCapabilityStatus.DISABLED and is_enabled_override(capability.provider):
+        return IntegrationCapabilityStatus.SANDBOX_READY      # on, but never LIVE_READY: production stays gated by the flags below
     if capability.provider == "MPESA_DARAJA" and settings.MPESA_CONFIGURED:
         return (
             IntegrationCapabilityStatus.LIVE_READY

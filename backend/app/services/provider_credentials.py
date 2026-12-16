@@ -271,6 +271,8 @@ async def apply(db) -> None:
         overlay["BANK_API_CONFIGS_JSON"] = json.dumps({**env_cfg, **_json_dict(overlay["BANK_API_CONFIGS_JSON"])})
     if cid is not None:
         COMPANY_OVERLAYS[cid] = overlay
+    from app.services import connector_enablement
+    await connector_enablement.refresh(db)        # connectors switched on although off by default
 
 
 async def status(db) -> list[dict]:
