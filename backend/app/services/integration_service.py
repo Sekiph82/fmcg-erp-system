@@ -54,6 +54,10 @@ async def log_call(
     )
     db.add(log)
     await db.flush()
+    if not (reference or "").startswith(("console:", "console-test:")):    # console runs meter themselves with their row counts
+        from app.services.integration_usage_service import record_usage
+        await record_usage(db, provider.value, bytes_=len(log.request_payload or "") + len(log.response_payload or ""),
+                           errors=1 if status == IntegrationLogStatus.FAILED else 0)
     return log
 
 

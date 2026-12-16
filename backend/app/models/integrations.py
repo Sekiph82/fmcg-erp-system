@@ -8,7 +8,7 @@ from __future__ import annotations
 import uuid
 import enum
 from sqlalchemy import (
-    Column, String, Text, Numeric, Boolean, Integer,
+    Column, String, Text, Numeric, Boolean, Integer, BigInteger,
     ForeignKey, Enum, DateTime, Date, UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import UUID
@@ -125,6 +125,50 @@ class IntegrationCircuit(Base, TimestampMixin):
     last_error = Column(Text, nullable=True)
     last_success_at = Column(DateTime(timezone=True), nullable=True)
     sla_alerted_at = Column(DateTime(timezone=True), nullable=True)
+
+
+# ── Usage metering, cost ledger and volume reconciliation (M60 INT-053/054/056) ───────────────────────────────
+
+class IntegrationUsage(Base, TimestampMixin):
+    """Per connector and day: calls, rows moved, bytes and errors (tenant table; (company, connector, day) unique)."""
+    __tablename__ = "integration_usage"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    connector = Column(String(60), nullable=False)
+    day = Column(Date, nullable=False)
+    calls = Column(Integer, nullable=False, default=0)
+    rows = Column(Integer, nullable=False, default=0)
+    bytes = Column(BigInteger, nullable=False, default=0)
+    errors = Column(Integer, nullable=False, default=0)
+
+
+class IntegrationCostEntry(Base, TimestampMixin):
+    """Central cost ledger: one row per billed API cost (SMS, image generation, ...). AI usage and ad spend are read from their own
+    tables by the cost report, so they are never double counted here."""
+    __tablename__ = "integration_cost_ledger"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    connector = Column(String(60), nullable=False, index=True)
+    source = Column(String(20), nullable=False)               # sms | image | voice | api | other
+    amount = Column(Numeric(16, 6), nullable=False)
+    currency = Column(String(3), nullable=False, default="USD")
+    reference = Column(String(200), nullable=True)
+    occurred_at = Column(DateTime(timezone=True), nullable=False)
+
+
+class IntegrationReconciliation(Base, TimestampMixin):
+    """Applied-volume reconciliation: what the ERP sent to a target against what the target acknowledged."""
+    __tablename__ = "integration_reconciliation"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    connector = Column(String(60), nullable=False, index=True)
+    period_start = Column(DateTime(timezone=True), nullable=False)
+    period_end = Column(DateTime(timezone=True), nullable=False)
+    sent = Column(Integer, nullable=False)
+    acknowledged = Column(Integer, nullable=False)
+    difference = Column(Integer, nullable=False)
+    status = Column(String(10), nullable=False)               # MATCHED | MISMATCH
+    detail = Column(Text, nullable=True)
 
 
 # ── M-Pesa Transaction (Integration layer) ───────────────────────────────────

@@ -1086,6 +1086,36 @@ async def integration_console(db: AsyncSession = Depends(get_db)):
     return await console.overview(db)
 
 
+@router.get("/usage", dependencies=[Depends(require_permission("integrations", "view"))])
+async def integration_usage(days: int = Query(30, ge=1, le=366), db: AsyncSession = Depends(get_db)):
+    """Calls, rows, bytes and errors per integration over the last `days` days."""
+    from app.services import integration_usage_service as usage
+    return {"days": days, "connectors": await usage.usage_report(db, days)}
+
+
+@router.get("/costs", dependencies=[Depends(require_permission("integrations", "view"))])
+async def integration_costs(days: int = Query(30, ge=1, le=366), db: AsyncSession = Depends(get_db)):
+    """Central API cost report: ledger entries plus AI usage and ad spend, per currency (never summed across currencies)."""
+    from app.services import integration_usage_service as usage
+    return await usage.cost_report(db, days)
+
+
+@router.get("/reconciliation", dependencies=[Depends(require_permission("integrations", "view"))])
+async def integration_reconciliation(days: int = Query(30, ge=1, le=366), db: AsyncSession = Depends(get_db)):
+    """Sent vs acknowledged volume per integration."""
+    from app.services import integration_usage_service as usage
+    return await usage.reconciliation_report(db, days)
+
+
+@router.post("/reconciliation/run", dependencies=[Depends(require_permission("integrations", "edit"))])
+async def integration_reconciliation_run(days: int = Query(1, ge=1, le=31), db: AsyncSession = Depends(get_db)):
+    from app.services import integration_usage_service as usage
+    rows = await usage.collect_defaults(db, days)
+    await db.commit()
+    return [{"connector": r.connector, "sent": r.sent, "acknowledged": r.acknowledged, "difference": r.difference, "status": r.status}
+            for r in rows]
+
+
 @router.post("/console/{provider}/test", dependencies=[Depends(require_permission("integrations", "edit"))])
 async def integration_console_test(provider: str, db: AsyncSession = Depends(get_db)):
     """Real connection test of one connector: OK | AUTH_FAILED | PERMISSION_MISSING | UNREACHABLE | NOT_CONFIGURED."""

@@ -39,6 +39,7 @@ LOG_PROVIDER = {"ECOMMERCE_SYNC": IntegrationProvider.SHOPIFY,
                 "IOT": IntegrationProvider.IOT,
                 "BARCODE_PRINTING": IntegrationProvider.BARCODE}
 ADS_ADAPTER = {"META_ADS": "meta", "GOOGLE_ADS": "google", "LINKEDIN_ADS": "linkedin", "TIKTOK_ADS": "tiktok"}
+ROW_KEYS = ("imported", "rows", "published", "reconciled", "rechecked")  # result counters that count as rows moved
 TEST_REF = "console-test:"  # IntegrationLog.reference prefix for console connection tests
 
 def scrub(text: Optional[str]) -> Optional[str]:
@@ -369,6 +370,9 @@ async def run_sync(db: AsyncSession, key: str, user) -> dict:
                    status=IntegrationLogStatus.SUCCESS if ok else IntegrationLogStatus.FAILED,
                    error_message=scrub(err), reference=LOG_REF + key,
                    duration_ms=int((datetime.now(timezone.utc) - started).total_seconds() * 1000))
+    from app.services.integration_usage_service import record_usage
+    await record_usage(db, key, rows=sum(int(v) for k, v in (result or {}).items() if k in ROW_KEYS and isinstance(v, (int, float))),
+                       bytes_=len(str(result or "")), errors=0 if ok else 1)
     opened = False
     if ok:
         await res.record_success(db, key)

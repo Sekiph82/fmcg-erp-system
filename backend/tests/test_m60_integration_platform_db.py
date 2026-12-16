@@ -97,13 +97,13 @@ async def test_marketplace_catalog_is_derived_from_registry_and_heals_stale_rows
 
     async with AsyncSessionLocal() as db:
         await _ensure_seed(db)
-        # the old hand-written seed said WooCommerce = beta and PesaPal = coming_soon; simulate it
-        await db.execute(update(ConnectorRegistry).where(ConnectorRegistry.connector_code == "woocommerce").values(status=ConnectorStatus.BETA))
+        # the old hand-written seed said QuickBooks = beta and PesaPal = coming_soon; simulate it
+        await db.execute(update(ConnectorRegistry).where(ConnectorRegistry.connector_code == "quickbooks").values(status=ConnectorStatus.BETA))
         await db.execute(update(ConnectorRegistry).where(ConnectorRegistry.connector_code == "pesapal").values(status=ConnectorStatus.COMING_SOON))
         await db.commit()
         await _ensure_seed(db)
         rows = {r.connector_code: r for r in (await db.execute(select(ConnectorRegistry))).scalars()}
-        assert rows["woocommerce"].status == ConnectorStatus.COMING_SOON
+        assert rows["quickbooks"].status == ConnectorStatus.COMING_SOON and rows["woocommerce"].status == ConnectorStatus.BETA
         assert rows["pesapal"].status == ConnectorStatus.BETA
         assert {c.connector_code for c in marketplace_capabilities()} <= set(rows)
 
@@ -220,7 +220,7 @@ async def test_console_covers_every_registry_connector_with_test_and_manual_sync
         row = next(x for x in (await console.overview(db))["connectors"] if x["provider"] == "META_ADS")
         assert row["last_test"]["state"] == "AUTH_FAILED"
         with pytest.raises(console.SyncRefused):
-            await console.run_connection_test(db, "WOOCOMMERCE")        # planned: not a connector yet
+            await console.run_connection_test(db, "QUICKBOOKS")        # planned: not a connector yet
 
         # manual sync of an ads connector goes to the ads service for each registered account
         acct = AdAccount(provider="meta", external_id="act_m60", name="POVU Meta", currency="KES")
@@ -346,4 +346,49 @@ async def test_sla_check_alerts_once_per_day_for_connected_connector_past_target
         assert await res.check_sla(db, now + timedelta(hours=25)) == ["PESAPAL"]
         await db.execute(text("DELETE FROM integration_circuit_state"))
         await db.execute(text("DELETE FROM integration_logs WHERE reference = 'console:PESAPAL'"))
+        await db.commit()
+
+
+async def test_usage_metering_cost_ledger_and_volume_reconciliation():
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import text
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import IntegrationLogStatus, IntegrationProvider
+    from app.services import integration_service as svc, integration_usage_service as usage
+
+    now = datetime.now(timezone.utc)
+    async with AsyncSessionLocal() as db:
+        await svc.log_call(db, provider=IntegrationProvider.MPESA, integration_type="PAYMENT", request_payload={"a": 1},
+                           response_payload={"ok": True}, status=IntegrationLogStatus.SUCCESS)
+        await svc.log_call(db, provider=IntegrationProvider.MPESA, integration_type="PAYMENT", status=IntegrationLogStatus.FAILED,
+                           error_message="boom")
+        await usage.record_usage(db, "EMAIL_SYNC", calls=1, rows=40, bytes_=2048)
+        await db.commit()
+        rep = {r["connector"]: r for r in await usage.usage_report(db, 7)}
+        assert rep["MPESA"]["calls"] == 2 and rep["MPESA"]["errors"] == 1 and rep["MPESA"]["bytes"] > 0
+        assert rep["EMAIL_SYNC"]["rows"] == 40 and rep["EMAIL_SYNC"]["bytes"] == 2048
+
+        await usage.record_cost(db, "AFRICAS_TALKING_SMS", "sms", "0.8000", "KES", "msg-1")
+        await usage.record_cost(db, "AFRICAS_TALKING_SMS", "sms", "1.2000", "KES", "msg-2")
+        await usage.record_cost(db, "TWILIO_SMS", "sms", "0.05", "USD", "msg-3")
+        with pytest.raises(ValueError):
+            await usage.record_cost(db, "X", "api", "-1")
+        await db.commit()
+        rpt = await usage.cost_report(db, 30)
+        sms = {(r["connector"], r["currency"]): r["amount"] for r in rpt["by_source"] if r["source"] == "sms"}
+        assert sms == {("AFRICAS_TALKING_SMS", "KES"): "2.0000", ("TWILIO_SMS", "USD"): "0.0500"}
+        assert rpt["totals"]["KES"] == "2.0000" and rpt["totals"]["USD"] == "0.0500"          # currencies are never mixed
+
+        r1 = await usage.reconcile(db, "META_ADS", 10, 10, now - timedelta(days=1), now)
+        r2 = await usage.reconcile(db, "WEBHOOKS", 10, 7, now - timedelta(days=1), now, {"dead_letter": 3})
+        r3 = await usage.reconcile(db, "WEBHOOKS", 5, 6, now - timedelta(days=1), now)
+        assert (r1.status, r2.status, r2.difference, r3.status) == ("MATCHED", "MISMATCH", 3, "MISMATCH")
+        defaults = await usage.collect_defaults(db, 1)
+        assert {d.connector for d in defaults} == {"WEBHOOKS", "ECOMMERCE_SYNC"}
+        await db.commit()
+        rep2 = await usage.reconciliation_report(db, 7)
+        assert any(r["connector"] == "WEBHOOKS" and r["detail"] == {"dead_letter": 3} for r in rep2)
+        for t in ("integration_usage", "integration_cost_ledger", "integration_reconciliation"):
+            await db.execute(text(f"DELETE FROM {t}"))
+        await db.execute(text("DELETE FROM integration_logs WHERE provider = 'MPESA'"))
         await db.commit()
