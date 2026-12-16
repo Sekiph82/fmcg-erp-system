@@ -3,7 +3,7 @@
 Tenant table (company_id, FORCE row level security).
 
 Revision ID: 20270118_0230
-Revises: 20270105_0148
+Revises: 20270115_0200
 """
 import sqlalchemy as sa
 from alembic import op
@@ -12,7 +12,7 @@ from sqlalchemy.dialects import postgresql
 from app.db import tenancy as T
 
 revision = "20270118_0230"
-down_revision = "20270105_0148"
+down_revision = "20270115_0200"
 branch_labels = None
 depends_on = None
 

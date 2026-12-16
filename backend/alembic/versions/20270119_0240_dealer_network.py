@@ -5,7 +5,7 @@ dealer_retailer_assignments (one active row per retailer), dealer_price_guides (
 dealer_stock (+ movements), dealer_orders (+ lines). Row-level security through apply_tenant_table.
 
 Revision ID: 20270119_0240
-Revises: 20270105_0148
+Revises: 20270118_0231
 """
 import sqlalchemy as sa
 from alembic import op
@@ -14,7 +14,7 @@ from sqlalchemy.dialects import postgresql
 from app.db import tenancy as T
 
 revision = "20270119_0240"
-down_revision = "20270105_0148"
+down_revision = "20270118_0231"
 branch_labels = None
 depends_on = None
 
