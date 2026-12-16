@@ -1,0 +1,16 @@
+9fb6d3750bb8a55ba15d9e8656517ceec28cdeda
+code: 9fb6d3750bb8a55ba15d9e8656517ceec28cdeda tree_dirty=False
+[1/9] PASS             test_m36_s05_t003_integration_console_db.py: 2 passed, 1 warning in 13.89s
+[2/9] PASS             test_m51_s01_t006_images.py: 6 passed, 1 warning in 14.97s
+[3/9] PASS             test_m52_s01_t006_authz_db.py: 9 passed, 86 warnings in 42.36s
+[4/9] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 397.55s (0:06:37)
+[5/9] PASS             test_m56_textback_db.py: 6 passed, 103 warnings in 41.37s
+[6/9] PASS             test_m60_bank_sync_db.py: 1 passed, 1 warning in 11.56s
+[7/9] PASS             test_m60_g1b_db.py: 5 passed, 1 warning in 21.05s
+[8/9] ERROR            test_m60_integration_migrations_db.py: prep SQL failed: ERROR:  invalid input value for enum integrationprovider: "CRM"
+LINE 1: ...etry_count, reference) VALUES (gen_random_uuid(), 'CRM', 'SY...
+                                                             ^
+[9/9] PASS             test_m60_integration_platform_db.py: 11 passed, 6 warnings in 19.82s
+TOTAL files=9 ERROR=1 PASS=8
+report: <home>\Desktop\fmcg-erp-system\.claude\worktrees\agent-a02980030be5883a5\coordination\milestones\M48\gate\db_results\db_results_20261216_155148.md
+exit 1
