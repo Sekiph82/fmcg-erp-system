@@ -414,7 +414,7 @@ async function partnerRow(page, spec, row, ctx) {
   try {
     const home = realm === "portal" ? "/portal" : "/supplier";
     if (row.expect === "ALLOW" && row.type === "action") {
-      if (realm === "portal" && sid === "act:pay_mpesa" && spec.email) {   // test-only: the seeded order may be payable again (no pending request, limiter key cleared)
+      if (realm === "portal" && (sid === "act:pay_mpesa" || sid === "act:reorder") && spec.email) {   // test-only: the seeded order is first in the list and payable again (no pending request, limiter key cleared)
         try { execFileSync("python", [path.join(ROOT, "backend", "scripts", "m52_fixture_portal_pay.py"), spec.email], { env: process.env, encoding: "utf8", timeout: 30000 }); } catch (e) { return { status: "BLOCKED", why: ["portal pay fixture failed: " + String(e.message).slice(0, 150)], ms: Date.now() - t0 }; }
       }
       const pa = await partnerAction(page, realm, sid, ctx);
@@ -908,7 +908,8 @@ async function fieldAct(page, sid, ctx) {
       await page.getByRole("combobox", { name: rxOf("Invoice") }).first().selectOption({ index: 1 }).catch(() => { throw new Error("no open invoice for the STK push"); });
       await page.getByRole("combobox", { name: rxOf("Payment method") }).first().selectOption("MPESA").catch(() => {});   // the phone field only exists for M-Pesa
       await page.getByLabel(rxOf("Amount")).first().fill("1");
-      await page.getByLabel(rxOf("Customer phone")).fill("+254700000001"); L("customer phone +254700000001");   // the server sends STK requests only to the number on file (seed: M52-SHOP-01)
+      const ph = page.getByLabel(rxOf("Customer phone"));   // the server sends STK requests only to the number on file; the form pre-fills it from the stop (a walk flow may change it)
+      if (!(await ph.inputValue()).trim()) { await ph.fill("+254700000001"); L("customer phone +254700000001"); } else L(`customer phone on file ${await ph.inputValue()}`);
       const w = await write("click Send M-Pesa request", () => page.getByRole("button", { name: rxOf("Send M-Pesa request to phone") }).click(), /\/stk$/);
       return out(w.status === 201, `STK answered ${w.status}`);
     }
@@ -1021,6 +1022,9 @@ async function fieldRow(page, spec, r, ctx) {
       return { status: txt.length > 15 ? "PASS" : "FAIL", why: txt.length > 15 ? [] : ["empty tab"], ms: Date.now() - t0 };
     }
     if (r.expect === "ALLOW" && ["act:check_in", "act:take_order", "act:collect_at_stop", "act:record_collection", "act:mpesa_stk", "act:start_trip", "act:pod", "act:van_stock"].includes(sid)) {
+      if (sid === "act:start_trip") {   // test-only: the driver app lists trips of yesterday and today; put the seeded M52-TRIP-* fixtures back to planned, dated today
+        try { execFileSync("python", [path.join(ROOT, "backend", "scripts", "m52_reset_driver_trip.py")], { env: process.env, encoding: "utf8", timeout: 30000 }); } catch (e) { return { status: "BLOCKED", why: ["driver trip fixture failed: " + String(e.message).slice(0, 150)], ms: Date.now() - t0 }; }
+      }
       const fa = await fieldAct(page, sid, ctx); if (fa) return { ...fa, ms: Date.now() - t0 };
     }
     const modeIdx = { "act:check_in": 0, "act:shelf_check": 1, "act:take_order": 2, "act:collect_at_stop": 3 }[sid];
@@ -1273,7 +1277,10 @@ async function runJob(browser, pid, locale, vpName, results) {
     for (let attempt = 0; attempt < 2; attempt++) {
     cx = { pid, locale, vp: vpName, sweepEnabled: !flag("no-sweep") && r.expect === "ALLOW", sweepInfo: null };
     res = null; shot = null;
-    try {
+    if (rid.startsWith("nav:documents#esign::") && r.expect === "ALLOW") {   // test-only: the seeded open envelope first in the provider list (the walk's e-signature flow pushes it off)
+      try { execFileSync("python", [path.join(ROOT, "backend", "scripts", "m52_fixture_esign_open.py")], { env: process.env, encoding: "utf8", timeout: 30000 }); } catch (e) { res = { status: "BLOCKED", why: ["e-signature fixture failed: " + String(e.message).slice(0, 150)], ms: 0 }; }
+    }
+    if (!res) try {
       if (rid === "global:login") res = { status: "PASS", why: [], ms: 0 };
       else if (rid === "global:two_factor") res = lg.twofa ? { status: "PASS", why: ["TOTP challenge was required and accepted at sign-in"], ms: 0 } : { status: "FAIL", why: ["no 2FA challenge occurred for a role that requires it"], ms: 0 };
       else if (rid === "global:home") res = await checkAllow(page, pid, r, spec.kind === "staff" ? "/dashboard" : spec.kind === "portal" ? "/portal" : spec.kind === "supplier" ? "/supplier" : "/", cx, { sweep: false });
