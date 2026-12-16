@@ -107,13 +107,9 @@ PREP = {
     "test_m25_s02_t004_currency_rates.py": lambda n: (
         "20261029_0038", _LC_FX_SNAPSHOT + _LC_LEGACY_ROWS.format(tag="T004"), {}),
     "test_m31_s02_t002_event_schema_governance_db.py": _prep_m31_s02_t002,
-    # M60 G1: migrations newer than the template (20270110_015x) are applied by `alembic upgrade head` after the legacy row is seeded.
-    "test_m60_integration_platform_db.py": lambda n: ("20270105_0148", "SELECT 1;\n", {}),   # applies 20270110_0152 (circuit state table)
-    "test_m52_s01_t017_tenancy_db.py": lambda n: ("20270105_0148", "SELECT 1;\n", {}),   # includes the M60 tenant tables (20270110_0152..0154)
-    "test_m56_job_heartbeats_db.py": lambda n: ("20270105_0148", "SELECT 1;\n", {}),
-    "test_m36_s05_t003_integration_console_db.py": lambda n: ("20270105_0148", "SELECT 1;\n", {}),   # console reads 20270110_0152
+    # M60 G1: seed legacy rows just before 20270110_0150 (CRM enum drop, masked-config re-entry), then upgrade head.
     "test_m60_integration_migrations_db.py": lambda n: (
-        "20270105_0148",
+        "20270111_0163",
         "INSERT INTO integration_logs (id, provider, integration_type, status, retry_count, reference) "
         "VALUES (gen_random_uuid(), 'CRM', 'SYNC', 'SUCCESS', 0, 'm60-legacy-crm');\n"
         "INSERT INTO integration_plugin_installations (id, connector_code, tenant_key, installed_version, status, environment, config_json) "
