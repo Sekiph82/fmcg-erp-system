@@ -801,33 +801,89 @@ async def snapshot(db: AsyncSession, day: Optional[date] = None) -> None:
                          .on_conflict_do_update(constraint="uq_dq_snapshot_day", set_={"metrics": m}))
 
 
-async def tick(db: AsyncSession) -> int:
-    n = 0
-    # M52.S01.T003: claim first (SKIP LOCKED + next_run_at moved forward and committed), run after: two workers never run
-    # the same sync, and an OUT sync is never POSTed twice. A crash mid-run skips that slot (at most once per interval).
+LEASE_TTL = timedelta(minutes=10)           # a claimed slot is owned for this long without a heartbeat
+LEASE_HEARTBEAT_EVERY = LEASE_TTL / 4
+
+
+async def claim_due(db: AsyncSession, limit: int = 5) -> list[tuple[SyncDefinition, str, bool]]:
+    """M60 INT-026/149: lease the due scheduled syncs. A lease is a token + expiry + heartbeat on the definition; next_run_at is NOT
+    moved here (only on completion). While a lease is live no other worker claims the sync; a worker that died leaves a lease that
+    expires, and the slot is then recovered (third element True) and run again. Commits the claim before returning."""
+    now = _now()
     due = (await db.execute(select(SyncDefinition).where(SyncDefinition.active.is_(True), SyncDefinition.every_minutes.is_not(None),
                                                          SyncDefinition.source_kind == "HTTP_JSON",
-                                                         (SyncDefinition.next_run_at.is_(None)) | (SyncDefinition.next_run_at <= _now()))
-                              .order_by(SyncDefinition.next_run_at.asc().nullsfirst()).limit(5)
+                                                         (SyncDefinition.next_run_at.is_(None)) | (SyncDefinition.next_run_at <= now),
+                                                         (SyncDefinition.lease_expires_at.is_(None)) | (SyncDefinition.lease_expires_at <= now))
+                              .order_by(SyncDefinition.next_run_at.asc().nullsfirst()).limit(limit)
                               .with_for_update(skip_locked=True, of=SyncDefinition))).scalars().all()
+    out = []
     for s in due:
-        s.next_run_at = _now() + timedelta(minutes=s.every_minutes)
+        recovered = s.lease_token is not None          # a lease that was never completed and has expired
+        if recovered:
+            db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULED", status="FAILED", run_by=s.created_by or "scheduler",
+                           errors=[{"error": "A previous scheduled run did not finish (worker stopped or lost its lease; last heartbeat "
+                                             f"{s.lease_heartbeat_at.isoformat() if s.lease_heartbeat_at else 'never'}). The slot was recovered."}],
+                           finished_at=now, counts={}))
+        token = str(uuid.uuid4())
+        s.lease_token, s.lease_expires_at, s.lease_heartbeat_at, s.lease_slot = token, now + LEASE_TTL, now, s.next_run_at or now
+        out.append((s, token, recovered))
     await db.commit()
-    for s in due:
+    return out
+
+
+async def _heartbeat(sync_id, token: str, stop) -> None:
+    """Keep the lease alive from a separate short session while the run is in progress."""
+    import asyncio
+    from sqlalchemy import update
+    from app.db.session import AsyncSessionLocal
+    while True:
         try:
-            owner = await authorize_owner(db, s)
-            if s.direction == "IN":
-                await run_in(db, s, await pull(s), dry_run=False, user=owner.username, trigger="SCHEDULE", actor=owner)
-            else:
-                await run_out(db, s, dry_run=False, user=owner.username, actor=owner, trigger="SCHEDULE")
-        except SyncError as e:
-            await db.rollback()
-            await db.refresh(s)                       # the rollback expired it
-            if str(e).startswith("owner lacks permission"):
-                await fail_without_running(db, s, "SCHEDULE", str(e))
-            else:
-                db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULE", status="FAILED", errors=[{"error": str(e)}],
-                               run_by=s.created_by or "scheduler", finished_at=_now()))
-        await db.commit()
+            await asyncio.wait_for(stop.wait(), LEASE_HEARTBEAT_EVERY.total_seconds())
+            return
+        except asyncio.TimeoutError:
+            pass
+        async with AsyncSessionLocal() as hb:
+            now = _now()
+            await hb.execute(update(SyncDefinition).where(SyncDefinition.id == sync_id, SyncDefinition.lease_token == token)
+                             .values(lease_expires_at=now + LEASE_TTL, lease_heartbeat_at=now))
+            await hb.commit()
+
+
+async def complete_lease(db: AsyncSession, sync_id, token: str) -> None:
+    """The slot is done: only now does next_run_at move forward, and the lease is released."""
+    from sqlalchemy import update
+    s = await db.get(SyncDefinition, sync_id)
+    await db.execute(update(SyncDefinition).where(SyncDefinition.id == sync_id, SyncDefinition.lease_token == token)
+                     .values(next_run_at=_now() + timedelta(minutes=(s.every_minutes if s else None) or 15), lease_token=None,
+                             lease_expires_at=None, lease_heartbeat_at=None, lease_slot=None))
+
+
+async def tick(db: AsyncSession) -> int:
+    import asyncio
+    n = 0
+    for s, token, _recovered in await claim_due(db):
+        sid, stop = s.id, asyncio.Event()
+        hb = asyncio.create_task(_heartbeat(sid, token, stop))
+        try:
+            try:
+                owner = await authorize_owner(db, s)
+                if s.direction == "IN":
+                    await run_in(db, s, await pull(s), dry_run=False, user=owner.username, trigger="SCHEDULED", actor=owner)
+                else:
+                    await run_out(db, s, dry_run=False, user=owner.username, actor=owner, trigger="SCHEDULED")
+            except Exception as e:                     # a bug or a bad source must not stop the other syncs or leave the lease hanging
+                await db.rollback()
+                await db.refresh(s)                       # the rollback expired it
+                msg = str(e) if isinstance(e, SyncError) else f"unexpected {type(e).__name__}: {e}"
+                if msg.startswith("owner lacks permission"):
+                    await fail_without_running(db, s, "SCHEDULED", msg)
+                else:
+                    db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULED", status="FAILED", errors=[{"error": msg}],
+                                   run_by=s.created_by or "scheduler", finished_at=_now()))
+            await complete_lease(db, sid, token)
+            await db.commit()
+        finally:
+            stop.set()
+            await hb
         n += 1
     return n

@@ -364,7 +364,7 @@ async def test_int152_scheduled_run_executes_as_creator_and_fails_when_permissio
             await due()
             await dss.tick(db)
             r1 = await last_run()
-            assert r1.status in ("SUCCESS", "PARTIAL_SUCCESS") and r1.run_by == owner_name and r1.trigger == "SCHEDULE"
+            assert r1.status in ("SUCCESS", "PARTIAL_SUCCESS") and r1.run_by == owner_name and r1.trigger == "SCHEDULED"
             # the creator loses the permission: the queued/next scheduled run fails, an administrator is told
             await db.execute(delete(user_role).where(user_role.c.user_id == owner_id))
             await db.commit()
@@ -720,3 +720,98 @@ async def test_int150_conflict_resolution_refuses_when_the_erp_value_changed_sin
         await db.refresh(cs[f"G3F{s}-2"])
         await db.refresh(cs[f"G3F{s}-1"])
         assert cs[f"G3F{s}-2"].credit_limit == Decimal("150") and cs[f"G3F{s}-1"].credit_limit == Decimal("130")
+
+
+# ── INT-026/027/149 durable lease, crash recovery, truthful triggers ───────────────────────────────────────────────
+
+@DB
+@pytest.mark.asyncio
+async def test_int149_crashed_worker_lease_expires_and_the_slot_is_recovered_once():
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import select, update
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition, SyncRun
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        sync = SyncDefinition(name=f"G3 lease {s}", direction="OUT", source_kind="HTTP_JSON", source_url="http://target.test/inbox", target="products",
+                              key_field="sku", mapping=[], every_minutes=15, next_run_at=datetime.now(timezone.utc) - timedelta(minutes=1),
+                              created_by="nobody", history=[])
+        db.add(sync)
+        await db.commit()
+        sid = sync.id
+    # worker A claims the slot and "crashes" (never completes); worker B (own session) finds nothing while the lease is live
+    async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+        got = [x for x in await dss.claim_due(a) if x[0].id == sid]
+        assert len(got) == 1 and got[0][2] is False
+        assert not [x for x in await dss.claim_due(b) if x[0].id == sid]
+        first_token = got[0][1]
+        # next_run_at has NOT been advanced by the claim
+        row = (await b.execute(select(SyncDefinition).where(SyncDefinition.id == sid))).scalar_one()
+        await b.refresh(row)
+        assert row.next_run_at <= datetime.now(timezone.utc) and row.lease_token == first_token
+        # the lease expires without a heartbeat: the slot is recovered, once, and the abandoned attempt is on record
+        await b.execute(update(SyncDefinition).where(SyncDefinition.id == sid).values(lease_expires_at=datetime.now(timezone.utc) - timedelta(seconds=5)))
+        await b.commit()
+        again = [x for x in await dss.claim_due(b) if x[0].id == sid]
+        assert len(again) == 1 and again[0][2] is True and again[0][1] != first_token
+        assert not [x for x in await dss.claim_due(a) if x[0].id == sid]
+        runs = (await b.execute(select(SyncRun).where(SyncRun.sync_id == sid))).scalars().all()
+        assert len(runs) == 1 and runs[0].status == "FAILED" and "did not finish" in runs[0].errors[0]["error"] and runs[0].trigger == "SCHEDULED"
+        # completion advances next_run_at and releases the lease; a stale token cannot complete someone else's slot
+        await dss.complete_lease(b, sid, first_token)
+        await b.commit()
+        await b.refresh(row)
+        assert row.lease_token == again[0][1]
+        await dss.complete_lease(b, sid, again[0][1])
+        await b.commit()
+        await b.refresh(row)
+        assert row.lease_token is None and row.next_run_at > datetime.now(timezone.utc) + timedelta(minutes=10)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_scheduled_inbound_and_outbound_runs_record_the_scheduled_trigger_and_release_the_lease(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    import httpx
+    from sqlalchemy import select, update
+    from app.core import provider_http
+    from app.core.config import settings
+    from fastapi import FastAPI
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition, SyncRun
+    s = uuid.uuid4().hex[:4].upper()
+    src = FastAPI()
+
+    @src.get("/rows")
+    async def rows():
+        return {"rows": [{"Code": f"G3S{s}-1", "Name": "Scheduled Outlet"}]}
+    out_app = _target_app("ok")
+    monkeypatch.setattr(settings, "PROVIDER_EGRESS", "local")
+
+    class Both(httpx.AsyncBaseTransport):
+        async def handle_async_request(self, request):
+            t = httpx.ASGITransport(app=src if request.url.path == "/rows" else out_app)
+            return await t.handle_async_request(request)
+    provider_http.set_test_transport(Both())
+    async with AsyncSessionLocal() as db:
+        uid, uname, _ = await _real_user(db, "g3sch", ("sales.edit", "sales.view_all"))
+        past = datetime.now(timezone.utc) - timedelta(minutes=1)
+        d_in = SyncDefinition(name=f"G3 sched-in {s}", direction="IN", source_kind="HTTP_JSON", source_url="http://src.test/rows", target="customers",
+                              key_field="code", every_minutes=15, next_run_at=past, created_by=uname, history=[],
+                              mapping=[{"target": "code", "source": "Code"}, {"target": "name", "source": "Name"}])
+        d_out = SyncDefinition(name=f"G3 sched-out {s}", direction="OUT", source_kind="HTTP_JSON", source_url="http://src.test/inbox", target="customers",
+                               key_field="code", every_minutes=15, next_run_at=past, created_by=uname, history=[],
+                               watermark=datetime.now(timezone.utc), mapping=[{"target": "code", "source": "id"}])
+        db.add_all([d_in, d_out])
+        await db.commit()
+        ids = (d_in.id, d_out.id)
+        try:
+            assert await dss.tick(db) >= 2
+        finally:
+            provider_http.set_test_transport(None)
+        for sid in ids:
+            r = (await db.execute(select(SyncRun).where(SyncRun.sync_id == sid))).scalars().all()
+            assert len(r) == 1 and r[0].trigger == "SCHEDULED" and r[0].status in ("SUCCESS", "PARTIAL_SUCCESS"), (r[0].status, r[0].errors)
+            sy = (await db.execute(select(SyncDefinition).where(SyncDefinition.id == sid))).scalar_one()
+            await db.refresh(sy)
+            assert sy.lease_token is None and sy.next_run_at > datetime.now(timezone.utc) + timedelta(minutes=10)

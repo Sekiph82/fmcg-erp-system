@@ -98,13 +98,18 @@ async def test_two_workers_never_run_the_same_scheduled_data_sync(monkeypatch):
     from app.models.data_sync import SyncDefinition
     from app.services import data_sync_service as ds
     name = f"m52-sync-{uuid.uuid4().hex[:8]}"
+    from app.models.user import User
     async with AsyncSessionLocal() as db:
+        owner = User(username=f"m52own-{uuid.uuid4().hex[:6]}", email=f"m52own-{uuid.uuid4().hex[:6]}@povu-demo.test", full_name="Owner",
+                     hashed_password="x", is_active=True, is_superuser=True)       # M60: scheduled runs execute as the creator
+        db.add(owner)
+        await db.flush()
         db.add(SyncDefinition(name=name, direction="OUT", source_kind="HTTP_JSON", source_url="https://erp.example.com/x", target="products",
-                              key_field="sku", mapping=[], every_minutes=15, next_run_at=None, active=True))
+                              key_field="sku", mapping=[], every_minutes=15, next_run_at=None, active=True, created_by=owner.username))
         await db.commit()
     runs: list = []
 
-    async def fake_out(db, s, dry_run, user):
+    async def fake_out(db, s, dry_run, user, **_):
         if s.name == name:
             runs.append(s.name)
             await asyncio.sleep(0.05)
@@ -114,7 +119,7 @@ async def test_two_workers_never_run_the_same_scheduled_data_sync(monkeypatch):
         async with AsyncSessionLocal() as db:
             return await ds.tick(db)
     await asyncio.gather(worker(), worker(), worker())
-    assert runs == [name]                          # claimed once; next_run_at moved before the external call
+    assert runs == [name]                          # claimed once: a live lease keeps the other workers away until the run completes
 
 
 # ── structural guards (no DB): the patterns the audit found must not come back ─────────────────────────────────

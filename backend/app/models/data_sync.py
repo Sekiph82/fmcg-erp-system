@@ -26,7 +26,11 @@ class SyncDefinition(Base):
     version       = Column(Integer, nullable=False, default=1)
     history       = Column(JSON, nullable=False, default=list)             # earlier mapping versions
     every_minutes = Column(Integer, nullable=True)
-    next_run_at   = Column(DateTime(timezone=True), nullable=True)
+    next_run_at   = Column(DateTime(timezone=True), nullable=True)         # moved forward only when a scheduled run COMPLETES
+    lease_token   = Column(String(36), nullable=True)                      # M60 INT-026: set while a worker owns the due slot
+    lease_expires_at = Column(DateTime(timezone=True), nullable=True)
+    lease_heartbeat_at = Column(DateTime(timezone=True), nullable=True)
+    lease_slot    = Column(DateTime(timezone=True), nullable=True)         # the due time that was claimed
     watermark     = Column(DateTime(timezone=True), nullable=True)         # OUT: last exported change (updated_at)
     watermark_id  = Column(String(64), nullable=True)                      # OUT: id of that last row (composite cursor); NULL = legacy timestamp-only
     active        = Column(Boolean, nullable=False, default=True)
@@ -53,7 +57,7 @@ class SyncRun(Base):
     sync_id     = Column(UUID(as_uuid=True), ForeignKey("ds_syncs.id", ondelete="CASCADE"), nullable=False, index=True)
     version     = Column(Integer, nullable=False)
     dry_run     = Column(Boolean, nullable=False, default=False)
-    trigger     = Column(String(10), nullable=False, default="MANUAL")      # MANUAL | SCHEDULE | WEBHOOK | REPLAY
+    trigger     = Column(String(10), nullable=False, default="MANUAL")      # MANUAL | SCHEDULED | WEBHOOK | REPLAY
     status      = Column(String(20), nullable=False, default="RUNNING")     # RUNNING | SUCCESS | PARTIAL_SUCCESS | FAILED | RETRY_PENDING | QUARANTINED | CANCELLED | ROLLED_BACK
     counts      = Column(JSON, nullable=False, default=dict)
     diff        = Column(JSON, nullable=False, default=list)                # first 200 changes
