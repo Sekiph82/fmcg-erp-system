@@ -1,0 +1,2 @@
+2544 passed, 1154 skipped, 20160 warnings in 335.65s (0:05:35)
+tsc exit 0

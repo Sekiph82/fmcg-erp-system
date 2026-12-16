@@ -4764,10 +4764,18 @@ Execution model:
   - Channels: Excel/CSV, Google Sheets, SFTP (INT-060) and generic HTTP for dealer software.
   - Accountant export package.
   - Warehouse export datasets: YENİ-3.
-- [~] M60.S01.G5 — Commerce connectors
-  - Shopify cancel/edit/refund reconciliation: INT-080.
-  - WooCommerce, Jumia and Stripe connectors.
-  - ECOMMERCE_SYNC dispatch.
+- [~] M60.S01.G5 — Commerce connectors. **Merged 2026-12-16 (7c41392f).**
+  - **Done:**
+    - Shopify cancel/edit/refund webhooks + 10-min reconcile: open orders cancelled, invoiced/shipped become a manager exception (INT-080).
+    - WooCommerce REST v3 connector.
+    - Jumia Seller Center connector: polling; simulator only, unverified against a live account.
+    - Stripe beside Pesapal with routing KES→Pesapal / USD→Stripe, per company/link override.
+    - ECOMMERCE_SYNC dispatches to all three stores, several active at once.
+  - **Tests on main:** DB 13/13 files PASS (G5 5 files, card payments 10, flutterwave 9, shopify, integration console, job heartbeats, artifact upload, tenancy 46/46, fk indexes). No-DB 2544 passed / 0 failed; tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g5/.
+  - **Open:**
+    - Stripe config/routing UI not built (backend endpoints exist).
+    - `charge.refunded` resolves its company only on a single-company server.
+    - Live credentials are owner items (checklist C).
 - [~] M60.S01.G6 — Brand Vault
   - Vault server/API, new code under POVU-Brand-Vault `server/`. Assets are never modified.
   - ERP connector: SKU master push, history, ERP approval, ERP→Vault requests, checksum, card reconciliation report.
