@@ -44,7 +44,7 @@ sssssssss.sssssssssssssssss.ssssss......sss.....ss.ss.ss....s.sss....... [ 65%]
 ...ssssssss...s.......s................................................s [ 77%]
 sss.ss..ss.......ssss....ssss.............................sss.ssss..sss. [ 79%]
 ...ssss...........ssss..sssss.....sssssssss...ssssss............ssssssss [ 80%]
-s.......ssssssss.ss.s......ssss......Fssssssssssssssss.sssssssssssssssss [ 82%]
+s.......ssssssss.ss.s......ssss.......ssssssssssssssss.sssssssssssssssss [ 82%]
 .sssssssssssss...sssssssssssss.......ss.sssssssssssss.ssssssss..sss.ssss [ 84%]
 sssssssssssssssssss....ssssssssssss...........sssssss............sssssss [ 86%]
 sssssssssssssss...............ss.s.sssss.ssss........................... [ 88%]
@@ -54,18 +54,6 @@ sssssssssssssss...............ss.s.sssss.ssss........................... [ 88%]
 ...........................................................sssssssssssss [ 96%]
 ........................................................................ [ 98%]
 .......................................................s......           [100%]
-================================== FAILURES ===================================
-_______________________ test_no_new_dynamic_sql_in_app ________________________
-
-    def test_no_new_dynamic_sql_in_app():
-        allowed = {l.strip() for l in ALLOW.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
-        new = sorted(scan() - allowed)
->       assert not new, "new SQL built from variables (use bind parameters, or review and add to tests/sql_dynamic_allowlist.txt):\n" + "\n".join(new)
-E       AssertionError: new SQL built from variables (use bind parameters, or review and add to tests/sql_dynamic_allowlist.txt):
-E         app/services/integration_usage_service.py::_mine::f'{model.__tablename__}.company_id = app_default_company_id()'
-E       assert not ["app/services/integration_usage_service.py::_mine::f'{model.__tablename__}.company_id = app_default_company_id()'"]
-
-tests\test_m52_s01_t017_sql_guard.py:57: AssertionError
 ============================== warnings summary ===============================
 app\schemas\report_builder.py:28
   C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-aa370c44cae1a6880\backend\app\schemas\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
@@ -391,7 +379,7 @@ tests/test_gap016_api_docs_metadata.py::test_openapi_has_title
     warnings.warn(message, stacklevel=1)
 
 tests/test_gap016_api_docs_metadata.py::test_openapi_has_title
-  C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\fastapi\openapi\utils.py:295: UserWarning: Duplicate Operation ID serve_api_v1_public_media_files__token__head for function serve at C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-aa370c44cae1a6880\backend\app\api\v1\endpoints\m51_media_public.py
+  C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\fastapi\openapi\utils.py:295: UserWarning: Duplicate Operation ID serve_api_v1_public_media_files__token__get for function serve at C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-aa370c44cae1a6880\backend\app\api\v1\endpoints\m51_media_public.py
     warnings.warn(message, stacklevel=1)
 
 tests/test_load_simulation.py: 1 warning
@@ -489,15 +477,15 @@ tests/test_m35_qa_enterprise_api.py::test_complaint_capa_is_created_once_and_rec
   C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-aa370c44cae1a6880\backend\tests\test_m35_qa_enterprise_api.py:404: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     initiation_datetime=datetime.utcnow()))
 
-tests/test_m48_s01_t001_meta_ads.py::test_meta_tree_payloads_paused_minor_units
-  C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\re\__init__.py:291: RuntimeWarning: coroutine 'Connection._cancel' was never awaited
-    p = _cache.pop(key, None)
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
 tests/test_m50_s01_t010_saml.py::test_library_present_and_metadata_valid
   C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\onelogin\saml2\utils.py:450: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     data = datetime.utcnow() + timedelta
+
+tests/test_m52_backend_message_catalog.py::test_every_backend_text_is_in_the_catalogue
+  C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\ast.py:52: RuntimeWarning: coroutine 'Connection._cancel' was never awaited
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 tests/test_m52_npd_gate_approver.py: 1 warning
 tests/test_m57_reference_numbers.py: 2000 warnings
@@ -583,7 +571,5 @@ tests/test_task017_2_idempotency.py::test_first_call_creates_journal_and_marks_b
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ===========================
-FAILED tests/test_m52_s01_t017_sql_guard.py::test_no_new_dynamic_sql_in_app
-1 failed, 2566 passed, 1167 skipped, 20160 warnings in 258.41s (0:04:18)
-exit 1
+2567 passed, 1167 skipped, 20160 warnings in 196.71s (0:03:16)
+exit 0
