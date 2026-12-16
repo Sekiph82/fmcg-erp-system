@@ -64,7 +64,7 @@ def _out(s: SyncDefinition) -> dict:
 
 def _run(r: SyncRun) -> dict:
     return {"id": str(r.id), "version": r.version, "dry_run": r.dry_run, "trigger": r.trigger, "status": r.status, "counts": r.counts,
-            "diff": r.diff[:50], "errors": r.errors[:50], "warnings": r.warnings or [], "attempts": r.attempts, "batch_id": r.batch_id, "chunks": r.chunks or [], "started_at": r.started_at.isoformat()}
+            "diff": r.diff[:50], "errors": r.errors[:50], "warnings": r.warnings or [], "attempts": r.attempts, "batch_id": r.batch_id, "chunks": r.chunks or [], "input_rows": r.input_rows, "input_truncated": bool(r.input_truncated), "started_at": r.started_at.isoformat()}
 
 
 @router.get("")
@@ -230,21 +230,40 @@ async def rollback(rid: uuid.UUID, db: AsyncSession = Depends(get_db), current_u
     return out
 
 
-@router.post("/runs/{rid}/replay", dependencies=[Depends(_bust_overview)])
-async def replay(rid: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+async def _replay(rid: uuid.UUID, db, current_user, *, current_mapping: bool):
     r = await db.get(SyncRun, rid)
-    if r is None or not r.input:
+    if r is None or (not r.input and not r.input_rows and not r.input_truncated):
         raise HTTPException(404, "Nothing to replay")
     s = await db.get(SyncDefinition, r.sync_id)
-    _may_run(current_user, s)
     try:
-        nr = await dss.run_in(db, s, r.input, dry_run=False, user=current_user.username, trigger="REPLAY", full_snapshot=False,
-                              actor=current_user, proposer=await m50.accountable(db, s, r.run_by or ""))
+        if s.direction == "OUT":                       # an OUT run is replayed as an OUT delivery of its stored payload
+            if current_mapping:
+                raise dss.SyncError(409, "An outbound run's payload is built from ERP data; run the sync again to use the current mapping.")
+            _may_run(current_user, SimpleNamespace(target=s.target, direction="OUT", mapping=s.mapping))
+            nr = await dss.replay_out(db, s, r, user=current_user.username)
+        else:
+            snap = None if current_mapping else dss.snapshot_for_replay(s, r)      # original mapping version unless asked otherwise
+            _may_run(current_user, SimpleNamespace(target=s.target, direction="IN", mapping=(snap or {}).get("mapping", s.mapping)))
+            rows = await dss.load_input(db, r)
+            nr = await dss.run_in(db, s, rows, dry_run=False, user=current_user.username, trigger="REPLAY", full_snapshot=False,
+                                  actor=current_user, proposer=await m50.accountable(db, s, r.run_by or ""), snapshot=snap)
     except dss.SyncError as e:
         raise HTTPException(e.status, str(e))
-    pats.audit(db, current_user, "DATA_SYNC_REPLAYED", "ds_run", str(rid), {"counts": nr.counts})
+    pats.audit(db, current_user, "DATA_SYNC_REPLAYED", "ds_run", str(rid), {"counts": nr.counts, "current_mapping": current_mapping})
     await db.commit()
     return _run(nr)
+
+
+@router.post("/runs/{rid}/replay", dependencies=[Depends(_bust_overview)])
+async def replay(rid: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """Replay a run exactly: same direction, same mapping version, its complete input (refused when it was not fully kept)."""
+    return await _replay(rid, db, current_user, current_mapping=False)
+
+
+@router.post("/runs/{rid}/rerun-current-mapping", dependencies=[Depends(_bust_overview)])
+async def rerun_current_mapping(rid: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """Explicit second action: the same input of an inbound run, but through the sync's CURRENT mapping."""
+    return await _replay(rid, db, current_user, current_mapping=True)
 
 
 @router.get("/quality")

@@ -16412,7 +16412,9 @@
   "Send collection": "Send collection",
   "Sync enabled.": "Sync enabled.",
   "Sync disabled.": "Sync disabled.",
-  "New webhook token (shown once):": "New webhook token (shown once):"
+  "New webhook token (shown once):": "New webhook token (shown once):",
+  "Re-run with current mapping": "Re-run with current mapping",
+  "Re-run with the current mapping.": "Re-run with the current mapping."
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32827,7 +32829,9 @@
   "Send collection": "Tuma makusanyo",
   "Sync enabled.": "Usawazishaji umewashwa.",
   "Sync disabled.": "Usawazishaji umezimwa.",
-  "New webhook token (shown once):": "Tokeni mpya ya webhook (inaonyeshwa mara moja):"
+  "New webhook token (shown once):": "Tokeni mpya ya webhook (inaonyeshwa mara moja):",
+  "Re-run with current mapping": "Endesha tena kwa ramani ya sasa",
+  "Re-run with the current mapping.": "Imeendeshwa tena kwa ramani ya sasa."
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49242,6 +49246,8 @@
   "Send collection": "Tahsilatı gönder",
   "Sync enabled.": "Senkronizasyon etkinleştirildi.",
   "Sync disabled.": "Senkronizasyon devre dışı bırakıldı.",
-  "New webhook token (shown once):": "Yeni webhook belirteci (bir kez gösterilir):"
+  "New webhook token (shown once):": "Yeni webhook belirteci (bir kez gösterilir):",
+  "Re-run with current mapping": "Güncel eşlemeyle yeniden çalıştır",
+  "Re-run with the current mapping.": "Güncel eşlemeyle yeniden çalıştırıldı."
  }
 }

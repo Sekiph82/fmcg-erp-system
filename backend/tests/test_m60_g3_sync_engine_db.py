@@ -7,6 +7,7 @@ import uuid
 
 import httpx
 import pytest
+from fastapi import HTTPException
 
 from app.services import data_sync_service as dss
 
@@ -455,3 +456,135 @@ async def test_int033_defining_a_sync_needs_the_creators_own_target_permission()
         crm_admin.roles[0].permissions.append(NS(code="sales.edit", is_active=True))
         out = await api.create(body, db, crm_admin)
         assert out["target"] == "customers"
+
+
+# ── INT-005/006/011/161 replay keeps direction, mapping version and the full input ────────────────────────────────
+
+def test_legacy_run_with_a_capped_input_is_refused_not_replayed_partially(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace as NS
+    monkeypatch.setattr(dss, "MAX_INPUT_KEEP", 3)
+    capped = NS(input_truncated=False, input_rows=None, input=[{"a": 1}] * 3, counts={"create": 7}, input_sha256=None, id=None)
+    with pytest.raises(dss.SyncError) as e:
+        asyncio.run(dss.load_input(None, capped))
+    assert e.value.status == 409 and "first 3 of 7" in str(e.value)
+    whole = NS(input_truncated=False, input_rows=None, input=[{"a": 1}] * 2, counts={"create": 2}, input_sha256=None, id=None)
+    assert asyncio.run(dss.load_input(None, whole)) == [{"a": 1}] * 2
+
+
+async def _su(db):
+    from types import SimpleNamespace as NS
+    uid, name, _ = await _real_user(db, "g3su")
+    return NS(is_superuser=True, id=uid, username=name, email=f"{name}@povu-demo.test", full_name="su", roles=[], access_scopes=[])
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int161_replay_uses_original_mapping_and_full_input_and_current_mapping_is_a_separate_action(monkeypatch):
+    from sqlalchemy import select
+    from app.api.v1.endpoints import data_sync as api
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition, SyncRun
+    from app.models.sales import Customer
+    monkeypatch.setattr(dss, "MAX_INPUT_KEEP", 50)
+    s = uuid.uuid4().hex[:4].upper()
+    m1 = [{"target": "code", "source": "Code", "transforms": ["trim", "upper"]}, {"target": "name", "source": "Name", "transforms": ["upper"]}]
+    m2 = [{"target": "code", "source": "Code", "transforms": ["trim", "upper"]}, {"target": "name", "source": "Name", "transforms": ["lower"]}]
+    csv = "Code,Name\n" + "".join(f"G3R{s}-{i:03d},Outlet {i}\n" for i in range(120))
+    async with AsyncSessionLocal() as db:
+        admin = await _su(db)
+        sync = SyncDefinition(name=f"G3 replay {s}", source_kind="UPLOAD", target="customers", key_field="code", mapping=m1, history=[])
+        db.add(sync)
+        await db.commit()
+        r1 = await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")
+        await db.commit()
+        assert r1.counts["create"] == 120 and len(r1.input) == 50 and r1.input_rows == 120 and r1.input_sha256 and not r1.input_truncated
+        assert r1.mapping_snapshot["version"] == 1 and r1.mapping_snapshot["mapping"] == m1
+        rid = r1.id
+        # new mapping version
+        sync.history = [*sync.history, {"version": 1, "mapping": m1, "conflict_rule": "source_wins", "delete_mode": "ignore"}]
+        sync.mapping, sync.version = m2, 2
+        await db.commit()
+        # replay = original mapping + ALL 120 rows (not the 50 kept inline): nothing changes
+        out = await api.replay(rid, db, admin)
+        assert out["trigger"] == "REPLAY" and out["version"] == 1 and out["counts"]["unchanged"] == 120 and out["counts"]["update"] == 0
+        # the same input through the CURRENT mapping is its own explicit action and changes the names
+        out2 = await api.rerun_current_mapping(rid, db, admin)
+        assert out2["version"] == 2 and out2["counts"]["update"] == 120
+        c = (await db.execute(select(Customer).where(Customer.code == f"G3R{s}-005"))).scalar_one()
+        assert c.name == "outlet 5"
+        # a run from before M60 (no snapshot) finds its mapping in the sync history
+        old = (await db.execute(select(SyncRun).where(SyncRun.id == rid))).scalar_one()
+        old.mapping_snapshot = None
+        await db.commit()
+        assert dss.snapshot_for_replay(sync, old)["mapping"] == m1
+        out3 = await api.replay(rid, db, admin)
+        assert out3["version"] == 1 and out3["counts"]["update"] == 120            # back to the original (upper-case) names
+        await db.refresh(c)
+        assert c.name == "OUTLET 5"
+        # version gone from history: refused instead of using another mapping
+        sync.history = []
+        old.mapping_snapshot = None
+        await db.commit()
+        with pytest.raises(HTTPException) as e:
+            await api.replay(rid, db, admin)
+        assert e.value.status_code == 409 and "no longer available" in e.value.detail
+        await db.rollback()
+        # checksum guard
+        from sqlalchemy import update
+        await db.execute(update(SyncRun).where(SyncRun.id == rid).values(mapping_snapshot={"version": 2, "mapping": m2, "conflict_rule": "source_wins", "delete_mode": "ignore"},
+                                                                         input_blob=b"\x1f\x8b-not-gzip"))
+        await db.commit()
+        db.expire_all()
+        with pytest.raises(Exception):
+            await api.replay(rid, db, admin)
+        await db.rollback()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int011_input_over_the_hard_cap_is_flagged_and_replay_refused_with_a_clear_error(monkeypatch):
+    from app.api.v1.endpoints import data_sync as api
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition
+    monkeypatch.setattr(dss, "MAX_INPUT_KEEP", 10)
+    monkeypatch.setattr(dss, "MAX_STORE_ROWS", 40)
+    s = uuid.uuid4().hex[:4].upper()
+    csv = "Code,Name\n" + "".join(f"G3T{s}-{i:03d},Outlet {i}\n" for i in range(60))
+    async with AsyncSessionLocal() as db:
+        admin = await _su(db)
+        sync = SyncDefinition(name=f"G3 cap {s}", source_kind="UPLOAD", target="customers", key_field="code", history=[],
+                              mapping=[{"target": "code", "source": "Code"}, {"target": "name", "source": "Name"}])
+        db.add(sync)
+        await db.commit()
+        r = await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")
+        await db.commit()
+        assert r.input_truncated is True and r.input_rows == 60 and len(r.input) == 10
+        with pytest.raises(HTTPException) as e:
+            await api.replay(r.id, db, admin)
+        assert e.value.status_code == 409 and "60 rows" in e.value.detail and "cannot be replayed" in e.value.detail
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int005_outbound_run_is_replayed_as_an_outbound_delivery(monkeypatch):
+    from app.api.v1.endpoints import data_sync as api
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        admin = await _su(db)
+        app, sync, _w = await _out_sync(db, s, "ok", monkeypatch, n_rows=3, chunk=10)
+        try:
+            run = await dss.run_out(db, sync, dry_run=False, user="t")
+            await db.commit()
+            wm = (sync.watermark, sync.watermark_id)
+            out = await api.replay(run.id, db, admin)
+        finally:
+            provider_http.set_test_transport(None)
+        assert out["trigger"] == "REPLAY" and out["status"] == "SUCCESS" and out["batch_id"] != run.batch_id
+        assert out["counts"]["delivered"] == 3
+        mine = [r for r in app.state.st["applied_rows"] if r["id"].startswith(f"G3O{s}-")]
+        assert len(mine) == 6                                              # delivered again, on purpose, under a new batch id
+        await db.refresh(sync)
+        assert (sync.watermark, sync.watermark_id) == wm                   # replay never moves the cursor

@@ -49,6 +49,81 @@ RUN_STATUSES = ("SUCCESS", "PARTIAL_SUCCESS", "FAILED", "RETRY_PENDING", "QUARAN
 ROLLBACKABLE = ("SUCCESS", "PARTIAL_SUCCESS")
 
 
+MAX_STORE_ROWS = 500_000                 # beyond this a run keeps only a truncated flag + original count (replay is refused)
+MAX_BLOB_BYTES = 64 * 1024 * 1024
+
+
+def snapshot_of(sync) -> dict:
+    """The mapping a run used, kept on the run so a replay can use it even after the sync's mapping changed."""
+    return {"version": sync.version, "mapping": sync.mapping, "conflict_rule": sync.conflict_rule, "delete_mode": sync.delete_mode}
+
+
+class _SyncView:
+    """A sync definition seen through a stored mapping snapshot (never written back to the database)."""
+    def __init__(self, sync, snap: dict):
+        self._s, self._o = sync, snap
+
+    def __getattr__(self, k):
+        return self._o[k] if k in self._o else getattr(self._s, k)
+
+
+def snapshot_for_replay(sync: SyncDefinition, run: SyncRun) -> dict:
+    """Original mapping version of `run`: its stored snapshot, else the matching entry of the sync's history, else the current
+    mapping when the version is unchanged. Anything else is refused (no silent use of a different mapping)."""
+    if run.mapping_snapshot:
+        return run.mapping_snapshot
+    if run.version == sync.version:
+        return snapshot_of(sync)
+    for h in sync.history or []:
+        if h.get("version") == run.version:
+            return {"version": h["version"], "mapping": h["mapping"], "conflict_rule": h.get("conflict_rule", sync.conflict_rule),
+                    "delete_mode": h.get("delete_mode", sync.delete_mode)}
+    raise SyncError(409, f"Mapping version {run.version} of this run is no longer available; re-run with the current mapping instead.")
+
+
+def _canon(rows: list) -> bytes:
+    return json.dumps(rows, sort_keys=True, default=str, separators=(",", ":")).encode()
+
+
+def store_input(run: SyncRun, rows: list[dict]) -> None:
+    """Keep the run's input: the first MAX_INPUT_KEEP rows as JSON (display) and, above that, the complete input gzip-compressed
+    with its sha256. Over the hard cap only a truncated flag and the original row count are kept."""
+    import gzip
+    run.input = rows[:MAX_INPUT_KEEP]
+    run.input_rows = len(rows)
+    canon = _canon(rows)
+    run.input_sha256 = hashlib.sha256(canon).hexdigest()
+    run.input_truncated = False
+    if len(rows) > MAX_INPUT_KEEP:
+        blob = gzip.compress(canon, 6) if len(rows) <= MAX_STORE_ROWS else None
+        if blob is None or len(blob) > MAX_BLOB_BYTES:
+            run.input_truncated = True
+        else:
+            run.input_blob = blob
+
+
+async def load_input(db: AsyncSession, run: SyncRun) -> list[dict]:
+    """The complete input of a run for replay, verified against its sha256; refuses (never replays partially)."""
+    import gzip
+    if run.input_truncated:
+        raise SyncError(409, f"This run's input ({run.input_rows} rows) was too large to keep, so it cannot be replayed. "
+                             "Run the sync from its source again.")
+    if run.input_rows is not None and run.input_rows > len(run.input or []):
+        blob = (await db.execute(select(SyncRun.input_blob).where(SyncRun.id == run.id))).scalar_one_or_none()
+        if not blob:
+            raise SyncError(409, f"The full input ({run.input_rows} rows) of this run is not stored, so it cannot be replayed.")
+        rows = json.loads(gzip.decompress(blob))
+    else:
+        rows = list(run.input or [])
+        if run.input_rows is None:             # run from before M60: refuse when the stored list was capped
+            processed = sum(int((run.counts or {}).get(k, 0) or 0) for k in ("create", "update", "unchanged", "skip", "error"))
+            if len(rows) >= MAX_INPUT_KEEP and processed > len(rows):
+                raise SyncError(409, f"Only the first {len(rows)} of {processed} rows of this run were kept, so it cannot be replayed.")
+    if run.input_sha256 and hashlib.sha256(_canon(rows)).hexdigest() != run.input_sha256:
+        raise SyncError(409, "The stored input of this run no longer matches its checksum; it cannot be replayed.")
+    return rows
+
+
 def final_status(counts: dict) -> str:
     """SUCCESS: no row errors. PARTIAL_SUCCESS: some rows landed, some errored. FAILED: every row errored."""
     err = int(counts.get("error", 0) or 0)
@@ -332,15 +407,18 @@ def _jsonable(v):
 # ── IN run ───────────────────────────────────────────────────────────────────
 
 async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dry_run: bool, user: str, trigger: str = "MANUAL",
-                 full_snapshot: bool = True, actor=None, proposer: Optional[str] = None) -> SyncRun:
+                 full_snapshot: bool = True, actor=None, proposer: Optional[str] = None, snapshot: Optional[dict] = None) -> SyncRun:
     from app.services import m50_sync as m50
     await db.refresh(sync)                    # callers may hold an expired instance
+    if snapshot:                              # replay with the run's original mapping version
+        sync = _SyncView(sync, snapshot)
     spec = await m50.spec_for(db, sync.target, await m50.options(db, sync))
     mode = spec.get("mode", "write")
     if mode == "read_only":
         raise SyncError(409, read_only_reason(spec, sync.target))
     run = SyncRun(sync_id=sync.id, version=sync.version, dry_run=dry_run, trigger=trigger, run_by=user,
-                  input=rows[:MAX_INPUT_KEEP])
+                  mapping_snapshot=snapshot_of(sync))
+    store_input(run, rows)
     db.add(run)
     await db.flush()
     if mode == "propose":                       # orders: staged for a second person, never written directly
@@ -593,40 +671,72 @@ async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user
     rows = await m50.export_rows(db, spec, since, opts, actor)
     payload = [{m["source"]: _jsonable(transform(r.get(m["target"]), m.get("transforms", []), {}))
                 for m in sync.mapping if m.get("source")} for _u, r in rows]
-    batch = str(uuid.uuid4())
-    run = SyncRun(sync_id=sync.id, version=sync.version, dry_run=dry_run, trigger=trigger, run_by=user, input=payload[:MAX_INPUT_KEEP],
-                  batch_id=batch, counts={"sent": 0, "attempted": 0, "delivered": 0, "acknowledged": 0}, diff=payload[:200])
-    db.add(run)
-    chunks: list[dict] = []
+    run = await _make_out_run(db, sync, payload, dry_run=dry_run, user=user, trigger=trigger)
+    rows_delivered = 0
     if payload and not dry_run:
-        headers = {"Authorization": f"Bearer {decrypt(sync.secret)}"} if sync.secret else {}
-        budget = {"waited": 0.0}
-        delivered_rows = 0
-        failed = None
-        for n, start in enumerate(range(0, len(payload), OUT_CHUNK), start=1):
-            part = payload[start:start + OUT_CHUNK]
-            res = await _post_chunk(sync.source_url, {**headers, "Idempotency-Key": f"{batch}:{n}", "X-POVU-Batch-Id": batch},
-                                    part, attempts, budget)
-            run.attempts = max(run.attempts or 1, res["attempts"])
-            run.counts["attempted"] += len(part)
-            chunks.append({"n": n, "rows": len(part), "ok": res["ok"], "attempts": res["attempts"], "error": res["error"]})
-            if not res["ok"]:
-                failed = res
-                break
-            delivered_rows += len(part)
-            run.counts["delivered"] += len(part)
-            run.counts["acknowledged"] += res["ack"]
-        run.counts["sent"] = run.counts["attempted"]
-        run.chunks = chunks
-        if delivered_rows:
-            sync.watermark, sync.watermark_id = rows[delivered_rows - 1][0]
+        rows_delivered, failed = await _deliver(sync, run, payload, attempts)
+        if rows_delivered:
+            sync.watermark, sync.watermark_id = rows[rows_delivered - 1][0]
         if failed:
-            run.status, run.finished_at = ("PARTIAL_SUCCESS" if delivered_rows else "FAILED"), _now()
-            run.errors = [{"error": failed["error"], "chunk": chunks[-1]["n"]}]
-            await db.flush()
-            return run
+            return await _finish_failed(db, run, failed, rows_delivered)
     elif payload:
         run.counts["sent"] = 0
+    run.status, run.finished_at = "SUCCESS", _now()
+    await db.flush()
+    return run
+
+
+async def _make_out_run(db, sync, payload, *, dry_run, user, trigger) -> SyncRun:
+    run = SyncRun(sync_id=sync.id, version=sync.version, dry_run=dry_run, trigger=trigger, run_by=user, batch_id=str(uuid.uuid4()),
+                  counts={"sent": 0, "attempted": 0, "delivered": 0, "acknowledged": 0}, diff=payload[:200],
+                  mapping_snapshot=snapshot_of(sync))
+    store_input(run, payload)
+    db.add(run)
+    return run
+
+
+async def _deliver(sync, run: SyncRun, payload: list[dict], attempts: int) -> tuple[int, Optional[dict]]:
+    """Send `payload` in chunks under run.batch_id; returns (rows delivered in whole chunks, the failure of the first bad chunk)."""
+    batch = run.batch_id
+    headers = {"Authorization": f"Bearer {decrypt(sync.secret)}"} if sync.secret else {}
+    budget = {"waited": 0.0}
+    delivered_rows, failed, chunks = 0, None, []
+    for n, start in enumerate(range(0, len(payload), OUT_CHUNK), start=1):
+        part = payload[start:start + OUT_CHUNK]
+        res = await _post_chunk(sync.source_url, {**headers, "Idempotency-Key": f"{batch}:{n}", "X-POVU-Batch-Id": batch},
+                                part, attempts, budget)
+        run.attempts = max(run.attempts or 1, res["attempts"])
+        run.counts["attempted"] += len(part)
+        chunks.append({"n": n, "rows": len(part), "ok": res["ok"], "attempts": res["attempts"], "error": res["error"]})
+        if not res["ok"]:
+            failed = res
+            break
+        delivered_rows += len(part)
+        run.counts["delivered"] += len(part)
+        run.counts["acknowledged"] += res["ack"]
+    run.counts["sent"] = run.counts["attempted"]
+    run.chunks = chunks
+    return delivered_rows, failed
+
+
+async def _finish_failed(db, run: SyncRun, failed: dict, delivered_rows: int) -> SyncRun:
+    run.status, run.finished_at = ("PARTIAL_SUCCESS" if delivered_rows else "FAILED"), _now()
+    run.errors = [{"error": failed["error"], "chunk": run.chunks[-1]["n"]}]
+    await db.flush()
+    return run
+
+
+async def replay_out(db: AsyncSession, sync: SyncDefinition, source: SyncRun, *, user: str, attempts: int = 3) -> SyncRun:
+    """Send an earlier OUT run's complete payload again as a new run (new batch id; the watermark is not touched)."""
+    await db.refresh(sync)
+    payload = await load_input(db, source)
+    run = await _make_out_run(db, sync, payload, dry_run=False, user=user, trigger="REPLAY")
+    run.mapping_snapshot = source.mapping_snapshot or run.mapping_snapshot
+    run.version = source.version
+    if payload:
+        delivered, failed = await _deliver(sync, run, payload, attempts)
+        if failed:
+            return await _finish_failed(db, run, failed, delivered)
     run.status, run.finished_at = "SUCCESS", _now()
     await db.flush()
     return run

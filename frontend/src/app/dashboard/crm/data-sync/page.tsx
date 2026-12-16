@@ -87,7 +87,8 @@ export default function DataSyncPage() {
       <section className="border rounded p-3 bg-white"><h3 className="font-semibold">{tx("History")}</h3>
         <ul className="text-xs divide-y">{o.runs.map((r) => <li key={r.id} className="py-1 flex flex-wrap justify-between gap-2"><span>{new Date(r.started_at).toLocaleString()} {tx("· v")}{r.version} · {r.trigger.toLowerCase()} · {r.status.toLowerCase()} · {Object.entries(r.counts).map(([k, v]) => `${v} ${k}`).join(", ")}</span>
           {(r.status === "SUCCESS" || r.status === "PARTIAL_SUCCESS") && !r.dry_run && <span className="flex gap-2"><button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/runs/${r.id}/rollback`).then(() => { setMsg(tx("Rolled back.")); load(); }).catch((e) => setMsg(err(e)))}>{tx("Roll back")}</button>
-            <button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/runs/${r.id}/replay`).then(() => { setMsg(tx("Replayed.")); load(); }).catch((e) => setMsg(err(e)))}>{tx("Replay")}</button></span>}</li>)}</ul></section>
+            <button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/runs/${r.id}/replay`).then(() => { setMsg(tx("Replayed.")); load(); }).catch((e) => setMsg(err(e)))}>{tx("Replay")}</button>
+            <button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/runs/${r.id}/rerun-current-mapping`).then(() => { setMsg(tx("Re-run with the current mapping.")); load(); }).catch((e) => setMsg(err(e)))}>{tx("Re-run with current mapping")}</button></span>}</li>)}</ul></section>
     </div>
   );
 }

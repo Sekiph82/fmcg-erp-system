@@ -2,8 +2,9 @@
 and daily data-quality snapshots."""
 import uuid
 
-from sqlalchemy import JSON, Boolean, Column, Date, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, func
+from sqlalchemy import JSON, LargeBinary, Boolean, Column, Date, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import deferred
 
 from app.db.base import Base
 
@@ -59,6 +60,11 @@ class SyncRun(Base):
     warnings    = Column(JSON, nullable=False, default=list)                # e.g. "deactivation skipped: N validation errors"
     before      = Column(JSON, nullable=False, default=list)                # rollback images
     input       = Column(JSON, nullable=True)                               # rows received (replay), capped
+    mapping_snapshot = Column(JSON, nullable=True)                          # {version, mapping, conflict_rule, delete_mode} the run used
+    input_rows  = Column(Integer, nullable=True)                            # original row count of `input` (None: run before M60)
+    input_sha256 = Column(String(64), nullable=True)
+    input_truncated = Column(Boolean, nullable=False, default=False)        # too large to keep: replay is refused
+    input_blob  = deferred(Column(LargeBinary, nullable=True))              # gzip JSON of the complete input when > MAX_INPUT_KEEP rows
     attempts    = Column(Integer, nullable=False, default=1)
     batch_id    = Column(String(64), nullable=True)                          # OUT: id sent as X-POVU-Batch-Id; chunk keys are <batch>:<n>
     chunks      = Column(JSON, nullable=False, default=list)                # OUT: per chunk {n, rows, ok, attempts, error}
