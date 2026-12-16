@@ -532,7 +532,8 @@ async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user
     await db.refresh(sync)
     opts = await m50.options(db, sync)
     spec = await m50.spec_for(db, sync.target, opts)
-    rows = await m50.export_rows(db, spec, sync.watermark, opts, actor)
+    since = m50.Cursor(sync.watermark, sync.watermark_id) if sync.watermark else None     # watermark_id None: legacy timestamp-only
+    rows = await m50.export_rows(db, spec, since, opts, actor)
     payload = [{m["source"]: _jsonable(transform(r.get(m["target"]), m.get("transforms", []), {}))
                 for m in sync.mapping if m.get("source")} for _u, r in rows]
     batch = str(uuid.uuid4())
@@ -561,7 +562,7 @@ async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user
         run.counts["sent"] = run.counts["attempted"]
         run.chunks = chunks
         if delivered_rows:
-            sync.watermark = rows[delivered_rows - 1][0]
+            sync.watermark, sync.watermark_id = rows[delivered_rows - 1][0]
         if failed:
             run.status, run.finished_at = ("PARTIAL_SUCCESS" if delivered_rows else "FAILED"), _now()
             run.errors = [{"error": failed["error"], "chunk": chunks[-1]["n"]}]

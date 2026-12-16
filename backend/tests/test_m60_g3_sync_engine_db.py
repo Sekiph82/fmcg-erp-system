@@ -217,3 +217,72 @@ async def test_retry_after_is_honoured(monkeypatch):
             provider_http.set_test_transport(None)
         assert run.status == "SUCCESS" and waits == [2.0]
         assert run.counts["delivered"] == 2
+
+
+# ── INT-008/147 composite export cursor ────────────────────────────────────────────────────────────────────────
+
+async def _same_timestamp_customers(db, s, n):
+    from datetime import datetime, timezone
+    from sqlalchemy import insert
+    from app.models.sales import Customer
+    ts = datetime.now(timezone.utc)
+    await db.execute(insert(Customer), [{"id": uuid.uuid4(), "code": f"G3C{s}-{i:04d}", "name": f"POVU Outlet {i}", "currency": "KES",
+                                          "updated_at": ts, "created_at": ts} for i in range(n)])
+    await db.commit()
+    return ts
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int147_3000_rows_with_identical_updated_at_export_completely():
+    from datetime import timedelta
+    from app.db.session import AsyncSessionLocal
+    from app.services import m50_sync as m50
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        ts = await _same_timestamp_customers(db, s, 3000)
+        spec = dss.TARGETS["customers"]
+        since, seen, pages = m50.Cursor(ts - timedelta(microseconds=1)), [], 0
+        while True:
+            page = await m50.export_rows(db, spec, since, {}, limit=1000)
+            if not page:
+                break
+            pages += 1
+            seen += [r["code"] for _c, r in page]
+            since = page[-1][0]
+        mine = [c for c in seen if c.startswith(f"G3C{s}-")]
+        assert len(mine) == 3000 and len(set(mine)) == 3000 and pages >= 3
+        # the old timestamp-only cursor would have skipped everything after page 1 when resumed at that timestamp
+        legacy = await m50.export_rows(db, spec, ts, {}, limit=1000)
+        assert not [r for _c, r in legacy if r["code"].startswith(f"G3C{s}-")]       # legacy strictly-after semantics kept
+        assert m50.as_cursor(ts) == m50.Cursor(ts, None) and m50.as_cursor((ts, "x")) == m50.Cursor(ts, "x")
+
+
+@DB
+@pytest.mark.asyncio
+async def test_outbound_runs_walk_through_identical_timestamps_using_the_stored_cursor(monkeypatch):
+    from datetime import timedelta
+    import httpx
+    from app.core import provider_http
+    from app.core.config import settings
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        ts = await _same_timestamp_customers(db, s, 1200)
+        app = _target_app("ok")
+        monkeypatch.setattr(settings, "PROVIDER_EGRESS", "local")
+        provider_http.set_test_transport(httpx.ASGITransport(app=app))
+        sync = SyncDefinition(name=f"G3 cursor {s}", direction="OUT", source_kind="HTTP_JSON", source_url="http://target.test/inbox",
+                              target="customers", key_field="code", watermark=ts - timedelta(microseconds=1), history=[],     # legacy: no id
+                              mapping=[{"target": "code", "source": "id"}])
+        db.add(sync)
+        await db.commit()
+        try:
+            for _ in range(3):
+                await dss.run_out(db, sync, dry_run=False, user="t")
+                await db.commit()
+        finally:
+            provider_http.set_test_transport(None)
+        got = [r["id"] for r in app.state.st["applied_rows"] if r["id"].startswith(f"G3C{s}-")]
+        assert len(got) == 1200 == len(set(got)) and sync.watermark_id

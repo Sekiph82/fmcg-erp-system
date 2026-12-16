@@ -26,7 +26,8 @@ class SyncDefinition(Base):
     history       = Column(JSON, nullable=False, default=list)             # earlier mapping versions
     every_minutes = Column(Integer, nullable=True)
     next_run_at   = Column(DateTime(timezone=True), nullable=True)
-    watermark     = Column(DateTime(timezone=True), nullable=True)         # OUT: last exported change
+    watermark     = Column(DateTime(timezone=True), nullable=True)         # OUT: last exported change (updated_at)
+    watermark_id  = Column(String(64), nullable=True)                      # OUT: id of that last row (composite cursor); NULL = legacy timestamp-only
     active        = Column(Boolean, nullable=False, default=True)
     created_by    = Column(String(100), nullable=True)
     created_at    = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
