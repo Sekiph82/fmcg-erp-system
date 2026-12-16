@@ -49,3 +49,40 @@ async def test_log_call_masks_request_response_and_error_and_purge_keeps_recent(
 async def test_daily_retention_step_registered():
     from app.services import hub_tick
     assert "integration_log_retention" in hub_tick.DAILY
+
+
+async def test_connector_run_lock_is_per_company_and_provider():
+    """INT-153 / INT-039: same connector, two companies, concurrent: neither blocks the other; same company blocks."""
+    import uuid
+    from sqlalchemy import text
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services.integration_console_service import acquire_run_lock
+
+    ids = [uuid.uuid4(), uuid.uuid4()]
+    async with AsyncSessionLocal() as db:
+        for i, cid in enumerate(ids):
+            await db.execute(text(
+                "INSERT INTO companies (id, name, short_code, country, base_currency, is_active, is_default, created_at, updated_at) "
+                "VALUES (:i, :n, :c, 'Kenya', 'KES', TRUE, FALSE, now(), now())"),
+                {"i": cid, "n": f"M60 lock co {i}", "c": f"L{uuid.uuid4().hex[:6]}"})
+        await db.commit()
+    try:
+        sessions = [AsyncSessionLocal() for _ in range(3)]
+        a, b, a2 = sessions
+        try:
+            with company_context(ids[0]):
+                assert await acquire_run_lock(a, "EMAIL_SYNC") is True
+            with company_context(ids[1]):
+                assert await acquire_run_lock(b, "EMAIL_SYNC") is True            # other company: not blocked
+            with company_context(ids[0]):
+                assert await acquire_run_lock(a2, "EMAIL_SYNC") is False          # same company + connector: blocked
+                assert await acquire_run_lock(a2, "ECOMMERCE_SYNC") is True       # other connector: not blocked
+        finally:
+            for s in sessions:
+                await s.rollback()
+                await s.close()
+    finally:
+        async with AsyncSessionLocal() as db:
+            await db.execute(text("DELETE FROM companies WHERE id = ANY(:ids)"), {"ids": ids})
+            await db.commit()

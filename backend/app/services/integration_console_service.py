@@ -185,12 +185,21 @@ class SyncRefused(Exception):
         self.status, self.detail, self.retry_at = status, detail, retry_at
 
 
+async def acquire_run_lock(db: AsyncSession, key: str) -> bool:
+    """Transaction-scoped advisory lock for one connector run, keyed by company + connector (INT-039): two companies
+    running the same connector never block each other; two runs of one company's connector do."""
+    from sqlalchemy import text as _sql
+    return bool((await db.execute(_sql(
+        "SELECT pg_try_advisory_xact_lock(hashtext('integration-console:' || "
+        "coalesce(nullif(current_setting('app.company_id', true), ''), app_default_company_id()::text) || ':' || :k))"),
+        {"k": key.upper()})).scalar_one())
+
+
 async def run_sync(db: AsyncSession, key: str, user) -> dict:
     """Manual sync of one connector. Refuses stubs (501), unconnected (409) and runs inside backoff (429).
     Each run is recorded; a run that did nothing is never reported as synced."""
     key = key.upper()
-    from sqlalchemy import text as _sql
-    if not (await db.execute(_sql("SELECT pg_try_advisory_xact_lock(hashtext(:k))"), {"k": "integration-console:" + key})).scalar_one():
+    if not await acquire_run_lock(db, key):
         raise SyncRefused(409, "A sync of this connector is already running.")
     rows = {r["provider"]: r for r in (await overview(db))["connectors"]}
     row = rows.get(key)
