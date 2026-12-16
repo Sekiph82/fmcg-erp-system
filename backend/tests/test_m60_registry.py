@@ -19,6 +19,7 @@ def test_registry_has_every_real_adapter_and_unique_codes():
     assert len(codes) == len(set(codes))
 
 
+@pytest.mark.connector_gate
 def test_marketplace_status_is_derived_from_registry():
     assert marketplace_status(get_integration_capability("PESAPAL")) == "beta"          # was a hand-written coming_soon
     assert marketplace_status(get_integration_capability("WEBHOOKS")) == "active"
@@ -55,6 +56,7 @@ def test_africas_talking_is_the_default_sms_provider():
     assert "Fallback" in get_integration_capability("TWILIO_SMS").notes
 
 
+@pytest.mark.connector_gate
 def test_owner_defaults_microsoft_docusign_internal_esign_minio_cloud_disabled():
     g = get_integration_capability
     assert g("CALENDAR_SYNC").credential_provider == "microsoft" and g("CALENDAR_SYNC_GOOGLE").status == St.DISABLED

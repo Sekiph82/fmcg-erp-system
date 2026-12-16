@@ -185,6 +185,7 @@ async def test_pesapal_probe_and_marketplace_test_endpoint_are_not_blanket_ok():
             await db.commit()
 
 
+@pytest.mark.connector_gate
 async def test_console_covers_every_registry_connector_with_test_and_manual_sync(monkeypatch):
     import httpx
     from types import SimpleNamespace

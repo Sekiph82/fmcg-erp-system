@@ -1,0 +1,10 @@
+a051e42ce688797a95664d42b4d8825875323bd1
+code: a051e42ce688797a95664d42b4d8825875323bd1 tree_dirty=True
+[1/5] PASS             test_m36_s05_t003_integration_console_db.py: 2 passed, 1 warning in 12.45s
+[2/5] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 20.20s
+[3/5] PASS             test_m60_g4_warehouse_datasets.py: 4 passed, 1 warning in 18.38s
+[4/5] PASS             test_m60_integration_migrations_db.py: 2 passed in 2.20s
+[5/5] PASS             test_m60_integration_platform_db.py: 11 passed, 6 warnings in 18.82s
+TOTAL files=5 PASS=5
+report: <home>\Desktop\fmcg-erp-system\.claude\worktrees\agent-a02980030be5883a5\coordination\milestones\M48\gate\db_results\db_results_20261216_161419.md
+exit 0
