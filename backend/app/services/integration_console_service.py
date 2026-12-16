@@ -22,7 +22,6 @@ from app.core.integration_capabilities import (
     list_integration_capabilities,
 )
 from app.models.integrations import (
-    CrmCustomerMapping,
     EcommerceOrderMapping,
     EcommerceProductMapping,
     IntegrationLog,
@@ -37,7 +36,7 @@ LOG_REF = "console:"  # IntegrationLog.reference prefix for console-run syncs
 # capability → (credential store key, IntegrationLog provider used for its runs)
 CRED_KEY = {"MPESA_DARAJA": "mpesa", "WHATSAPP": "whatsapp"}
 LOG_PROVIDER = {"ECOMMERCE_SYNC": IntegrationProvider.SHOPIFY,
-                "CRM_SYNC": IntegrationProvider.CRM, "IOT": IntegrationProvider.IOT,
+                "IOT": IntegrationProvider.IOT,
                 "BARCODE_PRINTING": IntegrationProvider.BARCODE}
 SYNCABLE = {"EMAIL_SYNC", "ECOMMERCE_SYNC"}
 
@@ -137,7 +136,9 @@ async def overview(db: AsyncSession) -> dict:
             streak = 0  # mailboxes synced fine after the failed manual run
         if key == "EMAIL_SYNC" and mail["connected"]:  # the mailbox loop records its result on each account
             last_ok = mail["last_sync_at"] or last_ok
-        if status == Cap.STUB_ONLY:
+        if status == Cap.DISABLED:
+            health = "DISABLED"   # off by default (owner decision) until enabled
+        elif status == Cap.STUB_ONLY:
             health = "STUB_ONLY"
         elif status == Cap.SIMULATED_ONLY:
             health = "SIMULATED"  # works only against a simulator: never presented as a live connection
@@ -172,7 +173,6 @@ async def overview(db: AsyncSession) -> dict:
                      "last_failure_at": None, "last_error": None, "consecutive_failures": 0, "next_retry_at": None,
                      "can_sync": False, "screen": "/dashboard/integrations/provider-keys", "notes": ""})
     mappings = {
-        "crm_customers": await _counts(db, CrmCustomerMapping),
         "ecommerce_orders": await _counts(db, EcommerceOrderMapping),
         "ecommerce_products": await _counts(db, EcommerceProductMapping),
         "mailboxes": {k: v for k, v in mail.items() if k != "last_error"},

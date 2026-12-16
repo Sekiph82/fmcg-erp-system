@@ -100,11 +100,10 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
         provider="EMAIL_SYNC",
         connector_code="email_sync", category="Communication", icon="📧", auth_type="BASIC", credential_store="own_table", live_capable=True, sync_op="EMAIL_SYNC", sla_minutes=30,
         guide="Connect each mailbox (IMAP/SMTP app password) from the E-mail screen.",
-        label="Email Sync",
+        label="Mailboxes (Microsoft 365 Graph, IMAP/SMTP)",
         status=IntegrationCapabilityStatus.LIVE_READY,
         frontend_route="/dashboard/email",
-        notes="Real IMAP in / SMTP out per connected mailbox (M36.S01.T001); Gmail and Microsoft 365 work with an "
-              "app password. Google/Microsoft OAuth sign-in is a live gate.",
+        notes="Real IMAP in / SMTP out per connected mailbox (M36.S01.T001); Microsoft 365 (Graph) is the default mail provider (owner decision 2026-12-16); the Gmail adapter stays but is disabled by default (GMAIL_SYNC). Microsoft OAuth sign-in is a live gate.",
     ),
     IntegrationCapability(
         provider="WHATSAPP",
@@ -166,15 +165,6 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
               "broker. TLS (mqtts) required in production. OPC-UA needs an edge gateway publishing to MQTT.",
     ),
     IntegrationCapability(
-        provider="CRM_SYNC",
-        label="External CRM Sync (optional)",
-        status=IntegrationCapabilityStatus.STUB_ONLY,
-        simulation_supported=True,
-        frontend_route="/dashboard/crm",
-        notes="CRM is native to the ERP (customers, pipeline, CRM profiles, interactions). External CRMs "
-              "(HubSpot/Salesforce/Zoho) are optional future connectors by owner decision; sync answers 501.",
-    ),
-    IntegrationCapability(
         provider="ECOMMERCE_SYNC",
         connector_code="shopify", category="E-Commerce", icon="🛒", auth_type="OAUTH2", credential_store="env_only", live_capable=True, sync_op="ECOMMERCE_SYNC", sla_minutes=60,
         label="E-commerce Sync (Shopify)",
@@ -222,14 +212,6 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
         frontend_route="/dashboard/developer/graphql",
         notes="POST /api/v1/graphql: read-only queries for products, materials, customers, suppliers, sales, "
               "purchase and production orders and stock; same permissions as REST; mutations stay on REST.",
-    ),
-    IntegrationCapability(
-        provider="MARKETING_SYNC",
-        label="Marketing Sync",
-        status=IntegrationCapabilityStatus.STUB_ONLY,
-        simulation_supported=True,
-        frontend_route="/dashboard/integrations/marketing-sync",
-        notes="Frontend and backend mark marketing sync hooks as placeholders.",
     ),
 )
 
@@ -348,13 +330,13 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="CALENDAR_SYNC",
-        label="Calendar sync (Google Calendar, Outlook)",
+        label="Calendar sync (Microsoft 365 / Outlook)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="calendar_sync",
         category="Productivity",
         icon="📅",
         auth_type="OAUTH2",
-        credential_provider='google',
+        credential_provider='microsoft',
         credential_store='provider_credentials',
         frontend_route='/dashboard/calendar',
         sla_minutes=60,
@@ -362,7 +344,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         sandbox_supported=True,
         simulation_supported=True,
         production_execution_allowed=True,
-        notes='Two-way meeting sync; each user connects their calendar through the Google / Microsoft OAuth app.',
+        notes='Default calendar provider (owner decision 2026-12-16): two-way meeting sync through Microsoft Graph; each user connects through the Microsoft Entra app. The Google adapter stays in code but is disabled by default (CALENDAR_SYNC_GOOGLE).',
     ),
     IntegrationCapability(
         provider="ECOSYSTEM",
@@ -414,7 +396,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="WAREHOUSE_EXPORT",
-        label="Warehouse export (S3, PostgreSQL, Snowflake, BigQuery)",
+        label="Warehouse export (own MinIO / S3-compatible, PostgreSQL)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="warehouse_export",
         category="Analytics",
@@ -425,7 +407,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         sandbox_supported=True,
         production_execution_allowed=True,
         sla_minutes=1440,
-        notes='Incremental dataset export with watermark, deletes and manifest; targets are configured per job.',
+        notes='Default targets (owner decision 2026-12-16): S3-compatible store (own MinIO) and PostgreSQL; Snowflake / BigQuery are disabled by default (WAREHOUSE_EXPORT_CLOUD). Incremental dataset export with watermark, deletes and manifest; targets are configured per job.',
     ),
     IntegrationCapability(
         provider="PESAPAL",
@@ -527,7 +509,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="ESIGN",
-        label="E-signature (DocuSign, Adobe Acrobat Sign)",
+        label="E-signature (DocuSign)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="esign",
         category="Documents",
@@ -539,7 +521,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         production_execution_allowed=True,
         requires_signature_validation=True,
         sla_minutes=240,
-        notes='DocuSign JWT grant or Adobe Sign envelopes with signed callbacks; credentials are kept encrypted in the e-sign provider config.',
+        notes='DocuSign JWT grant envelopes with signed callbacks; the ERP internal signature (ESIGN_INTERNAL) is active beside it, the Adobe adapter stays but is disabled by default; credentials are kept encrypted in the e-sign provider config.',
     ),
     IntegrationCapability(
         provider="OBJECT_STORAGE",
@@ -601,6 +583,29 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         sla_minutes=1440,
         notes='Daily USD/GBP/EUR to KES read from the Central Bank of Kenya page; nothing to configure.',
     ),
+    IntegrationCapability(
+        provider="CALENDAR_SYNC_GOOGLE", label="Google Calendar sync", status=IntegrationCapabilityStatus.DISABLED,
+        connector_code="google_calendar", category="Productivity", icon="📆", auth_type="OAUTH2",
+        credential_provider="google", credential_store="provider_credentials", live_capable=True, depends_on=("CALENDAR_SYNC",),
+        notes="Adapter exists but is disabled by default (owner decision: Microsoft 365 is the calendar provider).",
+    ),
+    IntegrationCapability(
+        provider="GMAIL_SYNC", label="Gmail mailbox sync", status=IntegrationCapabilityStatus.DISABLED,
+        connector_code="gmail", category="Communication", icon="📬", auth_type="OAUTH2",
+        credential_provider="google", credential_store="provider_credentials", live_capable=True,
+        notes="Adapter exists but is disabled by default (owner decision: Microsoft 365 is the mail provider).",
+    ),
+    IntegrationCapability(
+        provider="ESIGN_INTERNAL", label="ERP internal e-signature", status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="erp_esign", category="Documents", icon="🖋️", auth_type="NONE", live_capable=True,
+        production_execution_allowed=True, sla_minutes=1440,
+        notes="The ERP's own signature flow (esignature_service) stays active beside DocuSign; nothing to configure.",
+    ),
+    IntegrationCapability(
+        provider="WAREHOUSE_EXPORT_CLOUD", label="Warehouse export to Snowflake / BigQuery", status=IntegrationCapabilityStatus.DISABLED,
+        connector_code="warehouse_cloud", category="Analytics", icon="☁️", auth_type="API_KEY", live_capable=True, depends_on=("WAREHOUSE_EXPORT",),
+        notes="Adapters exist but are disabled by default (owner decision 2026-12-16).",
+    ),
 )
 
 # Catalog entries with no adapter code yet: listed as coming soon, never executable.
@@ -613,7 +618,7 @@ _PLANNED_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         category="Payment",
         icon="💳",
         auth_type="API_KEY",
-        notes='Built by the e-commerce integration team (M60): shown as coming soon until its service ships.',
+        notes='Card payments run on Pesapal AND Stripe once the Stripe connector ships (owner decision 2026-12-16; being built in M60): shown as coming soon until its service ships.',
     ),
     IntegrationCapability(
         provider="WOOCOMMERCE",

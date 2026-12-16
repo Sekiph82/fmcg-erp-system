@@ -53,3 +53,14 @@ def test_africas_talking_is_the_default_sms_provider():
     assert Settings.model_fields["SMS_PROVIDER"].default == "africastalking"
     assert "Default SMS provider" in get_integration_capability("AFRICAS_TALKING_SMS").notes
     assert "Fallback" in get_integration_capability("TWILIO_SMS").notes
+
+
+def test_owner_defaults_microsoft_docusign_internal_esign_minio_cloud_disabled():
+    g = get_integration_capability
+    assert g("CALENDAR_SYNC").credential_provider == "microsoft" and g("CALENDAR_SYNC_GOOGLE").status == St.DISABLED
+    assert g("GMAIL_SYNC").status == St.DISABLED and g("EMAIL_SYNC").status == St.LIVE_READY
+    assert g("ESIGN").status != St.DISABLED and g("ESIGN_INTERNAL").status == St.LIVE_READY
+    assert g("WAREHOUSE_EXPORT_CLOUD").status == St.DISABLED and g("WAREHOUSE_EXPORT").status != St.DISABLED
+    assert "Pesapal AND Stripe" in g("STRIPE").notes and g("PESAPAL").status != St.DISABLED
+    for disabled in ("CALENDAR_SYNC_GOOGLE", "GMAIL_SYNC", "WAREHOUSE_EXPORT_CLOUD"):
+        assert not can_execute_in_environment(g(disabled), environment="development")

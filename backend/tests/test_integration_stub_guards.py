@@ -50,8 +50,8 @@ def client():
 
 def test_crm_and_ecommerce_sync_refuse_instead_of_fabricating(client):
     c = client(_user("integrations.edit"))
-    crm = c.post("/integrations/crm/sync/customers", json={"direction": "PUSH"})
-    assert crm.status_code == 501 and crm.json()["detail"]["status"] == "STUB_ONLY"
+    assert c.post("/integrations/crm/sync/customers", json={"direction": "PUSH"}).status_code == 404   # external CRM removed (M60)
+    assert c.get("/integrations/crm/mappings").status_code == 404
     # importing creates sales orders, so integrations.edit alone is not enough
     assert c.post("/integrations/ecommerce/import-orders", json={"platform": "SHOPIFY"}).status_code == 403
     orders = client(_user("integrations.edit", "sales.create")).post(

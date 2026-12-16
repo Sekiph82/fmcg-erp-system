@@ -9,7 +9,6 @@ import { tx, lx } from "@/lib/i18n/core";
 
 const PROVIDER_META: Record<string, { icon: string; label: string; href: string }> = lx(() => ({
   MPESA: { icon: "📱", label: tx("M-Pesa Daraja"), href: "/dashboard/integrations/mpesa" },
-  CRM: { icon: "👥", label: "CRM", href: "/dashboard/integrations/sync" },
   SHOPIFY: { icon: "🛒", label: tx("Shopify"), href: "/dashboard/integrations/sync" },
   WOOCOMMERCE: { icon: "🛍️", label: tx("WooCommerce"), href: "/dashboard/integrations/sync" },
   BARCODE: { icon: "📷", label: tx("Barcode"), href: "/dashboard/integrations/barcode" },
@@ -251,7 +250,6 @@ const ProviderKeysPage             = dynamic(() => import("@/app/dashboard/integ
 const IntegrationsSyncPage         = dynamic(() => import("@/app/dashboard/integrations/sync/page"),          { ssr: false });
 const IntegrationsMarketplacePage  = dynamic(() => import("@/app/dashboard/integrations/marketplace/page"),   { ssr: false });
 const IntegrationsBarcodePage      = dynamic(() => import("@/app/dashboard/integrations/barcode/page"),       { ssr: false });
-const IntegrationsMarketingSyncPage= dynamic(() => import("@/app/dashboard/integrations/marketing-sync/page"),{ ssr: false });
 const IntegrationsLogsPage         = dynamic(() => import("@/app/dashboard/integrations/logs/page"),          { ssr: false });
 const WebhooksPage                 = dynamic(() => import("@/app/dashboard/webhooks/page"),                   { ssr: false });
 const DeveloperPage                = dynamic(() => import("@/app/dashboard/developer/page"),                  { ssr: false });
@@ -264,7 +262,6 @@ export default function IntegrationsDashboardPage() {
     { key: "sync",            label: tx("Sync"),            permission: "integrations.view", content: <IntegrationsSyncPage /> },
     { key: "marketplace",     label: tx("Marketplace"),     permission: "integrations.view", content: <IntegrationsMarketplacePage /> },
     { key: "barcode",         label: tx("Barcode"),         permission: "integrations.view", content: <IntegrationsBarcodePage /> },
-    { key: "marketing-sync",  label: tx("Marketing Sync"),  permission: "integrations.view", content: <IntegrationsMarketingSyncPage /> },
     { key: "logs",            label: tx("Logs"),            permission: "integrations.view", content: <IntegrationsLogsPage /> },
     { key: "provider-keys",   label: tx("Provider Keys"),   permission: "integrations.provider_keys", exact: true, content: <ProviderKeysPage /> },  // superuser or full-access ("*") only
     { key: "webhooks",        label: tx("Webhooks"),        permission: "self.superuser", content: <WebhooksPage /> },  // API is superuser-only

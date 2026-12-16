@@ -188,33 +188,6 @@ class PrintResponse(BaseModel):
     message: str
 
 
-# ── CRM ───────────────────────────────────────────────────────────────────────
-
-class CrmSyncRequest(BaseModel):
-    direction: str = "PUSH"      # PUSH | PULL | BIDIRECTIONAL
-    customer_ids: Optional[List[str]] = None   # None = sync all
-
-
-class CrmSyncResult(BaseModel):
-    total: int
-    synced: int
-    failed: int
-    errors: List[str]
-
-
-class CrmMappingRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: str
-    customer_id: str
-    crm_provider: str
-    external_crm_id: str
-    sync_status: SyncStatus
-    sync_direction: str
-    last_sync_at: Optional[datetime]
-    created_at: datetime
-
-
 # ── E-commerce ────────────────────────────────────────────────────────────────
 
 class EcommerceImportRequest(BaseModel):

@@ -26,7 +26,7 @@ from app.core.integration_capabilities import (
 from app.models.integrations import (
     IntegrationConfig, IntegrationLog, IntegrationMpesaTransaction,
     IntegrationProvider, IntegrationLogStatus, BarcodeLabel,
-    CrmCustomerMapping, EcommerceOrderMapping, MachineEvent,
+    EcommerceOrderMapping, MachineEvent,
     ConnectorRegistry, ConnectorStatus, PluginInstallStatus, PluginLifecycleAction,
     PluginInstallation,
 )
@@ -37,7 +37,6 @@ from app.schemas.integrations import (
     MpesaInitiateRequest, MpesaTransactionRead, MpesaCallbackPayload, MpesaStatusResponse,
     BarcodeGenerateRequest, BarcodeGenerateResponse, BarcodeScanRequest, BarcodeScanResult,
     BarcodeLabelRead, PrintRequest, PrintResponse,
-    CrmSyncRequest, CrmSyncResult, CrmMappingRead,
     EcommerceImportRequest, EcommerceImportResult, EcommerceOrderMappingRead, InventorySyncResult,
     MachineEventCreate, MachineEventRead, MachineStatusRow,
     MarketplaceConnectorRead, PluginInstallRequest, PluginConfigUpdate,
@@ -46,7 +45,6 @@ from app.schemas.integrations import (
 from app.services import integration_service as svc
 from app.services import mpesa_daraja_service as mpesa_svc
 from app.services import barcode_service as barcode_svc
-from app.services import crm_service as crm_svc
 from app.services import ecommerce_service as ecomm_svc
 from app.services import iot_service as iot_svc
 
@@ -519,58 +517,9 @@ async def print_label(
     )
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# CRM
-# ═══════════════════════════════════════════════════════════════════════════════
-
 def _reject_unconnected(provider: str, detail: str) -> None:
     """Stub-only providers must not report success or write mapping rows."""
     raise HTTPException(status_code=501, detail={"provider": provider, "status": "STUB_ONLY", "detail": detail})
-
-
-@router.post("/crm/sync/customers", response_model=CrmSyncResult,
-             dependencies=[Depends(require_permission("integrations", "edit"))])
-async def sync_crm_customers(
-    body: CrmSyncRequest,
-    db: AsyncSession = Depends(get_db),
-):
-    _reject_unconnected("CRM_SYNC", "No CRM provider connector is implemented; no customers were synchronised.")
-
-
-@router.get("/crm/mappings", response_model=List[CrmMappingRead],
-            dependencies=[Depends(require_permission("integrations", "view"))])
-async def list_crm_mappings(
-    db: AsyncSession = Depends(get_db),
-):
-    mappings = await crm_svc.list_mappings(db)
-    return [
-        CrmMappingRead(
-            id=str(m.id),
-            customer_id=str(m.customer_id),
-            crm_provider=m.crm_provider,
-            external_crm_id=m.external_crm_id,
-            sync_status=m.sync_status,
-            sync_direction=m.sync_direction,
-            last_sync_at=m.last_sync_at,
-            created_at=m.created_at,
-        )
-        for m in mappings
-    ]
-
-
-@router.get("/crm/status",
-            dependencies=[Depends(require_permission("integrations", "view"))])
-async def crm_status(
-    db: AsyncSession = Depends(get_db),
-):
-    cfg = await svc.get_config(db, IntegrationProvider.CRM)
-    stats = await svc.get_provider_stats(db, IntegrationProvider.CRM, hours=24)
-    return {
-        "configured": cfg is not None,
-        "active": cfg.is_active if cfg else False,
-        "environment": cfg.environment if cfg else "—",
-        "stats_24h": stats,
-    }
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -752,134 +701,6 @@ async def machine_status(
 ):
     rows = await iot_svc.get_machine_status_summary(db)
     return [MachineStatusRow(**r) for r in rows]
-
-
-# ═══════════════════════════════════════════════════════════════════════════════
-# MARKETING SYNC HOOKS (placeholders — swap body for real API calls in v2)
-# ═══════════════════════════════════════════════════════════════════════════════
-
-from app.models.integrations import IntegrationStatus
-from pydantic import BaseModel as _BaseModel
-
-
-class MarketingSyncStatus(_BaseModel):
-    provider: str
-    status: str
-    message: str
-    records_synced: int
-    last_sync: Optional[str]
-
-
-@router.post("/marketing/ads-sync",
-             dependencies=[Depends(require_permission("integrations", "edit"))])
-async def sync_ads_performance(
-    provider: str = Query("META_ADS", description="META_ADS | GOOGLE_ADS | TIKTOK_ADS"),
-    db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Placeholder: trigger an ads performance sync from the given ad platform.
-    In v2: call provider API, upsert AdPerformance rows, log to IntegrationLog.
-    """
-    log = IntegrationLog(
-        provider=provider,
-        integration_type="ads_sync",
-        endpoint=f"/integrations/marketing/ads-sync?provider={provider}",
-        status=IntegrationLogStatus.PENDING,
-        reference=f"ads_sync_{provider.lower()}",
-    )
-    db.add(log)
-    await db.commit()
-    return MarketingSyncStatus(
-        provider=provider,
-        status="PENDING",
-        message="Ads sync queued. Connect ad platform credentials in Integration Config to activate.",
-        records_synced=0,
-        last_sync=None,
-    )
-
-
-@router.post("/marketing/social-sync",
-             dependencies=[Depends(require_permission("integrations", "edit"))])
-async def sync_social_analytics(
-    provider: str = Query("SOCIAL_ANALYTICS", description="SOCIAL_ANALYTICS | ECOMMERCE_ANALYTICS"),
-    db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Placeholder: trigger a social media analytics sync.
-    In v2: call social API, upsert SocialMediaActivity rows.
-    """
-    log = IntegrationLog(
-        provider=provider,
-        integration_type="social_sync",
-        endpoint=f"/integrations/marketing/social-sync?provider={provider}",
-        status=IntegrationLogStatus.PENDING,
-        reference=f"social_sync_{provider.lower()}",
-    )
-    db.add(log)
-    await db.commit()
-    return MarketingSyncStatus(
-        provider=provider,
-        status="PENDING",
-        message="Social sync queued. Connect social analytics credentials to activate.",
-        records_synced=0,
-        last_sync=None,
-    )
-
-
-@router.post("/marketing/ecommerce-sync",
-             dependencies=[Depends(require_permission("integrations", "edit"))])
-async def sync_ecommerce_analytics(
-    provider: str = Query("SHOPIFY", description="SHOPIFY | WOOCOMMERCE | ECOMMERCE_ANALYTICS"),
-    db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Placeholder: trigger an e-commerce store performance sync.
-    In v2: fetch orders and performance metrics, upsert StorePerformance rows.
-    """
-    log = IntegrationLog(
-        provider=provider,
-        integration_type="ecommerce_sync",
-        endpoint=f"/integrations/marketing/ecommerce-sync?provider={provider}",
-        status=IntegrationLogStatus.PENDING,
-        reference=f"ecomm_sync_{provider.lower()}",
-    )
-    db.add(log)
-    await db.commit()
-    return MarketingSyncStatus(
-        provider=provider,
-        status="PENDING",
-        message="E-commerce sync queued. Configure store credentials to activate.",
-        records_synced=0,
-        last_sync=None,
-    )
-
-
-@router.get("/marketing/sync-status",
-            dependencies=[Depends(require_permission("integrations", "view"))])
-async def marketing_sync_status(db: AsyncSession = Depends(get_db)):
-    """
-    Returns the last known sync status for all marketing integration providers.
-    """
-    marketing_providers = ["META_ADS", "GOOGLE_ADS", "TIKTOK_ADS", "SOCIAL_ANALYTICS",
-                           "ECOMMERCE_ANALYTICS", "CRM", "SHOPIFY", "WOOCOMMERCE"]
-    results = []
-    for prov in marketing_providers:
-        last_log = (await db.execute(
-            select(IntegrationLog)
-            .where(IntegrationLog.provider == prov)
-            .order_by(IntegrationLog.created_at.desc())
-            .limit(1)
-        )).scalar_one_or_none()
-        results.append({
-            "provider": prov,
-            "status": last_log.status.value if last_log else "NOT_CONFIGURED",
-            "last_sync": str(last_log.created_at) if last_log else None,
-            "error": mask_text(last_log.error_message) if last_log else None,
-        })
-    return results
 
 
 # ── Integration Marketplace ───────────────────────────────────────────────────

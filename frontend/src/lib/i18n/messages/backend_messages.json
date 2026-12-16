@@ -3768,7 +3768,9 @@
   "Scheduled dates must be between the years 2000 and 2100.": "Scheduled dates must be between the years 2000 and 2100.",
   "captured_at needs a time zone.": "captured_at needs a time zone.",
   "The phone's clock is ahead of the server; set the phone's date and time, then send again.": "The phone's clock is ahead of the server; set the phone's date and time, then send again.",
-  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor."
+  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.",
+  "SMS OTP delivery not configured. Enter the Africa's Talking (or Twilio) credentials under Integrations > Provider keys.": "SMS OTP delivery not configured. Enter the Africa's Talking (or Twilio) credentials under Integrations > Provider keys.",
+  "retention days must be at least 1": "retention days must be at least 1"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7539,7 +7541,9 @@
   "Scheduled dates must be between the years 2000 and 2100.": "Tarehe zilizopangwa lazima ziwe kati ya mwaka 2000 na 2100.",
   "captured_at needs a time zone.": "captured_at inahitaji saa za eneo (time zone).",
   "The phone's clock is ahead of the server; set the phone's date and time, then send again.": "Saa ya simu iko mbele ya seva; rekebisha tarehe na saa ya simu, kisha tuma tena.",
-  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "Hii ilihifadhiwa kwenye simu zaidi ya siku 7 zilizopita na haiwezi kutumwa tena; mjulishe msimamizi wako."
+  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "Hii ilihifadhiwa kwenye simu zaidi ya siku 7 zilizopita na haiwezi kutumwa tena; mjulishe msimamizi wako.",
+  "SMS OTP delivery not configured. Enter the Africa's Talking (or Twilio) credentials under Integrations > Provider keys.": "Utumaji wa SMS OTP haujasanidiwa. Weka vitambulisho vya Africa's Talking (au Twilio) chini ya Miunganisho > Funguo za watoa huduma.",
+  "retention days must be at least 1": "Siku za kuhifadhi lazima ziwe angalau 1"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11310,6 +11314,8 @@
   "Scheduled dates must be between the years 2000 and 2100.": "Planlanan tarihler 2000 ile 2100 yılları arasında olmalıdır.",
   "captured_at needs a time zone.": "captured_at için saat dilimi gerekli.",
   "The phone's clock is ahead of the server; set the phone's date and time, then send again.": "Telefonun saati sunucudan ileride; telefonun tarih ve saatini düzeltip tekrar gönderin.",
-  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "Bu kayıt telefonda 7 günden uzun süre önce yapıldı ve artık gönderilemez; amirinize bildirin."
+  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "Bu kayıt telefonda 7 günden uzun süre önce yapıldı ve artık gönderilemez; amirinize bildirin.",
+  "SMS OTP delivery not configured. Enter the Africa's Talking (or Twilio) credentials under Integrations > Provider keys.": "SMS OTP gönderimi yapılandırılmamış. Africa's Talking (veya Twilio) kimlik bilgilerini Entegrasyonlar > Sağlayıcı anahtarları altına girin.",
+  "retention days must be at least 1": "Saklama süresi en az 1 gün olmalıdır"
  }
 }

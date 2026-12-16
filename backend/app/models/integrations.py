@@ -21,7 +21,6 @@ from app.db.base import Base, TimestampMixin
 
 class IntegrationProvider(str, enum.Enum):
     MPESA = "MPESA"
-    CRM = "CRM"
     SHOPIFY = "SHOPIFY"
     WOOCOMMERCE = "WOOCOMMERCE"
     BARCODE = "BARCODE"
@@ -166,7 +165,7 @@ class CrmCustomerMapping(Base, TimestampMixin):
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     customer_id = Column(UUID(as_uuid=True), ForeignKey("customers.id", ondelete="CASCADE"), nullable=False, index=True)
-    crm_provider = Column(String(100), nullable=False)   # "salesforce" | "hubspot" | "zoho"
+    crm_provider = Column(String(100), nullable=False)   # "SHOPIFY": the platform whose buyer id this row links
     external_crm_id = Column(String(200), nullable=False)
     sync_status = Column(Enum(SyncStatus), nullable=False, default=SyncStatus.PENDING)
     sync_direction = Column(String(20), nullable=False, default="BIDIRECTIONAL")  # PUSH|PULL|BIDIRECTIONAL

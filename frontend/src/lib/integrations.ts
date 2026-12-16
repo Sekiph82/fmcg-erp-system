@@ -4,7 +4,6 @@ import { apiClient } from "./api";
 
 export type IntegrationProvider =
   | "MPESA"
-  | "CRM"
   | "SHOPIFY"
   | "WOOCOMMERCE"
   | "BARCODE"
@@ -166,31 +165,6 @@ export interface BarcodeScanResult {
   details: Record<string, unknown>;
 }
 
-// ── CRM ───────────────────────────────────────────────────────────────────────
-
-export interface CrmSyncRequest {
-  direction?: "PUSH" | "PULL";
-  customer_ids?: string[];
-  crm_provider?: string;
-}
-
-export interface CrmSyncResult {
-  total: number;
-  synced: number;
-  errors: string[];
-}
-
-export interface CrmCustomerMapping {
-  id: string;
-  customer_id: string;
-  crm_provider: string;
-  external_crm_id: string;
-  sync_status: SyncStatus;
-  sync_direction: string;
-  last_sync_at?: string;
-  created_at: string;
-}
-
 // ── E-commerce ────────────────────────────────────────────────────────────────
 
 export interface EcommerceImportRequest {
@@ -319,23 +293,6 @@ export interface PluginLifecycleEvent {
   created_at: string;
 }
 
-// ── Marketing sync types ──────────────────────────────────────────────────────
-
-export interface MarketingSyncStatus {
-  provider: string;
-  status: "PENDING" | "SUCCESS" | "FAILED" | "NOT_CONFIGURED";
-  message: string;
-  records_synced: number;
-  last_sync: string | null;
-}
-
-export interface MarketingProviderSyncRow {
-  provider: string;
-  status: string;
-  last_sync: string | null;
-  error: string | null;
-}
-
 // ── API client ────────────────────────────────────────────────────────────────
 
 const BASE = "/api/v1/integrations";
@@ -432,22 +389,6 @@ export const integrationsApi = {
     return res.data;
   },
 
-  // CRM
-  syncCrm: async (data: CrmSyncRequest): Promise<CrmSyncResult> => {
-    const res = await apiClient.post<CrmSyncResult>(`${BASE}/crm/sync/customers`, data);
-    return res.data;
-  },
-
-  listCrmMappings: async (): Promise<CrmCustomerMapping[]> => {
-    const res = await apiClient.get<CrmCustomerMapping[]>(`${BASE}/crm/mappings`);
-    return res.data;
-  },
-
-  getCrmStatus: async (): Promise<Record<string, unknown>> => {
-    const res = await apiClient.get<Record<string, unknown>>(`${BASE}/crm/status`);
-    return res.data;
-  },
-
   // E-commerce
   importOrders: async (data: EcommerceImportRequest): Promise<EcommerceImportResult> => {
     const res = await apiClient.post<EcommerceImportResult>(`${BASE}/ecommerce/import-orders`, data);
@@ -482,28 +423,6 @@ export const integrationsApi = {
 
   getMachineStatus: async (): Promise<MachineStatusRow[]> => {
     const res = await apiClient.get<MachineStatusRow[]>(`${BASE}/iot/machines`);
-    return res.data;
-  },
-
-  // ── Marketing sync (placeholder hooks) ─────────────────────────────────────
-
-  triggerAdsSync: async (provider: string = "META_ADS") => {
-    const res = await apiClient.post<MarketingSyncStatus>(`${BASE}/marketing/ads-sync`, null, { params: { provider } });
-    return res.data;
-  },
-
-  triggerSocialSync: async (provider: string = "SOCIAL_ANALYTICS") => {
-    const res = await apiClient.post<MarketingSyncStatus>(`${BASE}/marketing/social-sync`, null, { params: { provider } });
-    return res.data;
-  },
-
-  triggerEcommerceSync: async (provider: string = "SHOPIFY") => {
-    const res = await apiClient.post<MarketingSyncStatus>(`${BASE}/marketing/ecommerce-sync`, null, { params: { provider } });
-    return res.data;
-  },
-
-  getMarketingSyncStatus: async (): Promise<MarketingProviderSyncRow[]> => {
-    const res = await apiClient.get<MarketingProviderSyncRow[]>(`${BASE}/marketing/sync-status`);
     return res.data;
   },
 
