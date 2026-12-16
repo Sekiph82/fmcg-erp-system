@@ -1,0 +1,206 @@
+{
+  "sha": "d767a2c71f19c78b6ea00ec03ec78de2609f1297",
+  "code_state_start": {
+    "sha": "d767a2c71f19c78b6ea00ec03ec78de2609f1297",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/alembic/versions/20270116_0210_lot_coa_retest_auto.py",
+      " M backend/alembic/versions/20270116_0211_sds_records.py",
+      " M backend/alembic/versions/20270116_0212_pilot_batch_chain.py",
+      " M backend/alembic/versions/20270116_0213_formulab_chain_feed.py",
+      " M backend/alembic/versions/20270116_0214_product_claims.py",
+      " M backend/alembic/versions/20270116_0215_formulab_reconciliation.py",
+      " M backend/app/api/v1/endpoints/sds.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "d767a2c71f19c78b6ea00ec03ec78de2609f1297",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/alembic/versions/20270116_0210_lot_coa_retest_auto.py",
+      " M backend/alembic/versions/20270116_0211_sds_records.py",
+      " M backend/alembic/versions/20270116_0212_pilot_batch_chain.py",
+      " M backend/alembic/versions/20270116_0213_formulab_chain_feed.py",
+      " M backend/alembic/versions/20270116_0214_product_claims.py",
+      " M backend/alembic/versions/20270116_0215_formulab_reconciliation.py",
+      " M backend/app/api/v1/endpoints/sds.py"
+    ]
+  },
+  "env_var_names": [
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m60_g7_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 8
+  },
+  "results": [
+    {
+      "file": "test_m52_fk_indexes_after_tenancy.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_374f423200bd3f3e6de8",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed in 1.21s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t017_tenancy_db.py",
+      "flags": [
+        "M52_T017_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_f86bea8d2f28977ab3c9",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "46 passed, 131 warnings in 223.30s (0:03:43)",
+      "counts": {
+        "passed": 46
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7_chain_feed_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_96a0abfd4de985b057af",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "3 passed, 97 warnings in 26.78s",
+      "counts": {
+        "passed": 3
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7_claims_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_2281aba61700a3f6f28d",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 97 warnings in 23.50s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7_pilot_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_b32373752f543201991f",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 85 warnings in 27.24s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7_reconciliation_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_41ecff27f11de1ee1df5",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 91 warnings in 20.46s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7_retest_coa_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_6c45b5c492f6d6f7f4b5",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 105 warnings in 24.80s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7_sds_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c34aeca122aa28f5518a",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 88 warnings in 24.19s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}
