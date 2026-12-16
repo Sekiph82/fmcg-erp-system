@@ -139,7 +139,8 @@ async def test_commands_idempotency_reauthorization_versions_and_stock_ledger():
         r = await post(cmd("stock.movement", move("out", 80)))                              # ERP rule: no negative stock
         assert r.json()["status"] == "rejected" and r.json()["error"]["code"] == "validation_failed" and await stock_qty() == 50
         r = await post(cmd("stock.count", move("in", 45, reason="Cycle count bay A (synthetic)")))
-        assert r.json()["status"] == "applied" and await stock_qty() == 45
+        assert r.json()["status"] == "pending_approval" and r.json()["approval_request_id"] and await stock_qty() == 50   # M60: a count waits for the manager
+        await post(cmd("stock.movement", move("out", 5)))
         r = await post(cmd("stock.movement", move("in", 10)))
         mv = r.json()["record_id"]
         r = await post(cmd("stock.correction", move("in", 10, reason="Booked twice (synthetic)", reverses_movement_id=mv)))

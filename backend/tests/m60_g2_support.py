@@ -146,3 +146,85 @@ async def stock_rows(item_col, item_id):
     from app.models.inventory import Stock
     async with AsyncSessionLocal() as db:
         return (await db.execute(select(Stock).where(item_col == item_id))).scalars().all()
+
+
+async def make_user(roles=(), superuser=False):
+    """A fresh active ERP user holding `roles` (created when missing); -> user id."""
+    from sqlalchemy import select
+
+    from app.db.session import AsyncSessionLocal
+    from app.models.role import Role
+    from app.models.user import User
+    s = uuid4().hex[:8]
+    async with AsyncSessionLocal() as db:
+        rs = []
+        for name in roles:
+            r = (await db.execute(select(Role).where(Role.name == name))).scalar_one_or_none()
+            if r is None:
+                r = Role(name=name, description=f"synthetic {name}")
+                db.add(r)
+                await db.flush()
+            rs.append(r)
+        u = User(email=f"u{s}@povu.example", username=f"u{s}", full_name=f"POVU {'/'.join(roles) or 'user'} {s}", hashed_password="x",
+                 is_superuser=superuser)
+        db.add(u)
+        await db.flush()
+        for r in rs:
+            await db.execute(__import__("sqlalchemy").text("INSERT INTO user_role (user_id, role_id) VALUES (:u, :r)"), {"u": u.id, "r": r.id})
+        await db.commit()
+        return u.id
+
+
+async def load_user(db, user_id):
+    from sqlalchemy import select
+    from sqlalchemy.orm import selectinload
+
+    from app.models.role import Role
+    from app.models.user import User
+    return (await db.execute(select(User).where(User.id == user_id).options(
+        selectinload(User.roles).selectinload(Role.permissions), selectinload(User.access_scopes)))).scalar_one()
+
+
+async def decide_as(user_id, adj_id, approve=True, note="ok"):
+    """Run the manager decision as `user_id` (service level); -> adjustment dict. HTTPException propagates."""
+    from app.db.session import AsyncSessionLocal
+    from app.services import stock_adjustments as sa
+    async with AsyncSessionLocal() as db:
+        u = await load_user(db, user_id)
+        adj = await sa.decide(db, adj_id, u, approve, note)
+        await db.commit()
+        return sa.out(adj)
+
+
+async def add_material(env, uom, suffix, cost=None, lots=("LOT-A",), qty=1000, loc=None):
+    """A raw material with lots and `qty` kg per lot in the seed warehouse (optionally in bin `loc`); -> (id, code, {lot: id})."""
+    from decimal import Decimal
+
+    from app.db.session import AsyncSessionLocal
+    from app.models.inventory import Lot, Stock, StockType
+    from app.models.master import Material, MaterialType
+    async with AsyncSessionLocal() as db:
+        m = Material(code=f"RM-{suffix}-{env['s']}", name=f"POVU {suffix} {env['s']}", material_type=MaterialType.RAW, uom=uom,
+                     standard_cost=cost)
+        db.add(m)
+        await db.flush()
+        ids = {}
+        for ln in lots:
+            lot = Lot(lot_number=f"{ln}-{env['s']}", material_id=m.id)
+            db.add(lot)
+            await db.flush()
+            db.add(Stock(stock_type=StockType.MATERIAL, warehouse_id=env["ids"]["wh"], material_id=m.id, lot_id=lot.id, location_id=loc,
+                         quantity_on_hand=Decimal(qty), quantity_reserved=Decimal(0), quantity_available=Decimal(qty)))
+            ids[ln] = lot.id
+        await db.commit()
+        return m.id, m.code, ids
+
+
+async def approve_all(adj_id):
+    """Approve through every level with two different superusers (four eyes); -> final adjustment dict."""
+    from uuid import UUID
+    a, b = await make_user(superuser=True), await make_user(superuser=True)
+    out = await decide_as(a, UUID(str(adj_id)))
+    if out["status"] == "PENDING_2":
+        out = await decide_as(b, UUID(str(adj_id)))
+    return out

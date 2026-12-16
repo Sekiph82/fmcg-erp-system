@@ -89,6 +89,8 @@
 "GET /shared-mailboxes/{mailbox_id}/threads/{thread_id}",
 "GET /sso/logout-url",
 "GET /sso/step-up/start",
+"GET /stock-adjustments",
+"GET /stock-adjustments/settings",
 "GET /users/lookup/directory",
 "GET /users/lookup/directory/{user_id}",
 "GET /users/me",
@@ -176,6 +178,8 @@
 "POST /shared-mailboxes/{mailbox_id}/revoke",
 "POST /shared-mailboxes/{mailbox_id}/send",
 "POST /shared-mailboxes/{mailbox_id}/sync",
+"POST /stock-adjustments",
+"POST /stock-adjustments/{adjustment_id}/decide",
 "POST /users/me/change-password",
 "PUT /calls/cc/presence",
 "PUT /calls/me/phone",
@@ -185,5 +189,6 @@
 "PUT /mobile/push/settings",
 "PUT /service-desk/agent/gaps/{gap_id}",
 "PUT /service-desk/me/presence",
-"PUT /shared-mailboxes/{mailbox_id}/members"
+"PUT /shared-mailboxes/{mailbox_id}/members",
+"PUT /stock-adjustments/settings"
 ]

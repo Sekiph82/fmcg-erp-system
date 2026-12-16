@@ -6,7 +6,7 @@ from uuid import uuid4
 import httpx
 import pytest
 
-from tests.m60_g2_support import DB, mock_idp, seed, stock_qty  # noqa: F401  (mock_idp is an autouse fixture)
+from tests.m60_g2_support import DB, approve_all, mock_idp, seed, stock_qty  # noqa: F401  (mock_idp is an autouse fixture)
 
 URL = "/api/v1/sync/commands"
 
@@ -164,10 +164,12 @@ async def test_count_targets_the_row_of_warehouse_bin_and_lot_int016_157_158():
         # INT-157: the same product counted in different warehouse / rack
         for wh, loc, n in ((wh1, "A1", 10), (wh1, "B1", 20), (wh2, "A1", 30)):
             r = await _post(c, env, env["cmd"]("stock.count", _mv(env, pid, wh, n, "pcs", location_code=loc)))
-            assert r["status"] == "applied", r
+            assert r["status"] == "pending_approval", r
+            assert (await approve_all(r["approval_request_id"]))["status"] == "APPROVED"
         rows = {(r.warehouse_id, r.location_id): r.quantity_on_hand for r in await stock_rows(Stock.product_id, pid[0])}
         assert rows == {(wh1[0], bins1["A1"]): 10, (wh1[0], bins1["B1"]): 20, (wh2[0], bins2["A1"]): 30}
-        await _post(c, env, env["cmd"]("stock.count", _mv(env, pid, wh1, 12, "pcs", location_code="A1")))     # recount: same row
+        r = await _post(c, env, env["cmd"]("stock.count", _mv(env, pid, wh1, 12, "pcs", location_code="A1")))     # recount: same row
+        await approve_all(r["approval_request_id"])
         rows = {(r.warehouse_id, r.location_id): r.quantity_on_hand for r in await stock_rows(Stock.product_id, pid[0])}
         assert rows[(wh1[0], bins1["A1"])] == 12 and len(rows) == 3
         r = await _post(c, env, env["cmd"]("stock.count", _mv(env, pid, wh1, 5, "pcs", location_code="ZZ9")))   # unknown bin
@@ -185,5 +187,6 @@ async def test_count_targets_the_row_of_warehouse_bin_and_lot_int016_157_158():
         r = await _post(c, env, env["cmd"]("stock.count", _mv(env, lp, wh1, 41, "pcs", lot_no="L-NOPE")))
         assert r["status"] == "rejected" and "Unknown lot" in r["error"]["detail"]
         r = await _post(c, env, env["cmd"]("stock.count", _mv(env, lp, wh1, 41, "pcs", lot_no="L-001")))
-        assert r["status"] == "applied"
+        assert r["status"] == "pending_approval"
+        await approve_all(r["approval_request_id"])
         assert sorted(x.quantity_on_hand for x in await stock_rows(Stock.product_id, lp[0])) == [41, 60]

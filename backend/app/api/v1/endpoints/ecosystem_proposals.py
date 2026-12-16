@@ -29,6 +29,9 @@ _ERP_TABLES = {"product": ("Product", "sku"), "material": ("Material", "code"), 
                "supplier": ("Supplier", "code"), "warehouse": ("Warehouse", "code")}
 
 
+PROPOSAL_TYPES = ('supplier_price.propose', 'bom.propose_draft', 'crosswalk.link')   # stock.* commands wait in stock_adjustments
+
+
 class DecisionIn(BaseModel):
     approve: bool
     note: str = Field(default="", max_length=500)
@@ -47,7 +50,7 @@ def _err(status: int, code: str, message: str) -> HTTPException:
 @router.get("", dependencies=[Depends(require_permission("products", "view"))])
 async def list_proposals(status: str = "pending", db: AsyncSession = Depends(get_db)):
     from app.models.ecosystem_sync import SyncCommand
-    q = select(SyncCommand).where(SyncCommand.status == "pending_approval")
+    q = select(SyncCommand).where(SyncCommand.status == "pending_approval", SyncCommand.type.in_(tuple(PROPOSAL_TYPES)))
     q = q.where(SyncCommand.decision.is_(None) if status == "pending" else SyncCommand.decision.isnot(None))
     rows = (await db.execute(q.order_by(SyncCommand.received_at.desc()).limit(200))).scalars().all()
     # the proposer by name: issued_by is an IdP subject linked to an ERP user (checked on receipt)
@@ -107,7 +110,7 @@ async def decide(command_id: uuid.UUID, body: DecisionIn, db: AsyncSession = Dep
     from app.models.ecosystem_sync import SyncCommand
     from app.services.ecosystem_commands import RIGHTS
     cmd = await db.get(SyncCommand, command_id)
-    if cmd is None or cmd.status != "pending_approval":
+    if cmd is None or cmd.status != "pending_approval" or cmd.type not in PROPOSAL_TYPES:
         raise HTTPException(404, detail="Proposal not found")
     if cmd.decision is not None:
         raise _err(409, "already_decided", "This proposal has already been decided.")

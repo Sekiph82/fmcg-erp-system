@@ -131,7 +131,7 @@ async def sync_health(db: AsyncSession = Depends(get_db)):
         "WHERE status = 'rejected' AND result->'error'->>'code' = 'internal_error' AND (CAST(:c AS uuid) IS NULL OR company_id = CAST(:c AS uuid)) ORDER BY received_at DESC LIMIT 50"),
         p)).mappings().all()
     waiting = (await db.execute(text(
-        "SELECT count(*) FROM sync_commands WHERE status = 'pending_approval' AND decision IS NULL AND (CAST(:c AS uuid) IS NULL OR company_id = CAST(:c AS uuid))"), p)).scalar()
+        "SELECT count(*) FROM sync_commands WHERE status = 'pending_approval' AND decision IS NULL AND type NOT LIKE 'stock.%' AND (CAST(:c AS uuid) IS NULL OR company_id = CAST(:c AS uuid))"), p)).scalar()
     return {"head_sequence": int(head), "unnumbered_events": int(pending), "accounts": accounts, "devices": devices,
             "commands_7d": outcomes, "dead_letters": [{**dict(r), "command_id": str(r["command_id"]),
                                                        "received_at": r["received_at"].isoformat()} for r in dead],
