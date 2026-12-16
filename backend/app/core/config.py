@@ -475,7 +475,7 @@ class Settings(BaseSettings):
     # Provider/middleware decision is still pending. Final connector may be:
     #   direct KRA OSCU/VSCU API, certified middleware, or third-party service provider.
     # Do NOT use in production until KRA sandbox/provider validation is complete.
-    ETIMS_PROVIDER: str = "simulation"       # "simulation" | "http"
+    ETIMS_PROVIDER: str = "simulation"       # "simulation" | "oscu" (KRA OSCU direct) | "http" (third-party integrator)
     ETIMS_API_URL: str = ""                  # Base URL — provider/KRA-spec dependent
     # Endpoint path is provider/KRA-spec dependent — confirm before use.
     ETIMS_SALES_SUBMIT_PATH: str = "/api/method/saveSales"
@@ -483,10 +483,19 @@ class Settings(BaseSettings):
     ETIMS_BRANCH_ID: str = ""               # Branch ID / bhfId
     ETIMS_DEVICE_SERIAL_NO: str = ""        # OSCU/VSCU device serial number
     ETIMS_ENV: str = "sandbox"              # "sandbox" | "production"
+    # OSCU direct (M60 INT-077). cmcKey comes from device initialisation (POST /tax/etims/oscu/initialize); keep it in the secret store.
+    ETIMS_CMC_KEY: str = ""
+    ETIMS_QR_URL_TEMPLATE: str = "https://etims.kra.go.ke/common/link/etims/receipt/indexEtimsReceptData?Data={tin}{bhf}{rcptSign}"
+    ETIMS_FIELD_MAP_JSON: str = ""          # {"oscu field": "name your KRA sandbox expects"} for fields that differ from the defaults
+    ETIMS_DUPLICATE_CODES: str = ""         # comma separated KRA resultCd values that mean "invoice number already sent"
 
     @property
     def ETIMS_CONFIGURED(self) -> bool:
         return bool(self.ETIMS_API_URL and self.ETIMS_PIN and self.ETIMS_BRANCH_ID)
+
+    # ── Bank API adapters (M60 INT-078): JSON {credentials_ref: adapter config}, see app/services/bank_adapters.py.
+    # Client id/secret are NOT in it: the config names the environment variables that hold them.
+    BANK_API_CONFIGS_JSON: str = ""
 
     # ── Management user seed (optional) ──────────────────────────────────────────
     # Set ERP_SEED_MANAGEMENT_USERS=true to create top-level management accounts on

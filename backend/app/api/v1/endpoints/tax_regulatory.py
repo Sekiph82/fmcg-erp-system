@@ -708,3 +708,37 @@ async def create_wht(
     await db.commit()
     await db.refresh(rec)
     return WithholdingTaxRead.model_validate(rec)
+
+
+# ── KRA eTIMS OSCU direct (M60 INT-077) ───────────────────────────────────────
+
+def _oscu():
+    from app.core.config import settings
+    from app.services.etims_oscu import OscuETIMSConnector
+    if (settings.ETIMS_PROVIDER or "") != "oscu" or not settings.ETIMS_CONFIGURED:
+        raise HTTPException(409, "Set ETIMS_PROVIDER=oscu with ETIMS_API_URL, ETIMS_PIN and ETIMS_BRANCH_ID first")
+    return OscuETIMSConnector(settings)
+
+
+@router.post("/etims/oscu/initialize")
+async def etims_oscu_initialize(_: User = Depends(get_current_user)):
+    """One-time OSCU device initialisation. The cmcKey is returned once: store it as ETIMS_CMC_KEY in the secret store."""
+    c = _oscu()
+    info = await c.initialize()
+    return {**info, "cmc_key": c.get_cmc_key() if info["ok"] else None}
+
+
+@router.post("/etims/oscu/sync")
+async def etims_oscu_sync(last_req_dt: str = "20180101000000", _: User = Depends(get_current_user)):
+    """Pull KRA code lists and notices (tax types, units, notices)."""
+    c = _oscu()
+    return {"codes": await c.sync_codes(last_req_dt), "notices": await c.sync_notices(last_req_dt)}
+
+
+@router.post("/etims/retry-queue/run")
+async def etims_run_retry_queue(db: AsyncSession = Depends(get_db), _: User = Depends(get_current_user)):
+    """Resend invoices waiting for KRA (offline queue). Safe to call from a scheduler."""
+    from app.core.config import settings
+    from app.services.etims_connector import get_etims_connector
+    from app.services.etims_retry_queue import run_retry_queue
+    return await run_retry_queue(db, get_etims_connector(settings))
