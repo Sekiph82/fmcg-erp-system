@@ -1,0 +1,138 @@
+{
+ "totals": {
+  "studio": 42,
+  "ads": 768,
+  "audience": 366,
+  "social": 2094
+ },
+ "delegated_results": {
+  "studio": {
+   "desktop.en": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.tr": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.sw": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   }
+  },
+  "ads": {
+   "desktop.en": {
+    "PASS": 128,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.tr": {
+    "PASS": 128,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.sw": {
+    "PASS": 128,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 128,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 128,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
+    "PASS": 128,
+    "FAIL": 0,
+    "BLOCKED": 0
+   }
+  },
+  "audience": {
+   "desktop.en": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.tr": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.sw": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   }
+  },
+  "social": {
+   "desktop.sw": {
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.en": {
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.tr": {
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
+   }
+  }
+ }
+}

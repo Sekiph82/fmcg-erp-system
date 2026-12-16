@@ -1,14 +1,14 @@
 {
- "at": "2026-12-13T01:48:56.758Z",
+ "at": "2026-12-16T05:52:30.338Z",
  "args": [
   "--persona",
-  "S.owner,S.cmo,S.maintenance_technician",
+  "M52.S02.T045.P01,M52.S02.T045.P02,M52.S02.T045.P03,M52.S02.T045.P04,M52.S02.T045.P05,M52.S02.T045.P06,M52.S02.T045.P07,M52.S02.T045.P19,S.admin,S.cfo,S.coo,S.cto,S.owner,S.quality_officer",
   "--locale",
   "en,sw,tr",
   "--viewport",
   "desktop,mobile",
   "--workers",
-  "3",
+  "4",
   "--retry",
   "--merge-matrix",
   "--no-shots"
@@ -18,113 +18,566 @@
    "pid": "S.owner",
    "locale": "en",
    "vpName": "mobile",
-   "ran": 0
-  },
-  {
-   "pid": "S.owner",
-   "locale": "sw",
-   "vpName": "desktop",
-   "ran": 0
+   "ran": 4,
+   "PASS": 4
   },
   {
    "pid": "S.owner",
    "locale": "sw",
    "vpName": "mobile",
-   "ran": 0
+   "ran": 4,
+   "PASS": 4
   },
   {
    "pid": "S.owner",
-   "locale": "tr",
+   "locale": "sw",
    "vpName": "desktop",
-   "ran": 0
+   "ran": 6,
+   "PASS": 6
   },
   {
    "pid": "S.owner",
    "locale": "tr",
    "vpName": "mobile",
-   "ran": 0
+   "ran": 3,
+   "PASS": 3
   },
   {
-   "pid": "S.cmo",
+   "pid": "S.admin",
    "locale": "en",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "S.owner",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 3,
+   "PASS": 3
+  },
+  {
+   "pid": "S.admin",
+   "locale": "sw",
+   "vpName": "desktop",
+   "ran": 4,
+   "PASS": 4
+  },
+  {
+   "pid": "S.admin",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "S.owner",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 6,
+   "PASS": 6
+  },
+  {
+   "pid": "S.admin",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 3,
+   "PASS": 3
+  },
+  {
+   "pid": "S.admin",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 3,
+   "PASS": 3
+  },
+  {
+   "pid": "S.coo",
+   "locale": "sw",
    "vpName": "desktop",
    "ran": 0
   },
   {
-   "pid": "S.cmo",
-   "locale": "en",
-   "vpName": "mobile",
-   "ran": 0
-  },
-  {
-   "pid": "S.cmo",
+   "pid": "S.coo",
    "locale": "sw",
    "vpName": "mobile",
    "ran": 0
   },
   {
-   "pid": "S.owner",
+   "pid": "S.coo",
    "locale": "en",
    "vpName": "desktop",
    "ran": 1,
    "PASS": 1
   },
   {
-   "pid": "S.cmo",
-   "locale": "tr",
+   "pid": "S.admin",
+   "locale": "sw",
    "vpName": "mobile",
-   "ran": 0
+   "ran": 4,
+   "PASS": 4
   },
   {
-   "pid": "S.maintenance_technician",
+   "pid": "S.cfo",
    "locale": "en",
    "vpName": "desktop",
    "ran": 0
   },
   {
-   "pid": "S.maintenance_technician",
+   "pid": "S.cfo",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "S.cfo",
+   "locale": "sw",
+   "vpName": "desktop",
+   "ran": 0
+  },
+  {
+   "pid": "S.cfo",
+   "locale": "sw",
+   "vpName": "mobile",
+   "ran": 0
+  },
+  {
+   "pid": "S.cfo",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 0
+  },
+  {
+   "pid": "S.cfo",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 0
+  },
+  {
+   "pid": "S.coo",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 3,
+   "PASS": 3
+  },
+  {
+   "pid": "S.cto",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 3,
+   "PASS": 3
+  },
+  {
+   "pid": "S.cto",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "S.cto",
+   "locale": "sw",
+   "vpName": "desktop",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "S.coo",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 5,
+   "PASS": 5
+  },
+  {
+   "pid": "S.cto",
+   "locale": "sw",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "S.quality_officer",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 0
+  },
+  {
+   "pid": "S.quality_officer",
    "locale": "en",
    "vpName": "mobile",
    "ran": 0
   },
   {
-   "pid": "S.maintenance_technician",
+   "pid": "S.quality_officer",
    "locale": "sw",
    "vpName": "desktop",
    "ran": 0
   },
   {
-   "pid": "S.maintenance_technician",
+   "pid": "S.quality_officer",
    "locale": "sw",
    "vpName": "mobile",
    "ran": 0
   },
   {
-   "pid": "S.maintenance_technician",
+   "pid": "S.quality_officer",
    "locale": "tr",
    "vpName": "desktop",
    "ran": 0
   },
   {
-   "pid": "S.cmo",
+   "pid": "S.quality_officer",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "S.cto",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "S.cto",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P02",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P01",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P03",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "S.coo",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P02",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P01",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P03",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P02",
    "locale": "sw",
    "vpName": "desktop",
    "ran": 1,
    "PASS": 1
   },
   {
-   "pid": "S.cmo",
+   "pid": "M52.S02.T045.P04",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P01",
+   "locale": "sw",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P03",
+   "locale": "sw",
+   "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P02",
    "locale": "tr",
    "vpName": "desktop",
    "ran": 1,
    "PASS": 1
   },
   {
-   "pid": "S.maintenance_technician",
+   "pid": "M52.S02.T045.P03",
+   "locale": "sw",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P01",
+   "locale": "sw",
+   "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P04",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P02",
+   "locale": "sw",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P03",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P01",
    "locale": "tr",
    "vpName": "mobile",
    "ran": 1,
    "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P04",
+   "locale": "sw",
+   "vpName": "desktop",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P02",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P01",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P03",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P04",
+   "locale": "sw",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P05",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P05",
+   "locale": "sw",
+   "vpName": "desktop",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P06",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P07",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P07",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P07",
+   "locale": "sw",
+   "vpName": "desktop",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P07",
+   "locale": "sw",
+   "vpName": "mobile",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P07",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P07",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P06",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P06",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P04",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P05",
+   "locale": "sw",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P06",
+   "locale": "sw",
+   "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P06",
+   "locale": "sw",
+   "vpName": "mobile",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P06",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P19",
+   "locale": "en",
+   "vpName": "desktop",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P04",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P05",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P05",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P05",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 0
+  },
+  {
+   "pid": "M52.S02.T045.P19",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P19",
+   "locale": "sw",
+   "vpName": "desktop",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P19",
+   "locale": "sw",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P19",
+   "locale": "tr",
+   "vpName": "desktop",
+   "ran": 2,
+   "PASS": 2
+  },
+  {
+   "pid": "M52.S02.T045.P19",
+   "locale": "tr",
+   "vpName": "mobile",
+   "ran": 2,
+   "PASS": 2
   }
  ]
 }
