@@ -54,7 +54,7 @@ export default function AccountantPackagePage() {
         <div className="flex flex-wrap gap-2 items-center">
           <input aria-label={tx("From")} type="date" className={inp} value={dl.date_from} onChange={(e) => setDl({ ...dl, date_from: e.target.value })} />
           <input aria-label={tx("To")} type="date" className={inp} value={dl.date_to} onChange={(e) => setDl({ ...dl, date_to: e.target.value })} />
-          <select aria-label={tx("File format")} className={inp} value={dl.format} onChange={(e) => setDl({ ...dl, format: e.target.value })}><option value="xlsx">Excel</option><option value="zip">CSV (zip)</option></select>
+          <select aria-label={tx("File format")} className={inp} value={dl.format} onChange={(e) => setDl({ ...dl, format: e.target.value })}><option value="xlsx">{tx("Excel")}</option><option value="zip">{tx("CSV (zip)")}</option></select>
           <button className="bg-indigo-600 text-white rounded px-3 py-1 text-xs" onClick={download}>{tx("Download")}</button></div></section>
       <section className="border rounded p-3 bg-white space-y-2"><h3 className="font-semibold">{tx("Scheduled packages")}</h3>
         <ul className="text-xs space-y-1">{jobs.map((j) => <li key={j.id} className="flex flex-wrap gap-2 items-center"><b>{j.name}</b><span>{j.frequency} · {j.period} · {j.file_format}</span>
@@ -63,7 +63,7 @@ export default function AccountantPackagePage() {
           {jobs.length === 0 && <li className="text-gray-500">{tx("No scheduled package yet.")}</li>}</ul>
         <div className="flex flex-wrap gap-2">
           <input aria-label={tx("Package name")} className={inp} placeholder={tx("name")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-          <select aria-label={tx("File format")} className={inp} value={form.file_format} onChange={(e) => setForm({ ...form, file_format: e.target.value })}><option value="xlsx">Excel</option><option value="zip">CSV (zip)</option></select>
+          <select aria-label={tx("File format")} className={inp} value={form.file_format} onChange={(e) => setForm({ ...form, file_format: e.target.value })}><option value="xlsx">{tx("Excel")}</option><option value="zip">{tx("CSV (zip)")}</option></select>
           <select aria-label={tx("Period")} className={inp} value={form.period} onChange={(e) => setForm({ ...form, period: e.target.value })}>{meta.periods.map((p) => <option key={p} value={p}>{p.replace(/_/g, " ")}</option>)}</select>
           <select aria-label={tx("How often")} className={inp} value={form.frequency} onChange={(e) => setForm({ ...form, frequency: e.target.value })}>{meta.frequencies.map((p) => <option key={p} value={p}>{p}</option>)}</select>
           <input aria-label={tx("E-mail recipients")} className={`${inp} w-64`} placeholder={tx("e-mail addresses, comma separated")} value={form.emails} onChange={(e) => setForm({ ...form, emails: e.target.value })} />

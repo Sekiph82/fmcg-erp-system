@@ -94,7 +94,7 @@ export default function DataSyncChannelsPage() {
           {channels.length === 0 && <li className="text-gray-500">{tx("No connection yet. Enter the details below to activate one.")}</li>}</ul>
         <div className="flex flex-wrap gap-2">
           <input aria-label={tx("Connection name")} className={inp} placeholder={tx("name")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-          <select aria-label={tx("Kind")} className={inp} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}><option value="SHEETS">Google Sheets</option><option value="SFTP">SFTP</option></select>
+          <select aria-label={tx("Kind")} className={inp} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}><option value="SHEETS">{tx("Google Sheets")}</option><option value="SFTP">SFTP</option></select>
           {form.kind === "SHEETS" ? <>
             <input aria-label={tx("Spreadsheet id")} className={inp} placeholder={tx("spreadsheet id")} value={form.spreadsheet_id} onChange={(e) => setForm({ ...form, spreadsheet_id: e.target.value })} />
             <input aria-label={tx("Service account e-mail")} className={inp} placeholder={tx("service account e-mail")} value={form.client_email} onChange={(e) => setForm({ ...form, client_email: e.target.value })} />
@@ -113,7 +113,7 @@ export default function DataSyncChannelsPage() {
           <select aria-label={tx("Sync")} className={inp} value={syncId} onChange={(e) => setSyncId(e.target.value)}><option value="">{tx("choose a sync")}</option>{syncs.filter((s) => s.source_kind === "UPLOAD").map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
           <select aria-label={tx("Connection")} className={inp} value={bind.channel_id} onChange={(e) => setBind({ ...bind, channel_id: e.target.value })}><option value="">{tx("none (unbind)")}</option>{channels.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
           <input aria-label={tx("Sheet name or file pattern")} className={inp} placeholder={tx("sheet name, or file pattern like *.csv")} value={bind.path} onChange={(e) => setBind({ ...bind, path: e.target.value })} />
-          <select aria-label={tx("File format")} className={inp} value={bind.format} onChange={(e) => setBind({ ...bind, format: e.target.value })}><option value="csv">CSV</option><option value="xlsx">Excel</option></select>
+          <select aria-label={tx("File format")} className={inp} value={bind.format} onChange={(e) => setBind({ ...bind, format: e.target.value })}><option value="csv">CSV</option><option value="xlsx">{tx("Excel")}</option></select>
           <button className="border rounded px-3 py-1 text-xs" disabled={!syncId} onClick={doBind}>{tx("Save")}</button>
           <button className="border rounded px-3 py-1 text-xs" disabled={!syncId} onClick={() => chanRun(true)}>{tx("Dry run now")}</button>
           <button className="bg-indigo-600 text-white rounded px-3 py-1 text-xs" disabled={!syncId} onClick={() => chanRun(false)}>{tx("Run now")}</button></div></section>

@@ -16859,7 +16859,10 @@
   "Retailers pay a dealer into the dealer's own Paybill or till. The keys are kept encrypted and are never shown again.": "Retailers pay a dealer into the dealer's own Paybill or till. The keys are kept encrypted and are never shown again.",
   "Save M-Pesa number": "Save M-Pesa number",
   "The dealer pays the company Paybill {paybill} with the account {account}.": "The dealer pays the company Paybill {paybill} with the account {account}.",
-  "Till number": "Till number"
+  "Till number": "Till number",
+  "CSV (zip)": "CSV (zip)",
+  "Excel": "Excel",
+  "Google Sheets": "Google Sheets"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33721,7 +33724,10 @@
   "Retailers pay a dealer into the dealer's own Paybill or till. The keys are kept encrypted and are never shown again.": "Maduka hulipa muuzaji kwenye Paybill au till yake mwenyewe. Funguo huhifadhiwa zikiwa zimesimbwa na hazionyeshwi tena.",
   "Save M-Pesa number": "Hifadhi namba ya M-Pesa",
   "The dealer pays the company Paybill {paybill} with the account {account}.": "Muuzaji hulipa Paybill ya kampuni {paybill} kwa akaunti {account}.",
-  "Till number": "Namba ya till"
+  "Till number": "Namba ya till",
+  "CSV (zip)": "CSV (zip)",
+  "Excel": "Excel",
+  "Google Sheets": "Google Sheets"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -50583,6 +50589,9 @@
   "Retailers pay a dealer into the dealer's own Paybill or till. The keys are kept encrypted and are never shown again.": "Perakendeciler bayiye bayinin kendi Paybill veya kasasına öder. Anahtarlar şifreli saklanır ve bir daha gösterilmez.",
   "Save M-Pesa number": "M-Pesa numarasını kaydet",
   "The dealer pays the company Paybill {paybill} with the account {account}.": "Bayi, şirketin {paybill} Paybill numarasına {account} hesabıyla öder.",
-  "Till number": "Kasa (till) numarası"
+  "Till number": "Kasa (till) numarası",
+  "CSV (zip)": "CSV (zip)",
+  "Excel": "Excel",
+  "Google Sheets": "Google Sheets"
  }
 }

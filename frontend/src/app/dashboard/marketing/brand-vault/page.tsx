@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { RequirePermission } from "@/components/PermissionGuard";
-import { tx } from "@/lib/i18n/core";
+import { tx, lx } from "@/lib/i18n/core";
 
 const P = "/api/v1/brand-vault";
 type Json = Record<string, any>;
@@ -12,13 +12,13 @@ const box = "rounded-xl bg-[#131c2e] border border-slate-700/50 p-4 space-y-3";
 const inp = "bg-[#0b1120] border border-slate-700 rounded-lg px-3 py-2 text-sm text-white";
 const btn = "px-3 py-2 rounded-lg bg-indigo-600 text-sm text-white disabled:opacity-50";
 const btn2 = "px-3 py-2 rounded-lg border border-slate-600 text-sm text-slate-200 disabled:opacity-50";
-const TYPES: Record<string, string> = {
-  image_needed: "Image needed", label_design_needed: "Label design needed", video_ad_needed: "Video / ad needed",
-  packshot_photo: "Packshot / photo", packaging_artwork_update: "Packaging artwork update", label_text_update: "Label text update",
-  label_translation: "Label translation EN/SW", regulatory_mark_update: "Regulatory mark update", pos_material: "POS material",
-  social_ad_creative: "Social / ad creative", catalogue_layout: "Catalogue / price-list layout", retire_assets: "Retire assets",
-  reprint: "Reprint request",
-};
+const TYPES: Record<string, string> = lx(() => ({
+  image_needed: tx("Image needed"), label_design_needed: tx("Label design needed"), video_ad_needed: tx("Video / ad needed"),
+  packshot_photo: tx("Packshot / photo"), packaging_artwork_update: tx("Packaging artwork update"), label_text_update: tx("Label text update"),
+  label_translation: tx("Label translation EN/SW"), regulatory_mark_update: tx("Regulatory mark update"), pos_material: tx("POS material"),
+  social_ad_creative: tx("Social / ad creative"), catalogue_layout: tx("Catalogue / price-list layout"), retire_assets: tx("Retire assets"),
+  reprint: tx("Reprint request"),
+}));
 
 function errText(e: any): string {
   const d = e?.response?.data?.detail;

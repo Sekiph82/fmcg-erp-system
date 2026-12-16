@@ -51,7 +51,8 @@
     "Rejected from queue"
   ],
   "src/app/dashboard/integrations/marketplace/page.tsx": [
-    "Installed from marketplace"
+    "Installed from marketplace",
+    "v"
   ],
   "src/app/dashboard/logistics/shipments/page.tsx": [
     "Port of Istanbul",
@@ -103,5 +104,8 @@
   ],
   "src/components/VoicePanel.tsx": [
     "Welcome to POVU."
+  ],
+  "src/app/dashboard/developer/keys/page.tsx": [
+    "inventory:read, sales_orders:write"
   ]
 }
