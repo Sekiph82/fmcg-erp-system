@@ -27,6 +27,7 @@ def job_factories():
     from app.services.field_daily_summary import run_field_daily_summary
     from app.services.mqtt_bridge import run_mqtt_bridge
     from app.services.quota_service import run_weekly_snapshots
+    from app.services.shelf_life_service import run_retest_sweep
     from app.services.transcription_service import run_pending as run_transcriptions
     from app.services.web_push_service import run_push_retry
     from app.services.webhook_dispatcher import run_webhook_dispatcher
@@ -39,6 +40,7 @@ def job_factories():
         ("connect-deprovision", run_connect_deprovision),
         ("connect-team-rooms", run_connect_team_rooms), ("web-push-retry", run_push_retry),
         ("connect-assistant", run_connect_assistant), ("field-daily-summary", run_field_daily_summary),
+        ("lot-retest-sweep", run_retest_sweep),
     ]
 
 

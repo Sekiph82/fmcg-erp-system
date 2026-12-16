@@ -273,6 +273,10 @@ class RetestRequest(Base, TimestampMixin):
     new_retest_date  = Column(Date, nullable=True)
     new_release_date = Column(Date, nullable=True)
 
+    # M60 (INT-121): opened by the retest sweep when the supplier-CoA retest date was reached (the QC task is the inspection).
+    auto_opened      = Column(Boolean, default=False, nullable=False)
+    qc_inspection_id = Column(UUID(as_uuid=True), ForeignKey("qc_inspections.id", ondelete="SET NULL"), nullable=True)
+
     lot          = relationship("Lot",  foreign_keys=[lot_id])
     requested_by = relationship("User", foreign_keys=[requested_by_id])
     assigned_to  = relationship("User", foreign_keys=[assigned_to_id])
@@ -477,5 +481,28 @@ class ShelfLifeExtension(Base):
     approved_at = Column(DateTime, nullable=True)
     rejection_reason = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+    lot = relationship("Lot", foreign_keys=[lot_id])
+
+
+# ── Supplier CoA per lot (M60 / INT-121) ──────────────────────────────────────
+
+class LotCoaRecord(Base, TimestampMixin):
+    """The supplier Certificate of Analysis captured at goods receipt for one lot: the document, the retest date / expiry the
+    supplier states, and the measured values against the supplier specification (feeds the `coa_result` ecosystem entity)."""
+    __tablename__ = "lot_coa_records"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    lot_id = Column(UUID(as_uuid=True), ForeignKey("lots.id", ondelete="CASCADE"), nullable=False, index=True)
+    supplier_id = Column(UUID(as_uuid=True), ForeignKey("suppliers.id", ondelete="SET NULL"), nullable=True)
+    grn_line_id = Column(UUID(as_uuid=True), ForeignKey("grn_lines.id", ondelete="SET NULL"), nullable=True)
+    document_id = Column(UUID(as_uuid=True), ForeignKey("documents.id", ondelete="SET NULL"), nullable=True)
+    coa_number = Column(String(100), nullable=True)
+    issued_date = Column(Date, nullable=True)
+    retest_date = Column(Date, nullable=True)
+    expiry_date = Column(Date, nullable=True)
+    results = Column(JSON, nullable=True)    # [{attribute, value, unit, spec_min, spec_max, in_spec}]
+    notes = Column(Text, nullable=True)
+    captured_by_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
 
     lot = relationship("Lot", foreign_keys=[lot_id])

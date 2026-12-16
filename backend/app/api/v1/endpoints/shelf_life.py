@@ -216,7 +216,47 @@ async def record_retest(request_id: uuid.UUID, data: RetestResultCreate,
     try:
         return await svc.record_retest_result(db, request_id, data)
     except ValueError as e:
+        raise HTTPException(404 if "not found" in str(e) else 409, str(e))
+
+
+class _CoaIn(_BM):
+    retest_date: Optional[date] = None
+    expiry_date: Optional[date] = None
+    coa_number: Optional[str] = None
+    issued_date: Optional[date] = None
+    document_id: Optional[uuid.UUID] = None
+    grn_line_id: Optional[uuid.UUID] = None
+    results: Optional[List[dict]] = None
+    notes: Optional[str] = None
+
+
+def _coa_out(r) -> dict:
+    return {"id": str(r.id), "lot_id": str(r.lot_id), "supplier_id": str(r.supplier_id) if r.supplier_id else None,
+            "document_id": str(r.document_id) if r.document_id else None, "coa_number": r.coa_number,
+            "issued_date": r.issued_date, "retest_date": r.retest_date, "expiry_date": r.expiry_date,
+            "results": r.results or [], "notes": r.notes}
+
+
+@router.post("/lots/{lot_id}/coa", status_code=201)
+async def capture_lot_coa(lot_id: uuid.UUID, data: _CoaIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """Supplier CoA captured at goods receipt: CoA document + retest date / expiry + measured values per lot (C2)."""
+    try:
+        return _coa_out(await svc.record_lot_coa(db, lot_id, by_id=current_user.id, **data.model_dump()))
+    except ValueError as e:
         raise HTTPException(404, str(e))
+
+
+@router.get("/lots/{lot_id}/coa")
+async def list_lot_coa(lot_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    from app.models.shelf_life import LotCoaRecord
+    rows = (await db.execute(select(LotCoaRecord).where(LotCoaRecord.lot_id == lot_id).order_by(desc(LotCoaRecord.created_at)))).scalars().all()
+    return [_coa_out(r) for r in rows]
+
+
+@router.post("/retest-sweep")
+async def retest_sweep(warn_days: int = Query(30, ge=0, le=365), db: AsyncSession = Depends(get_db)):
+    """Run the retest sweep now (the worker runs it hourly): quarantine + QC task for every lot at its retest date."""
+    return await svc.sweep_retest_due(db, warn_days=warn_days)
 
 
 @router.get("/retest-queue", response_model=List[RetestRequestOut])

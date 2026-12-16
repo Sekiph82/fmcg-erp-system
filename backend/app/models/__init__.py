@@ -367,7 +367,7 @@ from app.models.shelf_life import (
     CustomerRuleType, FEFOContext,
     ItemShelfLifeConfig, PickingStrategyConfig, CustomerShelfLifeRule,
     LotShelfLifeProfile, RetestRequest, BulkHoldRecord, ShelfLifeAlert,
-    DispositionSuggestion, FEFOAuditLog, SLAIRecommendation,
+    DispositionSuggestion, FEFOAuditLog, SLAIRecommendation, LotCoaRecord,
 )
 
 # ── Promotional Schemes Auto-Apply ───────────────────────────────────────────
@@ -826,7 +826,7 @@ __all__ = [
     "AlertType", "AlertSeverity", "SLAIAgentType", "SLAIRecStatus", "StrategyScope",
     "CustomerRuleType", "FEFOContext",
     "ItemShelfLifeConfig", "PickingStrategyConfig", "CustomerShelfLifeRule",
-    "LotShelfLifeProfile", "RetestRequest", "BulkHoldRecord", "ShelfLifeAlert",
+    "LotCoaRecord", "LotShelfLifeProfile", "RetestRequest", "BulkHoldRecord", "ShelfLifeAlert",
     "DispositionSuggestion", "FEFOAuditLog", "SLAIRecommendation",
     # Subcontracting System
     "SCOrderStatus", "SCIssueStatus", "SCReceiptStatus", "SCYieldStatus",

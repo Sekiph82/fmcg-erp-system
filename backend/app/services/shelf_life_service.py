@@ -7,7 +7,7 @@ from __future__ import annotations
 import secrets
 
 import uuid
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import List, Optional, Dict, Any
 
@@ -714,42 +714,202 @@ async def create_retest_request(db: AsyncSession, data: RetestRequestCreate) -> 
 
 async def record_retest_result(db: AsyncSession, request_id: uuid.UUID,
                                 data: RetestResultCreate) -> RetestRequest:
+    """Pass: the lot is released with a NEW retest date (required); fail: it stays blocked and a dispose suggestion is raised."""
+    return await resolve_retest(db, request_id, passed=data.result_passed, notes=data.result_notes, by_id=data.result_by_id,
+                                new_retest_date=data.new_retest_date, new_expiry_date=data.new_expiry_date,
+                                new_release_date=data.new_release_date)
+
+
+async def resolve_retest(db: AsyncSession, request_id: uuid.UUID, *, passed: bool, notes: Optional[str] = None,
+                         by_id: Optional[uuid.UUID] = None, new_retest_date: Optional[date] = None,
+                         new_expiry_date: Optional[date] = None, new_release_date: Optional[date] = None) -> RetestRequest:
+    from app.models.quality import QCDecision, QCInspection, QCStatus
+    from app.services import qms_service
+
     req = await db.get(RetestRequest, request_id)
     if not req:
         raise ValueError("RetestRequest not found")
+    if req.status in (RetestStatus.passed, RetestStatus.failed, RetestStatus.cancelled):
+        raise ValueError("RetestRequest already resolved")
+    today = date.today()
+    if passed and (new_retest_date is None or new_retest_date <= today):
+        raise ValueError("A passed retest needs a new retest date in the future")
+    now = datetime.utcnow()
+    req.result_passed, req.result_notes, req.result_by_id, req.result_at = passed, notes, by_id, now
+    req.new_expiry_date, req.new_retest_date, req.new_release_date = new_expiry_date, new_retest_date, new_release_date
+    req.status = RetestStatus.passed if passed else RetestStatus.failed
 
-    req.result_passed    = data.result_passed
-    req.result_notes     = data.result_notes
-    req.result_by_id     = data.result_by_id
-    req.result_at        = datetime.utcnow()
-    req.new_expiry_date  = data.new_expiry_date
-    req.new_retest_date  = data.new_retest_date
-    req.new_release_date = data.new_release_date
-    req.status           = RetestStatus.passed if data.result_passed else RetestStatus.failed
-
-    # Update lot profile
+    lot = (await db.execute(select(Lot).where(Lot.id == req.lot_id).with_for_update())).scalar_one()
     profile = await get_or_create_lot_profile(db, req.lot_id)
-    if data.result_passed:
-        profile.shelf_life_status       = ShelfLifeStatus.retested_released
-        profile.blocked_for_issue_flag  = False
-        profile.blocked_for_consumption_flag = False
-        if data.new_expiry_date:
-            profile.expiry_date = data.new_expiry_date
-        if data.new_retest_date:
-            profile.retest_date = data.new_retest_date
-        if data.new_release_date:
-            profile.qc_release_date = data.new_release_date
+    lqs = await qms_service.get_or_create_lot_quality_status(db, req.lot_id)
+    if passed:
+        profile.shelf_life_status = ShelfLifeStatus.retested_released
+        profile.blocked_for_issue_flag = profile.blocked_for_shipment_flag = profile.blocked_for_consumption_flag = False
+        profile.hold_reason = None
+        profile.retest_date = new_retest_date
+        if new_expiry_date:
+            profile.expiry_date = new_expiry_date
+            lot.expiry_date = new_expiry_date
+        profile.qc_release_date = new_release_date or today
+        await qms_service._set_lot_stock_blocked(db, req.lot_id, blocked=False, reason="Retest passed", released_by_id=by_id)
+        lot.is_quarantine = False
+        lqs.hold_flag = lqs.quarantine_flag = False
+        lqs.release_status = qms_service.ReleaseStatus.RELEASED
+        lqs.qc_status = "PASSED"
+        lqs.released_by_id, lqs.released_at, lqs.release_notes = by_id, datetime.now(timezone.utc), notes
+        lqs.fefo_eligible = lqs.shipment_eligible = True
     else:
-        profile.shelf_life_status       = ShelfLifeStatus.blocked
-        profile.blocked_for_issue_flag  = True
-        profile.blocked_for_shipment_flag = True
-        profile.blocked_for_consumption_flag = True
+        profile.shelf_life_status = ShelfLifeStatus.blocked
+        profile.blocked_for_issue_flag = profile.blocked_for_shipment_flag = profile.blocked_for_consumption_flag = True
         profile.hold_reason = "Retest failed"
-
-    profile.status_changed_at = datetime.utcnow()
+        await qms_service._set_lot_stock_blocked(db, req.lot_id, blocked=True, quarantine=True, reason="Retest failed",
+                                                 released_by_id=by_id)
+        lqs.qc_status = "FAILED"
+        lqs.release_status = qms_service.ReleaseStatus.QUARANTINED
+        lqs.hold_flag = lqs.quarantine_flag = True
+        lqs.fefo_eligible = lqs.shipment_eligible = False
+        db.add(DispositionSuggestion(lot_id=req.lot_id, product_id=lot.product_id, material_id=lot.material_id,
+                                     action=DispositionAction.scrap, reason=f"Retest failed ({req.request_number}): reject / dispose the lot.",
+                                     urgency_score=90))
+    profile.status_changed_at = now
+    if req.qc_inspection_id:
+        insp = await db.get(QCInspection, req.qc_inspection_id)
+        if insp is not None and insp.status in (QCStatus.PENDING, QCStatus.IN_PROGRESS):
+            insp.status = QCStatus.PASSED if passed else QCStatus.FAILED
+            insp.decision = QCDecision.ACCEPT if passed else QCDecision.REJECT
+            insp.decided_by_id, insp.decided_at, insp.decision_notes = by_id, datetime.now(timezone.utc), notes
+            insp.hold_flag, insp.blocks_progression = (False, False) if passed else (True, True)
+            lqs.last_inspection_id = insp.id
     await db.commit()
     await db.refresh(req)
     return req
+
+
+# ── C2 (M60 / INT-121): supplier CoA per lot and the automatic retest sweep ───────────────────────────────────
+
+async def record_lot_coa(db: AsyncSession, lot_id: uuid.UUID, *, retest_date: Optional[date] = None,
+                         expiry_date: Optional[date] = None, coa_number: Optional[str] = None,
+                         issued_date: Optional[date] = None, document_id: Optional[uuid.UUID] = None,
+                         supplier_id: Optional[uuid.UUID] = None, grn_line_id: Optional[uuid.UUID] = None,
+                         results: Optional[list] = None, notes: Optional[str] = None,
+                         by_id: Optional[uuid.UUID] = None):
+    """Capture the supplier CoA of a received lot; its retest date and expiry drive the lot's shelf-life profile."""
+    from app.models.shelf_life import LotCoaRecord
+
+    lot = await db.get(Lot, lot_id)
+    if lot is None:
+        raise ValueError("Lot not found")
+    clean = []
+    for r in results or []:
+        r = dict(r)
+        v, lo, hi = r.get("value"), r.get("spec_min"), r.get("spec_max")
+        try:
+            if v is not None and (lo is not None or hi is not None) and r.get("in_spec") is None:
+                r["in_spec"] = (lo is None or Decimal(str(v)) >= Decimal(str(lo))) and (hi is None or Decimal(str(v)) <= Decimal(str(hi)))
+        except Exception:   # a text value (appearance) has no numeric limit check
+            pass
+        clean.append(r)
+    row = LotCoaRecord(lot_id=lot_id, supplier_id=supplier_id or lot.supplier_id, grn_line_id=grn_line_id, document_id=document_id,
+                       coa_number=coa_number, issued_date=issued_date, retest_date=retest_date, expiry_date=expiry_date,
+                       results=clean or None, notes=notes, captured_by_id=by_id)
+    db.add(row)
+    profile = await get_or_create_lot_profile(db, lot_id)
+    if retest_date:
+        profile.retest_date = retest_date
+    if expiry_date:
+        profile.expiry_date = expiry_date
+        lot.expiry_date = expiry_date
+    await db.commit()
+    await db.refresh(row)
+    return row
+
+
+async def _retest_notice(db: AsyncSession, title: str, message: str, ref_type: str, ref_id: str) -> None:
+    from app.services.notifications_service import notify_permission_holders
+    try:
+        await notify_permission_holders(db, "quality.edit", title, message, reference_type=ref_type, reference_id=ref_id, module="quality")
+    except Exception:   # a lost notice must not undo the quarantine
+        import logging
+        logging.getLogger(__name__).exception("retest notification failed")
+
+
+async def sweep_retest_due(db: AsyncSession, today: Optional[date] = None, warn_days: int = 30) -> dict:
+    """Every lot whose supplier-CoA retest date has been reached is put into quarantine (not issuable: stock blocked, lot flag,
+    shelf-life status) and gets ONE QC retest task + retest request; lots within `warn_days` of their date get a one-time warning.
+    Idempotent: a lot with an open retest request is skipped; a pass resets the retest date so it is not picked again."""
+    from app.models.notifications import Notification
+    from app.models.quality import QCInspection, QCStatus, QCType
+    from app.services import qms_service
+
+    today = today or date.today()
+    open_states = (RetestStatus.pending, RetestStatus.requested, RetestStatus.in_progress)
+    due = (await db.execute(
+        select(LotShelfLifeProfile.lot_id).where(LotShelfLifeProfile.retest_date.is_not(None), LotShelfLifeProfile.retest_date <= today)
+        .order_by(LotShelfLifeProfile.retest_date))).scalars().all()
+    quarantined, warned = [], 0
+    for lot_id in due:
+        lot = (await db.execute(select(Lot).where(Lot.id == lot_id).with_for_update())).scalar_one_or_none()
+        if lot is None:
+            continue
+        if (await db.execute(select(func.count()).select_from(RetestRequest).where(
+                RetestRequest.lot_id == lot_id, RetestRequest.status.in_(open_states)))).scalar_one():
+            await db.rollback()
+            continue
+        profile = await get_or_create_lot_profile(db, lot_id)
+        if profile.shelf_life_status == ShelfLifeStatus.blocked and profile.hold_reason == "Retest failed":
+            await db.rollback()      # already rejected; the dispose flow owns it
+            continue
+        reason = f"Supplier retest date {profile.retest_date} reached"
+        await qms_service.hold_lot(db, lot_id, reason, quarantine=True)
+        profile.shelf_life_status = ShelfLifeStatus.quarantine
+        profile.blocked_for_issue_flag = profile.blocked_for_shipment_flag = profile.blocked_for_consumption_flag = True
+        profile.hold_reason, profile.status_changed_at = reason, datetime.utcnow()
+        insp = QCInspection(inspection_no=f"QCR-{today:%Y%m%d}-{secrets.token_hex(3).upper()}", qc_type=QCType.RETEST,
+                            status=QCStatus.PENDING, lot_id=lot_id, material_id=lot.material_id, product_id=lot.product_id,
+                            supplier_id=lot.supplier_id, lot_number=lot.lot_number, inspection_date=today, is_mandatory=True,
+                            blocks_progression=True, release_required=True, hold_flag=True, quarantine_applied=True,
+                            notes=f"Automatic: {reason}. Pass releases with a new retest date; fail rejects / disposes the lot.")
+        db.add(insp)
+        await db.flush()
+        req = RetestRequest(lot_id=lot_id, request_number=_gen_retest_number(), status=RetestStatus.requested, reason=reason,
+                            requested_at=datetime.utcnow(), auto_opened=True, qc_inspection_id=insp.id)
+        db.add(req)
+        await db.commit()
+        quarantined.append(str(lot_id))
+        await _retest_notice(db, f"Lot {lot.lot_number} quarantined: retest due",
+                             f"{reason}. QC task {insp.inspection_no} opened; the lot cannot be issued until QC decides.",
+                             "lot_retest", str(lot_id))
+    soon = (await db.execute(
+        select(LotShelfLifeProfile.lot_id, LotShelfLifeProfile.retest_date).where(
+            LotShelfLifeProfile.retest_date > today, LotShelfLifeProfile.retest_date <= today + timedelta(days=warn_days)))).all()
+    for lot_id, rdate in soon:
+        ref = f"{lot_id}:{rdate}"
+        if (await db.execute(select(func.count()).select_from(Notification).where(
+                Notification.reference_type == "lot_retest_warning", Notification.reference_id == ref))).scalar_one():
+            continue
+        lot = await db.get(Lot, lot_id)
+        await _retest_notice(db, f"Lot {lot.lot_number}: retest due {rdate}",
+                             f"The supplier retest date is {rdate}; the lot will be quarantined automatically on that day.",
+                             "lot_retest_warning", ref)
+        warned += 1
+    return {"quarantined": quarantined, "warned": warned}
+
+
+async def run_retest_sweep(interval: float = 3600.0) -> None:
+    import asyncio
+    import logging
+    from app.core.tenant_context import each_company
+    from app.db.session import AsyncSessionLocal
+    while True:
+        async for _company in each_company():
+            try:
+                async with AsyncSessionLocal() as db:
+                    await sweep_retest_due(db)
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                logging.getLogger(__name__).exception("lot retest sweep failed")
+        await asyncio.sleep(interval)
 
 
 async def list_retest_queue(db: AsyncSession) -> List[RetestRequest]:
