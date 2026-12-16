@@ -51,7 +51,7 @@ class CardPayment(Base):
     currency           = Column(String(10), nullable=False)
     status             = Column(String(12), nullable=False, default="PENDING")  # PENDING|COMPLETED|FAILED|INVALID|REVERSED|EXPIRED
     status_description = Column(String(200), nullable=True)
-    confirmation_code  = Column(String(64), nullable=True)
+    confirmation_code  = Column(String(64), nullable=True, index=True)      # Stripe: the PaymentIntent (refund events resolve by it)
     payment_method     = Column(String(40), nullable=True)
     settlement         = Column(String(14), nullable=False, default="NONE")
     collection_id      = Column(UUID(as_uuid=True), ForeignKey("cash_collections.id", ondelete="SET NULL"), nullable=True, unique=True)

@@ -1,0 +1,100 @@
+{
+  "sha": "f20114e00e843eabb0719d0f9e45f709a8896016",
+  "code_state_start": {
+    "sha": "f20114e00e843eabb0719d0f9e45f709a8896016",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/card_payments_public.py",
+      " M backend/app/api/v1/endpoints/pos.py",
+      " M backend/app/api/v1/endpoints/tax_regulatory.py",
+      " M backend/app/core/integration_capabilities.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/db/tenancy.py",
+      " M backend/app/models/integrations.py",
+      " M backend/app/models/m48_payments.py",
+      " M backend/app/services/card_payment_service.py",
+      " M backend/app/services/etims_connector.py",
+      " M backend/app/services/etims_oscu.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/integration_service.py",
+      " M backend/app/services/integration_usage_service.py",
+      " M backend/app/services/m51_image_gen.py",
+      " M backend/app/services/stripe_adapter.py",
+      " M backend/tests/test_m60_g1b_db.py",
+      " M backend/tests/test_m60_g5_stripe.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/alembic/versions/20270127_0320_cost_metering_basis.py",
+      "?? backend/alembic/versions/20270127_0330_stripe_refund_resolver.py",
+      "?? backend/tests/test_m60_r020_etims.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "f20114e00e843eabb0719d0f9e45f709a8896016",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/card_payments_public.py",
+      " M backend/app/api/v1/endpoints/pos.py",
+      " M backend/app/api/v1/endpoints/tax_regulatory.py",
+      " M backend/app/core/integration_capabilities.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/db/tenancy.py",
+      " M backend/app/models/integrations.py",
+      " M backend/app/models/m48_payments.py",
+      " M backend/app/services/card_payment_service.py",
+      " M backend/app/services/etims_connector.py",
+      " M backend/app/services/etims_oscu.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/integration_service.py",
+      " M backend/app/services/integration_usage_service.py",
+      " M backend/app/services/m51_image_gen.py",
+      " M backend/app/services/stripe_adapter.py",
+      " M backend/tests/test_m60_g1b_db.py",
+      " M backend/tests/test_m60_g5_stripe.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/alembic/versions/20270127_0320_cost_metering_basis.py",
+      "?? backend/alembic/versions/20270127_0330_stripe_refund_resolver.py",
+      "?? backend/tests/test_m60_r020_etims.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m72_tmpl",
+  "s3_service": "",
+  "totals": {
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "file": "test_m60_g5_stripe.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_7c5697b28084d3272439",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 failed, 9 passed, 76 warnings in 17.18s",
+      "counts": {
+        "failed": 2,
+        "passed": 9
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m60_g5_stripe.py:392: in test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\nE   AssertionError: assert ('COMPLETED' == 'REVERSED'\nE     \nE     - REVERSED\nE     + COMPLETED)\nWARNING  app.main:main.py:244 Slow request\ntests\\test_m60_g5_stripe.py:426: in test_r019_pesapal_post_ipn_resolves_by_its_body_and_payment_jobs_run_for_every_company\nE   AttributeError: module 'app.core.public_resolver' has no attribute '_pesapal'",
+      "status": "FAIL",
+      "tail": "    class CalcFieldOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ReportOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class WidgetOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class DashboardOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class RBAIRecOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleRunLogRead(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NotificationOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class PreferenceOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class TemplateOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NCNotifAIRecOut(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRecordRead(BaseModel):\n\ntests/test_m60_g5_stripe.py::test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class SignatureRequestRead(BaseModel):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 failed, 9 passed, 76 warnings in 17.18s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    }
+  ]
+}

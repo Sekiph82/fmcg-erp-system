@@ -158,6 +158,7 @@ class IntegrationUsage(Base, TimestampMixin):
     rows = Column(Integer, nullable=False, default=0)
     bytes = Column(BigInteger, nullable=False, default=0)
     errors = Column(Integer, nullable=False, default=0)
+    runs = Column(Integer, nullable=False, default=0, server_default="0")   # console runs (business operations), apart from calls
 
 
 class IntegrationCostEntry(Base, TimestampMixin):
@@ -170,8 +171,9 @@ class IntegrationCostEntry(Base, TimestampMixin):
     source = Column(String(20), nullable=False)               # sms | image | voice | api | other
     amount = Column(Numeric(16, 6), nullable=False)
     currency = Column(String(3), nullable=False, default="USD")
-    reference = Column(String(200), nullable=True)
+    reference = Column(String(200), nullable=True)     # the provider's bill id; one ledger row per (company, connector, source, reference)
     occurred_at = Column(DateTime(timezone=True), nullable=False)
+    basis = Column(String(10), nullable=False, default="actual", server_default="actual")   # actual (provider figure) | estimated (ERP)
 
 
 class IntegrationReconciliation(Base, TimestampMixin):

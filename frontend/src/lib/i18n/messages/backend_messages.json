@@ -4015,7 +4015,8 @@
   "That stability study was already superseded by another one.": "That stability study was already superseded by another one.",
   "SMS provider connection failed: {__name__}": "SMS provider connection failed: {__name__}",
   "The connection to the carrier broke; the call outcome is unknown.": "The connection to the carrier broke; the call outcome is unknown.",
-  "{msg} (outcome unknown; not re-sent)": "{msg} (outcome unknown; not re-sent)"
+  "{msg} (outcome unknown; not re-sent)": "{msg} (outcome unknown; not re-sent)",
+  "basis must be one of {BASES}": "basis must be one of {BASES}"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -8033,7 +8034,8 @@
   "That stability study was already superseded by another one.": "Utafiti huo wa uthabiti tayari umebadilishwa na mwingine.",
   "SMS provider connection failed: {__name__}": "Muunganisho na mtoa huduma wa SMS umeshindwa: {__name__}",
   "The connection to the carrier broke; the call outcome is unknown.": "Muunganisho na mtoa huduma wa mawasiliano ulikatika; matokeo ya simu hayajulikani.",
-  "{msg} (outcome unknown; not re-sent)": "{msg} (matokeo hayajulikani; haikutumwa tena)"
+  "{msg} (outcome unknown; not re-sent)": "{msg} (matokeo hayajulikani; haikutumwa tena)",
+  "basis must be one of {BASES}": "msingi lazima uwe mmoja wa {BASES}"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -12051,6 +12053,7 @@
   "That stability study was already superseded by another one.": "Bu stabilite çalışmasının yerine zaten başka bir çalışma geçti.",
   "SMS provider connection failed: {__name__}": "SMS sağlayıcısıyla bağlantı kurulamadı: {__name__}",
   "The connection to the carrier broke; the call outcome is unknown.": "Operatörle bağlantı koptu; arama sonucu bilinmiyor.",
-  "{msg} (outcome unknown; not re-sent)": "{msg} (sonuç bilinmiyor; yeniden gönderilmedi)"
+  "{msg} (outcome unknown; not re-sent)": "{msg} (sonuç bilinmiyor; yeniden gönderilmedi)",
+  "basis must be one of {BASES}": "esas şunlardan biri olmalıdır: {BASES}"
  }
 }

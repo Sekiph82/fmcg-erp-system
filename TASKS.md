@@ -4964,8 +4964,29 @@ Audit text: `docs/audits/POVU_M60_POST_REMEDIATION_AUDIT_20261217_TR.md`. Each f
   - Red on the old code: 3 unit tests (`r010_r014_unit_red.txt`) and 5 DB tests (`r010red`). Green: `r010g` (vault 10/10, console, claims vault, integration platform 13/13).
   - The no-DB guards caught 3 uncatalogued texts and one unreviewed dynamic SQL (`nodb_guard_failures_before_fix.log`). Fixed: catalogue en/sw/tr and the allowlist with a review note.
   - Last no-DB run: 2783 passed, 1 failed (`nodb_after_r014_one_birthday_collision.log`). The failure was a birthday collision in the random 32-bit reference test (one in 2000 draws, p ~ 4.7e-4 per generator); it is not a defect. The test now allows one collision (two would have p ~ 1e-7) and the file passes 22/22. Frontend tsc is clean and the i18n unit tests pass 5/5.
-- [ ] M60.S04.T006 — INT-R018 cost metering
+- [x] M60.S04.T006 — INT-R018 cost metering
+  - The cost ledger records each billed item once: a partial unique index on (company, connector, source, reference), and `record_cost` inserts with ON CONFLICT DO NOTHING. Migration 20270127_0320 folds the existing duplicates (keeps the oldest).
+  - Every cost row carries `basis`: `actual` (provider figure: SMS, ads) or `estimated` (ERP estimate: AI tokens, image generation). The costs page shows it. AI and ads costs are scoped to the company.
+  - Connectors that can run live but meter no cost are listed as "Not metered", so a total is never read as complete.
+  - Usage counts `runs` (console runs) apart from `calls`. M-Pesa usage is metered under its registry name MPESA_DARAJA (the migration merges the old MPESA rows).
+  - Tests: one new DB test plus updated assertions in `test_m60_integration_platform_db.py` and `test_m60_g1b_db.py`. Red on the old code (`r018red`: 4 failed). Migration data check (`mk_m71.log`): duplicates folded, MPESA merged, downgrade and re-upgrade work. Fresh install vs lineage parity: 0 differences (`r018_parity.txt`). Frontend tsc 0 (`r018_tsc.log`), eslint 0, unit tests 37/37.
 - [ ] M60.S04.T007 — INT-R019..R024 payments, eTIMS, adjustments, snapshots, PII, viewer
+  - [x] R019 Stripe refunds and per-company payment jobs.
+    - A `charge.refunded` event carries the payment intent, not our id. The public resolver now also finds the company by `card_payments.confirmation_code` (new resolver key; migration 20270127_0330 with an index). An event that resolves to no company answers 503 retry, never 200 "ignored".
+    - A refund event forces a fresh status query (it used to be answered from the cached COMPLETED state within a minute).
+    - A partial dashboard refund reverses only its amount. The collection stays, with "Partly reversed ... X of Y" and settlement NEEDS_REVIEW.
+    - The Pesapal POST IPN is resolved from its JSON body.
+    - The payment-attempt and eTIMS-retry jobs now run for every company.
+    - Red: `r019red` (2 failed). 0330 up/down/up (`mk_m72.log`); parity 0 (`r019_parity.txt`).
+  - [x] R020 eTIMS honest states.
+    - The HTTP connector: a 2xx with a non-OK resultCd is REJECTED. A production environment never fiscalises until the integrator contract is commissioned (NOT_PRODUCTION_READY). Cancel and status answer NOT_SUPPORTED instead of a 500.
+    - OSCU: a sale without both rcptNo and rcptSign stays SUBMITTED/NO_RECEIPT, never ACCEPTED.
+    - Cancel and poll failures answer 409 and never downgrade an ACCEPTED submission.
+    - A POS reprint does not resend a SUBMITTED, PENDING or ACCEPTED sale.
+    - Tests: `test_m60_r020_etims.py` (new). Red: 7 failed (`r020_unit_red.txt`). Green: 48 unit tests across the eTIMS files.
+    - Left for commissioning (owner KRA details): credit-note path, real ETIMS_DUPLICATE_CODES, integrator auth/status/cancel.
+  - Green for R018..R020: 18 DB files on fresh m72 databases, all PASS (`r018_020g`), covering the integration platform, image costs, the populated downgrade, tenancy, textback, contact center, every G5 channel file, Stripe, card payments, payment links, Flutterwave, POS and dealer M-Pesa.
+  - No-DB suite after R020: 2792 passed, 1 failed (`nodb_after_r020_catalogue_gap.log`). The failure was the catalogue guard: the new internal text "basis must be one of {BASES}" had no en/sw/tr entry. Added; the guard passes 4/4 (`nodb_after_r020_catalogue_rerun.txt`).
 - [ ] M60.S04.T008 — INT-R025..R028 edge collector, readings, internal state, registry semantics
 - [ ] M60.S04.T009 — Own independent audit of the integrator areas, fixes
 - [ ] M60.S04.T010 — Deliverables (second deep audit, INT-001..165 closure matrix, R001..R030 CSV, final acceptance, remaining commissioning), INT-R029 full gate on the final SHA, INT-R030 TASKS cleanup

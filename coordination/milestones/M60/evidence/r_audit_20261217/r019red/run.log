@@ -1,0 +1,5 @@
+code: f20114e00e843eabb0719d0f9e45f709a8896016 tree_dirty=True
+[1/1] FAIL             test_m60_g5_stripe.py: 2 failed, 9 passed, 76 warnings in 17.18s
+TOTAL files=1 FAIL=1
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r019red\db_results_20261217_020538.md
+exit 1

@@ -513,6 +513,8 @@ async def cancel_etims(
     connector = get_etims_connector(settings)
     now = datetime.now(timezone.utc)
     result = await connector.cancel_invoice(provider_ref, body.reason)
+    if not result.success:   # INT-R020: a refused or unsupported cancel never downgrades the submission (an ACCEPTED one stays ACCEPTED)
+        raise HTTPException(409, result.error_message or "The eTIMS cancel was refused.")
 
     cancel_req = {"action": "cancel", "provider_reference": provider_ref, "reason": body.reason}
     _apply_etims_response_to_submission(sub, cancel_req, result, now, increment_attempt=True)
@@ -544,6 +546,8 @@ async def poll_etims_status(
     connector = get_etims_connector(settings)
     now = datetime.now(timezone.utc)
     result = await connector.get_submission_status(sub.provider_reference)
+    if not result.success:   # INT-R020: an unsupported or failed poll says so; it never overwrites the stored status
+        raise HTTPException(409, result.error_message or "The eTIMS status could not be read.")
 
     poll_req = {"action": "poll_status", "provider_reference": sub.provider_reference}
     _apply_etims_response_to_submission(sub, poll_req, result, now, increment_attempt=True)

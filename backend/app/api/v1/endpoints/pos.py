@@ -859,7 +859,8 @@ async def _etims_submit(db: AsyncSession, s: POSSale) -> None:
     """Send a completed sale to KRA eTIMS once (etims_connector: simulation until the provider is activated; whether retail
     receipts need OSCU/VSCU or eTIMS Lite is verified at activation). Stores the control-unit receipt number and QR data."""
     await db.refresh(s, attribute_names=["etims_status", "status"], with_for_update=True)   # two prints at once submit once
-    if s.etims_status == "ACCEPTED" or s.status != POSSaleStatus.COMPLETED or s.sale_type != "SALE":
+    # SUBMITTED / PENDING: KRA (or the integrator) already has it; a reprint must not send it again (INT-R020)
+    if s.etims_status in ("ACCEPTED", "SUBMITTED", "PENDING") or s.status != POSSaleStatus.COMPLETED or s.sale_type != "SALE":
         return
     from types import SimpleNamespace as NS
 

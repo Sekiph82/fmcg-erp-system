@@ -326,3 +326,138 @@ async def test_currency_without_a_routing_rule_is_refused_until_configured(sim):
         await db.commit()
     pid, _sid = await _checkout(w)                                                  # configured: the checkout starts
     assert pid
+
+
+# ── INT-R019: refunds and payment jobs on a multi-company server ─────────────
+
+async def _second_company():
+    import uuid
+    from sqlalchemy import text
+    from app.db.session import AsyncSessionLocal
+    async with AsyncSessionLocal() as db:
+        cid = (await db.execute(text(
+            "INSERT INTO companies (id, name, short_code, is_active, is_default, country, base_currency, created_at, updated_at) "
+            "VALUES (gen_random_uuid(), 'POVU R019 co', :c, true, false, 'Kenya', 'KES', now(), now()) RETURNING id"),
+            {"c": f"R19{uuid.uuid4().hex[:6]}"})).scalar_one()
+        await db.commit()
+    return cid
+
+
+async def _drop_company(cid):
+    from sqlalchemy import text
+    from app.core.tenant_context import current_company_id
+    from app.db.session import AsyncSessionLocal
+    current_company_id.set(None)
+    async with AsyncSessionLocal() as db:
+        await db.execute(text("DELETE FROM companies WHERE id = :c"), {"c": cid})
+        await db.commit()
+
+
+def _refund_event(pi, refunded_minor, full):
+    body = json.dumps({"id": "evt_r019", "object": "event", "type": "charge.refunded",
+                       "data": {"object": {"id": "ch_r019", "object": "charge", "payment_intent": pi, "refunded": full,
+                                           "amount_refunded": refunded_minor}}})
+    return body, {"Stripe-Signature": sign(body.encode())}
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r019_dashboard_refunds_find_their_company_partial_refunds_reverse_their_amount_and_unknown_events_retry(sim):
+    """A charge.refunded event names the PaymentIntent only. With two companies it used to resolve to no company and was
+    acknowledged as unknown (200), so a refund made in the Stripe dashboard never reached the ERP; a partial refund (refunded=false)
+    was never seen at all. Now the PaymentIntent finds the company, a partial refund reverses exactly its amount, and an event no
+    company owns answers 503 so Stripe retries it."""
+    from app.db.session import AsyncSessionLocal
+    from app.main import app as erp
+    from app.models.m48_payments import CardPayment
+    from tests.test_m48_s01_t010_card_payments import _collections, _world
+    w = await _world()
+    async with AsyncSessionLocal() as db:
+        await _enable(db, w)
+    pid, sid = await _checkout(w)
+    pi = (await _pay(sim, sid, "paid"))["payment_intent"]
+    assert await _refresh(pid) == ("COMPLETED", "COLLECTION")
+    other = await _second_company()
+    try:
+        async with _ctl(sim) as s:                       # refunded in the Stripe dashboard, not through the ERP: 1200.00 of 5000.00
+            r = await s.post("/v1/refunds", data={"payment_intent": pi, "amount": "120000"}, headers={"Authorization": f"Bearer {SIM_SK}"})
+            assert r.status_code == 200
+        url = "/api/v1/public/card-ipn/stripe"
+        from starlette.requests import Request
+        from app.core import public_resolver as pr
+        body, headers = _refund_event(pi, 120000, False)
+
+        async def receive():
+            return {"type": "http.request", "body": body.encode(), "more_body": False}
+        async with AsyncSessionLocal() as db:
+            own = (await db.execute(__import__("sqlalchemy").text("SELECT app_default_company_id()"))).scalar_one()
+            assert await pr._stripe(Request({"type": "http", "method": "POST", "path": url, "headers": [], "query_string": b""},
+                                            receive), None, db) == own          # the PaymentIntent names the payment's company
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=erp), base_url="http://erp.test") as c:
+            r = await c.post(url, content=body, headers=headers)
+            assert r.status_code == 200 and r.json()["status"] == "success", r.text
+            async with AsyncSessionLocal() as db:
+                p = await db.get(CardPayment, pid)
+                assert p.status == "REVERSED" and p.settlement == "COLLECTION" and "1200.00 of 5000.00" in p.status_description
+            (col,) = await _collections(w.inv)
+            assert (col.status, col.amount) == ("PENDING", Decimal("3800.00"))   # the collection shrinks by the refund only
+
+            body, headers = _refund_event("pi_not_ours_r019", 100, False)       # no company owns it: Stripe must retry
+            r = await c.post(url, content=body, headers=headers)
+            assert r.status_code == 503 and r.json()["status"] == "retry"
+    finally:
+        await _drop_company(other)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r019_pesapal_post_ipn_resolves_by_its_body_and_payment_jobs_run_for_every_company(sim, monkeypatch):
+    from starlette.requests import Request
+    from app.core import public_resolver as pr
+    from app.core.config import settings
+    from app.core.tenant_context import current_company_id
+    from app.db.session import AsyncSessionLocal
+    from app.services import card_payment_service, etims_retry_queue, hub_tick, payment_link_service
+    from tests.test_m48_s01_t010_card_payments import _world
+    w = await _world()
+    async with AsyncSessionLocal() as db:
+        await _enable(db, w)
+        own = (await db.execute(__import__("sqlalchemy").text("SELECT app_default_company_id()"))).scalar_one()
+    _pid, sid = await _checkout(w)
+    other = await _second_company()
+    try:
+        def req(method, query, body):
+            async def receive():
+                return {"type": "http.request", "body": body, "more_body": False}
+            return Request({"type": "http", "method": method, "path": "/api/v1/public/card-ipn/pesapal", "headers": [],
+                            "query_string": query.encode()}, receive)
+        async with AsyncSessionLocal() as db:
+            got = await pr._pesapal(req("POST", "", json.dumps({"OrderTrackingId": sid, "OrderNotificationType": "IPNCHANGE"}).encode()), None, db)
+            assert got == own                                                     # the POST IPN body names the order
+            assert await pr._pesapal(req("GET", f"OrderTrackingId={sid}", b""), None, db) == own
+            assert await pr._pesapal(req("POST", "", b'{"OrderTrackingId": "not-ours-r019"}'), None, db) is None
+
+        seen = {"poll": set(), "expire": set(), "etims": set()}
+
+        async def poll(db, *a, **k):
+            seen["poll"].add(current_company_id.get())
+            return 0
+
+        async def expire(db, *a, **k):
+            seen["expire"].add(current_company_id.get())
+            return 0
+
+        async def queue(db, connector, *a, **k):
+            seen["etims"].add(current_company_id.get())
+            return {}
+        monkeypatch.setattr(card_payment_service, "poll_open", poll)
+        monkeypatch.setattr(payment_link_service, "expire_stale", expire)
+        monkeypatch.setattr(etims_retry_queue, "run_retry_queue", queue)
+        monkeypatch.setattr(settings, "ETIMS_PROVIDER", "oscu")
+        async with AsyncSessionLocal() as db:
+            await hub_tick._payment_attempts(db)
+            await hub_tick._etims_retry(db)
+        for job, companies in seen.items():
+            assert {own, other} <= companies, job                              # every company, not only the default one
+    finally:
+        await _drop_company(other)

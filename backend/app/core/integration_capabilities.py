@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from enum import Enum
 from typing import Iterable
 
@@ -42,6 +42,7 @@ class IntegrationCapability:
     version: str = "1.0.0"
     min_erp_version: str = "0.1.0"        # lowest ERP (settings.VERSION) this connector runs on
     depends_on: tuple[str, ...] = ()  # capability providers this one needs (dependency map, INT-051)
+    cost_metering: str = "none"       # actual (provider-reported cost) | estimated (ERP-computed) | none (no cost recorded; INT-R018)
 
     def to_dict(self) -> dict:
         data = asdict(self)
@@ -802,6 +803,12 @@ _PLANNED_CAPABILITIES: tuple[IntegrationCapability, ...] = (
 )
 
 CAPABILITIES = CAPABILITIES + _ADAPTER_CAPABILITIES + _PLANNED_CAPABILITIES
+
+# Where the central cost report gets a figure for each connector (INT-R018). Every other connector records no cost: the report
+# lists the live-capable ones as "not metered" instead of implying they cost nothing.
+_COST_METERING = {"AFRICAS_TALKING_SMS": "actual", "TWILIO_SMS": "actual", "AI_PROVIDERS": "estimated", "META_ADS": "actual",
+                  "GOOGLE_ADS": "actual", "LINKEDIN_ADS": "actual", "TIKTOK_ADS": "actual"}
+CAPABILITIES = tuple(replace(c, cost_metering=_COST_METERING[c.provider]) if c.provider in _COST_METERING else c for c in CAPABILITIES)
 
 _CAPABILITY_BY_PROVIDER = {capability.provider: capability for capability in CAPABILITIES}
 

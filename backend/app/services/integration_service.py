@@ -56,9 +56,13 @@ async def log_call(
     await db.flush()
     if not (reference or "").startswith(("console:", "console-test:")):    # console runs meter themselves with their row counts
         from app.services.integration_usage_service import record_usage
-        await record_usage(db, provider.value, bytes_=len(log.request_payload or "") + len(log.response_payload or ""),
+        await record_usage(db, _USAGE_KEY.get(provider.value, provider.value),
+                           bytes_=len(log.request_payload or "") + len(log.response_payload or ""),
                            errors=1 if status == IntegrationLogStatus.FAILED else 0)
     return log
+
+
+_USAGE_KEY = {"MPESA": "MPESA_DARAJA"}    # log provider -> capability registry name, so usage lines up with the console (INT-R018)
 
 
 async def purge_old_logs(db: AsyncSession, days: Optional[int] = None) -> int:

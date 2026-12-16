@@ -183,6 +183,7 @@ async def test_sms_sends_and_live_image_generation_write_to_the_cost_ledger(monk
         assert j["status"] == "GENERATED" and j["mode"] == "LIVE"
     entries = await image_entries()
     assert len(entries) == 1 and entries[0].connector == "AI_PROVIDERS" and entries[0].reference == j["id"] and entries[0].currency == "USD"
+    assert entries[0].basis == "estimated"                    # INT-R018: the ERP's price table, not the provider's bill
     async with AsyncSessionLocal() as db:
         await db.execute(delete(IntegrationCostEntry).where(IntegrationCostEntry.source.in_(("image", "sms"))))
         await db.commit()

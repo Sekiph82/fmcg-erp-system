@@ -565,7 +565,7 @@ async def refresh(db: AsyncSession, payment_id, *, notified: bool = False, force
     elif s["state"] == "REVERSED":
         if p.status != "REVERSED":
             p.status = "REVERSED"
-            await _reverse(db, p)
+            await _reverse(db, p, s.get("refunded_amount"))
     elif p.status == "PENDING" and p.created_at < _now() - CARD_PENDING_TTL:
         p.status = "INVALID"                             # never paid; a later COMPLETED still settles (money moved)
     return p
@@ -604,12 +604,14 @@ async def _settle(db: AsyncSession, p: CardPayment) -> None:
         link.status = "PAID"
 
 
-async def _reverse(db: AsyncSession, p: CardPayment) -> None:
-    """The provider reports the payment REVERSED (our approved refund, or a reversal we did not ask for)."""
+async def _reverse(db: AsyncSession, p: CardPayment, reported: Optional[Decimal] = None) -> None:
+    """The provider reports the payment REVERSED (our approved refund, or a reversal we did not ask for). `reported`: the amount the
+    provider says was refunded, when it tells (Stripe: a partial refund in its dashboard reverses only that much, INT-R019)."""
     from app.models.field_ops import CashCollection
     from app.models.sales import Invoice, InvoiceStatus
     refund = (await db.execute(select(CardRefund).where(CardRefund.card_payment_id == p.id).with_for_update())).scalar_one_or_none()
-    amount = Decimal(refund.amount) if refund is not None and refund.status in ("SUBMITTED", "UNKNOWN") else Decimal(p.amount)
+    ours = refund is not None and refund.status in ("SUBMITTED", "UNKNOWN")
+    amount = Decimal(refund.amount) if ours else min(Decimal(reported), Decimal(p.amount)) if reported else Decimal(p.amount)
     link = await _lock(db, PaymentLink, p.link_id)
     if p.settlement in ("TEST_SETTLED", "COLLECTION"):
         link.settled_amount = max(Decimal("0"), Decimal(link.settled_amount) - amount)
@@ -642,6 +644,11 @@ async def _reverse(db: AsyncSession, p: CardPayment) -> None:
         refund.status, refund.decided_at = "COMPLETED", refund.decided_at or _now()
         if amount >= Decimal(p.amount):
             p.settlement = "REFUNDED"
+    elif amount < Decimal(p.amount):
+        p.status_description = (f"Partly reversed at the provider ({amount} of {p.amount} {p.currency}) without a refund from us: "
+                                "finance review.")
+        if p.settlement == "NONE":
+            p.settlement = "NEEDS_REVIEW"
     else:
         p.status_description = "Reversed at the provider without a refund from us: finance review."
         if p.settlement == "NONE":

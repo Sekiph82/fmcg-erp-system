@@ -103,6 +103,7 @@ RESOLVER_KEYS = (
     ("voice_queues", "did"), ("voice_ai_sessions", "id"),   # M56.S06.T001 voice-agent worker: dialled number, then session id
     ("voice_campaign_attempts", "id"),   # M56.S06.T002 campaign dial result / answered call from the worker
     ("dealer_mpesa_accounts", "callback_token_hash"),   # M60.G10b a dealer's Daraja STK / C2B callback URL carries its token
+    ("card_payments", "confirmation_code"),   # M60 INT-R019 a Stripe charge.refunded event names the PaymentIntent
 )
 
 # Tables the application role may only READ (M52.S01.T018 R1): it must not extend the resolver allow-list or touch the schema version / audit log.

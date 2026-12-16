@@ -126,10 +126,17 @@ async def _daily(db) -> None:
 
 
 async def _payment_attempts(db) -> None:
-    await _step_expire_payment_attempts(db)
-    await db.commit()
+    """Every company's payment attempts (INT-R019: the tick session alone sees only the default company)."""
+    from app.core.tenant_context import for_each_company
+    from app.db.session import AsyncSessionLocal
     from app.services import card_payment_service   # M48.S01.T010: verify card payments whose IPN never came
-    await card_payment_service.poll_open(db)
+
+    async def _one():
+        async with AsyncSessionLocal() as s:
+            await _step_expire_payment_attempts(s)
+            await s.commit()
+            await card_payment_service.poll_open(s)
+    await for_each_company(_one)
 
 
 async def _agents(db) -> None:
@@ -221,9 +228,15 @@ async def _etims_retry(db) -> None:
     from app.core.config import settings
     if (settings.ETIMS_PROVIDER or "simulation") == "simulation":
         return
+    from app.core.tenant_context import for_each_company
+    from app.db.session import AsyncSessionLocal
     from app.services.etims_connector import get_etims_connector
     from app.services.etims_retry_queue import run_retry_queue
-    await run_retry_queue(db, get_etims_connector(settings))
+
+    async def _one():                               # INT-R019: every company's queue, not only the default company's
+        async with AsyncSessionLocal() as s:
+            await run_retry_queue(s, get_etims_connector(settings))
+    await for_each_company(_one)
 
 
 JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm, _textbacks,

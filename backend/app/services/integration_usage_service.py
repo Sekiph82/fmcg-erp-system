@@ -1,15 +1,19 @@
 """Per-integration usage metering, the central cost report and the shared volume reconciliation (M60 INT-053/054/056).
 
-- record_usage: one upsert per connector and day (calls, rows, bytes, errors); log_call and the console runs feed it.
-- record_cost / cost_report: the central ledger for billed API costs (SMS, image, voice ...). The report ALSO reads AI usage
-  (ai_usage_log.cost, USD) and ad spend (ads_campaign_days.spend, account currency) from their own tables, so those modules keep
-  one source of truth and nothing is counted twice. Amounts are never summed across currencies.
+- record_usage: one upsert per connector and day (calls = provider requests, runs = console business operations, rows, bytes,
+  errors); log_call and the console runs feed it.
+- record_cost / cost_report: the central ledger for billed API costs (SMS, image ...), one row per billed reference (a re-delivered
+  bill is not counted twice), each marked actual (the provider's figure) or estimated (computed by the ERP). The report ALSO reads AI
+  usage (ai_usage_log.cost, USD, estimated) and ad spend (ads_campaign_days.spend, account currency, actual) from their own tables,
+  so those modules keep one source of truth and nothing is counted twice. Amounts are never summed across currencies, and the
+  live-capable connectors that record no cost are listed as not metered rather than shown as free (INT-R018).
 - reconcile / reconciliation_report: sent vs acknowledged volume for any connector; default collectors cover webhook deliveries
   and web-shop order mappings.
 """
 from __future__ import annotations
 
 import json
+import uuid
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
@@ -27,23 +31,25 @@ def _now() -> datetime:
 
 
 async def record_usage(db: AsyncSession, connector: str, *, calls: int = 1, rows: int = 0, bytes_: int = 0, errors: int = 0,
-                       day: Optional[date] = None) -> None:
-    """Add to today's counters of a connector (atomic upsert, safe under concurrency)."""
+                       runs: int = 0, day: Optional[date] = None) -> None:
+    """Add to today's counters of a connector (atomic upsert, safe under concurrency). `calls` counts provider requests, `runs` the
+    console operations (one run may make many requests, each metered by log_call)."""
     day = day or _now().date()
-    ins = insert(IntegrationUsage).values(connector=connector, day=day, calls=calls, rows=rows, bytes=bytes_, errors=errors)
+    ins = insert(IntegrationUsage).values(connector=connector, day=day, calls=calls, rows=rows, bytes=bytes_, errors=errors, runs=runs)
     await db.execute(ins.on_conflict_do_update(
         index_elements=["company_id", "connector", "day"],
         set_={"calls": IntegrationUsage.calls + ins.excluded.calls, "rows": IntegrationUsage.rows + ins.excluded.rows,
-              "bytes": IntegrationUsage.bytes + ins.excluded.bytes, "errors": IntegrationUsage.errors + ins.excluded.errors}))
+              "bytes": IntegrationUsage.bytes + ins.excluded.bytes, "errors": IntegrationUsage.errors + ins.excluded.errors,
+              "runs": IntegrationUsage.runs + ins.excluded.runs}))
 
 
 async def usage_report(db: AsyncSession, days: int = 30) -> list[dict]:
     since = _now().date() - timedelta(days=days)
-    q = (select(IntegrationUsage.connector, func.sum(IntegrationUsage.calls), func.sum(IntegrationUsage.rows),
+    q = (select(IntegrationUsage.connector, func.sum(IntegrationUsage.calls), func.sum(IntegrationUsage.runs), func.sum(IntegrationUsage.rows),
                 func.sum(IntegrationUsage.bytes), func.sum(IntegrationUsage.errors))
          .where(IntegrationUsage.day >= since, _mine(IntegrationUsage)).group_by(IntegrationUsage.connector).order_by(IntegrationUsage.connector))
-    return [{"connector": c, "calls": int(a or 0), "rows": int(r or 0), "bytes": int(b or 0), "errors": int(e or 0)}
-            for c, a, r, b, e in (await db.execute(q)).all()]
+    return [{"connector": c, "calls": int(a or 0), "runs": int(n or 0), "rows": int(r or 0), "bytes": int(b or 0), "errors": int(e or 0)}
+            for c, a, n, r, b, e in (await db.execute(q)).all()]
 
 
 from sqlalchemy import text as _text
@@ -55,14 +61,23 @@ def _mine(_model):
     return _MINE
 
 
+BASES = ("actual", "estimated")
+
+
 async def record_cost(db: AsyncSession, connector: str, source: str, amount, currency: str = "USD",
-                      reference: Optional[str] = None, occurred_at: Optional[datetime] = None) -> None:
+                      reference: Optional[str] = None, occurred_at: Optional[datetime] = None, basis: str = "actual") -> bool:
+    """One ledger row; False when this (connector, source, reference) bill is already recorded (a retried or re-delivered send)."""
     amount = Decimal(str(amount))
     if amount < 0:
         raise ValueError("a cost cannot be negative")
-    db.add(IntegrationCostEntry(connector=connector, source=source[:20], amount=amount, currency=currency.upper()[:3],
-                                reference=(reference or None) and reference[:200], occurred_at=occurred_at or _now()))
-    await db.flush()
+    if basis not in BASES:
+        raise ValueError(f"basis must be one of {BASES}")
+    ins = insert(IntegrationCostEntry).values(
+        id=uuid.uuid4(), connector=connector, source=source[:20], amount=amount, currency=currency.upper()[:3],
+        reference=(reference or None) and reference[:200], occurred_at=occurred_at or _now(), basis=basis)
+    res = await db.execute(ins.on_conflict_do_nothing(index_elements=["company_id", "connector", "source", "reference"],
+                                                      index_where=_text("reference IS NOT NULL")))
+    return bool(res.rowcount)
 
 
 def parse_cost(text: Optional[str], default_currency: str = "USD") -> Optional[tuple[Decimal, str]]:
@@ -75,14 +90,15 @@ def parse_cost(text: Optional[str], default_currency: str = "USD") -> Optional[t
     return (amount, (m.group(1) or m.group(3) or default_currency).upper()) if amount > 0 else None
 
 
-async def record_cost_detached(connector: str, source: str, amount, currency: str = "USD", reference: Optional[str] = None) -> bool:
+async def record_cost_detached(connector: str, source: str, amount, currency: str = "USD", reference: Optional[str] = None,
+                               basis: str = "actual") -> bool:
     """Ledger entry from code that has no database session (a carrier call). Own short transaction in the active company; a ledger
     failure is logged and never fails the send that was already paid for."""
     import logging
     from app.db.session import AsyncSessionLocal
     try:
         async with AsyncSessionLocal() as db:
-            await record_cost(db, connector, source, amount, currency, reference)
+            await record_cost(db, connector, source, amount, currency, reference, basis=basis)
             await db.commit()
         return True
     except Exception:                                                     # noqa: BLE001 - metering must not break delivery
@@ -90,32 +106,45 @@ async def record_cost_detached(connector: str, source: str, amount, currency: st
         return False
 
 
+def unmetered_connectors() -> list[dict]:
+    """Live-capable connectors that record no cost anywhere: free, or billed outside the ERP. Shown so a total is never read as
+    "everything else cost nothing"."""
+    from app.core.integration_capabilities import IntegrationCapabilityStatus as S, list_integration_capabilities
+    return [{"connector": c.provider, "label": c.label} for c in list_integration_capabilities()
+            if c.live_capable and c.cost_metering == "none" and c.status not in (S.DISABLED, S.PLANNED, S.STUB_ONLY)]
+
+
 async def cost_report(db: AsyncSession, days: int = 30) -> dict:
-    """{"by_source": [{source, connector, currency, amount}], "totals": {currency: amount}} over the last `days` days."""
+    """{"by_source": [{source, connector, currency, amount, basis}], "totals": {currency: amount}, "unmetered": [...]} over the last
+    `days` days, for the active company only."""
     from app.models.crm import AdCampaignDay, AdAccount
     from app.models.m50_ai_platform import AIUsageLog
     since_dt = _now() - timedelta(days=days)
     rows: dict[tuple, Decimal] = defaultdict(Decimal)
-    for src, conn, cur, amt in (await db.execute(
-            select(IntegrationCostEntry.source, IntegrationCostEntry.connector, IntegrationCostEntry.currency,
+    for src, conn, cur, basis, amt in (await db.execute(
+            select(IntegrationCostEntry.source, IntegrationCostEntry.connector, IntegrationCostEntry.currency, IntegrationCostEntry.basis,
                    func.sum(IntegrationCostEntry.amount)).where(IntegrationCostEntry.occurred_at >= since_dt, _mine(IntegrationCostEntry))
-            .group_by(IntegrationCostEntry.source, IntegrationCostEntry.connector, IntegrationCostEntry.currency))).all():
-        rows[(src, conn, cur)] += Decimal(amt or 0)
-    ai = (await db.execute(select(func.sum(AIUsageLog.cost)).where(AIUsageLog.created_at >= since_dt,
-                                                                    AIUsageLog.source == "PROVIDER"))).scalar()
+            .group_by(IntegrationCostEntry.source, IntegrationCostEntry.connector, IntegrationCostEntry.currency,
+                      IntegrationCostEntry.basis))).all():
+        rows[(src, conn, cur, basis)] += Decimal(amt or 0)
+    ai = (await db.execute(select(func.sum(AIUsageLog.cost)).where(
+        AIUsageLog.created_at >= since_dt, AIUsageLog.source == "PROVIDER",
+        _text("ai_usage_log.company_id = app_default_company_id()")))).scalar()
     if ai:
-        rows[("ai", "AI_PROVIDERS", "USD")] += Decimal(ai)
+        rows[("ai", "AI_PROVIDERS", "USD", "estimated")] += Decimal(ai)      # tokens x the ERP's price table, not the provider's bill
     for prov, cur, spend in (await db.execute(
             select(AdAccount.provider, AdAccount.currency, func.sum(AdCampaignDay.spend))
-            .join(AdAccount, AdAccount.id == AdCampaignDay.account_id).where(AdCampaignDay.day >= since_dt.date())
+            .join(AdAccount, AdAccount.id == AdCampaignDay.account_id)
+            .where(AdCampaignDay.day >= since_dt.date(), _text("ads_campaign_days.company_id = app_default_company_id()"))
             .group_by(AdAccount.provider, AdAccount.currency))).all():
-        rows[("ads", f"{prov.upper()}_ADS", cur)] += Decimal(spend or 0)
-    by_source = [{"source": s, "connector": c, "currency": cur, "amount": str(amt.quantize(Decimal("0.0001")))}
-                 for (s, c, cur), amt in sorted(rows.items())]
+        rows[("ads", f"{prov.upper()}_ADS", cur, "actual")] += Decimal(spend or 0)   # spend as the ad platform reports it
+    by_source = [{"source": s, "connector": c, "currency": cur, "amount": str(amt.quantize(Decimal("0.0001"))), "basis": b}
+                 for (s, c, cur, b), amt in sorted(rows.items())]
     totals: dict[str, Decimal] = defaultdict(Decimal)
-    for (_s, _c, cur), amt in rows.items():
+    for (_s, _c, cur, _b), amt in rows.items():
         totals[cur] += amt
-    return {"days": days, "by_source": by_source, "totals": {k: str(v.quantize(Decimal("0.0001"))) for k, v in totals.items()}}
+    return {"days": days, "by_source": by_source, "totals": {k: str(v.quantize(Decimal("0.0001"))) for k, v in totals.items()},
+            "unmetered": unmetered_connectors()}
 
 
 # ── applied-volume reconciliation ────────────────────────────────────────────

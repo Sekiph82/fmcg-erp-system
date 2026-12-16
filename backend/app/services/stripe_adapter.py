@@ -112,8 +112,10 @@ class Stripe:
         charge = pi.get("latest_charge") if isinstance(pi.get("latest_charge"), dict) else {}
         amount = Decimal(str(d.get("amount_total") or 0)) / 100
         paid = d.get("payment_status") == "paid" or pi.get("status") == "succeeded"
-        if paid and charge.get("refunded"):
-            state, text = "REVERSED", "refunded"
+        refunded = amount if charge.get("refunded") else Decimal(str(charge.get("amount_refunded") or 0)) / 100
+        if paid and refunded > 0:          # a partial refund leaves charge.refunded false: still a reversal, of amount_refunded
+            state = "REVERSED"
+            text = "refunded" if refunded >= amount else f"partly refunded: {refunded.quantize(Decimal('0.01'))} of {amount.quantize(Decimal('0.01'))}"
         elif paid:
             state, text = "COMPLETED", "paid"
         elif d.get("status") == "expired" or pi.get("status") == "canceled":
@@ -123,7 +125,8 @@ class Stripe:
         method = (charge.get("payment_method_details") or {}).get("type") or (d.get("payment_method_types") or [None])[0]
         return {"state": state, "code": 0, "description": text, "confirmation_code": pi.get("id"),
                 "method": str(method)[:40] if method else None, "amount": amount.quantize(Decimal("0.01")),
-                "currency": str(d.get("currency") or "").upper(), "merchant_reference": d.get("client_reference_id")}
+                "currency": str(d.get("currency") or "").upper(), "merchant_reference": d.get("client_reference_id"),
+                "refunded_amount": refunded.quantize(Decimal("0.01")) if state == "REVERSED" else None}
 
     async def refund(self, *, confirmation_code, amount, username, remarks) -> tuple[bool, str]:
         try:

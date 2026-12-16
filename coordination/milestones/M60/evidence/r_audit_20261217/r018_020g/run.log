@@ -1,0 +1,22 @@
+code: f20114e00e843eabb0719d0f9e45f709a8896016 tree_dirty=True
+[1/18] PASS             test_m45_s01_t021_payment_links.py: 1 passed, 76 warnings in 14.63s
+[2/18] PASS             test_m48_s01_t010_card_payments.py: 10 passed, 76 warnings in 20.26s
+[3/18] PASS             test_m49_s01_t004_contact_center.py: 14 passed, 29 warnings in 14.51s
+[4/18] PASS             test_m51_s01_t006_images.py: 6 passed, 1 warning in 6.69s
+[5/18] PASS             test_m52_re22_flutterwave.py: 9 passed, 1 warning in 7.32s
+[6/18] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed, 2 warnings in 78.82s (0:01:18)
+[7/18] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 152.13s (0:02:32)
+[8/18] PASS             test_m56_pos_cashup_db.py: 5 passed, 87 warnings in 24.36s
+[9/18] PASS             test_m56_pos_completion_db.py: 7 passed, 91 warnings in 19.34s
+[10/18] PASS             test_m56_textback_db.py: 6 passed, 104 warnings in 17.98s
+[11/18] PASS             test_m60_g10b_dealer_mpesa_db.py: 7 passed, 171 warnings in 61.37s (0:01:01)
+[12/18] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.60s
+[13/18] PASS             test_m60_g5_dispatch_db.py: 2 passed, 1 warning in 5.89s
+[14/18] PASS             test_m60_g5_jumia_db.py: 2 passed, 9 warnings in 5.37s
+[15/18] PASS             test_m60_g5_shopify_reconcile_db.py: 4 passed, 82 warnings in 16.24s
+[16/18] PASS             test_m60_g5_stripe.py: 11 passed, 76 warnings in 17.57s
+[17/18] PASS             test_m60_g5_woocommerce_db.py: 4 passed, 79 warnings in 16.41s
+[18/18] PASS             test_m60_integration_platform_db.py: 14 passed, 6 warnings in 8.53s
+TOTAL files=18 PASS=18
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r018_020g\db_results_20261217_021544.md
+exit 0

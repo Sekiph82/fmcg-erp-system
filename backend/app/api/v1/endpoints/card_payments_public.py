@@ -28,12 +28,12 @@ from app.services import card_payment_service as cards
 router = APIRouter(dependencies=[Depends(rl.limit_dep("payment_cb", 3000))])   # M52.S01.T016: provider callbacks must not fail closed on a Redis outage (degraded mode) and must survive provider bursts
 
 
-async def _handle(db: AsyncSession, tracking_id: str, merchant_ref: str) -> CardPayment | None:
+async def _handle(db: AsyncSession, tracking_id: str, merchant_ref: str, force: bool = False) -> CardPayment | None:
     p = (await db.execute(select(CardPayment).where(CardPayment.order_tracking_id == tracking_id))).scalar_one_or_none()
     if p is None or (merchant_ref and merchant_ref != p.merchant_reference):
         return None
     try:
-        p = await cards.refresh(db, p.id, notified=True, strict=True)
+        p = await cards.refresh(db, p.id, notified=True, strict=True, force=force)
     except cards.CardError:
         await db.rollback()
         return None
@@ -106,7 +106,9 @@ async def stripe_webhook(request: Request, db: AsyncSession = Depends(get_db)):
     """M60 Stripe webhook. `Stripe-Signature` (HMAC-SHA256 over "<t>.<raw body>" with the endpoint's signing secret, 5 minute window) must verify;
     the event only names a Checkout Session we issued (order_tracking_id = session id) and the settlement comes from re-fetching the Session,
     so a replayed, reordered or late event is harmless. Non-200 makes Stripe retry: an unverified-yet payment answers 409, an unknown session is
-    acknowledged and ignored. charge.refunded (a refund made in the Stripe dashboard) re-checks the payment it belongs to."""
+    acknowledged and ignored. charge.refunded (a refund made in the Stripe dashboard, full or partial) re-checks the payment it belongs to; the
+    company is found by its PaymentIntent. On a multi-company server an event no company could be found for answers 503, so Stripe retries
+    it instead of the refund being dropped (INT-R019)."""
     import json
     from app.services.stripe_adapter import verify_signature
     raw = await request.body()
@@ -128,6 +130,11 @@ async def stripe_webhook(request: Request, db: AsyncSession = Depends(get_db)):
     else:
         return JSONResponse({"status": "ignored"})
     if not ref or (await db.execute(q)).first() is None:
+        from app.core.public_resolver import NIL
+        from app.core.tenant_context import current_company_id
+        if current_company_id.get() == NIL:
+            return JSONResponse({"status": "retry", "message": "no company found for this event"}, status_code=503)
         return JSONResponse({"status": "ignored"})
-    p = await _handle(db, ref, "")
+    # a signed refund event changes a payment we may have checked seconds ago: always ask Stripe again (INT-R019)
+    p = await _handle(db, ref, "", force=etype == "charge.refunded")
     return JSONResponse({"status": "success" if p is not None else "retry"}, status_code=200 if p is not None else 409)

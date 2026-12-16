@@ -337,7 +337,7 @@ async def create_job(db: AsyncSession, user, *, title: str, prompt: str, operati
     job.findings, job.status, job.error = rf, "GENERATED", None
     if mode == "LIVE":                              # a paid call: the central API cost ledger (a simulator costs nothing)
         from app.services.integration_usage_service import record_cost
-        await record_cost(db, "AI_PROVIDERS", "image", est, "USD", str(job.id))
+        await record_cost(db, "AI_PROVIDERS", "image", est, "USD", str(job.id), basis="estimated")   # the ERP's price table
     if any(f["level"] == "error" for f in rf):     # provider's revised prompt introduced a claim or banned content: keep as draft, flagged
         job.error = "Review needed: " + rf[0]["message"]
     await db.flush()

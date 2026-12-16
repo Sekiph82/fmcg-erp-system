@@ -300,8 +300,17 @@ class HttpETIMSConnector:
         self._provider_name = "http"
         self._environment = getattr(settings, "ETIMS_ENV", "sandbox")
 
+    # resultCd values the integrator uses for "received"; anything else in a 2xx body is a refusal (INT-R020)
+    OK_CODES = frozenset({"0", "00", "000"})
+
     async def submit_invoice(self, payload: dict[str, Any]) -> ETimsConnectorResponse:
-        import httpx
+        if str(self._environment).lower() == "production":
+            # INT-R020: no authentication and no status/cancel calls yet, so this skeleton must never fiscalise a real sale
+            return ETimsConnectorResponse(
+                success=False, status="ERROR", provider_name=self._provider_name, environment=self._environment,
+                error_code="NOT_PRODUCTION_READY",
+                error_message="The HTTP eTIMS integrator connector is not approved for production: use the OSCU connector or "
+                              "finish the integrator's authentication, status and cancel calls first.")
 
         url = f"{self._api_url}{self._submit_path}"
         headers = {"Content-Type": "application/json"}
@@ -312,6 +321,14 @@ class HttpETIMSConnector:
             async with provider_client(timeout=15.0) as client:
                 resp = await client.post(url, json=payload, headers=headers)
             data = resp.json() if resp.content else {}
+            code = data.get("resultCd") if isinstance(data, dict) else None
+            if resp.is_success and code is not None and str(code) not in self.OK_CODES:
+                # HTTP 200 only means the integrator answered: a non-success resultCd is a fiscal refusal, never "submitted"
+                msg = str(data.get("resultMsg") or "refused")[:300]
+                return ETimsConnectorResponse(
+                    success=False, status="REJECTED", provider_name=self._provider_name, environment=self._environment,
+                    kra_response_code=str(code), kra_response_message=msg, error_code=str(code), error_message=msg,
+                    raw_response=data)
             if resp.is_success:
                 return ETimsConnectorResponse(
                     success=True,
@@ -355,20 +372,19 @@ class HttpETIMSConnector:
     async def cancel_invoice(
         self, provider_reference: str, reason: str
     ) -> ETimsConnectorResponse:
-        # TODO: implement when provider cancel endpoint is confirmed
-        raise NotImplementedError(
-            "cancel_invoice not yet implemented for HttpETIMSConnector — "
-            "provider cancel endpoint/spec not yet confirmed"
-        )
+        # the integrator's cancel call is not specified yet: an answer, not a crash (INT-R020); the submission keeps its state
+        return ETimsConnectorResponse(
+            success=False, status="FAILED", provider_name=self._provider_name, environment=self._environment,
+            provider_reference=provider_reference, error_code="NOT_SUPPORTED",
+            error_message="The eTIMS integrator's cancel call is not configured: issue a credit note on the integrator's portal.")
 
     async def get_submission_status(
         self, provider_reference: str
     ) -> ETimsConnectorResponse:
-        # TODO: implement when provider status polling endpoint is confirmed
-        raise NotImplementedError(
-            "get_submission_status not yet implemented for HttpETIMSConnector — "
-            "provider status endpoint/spec not yet confirmed"
-        )
+        return ETimsConnectorResponse(
+            success=False, status="FAILED", provider_name=self._provider_name, environment=self._environment,
+            provider_reference=provider_reference, error_code="NOT_SUPPORTED",
+            error_message="The eTIMS integrator's status call is not configured: confirm the receipt on the integrator's portal.")
 
     async def health_check(self) -> dict[str, Any]:
         # TODO: implement when provider health endpoint is confirmed

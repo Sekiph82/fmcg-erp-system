@@ -214,9 +214,31 @@ rule(r"^/public/data-sync/([^/]+)", _path("ds_syncs", "id"), "data sync id")
 rule(r"^/public/media-files/member/([^/]+)", _path("cms_media", "id"), "CMS media id")
 rule(r"^/webhooks/inbound/(.+)$", _path("webhook_inbound_endpoints", "endpoint_path"), "inbound endpoint path (globally unique)")
 rule(r"^/traceability/blockchain/public/([^/]+)", _path("trace_blockchain_anchors", "public_qr_token"), "QR token (globally unique)")
-rule(r"^/public/card-ipn/stripe$", _body("card_payments", "order_tracking_id", ("id",)), "Stripe Checkout Session id (= our tracking id, globally unique); charge.refunded events resolve only on a single-company server")
+async def _stripe(request, m, db):
+    """checkout.session.*: the Session id (= our tracking id); charge.refunded: the PaymentIntent (= our confirmation code)."""
+    data = await _json(request)
+    for v in _find(data, ("id",)):
+        cid = await _unique(db, "card_payments", "order_tracking_id", v)
+        if cid:
+            return cid
+    for v in _find(data, ("payment_intent",)):
+        cid = await _unique(db, "card_payments", "confirmation_code", v)
+        if cid:
+            return cid
+    return None
+
+
+async def _pesapal(request, m, db):
+    """Pesapal IPN: OrderTrackingId in the query (GET IPN) or in the JSON body (POST IPN)."""
+    v = request.query_params.get("OrderTrackingId", "")
+    if not v and request.method == "POST":
+        v = next(iter(_find(await _json(request), ("OrderTrackingId",))), "")
+    return await _unique(db, "card_payments", "order_tracking_id", v)
+
+
+rule(r"^/public/card-ipn/stripe$", _stripe, "Stripe Checkout Session id (= our tracking id) or, for refund events, the PaymentIntent (= our confirmation code); both globally unique")
 rule(r"^/public/card-ipn/flutterwave$", _body("card_payments", "order_tracking_id", ("tx_ref",)), "Flutterwave tx_ref (= our tracking id, globally unique)")
-rule(r"^/public/card-ipn/", _query("card_payments", "order_tracking_id", "OrderTrackingId"), "Pesapal tracking id (globally unique)")
+rule(r"^/public/card-ipn/", _pesapal, "Pesapal tracking id (globally unique), from the query or a POST IPN's JSON body")
 rule(r"^/integrations/oauth/callback", _query("oauth_states", "state", "state"), "OAuth state (globally unique)")
 
 

@@ -315,6 +315,9 @@ async def test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins
             await db.commit()
             out = await console.run_sync(db, "CBK_FOREX", SimpleNamespace(id=None))
             assert out["status"] == "FAILED"
+            from app.services.integration_usage_service import usage_report
+            used = {r["connector"]: r for r in await usage_report(db, 1)}["CBK_FOREX"]
+            assert used["runs"] >= 1 and used["errors"] >= 1                 # INT-R018: a console run is a run, not a provider call
             assert len(told) == 1 and told[0][0] == "integrations.edit" and "zzz-secret" not in told[0][2]
             row = next(r for r in (await console.overview(db))["connectors"] if r["provider"] == "CBK_FOREX")
             assert row["circuit"] == "OPEN" and row["circuit_retry_at"] is not None
@@ -377,7 +380,8 @@ async def test_usage_metering_cost_ledger_and_volume_reconciliation():
         await usage.record_usage(db, "EMAIL_SYNC", calls=1, rows=40, bytes_=2048)
         await db.commit()
         rep = {r["connector"]: r for r in await usage.usage_report(db, 7)}
-        assert rep["MPESA"]["calls"] == 2 and rep["MPESA"]["errors"] == 1 and rep["MPESA"]["bytes"] > 0
+        assert rep["MPESA_DARAJA"]["calls"] == 2 and rep["MPESA_DARAJA"]["errors"] == 1 and rep["MPESA_DARAJA"]["bytes"] > 0
+        assert "MPESA" not in rep                                       # INT-R018: metered under the registry's name
         assert rep["EMAIL_SYNC"]["rows"] == 40 and rep["EMAIL_SYNC"]["bytes"] == 2048
 
         await usage.record_cost(db, "AFRICAS_TALKING_SMS", "sms", "0.8000", "KES", "msg-1")
@@ -404,6 +408,65 @@ async def test_usage_metering_cost_ledger_and_volume_reconciliation():
             await db.execute(text(f"DELETE FROM {t}"))
         await db.execute(text("DELETE FROM integration_logs WHERE provider = 'MPESA'"))
         await db.commit()
+
+
+async def test_r018_costs_are_billed_once_marked_actual_or_estimated_scoped_and_unmetered_connectors_listed():
+    """INT-R018: a re-delivered bill is one ledger row; every figure says whether it is the provider's or the ERP's estimate; another
+    company's AI usage is not in this company's report; console runs are counted apart from provider calls; live connectors that
+    record no cost are listed as not metered instead of reading as free."""
+    import uuid
+    from sqlalchemy import select, text
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import IntegrationCostEntry
+    from app.services import integration_usage_service as usage
+
+    other, tag = uuid.uuid4(), "r018-" + uuid.uuid4().hex[:8]
+    async with AsyncSessionLocal() as db:
+        await db.execute(text(
+            "INSERT INTO companies (id, name, short_code, country, base_currency, is_active, is_default, created_at, updated_at) "
+            "VALUES (:i, 'M60 R018 co', :c, 'Kenya', 'KES', TRUE, FALSE, now(), now())"), {"i": other, "c": f"R{uuid.uuid4().hex[:6]}"})
+        await db.commit()
+    ai_row = ("INSERT INTO ai_usage_log (id, provider, model, source, prompt_tokens, completion_tokens, cost, latency_ms, outcome, "
+              "attempt, agent_id) VALUES (gen_random_uuid(), 'sim', :m, 'PROVIDER', 1, 1, :c, 1, 'OK', 1, :t)")
+    try:
+        async with AsyncSessionLocal() as db:
+            with company_context(other):
+                await db.execute(text(ai_row), {"m": "other-co", "c": "7.000000", "t": tag})
+                await db.commit()
+        async with AsyncSessionLocal() as db:
+            await db.execute(text(ai_row), {"m": "this-co", "c": "0.500000", "t": tag})
+            assert await usage.record_cost(db, "AFRICAS_TALKING_SMS", "sms", "0.8", "KES", tag + "-msg") is True
+            assert await usage.record_cost(db, "AFRICAS_TALKING_SMS", "sms", "0.8", "KES", tag + "-msg") is False   # same bill again
+            assert await usage.record_cost(db, "AI_PROVIDERS", "image", "0.04", "USD", tag + "-img", basis="estimated") is True
+            with pytest.raises(ValueError):
+                await usage.record_cost(db, "AI_PROVIDERS", "image", "0.04", "USD", basis="guess")
+            await usage.record_usage(db, "EMAIL_SYNC", calls=0, runs=1, rows=3)
+            await usage.record_usage(db, "EMAIL_SYNC", calls=2)
+            await db.commit()
+            n = (await db.execute(select(IntegrationCostEntry).where(IntegrationCostEntry.reference == tag + "-msg"))).scalars().all()
+            assert len(n) == 1 and n[0].basis == "actual"
+
+            rpt = await usage.cost_report(db, 1)
+            rows = {(r["source"], r["connector"], r["currency"]): r for r in rpt["by_source"]}
+            assert rows[("sms", "AFRICAS_TALKING_SMS", "KES")]["amount"] == "0.8000"
+            assert rows[("sms", "AFRICAS_TALKING_SMS", "KES")]["basis"] == "actual"
+            assert rows[("image", "AI_PROVIDERS", "USD")]["basis"] == "estimated"
+            assert rows[("ai", "AI_PROVIDERS", "USD")] == {"source": "ai", "connector": "AI_PROVIDERS", "currency": "USD",
+                                                           "amount": "0.5000", "basis": "estimated"}   # not the other company's 7
+            unmetered = {u["connector"] for u in rpt["unmetered"]}
+            assert {"MPESA_DARAJA", "WHATSAPP", "STRIPE", "BRAND_VAULT"} <= unmetered
+            assert not unmetered & {"AFRICAS_TALKING_SMS", "TWILIO_SMS", "AI_PROVIDERS", "META_ADS",   # metered
+                                    "GMAIL_SYNC", "SENDGRID", "FORMULAB"}                           # disabled / planned / internal
+            email = {r["connector"]: r for r in await usage.usage_report(db, 1)}["EMAIL_SYNC"]
+            assert (email["runs"], email["calls"], email["rows"]) == (1, 2, 3)
+    finally:
+        async with AsyncSessionLocal() as db:
+            await db.execute(text("DELETE FROM ai_usage_log WHERE agent_id = :t"), {"t": tag})
+            await db.execute(text("DELETE FROM integration_cost_ledger WHERE reference LIKE :t"), {"t": tag + "%"})
+            await db.execute(text("DELETE FROM integration_usage"))
+            await db.execute(text("DELETE FROM companies WHERE id = :i"), {"i": other})
+            await db.commit()
 
 
 async def test_config_versioning_upgrade_rollback_compatibility_and_dependency_guard(monkeypatch):

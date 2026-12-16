@@ -1,0 +1,29 @@
+create chk 0
+['upgrade', 'head'] 0 
+ fn_has_key | key_rows | idx 
+------------+----------+-----
+ t          |        1 | t
+(1 row)
+
+
+['downgrade', '20270127_0320'] 0 
+ fn_has_key | key_rows | idx 
+------------+----------+-----
+ f          |        0 | f
+(1 row)
+
+
+['upgrade', 'head'] 0 
+ fn_has_key | key_rows | idx 
+------------+----------+-----
+ t          |        1 | t
+(1 row)
+
+
+m72_tmpl 0 
+m72_tmpl upgrade 0 
+seed 0 
+m72_tmpl  20270127_0330
+m72l_tmpl 0 
+m72l_tmpl upgrade 0 
+m72l_tmpl  20270127_0330

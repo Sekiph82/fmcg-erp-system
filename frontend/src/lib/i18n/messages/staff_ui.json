@@ -16864,7 +16864,11 @@
   "Excel": "Excel",
   "Google Sheets": "Google Sheets",
   "Superseded by a corrected study": "Superseded by a corrected study",
-  "Replaces study {id}": "Replaces study {id}"
+  "Replaces study {id}": "Replaces study {id}",
+  "ERP estimate": "ERP estimate",
+  "Provider figure": "Provider figure",
+  "Not metered": "Not metered",
+  "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.": "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them."
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33731,7 +33735,11 @@
   "Excel": "Excel",
   "Google Sheets": "Google Sheets",
   "Superseded by a corrected study": "Imebadilishwa na utafiti uliosahihishwa",
-  "Replaces study {id}": "Inabadilisha utafiti {id}"
+  "Replaces study {id}": "Inabadilisha utafiti {id}",
+  "ERP estimate": "Makadirio ya ERP",
+  "Provider figure": "Kiasi cha mtoa huduma",
+  "Not metered": "Haipimwi",
+  "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.": "ERP hairekodi gharama kwa viunganishi hivi: huenda ni bure au vinatozwa nje ya ERP, kwa hiyo jumla zilizo juu hazivijumuishi."
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -50598,6 +50606,10 @@
   "Excel": "Excel",
   "Google Sheets": "Google Sheets",
   "Superseded by a corrected study": "Düzeltilmiş bir çalışma yerine geçti",
-  "Replaces study {id}": "{id} çalışmasının yerine geçer"
+  "Replaces study {id}": "{id} çalışmasının yerine geçer",
+  "ERP estimate": "ERP tahmini",
+  "Provider figure": "Sağlayıcı tutarı",
+  "Not metered": "Ölçülmüyor",
+  "The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.": "ERP bu bağlayıcılar için maliyet kaydetmez: ücretsiz olabilir ya da ERP dışında faturalanabilir; yukarıdaki toplamlar bunları içermez."
  }
 }

@@ -142,10 +142,18 @@ class OscuETIMSConnector:
             return self._resp(success=False, status="RETRY_PENDING", error_code="NETWORK_ERROR",
                               error_message=f"KRA unreachable: {exc}"[:300])
         code = str(data.get("resultCd", data.get("_http")))
-        if code == SALE_OK and data.get("data"):
+        if code == SALE_OK and not ((data.get("data") or {}).get("rcptNo") and (data.get("data") or {}).get("rcptSign")):
+            # INT-R020: KRA took the sale but returned no receipt number / signature: a receipt cannot be printed and a resend would be
+            # a duplicate. SUBMITTED is never resent automatically; the receipt is confirmed on the KRA portal.
+            return self._resp(success=False, status="SUBMITTED", provider_reference=f"{self.s.ETIMS_PIN}-{payload['invoiceNo']}",
+                              kra_response_code=code, kra_response_message=data.get("resultMsg"), raw_response=data,
+                              error_code="NO_RECEIPT",
+                              error_message="KRA accepted the sale without a receipt number or signature: confirm it on the KRA "
+                                            "portal, do not resend")
+        if code == SALE_OK:
             d = data["data"]
             sdc, rcpt = d.get("sdcId"), d.get("rcptNo")
-            sign = d.get("rcptSign") or ""
+            sign = d["rcptSign"]
             return self._resp(success=True, status="ACCEPTED", provider_reference=f"{self.s.ETIMS_PIN}-{payload['invoiceNo']}",
                               control_unit_invoice_no=f"{sdc}/{rcpt}" if sdc else str(rcpt), signed_invoice_hash=sign or d.get("intrlData"),
                               invoice_qr_data=self._qr(sign), kra_response_code=code, kra_response_message=data.get("resultMsg"),

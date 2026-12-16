@@ -545,7 +545,8 @@ async def _run_sync_locked(db: AsyncSession, key: str, user, target: Optional[st
                    error_message=scrub(err), reference=LOG_REF + key,
                    duration_ms=int((datetime.now(timezone.utc) - started).total_seconds() * 1000))
     from app.services.integration_usage_service import record_usage
-    await record_usage(db, key, rows=sum(int(v) for k, v in (result or {}).items() if k in ROW_KEYS and isinstance(v, (int, float))),
+    await record_usage(db, key, calls=0, runs=1,     # one business operation (runs); provider requests count where log_call meters them
+                       rows=sum(int(v) for k, v in (result or {}).items() if k in ROW_KEYS and isinstance(v, (int, float))),
                        bytes_=len(str(result or "")), errors=0 if ok else 1)
     opened = False
     if ok:

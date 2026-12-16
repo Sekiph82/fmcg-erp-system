@@ -7,7 +7,7 @@ The event loop scope for asynchronous fixtures will default to the fixture scope
 __ test_r011_download_stops_at_the_published_size_and_never_buffers_the_rest __
 
 monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AA26FF87D0>
-tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-sekip/pytest-1893/test_r011_download_stops_at_th0')
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-1893/test_r011_download_stops_at_th0')
 
     async def test_r011_download_stops_at_the_published_size_and_never_buffers_the_rest(monkeypatch, tmp_path):
         from app.core import provider_http
@@ -24,7 +24,7 @@ tests\test_m60_brand_vault_unit.py:88: AttributeError
 _____ test_r010_a_stale_shared_part_file_never_blocks_a_verified_download _____
 
 monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AA26FF8110>
-tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-sekip/pytest-1893/test_r010_a_stale_shared_part_0')
+tmp_path = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-1893/test_r010_a_stale_shared_part_0')
 
     async def test_r010_a_stale_shared_part_file_never_blocks_a_verified_download(monkeypatch, tmp_path):
         from app.core import provider_http
@@ -45,7 +45,7 @@ app\services\brand_vault_service.py:172: in _fetch_content
          ^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = WindowsPath('<home>/AppData/Local/Temp/pytest-of-sekip/pytest-1893/test_r010_a_stale_shared_part_0/46b7bcbf61ac2ea52ee26dd610f5767adcf4ecb30c4329b2cd98258a7e5b8b55.part')
+self = WindowsPath('<home>/AppData/Local/Temp/pytest-of-<user>/pytest-1893/test_r010_a_stale_shared_part_0/46b7bcbf61ac2ea52ee26dd610f5767adcf4ecb30c4329b2cd98258a7e5b8b55.part')
 mode = 'wb', buffering = -1, encoding = None, errors = None, newline = None
 
     def open(self, mode='r', buffering=-1, encoding=None,
@@ -58,7 +58,7 @@ mode = 'wb', buffering = -1, encoding = None, errors = None, newline = None
             encoding = io.text_encoding(encoding)
 >       return io.open(self, mode, buffering, encoding, errors, newline)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       PermissionError: [Errno 13] Permission denied: '<home>\\AppData\\Local\\Temp\\pytest-of-sekip\\pytest-1893\\test_r010_a_stale_shared_part_0\\46b7bcbf61ac2ea52ee26dd610f5767adcf4ecb30c4329b2cd98258a7e5b8b55.part'
+E       PermissionError: [Errno 13] Permission denied: '<home>\\AppData\\Local\\Temp\\pytest-of-<user>\\pytest-1893\\test_r010_a_stale_shared_part_0\\46b7bcbf61ac2ea52ee26dd610f5767adcf4ecb30c4329b2cd98258a7e5b8b55.part'
 
 ..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: PermissionError
 _______ test_r014_ecosystem_servers_are_registered_internal_connectors ________

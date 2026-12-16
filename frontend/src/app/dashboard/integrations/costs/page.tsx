@@ -5,9 +5,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
 
-interface UsageRow { connector: string; calls: number; rows: number; bytes: number; errors: number }
-interface CostRow { source: string; connector: string; currency: string; amount: string }
-interface CostReport { days: number; by_source: CostRow[]; totals: Record<string, string> }
+interface UsageRow { connector: string; calls: number; runs: number; rows: number; bytes: number; errors: number }
+interface CostRow { source: string; connector: string; currency: string; amount: string; basis: "actual" | "estimated" }
+interface Unmetered { connector: string; label: string }
+interface CostReport { days: number; by_source: CostRow[]; totals: Record<string, string>; unmetered: Unmetered[] }
 interface ReconRow { connector: string; period_start: string; period_end: string; sent: number; acknowledged: number; difference: number; status: string }
 
 const when = (v: string) => new Date(v).toLocaleString();
@@ -55,15 +56,24 @@ export default function IntegrationCostsPage() {
         </div>
         {(costs.data?.by_source ?? []).length > 0 && (
           <table className="w-full text-xs">
-            <thead><tr className="text-left text-gray-500"><th className="py-1">{tx("Source")}</th><th>{tx("Connector")}</th><th>{tx("Currency")}</th><th className="text-right">{tx("Amount")}</th></tr></thead>
+            <thead><tr className="text-left text-gray-500"><th className="py-1">{tx("Source")}</th><th>{tx("Connector")}</th><th>{tx("Basis")}</th><th>{tx("Currency")}</th><th className="text-right">{tx("Amount")}</th></tr></thead>
             <tbody>
               {(costs.data?.by_source ?? []).map((r) => (
-                <tr key={`${r.source}-${r.connector}-${r.currency}`} className="border-t">
-                  <td className="py-1">{r.source}</td><td>{r.connector}</td><td>{r.currency}</td><td className="text-right tabular-nums">{r.amount}</td>
+                <tr key={`${r.source}-${r.connector}-${r.currency}-${r.basis}`} className="border-t">
+                  <td className="py-1">{r.source}</td><td>{r.connector}</td>
+                  <td>{r.basis === "estimated" ? tx("ERP estimate") : tx("Provider figure")}</td>
+                  <td>{r.currency}</td><td className="text-right tabular-nums">{r.amount}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+        )}
+        {(costs.data?.unmetered ?? []).length > 0 && (
+          <div className="text-xs text-gray-600">
+            <p className="font-medium text-gray-700">{tx("Not metered")}</p>
+            <p>{tx("The ERP records no cost for these connectors: they may be free or billed outside the ERP, so the totals above do not include them.")}</p>
+            <p className="mt-1">{(costs.data?.unmetered ?? []).map((u) => u.label).join(", ")}</p>
+          </div>
         )}
       </section>
 
@@ -71,11 +81,11 @@ export default function IntegrationCostsPage() {
         <h3 className="font-semibold text-sm text-gray-900">{tx("Usage")}</h3>
         {(usage.data?.connectors ?? []).length === 0 ? <p className="text-sm text-gray-500">{tx("No usage recorded in this period.")}</p> : (
           <table className="w-full text-xs">
-            <thead><tr className="text-left text-gray-500"><th className="py-1">{tx("Connector")}</th><th className="text-right">{tx("Calls")}</th><th className="text-right">{tx("Rows")}</th><th className="text-right">{tx("Data")}</th><th className="text-right">{tx("Errors")}</th></tr></thead>
+            <thead><tr className="text-left text-gray-500"><th className="py-1">{tx("Connector")}</th><th className="text-right">{tx("Runs")}</th><th className="text-right">{tx("Calls")}</th><th className="text-right">{tx("Rows")}</th><th className="text-right">{tx("Data")}</th><th className="text-right">{tx("Errors")}</th></tr></thead>
             <tbody>
               {(usage.data?.connectors ?? []).map((r) => (
                 <tr key={r.connector} className="border-t">
-                  <td className="py-1">{r.connector}</td><td className="text-right tabular-nums">{r.calls}</td><td className="text-right tabular-nums">{r.rows}</td>
+                  <td className="py-1">{r.connector}</td><td className="text-right tabular-nums">{r.runs}</td><td className="text-right tabular-nums">{r.calls}</td><td className="text-right tabular-nums">{r.rows}</td>
                   <td className="text-right tabular-nums">{kb(r.bytes)}</td><td className={`text-right tabular-nums ${r.errors ? "text-red-700" : ""}`}>{r.errors}</td>
                 </tr>
               ))}

@@ -1,0 +1,97 @@
+{
+  "sha": "f20114e00e843eabb0719d0f9e45f709a8896016",
+  "code_state_start": {
+    "sha": "f20114e00e843eabb0719d0f9e45f709a8896016",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/core/integration_capabilities.py",
+      " M backend/app/models/integrations.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/integration_service.py",
+      " M backend/app/services/integration_usage_service.py",
+      " M backend/app/services/m51_image_gen.py",
+      " M backend/tests/test_m60_g1b_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/alembic/versions/20270127_0320_cost_metering_basis.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "f20114e00e843eabb0719d0f9e45f709a8896016",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/core/integration_capabilities.py",
+      " M backend/app/models/integrations.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/integration_service.py",
+      " M backend/app/services/integration_usage_service.py",
+      " M backend/app/services/m51_image_gen.py",
+      " M backend/tests/test_m60_g1b_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/alembic/versions/20270127_0320_cost_metering_basis.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m71_tmpl",
+  "s3_service": "",
+  "totals": {
+    "FAIL": 2
+  },
+  "results": [
+    {
+      "file": "test_m60_g1b_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_f672c82e27c695a676d4",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 failed, 5 passed, 1 warning in 8.65s",
+      "counts": {
+        "failed": 1,
+        "passed": 5
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m60_g1b_db.py:186: in test_sms_sends_and_live_image_generation_write_to_the_cost_ledger\nE   AttributeError: 'IntegrationCostEntry' object has no attribute 'basis'",
+      "status": "FAIL",
+      "tail": "..F...                                                                   [100%]\n================================== FAILURES ===================================\n______ test_sms_sends_and_live_image_generation_write_to_the_cost_ledger ______\ntests\\test_m60_g1b_db.py:186: in test_sms_sends_and_live_image_generation_write_to_the_cost_ledger\n    assert entries[0].basis == \"estimated\"                    # INT-R018: the ERP's price table, not the provider's bill\n           ^^^^^^^^^^^^^^^^\nE   AttributeError: 'IntegrationCostEntry' object has no attribute 'basis'\n============================== warnings summary ===============================\ntests/test_m60_g1b_db.py::test_probes_read_the_sso_warehouse_and_card_tables\n  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 5 passed, 1 warning in 8.65s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    },
+    {
+      "file": "test_m60_integration_platform_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_84e47621d426d27c62d6",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "3 failed, 11 passed, 6 warnings in 8.66s",
+      "counts": {
+        "failed": 3,
+        "passed": 11
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m60_integration_platform_db.py:320: in test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\nE   KeyError: 'runs'\ntests\\test_m60_integration_platform_db.py:383: in test_usage_metering_cost_ledger_and_volume_reconciliation\nE   KeyError: 'MPESA_DARAJA'\ntests\\test_m60_integration_platform_db.py:439: in test_r018_costs_are_billed_once_marked_actual_or_estimated_scoped_and_unmetered_connectors_listed\nE   assert None is True",
+      "status": "FAIL",
+      "tail": ".......F.FF...                                                           [100%]\n================================== FAILURES ===================================\n___ test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins ____\ntests\\test_m60_integration_platform_db.py:320: in test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n    assert used[\"runs\"] >= 1 and used[\"errors\"] >= 1                 # INT-R018: a console run is a run, not a provider call\n           ^^^^^^^^^^^^\nE   KeyError: 'runs'\n__________ test_usage_metering_cost_ledger_and_volume_reconciliation __________\ntests\\test_m60_integration_platform_db.py:383: in test_usage_metering_cost_ledger_and_volume_reconciliation\n    assert rep[\"MPESA_DARAJA\"][\"calls\"] == 2 and rep[\"MPESA_DARAJA\"][\"errors\"] == 1 and rep[\"MPESA_DARAJA\"][\"bytes\"] > 0\n           ^^^^^^^^^^^^^^^^^^^\nE   KeyError: 'MPESA_DARAJA'\n_ test_r018_costs_are_billed_once_marked_actual_or_estimated_scoped_and_unmetered_connectors_listed _\ntests\\test_m60_integration_platform_db.py:439: in test_r018_costs_are_billed_once_marked_actual_or_estimated_scoped_and_unmetered_connectors_listed\n    assert await usage.record_cost(db, \"AFRICAS_TALKING_SMS\", \"sms\", \"0.8\", \"KES\", tag + \"-msg\") is True\nE   assert None is True\n============================== warnings summary ===============================\ntests/test_m60_integration_platform_db.py::test_log_call_masks_request_response_and_error_and_purge_keeps_recent\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\services\\integration_service.py:42: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)\n    log = IntegrationLog(\n\ntests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NotificationOut(BaseModel):\n\ntests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class PreferenceOut(BaseModel):\n\ntests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class TemplateOut(BaseModel):\n\ntests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class ScheduleOut(BaseModel):\n\ntests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\schemas\\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/\n    class NCNotifAIRecOut(BaseModel):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 failed, 11 passed, 6 warnings in 8.66s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    }
+  ]
+}
