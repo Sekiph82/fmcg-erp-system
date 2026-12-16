@@ -15,6 +15,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
+from app.core.secret_masking import mask_text
 from app.core.integration_capabilities import (
     IntegrationCapabilityStatus as Cap,
     effective_capability_status,
@@ -40,19 +41,9 @@ LOG_PROVIDER = {"ECOMMERCE_SYNC": IntegrationProvider.SHOPIFY,
                 "BARCODE_PRINTING": IntegrationProvider.BARCODE}
 SYNCABLE = {"EMAIL_SYNC", "ECOMMERCE_SYNC"}
 
-_SECRETISH = re.compile(r"""(?i)(password|passwd|pwd|secret|token|api[_-]?key|passkey|authorization)(["']?\s*(?:[:=]|\bis\b)\s*["']?)(?!\*\*\*)[^\s"',;&}]+""")
-_BEARER = re.compile(r"(?i)\b(bearer|basic)\s+[A-Za-z0-9._~+/=-]+")
-_URL_CREDS = re.compile(r"(?i)(https?://)[^/\s:@]+:[^/\s@]+@")
-
-
 def scrub(text: Optional[str]) -> Optional[str]:
     """Error text safe to show: no credential-looking values, no user:pass@ in URLs, bounded length."""
-    if not text:
-        return None
-    text = _BEARER.sub(lambda m: f"{m.group(1)} ***", text)
-    text = _URL_CREDS.sub(r"\1***@", text)
-    text = _SECRETISH.sub(lambda m: f"{m.group(1)}{m.group(2)}***", text)
-    return text[:300]
+    return mask_text(text, 300) if text else None
 
 
 def backoff_until(consecutive_failures: int, last_failure_at: Optional[datetime]) -> Optional[datetime]:

@@ -49,6 +49,8 @@ from app.services import crm_service as crm_svc
 from app.services import ecommerce_service as ecomm_svc
 from app.services import iot_service as iot_svc
 
+from app.core.secret_masking import mask_json_text, mask_text
+
 router = APIRouter()
 
 
@@ -97,14 +99,14 @@ def _log_read(log: IntegrationLog, include_payloads: bool = False) -> Integratio
         integration_type=log.integration_type,
         endpoint=log.endpoint,
         status=log.status,
-        error_message=log.error_message,
+        error_message=mask_text(log.error_message),
         retry_count=log.retry_count,
         duration_ms=log.duration_ms,
         reference=log.reference,
         idempotency_key=log.idempotency_key,
         created_at=log.created_at,
-        request_payload=log.request_payload if include_payloads else None,
-        response_payload=log.response_payload if include_payloads else None,
+        request_payload=mask_json_text(log.request_payload) if include_payloads else None,
+        response_payload=mask_json_text(log.response_payload) if include_payloads else None,
     )
 
 
@@ -874,7 +876,7 @@ async def marketing_sync_status(db: AsyncSession = Depends(get_db)):
             "provider": prov,
             "status": last_log.status.value if last_log else "NOT_CONFIGURED",
             "last_sync": str(last_log.created_at) if last_log else None,
-            "error": last_log.error_message if last_log else None,
+            "error": mask_text(last_log.error_message) if last_log else None,
         })
     return results
 
@@ -983,7 +985,7 @@ def _installation_read(obj) -> dict:
         "installed_version": obj.installed_version,
         "status": obj.status,
         "environment": obj.environment,
-        "config_json": obj.config_json,
+        "config_json": mask_json_text(obj.config_json),
         "installed_by_id": str(obj.installed_by_id) if obj.installed_by_id else None,
         "installed_at": obj.installed_at,
         "disabled_at": obj.disabled_at,

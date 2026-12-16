@@ -207,6 +207,7 @@ class Settings(BaseSettings):
     MARKETING_EMAIL_APPROVAL_REQUIRED: bool = False   # M44.S01.T012: campaigns need a second editor's approval
     # M44.S01.T009 first-party web analytics: events kept this many days, then purged
     WEB_ANALYTICS_RETENTION_DAYS: int = 395
+    INTEGRATION_LOG_RETENTION_DAYS: int = 180   # M60 INT-001: integration_logs older than this are purged daily
     AUDIENCE_EXPORT_ENABLED: bool = False   # M44.S01.T010: hashed customer-list export off by default
     # M44.S01.T002–T005 ad platforms: blank token = NOT_CONFIGURED. Live campaign publishing is never enabled by config.
     ADS_MAX_DAILY_BUDGET: float = 50.0      # guardrail per draft, account currency

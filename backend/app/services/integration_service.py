@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import select, func, and_, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.secret_masking import mask_json_text, mask_secrets, mask_text
 from app.models.integrations import (
     IntegrationConfig, IntegrationLog, IntegrationProvider,
     IntegrationLogStatus, IntegrationStatus,
@@ -38,26 +39,14 @@ async def log_call(
 ) -> IntegrationLog:
     """Write one integration audit log row. Call at every external API boundary."""
 
-    def _sanitise(payload: Optional[Dict[str, Any]]) -> Optional[str]:
-        if payload is None:
-            return None
-        # Mask sensitive keys
-        sensitive = {"Password", "ConsumerSecret", "ConsumerKey", "access_token",
-                     "token", "secret", "key", "passkey"}
-        clean = {
-            k: ("***" if any(s.lower() in k.lower() for s in sensitive) else v)
-            for k, v in payload.items()
-        }
-        return json.dumps(clean)
-
     log = IntegrationLog(
         provider=provider,
         integration_type=integration_type,
         endpoint=endpoint,
-        request_payload=_sanitise(request_payload),
-        response_payload=json.dumps(response_payload) if response_payload else None,
+        request_payload=json.dumps(mask_secrets(request_payload)) if request_payload is not None else None,
+        response_payload=json.dumps(mask_secrets(response_payload)) if response_payload else None,
         status=status,
-        error_message=error_message,
+        error_message=mask_text(error_message),
         duration_ms=duration_ms,
         reference=reference,
         idempotency_key=idempotency_key,
@@ -66,6 +55,19 @@ async def log_call(
     db.add(log)
     await db.flush()
     return log
+
+
+async def purge_old_logs(db: AsyncSession, days: Optional[int] = None) -> int:
+    """Delete integration_logs older than `days` (default settings.INTEGRATION_LOG_RETENTION_DAYS, 180). Returns rows deleted."""
+    from datetime import timedelta
+    from sqlalchemy import delete
+    from app.core.config import settings
+    keep = int(days if days is not None else settings.INTEGRATION_LOG_RETENTION_DAYS)
+    if keep < 1:
+        raise ValueError("retention days must be at least 1")
+    res = await db.execute(delete(IntegrationLog).where(
+        IntegrationLog.created_at < datetime.now(timezone.utc) - timedelta(days=keep)))
+    return res.rowcount or 0
 
 
 async def get_config(
@@ -164,12 +166,7 @@ def _loads_list(value: Optional[str]) -> list[str]:
 def _dumps_config(value: Optional[Dict[str, Any]]) -> Optional[str]:
     if value is None:
         return None
-    sensitive = {"password", "secret", "token", "key", "client_secret", "consumer_secret"}
-    clean = {
-        k: ("***" if any(s in k.lower() for s in sensitive) else v)
-        for k, v in value.items()
-    }
-    return json.dumps(clean)
+    return json.dumps(mask_secrets(value))
 
 
 async def get_connector(db: AsyncSession, connector_code: str) -> ConnectorRegistry:
@@ -233,7 +230,7 @@ async def record_plugin_event(
         new_status=new_status,
         actor_id=actor_id,
         message=message,
-        metadata_json=json.dumps(metadata) if metadata else None,
+        metadata_json=json.dumps(mask_secrets(metadata)) if metadata else None,
     )
     db.add(event)
     await db.flush()

@@ -61,10 +61,23 @@ async def _step_field_timing_retention(db) -> None:   # P-5: phone screen timing
     await db.execute(delete(FieldScreenTiming).where(FieldScreenTiming.measured_at < datetime.now(timezone.utc) - TIMING_KEEP))
 
 
+async def _step_integration_log_retention(db) -> None:   # M60 INT-001: integration_logs kept INTEGRATION_LOG_RETENTION_DAYS
+    from app.core.tenant_context import for_each_company
+    from app.db.session import AsyncSessionLocal
+    from app.services.integration_service import purge_old_logs
+
+    async def _one():
+        async with AsyncSessionLocal() as s:
+            await purge_old_logs(s)
+            await s.commit()
+    await for_each_company(_one)
+
+
 DAILY = {"customer_intel": _step_customer_intel, "source_retention": _step_source_retention,
          "sensitive_retention": _step_sensitive_retention, "dq_snapshot": _step_dq_snapshot,
          "renewals": _step_renewals, "billing": _step_billing, "smart_properties": _step_smart_properties,
-         "field_timing_retention": _step_field_timing_retention}
+         "field_timing_retention": _step_field_timing_retention,
+         "integration_log_retention": _step_integration_log_retention}
 
 
 async def run_daily_steps(db, today: date | None = None) -> dict:
