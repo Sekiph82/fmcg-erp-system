@@ -1,18 +1,19 @@
 {
  "mode": "actions",
- "at": "2026-12-14T16:52:32.498Z",
+ "at": "2026-12-16T06:02:24.009Z",
  "code_state_start": {
-  "sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
+  "sha": "b9c831d226ce3571e392059b0a008b8026565dae",
   "tree_dirty": false,
   "dirty_paths": []
  },
  "code_state_end": {
-  "sha": "301ee57169c857664bb4b08675e61f52be6cfbcd",
+  "sha": "b9c831d226ce3571e392059b0a008b8026565dae",
   "tree_dirty": false,
   "dirty_paths": []
  },
  "cells_by_code_sha": {
-  "8230a04416fa9b3359753e0a02cd4fd14bfbf252": 1242,
+  "8230a04416fa9b3359753e0a02cd4fd14bfbf252": 1212,
+  "b9c831d226ce3571e392059b0a008b8026565dae": 30,
   "301ee57169c857664bb4b08675e61f52be6cfbcd": 6
  },
  "viewports": {
@@ -266,6 +267,38 @@
  ],
  "flows_not_scripted": [],
  "delegated_results": {
+  "studio": {
+   "desktop.en": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.tr": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.sw": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   }
+  },
   "ads": {
    "desktop.en": {
     "PASS": 128,
@@ -331,6 +364,21 @@
    }
   },
   "social": {
+   "desktop.sw": {
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
    "desktop.en": {
     "PASS": 349,
     "FAIL": 0,
@@ -341,55 +389,8 @@
     "FAIL": 0,
     "BLOCKED": 0
    },
-   "desktop.sw": {
-    "PASS": 359,
-    "FAIL": 0,
-    "BLOCKED": 0
-   },
    "mobile.en": {
     "PASS": 349,
-    "FAIL": 0,
-    "BLOCKED": 0
-   },
-   "mobile.tr": {
-    "PASS": 475,
-    "FAIL": 0,
-    "BLOCKED": 0
-   },
-   "mobile.sw": {
-    "PASS": 475,
-    "FAIL": 0,
-    "BLOCKED": 0
-   }
-  },
-  "studio": {
-   "desktop.en": {
-    "PASS": 7,
-    "FAIL": 0,
-    "BLOCKED": 0
-   },
-   "desktop.tr": {
-    "PASS": 7,
-    "FAIL": 0,
-    "BLOCKED": 0
-   },
-   "desktop.sw": {
-    "PASS": 7,
-    "FAIL": 0,
-    "BLOCKED": 0
-   },
-   "mobile.en": {
-    "PASS": 7,
-    "FAIL": 0,
-    "BLOCKED": 0
-   },
-   "mobile.tr": {
-    "PASS": 7,
-    "FAIL": 0,
-    "BLOCKED": 0
-   },
-   "mobile.sw": {
-    "PASS": 7,
     "FAIL": 0,
     "BLOCKED": 0
    }

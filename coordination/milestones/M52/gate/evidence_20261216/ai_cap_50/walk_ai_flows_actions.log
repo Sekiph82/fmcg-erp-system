@@ -1,0 +1,33 @@
+code: b9c831d226ce3571e392059b0a008b8026565dae tree_dirty=false
+{"flow":"AI-3|desktop.en","status":"PASS","reason":""}
+{"flow":"AB-1@cto|desktop.en","status":"PASS","reason":""}
+{"flow":"AB-2@cto|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-3|desktop.sw","status":"PASS","reason":""}
+{"flow":"AB-1@cto|desktop.sw","status":"PASS","reason":""}
+{"flow":"AB-2@cto|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-3|desktop.tr","status":"PASS","reason":""}
+{"flow":"AB-1@cto|desktop.tr","status":"PASS","reason":""}
+{"flow":"AB-2@cto|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.en","status":"PASS","reason":""}
+{"flow":"AB-1@cto|mobile.en","status":"PASS","reason":""}
+{"flow":"AB-2@cto|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.sw","status":"PASS","reason":""}
+{"flow":"AB-1@cto|mobile.sw","status":"PASS","reason":""}
+{"flow":"AB-2@cto|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.tr","status":"PASS","reason":""}
+{"flow":"AB-1@cto|mobile.tr","status":"PASS","reason":""}
+{"flow":"AB-2@cto|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-5b@cto|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1248}
+exit 0

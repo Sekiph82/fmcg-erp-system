@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-14T16:52:32.488Z",
+ "updated": "2026-12-16T06:02:23.996Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -253,27 +253,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 5578,
+   "ms": 6318,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/f7fbcac0-5274-4d73-8e63-5dcae66e15e2 contains \"f7fbcac0-5274-4d73-8e63-5dcae66e15e2\"",
+    "3. backend readback GET /api/v1/ai-agents/b8bbd634-0300-47f9-ba0a-8836532fd80c contains \"b8bbd634-0300-47f9-ba0a-8836532fd80c\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 5p6qqnk",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 pwry356",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/f7fbcac0-5274-4d73-8e63-5dcae66e15e2 contains \"5p6qqnk\"",
+    "8. backend readback GET /api/v1/ai-agents/b8bbd634-0300-47f9-ba0a-8836532fd80c contains \"pwry356\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/f7fbcac0-5274-4d73-8e63-5dcae66e15e2/versions"
+    "201 POST /api/v1/ai-agents/b8bbd634-0300-47f9-ba0a-8836532fd80c/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/f7fbcac0-5274-4d73-8e63-5dcae66e15e2",
-    "contains": "5p6qqnk",
+    "url": "/api/v1/ai-agents/b8bbd634-0300-47f9-ba0a-8836532fd80c",
+    "contains": "pwry356",
     "bytes": 1452
    },
    "shots": {
@@ -281,7 +281,7 @@
     "after": "shots/AI-3/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-1@cto|desktop.en": {
@@ -289,29 +289,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 16913,
+   "ms": 16492,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id aba31233-dae1-403a-98ea-aabab38eaafc",
-    "3. API POST /api/v1/ai-agents/aba31233-dae1-403a-98ea-aabab38eaafc/versions/1/request -> 200 contains \"M52 5pdfmri approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id e1d56f38-9b7b-4452-8df8-361617e5bc42",
+    "3. API POST /api/v1/ai-agents/e1d56f38-9b7b-4452-8df8-361617e5bc42/versions/1/request -> 200 contains \"M52 pwyyufc approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 5pdfmri approval agent\"",
+    "5. as m52_owner: 2. click \"M52 pwyyufc approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 5pdfmri approval agent\"",
+    "10. click \"M52 pwyyufc approval agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 5pdfmri: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 pwyyufc: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Approve @ M52 5pdfmri: send the POVU\"",
+    "14. as m52_owner: 7. click \"Approve @ M52 pwyyufc: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/aba31233-dae1-403a-98ea-aabab38eaafc shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/aba31233-dae1-403a-98ea-aabab38eaafc -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 5pdfmri: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/e1d56f38-9b7b-4452-8df8-361617e5bc42 shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/e1d56f38-9b7b-4452-8df8-361617e5bc42 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 pwyyufc: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/aba31233-dae1-403a-98ea-aabab38eaafc/run"
+    "200 POST /api/v1/ai-agents/e1d56f38-9b7b-4452-8df8-361617e5bc42/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -321,7 +321,7 @@
     "after": "shots/AB-1_cto/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-2@cto|desktop.en": {
@@ -329,29 +329,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 31705,
+   "ms": 18557,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 281ac3d8-e726-49cb-ab28-661635ea4d0e",
-    "3. API POST /api/v1/ai-agents/281ac3d8-e726-49cb-ab28-661635ea4d0e/versions/1/request -> 200 contains \"M52 5pqj271 denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id cadc42dc-2239-487e-ac58-cb3b938ece92",
+    "3. API POST /api/v1/ai-agents/cadc42dc-2239-487e-ac58-cb3b938ece92/versions/1/request -> 200 contains \"M52 pxbqyp3 denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 5pqj271 denial agent\"",
+    "5. as m52_owner: 2. click \"M52 pxbqyp3 denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 5pqj271 denial agent\"",
+    "10. click \"M52 pxbqyp3 denial agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 5pqj271: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 pxbqyp3: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Deny @ M52 5pqj271: send the POVU\"",
+    "14. as m52_owner: 7. click \"Deny @ M52 pxbqyp3: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/281ac3d8-e726-49cb-ab28-661635ea4d0e shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/281ac3d8-e726-49cb-ab28-661635ea4d0e -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 5pqj271: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/cadc42dc-2239-487e-ac58-cb3b938ece92 shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/cadc42dc-2239-487e-ac58-cb3b938ece92 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 pxbqyp3: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/281ac3d8-e726-49cb-ab28-661635ea4d0e/run"
+    "200 POST /api/v1/ai-agents/cadc42dc-2239-487e-ac58-cb3b938ece92/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -361,7 +361,7 @@
     "after": "shots/AB-2_cto/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5|desktop.en": {
@@ -369,7 +369,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 8180,
+   "ms": 4902,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -394,14 +394,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 143659
+    "bytes": 157302
    },
    "shots": {
     "before": "shots/AI-5/desktop-en-before.jpg",
     "after": "shots/AI-5/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5b@cto|desktop.en": {
@@ -409,18 +409,18 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
-   "ms": 19166,
+   "ms": 5962,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 48d7abee-f98a-4f94-86cc-4fc5c9b7b197",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/48d7abee-f98a-4f94-86cc-4fc5c9b7b197/versions/1/request -> 200 contains \"M52 5qletjk budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 6fdb6052-9e5a-4c0a-9c45-e5b632851e5f",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/6fdb6052-9e5a-4c0a-9c45-e5b632851e5f/versions/1/request -> 200 contains \"M52 pxtxx4x budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 5qletjk budget agent\"",
+    "5. click \"M52 pxtxx4x budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\"",
     "8. click \"Run published v\"",
     "9. last response has \"status\":\"DONE\"",
-    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"48d7abee-f98a-4f94-86cc-4fc5c9b7b197\"\"",
+    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"6fdb6052-9e5a-4c0a-9c45-e5b632851e5f\"\"",
     "11. click \"Budgets, reservations and recovery\"",
     "12. see text \"Spent\"",
     "13. fill \"user_cost_per_day\" = 0.000001",
@@ -433,10 +433,10 @@
     "20. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/48d7abee-f98a-4f94-86cc-4fc5c9b7b197/versions/1/approve",
-    "200 POST /api/v1/ai-agents/48d7abee-f98a-4f94-86cc-4fc5c9b7b197/run",
+    "200 POST /api/v1/ai-agents/6fdb6052-9e5a-4c0a-9c45-e5b632851e5f/versions/1/approve",
+    "200 POST /api/v1/ai-agents/6fdb6052-9e5a-4c0a-9c45-e5b632851e5f/run",
     "200 PUT /api/v1/ai-agents/settings/governance",
-    "200 POST /api/v1/ai-agents/48d7abee-f98a-4f94-86cc-4fc5c9b7b197/run",
+    "200 POST /api/v1/ai-agents/6fdb6052-9e5a-4c0a-9c45-e5b632851e5f/run",
     "200 PUT /api/v1/ai-agents/settings/governance"
    ],
    "whitelisted_4xx": [],
@@ -444,14 +444,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"user_cost_per_day\":2",
-    "bytes": 144001
+    "bytes": 157644
    },
    "shots": {
     "before": "shots/AI-5b_cto/desktop-en-before.jpg",
     "after": "shots/AI-5b_cto/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-3|desktop.sw": {
@@ -459,27 +459,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 5006,
+   "ms": 3683,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/705e1cc8-d91c-4bcb-bf93-2ddf9b3a639a contains \"705e1cc8-d91c-4bcb-bf93-2ddf9b3a639a\"",
+    "3. backend readback GET /api/v1/ai-agents/d4f87707-07bc-4e50-8314-f242c2575a24 contains \"d4f87707-07bc-4e50-8314-f242c2575a24\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 5rxg9fw",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 py0kpki",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/705e1cc8-d91c-4bcb-bf93-2ddf9b3a639a contains \"5rxg9fw\"",
+    "8. backend readback GET /api/v1/ai-agents/d4f87707-07bc-4e50-8314-f242c2575a24 contains \"py0kpki\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/705e1cc8-d91c-4bcb-bf93-2ddf9b3a639a/versions"
+    "201 POST /api/v1/ai-agents/d4f87707-07bc-4e50-8314-f242c2575a24/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/705e1cc8-d91c-4bcb-bf93-2ddf9b3a639a",
-    "contains": "5rxg9fw",
+    "url": "/api/v1/ai-agents/d4f87707-07bc-4e50-8314-f242c2575a24",
+    "contains": "py0kpki",
     "bytes": 1452
    },
    "shots": {
@@ -487,7 +487,7 @@
     "after": "shots/AI-3/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-1@cto|desktop.sw": {
@@ -495,29 +495,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 17579,
+   "ms": 19955,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 40b15c1c-b0ae-4609-9d8d-0f0dab8dba60",
-    "3. API POST /api/v1/ai-agents/40b15c1c-b0ae-4609-9d8d-0f0dab8dba60/versions/1/request -> 200 contains \"M52 5s3vvw1 approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id bc0ce6dc-d07b-4898-bdf1-550600d3d324",
+    "3. API POST /api/v1/ai-agents/bc0ce6dc-d07b-4898-bdf1-550600d3d324/versions/1/request -> 200 contains \"M52 py5jma7 approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 5s3vvw1 approval agent\"",
+    "5. as m52_owner: 2. click \"M52 py5jma7 approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 5s3vvw1 approval agent\"",
+    "10. click \"M52 py5jma7 approval agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 5s3vvw1: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 py5jma7: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Approve @ M52 5s3vvw1: send the POVU\"",
+    "14. as m52_owner: 7. click \"Approve @ M52 py5jma7: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/40b15c1c-b0ae-4609-9d8d-0f0dab8dba60 shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/40b15c1c-b0ae-4609-9d8d-0f0dab8dba60 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 5s3vvw1: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/bc0ce6dc-d07b-4898-bdf1-550600d3d324 shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/bc0ce6dc-d07b-4898-bdf1-550600d3d324 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 py5jma7: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/40b15c1c-b0ae-4609-9d8d-0f0dab8dba60/run"
+    "200 POST /api/v1/ai-agents/bc0ce6dc-d07b-4898-bdf1-550600d3d324/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -527,7 +527,7 @@
     "after": "shots/AB-1_cto/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-2@cto|desktop.sw": {
@@ -535,29 +535,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 25258,
+   "ms": 21375,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id d5b13635-908c-468a-919d-5d16779eef7f",
-    "3. API POST /api/v1/ai-agents/d5b13635-908c-468a-919d-5d16779eef7f/versions/1/request -> 200 contains \"M52 5shjck6 denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id cd830a55-ece5-4b7b-a87a-ba5813be3248",
+    "3. API POST /api/v1/ai-agents/cd830a55-ece5-4b7b-a87a-ba5813be3248/versions/1/request -> 200 contains \"M52 pykzr5i denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 5shjck6 denial agent\"",
+    "5. as m52_owner: 2. click \"M52 pykzr5i denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 5shjck6 denial agent\"",
+    "10. click \"M52 pykzr5i denial agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 5shjck6: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 pykzr5i: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Deny @ M52 5shjck6: send the POVU\"",
+    "14. as m52_owner: 7. click \"Deny @ M52 pykzr5i: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/d5b13635-908c-468a-919d-5d16779eef7f shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/d5b13635-908c-468a-919d-5d16779eef7f -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 5shjck6: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/cd830a55-ece5-4b7b-a87a-ba5813be3248 shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/cd830a55-ece5-4b7b-a87a-ba5813be3248 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 pykzr5i: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/d5b13635-908c-468a-919d-5d16779eef7f/run"
+    "200 POST /api/v1/ai-agents/cd830a55-ece5-4b7b-a87a-ba5813be3248/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -567,7 +567,7 @@
     "after": "shots/AB-2_cto/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5|desktop.sw": {
@@ -575,7 +575,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 7017,
+   "ms": 4239,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -600,14 +600,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 144999
+    "bytes": 158642
    },
    "shots": {
     "before": "shots/AI-5/desktop-sw-before.jpg",
     "after": "shots/AI-5/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5b@cto|desktop.sw": {
@@ -615,18 +615,18 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
-   "ms": 10266,
+   "ms": 5671,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7b820c20-ad86-40df-b044-7385245cf5fd",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7b820c20-ad86-40df-b044-7385245cf5fd/versions/1/request -> 200 contains \"M52 5t6jvun budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 52cea4b1-35fb-4a46-92e3-096b8cf28247",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/52cea4b1-35fb-4a46-92e3-096b8cf28247/versions/1/request -> 200 contains \"M52 pz4ty6u budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 5t6jvun budget agent\"",
+    "5. click \"M52 pz4ty6u budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\"",
     "8. click \"Run published v\"",
     "9. last response has \"status\":\"DONE\"",
-    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"7b820c20-ad86-40df-b044-7385245cf5fd\"\"",
+    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"52cea4b1-35fb-4a46-92e3-096b8cf28247\"\"",
     "11. click \"Budgets, reservations and recovery\"",
     "12. see text \"Spent\"",
     "13. fill \"user_cost_per_day\" = 0.000001",
@@ -639,10 +639,10 @@
     "20. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/7b820c20-ad86-40df-b044-7385245cf5fd/versions/1/approve",
-    "200 POST /api/v1/ai-agents/7b820c20-ad86-40df-b044-7385245cf5fd/run",
+    "200 POST /api/v1/ai-agents/52cea4b1-35fb-4a46-92e3-096b8cf28247/versions/1/approve",
+    "200 POST /api/v1/ai-agents/52cea4b1-35fb-4a46-92e3-096b8cf28247/run",
     "200 PUT /api/v1/ai-agents/settings/governance",
-    "200 POST /api/v1/ai-agents/7b820c20-ad86-40df-b044-7385245cf5fd/run",
+    "200 POST /api/v1/ai-agents/52cea4b1-35fb-4a46-92e3-096b8cf28247/run",
     "200 PUT /api/v1/ai-agents/settings/governance"
    ],
    "whitelisted_4xx": [],
@@ -650,14 +650,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"user_cost_per_day\":2",
-    "bytes": 145341
+    "bytes": 158984
    },
    "shots": {
     "before": "shots/AI-5b_cto/desktop-sw-before.jpg",
     "after": "shots/AI-5b_cto/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-3|desktop.tr": {
@@ -665,27 +665,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 3737,
+   "ms": 2901,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/648a6b16-a900-4669-85d2-e56cbf29df22 contains \"648a6b16-a900-4669-85d2-e56cbf29df22\"",
+    "3. backend readback GET /api/v1/ai-agents/4b4e939f-78c9-4981-a3c2-96887533ef0f contains \"4b4e939f-78c9-4981-a3c2-96887533ef0f\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 5u6tybr",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 pzb5beh",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/648a6b16-a900-4669-85d2-e56cbf29df22 contains \"5u6tybr\"",
+    "8. backend readback GET /api/v1/ai-agents/4b4e939f-78c9-4981-a3c2-96887533ef0f contains \"pzb5beh\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/648a6b16-a900-4669-85d2-e56cbf29df22/versions"
+    "201 POST /api/v1/ai-agents/4b4e939f-78c9-4981-a3c2-96887533ef0f/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/648a6b16-a900-4669-85d2-e56cbf29df22",
-    "contains": "5u6tybr",
+    "url": "/api/v1/ai-agents/4b4e939f-78c9-4981-a3c2-96887533ef0f",
+    "contains": "pzb5beh",
     "bytes": 1452
    },
    "shots": {
@@ -693,7 +693,7 @@
     "after": "shots/AI-3/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-1@cto|desktop.tr": {
@@ -701,29 +701,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 25487,
+   "ms": 20249,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id cb78c118-01c4-4626-ad0c-7a4e265f6da6",
-    "3. API POST /api/v1/ai-agents/cb78c118-01c4-4626-ad0c-7a4e265f6da6/versions/1/request -> 200 contains \"M52 5uc5yg2 approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id d0ecd00b-3eb3-4079-a513-d84fd8f4904a",
+    "3. API POST /api/v1/ai-agents/d0ecd00b-3eb3-4079-a513-d84fd8f4904a/versions/1/request -> 200 contains \"M52 pzfc4zz approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 5uc5yg2 approval agent\"",
+    "5. as m52_owner: 2. click \"M52 pzfc4zz approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 5uc5yg2 approval agent\"",
+    "10. click \"M52 pzfc4zz approval agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 5uc5yg2: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 pzfc4zz: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Approve @ M52 5uc5yg2: send the POVU\"",
+    "14. as m52_owner: 7. click \"Approve @ M52 pzfc4zz: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/cb78c118-01c4-4626-ad0c-7a4e265f6da6 shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/cb78c118-01c4-4626-ad0c-7a4e265f6da6 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 5uc5yg2: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/d0ecd00b-3eb3-4079-a513-d84fd8f4904a shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/d0ecd00b-3eb3-4079-a513-d84fd8f4904a -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 pzfc4zz: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/cb78c118-01c4-4626-ad0c-7a4e265f6da6/run"
+    "200 POST /api/v1/ai-agents/d0ecd00b-3eb3-4079-a513-d84fd8f4904a/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -733,7 +733,7 @@
     "after": "shots/AB-1_cto/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-2@cto|desktop.tr": {
@@ -741,29 +741,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 18969,
+   "ms": 17956,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id b06329a4-6d50-4c9b-9eb4-3e5f1002c0f9",
-    "3. API POST /api/v1/ai-agents/b06329a4-6d50-4c9b-9eb4-3e5f1002c0f9/versions/1/request -> 200 contains \"M52 5uvvwtu denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id 9f5582ef-99cb-4eeb-8f87-9b7c2a98496a",
+    "3. API POST /api/v1/ai-agents/9f5582ef-99cb-4eeb-8f87-9b7c2a98496a/versions/1/request -> 200 contains \"M52 pzuzpc1 denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 5uvvwtu denial agent\"",
+    "5. as m52_owner: 2. click \"M52 pzuzpc1 denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 5uvvwtu denial agent\"",
+    "10. click \"M52 pzuzpc1 denial agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 5uvvwtu: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 pzuzpc1: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Deny @ M52 5uvvwtu: send the POVU\"",
+    "14. as m52_owner: 7. click \"Deny @ M52 pzuzpc1: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/b06329a4-6d50-4c9b-9eb4-3e5f1002c0f9 shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/b06329a4-6d50-4c9b-9eb4-3e5f1002c0f9 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 5uvvwtu: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/9f5582ef-99cb-4eeb-8f87-9b7c2a98496a shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/9f5582ef-99cb-4eeb-8f87-9b7c2a98496a -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 pzuzpc1: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/b06329a4-6d50-4c9b-9eb4-3e5f1002c0f9/run"
+    "200 POST /api/v1/ai-agents/9f5582ef-99cb-4eeb-8f87-9b7c2a98496a/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -773,7 +773,7 @@
     "after": "shots/AB-2_cto/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5|desktop.tr": {
@@ -781,7 +781,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 5960,
+   "ms": 4179,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -806,14 +806,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 146339
+    "bytes": 159982
    },
    "shots": {
     "before": "shots/AI-5/desktop-tr-before.jpg",
     "after": "shots/AI-5/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5b@cto|desktop.tr": {
@@ -821,18 +821,18 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
-   "ms": 7894,
+   "ms": 6327,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id cffaf199-af22-4274-adfc-197cfb951ab8",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/cffaf199-af22-4274-adfc-197cfb951ab8/versions/1/request -> 200 contains \"M52 5vf7n0z budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id c4e5fc0c-8f28-4aa8-bb1a-57370c2ff559",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/c4e5fc0c-8f28-4aa8-bb1a-57370c2ff559/versions/1/request -> 200 contains \"M52 q0c5axy budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 5vf7n0z budget agent\"",
+    "5. click \"M52 q0c5axy budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\"",
     "8. click \"Run published v\"",
     "9. last response has \"status\":\"DONE\"",
-    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"cffaf199-af22-4274-adfc-197cfb951ab8\"\"",
+    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"c4e5fc0c-8f28-4aa8-bb1a-57370c2ff559\"\"",
     "11. click \"Budgets, reservations and recovery\"",
     "12. see text \"Spent\"",
     "13. fill \"user_cost_per_day\" = 0.000001",
@@ -845,10 +845,10 @@
     "20. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/cffaf199-af22-4274-adfc-197cfb951ab8/versions/1/approve",
-    "200 POST /api/v1/ai-agents/cffaf199-af22-4274-adfc-197cfb951ab8/run",
+    "200 POST /api/v1/ai-agents/c4e5fc0c-8f28-4aa8-bb1a-57370c2ff559/versions/1/approve",
+    "200 POST /api/v1/ai-agents/c4e5fc0c-8f28-4aa8-bb1a-57370c2ff559/run",
     "200 PUT /api/v1/ai-agents/settings/governance",
-    "200 POST /api/v1/ai-agents/cffaf199-af22-4274-adfc-197cfb951ab8/run",
+    "200 POST /api/v1/ai-agents/c4e5fc0c-8f28-4aa8-bb1a-57370c2ff559/run",
     "200 PUT /api/v1/ai-agents/settings/governance"
    ],
    "whitelisted_4xx": [],
@@ -856,14 +856,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"user_cost_per_day\":2",
-    "bytes": 146681
+    "bytes": 160324
    },
    "shots": {
     "before": "shots/AI-5b_cto/desktop-tr-before.jpg",
     "after": "shots/AI-5b_cto/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-3|mobile.en": {
@@ -871,27 +871,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 4837,
+   "ms": 2908,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/6690e1b8-075d-4026-81e2-6cce4ad40bce contains \"6690e1b8-075d-4026-81e2-6cce4ad40bce\"",
+    "3. backend readback GET /api/v1/ai-agents/644001c1-6395-4f3d-997f-6a759080caea contains \"644001c1-6395-4f3d-997f-6a759080caea\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 5wefvzp",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 q0ivnsc",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/6690e1b8-075d-4026-81e2-6cce4ad40bce contains \"5wefvzp\"",
+    "8. backend readback GET /api/v1/ai-agents/644001c1-6395-4f3d-997f-6a759080caea contains \"q0ivnsc\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/6690e1b8-075d-4026-81e2-6cce4ad40bce/versions"
+    "201 POST /api/v1/ai-agents/644001c1-6395-4f3d-997f-6a759080caea/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/6690e1b8-075d-4026-81e2-6cce4ad40bce",
-    "contains": "5wefvzp",
+    "url": "/api/v1/ai-agents/644001c1-6395-4f3d-997f-6a759080caea",
+    "contains": "q0ivnsc",
     "bytes": 1452
    },
    "shots": {
@@ -899,7 +899,7 @@
     "after": "shots/AI-3/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-1@cto|mobile.en": {
@@ -907,29 +907,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 28763,
+   "ms": 17457,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id ac05d264-da15-4bd6-b6d5-0fc38a819865",
-    "3. API POST /api/v1/ai-agents/ac05d264-da15-4bd6-b6d5-0fc38a819865/versions/1/request -> 200 contains \"M52 5wkr9sf approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id 77bef732-f788-4408-bbd8-c1f777970b60",
+    "3. API POST /api/v1/ai-agents/77bef732-f788-4408-bbd8-c1f777970b60/versions/1/request -> 200 contains \"M52 q0n0m69 approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 5wkr9sf approval agent\"",
+    "5. as m52_owner: 2. click \"M52 q0n0m69 approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 5wkr9sf approval agent\"",
+    "10. click \"M52 q0n0m69 approval agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 5wkr9sf: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 q0n0m69: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Approve @ M52 5wkr9sf: send the POVU\"",
+    "14. as m52_owner: 7. click \"Approve @ M52 q0n0m69: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/ac05d264-da15-4bd6-b6d5-0fc38a819865 shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/ac05d264-da15-4bd6-b6d5-0fc38a819865 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 5wkr9sf: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/77bef732-f788-4408-bbd8-c1f777970b60 shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/77bef732-f788-4408-bbd8-c1f777970b60 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 q0n0m69: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/ac05d264-da15-4bd6-b6d5-0fc38a819865/run"
+    "200 POST /api/v1/ai-agents/77bef732-f788-4408-bbd8-c1f777970b60/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -939,7 +939,7 @@
     "after": "shots/AB-1_cto/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-2@cto|mobile.en": {
@@ -947,29 +947,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 24709,
+   "ms": 17829,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 50646428-ffa4-4df9-b325-dde2d18c5572",
-    "3. API POST /api/v1/ai-agents/50646428-ffa4-4df9-b325-dde2d18c5572/versions/1/request -> 200 contains \"M52 5x6zy2x denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id 30f259f3-e1e5-4829-8b06-a4401a69cc32",
+    "3. API POST /api/v1/ai-agents/30f259f3-e1e5-4829-8b06-a4401a69cc32/versions/1/request -> 200 contains \"M52 q10il1q denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 5x6zy2x denial agent\"",
+    "5. as m52_owner: 2. click \"M52 q10il1q denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 5x6zy2x denial agent\"",
+    "10. click \"M52 q10il1q denial agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 5x6zy2x: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 q10il1q: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Deny @ M52 5x6zy2x: send the POVU\"",
+    "14. as m52_owner: 7. click \"Deny @ M52 q10il1q: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/50646428-ffa4-4df9-b325-dde2d18c5572 shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/50646428-ffa4-4df9-b325-dde2d18c5572 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 5x6zy2x: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/30f259f3-e1e5-4829-8b06-a4401a69cc32 shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/30f259f3-e1e5-4829-8b06-a4401a69cc32 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 q10il1q: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/50646428-ffa4-4df9-b325-dde2d18c5572/run"
+    "200 POST /api/v1/ai-agents/30f259f3-e1e5-4829-8b06-a4401a69cc32/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -979,7 +979,7 @@
     "after": "shots/AB-2_cto/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5|mobile.en": {
@@ -987,7 +987,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 5946,
+   "ms": 3943,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -1012,14 +1012,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 147679
+    "bytes": 161322
    },
    "shots": {
     "before": "shots/AI-5/mobile-en-before.jpg",
     "after": "shots/AI-5/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5b@cto|mobile.en": {
@@ -1027,18 +1027,18 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
-   "ms": 8445,
+   "ms": 5740,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id d2e74114-b8c1-427c-a005-9c40af1229ca",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/d2e74114-b8c1-427c-a005-9c40af1229ca/versions/1/request -> 200 contains \"M52 5xurb0f budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id e804744e-fa0a-49a5-8382-76f43538ec07",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/e804744e-fa0a-49a5-8382-76f43538ec07/versions/1/request -> 200 contains \"M52 q1hdnjc budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 5xurb0f budget agent\"",
+    "5. click \"M52 q1hdnjc budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\"",
     "8. click \"Run published v\"",
     "9. last response has \"status\":\"DONE\"",
-    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"d2e74114-b8c1-427c-a005-9c40af1229ca\"\"",
+    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"e804744e-fa0a-49a5-8382-76f43538ec07\"\"",
     "11. click \"Budgets, reservations and recovery\"",
     "12. see text \"Spent\"",
     "13. fill \"user_cost_per_day\" = 0.000001",
@@ -1051,10 +1051,10 @@
     "20. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/d2e74114-b8c1-427c-a005-9c40af1229ca/versions/1/approve",
-    "200 POST /api/v1/ai-agents/d2e74114-b8c1-427c-a005-9c40af1229ca/run",
+    "200 POST /api/v1/ai-agents/e804744e-fa0a-49a5-8382-76f43538ec07/versions/1/approve",
+    "200 POST /api/v1/ai-agents/e804744e-fa0a-49a5-8382-76f43538ec07/run",
     "200 PUT /api/v1/ai-agents/settings/governance",
-    "200 POST /api/v1/ai-agents/d2e74114-b8c1-427c-a005-9c40af1229ca/run",
+    "200 POST /api/v1/ai-agents/e804744e-fa0a-49a5-8382-76f43538ec07/run",
     "200 PUT /api/v1/ai-agents/settings/governance"
    ],
    "whitelisted_4xx": [],
@@ -1062,14 +1062,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"user_cost_per_day\":2",
-    "bytes": 148021
+    "bytes": 161664
    },
    "shots": {
     "before": "shots/AI-5b_cto/mobile-en-before.jpg",
     "after": "shots/AI-5b_cto/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-3|mobile.sw": {
@@ -1077,27 +1077,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 4528,
+   "ms": 3392,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/21d05378-3c78-4553-9a57-7c52cb17066a contains \"21d05378-3c78-4553-9a57-7c52cb17066a\"",
+    "3. backend readback GET /api/v1/ai-agents/cc104bac-a7e1-4517-b2a5-c833def4d4d2 contains \"cc104bac-a7e1-4517-b2a5-c833def4d4d2\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 5ysrhj9",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 q1npxaf",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/21d05378-3c78-4553-9a57-7c52cb17066a contains \"5ysrhj9\"",
+    "8. backend readback GET /api/v1/ai-agents/cc104bac-a7e1-4517-b2a5-c833def4d4d2 contains \"q1npxaf\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/21d05378-3c78-4553-9a57-7c52cb17066a/versions"
+    "201 POST /api/v1/ai-agents/cc104bac-a7e1-4517-b2a5-c833def4d4d2/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/21d05378-3c78-4553-9a57-7c52cb17066a",
-    "contains": "5ysrhj9",
+    "url": "/api/v1/ai-agents/cc104bac-a7e1-4517-b2a5-c833def4d4d2",
+    "contains": "q1npxaf",
     "bytes": 1452
    },
    "shots": {
@@ -1105,7 +1105,7 @@
     "after": "shots/AI-3/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-1@cto|mobile.sw": {
@@ -1113,29 +1113,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 45308,
+   "ms": 25803,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 8ba408a1-4f26-4175-8df3-36f1aa930192",
-    "3. API POST /api/v1/ai-agents/8ba408a1-4f26-4175-8df3-36f1aa930192/versions/1/request -> 200 contains \"M52 5yzyd7r approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id e77c6d5f-ff3e-45d0-8c33-50513b803f14",
+    "3. API POST /api/v1/ai-agents/e77c6d5f-ff3e-45d0-8c33-50513b803f14/versions/1/request -> 200 contains \"M52 q1s8fr5 approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 5yzyd7r approval agent\"",
+    "5. as m52_owner: 2. click \"M52 q1s8fr5 approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 5yzyd7r approval agent\"",
+    "10. click \"M52 q1s8fr5 approval agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 5yzyd7r: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 q1s8fr5: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Approve @ M52 5yzyd7r: send the POVU\"",
+    "14. as m52_owner: 7. click \"Approve @ M52 q1s8fr5: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/8ba408a1-4f26-4175-8df3-36f1aa930192 shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/8ba408a1-4f26-4175-8df3-36f1aa930192 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 5yzyd7r: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/e77c6d5f-ff3e-45d0-8c33-50513b803f14 shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/e77c6d5f-ff3e-45d0-8c33-50513b803f14 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 q1s8fr5: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/8ba408a1-4f26-4175-8df3-36f1aa930192/run"
+    "200 POST /api/v1/ai-agents/e77c6d5f-ff3e-45d0-8c33-50513b803f14/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1145,7 +1145,7 @@
     "after": "shots/AB-1_cto/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-2@cto|mobile.sw": {
@@ -1153,29 +1153,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 44611,
+   "ms": 17991,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 82fcfd55-4ab2-410a-8e5c-d911852790ed",
-    "3. API POST /api/v1/ai-agents/82fcfd55-4ab2-410a-8e5c-d911852790ed/versions/1/request -> 200 contains \"M52 5zyz7oi denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id 7b761fad-5707-43f4-81f4-94d8e399c43c",
+    "3. API POST /api/v1/ai-agents/7b761fad-5707-43f4-81f4-94d8e399c43c/versions/1/request -> 200 contains \"M52 q2c6ddx denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 5zyz7oi denial agent\"",
+    "5. as m52_owner: 2. click \"M52 q2c6ddx denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 5zyz7oi denial agent\"",
+    "10. click \"M52 q2c6ddx denial agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 5zyz7oi: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 q2c6ddx: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Deny @ M52 5zyz7oi: send the POVU\"",
+    "14. as m52_owner: 7. click \"Deny @ M52 q2c6ddx: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/82fcfd55-4ab2-410a-8e5c-d911852790ed shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/82fcfd55-4ab2-410a-8e5c-d911852790ed -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 5zyz7oi: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/7b761fad-5707-43f4-81f4-94d8e399c43c shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/7b761fad-5707-43f4-81f4-94d8e399c43c -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 q2c6ddx: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/82fcfd55-4ab2-410a-8e5c-d911852790ed/run"
+    "200 POST /api/v1/ai-agents/7b761fad-5707-43f4-81f4-94d8e399c43c/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1185,7 +1185,7 @@
     "after": "shots/AB-2_cto/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5|mobile.sw": {
@@ -1193,7 +1193,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 7435,
+   "ms": 3991,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -1218,14 +1218,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 149019
+    "bytes": 162662
    },
    "shots": {
     "before": "shots/AI-5/mobile-sw-before.jpg",
     "after": "shots/AI-5/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5b@cto|mobile.sw": {
@@ -1233,18 +1233,18 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
-   "ms": 9441,
+   "ms": 5223,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 860ffe4c-cc2c-43ed-a881-c090b285ceb0",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/860ffe4c-cc2c-43ed-a881-c090b285ceb0/versions/1/request -> 200 contains \"M52 6138xzd budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 9d2cc5df-1aef-4e94-9591-c94fa0e59a44",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/9d2cc5df-1aef-4e94-9591-c94fa0e59a44/versions/1/request -> 200 contains \"M52 q2t7d6v budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 6138xzd budget agent\"",
+    "5. click \"M52 q2t7d6v budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\"",
     "8. click \"Run published v\"",
     "9. last response has \"status\":\"DONE\"",
-    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"860ffe4c-cc2c-43ed-a881-c090b285ceb0\"\"",
+    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"9d2cc5df-1aef-4e94-9591-c94fa0e59a44\"\"",
     "11. click \"Budgets, reservations and recovery\"",
     "12. see text \"Spent\"",
     "13. fill \"user_cost_per_day\" = 0.000001",
@@ -1257,10 +1257,10 @@
     "20. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/860ffe4c-cc2c-43ed-a881-c090b285ceb0/versions/1/approve",
-    "200 POST /api/v1/ai-agents/860ffe4c-cc2c-43ed-a881-c090b285ceb0/run",
+    "200 POST /api/v1/ai-agents/9d2cc5df-1aef-4e94-9591-c94fa0e59a44/versions/1/approve",
+    "200 POST /api/v1/ai-agents/9d2cc5df-1aef-4e94-9591-c94fa0e59a44/run",
     "200 PUT /api/v1/ai-agents/settings/governance",
-    "200 POST /api/v1/ai-agents/860ffe4c-cc2c-43ed-a881-c090b285ceb0/run",
+    "200 POST /api/v1/ai-agents/9d2cc5df-1aef-4e94-9591-c94fa0e59a44/run",
     "200 PUT /api/v1/ai-agents/settings/governance"
    ],
    "whitelisted_4xx": [],
@@ -1268,14 +1268,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"user_cost_per_day\":2",
-    "bytes": 149361
+    "bytes": 163004
    },
    "shots": {
     "before": "shots/AI-5b_cto/mobile-sw-before.jpg",
     "after": "shots/AI-5b_cto/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-3|mobile.tr": {
@@ -1283,27 +1283,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 6138,
+   "ms": 3067,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/a84464ba-d668-476a-963a-e70cd179220a contains \"a84464ba-d668-476a-963a-e70cd179220a\"",
+    "3. backend readback GET /api/v1/ai-agents/11256fc5-3160-4b30-bbb0-b97c96b639cd contains \"11256fc5-3160-4b30-bbb0-b97c96b639cd\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 623ado3",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 q2z2ogc",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/a84464ba-d668-476a-963a-e70cd179220a contains \"623ado3\"",
+    "8. backend readback GET /api/v1/ai-agents/11256fc5-3160-4b30-bbb0-b97c96b639cd contains \"q2z2ogc\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/a84464ba-d668-476a-963a-e70cd179220a/versions"
+    "201 POST /api/v1/ai-agents/11256fc5-3160-4b30-bbb0-b97c96b639cd/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/a84464ba-d668-476a-963a-e70cd179220a",
-    "contains": "623ado3",
+    "url": "/api/v1/ai-agents/11256fc5-3160-4b30-bbb0-b97c96b639cd",
+    "contains": "q2z2ogc",
     "bytes": 1452
    },
    "shots": {
@@ -1311,7 +1311,7 @@
     "after": "shots/AI-3/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-1@cto|mobile.tr": {
@@ -1319,29 +1319,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 42166,
+   "ms": 20188,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 020c5e4a-5687-4bb8-9fd2-bd8c6c5a7b2f",
-    "3. API POST /api/v1/ai-agents/020c5e4a-5687-4bb8-9fd2-bd8c6c5a7b2f/versions/1/request -> 200 contains \"M52 62aiapf approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id 8a7370b1-2db4-4e5d-a942-28a2160dc505",
+    "3. API POST /api/v1/ai-agents/8a7370b1-2db4-4e5d-a942-28a2160dc505/versions/1/request -> 200 contains \"M52 q33gcm7 approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 62aiapf approval agent\"",
+    "5. as m52_owner: 2. click \"M52 q33gcm7 approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 62aiapf approval agent\"",
+    "10. click \"M52 q33gcm7 approval agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 62aiapf: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 q33gcm7: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Approve @ M52 62aiapf: send the POVU\"",
+    "14. as m52_owner: 7. click \"Approve @ M52 q33gcm7: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/020c5e4a-5687-4bb8-9fd2-bd8c6c5a7b2f shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/020c5e4a-5687-4bb8-9fd2-bd8c6c5a7b2f -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 62aiapf: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/8a7370b1-2db4-4e5d-a942-28a2160dc505 shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/8a7370b1-2db4-4e5d-a942-28a2160dc505 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 q33gcm7: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/020c5e4a-5687-4bb8-9fd2-bd8c6c5a7b2f/run"
+    "200 POST /api/v1/ai-agents/8a7370b1-2db4-4e5d-a942-28a2160dc505/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1351,7 +1351,7 @@
     "after": "shots/AB-1_cto/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AB-2@cto|mobile.tr": {
@@ -1359,29 +1359,29 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 24657,
+   "ms": 18177,
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id ccb9295a-2258-47ec-af69-300a7834bacf",
-    "3. API POST /api/v1/ai-agents/ccb9295a-2258-47ec-af69-300a7834bacf/versions/1/request -> 200 contains \"M52 6373edn denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id 44583e4c-8229-41c7-bd24-60bd67c8a958",
+    "3. API POST /api/v1/ai-agents/44583e4c-8229-41c7-bd24-60bd67c8a958/versions/1/request -> 200 contains \"M52 q3j284m denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 6373edn denial agent\"",
+    "5. as m52_owner: 2. click \"M52 q3j284m denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 6373edn denial agent\"",
+    "10. click \"M52 q3j284m denial agent\"",
     "11. click \"Run published v\"",
-    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6373edn: send the POVU weekly stock note?\"",
+    "12. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 q3j284m: send the POVU weekly stock note?\"",
     "13. as m52_owner: 6. open /dashboard/ai/agents",
-    "14. as m52_owner: 7. click \"Deny @ M52 6373edn: send the POVU\"",
+    "14. as m52_owner: 7. click \"Deny @ M52 q3j284m: send the POVU\"",
     "15. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
-    "16. API GET /api/v1/ai-agents/ccb9295a-2258-47ec-af69-300a7834bacf shows \"\"status\":\"DONE\"\"",
-    "17. API GET /api/v1/ai-agents/ccb9295a-2258-47ec-af69-300a7834bacf -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6373edn: send the POVU weekly stock note?\""
+    "16. API GET /api/v1/ai-agents/44583e4c-8229-41c7-bd24-60bd67c8a958 shows \"\"status\":\"DONE\"\"",
+    "17. API GET /api/v1/ai-agents/44583e4c-8229-41c7-bd24-60bd67c8a958 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "18. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 q3j284m: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/ccb9295a-2258-47ec-af69-300a7834bacf/run"
+    "200 POST /api/v1/ai-agents/44583e4c-8229-41c7-bd24-60bd67c8a958/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1391,7 +1391,7 @@
     "after": "shots/AB-2_cto/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5|mobile.tr": {
@@ -1399,7 +1399,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 8435,
+   "ms": 4061,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -1424,14 +1424,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 150359
+    "bytes": 164002
    },
    "shots": {
     "before": "shots/AI-5/mobile-tr-before.jpg",
     "after": "shots/AI-5/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-5b@cto|mobile.tr": {
@@ -1439,18 +1439,18 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
-   "ms": 18267,
+   "ms": 5274,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 05653ca5-4e0d-45d4-8c20-28f673bf2c8b",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/05653ca5-4e0d-45d4-8c20-28f673bf2c8b/versions/1/request -> 200 contains \"M52 63wrhi0 budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 34abac9d-ab69-4058-b6b0-ea45f340696d",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/34abac9d-ab69-4058-b6b0-ea45f340696d/versions/1/request -> 200 contains \"M52 q40a85y budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 63wrhi0 budget agent\"",
+    "5. click \"M52 q40a85y budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\"",
     "8. click \"Run published v\"",
     "9. last response has \"status\":\"DONE\"",
-    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"05653ca5-4e0d-45d4-8c20-28f673bf2c8b\"\"",
+    "10. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"34abac9d-ab69-4058-b6b0-ea45f340696d\"\"",
     "11. click \"Budgets, reservations and recovery\"",
     "12. see text \"Spent\"",
     "13. fill \"user_cost_per_day\" = 0.000001",
@@ -1463,10 +1463,10 @@
     "20. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/05653ca5-4e0d-45d4-8c20-28f673bf2c8b/versions/1/approve",
-    "200 POST /api/v1/ai-agents/05653ca5-4e0d-45d4-8c20-28f673bf2c8b/run",
+    "200 POST /api/v1/ai-agents/34abac9d-ab69-4058-b6b0-ea45f340696d/versions/1/approve",
+    "200 POST /api/v1/ai-agents/34abac9d-ab69-4058-b6b0-ea45f340696d/run",
     "200 PUT /api/v1/ai-agents/settings/governance",
-    "200 POST /api/v1/ai-agents/05653ca5-4e0d-45d4-8c20-28f673bf2c8b/run",
+    "200 POST /api/v1/ai-agents/34abac9d-ab69-4058-b6b0-ea45f340696d/run",
     "200 PUT /api/v1/ai-agents/settings/governance"
    ],
    "whitelisted_4xx": [],
@@ -1474,14 +1474,14 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"user_cost_per_day\":2",
-    "bytes": 150701
+    "bytes": 164344
    },
    "shots": {
     "before": "shots/AI-5b_cto/mobile-tr-before.jpg",
     "after": "shots/AI-5b_cto/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "b9c831d226ce3571e392059b0a008b8026565dae",
    "tree_dirty": false
   },
   "AI-1p@data_manager|desktop.en": {
