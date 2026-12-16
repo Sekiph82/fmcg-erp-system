@@ -16406,7 +16406,12 @@
   "Collect screen": "Collect screen",
   "Send visit": "Send visit",
   "Send order": "Send order",
-  "Send collection": "Send collection"
+  "Send collection": "Send collection",
+  "Credentials missing": "Credentials missing",
+  "Disabled by default": "Disabled by default",
+  "The connection test could not be run.": "The connection test could not be run.",
+  "Last test": "Last test",
+  "E-commerce and IoT machine sync": "E-commerce and IoT machine sync"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32815,7 +32820,12 @@
   "Collect screen": "Skrini ya kukusanya",
   "Send visit": "Tuma ziara",
   "Send order": "Tuma agizo",
-  "Send collection": "Tuma makusanyo"
+  "Send collection": "Tuma makusanyo",
+  "Credentials missing": "Vitambulisho havipo",
+  "Disabled by default": "Imezimwa awali",
+  "The connection test could not be run.": "Jaribio la muunganisho halikuweza kuendeshwa.",
+  "Last test": "Jaribio la mwisho",
+  "E-commerce and IoT machine sync": "Usawazishaji wa biashara ya mtandaoni na mashine za IoT"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49224,6 +49234,11 @@
   "Collect screen": "Tahsilat ekranı",
   "Send visit": "Ziyareti gönder",
   "Send order": "Siparişi gönder",
-  "Send collection": "Tahsilatı gönder"
+  "Send collection": "Tahsilatı gönder",
+  "Credentials missing": "Kimlik bilgileri eksik",
+  "Disabled by default": "Varsayılan olarak kapalı",
+  "The connection test could not be run.": "Bağlantı testi çalıştırılamadı.",
+  "Last test": "Son test",
+  "E-commerce and IoT machine sync": "E-ticaret ve IoT makine senkronizasyonu"
  }
 }

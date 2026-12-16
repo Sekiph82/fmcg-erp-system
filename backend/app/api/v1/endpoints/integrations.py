@@ -1054,6 +1054,16 @@ async def integration_console(db: AsyncSession = Depends(get_db)):
     return await console.overview(db)
 
 
+@router.post("/console/{provider}/test", dependencies=[Depends(require_permission("integrations", "edit"))])
+async def integration_console_test(provider: str, db: AsyncSession = Depends(get_db)):
+    """Real connection test of one connector: OK | AUTH_FAILED | PERMISSION_MISSING | UNREACHABLE | NOT_CONFIGURED."""
+    from app.services import integration_console_service as console
+    try:
+        return await console.run_connection_test(db, provider)
+    except console.SyncRefused as e:
+        raise HTTPException(e.status, e.detail)
+
+
 @router.post("/console/{provider}/sync", dependencies=[Depends(require_permission("integrations", "edit"))])
 async def integration_console_sync(provider: str, db: AsyncSession = Depends(get_db),
                                    current_user=Depends(get_current_user)):

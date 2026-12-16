@@ -38,7 +38,8 @@ CRED_KEY = {"MPESA_DARAJA": "mpesa", "WHATSAPP": "whatsapp"}
 LOG_PROVIDER = {"ECOMMERCE_SYNC": IntegrationProvider.SHOPIFY,
                 "IOT": IntegrationProvider.IOT,
                 "BARCODE_PRINTING": IntegrationProvider.BARCODE}
-SYNCABLE = {"EMAIL_SYNC", "ECOMMERCE_SYNC"}
+ADS_ADAPTER = {"META_ADS": "meta", "GOOGLE_ADS": "google", "LINKEDIN_ADS": "linkedin", "TIKTOK_ADS": "tiktok"}
+TEST_REF = "console-test:"  # IntegrationLog.reference prefix for console connection tests
 
 def scrub(text: Optional[str]) -> Optional[str]:
     """Error text safe to show: no credential-looking values, no user:pass@ in URLs, bounded length."""
@@ -63,7 +64,7 @@ async def _runs(db: AsyncSession, key: str) -> list[IntegrationLog]:
     cond = IntegrationLog.reference == LOG_REF + key
     if prov is not None:
         cond = cond | (IntegrationLog.provider == prov)
-    q = select(IntegrationLog).where(cond, IntegrationLog.status.in_(
+    q = select(IntegrationLog).where(cond, IntegrationLog.integration_type != "TEST", IntegrationLog.status.in_(
         [IntegrationLogStatus.SUCCESS, IntegrationLogStatus.FAILED])).order_by(IntegrationLog.created_at.desc()).limit(20)
     return list((await db.execute(q)).scalars().all())
 
@@ -101,8 +102,15 @@ async def _webhooks(db: AsyncSession) -> dict:
 
 
 def _configured(key: str, creds: dict, mail: dict) -> Optional[bool]:
+    if key in ("AFRICAS_TALKING_SMS", "TWILIO_SMS"):   # one SMS credential set; only the selected provider is "connected"
+        want = "africastalking" if key == "AFRICAS_TALKING_SMS" else "twilio"
+        return bool(creds.get("sms")) and settings.SMS_PROVIDER == want
     if key in CRED_KEY:
         return creds.get(CRED_KEY[key], False)
+    from app.core.integration_capabilities import get_integration_capability
+    cap = get_integration_capability(key)
+    if cap is not None and cap.credential_provider and cap.credential_provider in creds and key not in ("EMAIL_SYNC",):
+        return creds[cap.credential_provider]
     if key == "EMAIL_SYNC":
         return mail["connected"] > 0
     if key == "ECOMMERCE_SYNC":
@@ -113,6 +121,28 @@ def _configured(key: str, creds: dict, mail: dict) -> Optional[bool]:
     if key == "AI_PROVIDERS":
         return bool(settings.AI_CONFIGURED)
     return None  # built-in / file-based: no credential to set
+
+
+async def _last_test(db: AsyncSession, key: str) -> Optional[dict]:
+    row = (await db.execute(select(IntegrationLog).where(IntegrationLog.reference == TEST_REF + key)
+                            .order_by(IntegrationLog.created_at.desc()).limit(1))).scalar_one_or_none()
+    if row is None:
+        return None
+    import json
+    try:
+        state = json.loads(row.response_payload or "{}").get("state")
+    except ValueError:
+        state = None
+    return {"state": state, "at": row.created_at, "detail": scrub(row.error_message)}
+
+
+async def _ads_runs(db: AsyncSession, key: str) -> dict:
+    """Ad-account sync evidence (each account records its last sync / error)."""
+    from app.models.crm import AdAccount
+    rows = (await db.execute(select(AdAccount).where(AdAccount.provider == ADS_ADAPTER[key]))).scalars().all()
+    bad = next((a for a in rows if a.status != "ACTIVE" or a.last_error), None)
+    return {"accounts": len(rows), "last_ok": max((a.last_sync_at for a in rows if a.last_sync_at and a.status == "ACTIVE"), default=None),
+            "error": scrub(bad.last_error or bad.status) if bad else None}
 
 
 async def overview(db: AsyncSession) -> dict:
@@ -136,6 +166,9 @@ async def overview(db: AsyncSession) -> dict:
             streak = 0  # mailboxes synced fine after the failed manual run
         if key == "EMAIL_SYNC" and mail["connected"]:  # the mailbox loop records its result on each account
             last_ok = mail["last_sync_at"] or last_ok
+        ads = await _ads_runs(db, key) if key in ADS_ADAPTER else None
+        if ads and ads["last_ok"] and (last_ok is None or ads["last_ok"] > last_ok):
+            last_ok = ads["last_ok"]
         if status == Cap.DISABLED:
             health = "DISABLED"   # off by default (owner decision) until enabled
         elif status == Cap.STUB_ONLY:
@@ -145,6 +178,8 @@ async def overview(db: AsyncSession) -> dict:
         elif configured is False:
             health = "NOT_CONNECTED"
         elif key == "EMAIL_SYNC" and mail["with_errors"]:
+            health = "FAILING"
+        elif ads and ads["error"]:
             health = "FAILING"
         elif streak:
             health = "FAILING"
@@ -158,20 +193,17 @@ async def overview(db: AsyncSession) -> dict:
             "credentials": None if configured is None else ("SET" if configured else "NOT_SET"),
             "last_success_at": last_ok, "last_failure_at": last_fail.created_at if last_fail else None,
             "last_error": scrub(mail["last_error"] if key == "EMAIL_SYNC" and mail["with_errors"] else
+                                ads["error"] if ads and ads["error"] else
                                 (last_fail.error_message if last_fail and streak else None)),
             "consecutive_failures": streak,
             "next_retry_at": retry_at if retry_at and retry_at > now else None,
-            "can_sync": key in SYNCABLE and health not in ("STUB_ONLY", "NOT_CONNECTED"),
+            "can_sync": key in SYNC_OPS and health not in ("STUB_ONLY", "NOT_CONNECTED", "DISABLED"),
+            "can_test": cap.live_capable and health not in ("STUB_ONLY", "DISABLED"),
+            "last_test": await _last_test(db, key),
+            "connector_code": cap.connector_code or None, "category": cap.category,
+            "sla_minutes": cap.sla_minutes, "version": cap.version,
             "screen": cap.frontend_route, "notes": cap.notes,
         })
-    for name in ("sms", "email"):  # outbound channels kept in the credential store
-        label = {"sms": "SMS", "email": "Outgoing e-mail (SMTP)"}[name]
-        rows.append({"provider": name.upper() if name == "sms" else "SMTP", "label": label,
-                     "capability": "LIVE_READY" if creds.get(name) else "DISABLED",
-                     "health": "NO_DATA" if creds.get(name) else "NOT_CONNECTED",
-                     "credentials": "SET" if creds.get(name) else "NOT_SET", "last_success_at": None,
-                     "last_failure_at": None, "last_error": None, "consecutive_failures": 0, "next_retry_at": None,
-                     "can_sync": False, "screen": "/dashboard/integrations/provider-keys", "notes": ""})
     mappings = {
         "ecommerce_orders": await _counts(db, EcommerceOrderMapping),
         "ecommerce_products": await _counts(db, EcommerceProductMapping),
@@ -179,6 +211,87 @@ async def overview(db: AsyncSession) -> dict:
         "webhooks": await _webhooks(db),
     }
     return {"connectors": rows, "mappings": mappings, "generated_at": now}
+
+
+# ── manual sync operations, one per connector that has a real sync (M60 INT-042 / G-01) ──────────────────────────
+# each returns (ok, result dict, error text or None); a failed or partial run is reported as failed
+
+async def _op_email(db, user):
+    from app.services.email_mailbox_service import sync_all
+    r = await sync_all(db)
+    ok = r["failed"] == 0
+    return ok, {"accounts": r["accounts"], "imported": r["imported"], "failed": r["failed"]}, \
+        None if ok else f"{r['failed']} mailbox(es) failed; see the mailbox error."
+
+
+async def _op_shopify(db, user):  # Shopify order import
+    from app.services import shopify_service as shopify
+    client = shopify.ShopifyClient.from_settings()
+    try:
+        res = await shopify.import_orders(db, client, None, user.id, limit=50)
+    finally:
+        await client.aclose()
+    ok = not res.errors and not res.failed  # a partial import is reported as failed, with its errors
+    return ok, {"imported": res.imported, "failed": res.failed}, None if ok else "; ".join(res.errors[:3])
+
+
+def _op_ads(key: str):
+    async def op(db, user):
+        from datetime import date, timedelta
+        from app.models.crm import AdAccount
+        from app.services import ads_service
+        from app.services.ads_adapters import AdsError
+        accounts = (await db.execute(select(AdAccount).where(AdAccount.provider == ADS_ADAPTER[key]))).scalars().all()
+        if not accounts:
+            return False, {"accounts": 0}, "No ad account is registered for this platform yet."
+        rows, errors = 0, []
+        for acct in accounts:
+            try:
+                rows += (await ads_service.sync(db, acct, date.today() - timedelta(days=7), date.today()))["rows"]
+            except AdsError as e:
+                errors.append(f"{acct.name}: {e}")
+        return not errors, {"accounts": len(accounts), "rows": rows}, "; ".join(errors[:3]) or None
+    return op
+
+
+async def _op_cbk(db, user):
+    from app.services import cbk_rates
+    r = await cbk_rates.fetch_and_store(db)
+    return True, {k: (str(v) if not isinstance(v, (int, float, str, bool, type(None))) else v) for k, v in r.items()}, None
+
+
+async def _op_pesapal(db, user):  # re-query card payments that are not final, so a missed IPN still settles
+    from app.services import card_payment_service
+    return True, {"rechecked": await card_payment_service.poll_open(db)}, None
+
+
+async def _op_social(db, user):
+    from app.services import social_service
+    return True, {"published": await social_service.publish_due(db), "reconciled": await social_service.reconcile_due(db)}, None
+
+
+SYNC_OPS = {"EMAIL_SYNC": _op_email, "ECOMMERCE_SYNC": _op_shopify, "CBK_FOREX": _op_cbk, "PESAPAL": _op_pesapal,
+            "SOCIAL_PUBLISHING": _op_social, **{k: _op_ads(k) for k in ADS_ADAPTER}}
+
+
+async def run_connection_test(db: AsyncSession, key: str) -> dict:
+    """Run a connector's real connection test and record it (never an `OK` without a probe)."""
+    from app.core.integration_capabilities import get_integration_capability
+    from app.services import connector_test_service as cts
+    key = key.upper()
+    cap = get_integration_capability(key)
+    if cap is None or cap.status == Cap.PLANNED:
+        raise SyncRefused(404, "Unknown connector.")
+    out = await cts.test_connection(db, key)
+    if out["state"] != cts.NOT_CONFIGURED:      # nothing was tried for a connector that has no credentials yet
+        from app.services.integration_service import log_call
+        await log_call(db, provider=LOG_PROVIDER.get(key, IntegrationProvider.GENERIC), integration_type="TEST",
+                       endpoint=f"console-test/{key}", response_payload={"state": out["state"]}, reference=TEST_REF + key,
+                       status=IntegrationLogStatus.SUCCESS if out["state"] == cts.OK else IntegrationLogStatus.FAILED,
+                       error_message=None if out["state"] == cts.OK else scrub(out["detail"]),
+                       duration_ms=out.get("latency_ms"))
+        await db.commit()
+    return {**out, "detail": scrub(out["detail"])}
 
 
 class SyncRefused(Exception):
@@ -209,7 +322,7 @@ async def run_sync(db: AsyncSession, key: str, user) -> dict:
         raise SyncRefused(404, "Unknown connector.")
     if row["health"] == "STUB_ONLY":
         raise SyncRefused(501, {"provider": key, "status": "STUB_ONLY", "detail": "This connector is not implemented; nothing was synchronised."})
-    if key not in SYNCABLE:
+    if key not in SYNC_OPS:
         raise SyncRefused(409, "This connector has no manual sync; it runs on its own events.")
     if row["health"] == "NOT_CONNECTED":
         raise SyncRefused(409, "Connect this provider first (credentials are not set); nothing was synchronised.")
@@ -223,22 +336,7 @@ async def run_sync(db: AsyncSession, key: str, user) -> dict:
     started = datetime.now(timezone.utc)
     prov = LOG_PROVIDER.get(key, IntegrationProvider.GENERIC)
     try:
-        if key == "EMAIL_SYNC":
-            from app.services.email_mailbox_service import sync_all
-            r = await sync_all(db)
-            ok = r["failed"] == 0
-            result = {"accounts": r["accounts"], "imported": r["imported"], "failed": r["failed"]}
-            err = None if ok else f"{r['failed']} mailbox(es) failed; see the mailbox error."
-        else:  # ECOMMERCE_SYNC: Shopify order import
-            from app.services import shopify_service as shopify
-            client = shopify.ShopifyClient.from_settings()
-            try:
-                res = await shopify.import_orders(db, client, None, user.id, limit=50)
-            finally:
-                await client.aclose()
-            ok = not res.errors and not res.failed  # a partial import is reported as failed, with its errors
-            result = {"imported": res.imported, "failed": res.failed}
-            err = None if ok else "; ".join(res.errors[:3])
+        ok, result, err = await SYNC_OPS[key](db, user)
     except Exception as e:  # provider error: record it, never claim success
         await db.rollback()
         ok, result, err = False, {}, f"{type(e).__name__}: {e}"

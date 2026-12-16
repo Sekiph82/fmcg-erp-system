@@ -220,6 +220,7 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
 _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     IntegrationCapability(
         provider="META_ADS",
+        sync_op="META_ADS",
         label="Meta Ads (Facebook / Instagram)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="meta_ads",
@@ -238,6 +239,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="GOOGLE_ADS",
+        sync_op="GOOGLE_ADS",
         label="Google Ads",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="google_ads",
@@ -256,6 +258,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="LINKEDIN_ADS",
+        sync_op="LINKEDIN_ADS",
         label="LinkedIn Ads",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="linkedin_ads",
@@ -274,6 +277,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="TIKTOK_ADS",
+        sync_op="TIKTOK_ADS",
         label="TikTok Ads",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="tiktok_ads",
@@ -292,6 +296,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="SOCIAL_PUBLISHING",
+        sync_op="SOCIAL_PUBLISHING",
         label="Social publishing (Facebook, Instagram, LinkedIn, TikTok, YouTube, X)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="social_publishing",
@@ -411,6 +416,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="PESAPAL",
+        sync_op="PESAPAL",
         label="PesaPal card payments",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="pesapal",
@@ -570,6 +576,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="CBK_FOREX",
+        sync_op="CBK_FOREX",
         label="CBK daily forex rates",
         status=IntegrationCapabilityStatus.LIVE_READY,
         connector_code="cbk_forex",

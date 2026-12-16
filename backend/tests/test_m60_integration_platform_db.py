@@ -183,3 +183,60 @@ async def test_pesapal_probe_and_marketplace_test_endpoint_are_not_blanket_ok():
             for inst in (await db.execute(select(PluginInstallation).where(PluginInstallation.tenant_key == "m60-t"))).scalars():
                 await db.delete(inst)
             await db.commit()
+
+
+async def test_console_covers_every_registry_connector_with_test_and_manual_sync(monkeypatch):
+    import httpx
+    from types import SimpleNamespace
+    from sqlalchemy import select
+    from app.core.config import settings
+    from app.core.integration_capabilities import IntegrationCapabilityStatus as St, CAPABILITIES
+    from app.core.provider_http import set_test_transport
+    from app.db.session import AsyncSessionLocal
+    from app.models.crm import AdAccount
+    from app.services import ads_service, integration_console_service as console
+
+    sync_caps = {c.provider for c in CAPABILITIES if c.sync_op}
+    assert set(console.SYNC_OPS) == sync_caps                       # a sync operation exists exactly where the registry says
+    async with AsyncSessionLocal() as db:
+        ov = await console.overview(db)
+        rows = {r["provider"]: r for r in ov["connectors"]}
+        assert set(rows) == {c.provider for c in CAPABILITIES if c.status != St.PLANNED}   # nothing hidden, nothing invented
+        assert rows["GMAIL_SYNC"]["health"] == "DISABLED" and rows["META_ADS"]["credentials"] == "NOT_SET"
+        assert rows["META_ADS"]["can_test"] and rows["AFRICAS_TALKING_SMS"]["credentials"] == "NOT_SET"
+        assert all({"health", "last_success_at", "last_error", "credentials", "can_test", "last_test"} <= set(r) for r in rows.values())
+
+        # connection test: not configured -> NOT_CONFIGURED and nothing logged; configured -> recorded
+        r = await console.run_connection_test(db, "META_ADS")
+        assert r["state"] == "NOT_CONFIGURED"
+        monkeypatch.setattr(settings, "META_ADS_ACCESS_TOKEN", "EAAB-secret-1")
+        monkeypatch.setattr(settings, "META_ADS_API_URL", "http://graph.test")
+        set_test_transport(httpx.MockTransport(lambda req: httpx.Response(400, json={"error": {"code": 190, "message": "bad token"}})))
+        try:
+            r = await console.run_connection_test(db, "META_ADS")
+            assert r["state"] == "AUTH_FAILED" and "EAAB-secret-1" not in str(r)
+        finally:
+            set_test_transport(None)
+        row = next(x for x in (await console.overview(db))["connectors"] if x["provider"] == "META_ADS")
+        assert row["last_test"]["state"] == "AUTH_FAILED"
+        with pytest.raises(console.SyncRefused):
+            await console.run_connection_test(db, "WOOCOMMERCE")        # planned: not a connector yet
+
+        # manual sync of an ads connector goes to the ads service for each registered account
+        acct = AdAccount(provider="meta", external_id="act_m60", name="POVU Meta", currency="KES")
+        db.add(acct)
+        await db.commit()
+        calls = []
+
+        async def fake_sync(db_, a, since, until):
+            calls.append(a.external_id)
+            a.last_sync_at = __import__("datetime").datetime.now(__import__("datetime").timezone.utc)
+            return {"rows": 3}
+        monkeypatch.setattr(ads_service, "sync", fake_sync)
+        out = await console.run_sync(db, "META_ADS", SimpleNamespace(id=None, is_superuser=True))
+        assert out["status"] == "SUCCESS" and out["result"] == {"accounts": 1, "rows": 3} and calls == ["act_m60"]
+        with pytest.raises(console.SyncRefused) as e:
+            await console.run_sync(db, "WEBHOOKS", SimpleNamespace(id=None))
+        assert e.value.status == 409                                  # no sync operation: refused, never faked
+        await db.delete(acct)
+        await db.commit()
