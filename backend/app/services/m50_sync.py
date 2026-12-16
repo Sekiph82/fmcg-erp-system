@@ -12,9 +12,9 @@ import uuid
 from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 from types import SimpleNamespace
-from typing import Any, Optional
+from typing import Any, NamedTuple, Optional
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.m50_data_sso import SyncConflict, SyncOptions, SyncProposal
@@ -123,13 +123,49 @@ async def resolve(db: AsyncSession, spec: dict, vals: dict, cache: dict) -> dict
 
 class ModelAdapter:
     immutable = False
+    bulk = False                 # M60: True = creates/updates may be deferred and flushed per block (see data_sync_service.run_in)
+    _cache = None
+    _absent: set = frozenset()
 
     def __init__(self, db, spec, **_):
         self.db, self.spec = db, spec
         self.M = _cls(spec["model"])
         self.keycol = getattr(self.M, spec["key"])
+        from sqlalchemy import String
+        from sqlalchemy.dialects.postgresql import UUID as PGUUID
+        idc = self.M.__table__.c.get("id")
+        # bulk needs a text natural key (prefetch by IN) and a client-side UUID primary key (known before the INSERT)
+        self.bulk = (isinstance(self.keycol.type, String) and idc is not None and isinstance(idc.type, PGUUID)
+                     and idc.default is not None and idc.server_default is None)
+
+    async def prefetch(self, keys: list[str]) -> None:
+        """Load the records of these natural keys in one query (FOR UPDATE), so find() answers from memory for the block."""
+        if not self.bulk:
+            return
+        found = (await self.db.execute(select(self.M).where(self.keycol.in_(list(set(keys)))).with_for_update())).scalars().all()
+        self._cache = {str(getattr(o, self.spec["key"])): o for o in found}
+        self._absent = {str(k) for k in keys} - set(self._cache)
+
+    def reset_cache(self) -> None:
+        self._cache, self._absent = None, frozenset()
+
+    def build(self, vals):
+        """A new record queued in the session without flushing (bulk adapters only); its id is assigned here."""
+        obj = self.M(**vals)
+        if getattr(obj, "id", None) is None:
+            obj.id = uuid.uuid4()
+        self.db.add(obj)
+        if self._cache is not None:
+            self._cache[str(getattr(obj, self.spec["key"]))] = obj
+        return obj
 
     async def find(self, key, vals=None):
+        if self._cache is not None:
+            k = str(key)
+            if k in self._cache:
+                return self._cache[k]
+            if k in self._absent:
+                return None
         return (await self.db.execute(select(self.M).where(self.keycol == key).with_for_update())).scalar_one_or_none()
 
     async def create(self, vals):
@@ -173,6 +209,14 @@ class ModelAdapter:
 
 
 class CustomObjectAdapter(ModelAdapter):
+    bulk = False
+
+    async def prefetch(self, keys):
+        return None
+
+    def build(self, vals):
+        raise NotImplementedError          # custom objects are written through custom_object_service
+
     def __init__(self, db, spec, actor=None, **_):
         from app.models.custom_objects import CustomObjectRecord
         self.db, self.spec, self.actor, self.M, self.t = db, spec, actor, CustomObjectRecord, spec["type"]
@@ -220,6 +264,13 @@ def _plain(d: dict) -> dict:
 class AssocAdapter:
     """Links: contact → record, or custom-object record → record. Existing links are never changed, only created/removed."""
     immutable = True
+    bulk = False
+
+    async def prefetch(self, keys):
+        return None
+
+    def reset_cache(self) -> None:
+        return None
 
     def __init__(self, db, spec, **_):
         from app.models.crm import CRMContactAssociation
@@ -314,8 +365,40 @@ def record_conflicts(db: AsyncSession, sync_id, run_id, key: str, changes: dict)
 
 # ── export (outbound) ────────────────────────────────────────────────────────
 
-async def export_rows(db: AsyncSession, spec: dict, since: Optional[datetime], opts: dict, actor=None, limit: int = 1000) -> list[tuple]:
-    """[(updated_at, {field: value})] changed after `since`, with natural keys instead of ids; read-only for the ERP."""
+class Cursor(NamedTuple):
+    """M60 INT-008: export position = (updated_at, id). Rows sharing one updated_at are told apart by id, so a page boundary
+    inside a group of identical timestamps loses nothing. `id` None = a legacy timestamp-only cursor (strictly after ts)."""
+    ts: datetime
+    id: Optional[str] = None
+
+
+def as_cursor(since) -> Optional[Cursor]:
+    """Accepts None, a legacy datetime, a Cursor or a (ts, id) pair."""
+    if since is None or isinstance(since, Cursor):
+        return since
+    if isinstance(since, datetime):
+        return Cursor(since, None)
+    return Cursor(*since)
+
+
+def page_after(q, M, since):
+    """Order by (updated_at, id) and keep rows strictly after the cursor."""
+    c = as_cursor(since)
+    if c is not None:
+        if c.id is None:
+            q = q.where(M.updated_at > c.ts)
+        else:
+            q = q.where(or_(M.updated_at > c.ts, and_(M.updated_at == c.ts, M.id > uuid.UUID(str(c.id)))))
+    return q.order_by(M.updated_at, M.id)
+
+
+def _cur(o) -> Cursor:
+    return Cursor(o.updated_at, str(o.id))
+
+
+async def export_rows(db: AsyncSession, spec: dict, since, opts: dict, actor=None, limit: int = 1000) -> list[tuple]:
+    """[(Cursor(updated_at, id), {field: value})] after `since` (a Cursor, or a legacy timestamp), in (updated_at, id) order,
+    with natural keys instead of ids; read-only for the ERP. Continue from rows[-1][0]. Cursor is a tuple (ts, id)."""
     name = spec.get("export")
     if name:
         return await globals()["_export_" + name](db, since, limit)
@@ -323,12 +406,11 @@ async def export_rows(db: AsyncSession, spec: dict, since: Optional[datetime], o
         from app.services.data_sync_service import SyncError
         raise SyncError(422, "Associations are synchronised inbound only.")
     ad = adapter(db, spec, actor)
-    q = select(ad.M).order_by(ad.M.updated_at)
+    q = select(ad.M)
     if spec.get("adapter") == "co":
         from app.services import custom_object_service as co
-        q = co.visible(select(ad.M).where(ad.M.type_id == spec["type"].id).order_by(ad.M.updated_at), actor)
-    if since:
-        q = q.where(ad.M.updated_at > since)
+        q = co.visible(select(ad.M).where(ad.M.type_id == spec["type"].id), actor)
+    q = page_after(q, ad.M, since)
     out = []
     for o in (await db.execute(q.limit(limit))).scalars():
         row = dict(o.data) if spec.get("adapter") == "co" else {k: getattr(o, k, None) for k in spec["fields"] if k not in (spec.get("refs") or {})}
@@ -337,21 +419,20 @@ async def export_rows(db: AsyncSession, spec: dict, since: Optional[datetime], o
             ts = TARGETS[tgt]
             rid = getattr(o, col, None)
             row[fld] = (await db.execute(select(getattr(_cls(ts["model"]), ts["key"])).where(_cls(ts["model"]).id == rid))).scalar_one_or_none() if rid else None
-        out.append((o.updated_at, row))
+        out.append((_cur(o), row))
     return out
 
 
 async def _export_sales_orders(db, since, limit):
     from app.models.master import Product
     from app.models.sales import Customer, SalesOrder, SOLine
-    q = select(SalesOrder, Customer.code).join(Customer, Customer.id == SalesOrder.customer_id).order_by(SalesOrder.updated_at)
-    if since:
-        q = q.where(SalesOrder.updated_at > since)
+    q = select(SalesOrder, Customer.code).join(Customer, Customer.id == SalesOrder.customer_id)
+    q = page_after(q, SalesOrder, since)
     out = []
     for so, ccode in (await db.execute(q.limit(limit))).all():
         lines = (await db.execute(select(Product.sku, SOLine.ordered_quantity, SOLine.unit_price).join(Product, Product.id == SOLine.product_id)
                                   .where(SOLine.so_id == so.id).order_by(SOLine.line_no))).all()
-        out.append((so.updated_at, {"order_no": so.order_no, "customer_code": ccode, "order_date": so.order_date,
+        out.append((_cur(so), {"order_no": so.order_no, "customer_code": ccode, "order_date": so.order_date,
                                     "requested_delivery_date": so.requested_delivery_date, "currency": so.currency,
                                     "status": so.status.value, "notes": so.notes,
                                     "lines": [{"sku": s, "quantity": q_, "unit_price": p} for s, q_, p in lines]}))
@@ -361,16 +442,15 @@ async def _export_sales_orders(db, since, limit):
 async def _export_purchase_orders(db, since, limit):
     from app.models.master import Material, Product, Supplier
     from app.models.procurement import POLine, PurchaseOrder
-    q = select(PurchaseOrder, Supplier.code).join(Supplier, Supplier.id == PurchaseOrder.supplier_id).order_by(PurchaseOrder.updated_at)
-    if since:
-        q = q.where(PurchaseOrder.updated_at > since)
+    q = select(PurchaseOrder, Supplier.code).join(Supplier, Supplier.id == PurchaseOrder.supplier_id)
+    q = page_after(q, PurchaseOrder, since)
     out = []
     for po, scode in (await db.execute(q.limit(limit))).all():
         lines = (await db.execute(select(Material.code, Product.sku, POLine.ordered_quantity, POLine.unit_price)
                                   .select_from(POLine).outerjoin(Material, Material.id == POLine.material_id)
                                   .outerjoin(Product, Product.id == POLine.product_id).where(POLine.po_id == po.id)
                                   .order_by(POLine.line_no))).all()
-        out.append((po.updated_at, {"po_no": po.po_no, "supplier_code": scode, "order_date": po.order_date,
+        out.append((_cur(po), {"po_no": po.po_no, "supplier_code": scode, "order_date": po.order_date,
                                     "expected_delivery_date": po.expected_delivery_date, "currency": po.currency,
                                     "payment_terms": po.payment_terms, "status": po.status.value, "notes": po.notes,
                                     "lines": [{"material_code": m, "sku": s, "quantity": q_, "unit_price": p} for m, s, q_, p in lines]}))
@@ -380,10 +460,9 @@ async def _export_purchase_orders(db, since, limit):
 async def _export_invoices(db, since, limit):
     from app.models.sales import Customer, Invoice, SalesOrder
     q = (select(Invoice, SalesOrder.order_no, Customer.code).join(SalesOrder, SalesOrder.id == Invoice.so_id)
-         .join(Customer, Customer.id == Invoice.customer_id).order_by(Invoice.updated_at))
-    if since:
-        q = q.where(Invoice.updated_at > since)
-    return [(i.updated_at, {"invoice_no": i.invoice_no, "order_no": o, "customer_code": c, "invoice_date": i.invoice_date,
+         .join(Customer, Customer.id == Invoice.customer_id))
+    q = page_after(q, Invoice, since)
+    return [(_cur(i), {"invoice_no": i.invoice_no, "order_no": o, "customer_code": c, "invoice_date": i.invoice_date,
                             "due_date": i.due_date, "status": i.status.value, "currency": i.currency, "subtotal": i.subtotal,
                             "tax_amount": i.tax_amount, "total_amount": i.total_amount, "paid_amount": i.paid_amount})
             for i, o, c in (await db.execute(q.limit(limit))).all()]
@@ -394,10 +473,9 @@ async def _export_stock(db, since, limit):
     from app.models.master import Material, Product, Warehouse
     q = (select(Stock, Product.sku, Material.code, Warehouse.code).select_from(Stock)
          .outerjoin(Product, Product.id == Stock.product_id).outerjoin(Material, Material.id == Stock.material_id)
-         .join(Warehouse, Warehouse.id == Stock.warehouse_id).order_by(Stock.updated_at))
-    if since:
-        q = q.where(Stock.updated_at > since)
-    return [(s.updated_at, {"stock_key": f"{w}:{sku or mc}:{s.lot_id or ''}", "sku": sku, "material_code": mc, "warehouse_code": w,
+         .join(Warehouse, Warehouse.id == Stock.warehouse_id))
+    q = page_after(q, Stock, since)
+    return [(_cur(s), {"stock_key": f"{w}:{sku or mc}:{s.lot_id or ''}", "sku": sku, "material_code": mc, "warehouse_code": w,
                             "quantity_on_hand": s.quantity_on_hand, "quantity_reserved": s.quantity_reserved,
                             "quantity_available": s.quantity_available, "is_blocked": s.is_blocked})
             for s, sku, mc, w in (await db.execute(q.limit(limit))).all()]
@@ -715,7 +793,12 @@ async def resolve_conflict(db: AsyncSession, c: SyncConflict, sync, spec: dict, 
         obj = await ad.find(c.key)
         if obj is None:
             raise SyncError(404, "The ERP record no longer exists.")
-        from app.services.data_sync_service import check_type
+        from app.services.data_sync_service import _jsonable, check_type
+        now = _jsonable(ad.get(obj, c.field)) if c.field in spec["fields"] else None
+        now = None if now is None else str(now)
+        if now != c.erp_value:           # M60 INT-010: optimistic concurrency, the ERP value moved after the conflict was raised
+            raise SyncError(409, f"The ERP value of {c.field} changed since this conflict was raised (was {c.erp_value!r}, now {now!r}); "
+                                 "run the sync again to see the current difference.")
         if c.field not in spec["fields"] or c.field in (spec.get("refs") or {}):
             raise SyncError(422, f"{c.field} is a reference; change it in the ERP record itself.")
         try:

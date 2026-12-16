@@ -135,6 +135,8 @@
 "POST /crm-playbooks/records/{record_id}/runs",
 "POST /data-sync/proposals/{pid}/approve",
 "POST /data-sync/proposals/{pid}/reject",
+"POST /data-sync/runs/{rid}/replay",
+"POST /data-sync/runs/{rid}/rerun-current-mapping",
 "POST /email/accounts",
 "POST /email/send",
 "POST /email/sync/{account_id}",

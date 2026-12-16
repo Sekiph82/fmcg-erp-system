@@ -9,7 +9,7 @@ import { tx } from "@/lib/i18n/core";
 import { enumLabel } from "@/lib/enum-labels";
 
 type Map = { target: string; source: string; transforms: string[] };
-type Sync = { id: string; name: string; direction: string; source_kind: string; target: string; key_field: string; mapping: Map[]; conflict_rule: string; delete_mode: string; version: number };
+type Sync = { id: string; name: string; direction: string; source_kind: string; target: string; key_field: string; mapping: Map[]; conflict_rule: string; delete_mode: string; version: number; active?: boolean };
 type Run = { id: string; version: number; dry_run: boolean; trigger: string; status: string; counts: Record<string, number>; diff: { key: string; action: string; changes?: Record<string, [unknown, unknown]> }[]; errors: { row?: number; error: string }[]; started_at: string };
 type Ov = { targets: Record<string, { key: string; fields: Record<string, string>; required: string[]; mode?: string; depends?: string[]; why?: string | null; adapter?: string | null }>; order?: string[]; transforms: string[]; syncs: Sync[]; runs: Run[] };
 type Q = { now: Record<string, { total: number; missing_email: number; missing_phone: number; invalid_email: number; possible_duplicates: number; score: number | null; recommendations: { id: string; field: string; value: string; suggest: string }[] }>; trend: { day: string; entity: string; score: number | null }[] };
@@ -26,6 +26,7 @@ export default function DataSyncPage() {
   const [fmt, setFmt] = useState<"csv" | "json" | "parquet">("csv");
   const [result, setResult] = useState<Run | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [pkg, setPkg] = useState("");
   const load = useCallback(() => {
     apiClient.get("/api/v1/data-sync").then((r) => setO(r.data)).catch((e) => setMsg(err(e)));
     apiClient.get("/api/v1/data-sync/quality").then((r) => setQ(r.data)).catch(() => setQ(null));
@@ -73,6 +74,8 @@ export default function DataSyncPage() {
           <button className="bg-indigo-600 text-white rounded px-3 py-1 text-xs" onClick={create}>{tx("Create sync")}</button></div></section>
       <section className="border rounded p-3 bg-white space-y-2"><h3 className="font-semibold">{tx("Run")}</h3>
         <div className="flex flex-wrap gap-2">{o.syncs.map((s) => <button key={s.id} className={`border rounded px-2 text-xs ${cur?.id === s.id ? "bg-indigo-50" : ""}`} onClick={() => { setCur(s); setResult(null); }}>{s.name} {tx("v")}{s.version} ({s.source_kind.toLowerCase()} → {s.target})</button>)}</div>
+        {cur && <div className="flex gap-3 text-xs"><button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/${cur.id}/active`, { active: cur.active === false }).then(() => { setMsg(cur.active === false ? tx("Sync enabled.") : tx("Sync disabled.")); setCur(null); load(); }).catch((e) => setMsg(err(e)))}>{cur.active === false ? tx("Enable") : tx("Disable")}</button>
+          {cur.source_kind === "WEBHOOK" && <button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/${cur.id}/webhook-token/rotate`).then((r) => setMsg(`${tx("New webhook token (shown once):")} ${r.data.webhook_token}`)).catch((e) => setMsg(err(e)))}>{tx("Rotate token")}</button>}</div>}
         {cur && <><textarea aria-label={tx("Data to sync")} className={`${inp} w-full font-mono`} rows={5} placeholder={cur.source_kind === "HTTP_JSON" ? tx("leave empty to pull from the endpoint") : tx("paste CSV or JSON")} value={data} onChange={(e) => setData(e.target.value)} />
           <div className="flex gap-2 items-center"><select aria-label={tx("Format")} className={inp} value={fmt} onChange={(e) => setFmt(e.target.value as "csv" | "json" | "parquet")}><option value="csv">{tx("csv")}</option><option value="json">{tx("json")}</option><option value="parquet">parquet</option></select>
             {fmt === "parquet" && <input aria-label={tx("Parquet file")} type="file" accept=".parquet" className="text-xs" onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => setData(String(rd.result).split(",")[1] ?? ""); rd.readAsDataURL(f); }} />}
@@ -82,10 +85,17 @@ export default function DataSyncPage() {
           {result.errors.map((e, i) => <p key={i} className="text-red-600">{tx("row")} {e.row}: {e.error}</p>)}</div>}
       </section>
       <M50Panels msg={setMsg} reload={load} />
+      <section className="border rounded p-3 bg-white space-y-2"><h3 className="font-semibold">{tx("Definitions package")}</h3>
+        <p className="text-xs text-gray-600">{tx("Mapping, schedule, mode and target of your syncs as JSON. Tokens are never exported; imported syncs start inactive.")}</p>
+        <textarea aria-label={tx("Definitions package")} className={`${inp} w-full font-mono`} rows={4} value={pkg} onChange={(e) => setPkg(e.target.value)} />
+        <div className="flex gap-2"><button className="border rounded px-3 py-1 text-xs" onClick={() => apiClient.get("/api/v1/data-sync/export").then((r) => setPkg(JSON.stringify(r.data, null, 1))).catch((e) => setMsg(err(e)))}>{tx("Export all")}</button>
+          <button className="border rounded px-3 py-1 text-xs" onClick={() => { try { apiClient.post("/api/v1/data-sync/import", { package: JSON.parse(pkg), dry_run: true }).then((r) => setMsg(tx("Package is valid: {n} sync(s) would be created.", { n: r.data.valid }))).catch((e) => setMsg(err(e))); } catch { setMsg(tx("The package is not valid JSON.")); } }}>{tx("Check package")}</button>
+          <button className="bg-indigo-600 text-white rounded px-3 py-1 text-xs" onClick={() => { try { apiClient.post("/api/v1/data-sync/import", { package: JSON.parse(pkg) }).then((r) => { setMsg(tx("Imported {n} sync(s), inactive.", { n: r.data.created.length })); load(); }).catch((e) => setMsg(err(e))); } catch { setMsg(tx("The package is not valid JSON.")); } }}>{tx("Import")}</button></div></section>
       <section className="border rounded p-3 bg-white"><h3 className="font-semibold">{tx("History")}</h3>
         <ul className="text-xs divide-y">{o.runs.map((r) => <li key={r.id} className="py-1 flex flex-wrap justify-between gap-2"><span>{new Date(r.started_at).toLocaleString()} {tx("· v")}{r.version} · {r.trigger.toLowerCase()} · {r.status.toLowerCase()} · {Object.entries(r.counts).map(([k, v]) => `${v} ${k}`).join(", ")}</span>
-          {r.status === "DONE" && !r.dry_run && <span className="flex gap-2"><button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/runs/${r.id}/rollback`).then(() => { setMsg(tx("Rolled back.")); load(); }).catch((e) => setMsg(err(e)))}>{tx("Roll back")}</button>
-            <button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/runs/${r.id}/replay`).then(() => { setMsg(tx("Replayed.")); load(); }).catch((e) => setMsg(err(e)))}>{tx("Replay")}</button></span>}</li>)}</ul></section>
+          {(r.status === "SUCCESS" || r.status === "PARTIAL_SUCCESS") && !r.dry_run && <span className="flex gap-2"><button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/runs/${r.id}/rollback`).then(() => { setMsg(tx("Rolled back.")); load(); }).catch((e) => setMsg(err(e)))}>{tx("Roll back")}</button>
+            <button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/runs/${r.id}/replay`).then(() => { setMsg(tx("Replayed.")); load(); }).catch((e) => setMsg(err(e)))}>{tx("Replay")}</button>
+            <button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/runs/${r.id}/rerun-current-mapping`).then(() => { setMsg(tx("Re-run with the current mapping.")); load(); }).catch((e) => setMsg(err(e)))}>{tx("Re-run with current mapping")}</button></span>}</li>)}</ul></section>
     </div>
   );
 }

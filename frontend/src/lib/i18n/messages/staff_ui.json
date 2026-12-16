@@ -16493,7 +16493,19 @@
   "The retailer will order from the company again. Continue?": "The retailer will order from the company again. Continue?",
   "Tier code": "Tier code",
   "Tier name": "Tier name",
-  "Without a dealer": "Without a dealer"
+  "Without a dealer": "Without a dealer",
+  "Sync enabled.": "Sync enabled.",
+  "Sync disabled.": "Sync disabled.",
+  "New webhook token (shown once):": "New webhook token (shown once):",
+  "Re-run with current mapping": "Re-run with current mapping",
+  "Re-run with the current mapping.": "Re-run with the current mapping.",
+  "Definitions package": "Definitions package",
+  "Mapping, schedule, mode and target of your syncs as JSON. Tokens are never exported; imported syncs start inactive.": "Mapping, schedule, mode and target of your syncs as JSON. Tokens are never exported; imported syncs start inactive.",
+  "Export all": "Export all",
+  "Check package": "Check package",
+  "Package is valid: {n} sync(s) would be created.": "Package is valid: {n} sync(s) would be created.",
+  "Imported {n} sync(s), inactive.": "Imported {n} sync(s), inactive.",
+  "The package is not valid JSON.": "The package is not valid JSON."
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32989,7 +33001,19 @@
   "The retailer will order from the company again. Continue?": "Duka litaagiza kutoka kampuni tena. Endelea?",
   "Tier code": "Msimbo wa kiwango",
   "Tier name": "Jina la kiwango",
-  "Without a dealer": "Bila muuzaji"
+  "Without a dealer": "Bila muuzaji",
+  "Sync enabled.": "Usawazishaji umewashwa.",
+  "Sync disabled.": "Usawazishaji umezimwa.",
+  "New webhook token (shown once):": "Tokeni mpya ya webhook (inaonyeshwa mara moja):",
+  "Re-run with current mapping": "Endesha tena kwa ramani ya sasa",
+  "Re-run with the current mapping.": "Imeendeshwa tena kwa ramani ya sasa.",
+  "Definitions package": "Kifurushi cha ufafanuzi",
+  "Mapping, schedule, mode and target of your syncs as JSON. Tokens are never exported; imported syncs start inactive.": "Ramani, ratiba, hali na lengo la usawazishaji wako kama JSON. Tokeni hazisafirishwi kamwe; usawazishaji ulioingizwa huanza ukiwa umezimwa.",
+  "Export all": "Hamisha zote",
+  "Check package": "Kagua kifurushi",
+  "Package is valid: {n} sync(s) would be created.": "Kifurushi ni halali: usawazishaji {n} ungeundwa.",
+  "Imported {n} sync(s), inactive.": "Usawazishaji {n} umeingizwa, umezimwa.",
+  "The package is not valid JSON.": "Kifurushi si JSON halali."
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49485,6 +49509,18 @@
   "The retailer will order from the company again. Continue?": "Perakendeci yeniden şirketten sipariş verecek. Devam edilsin mi?",
   "Tier code": "Kademe kodu",
   "Tier name": "Kademe adı",
-  "Without a dealer": "Bayisiz"
+  "Without a dealer": "Bayisiz",
+  "Sync enabled.": "Senkronizasyon etkinleştirildi.",
+  "Sync disabled.": "Senkronizasyon devre dışı bırakıldı.",
+  "New webhook token (shown once):": "Yeni webhook belirteci (bir kez gösterilir):",
+  "Re-run with current mapping": "Güncel eşlemeyle yeniden çalıştır",
+  "Re-run with the current mapping.": "Güncel eşlemeyle yeniden çalıştırıldı.",
+  "Definitions package": "Tanım paketi",
+  "Mapping, schedule, mode and target of your syncs as JSON. Tokens are never exported; imported syncs start inactive.": "Senkronizasyonlarınızın eşlemesi, zamanlaması, modu ve hedefi JSON olarak. Belirteçler asla dışa aktarılmaz; içe aktarılan senkronizasyonlar etkin değil başlar.",
+  "Export all": "Tümünü dışa aktar",
+  "Check package": "Paketi denetle",
+  "Package is valid: {n} sync(s) would be created.": "Paket geçerli: {n} senkronizasyon oluşturulacak.",
+  "Imported {n} sync(s), inactive.": "{n} senkronizasyon içe aktarıldı, etkin değil.",
+  "The package is not valid JSON.": "Paket geçerli bir JSON değil."
  }
 }

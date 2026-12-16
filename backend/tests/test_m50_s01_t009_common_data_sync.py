@@ -442,7 +442,7 @@ async def test_stock_and_invoices_read_only_export_and_reconciliation():
         finally:
             provider_http.set_test_transport(None)
             settings.PROVIDER_EGRESS = monkey
-        assert out["status"] == "DONE"
+        assert out["status"] == "SUCCESS"
         mine = [r for r in got[0]["rows"] if r["item"] == f"POVU-ALC-{s}"]
         assert mine == [{"item": f"POVU-ALC-{s}", "wh": f"WH-{s}", "qty": "40"}]
         assert (await db.execute(select(AuditLog).where(AuditLog.event_type == "DATA_SYNC_RUN"))).first() is not None

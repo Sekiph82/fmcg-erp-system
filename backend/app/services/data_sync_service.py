@@ -44,12 +44,120 @@ CONTROLLED_FIELDS = {"credit_limit", "payment_terms_days", "tax_id", "is_active"
 TRANSFORMS = {"trim", "upper", "lower", "title", "phone_ke", "email", "number", "integer", "bool", "date", "default", "map",
               "prefix", "suffix", "concat", "truncate"}
 MAX_INPUT_KEEP = 5000
+# M59 INT-004/012: run statuses. DONE (pre-M59) is read as SUCCESS / PARTIAL_SUCCESS by the 20270112_0170 migration.
+RUN_STATUSES = ("SUCCESS", "PARTIAL_SUCCESS", "FAILED", "RETRY_PENDING", "QUARANTINED", "CANCELLED", "ROLLED_BACK")
+ROLLBACKABLE = ("SUCCESS", "PARTIAL_SUCCESS")
+
+
+MAX_STORE_ROWS = 500_000                 # beyond this a run keeps only a truncated flag + original count (replay is refused)
+MAX_BLOB_BYTES = 64 * 1024 * 1024
+
+
+def snapshot_of(sync) -> dict:
+    """The mapping a run used, kept on the run so a replay can use it even after the sync's mapping changed."""
+    return {"version": sync.version, "mapping": sync.mapping, "conflict_rule": sync.conflict_rule, "delete_mode": sync.delete_mode}
+
+
+class _SyncView:
+    """A sync definition seen through a stored mapping snapshot (never written back to the database)."""
+    def __init__(self, sync, snap: dict):
+        self._s, self._o = sync, snap
+
+    def __getattr__(self, k):
+        return self._o[k] if k in self._o else getattr(self._s, k)
+
+
+def snapshot_for_replay(sync: SyncDefinition, run: SyncRun) -> dict:
+    """Original mapping version of `run`: its stored snapshot, else the matching entry of the sync's history, else the current
+    mapping when the version is unchanged. Anything else is refused (no silent use of a different mapping)."""
+    if run.mapping_snapshot:
+        return run.mapping_snapshot
+    if run.version == sync.version:
+        return snapshot_of(sync)
+    for h in sync.history or []:
+        if h.get("version") == run.version:
+            return {"version": h["version"], "mapping": h["mapping"], "conflict_rule": h.get("conflict_rule", sync.conflict_rule),
+                    "delete_mode": h.get("delete_mode", sync.delete_mode)}
+    raise SyncError(409, f"Mapping version {run.version} of this run is no longer available; re-run with the current mapping instead.")
+
+
+def _canon(rows: list) -> bytes:
+    return json.dumps(rows, sort_keys=True, default=str, separators=(",", ":")).encode()
+
+
+def store_input(run: SyncRun, rows: list[dict]) -> None:
+    """Keep the run's input: the first MAX_INPUT_KEEP rows as JSON (display) and, above that, the complete input gzip-compressed
+    with its sha256. Over the hard cap only a truncated flag and the original row count are kept."""
+    import gzip
+    run.input = rows[:MAX_INPUT_KEEP]
+    run.input_rows = len(rows)
+    canon = _canon(rows)
+    run.input_sha256 = hashlib.sha256(canon).hexdigest()
+    run.input_truncated = False
+    if len(rows) > MAX_INPUT_KEEP:
+        blob = gzip.compress(canon, 6) if len(rows) <= MAX_STORE_ROWS else None
+        if blob is None or len(blob) > MAX_BLOB_BYTES:
+            run.input_truncated = True
+        else:
+            run.input_blob = blob
+
+
+async def load_input(db: AsyncSession, run: SyncRun) -> list[dict]:
+    """The complete input of a run for replay, verified against its sha256; refuses (never replays partially)."""
+    import gzip
+    if run.input_truncated:
+        raise SyncError(409, f"This run's input ({run.input_rows} rows) was too large to keep, so it cannot be replayed. "
+                             "Run the sync from its source again.")
+    if run.input_rows is not None and run.input_rows > len(run.input or []):
+        blob = (await db.execute(select(SyncRun.input_blob).where(SyncRun.id == run.id))).scalar_one_or_none()
+        if not blob:
+            raise SyncError(409, f"The full input ({run.input_rows} rows) of this run is not stored, so it cannot be replayed.")
+        rows = json.loads(gzip.decompress(blob))
+    else:
+        rows = list(run.input or [])
+        if run.input_rows is None:             # run from before M60: refuse when the stored list was capped
+            processed = sum(int((run.counts or {}).get(k, 0) or 0) for k in ("create", "update", "unchanged", "skip", "error"))
+            if len(rows) >= MAX_INPUT_KEEP and processed > len(rows):
+                raise SyncError(409, f"Only the first {len(rows)} of {processed} rows of this run were kept, so it cannot be replayed.")
+    if run.input_sha256 and hashlib.sha256(_canon(rows)).hexdigest() != run.input_sha256:
+        raise SyncError(409, "The stored input of this run no longer matches its checksum; it cannot be replayed.")
+    return rows
+
+
+def _target_hash(ad, obj, vals: dict) -> str:
+    """Fingerprint of the ERP record's current values for the synchronised fields (M60 INT-009/030)."""
+    return hashlib.sha256(json.dumps({k: _jsonable(ad.get(obj, k)) for k in sorted(vals)}, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def final_status(counts: dict) -> str:
+    """SUCCESS: no row errors. PARTIAL_SUCCESS: some rows landed, some errored. FAILED: every row errored."""
+    err = int(counts.get("error", 0) or 0)
+    if not err:
+        return "SUCCESS"
+    ok = sum(int(counts.get(k, 0) or 0) for k in ("create", "update", "unchanged", "skip"))
+    return "PARTIAL_SUCCESS" if ok else "FAILED"
+
+
+def _parse_key(sync: SyncDefinition, raw: dict, spec: dict) -> Optional[str]:
+    """The row's key even when the row as a whole fails mapping/validation, so it still counts as 'seen' in a full snapshot."""
+    for m in sync.mapping:
+        if m.get("target") == spec["key"]:
+            try:
+                v = transform(raw.get(m.get("source")) if m.get("source") else None, m.get("transforms", []), raw)
+            except (ValueError, TypeError, InvalidOperation):
+                return None
+            return str(v) if v not in (None, "") else None
+    return None
 
 
 class SyncError(Exception):
     def __init__(self, status: int, msg: str):
         super().__init__(msg)
         self.status = status
+
+
+class SourceUnavailable(SyncError):
+    """The inbound source could not be reached: transient, the run is retried later (RETRY_PENDING)."""
 
 
 def _now() -> datetime:
@@ -79,6 +187,67 @@ def encrypt(v: Optional[str]) -> Optional[str]:
 
 def decrypt(v: Optional[str]) -> Optional[str]:
     return _cipher().decrypt(v.encode()).decode() if v else None
+
+
+# ── who a sync runs as (M60 INT-031/032/033) ─────────────────────────────────
+
+def check_run_permission(u, target: str, direction: str, mapping: list[dict]) -> None:
+    """The user's right to run (or define) a sync on `target`: export needs the target's view/edit right, inbound write or
+    propose needs its edit right; commercial-control fields need a CRM administrator. Raises SyncError."""
+    from app.core.access_control import has_any_permission
+    spec = TARGETS[target]
+    if direction == "OUT":
+        if not (u.is_superuser or has_any_permission(u, (*spec.get("view_perm", ()), *spec["perm"]))):
+            raise SyncError(403, f"You may not export {target}.")
+    elif spec.get("mode") == "read_only":
+        raise SyncError(409, read_only_reason(spec, target))
+    elif not (u.is_superuser or has_any_permission(u, spec["perm"])):
+        raise SyncError(403, f"You may not change {target}.")
+    guarded = {m["target"] for m in mapping} & CONTROLLED_FIELDS
+    if guarded and not (u.is_superuser or has_any_permission(u, ("crm.edit_all",))):
+        raise SyncError(403, f"This sync changes {', '.join(sorted(guarded))}: only CRM administrators may run it.")
+
+
+async def authorize_owner(db: AsyncSession, sync: SyncDefinition):
+    """Scheduled and webhook runs execute as the sync's creator, checked afresh at run time: the creator must still exist,
+    be active and hold the target permission. Returns the loaded user or raises SyncError(403, 'owner lacks permission ...')."""
+    from sqlalchemy.orm import selectinload
+    from app.models.role import Role
+    from app.models.user import User
+    owner = (await db.execute(select(User).options(selectinload(User.roles).selectinload(Role.permissions),
+                                                    selectinload(User.roles).selectinload(Role.access_scopes),
+                                                    selectinload(User.access_scopes))
+                              .where(User.username == (sync.created_by or "")))).scalar_one_or_none()
+    if owner is None:
+        raise SyncError(403, "owner lacks permission: the user who created this sync no longer exists.")
+    if not owner.is_active:
+        raise SyncError(403, f"owner lacks permission: {owner.username} is deactivated.")
+    try:
+        check_run_permission(owner, sync.target, sync.direction, sync.mapping)
+    except SyncError as e:
+        raise SyncError(403, f"owner lacks permission: {owner.username}: {e}")
+    return owner
+
+
+async def _notify_admins(db: AsyncSession, sync: SyncDefinition, reason: str) -> None:
+    try:
+        from app.services.notifications_service import notify_permission_holders
+        from app.models.notifications import NotificationType
+        await notify_permission_holders(db, "crm.edit_all", f"Data sync {sync.name} did not run", reason, reference_type="ds_sync",
+                                        reference_id=str(sync.id), module="crm", notification_type=NotificationType.WARNING)
+    except Exception:           # a notification problem must not hide the FAILED run
+        import logging
+        logging.getLogger(__name__).exception("data sync: could not notify administrators")
+
+
+async def fail_without_running(db: AsyncSession, sync: SyncDefinition, trigger: str, reason: str) -> SyncRun:
+    """Record a FAILED run that never started, and tell the people who administer syncs."""
+    run = SyncRun(sync_id=sync.id, version=sync.version, trigger=trigger, status="FAILED", errors=[{"error": reason}],
+                  run_by=sync.created_by or "scheduler", finished_at=_now(), counts={})
+    db.add(run)
+    await db.flush()
+    await _notify_admins(db, sync, reason)
+    return run
 
 
 # ── mapping validation and transforms ────────────────────────────────────────
@@ -251,21 +420,24 @@ def _jsonable(v):
 # ── IN run ───────────────────────────────────────────────────────────────────
 
 async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dry_run: bool, user: str, trigger: str = "MANUAL",
-                 full_snapshot: bool = True, actor=None, proposer: Optional[str] = None) -> SyncRun:
+                 full_snapshot: bool = True, actor=None, proposer: Optional[str] = None, snapshot: Optional[dict] = None) -> SyncRun:
     from app.services import m50_sync as m50
     await db.refresh(sync)                    # callers may hold an expired instance
+    if snapshot:                              # replay with the run's original mapping version
+        sync = _SyncView(sync, snapshot)
     spec = await m50.spec_for(db, sync.target, await m50.options(db, sync))
     mode = spec.get("mode", "write")
     if mode == "read_only":
         raise SyncError(409, read_only_reason(spec, sync.target))
     run = SyncRun(sync_id=sync.id, version=sync.version, dry_run=dry_run, trigger=trigger, run_by=user,
-                  input=rows[:MAX_INPUT_KEEP])
+                  mapping_snapshot=snapshot_of(sync))
+    store_input(run, rows)
     db.add(run)
     await db.flush()
     if mode == "propose":                       # orders: staged for a second person, never written directly
         out = await m50.stage(db, sync, spec, rows, dry_run=dry_run, user=user, trigger=trigger, run=run, proposer=proposer)
         run.counts, run.diff, run.errors, run.before = out["counts"], out["diff"][:200], out["errors"][:200], []
-        run.status, run.finished_at = "DONE", _now()
+        run.status, run.finished_at = final_status(run.counts), _now()
         await db.flush()
         return run
     try:
@@ -276,30 +448,51 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
     diff, errors, before = [], [], []
     states = {s.key: s for s in (await db.execute(select(SyncState).where(SyncState.sync_id == sync.id))).scalars()}
     seen, cache = set(), {}
-    for i, raw in enumerate(rows, start=1):
+    from sqlalchemy.exc import SQLAlchemyError
+
+    def note(entry: dict) -> None:           # the diff keeps the first 200 changes only (a 100,000-row run must not hold them all)
+        if len(diff) < 200:
+            diff.append(entry)
+
+    async def process_row(i: int, raw: dict, mapped, err, fast: bool) -> None:
+        """One source row. fast=True: no per-row savepoint/flush (the block is flushed once and, if that fails, redone with fast=False)."""
         try:
-            mapped = map_row(sync, raw, spec)
+            if err is not None:
+                raise err
             vals = await m50.resolve(db, spec, mapped, cache)
         except (ValueError, TypeError) as e:
             counts["error"] += 1
             errors.append({"row": i, "error": str(e)})
-            continue
+            ek = _parse_key(sync, raw, spec)         # a failing row is still present in the source: never a delete
+            if ek is not None:
+                seen.add(ek)
+            return
         key = str(mapped[spec["key"]])
         seen.add(key)
         h = hashlib.sha256(json.dumps(mapped, sort_keys=True, default=str).encode()).hexdigest()
-        if key in states and states[key].hash == h:
-            counts["unchanged"] += 1
-            continue
+        st = states.get(key)
         vals.pop("link", None)
+        if st is not None and st.hash == h and ad.immutable:
+            counts["unchanged"] += 1
+            return
+        op = None
         try:
             obj = await ad.find(key, vals)
+            if st is not None and st.hash == h and st.target_hash and obj is not None and _target_hash(ad, obj, vals) == st.target_hash:
+                counts["unchanged"] += 1             # source unchanged AND the ERP record still holds what we last left there
+                return
+            # source unchanged but the ERP record moved (or we never recorded its state): evaluate under the conflict rule again
             if obj is None:
+                op = "create"
                 counts["create"] += 1
-                diff.append({"key": key, "action": "create", "values": {k: _jsonable(v) for k, v in vals.items()}})
+                note({"key": key, "action": "create", "values": {k: _jsonable(v) for k, v in vals.items()}})
                 if not dry_run:
-                    async with db.begin_nested():
-                        obj = await ad.create(vals)
-                    before.append({"id": ad.ident(obj), "action": "create"})
+                    if fast:
+                        obj = ad.build(vals)
+                    else:
+                        async with db.begin_nested():
+                            obj = await ad.create(vals)
+                    before.append({"id": ad.ident(obj), "action": "create", "f": sorted(vals), "fp": _target_hash(ad, obj, vals)})
             elif ad.immutable:
                 counts["unchanged"] += 1
             else:
@@ -308,7 +501,7 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
                     counts["unchanged"] += 1
                 elif sync.conflict_rule == "skip" or (sync.conflict_rule == "target_wins" and key in states):
                     counts["skip"] += 1
-                    diff.append({"key": key, "action": "skip", "changes": changes})
+                    note({"key": key, "action": "skip", "changes": changes})
                     if not dry_run:
                         m50.record_conflicts(db, sync.id, run.id, key, changes)
                 else:
@@ -317,28 +510,80 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
                         if not dry_run:
                             m50.record_conflicts(db, sync.id, run.id, key, {k: c for k, c in changes.items() if k not in kept})
                         changes = kept
+                    op = "update"
                     counts["update"] += 1
-                    diff.append({"key": key, "action": "update", "changes": changes})
+                    note({"key": key, "action": "update", "changes": changes})
                     if not dry_run:
                         before.append({"id": ad.ident(obj), "action": "update", "values": {k: c[0] for k, c in changes.items()},
                                        "after": {k: c[1] for k, c in changes.items()}})
-                        async with db.begin_nested():
+                        if fast:
                             await ad.update(obj, {k: vals[k] for k in changes})
+                        else:
+                            async with db.begin_nested():
+                                await ad.update(obj, {k: vals[k] for k in changes})
         except ValueError as e:
             counts["error"] += 1
             errors.append({"row": i, "error": str(e)})
-            continue
+            return
+        except SQLAlchemyError as e:                 # the database refused this one row (length, constraint): a row error, not a crash
+            if fast:
+                raise                                # the block is redone row by row
+            if op:
+                counts[op] -= 1
+            counts["error"] += 1
+            errors.append({"row": i, "error": str(getattr(e, "orig", e)).splitlines()[0][:300]})
+            return
         if not dry_run:
+            th = None if ad.immutable or obj is None else _target_hash(ad, obj, vals)
             if key in states:
-                states[key].hash = h
+                states[key].hash, states[key].target_hash = h, th
             else:
-                states[key] = SyncState(sync_id=sync.id, key=key, hash=h)
+                states[key] = SyncState(sync_id=sync.id, key=key, hash=h, target_hash=th)
                 db.add(states[key])
-    if full_snapshot:
+
+    BLOCK = 1000
+    fast_ok = bool(getattr(ad, "bulk", False)) and not dry_run
+    for b0 in range(0, len(rows), BLOCK):
+        block = []
+        for j, raw in enumerate(rows[b0:b0 + BLOCK], start=b0 + 1):
+            try:
+                block.append((j, raw, map_row(sync, raw, spec), None))
+            except (ValueError, TypeError) as e:
+                block.append((j, raw, None, e))
+        if fast_ok:
+            # one query for the block's existing records, then every create/update/state change of the block is flushed together
+            # in one savepoint; if that flush fails the savepoint is rolled back and the block is redone row by row (exact errors)
+            await ad.prefetch([str(m[spec["key"]]) for _j, _r, m, e in block if e is None])
+            snap = (dict(counts), len(before), len(errors), len(diff), set(seen), dict(states))
+            nested = await db.begin_nested()
+            try:
+                with db.no_autoflush:
+                    for item in block:
+                        await process_row(*item, True)
+                await db.flush()
+                await nested.commit()
+                continue
+            except SQLAlchemyError:
+                await nested.rollback()                  # required even when the failed flush left it inactive
+                counts.clear(), counts.update(snap[0])
+                del before[snap[1]:], errors[snap[2]:], diff[snap[3]:]
+                seen.clear(), seen.update(snap[4])
+                states.clear(), states.update(snap[5])
+                ad.reset_cache()
+        for item in block:
+            await process_row(*item, False)
+        if fast_ok:
+            ad.reset_cache()
+    warnings: list[str] = []
+    if full_snapshot and counts["error"] and set(states) - seen:
+        # INT-012: with any validation error the snapshot is not trustworthy enough to deactivate anything.
+        warnings.append(f"deactivation skipped: {counts['error']} validation errors")
+        note({"action": "deactivation-skipped", "reason": warnings[-1], "keys_not_seen": len(set(states) - seen)})
+    elif full_snapshot:
         for key in sorted(set(states) - seen):
             counts["delete"] += 1
             can_off = sync.delete_mode == "deactivate" and not ad.immutable
-            diff.append({"key": key, "action": "delete" if can_off else "delete-ignored"})
+            note({"key": key, "action": "delete" if can_off else "delete-ignored"})
             if not dry_run and can_off:
                 try:
                     obj = await ad.find(key)
@@ -348,8 +593,8 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
                     before.append({"id": ad.ident(obj), "action": "update", "values": {"is_active": True}})
             if not dry_run:
                 await db.delete(states[key])
-    run.counts, run.diff, run.errors, run.before = counts, diff[:200], errors[:200], before
-    run.status, run.finished_at = "DONE", _now()
+    run.counts, run.diff, run.errors, run.before, run.warnings = counts, diff[:200], errors[:200], before, warnings
+    run.status, run.finished_at = final_status(counts), _now()
     await db.flush()
     return run
 
@@ -358,7 +603,7 @@ async def rollback(db: AsyncSession, run: SyncRun, user: str, actor=None) -> dic
     """Undo a run: restore updated values, delete created rows (or deactivate them when other records use them)."""
     from sqlalchemy.exc import IntegrityError
     from app.services import m50_sync as m50
-    if run.dry_run or run.status != "DONE":
+    if run.dry_run or run.status not in ROLLBACKABLE:
         raise SyncError(409, "Only a finished, real run can be rolled back.")
     sync = await db.get(SyncDefinition, run.sync_id)
     spec = await m50.spec_for(db, sync.target, await m50.options(db, sync))
@@ -370,6 +615,8 @@ async def rollback(db: AsyncSession, run: SyncRun, user: str, actor=None) -> dic
     except ValueError as e:
         raise SyncError(403, str(e))
     restored = removed = deactivated = 0
+    skipped: list[dict] = []
+    fin = run.finished_at
     for b in reversed(run.before):
         obj = await ad.load(b["id"])
         if obj is None:
@@ -377,20 +624,30 @@ async def rollback(db: AsyncSession, run: SyncRun, user: str, actor=None) -> dic
         if b["action"] == "update":
             now_vals = b.get("after") or {}
             if any(_jsonable(ad.get(obj, k)) != v for k, v in now_vals.items()):
-                continue                                   # changed again since this run: leave the newer value
+                skipped.append({"id": b["id"], "reason": "changed again after this run; the newer value was left"})
+                continue
             await ad.restore(obj, b["values"])
             restored += 1
         else:
+            # M60 INT-009: only delete what is still exactly what the run created and nobody else touched or used
+            if b.get("fp") and _target_hash(ad, obj, dict.fromkeys(b.get("f", []))) != b["fp"]:
+                skipped.append({"id": b["id"], "reason": "changed after this run; not deleted"})
+                continue
+            upd = getattr(obj, "updated_at", None)
+            if fin is not None and upd is not None and upd > fin:
+                skipped.append({"id": b["id"], "reason": "edited after this run; not deleted"})
+                continue
             try:
                 async with db.begin_nested():
                     await ad.remove(obj)
                 removed += 1
             except IntegrityError:
-                if ad.deactivate(obj):
-                    deactivated += 1
+                skipped.append({"id": b["id"], "reason": "other records depend on it; not deleted"})
     await db.execute(SyncState.__table__.delete().where(SyncState.sync_id == sync.id))   # next run compares afresh
     run.status = "ROLLED_BACK"
-    return {"restored": restored, "removed": removed, "deactivated": deactivated}
+    if skipped:
+        run.warnings = [*(run.warnings or []), f"rollback skipped {len(skipped)} record(s): see reasons"]
+    return {"restored": restored, "removed": removed, "deactivated": deactivated, "skipped": skipped[:200], "skipped_count": len(skipped)}
 
 
 # ── sources and OUT ──────────────────────────────────────────────────────────
@@ -408,45 +665,372 @@ async def pull(sync: SyncDefinition, attempts: int = 3) -> list[dict]:
             last = f"HTTP {r.status_code}"
         except Exception as e:          # network errors: retried
             last = f"{type(e).__name__}: {e}"
-    raise SyncError(502, f"Source not reachable after {attempts} attempts ({last}).")
+    raise SourceUnavailable(502, f"Source not reachable after {attempts} attempts ({last}).")
 
 
-async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user: str, attempts: int = 3, actor=None) -> SyncRun:
-    """Send rows changed since the watermark to the destination; the mapping reads ERP field `target` into `source`.
-    Reading is all an OUT sync does to the ERP, so it is allowed for read-only targets (stock, invoices)."""
+OUT_CHUNK = 500                 # rows per request; one Idempotency-Key per chunk
+OUT_BASE_DELAY, OUT_MAX_DELAY, OUT_MAX_TOTAL_WAIT = 0.5, 30.0, 60.0
+TRANSIENT_STATUS = {408, 425, 429, 500, 502, 503, 504}
+
+
+async def _sleep(seconds: float) -> None:       # indirection so tests need not wait
+    import asyncio
+    await asyncio.sleep(seconds)
+
+
+def retry_after_seconds(value: Optional[str]) -> Optional[float]:
+    """Retry-After as delta-seconds or an HTTP date; None when absent or unreadable."""
+    if not value:
+        return None
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+        return max(0.0, (parsedate_to_datetime(value) - _now()).total_seconds())
+    except (TypeError, ValueError):
+        return None
+
+
+def backoff_delay(attempt: int, retry_after: Optional[float] = None, *, rand=None) -> float:
+    """Exponential backoff with jitter (50-100% of the step); a server's Retry-After is a floor."""
+    import random
+    step = min(OUT_MAX_DELAY, OUT_BASE_DELAY * (2 ** (attempt - 1)))
+    d = step * (0.5 + 0.5 * (rand or random.random)())
+    return max(d, retry_after) if retry_after is not None else d
+
+
+def _ack_count(resp, rows: int) -> int:
+    """Rows the target confirms. A 2xx without an acknowledgement body acknowledges the whole chunk; a body such as
+    {"acknowledged": 480} or {"ack": false} narrows it."""
+    try:
+        body = resp.json()
+    except Exception:
+        return rows
+    if not isinstance(body, dict):
+        return rows
+    for k in ("acknowledged", "ack", "accepted"):
+        if k in body:
+            v = body[k]
+            if isinstance(v, bool):
+                return rows if v else 0
+            if isinstance(v, (int, float)):
+                return max(0, min(rows, int(v)))
+    return rows
+
+
+async def _post_chunk(url: str, headers: dict, rows: list[dict], attempts: int, budget: dict) -> dict:
+    """POST one chunk with the same Idempotency-Key on every try. Returns {"ok", "ack", "attempts", "error", "transient"}."""
     from app.core.provider_http import provider_client
+    err, transient, n = None, True, 0
+    for n in range(1, attempts + 1):
+        retry_after = None
+        try:
+            async with provider_client() as c:
+                r = await c.post(url, json={"rows": rows}, headers=headers)
+            if r.status_code < 300:
+                return {"ok": True, "ack": _ack_count(r, len(rows)), "attempts": n, "error": None, "transient": False}
+            err, transient = f"HTTP {r.status_code}", r.status_code in TRANSIENT_STATUS
+            retry_after = retry_after_seconds(r.headers.get("Retry-After"))
+        except Exception as e:                   # network failure or a dropped response: the target may have processed it
+            err, transient = f"{type(e).__name__}: {e}", True
+        if not transient or n == attempts:
+            break
+        wait = backoff_delay(n, retry_after)
+        if budget["waited"] + wait > OUT_MAX_TOTAL_WAIT:
+            err = f"{err} (retry wait budget of {int(OUT_MAX_TOTAL_WAIT)}s used up)"
+            break
+        budget["waited"] += wait
+        await _sleep(wait)
+    return {"ok": False, "ack": 0, "attempts": n, "error": err, "transient": transient}
+
+
+async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user: str, attempts: int = 3, actor=None,
+                  trigger: str = "MANUAL") -> SyncRun:
+    """Send rows changed since the watermark to the destination; the mapping reads ERP field `target` into `source`.
+    Reading is all an OUT sync does to the ERP, so it is allowed for read-only targets (stock, invoices).
+    Every run has a batch id; each chunk carries `Idempotency-Key: <batch>:<n>` and `X-POVU-Batch-Id`, identical on retries.
+    Counters: attempted (rows we tried to send), delivered (rows in chunks that got a 2xx), acknowledged (rows the target
+    confirmed). The watermark only moves past chunks that were delivered."""
     from app.services import m50_sync as m50
     await db.refresh(sync)
     opts = await m50.options(db, sync)
     spec = await m50.spec_for(db, sync.target, opts)
-    rows = await m50.export_rows(db, spec, sync.watermark, opts, actor)
+    since = m50.Cursor(sync.watermark, sync.watermark_id) if sync.watermark else None     # watermark_id None: legacy timestamp-only
+    rows = await m50.export_rows(db, spec, since, opts, actor)
     payload = [{m["source"]: _jsonable(transform(r.get(m["target"]), m.get("transforms", []), {}))
                 for m in sync.mapping if m.get("source")} for _u, r in rows]
-    run = SyncRun(sync_id=sync.id, version=sync.version, dry_run=dry_run, trigger="MANUAL", run_by=user, input=payload[:MAX_INPUT_KEEP],
-                  counts={"sent": 0 if dry_run else len(payload)}, diff=payload[:200])
-    db.add(run)
+    run = await _make_out_run(db, sync, payload, dry_run=dry_run, user=user, trigger=trigger)
+    if rows:
+        run.end_cursor = _cursor_json(rows[-1][0])
+    rows_delivered = 0
     if payload and not dry_run:
-        last = None
-        for n in range(1, attempts + 1):
-            run.attempts = n
-            try:
-                async with provider_client() as c:
-                    r = await c.post(sync.source_url, json={"rows": payload},
-                                     headers={"Authorization": f"Bearer {decrypt(sync.secret)}"} if sync.secret else {})
-                if r.status_code < 300:
-                    last = None
-                    break
-                last = f"HTTP {r.status_code}"
-            except Exception as e:
-                last = f"{type(e).__name__}: {e}"
-        if last:
-            run.status, run.errors, run.finished_at = "FAILED", [{"error": last}], _now()
-            await db.flush()
-            return run
-        sync.watermark = rows[-1][0]
-    run.status, run.finished_at = "DONE", _now()
+        rows_delivered, failed = await _deliver(sync, run, payload, attempts)
+        if rows_delivered:
+            sync.watermark, sync.watermark_id = rows[rows_delivered - 1][0]
+        if failed:
+            return await _finish_failed(db, run, failed, rows_delivered)
+    elif payload:
+        run.counts["sent"] = 0
+    run.status, run.finished_at = "SUCCESS", _now()
     await db.flush()
     return run
+
+
+async def _make_out_run(db, sync, payload, *, dry_run, user, trigger) -> SyncRun:
+    run = SyncRun(sync_id=sync.id, version=sync.version, dry_run=dry_run, trigger=trigger, run_by=user, batch_id=str(uuid.uuid4()),
+                  counts={"sent": 0, "attempted": 0, "delivered": 0, "acknowledged": 0}, diff=payload[:200],
+                  mapping_snapshot=snapshot_of(sync))
+    store_input(run, payload)
+    db.add(run)
+    return run
+
+
+RETRY_MAX = 8                    # resumes of a RETRY_PENDING run before it is given up as FAILED (about three hours of back-off)
+
+
+def retry_delay(retries: int) -> timedelta:
+    return timedelta(minutes=min(60, 2 ** max(0, retries)))
+
+
+async def _deliver(sync, run: SyncRun, payload: list[dict], attempts: int, *, start_chunk: int = 1,
+                   size: int = 0) -> tuple[int, Optional[dict]]:
+    """Send `payload` in chunks under run.batch_id from chunk `start_chunk` on (a resume re-sends the undelivered chunks under the
+    same keys). Returns (rows delivered in whole chunks, the failure of the first bad chunk). Counters are recomputed from the
+    per-chunk record: attempted, delivered, acknowledged."""
+    batch, size = run.batch_id, size or OUT_CHUNK
+    headers = {"Authorization": f"Bearer {decrypt(sync.secret)}"} if sync.secret else {}
+    budget = {"waited": 0.0}
+    chunks = [c for c in (run.chunks or []) if c["n"] < start_chunk]
+    failed = None
+    for n in range(start_chunk, (len(payload) + size - 1) // size + 1):
+        start = (n - 1) * size
+        part = payload[start:start + size]
+        res = await _post_chunk(sync.source_url, {**headers, "Idempotency-Key": f"{batch}:{n}", "X-POVU-Batch-Id": batch},
+                                part, attempts, budget)
+        run.attempts = max(run.attempts or 1, res["attempts"])
+        chunks.append({"n": n, "rows": len(part), "ok": res["ok"], "attempts": res["attempts"], "error": res["error"],
+                       "ack": res["ack"], "transient": res["transient"]})
+        if not res["ok"]:
+            failed = res
+            break
+    run.chunks = chunks
+    ok = [c for c in chunks if c["ok"]]
+    run.counts = {**(run.counts or {}), "attempted": sum(c["rows"] for c in chunks), "delivered": sum(c["rows"] for c in ok),
+                  "acknowledged": sum(c.get("ack", c["rows"]) for c in ok)}
+    run.counts["sent"] = run.counts["attempted"]
+    return run.counts["delivered"], failed
+
+
+async def _finish_failed(db, run: SyncRun, failed: dict, delivered_rows: int) -> SyncRun:
+    run.errors = [{"error": failed["error"], "chunk": run.chunks[-1]["n"]}]
+    if failed.get("transient") and (run.retries or 0) < RETRY_MAX:     # target down / throttled: keep the run, resume it later
+        run.status, run.finished_at = "RETRY_PENDING", None
+        run.next_retry_at = _now() + retry_delay(run.retries or 0)
+    else:
+        run.status, run.finished_at, run.next_retry_at = ("PARTIAL_SUCCESS" if delivered_rows else "FAILED"), _now(), None
+    await db.flush()
+    return run
+
+
+def _cursor_json(c) -> list:
+    return [c[0].isoformat(), c[1]]
+
+
+async def resume_out(db: AsyncSession, run: SyncRun, *, attempts: int = 3) -> SyncRun:
+    """Re-send the undelivered chunks of a RETRY_PENDING OUT run under the same batch id and chunk keys (the target dedups what it
+    already processed). On completion the sync's cursor moves to the end of the run's payload."""
+    sync = await db.get(SyncDefinition, run.sync_id)
+    await authorize_owner(db, sync)                     # still allowed to run as its creator?
+    payload = await load_input(db, run)
+    size = run.chunks[0]["rows"] if run.chunks else OUT_CHUNK
+    first = next((c["n"] for c in run.chunks or [] if not c["ok"]), len(run.chunks or []) + 1)
+    delivered, failed = await _deliver(sync, run, payload, attempts, start_chunk=first, size=size)
+    run.retries = (run.retries or 0) + 1
+    if failed:
+        return await _finish_failed(db, run, failed, delivered)
+    run.status, run.finished_at, run.next_retry_at, run.errors = "SUCCESS", _now(), None, []
+    if run.end_cursor:
+        from datetime import datetime as _dt
+        end = (_dt.fromisoformat(run.end_cursor[0]), run.end_cursor[1])
+        cur = (sync.watermark, sync.watermark_id or "")
+        if sync.watermark is None or (end[0], end[1] or "") > cur:
+            sync.watermark, sync.watermark_id = end
+    await db.flush()
+    return run
+
+
+async def resume_in(db: AsyncSession, run: SyncRun) -> SyncRun:
+    """A scheduled inbound run that found its source down: pull again; on success the real run is executed and this one closed."""
+    sync = await db.get(SyncDefinition, run.sync_id)
+    owner = await authorize_owner(db, sync)
+    run.retries = (run.retries or 0) + 1
+    try:
+        rows = await pull(sync)
+    except SourceUnavailable as e:
+        run.errors = [{"error": str(e)}]
+        if run.retries < RETRY_MAX:
+            run.next_retry_at = _now() + retry_delay(run.retries)
+        else:
+            run.status, run.finished_at, run.next_retry_at = "FAILED", _now(), None
+        await db.flush()
+        return run
+    new = await run_in(db, sync, rows, dry_run=False, user=owner.username, trigger="SCHEDULED", actor=owner)
+    run.status, run.finished_at, run.next_retry_at = "CANCELLED", _now(), None
+    run.errors = [*(run.errors or []), {"error": f"retried successfully as run {new.id}"}]
+    await db.flush()
+    return new
+
+
+async def resume_pending(db: AsyncSession, limit: int = 5) -> int:
+    """Resume RETRY_PENDING runs whose back-off has passed (claimed under SKIP LOCKED, claim committed before the work)."""
+    now = _now()
+    runs = (await db.execute(select(SyncRun).where(SyncRun.status == "RETRY_PENDING", SyncRun.next_retry_at <= now)
+                             .order_by(SyncRun.next_retry_at).limit(limit).with_for_update(skip_locked=True))).scalars().all()
+    for r in runs:
+        r.next_retry_at = now + LEASE_TTL                  # claimed: nobody else resumes it while this worker works
+    await db.commit()
+    n = 0
+    for r in runs:
+        rid = r.id
+        try:
+            sync = await db.get(SyncDefinition, r.sync_id)
+            if sync is None or not sync.active:
+                r.status, r.finished_at, r.next_retry_at = "CANCELLED", _now(), None
+            elif sync.direction == "OUT":
+                await resume_out(db, r)
+            else:
+                await resume_in(db, r)
+        except Exception as e:
+            await db.rollback()
+            r = await db.get(SyncRun, rid)
+            r.status, r.finished_at, r.next_retry_at = "FAILED", _now(), None
+            r.errors = [{"error": str(e) if isinstance(e, SyncError) else f"unexpected {type(e).__name__}: {e}"}]
+            if str(e).startswith("owner lacks permission"):
+                await _notify_admins(db, await db.get(SyncDefinition, r.sync_id), str(e))
+        await db.commit()
+        n += 1
+    return n
+
+
+async def replay_out(db: AsyncSession, sync: SyncDefinition, source: SyncRun, *, user: str, attempts: int = 3) -> SyncRun:
+    """Send an earlier OUT run's complete payload again as a new run (new batch id; the watermark is not touched)."""
+    await db.refresh(sync)
+    payload = await load_input(db, source)
+    run = await _make_out_run(db, sync, payload, dry_run=False, user=user, trigger="REPLAY")
+    run.mapping_snapshot = source.mapping_snapshot or run.mapping_snapshot
+    run.version = source.version
+    if payload:
+        delivered, failed = await _deliver(sync, run, payload, attempts)
+        if failed:
+            return await _finish_failed(db, run, failed, delivered)
+    run.status, run.finished_at = "SUCCESS", _now()
+    await db.flush()
+    return run
+
+
+# ── definition packages (M60 INT-057) ────────────────────────────────────────
+
+PACKAGE_FORMAT, PACKAGE_VERSION = "povu.data-sync.definitions", 1
+_SECRET_PARAM = re.compile(r"token|key|secret|sig|signature|password|passwd|pwd|auth|credential", re.I)
+
+
+def scrub_url(url: Optional[str]) -> Optional[str]:
+    """A source URL without user:password@ and without query parameters that look like credentials."""
+    if not url:
+        return url
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    u = urlsplit(url)
+    host = u.hostname or ""
+    netloc = host + (f":{u.port}" if u.port else "")
+    q = urlencode([(k, v) for k, v in parse_qsl(u.query, keep_blank_values=True) if not _SECRET_PARAM.search(k)])
+    return urlunsplit((u.scheme, netloc, u.path, q, ""))
+
+
+def _pkg_sum(defs: list[dict]) -> str:
+    return hashlib.sha256(json.dumps(defs, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+async def export_package(db: AsyncSession, ids: Optional[list[uuid.UUID]] = None) -> dict:
+    """A versioned JSON package of sync definitions: mapping, schedule, mode (direction, conflict and delete rules), target and
+    options. Secrets (bearer tokens, webhook tokens) and run history are never included."""
+    from app.services import m50_sync as m50
+    q = select(SyncDefinition).order_by(SyncDefinition.name)
+    if ids:
+        q = q.where(SyncDefinition.id.in_(ids))
+    defs = []
+    for sy in (await db.execute(q)).scalars():
+        opts = {k: v for k, v in (await m50.options(db, sy)).items() if k != "mapping_editor"}
+        defs.append({"name": sy.name, "direction": sy.direction, "source_kind": sy.source_kind, "source_url": scrub_url(sy.source_url),
+                     "target": sy.target, "key_field": sy.key_field, "mapping": sy.mapping, "conflict_rule": sy.conflict_rule,
+                     "delete_mode": sy.delete_mode, "every_minutes": sy.every_minutes, "options": opts})
+    return {"format": PACKAGE_FORMAT, "version": PACKAGE_VERSION, "exported_at": _now().isoformat(), "sha256": _pkg_sum(defs),
+            "definitions": defs, "notes": "Secrets are not exported. Imported syncs are created inactive; set tokens, then enable."}
+
+
+async def import_package(db: AsyncSession, pkg: dict, user, *, dry_run: bool = False) -> dict:
+    """All-or-nothing import: every definition is validated (format, checksum, mapping against the target, the importer's own
+    permission on the target, name not taken) and, if all pass, created INACTIVE with no secret (webhook tokens are issued
+    when the sync is enabled by rotating its token)."""
+    from app.services import m50_sync as m50
+    if not isinstance(pkg, dict) or pkg.get("format") != PACKAGE_FORMAT:
+        raise SyncError(422, "This is not a data sync definitions package.")
+    if pkg.get("version") != PACKAGE_VERSION:
+        raise SyncError(422, f"Unsupported package version {pkg.get('version')!r} (this ERP reads version {PACKAGE_VERSION}).")
+    defs = pkg.get("definitions")
+    if not isinstance(defs, list) or not defs or len(defs) > 200:
+        raise SyncError(422, "The package holds no definitions, or more than 200.")
+    if pkg.get("sha256") != _pkg_sum(defs):
+        raise SyncError(422, "The package checksum does not match its content; it was changed after export.")
+    problems, ready, names = [], [], set()
+    taken = set((await db.execute(select(SyncDefinition.name))).scalars())
+    for i, d in enumerate(defs):
+        label = f"#{i + 1} {d.get('name')!r}" if isinstance(d, dict) else f"#{i + 1}"
+        try:
+            if not isinstance(d, dict) or any(k not in d for k in ("name", "direction", "source_kind", "target", "key_field", "mapping")):
+                raise SyncError(422, "missing fields")
+            if d["direction"] not in ("IN", "OUT") or d["source_kind"] not in ("UPLOAD", "HTTP_JSON", "WEBHOOK") \
+                    or d.get("conflict_rule", "source_wins") not in ("source_wins", "target_wins", "skip") \
+                    or d.get("delete_mode", "ignore") not in ("ignore", "deactivate"):
+                raise SyncError(422, "unknown direction, source, conflict rule or delete mode")
+            ev = d.get("every_minutes")
+            if ev is not None and not (isinstance(ev, int) and 15 <= ev <= 10080):
+                raise SyncError(422, "every_minutes must be 15..10080")
+            if not str(d["name"]).strip() or len(d["name"]) > 100:
+                raise SyncError(422, "bad name")
+            if d["name"] in taken or d["name"] in names:
+                raise SyncError(409, "a sync with this name already exists")
+            names.add(d["name"])
+            if d["source_kind"] == "HTTP_JSON" and not d.get("source_url"):
+                raise SyncError(422, "a JSON endpoint sync needs its URL")
+            if d.get("source_url") and not re.match(r"^https?://\S+$", d["source_url"]):
+                raise SyncError(422, "source_url must be http(s)")
+            if d["target"] not in TARGETS:
+                raise SyncError(422, f"unknown target {d['target']!r}")
+            spec = await m50.spec_for(db, d["target"], d.get("options") or {})
+            validate_mapping(d["target"], d["key_field"], d["mapping"], spec, d["direction"])
+            check_run_permission(user, d["target"], d["direction"], d["mapping"])       # the importer's own right on the target
+            ready.append(d)
+        except SyncError as e:
+            problems.append({"definition": label, "error": str(e)})
+        except (ValueError, KeyError, TypeError) as e:
+            problems.append({"definition": label, "error": str(e)})
+    if problems:
+        raise SyncError(422, "Nothing imported: " + "; ".join(f"{p['definition']}: {p['error']}" for p in problems[:10]))
+    created = []
+    if not dry_run:
+        for d in ready:
+            sy = SyncDefinition(name=d["name"], direction=d["direction"], source_kind=d["source_kind"], source_url=d.get("source_url"),
+                                target=d["target"], key_field=d["key_field"], mapping=d["mapping"], secret=None, active=False,
+                                conflict_rule=d.get("conflict_rule", "source_wins"), delete_mode=d.get("delete_mode", "ignore"),
+                                every_minutes=d.get("every_minutes"), created_by=user.username, history=[])
+            db.add(sy)
+            await db.flush()
+            if d.get("options"):
+                await m50.set_options(db, sy.id, d["options"])
+            created.append({"id": str(sy.id), "name": sy.name})
+    return {"dry_run": dry_run, "valid": len(ready), "created": created}
 
 
 # ── data quality ─────────────────────────────────────────────────────────────
@@ -485,27 +1069,94 @@ async def snapshot(db: AsyncSession, day: Optional[date] = None) -> None:
                          .on_conflict_do_update(constraint="uq_dq_snapshot_day", set_={"metrics": m}))
 
 
-async def tick(db: AsyncSession) -> int:
-    n = 0
-    # M52.S01.T003: claim first (SKIP LOCKED + next_run_at moved forward and committed), run after: two workers never run
-    # the same sync, and an OUT sync is never POSTed twice. A crash mid-run skips that slot (at most once per interval).
+LEASE_TTL = timedelta(minutes=10)           # a claimed slot is owned for this long without a heartbeat
+LEASE_HEARTBEAT_EVERY = LEASE_TTL / 4
+
+
+async def claim_due(db: AsyncSession, limit: int = 5) -> list[tuple[SyncDefinition, str, bool]]:
+    """M60 INT-026/149: lease the due scheduled syncs. A lease is a token + expiry + heartbeat on the definition; next_run_at is NOT
+    moved here (only on completion). While a lease is live no other worker claims the sync; a worker that died leaves a lease that
+    expires, and the slot is then recovered (third element True) and run again. Commits the claim before returning."""
+    now = _now()
     due = (await db.execute(select(SyncDefinition).where(SyncDefinition.active.is_(True), SyncDefinition.every_minutes.is_not(None),
                                                          SyncDefinition.source_kind == "HTTP_JSON",
-                                                         (SyncDefinition.next_run_at.is_(None)) | (SyncDefinition.next_run_at <= _now()))
-                              .order_by(SyncDefinition.next_run_at.asc().nullsfirst()).limit(5)
+                                                         (SyncDefinition.next_run_at.is_(None)) | (SyncDefinition.next_run_at <= now),
+                                                         (SyncDefinition.lease_expires_at.is_(None)) | (SyncDefinition.lease_expires_at <= now),
+                                                         ~select(SyncRun.id).where(SyncRun.sync_id == SyncDefinition.id,
+                                                                                   SyncRun.status == "RETRY_PENDING").exists())
+                              .order_by(SyncDefinition.next_run_at.asc().nullsfirst()).limit(limit)
                               .with_for_update(skip_locked=True, of=SyncDefinition))).scalars().all()
+    out = []
     for s in due:
-        s.next_run_at = _now() + timedelta(minutes=s.every_minutes)
+        recovered = s.lease_token is not None          # a lease that was never completed and has expired
+        if recovered:
+            db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULED", status="FAILED", run_by=s.created_by or "scheduler",
+                           errors=[{"error": "A previous scheduled run did not finish (worker stopped or lost its lease; last heartbeat "
+                                             f"{s.lease_heartbeat_at.isoformat() if s.lease_heartbeat_at else 'never'}). The slot was recovered."}],
+                           finished_at=now, counts={}))
+        token = str(uuid.uuid4())
+        s.lease_token, s.lease_expires_at, s.lease_heartbeat_at, s.lease_slot = token, now + LEASE_TTL, now, s.next_run_at or now
+        out.append((s, token, recovered))
     await db.commit()
-    for s in due:
+    return out
+
+
+async def _heartbeat(sync_id, token: str, stop) -> None:
+    """Keep the lease alive from a separate short session while the run is in progress."""
+    import asyncio
+    from sqlalchemy import update
+    from app.db.session import AsyncSessionLocal
+    while True:
         try:
-            if s.direction == "IN":
-                await run_in(db, s, await pull(s), dry_run=False, user="scheduler", trigger="SCHEDULE")
-            else:
-                await run_out(db, s, dry_run=False, user="scheduler")
-        except SyncError as e:
-            db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULE", status="FAILED", errors=[{"error": str(e)}],
-                           run_by="scheduler", finished_at=_now()))
-        await db.commit()
+            await asyncio.wait_for(stop.wait(), LEASE_HEARTBEAT_EVERY.total_seconds())
+            return
+        except asyncio.TimeoutError:
+            pass
+        async with AsyncSessionLocal() as hb:
+            now = _now()
+            await hb.execute(update(SyncDefinition).where(SyncDefinition.id == sync_id, SyncDefinition.lease_token == token)
+                             .values(lease_expires_at=now + LEASE_TTL, lease_heartbeat_at=now))
+            await hb.commit()
+
+
+async def complete_lease(db: AsyncSession, sync_id, token: str) -> None:
+    """The slot is done: only now does next_run_at move forward, and the lease is released."""
+    from sqlalchemy import update
+    s = await db.get(SyncDefinition, sync_id)
+    await db.execute(update(SyncDefinition).where(SyncDefinition.id == sync_id, SyncDefinition.lease_token == token)
+                     .values(next_run_at=_now() + timedelta(minutes=(s.every_minutes if s else None) or 15), lease_token=None,
+                             lease_expires_at=None, lease_heartbeat_at=None, lease_slot=None))
+
+
+async def tick(db: AsyncSession) -> int:
+    import asyncio
+    n = await resume_pending(db)
+    for s, token, _recovered in await claim_due(db):
+        sid, stop = s.id, asyncio.Event()
+        hb = asyncio.create_task(_heartbeat(sid, token, stop))
+        try:
+            try:
+                owner = await authorize_owner(db, s)
+                if s.direction == "IN":
+                    await run_in(db, s, await pull(s), dry_run=False, user=owner.username, trigger="SCHEDULED", actor=owner)
+                else:
+                    await run_out(db, s, dry_run=False, user=owner.username, actor=owner, trigger="SCHEDULED")
+            except Exception as e:                     # a bug or a bad source must not stop the other syncs or leave the lease hanging
+                await db.rollback()
+                await db.refresh(s)                       # the rollback expired it
+                msg = str(e) if isinstance(e, SyncError) else f"unexpected {type(e).__name__}: {e}"
+                if isinstance(e, SourceUnavailable):      # source down: keep the slot as RETRY_PENDING, resumed with back-off
+                    db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULED", status="RETRY_PENDING", errors=[{"error": msg}],
+                                   run_by=s.created_by or "scheduler", counts={}, retries=0, next_retry_at=_now() + retry_delay(0)))
+                elif msg.startswith("owner lacks permission"):
+                    await fail_without_running(db, s, "SCHEDULED", msg)
+                else:
+                    db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULED", status="FAILED", errors=[{"error": msg}],
+                                   run_by=s.created_by or "scheduler", finished_at=_now()))
+            await complete_lease(db, sid, token)
+            await db.commit()
+        finally:
+            stop.set()
+            await hb
         n += 1
     return n

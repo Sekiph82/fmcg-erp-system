@@ -3872,7 +3872,9 @@
   "Distributor not found.": "Distributor not found.",
   "Customer not found.": "Customer not found.",
   "This account is not an active dealer.": "This account is not an active dealer.",
-  "Your portal role cannot change dealer data.": "Your portal role cannot change dealer data."
+  "Your portal role cannot change dealer data.": "Your portal role cannot change dealer data.",
+  "Webhook sync not found": "Webhook sync not found",
+  "ids must be sync ids": "ids must be sync ids"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7747,7 +7749,9 @@
   "Distributor not found.": "Msambazaji hajapatikana.",
   "Customer not found.": "Mteja hajapatikana.",
   "This account is not an active dealer.": "Akaunti hii si ya muuzaji anayefanya kazi.",
-  "Your portal role cannot change dealer data.": "Jukumu lako kwenye tovuti haliruhusu kubadilisha data ya muuzaji."
+  "Your portal role cannot change dealer data.": "Jukumu lako kwenye tovuti haliruhusu kubadilisha data ya muuzaji.",
+  "Webhook sync not found": "Usawazishaji wa webhook haukupatikana",
+  "ids must be sync ids": "ids lazima ziwe vitambulisho vya usawazishaji"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11622,6 +11626,8 @@
   "Distributor not found.": "Distribütör bulunamadı.",
   "Customer not found.": "Müşteri bulunamadı.",
   "This account is not an active dealer.": "Bu hesap aktif bir bayi değil.",
-  "Your portal role cannot change dealer data.": "Portal rolünüz bayi verilerini değiştiremez."
+  "Your portal role cannot change dealer data.": "Portal rolünüz bayi verilerini değiştiremez.",
+  "Webhook sync not found": "Webhook senkronizasyonu bulunamadı",
+  "ids must be sync ids": "ids senkronizasyon kimlikleri olmalı"
  }
 }

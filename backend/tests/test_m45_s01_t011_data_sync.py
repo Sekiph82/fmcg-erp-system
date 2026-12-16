@@ -144,7 +144,7 @@ async def test_sync_end_to_end(monkeypatch):
             rows = await dss.pull(pull)
             assert app.state.st["get_calls"] == 2 and rows[0]["Code"] == "dsx-9"
             ro = await dss.run_out(db, push, dry_run=False, user="t")
-            assert ro.status == "DONE" and ro.attempts == 2 and app.state.st["received"][0]["rows"]
+            assert ro.status == "SUCCESS" and ro.attempts == 2 and app.state.st["received"][0]["rows"]
             ro2 = await dss.run_out(db, push, dry_run=False, user="t")
             assert ro2.counts["sent"] == 0                                                       # watermark: nothing new
         finally:
@@ -160,8 +160,14 @@ async def test_webhook_needs_token():
     from app.db.session import AsyncSessionLocal
     from app.main import app
     from app.models.data_sync import SyncDefinition
+    from app.models.user import User
     async with AsyncSessionLocal() as db:
+        owner = User(username=f"hookown-{uuid.uuid4().hex[:6]}", email=f"hookown-{uuid.uuid4().hex[:6]}@povu-demo.test", full_name="Hook Owner",
+                     hashed_password="x", is_active=True, is_superuser=True)      # M60: a webhook runs as its creator
+        db.add(owner)
+        await db.flush()
         sync = SyncDefinition(name=f"Hook {uuid.uuid4().hex[:4]}", source_kind="WEBHOOK", target="crm_contacts", key_field="email",
+                              created_by=owner.username,
                               mapping=[{"target": "email", "source": "mail", "transforms": ["email"]}, {"target": "full_name", "source": "who"}],
                               secret=dss.encrypt("hook-token-123"), history=[])
         db.add(sync)
