@@ -18,7 +18,7 @@ Bu ilk sürüm. Worker raporları gelince her connector için tam alan listesi (
 | A8 | Muhasebeci | **Sahip bilmiyor — AÇIK.** Claude varsayılanı: standart Excel + CSV muhasebe paketi (faturalar, tahsilatlar, alımlar, cari bakiyeler, yevmiye); teslim e-posta veya SFTP. Muhasebeci belli olunca formatı ona göre ayarlanır. | M60.G4 |
 | A9 | Bayi/distribütör yazılımı | **Sahip bilmiyor — AÇIK.** Claude varsayılanı: Excel/CSV + genel HTTP JSON bağlantısı hazır; bayi yazılımı belli olunca eşleme yapılır. | M60.G4 |
 | A10 | Veri ambarı | **Sahip bilmiyor — Claude kararı:** Snowflake/BigQuery kapalı kalır (gerek yok). Kendi sunucumuzdaki S3 uyumlu depo (MinIO) export'u açık seçenek olarak hazır. | INT-098..100 |
-| A11 | Bayi hesabı iş modeli (CONNECT) | Sahibe açıklandı, cevap bekleniyor (aşağıdaki A11 notu) | INT-138 |
+| A11 | Bayi hesabı iş modeli (CONNECT) | **2026-12-16 karar: (a) + (b) birlikte.** Bayi toptan alır, stok tutar, kendi müşterisine satar. Bölgesindeki marketler CONNECT'ten sipariş verir, sipariş bayiye düşer, bayi teslim eder. ERP zinciri görür. Alt kararlar (Claude varsayılanları, değiştirilebilir) aşağıda. | INT-138 |
 | A12 | Harita sağlayıcısı | **2026-12-16 Claude kararı (ücretsiz):** Protomaps — Kenya harita dosyası (PMTiles) kendi sunucumuzda; API anahtarı yok, kullanım sınırı yok, ücret yok. Sunucu kurulumunda Kenya dosyası indirilip yerleştirilir. | INT-139, M59.S01.T001 |
 
 **A11 notu — bayi iş modeli seçenekleri:**
@@ -26,6 +26,13 @@ Bu ilk sürüm. Worker raporları gelince her connector için tam alan listesi (
 - (b) **Alt-bayi ağı modeli:** Bayi bizden alır ve kendi bölgesindeki marketlere satar. Marketler de CONNECT'e bağlıdır: siparişi CONNECT'ten verir, sipariş bayiye düşer, bayi teslim eder. ERP tüm zinciri görür (sell-out verisi).
 - (c) **Komisyon modeli:** Bayi stok tutmaz. Marketlerden sipariş toplar, sipariş bize gelir, teslimatı biz yaparız, bayi komisyon alır.
 - Her model için ayrıca karar gerekir: bayiye özel fiyat listesi/iskonto, kredi limiti ve vade, bölge münhasırlığı.
+
+**A11 alt kararları (Claude varsayılanları; satış müdürü veya sahip değiştirebilir):**
+- **Bayi alış fiyatı:** Bayi seviyesine göre fiyat listesi (ör. Gold / Silver / Standard), ERP'de satış müdürü tanımlar.
+- **Kredi:** Kredi limiti ve vade her bayi için finans tarafından ERP'de tanımlanır. Mevcut kredi kontrolü geçerlidir.
+- **Bölge:** Her market coğrafyaya göre tek bir bayiye atanır (yumuşak münhasırlık). Atamayı satış müdürü değiştirebilir. Bayi yoksa sipariş doğrudan bize düşer.
+- **Market fiyatı:** Bayi kendi marketlerine kendi fiyat listesini uygular. ERP önerilen perakende fiyatı (RRP) gösterir; isteğe bağlı taban fiyat kontrolü.
+- **Görünürlük:** Bayi yalnızca kendi bölgesindeki marketlerin siparişlerini görür. ERP, bayi stoğunu ve market satışlarını (sell-out) raporlar.
 
 ## B. Sunucular kurulunca girilecek bilgiler
 

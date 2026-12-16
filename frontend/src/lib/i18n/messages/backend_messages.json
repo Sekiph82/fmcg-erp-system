@@ -3768,7 +3768,13 @@
   "Scheduled dates must be between the years 2000 and 2100.": "Scheduled dates must be between the years 2000 and 2100.",
   "captured_at needs a time zone.": "captured_at needs a time zone.",
   "The phone's clock is ahead of the server; set the phone's date and time, then send again.": "The phone's clock is ahead of the server; set the phone's date and time, then send again.",
-  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor."
+  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.",
+  "Another upload to this artifact is in progress; an upload link is used once.": "Another upload to this artifact is in progress; an upload link is used once.",
+  "Content-Range does not fit the announced file size.": "Content-Range does not fit the announced file size.",
+  "Content-Range must look like 'bytes <start>-<end>/<total>'.": "Content-Range must look like 'bytes <start>-<end>/<total>'.",
+  "The chunk is larger than its Content-Range.": "The chunk is larger than its Content-Range.",
+  "The chunk is larger than the maximum chunk size.": "The chunk is larger than the maximum chunk size.",
+  "The chunk is shorter than its Content-Range.": "The chunk is shorter than its Content-Range."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7539,7 +7545,13 @@
   "Scheduled dates must be between the years 2000 and 2100.": "Tarehe zilizopangwa lazima ziwe kati ya mwaka 2000 na 2100.",
   "captured_at needs a time zone.": "captured_at inahitaji saa za eneo (time zone).",
   "The phone's clock is ahead of the server; set the phone's date and time, then send again.": "Saa ya simu iko mbele ya seva; rekebisha tarehe na saa ya simu, kisha tuma tena.",
-  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "Hii ilihifadhiwa kwenye simu zaidi ya siku 7 zilizopita na haiwezi kutumwa tena; mjulishe msimamizi wako."
+  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "Hii ilihifadhiwa kwenye simu zaidi ya siku 7 zilizopita na haiwezi kutumwa tena; mjulishe msimamizi wako.",
+  "Another upload to this artifact is in progress; an upload link is used once.": "Upakiaji mwingine wa faili hili unaendelea; kiungo cha kupakia kinatumika mara moja tu.",
+  "Content-Range does not fit the announced file size.": "Content-Range hailingani na ukubwa wa faili uliotangazwa.",
+  "Content-Range must look like 'bytes <start>-<end>/<total>'.": "Content-Range lazima iwe kama 'bytes <start>-<end>/<total>'.",
+  "The chunk is larger than its Content-Range.": "Kipande ni kikubwa kuliko Content-Range yake.",
+  "The chunk is larger than the maximum chunk size.": "Kipande ni kikubwa kuliko ukubwa wa juu unaoruhusiwa.",
+  "The chunk is shorter than its Content-Range.": "Kipande ni kifupi kuliko Content-Range yake."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11310,6 +11322,12 @@
   "Scheduled dates must be between the years 2000 and 2100.": "Planlanan tarihler 2000 ile 2100 yılları arasında olmalıdır.",
   "captured_at needs a time zone.": "captured_at için saat dilimi gerekli.",
   "The phone's clock is ahead of the server; set the phone's date and time, then send again.": "Telefonun saati sunucudan ileride; telefonun tarih ve saatini düzeltip tekrar gönderin.",
-  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "Bu kayıt telefonda 7 günden uzun süre önce yapıldı ve artık gönderilemez; amirinize bildirin."
+  "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.": "Bu kayıt telefonda 7 günden uzun süre önce yapıldı ve artık gönderilemez; amirinize bildirin.",
+  "Another upload to this artifact is in progress; an upload link is used once.": "Bu dosya için başka bir yükleme sürüyor; yükleme bağlantısı yalnızca bir kez kullanılır.",
+  "Content-Range does not fit the announced file size.": "Content-Range bildirilen dosya boyutuyla uyuşmuyor.",
+  "Content-Range must look like 'bytes <start>-<end>/<total>'.": "Content-Range 'bytes <start>-<end>/<total>' biçiminde olmalı.",
+  "The chunk is larger than its Content-Range.": "Parça, Content-Range değerinden büyük.",
+  "The chunk is larger than the maximum chunk size.": "Parça, izin verilen en büyük parça boyutunu aşıyor.",
+  "The chunk is shorter than its Content-Range.": "Parça, Content-Range değerinden kısa."
  }
 }

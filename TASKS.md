@@ -4780,7 +4780,15 @@ Execution model:
   - CoA results and release decision in the feed.
   - Reconciliation report and alarm.
   - Claims: INT-118/120/121/122/123.
-- [~] M60.S01.G8 — PackLab technical files
+- [~] M60.S01.G8 — PackLab technical files. **Merged 2026-12-16 (e06ab0b3).**
+  - **Done:**
+    - Atomic claim (FOR UPDATE NOWAIT): INT-040/156.
+    - Resumable chunked upload documented in docs/PACKLAB_ARTIFACT_UPLOAD.md: INT-126.
+    - Viewer PNG/JPEG/SVG/PDF, rest download-only: INT-127 partly, G-08.
+    - Tenant resolver fix for the signed upload routes.
+  - **Tests on main:** DB 5/5 files PASS (tenancy 46/46, m60_artifact_upload 5/5, m57 artifact/packaging), no-DB 2527 passed + catalogue fix (6 keys EN/SW/TR), tsc/eslint clean, artifact-view unit 2/2. Evidence: coordination/milestones/M60/evidence/merge_g8/.
+  - **Open:** GLB/STL 3D viewer needs npm `@google/model-viewer@4.x` (coordinator installs with the map dependency); INT-125 DRAFT-BOM test after the G2 merge.
+  - Earlier plan line (kept): PackLab technical files
   - Atomic upload claim: INT-040/156.
   - Resumable upload: INT-126.
   - Safe viewer for GLB/PDF/SVG/PNG/JPEG (STL if feasible), STEP/DXF download only: INT-127, G-08.
@@ -4797,6 +4805,13 @@ Execution model:
   - Downloading the Kenya extract is a server-install step.
   - Unblocks the tile-provider part of M59.S01.T001 and INT-139.
   - Coordinator does this after the G1–G9 merges; it needs an npm dependency.
+
+- [ ] M60.S01.T011 — Dealer network in CONNECT (owner A11 2026-12-16: distributor + sub-dealer models together; INT-138)
+  - **Dealer:** buys from us at its tier price list, holds secondary stock and sells to its own customers.
+  - **Retailers:** each retailer in a territory is assigned to one dealer (soft exclusivity, changeable by the sales manager). Its CONNECT orders route to that dealer for fulfilment; with no dealer, the order routes to us.
+  - **Commercial terms:** credit limit and terms per dealer from finance. The dealer sets its own retail price list, with RRP shown and an optional floor.
+  - **Visibility:** the dealer sees only its own territory's orders. ERP reports dealer stock and sell-out.
+  - Starts when a worker slot frees up.
 
 ## M60.S02 — Owner / commissioning (built to activate on data entry, then waiting)
 
