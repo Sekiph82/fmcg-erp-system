@@ -9,11 +9,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.deps import get_current_user, require_permission
+from app.core.deps import get_current_user, require_any_permission, require_permission
 from app.db.session import get_db
 from app.services import sds_service as svc
 
-router = APIRouter()
+# warehouse, quality, production and sales/shipping staff read safety data sheets; writing needs quality.edit
+router = APIRouter(dependencies=[Depends(require_any_permission(
+    ("quality.view", "inventory.view", "shelf_life.view", "production.view", "sales.view", "products.view", "materials.view")))])
 
 
 class SdsIn(BaseModel):
