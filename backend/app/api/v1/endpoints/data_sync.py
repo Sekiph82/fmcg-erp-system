@@ -266,6 +266,41 @@ async def rerun_current_mapping(rid: uuid.UUID, db: AsyncSession = Depends(get_d
     return await _replay(rid, db, current_user, current_mapping=True)
 
 
+@router.get("/export")
+async def export_definitions(ids: str = "", db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """Versioned JSON package of sync definitions (no secrets). ids: comma-separated sync ids; empty = all."""
+    _admin(current_user)
+    try:
+        want = [uuid.UUID(x) for x in ids.split(",") if x.strip()]
+    except ValueError:
+        raise HTTPException(422, "ids must be sync ids")
+    pkg = await dss.export_package(db, want or None)
+    pats.audit(db, current_user, "DATA_SYNC_DEFINITIONS_EXPORTED", "ds_sync", "package", {"count": len(pkg["definitions"])})
+    await db.commit()
+    return pkg
+
+
+class ImportIn(BaseModel):
+    package: dict
+    dry_run: bool = False
+
+
+@router.post("/import", dependencies=[Depends(_bust_overview)])
+async def import_definitions(body: ImportIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """Validate (and unless dry_run create) the definitions of a package as INACTIVE syncs without secrets."""
+    _admin(current_user)
+    try:
+        out = await dss.import_package(db, body.package, current_user, dry_run=body.dry_run)
+    except dss.SyncError as e:
+        raise HTTPException(e.status, str(e))
+    if body.dry_run:
+        await db.rollback()
+        return out
+    pats.audit(db, current_user, "DATA_SYNC_DEFINITIONS_IMPORTED", "ds_sync", "package", {"count": len(out["created"])})
+    await db.commit()
+    return out
+
+
 @router.get("/quality")
 async def quality(db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     _reader(current_user)

@@ -26,6 +26,7 @@ export default function DataSyncPage() {
   const [fmt, setFmt] = useState<"csv" | "json" | "parquet">("csv");
   const [result, setResult] = useState<Run | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [pkg, setPkg] = useState("");
   const load = useCallback(() => {
     apiClient.get("/api/v1/data-sync").then((r) => setO(r.data)).catch((e) => setMsg(err(e)));
     apiClient.get("/api/v1/data-sync/quality").then((r) => setQ(r.data)).catch(() => setQ(null));
@@ -84,6 +85,12 @@ export default function DataSyncPage() {
           {result.errors.map((e, i) => <p key={i} className="text-red-600">{tx("row")} {e.row}: {e.error}</p>)}</div>}
       </section>
       <M50Panels msg={setMsg} reload={load} />
+      <section className="border rounded p-3 bg-white space-y-2"><h3 className="font-semibold">{tx("Definitions package")}</h3>
+        <p className="text-xs text-gray-600">{tx("Mapping, schedule, mode and target of your syncs as JSON. Tokens are never exported; imported syncs start inactive.")}</p>
+        <textarea aria-label={tx("Definitions package")} className={`${inp} w-full font-mono`} rows={4} value={pkg} onChange={(e) => setPkg(e.target.value)} />
+        <div className="flex gap-2"><button className="border rounded px-3 py-1 text-xs" onClick={() => apiClient.get("/api/v1/data-sync/export").then((r) => setPkg(JSON.stringify(r.data, null, 1))).catch((e) => setMsg(err(e)))}>{tx("Export all")}</button>
+          <button className="border rounded px-3 py-1 text-xs" onClick={() => { try { apiClient.post("/api/v1/data-sync/import", { package: JSON.parse(pkg), dry_run: true }).then((r) => setMsg(tx("Package is valid: {n} sync(s) would be created.", { n: r.data.valid }))).catch((e) => setMsg(err(e))); } catch { setMsg(tx("The package is not valid JSON.")); } }}>{tx("Check package")}</button>
+          <button className="bg-indigo-600 text-white rounded px-3 py-1 text-xs" onClick={() => { try { apiClient.post("/api/v1/data-sync/import", { package: JSON.parse(pkg) }).then((r) => { setMsg(tx("Imported {n} sync(s), inactive.", { n: r.data.created.length })); load(); }).catch((e) => setMsg(err(e))); } catch { setMsg(tx("The package is not valid JSON.")); } }}>{tx("Import")}</button></div></section>
       <section className="border rounded p-3 bg-white"><h3 className="font-semibold">{tx("History")}</h3>
         <ul className="text-xs divide-y">{o.runs.map((r) => <li key={r.id} className="py-1 flex flex-wrap justify-between gap-2"><span>{new Date(r.started_at).toLocaleString()} {tx("· v")}{r.version} · {r.trigger.toLowerCase()} · {r.status.toLowerCase()} · {Object.entries(r.counts).map(([k, v]) => `${v} ${k}`).join(", ")}</span>
           {(r.status === "SUCCESS" || r.status === "PARTIAL_SUCCESS") && !r.dry_run && <span className="flex gap-2"><button className="underline" onClick={() => apiClient.post(`/api/v1/data-sync/runs/${r.id}/rollback`).then(() => { setMsg(tx("Rolled back.")); load(); }).catch((e) => setMsg(err(e)))}>{tx("Roll back")}</button>

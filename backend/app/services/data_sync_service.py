@@ -765,6 +765,109 @@ async def replay_out(db: AsyncSession, sync: SyncDefinition, source: SyncRun, *,
     return run
 
 
+# ── definition packages (M60 INT-057) ────────────────────────────────────────
+
+PACKAGE_FORMAT, PACKAGE_VERSION = "povu.data-sync.definitions", 1
+_SECRET_PARAM = re.compile(r"token|key|secret|sig|signature|password|passwd|pwd|auth|credential", re.I)
+
+
+def scrub_url(url: Optional[str]) -> Optional[str]:
+    """A source URL without user:password@ and without query parameters that look like credentials."""
+    if not url:
+        return url
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    u = urlsplit(url)
+    host = u.hostname or ""
+    netloc = host + (f":{u.port}" if u.port else "")
+    q = urlencode([(k, v) for k, v in parse_qsl(u.query, keep_blank_values=True) if not _SECRET_PARAM.search(k)])
+    return urlunsplit((u.scheme, netloc, u.path, q, ""))
+
+
+def _pkg_sum(defs: list[dict]) -> str:
+    return hashlib.sha256(json.dumps(defs, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+async def export_package(db: AsyncSession, ids: Optional[list[uuid.UUID]] = None) -> dict:
+    """A versioned JSON package of sync definitions: mapping, schedule, mode (direction, conflict and delete rules), target and
+    options. Secrets (bearer tokens, webhook tokens) and run history are never included."""
+    from app.services import m50_sync as m50
+    q = select(SyncDefinition).order_by(SyncDefinition.name)
+    if ids:
+        q = q.where(SyncDefinition.id.in_(ids))
+    defs = []
+    for sy in (await db.execute(q)).scalars():
+        opts = {k: v for k, v in (await m50.options(db, sy)).items() if k != "mapping_editor"}
+        defs.append({"name": sy.name, "direction": sy.direction, "source_kind": sy.source_kind, "source_url": scrub_url(sy.source_url),
+                     "target": sy.target, "key_field": sy.key_field, "mapping": sy.mapping, "conflict_rule": sy.conflict_rule,
+                     "delete_mode": sy.delete_mode, "every_minutes": sy.every_minutes, "options": opts})
+    return {"format": PACKAGE_FORMAT, "version": PACKAGE_VERSION, "exported_at": _now().isoformat(), "sha256": _pkg_sum(defs),
+            "definitions": defs, "notes": "Secrets are not exported. Imported syncs are created inactive; set tokens, then enable."}
+
+
+async def import_package(db: AsyncSession, pkg: dict, user, *, dry_run: bool = False) -> dict:
+    """All-or-nothing import: every definition is validated (format, checksum, mapping against the target, the importer's own
+    permission on the target, name not taken) and, if all pass, created INACTIVE with no secret (webhook tokens are issued
+    when the sync is enabled by rotating its token)."""
+    from app.services import m50_sync as m50
+    if not isinstance(pkg, dict) or pkg.get("format") != PACKAGE_FORMAT:
+        raise SyncError(422, "This is not a data sync definitions package.")
+    if pkg.get("version") != PACKAGE_VERSION:
+        raise SyncError(422, f"Unsupported package version {pkg.get('version')!r} (this ERP reads version {PACKAGE_VERSION}).")
+    defs = pkg.get("definitions")
+    if not isinstance(defs, list) or not defs or len(defs) > 200:
+        raise SyncError(422, "The package holds no definitions, or more than 200.")
+    if pkg.get("sha256") != _pkg_sum(defs):
+        raise SyncError(422, "The package checksum does not match its content; it was changed after export.")
+    problems, ready, names = [], [], set()
+    taken = set((await db.execute(select(SyncDefinition.name))).scalars())
+    for i, d in enumerate(defs):
+        label = f"#{i + 1} {d.get('name')!r}" if isinstance(d, dict) else f"#{i + 1}"
+        try:
+            if not isinstance(d, dict) or any(k not in d for k in ("name", "direction", "source_kind", "target", "key_field", "mapping")):
+                raise SyncError(422, "missing fields")
+            if d["direction"] not in ("IN", "OUT") or d["source_kind"] not in ("UPLOAD", "HTTP_JSON", "WEBHOOK") \
+                    or d.get("conflict_rule", "source_wins") not in ("source_wins", "target_wins", "skip") \
+                    or d.get("delete_mode", "ignore") not in ("ignore", "deactivate"):
+                raise SyncError(422, "unknown direction, source, conflict rule or delete mode")
+            ev = d.get("every_minutes")
+            if ev is not None and not (isinstance(ev, int) and 15 <= ev <= 10080):
+                raise SyncError(422, "every_minutes must be 15..10080")
+            if not str(d["name"]).strip() or len(d["name"]) > 100:
+                raise SyncError(422, "bad name")
+            if d["name"] in taken or d["name"] in names:
+                raise SyncError(409, "a sync with this name already exists")
+            names.add(d["name"])
+            if d["source_kind"] == "HTTP_JSON" and not d.get("source_url"):
+                raise SyncError(422, "a JSON endpoint sync needs its URL")
+            if d.get("source_url") and not re.match(r"^https?://\S+$", d["source_url"]):
+                raise SyncError(422, "source_url must be http(s)")
+            if d["target"] not in TARGETS:
+                raise SyncError(422, f"unknown target {d['target']!r}")
+            spec = await m50.spec_for(db, d["target"], d.get("options") or {})
+            validate_mapping(d["target"], d["key_field"], d["mapping"], spec, d["direction"])
+            check_run_permission(user, d["target"], d["direction"], d["mapping"])       # the importer's own right on the target
+            ready.append(d)
+        except SyncError as e:
+            problems.append({"definition": label, "error": str(e)})
+        except (ValueError, KeyError, TypeError) as e:
+            problems.append({"definition": label, "error": str(e)})
+    if problems:
+        raise SyncError(422, "Nothing imported: " + "; ".join(f"{p['definition']}: {p['error']}" for p in problems[:10]))
+    created = []
+    if not dry_run:
+        for d in ready:
+            sy = SyncDefinition(name=d["name"], direction=d["direction"], source_kind=d["source_kind"], source_url=d.get("source_url"),
+                                target=d["target"], key_field=d["key_field"], mapping=d["mapping"], secret=None, active=False,
+                                conflict_rule=d.get("conflict_rule", "source_wins"), delete_mode=d.get("delete_mode", "ignore"),
+                                every_minutes=d.get("every_minutes"), created_by=user.username, history=[])
+            db.add(sy)
+            await db.flush()
+            if d.get("options"):
+                await m50.set_options(db, sy.id, d["options"])
+            created.append({"id": str(sy.id), "name": sy.name})
+    return {"dry_run": dry_run, "valid": len(ready), "created": created}
+
+
 # ── data quality ─────────────────────────────────────────────────────────────
 
 async def quality(db: AsyncSession) -> dict:

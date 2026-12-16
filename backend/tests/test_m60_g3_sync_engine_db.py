@@ -815,3 +815,79 @@ async def test_scheduled_inbound_and_outbound_runs_record_the_scheduled_trigger_
             sy = (await db.execute(select(SyncDefinition).where(SyncDefinition.id == sid))).scalar_one()
             await db.refresh(sy)
             assert sy.lease_token is None and sy.next_run_at > datetime.now(timezone.utc) + timedelta(minutes=10)
+
+
+# ── INT-057 export / import of sync definitions ────────────────────────────────────────────────────────────────────
+
+def test_scrub_url_drops_credentials():
+    assert dss.scrub_url("https://svc:pw@feeds.povu.example:8443/rows?page=2&api_key=abc&Token=x#f") == "https://feeds.povu.example:8443/rows?page=2"
+    assert dss.scrub_url(None) is None and dss.scrub_url("https://feeds.povu.example/rows") == "https://feeds.povu.example/rows"
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int057_definitions_package_round_trip_without_secrets_and_with_permission_checks():
+    import json as _json
+    from types import SimpleNamespace as NS
+    from sqlalchemy import select
+    from app.api.v1.endpoints import data_sync as api
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        su = await _su(db)
+        uid, uname, _ = await _real_user(db, "g3imp")
+        a = SyncDefinition(name=f"G3 pkg pull {s}", source_kind="HTTP_JSON", source_url=f"https://svc:hunter2@feeds.povu.example/rows?api_key=SECRETKEY{s}&page=1",
+                           target="customers", key_field="code", mapping=MAP[:2], conflict_rule="target_wins", delete_mode="deactivate",
+                           every_minutes=30, secret=dss.encrypt(f"BEARER{s}"), created_by=uname, history=[])
+        b = SyncDefinition(name=f"G3 pkg hook {s}", source_kind="WEBHOOK", target="crm_contacts", key_field="email", secret=dss.encrypt(f"HOOKTOKEN{s}"),
+                           mapping=[{"target": "email", "source": "mail"}, {"target": "full_name", "source": "who"}], created_by=uname, history=[])
+        db.add_all([a, b])
+        await db.commit()
+        pkg = await api.export_definitions(f"{a.id},{b.id}", db, su)
+        text = _json.dumps(pkg)
+        for secret in (f"BEARER{s}", f"HOOKTOKEN{s}", f"SECRETKEY{s}", "hunter2", dss.encrypt("x") or ""):
+            assert secret not in text
+        assert pkg["format"] == dss.PACKAGE_FORMAT and pkg["version"] == 1 and len(pkg["definitions"]) == 2
+        d0 = next(d for d in pkg["definitions"] if d["name"].endswith(f"pull {s}"))
+        assert d0["source_url"] == "https://feeds.povu.example/rows?page=1" and d0["every_minutes"] == 30 and d0["conflict_rule"] == "target_wins"
+        # rename (names are unique) -> import by an administrator who may write customers and contacts
+        renamed = _json.loads(text)
+        for d in renamed["definitions"]:
+            d["name"] += " copy"
+        renamed["sha256"] = dss._pkg_sum(renamed["definitions"])
+        full = NS(is_superuser=False, id=uid, username=uname, email=f"{uname}@povu-demo.test", full_name="x", access_scopes=[],
+                  roles=[NS(name="r", is_active=True, access_scopes=[], permissions=[NS(code=c, is_active=True) for c in ("crm.edit_all", "sales.edit", "crm.edit")])])
+        dry = await api.import_definitions(api.ImportIn(package=renamed, dry_run=True), db, full)
+        assert dry["valid"] == 2 and dry["created"] == []
+        n0 = len((await db.execute(select(SyncDefinition).where(SyncDefinition.name.like(f"%{s} copy")))).scalars().all())
+        assert n0 == 0
+        out = await api.import_definitions(api.ImportIn(package=renamed), db, full)
+        assert len(out["created"]) == 2
+        made = (await db.execute(select(SyncDefinition).where(SyncDefinition.name.like(f"%{s} copy")))).scalars().all()
+        assert len(made) == 2 and all(m.active is False and m.secret is None and m.created_by == uname for m in made)
+        got = next(m for m in made if m.name.startswith("G3 pkg pull"))
+        assert got.mapping == MAP[:2] and got.every_minutes == 30 and got.delete_mode == "deactivate" and got.source_url == d0["source_url"]
+        # refusals: same names again, tampered content, wrong version/format, an importer without the target right
+        for pk, msg in ((renamed, "already exists"),):
+            with pytest.raises(HTTPException) as e:
+                await api.import_definitions(api.ImportIn(package=pk), db, full)
+            assert e.value.status_code == 422 and msg in e.value.detail
+        await db.rollback()
+        tampered = _json.loads(_json.dumps(renamed))
+        tampered["definitions"][0]["name"] = "changed after export"
+        for pk, msg in ((tampered, "checksum"), ({**renamed, "version": 9}, "Unsupported package version"), ({**renamed, "format": "x"}, "not a data sync")):
+            with pytest.raises(HTTPException) as e:
+                await api.import_definitions(api.ImportIn(package=pk), db, full)
+            assert e.value.status_code == 422 and msg in e.value.detail
+        await db.rollback()
+        fresh = _json.loads(text)
+        for d in fresh["definitions"]:
+            d["name"] += " other"
+        fresh["sha256"] = dss._pkg_sum(fresh["definitions"])
+        crm_only = NS(is_superuser=False, id=uid, username=uname, email="x@povu-demo.test", full_name="x", access_scopes=[],
+                      roles=[NS(name="r", is_active=True, access_scopes=[], permissions=[NS(code="crm.edit_all", is_active=True)])])
+        with pytest.raises(HTTPException) as e:
+            await api.import_definitions(api.ImportIn(package=fresh), db, crm_only)
+        assert e.value.status_code == 422 and "may not change customers" in e.value.detail
+        assert not (await db.execute(select(SyncDefinition).where(SyncDefinition.name.like(f"%{s} other")))).scalars().all()
