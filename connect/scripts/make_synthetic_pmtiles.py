@@ -52,12 +52,12 @@ def main(out):
     with open(out, "wb") as f:
         w = Writer(f)
         todo = []
-        for z in range(0, 13):
-            box = (33.9, -4.7, 41.95, 5.05) if z <= 6 else (36.7, -1.4, 37.0, -1.2)   # all Kenya up to z6, then only around Nairobi
+        for z in range(0, 16):
+            box = (33.9, -4.7, 41.95, 5.05) if z <= 6 else (36.7, -1.4, 37.0, -1.2) if z <= 12 else (36.80, -1.31, 36.86, -1.27)   # all Kenya up to z6, then around Nairobi, then only the town centre
             todo += [(zxy_to_tileid(z, tx, ty), z, tx, ty) for tx, ty in tiles_for(z, box)]
         for tid, z, tx, ty in sorted(todo):
             w.write_tile(tid, tile_bytes(z, tx, ty))
-        w.finalize({"tile_type": TileType.MVT, "tile_compression": Compression.GZIP, "min_zoom": 0, "max_zoom": 12, "min_lon_e7": 339000000, "min_lat_e7": -47000000,
+        w.finalize({"tile_type": TileType.MVT, "tile_compression": Compression.GZIP, "min_zoom": 0, "max_zoom": 15, "min_lon_e7": 339000000, "min_lat_e7": -47000000,
                     "max_lon_e7": 419500000, "max_lat_e7": 50500000, "center_zoom": 7, "center_lon_e7": 378000000, "center_lat_e7": -12000000},
                    {"name": "POVU synthetic Kenya (tests only)", "attribution": "synthetic, not real map data"})
     print(len(todo), "tiles")

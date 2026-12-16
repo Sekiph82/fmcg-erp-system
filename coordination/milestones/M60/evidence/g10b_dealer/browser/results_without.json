@@ -1,0 +1,498 @@
+{
+ "map": "without",
+ "failed": 0,
+ "results": [
+  {
+   "viewport": "desktop-1366x768",
+   "check": "the shop sees its dealer's list (supplied by)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "only M-Pesa is offered, no cash",
+   "ok": true,
+   "detail": "M-Pesa"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "new order: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "new order: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "new order: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "order placed with a dealer order number",
+   "ok": true,
+   "detail": "DLR-261216-5BE07F72"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "order placed: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "order placed: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "order placed: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "dealer sees the order, unpaid, with its pay code",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "dealer order new: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "dealer order new: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "dealer order new: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "after accepting, the dealer can ask for M-Pesa payment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "order to pay: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "order to pay: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "order to pay: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "the prompt went to the dealer's own shortcode with the order's pay code",
+   "ok": true,
+   "detail": "{\"s\":\"600111\",\"r\":\"0AF09CBA\"}"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "the dealer's account view has no secret",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "Safaricom's callback is accepted without a session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "the shop's screen shows Paid after the prompt is answered (it checks every 5 seconds)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "the receipt number is shown to the shop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "order paid: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "order paid: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "order paid: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "the duplicate callback booked nothing twice",
+   "ok": true,
+   "detail": "[\"PAID\",1300]"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "the dealer's statement lists the M-Pesa receipt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "an unknown payment waits in the review list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "the dealer sees how to pay POVU (Paybill and dealer code)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "dealer M-Pesa: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "dealer M-Pesa: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "dealer M-Pesa: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "closing the review item removes it from the list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "the dealer's shops are drawn on the map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "without the PMTiles file the markers still show and a note says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "dealer shops map: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "dealer shops map: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "dealer shops map: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "van map: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "van map: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "desktop-1366x768",
+   "check": "van map: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "the shop sees its dealer's list (supplied by)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "only M-Pesa is offered, no cash",
+   "ok": true,
+   "detail": "M-Pesa"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "new order: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "new order: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "new order: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "order placed with a dealer order number",
+   "ok": true,
+   "detail": "DLR-261216-95157557"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "order placed: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "order placed: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "order placed: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "dealer sees the order, unpaid, with its pay code",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "dealer order new: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "dealer order new: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "dealer order new: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "after accepting, the dealer can ask for M-Pesa payment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "order to pay: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "order to pay: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "order to pay: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "the prompt went to the dealer's own shortcode with the order's pay code",
+   "ok": true,
+   "detail": "{\"s\":\"600111\",\"r\":\"DBD59506\"}"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "the dealer's account view has no secret",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "Safaricom's callback is accepted without a session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "the shop's screen shows Paid after the prompt is answered (it checks every 5 seconds)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "the receipt number is shown to the shop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "order paid: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "order paid: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "order paid: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "the duplicate callback booked nothing twice",
+   "ok": true,
+   "detail": "[\"PAID\",1300]"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "the dealer's statement lists the M-Pesa receipt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "an unknown payment waits in the review list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "the dealer sees how to pay POVU (Paybill and dealer code)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "dealer M-Pesa: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "dealer M-Pesa: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "dealer M-Pesa: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "closing the review item removes it from the list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "the dealer's shops are drawn on the map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "without the PMTiles file the markers still show and a note says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "dealer shops map: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "dealer shops map: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "dealer shops map: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "van map: axe has no serious/critical issue",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "van map: no console / page errors, no failed request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "phone-375x812",
+   "check": "van map: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
