@@ -1,0 +1,5 @@
+E       AssertionError: assert 1999 == 2000
+tests\test_m57_reference_numbers.py:66: AssertionError
+FAILED tests/test_m57_reference_numbers.py::test_every_reference_generator_has_a_32_bit_suffix[crud.compressor:_gen_record_no]
+1 failed, 2533 passed, 1157 skipped, 20160 warnings in 288.66s (0:04:48)
+note: the one failure (test_m57_reference_numbers crud.compressor) is a random-suffix collision test; rerun alone: 22 passed
