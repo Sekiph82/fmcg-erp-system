@@ -92,7 +92,19 @@ async def send_text(to: str, body: str) -> dict:
         if rec.get("statusCode") not in (100, 101, 102):
             code = rec.get("statusCode")
             raise SmsError(f"SMS rejected: {rec.get('status') or 'no recipient'}", retry=code in (500, 501, 502, 409))
-        return {"provider": "africastalking", "message_id": str(rec.get("messageId") or "")[:64] or None, "cost": str(rec.get("cost") or "")[:32] or None}
+        out = {"provider": "africastalking", "message_id": str(rec.get("messageId") or "")[:64] or None, "cost": str(rec.get("cost") or "")[:32] or None}
+        await _ledger("AFRICAS_TALKING_SMS", out, "KES")
+        return out
     price = js.get("price")                            # Twilio: usually null until the message is priced
     cost = f"{js.get('price_unit') or ''} {abs(float(price)):.4f}".strip() if price not in (None, "") else None
-    return {"provider": "twilio", "message_id": str(js.get("sid") or "")[:64] or None, "cost": cost}
+    out = {"provider": "twilio", "message_id": str(js.get("sid") or "")[:64] or None, "cost": cost}
+    await _ledger("TWILIO_SMS", out, "USD")
+    return out
+
+
+async def _ledger(connector: str, sent: dict, default_currency: str) -> None:
+    """The carrier-reported price of an accepted text goes to the central API cost ledger (Twilio often prices later: no entry then)."""
+    from app.services.integration_usage_service import parse_cost, record_cost_detached
+    parsed = parse_cost(sent.get("cost"), default_currency)
+    if parsed:
+        await record_cost_detached(connector, "sms", parsed[0], parsed[1], sent.get("message_id"))

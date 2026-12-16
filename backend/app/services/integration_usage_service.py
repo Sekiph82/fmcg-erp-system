@@ -65,6 +65,31 @@ async def record_cost(db: AsyncSession, connector: str, source: str, amount, cur
     await db.flush()
 
 
+def parse_cost(text: Optional[str], default_currency: str = "USD") -> Optional[tuple[Decimal, str]]:
+    """A carrier's cost text ("KES 0.8000", "USD 0.0075", "0.8") -> (amount, currency); None when there is no usable amount."""
+    import re
+    m = re.fullmatch(r"\s*(?:([A-Za-z]{3})\s+)?(-?\d+(?:\.\d+)?)\s*(?:([A-Za-z]{3}))?\s*", text or "")
+    if not m:
+        return None
+    amount = abs(Decimal(m.group(2)))
+    return (amount, (m.group(1) or m.group(3) or default_currency).upper()) if amount > 0 else None
+
+
+async def record_cost_detached(connector: str, source: str, amount, currency: str = "USD", reference: Optional[str] = None) -> bool:
+    """Ledger entry from code that has no database session (a carrier call). Own short transaction in the active company; a ledger
+    failure is logged and never fails the send that was already paid for."""
+    import logging
+    from app.db.session import AsyncSessionLocal
+    try:
+        async with AsyncSessionLocal() as db:
+            await record_cost(db, connector, source, amount, currency, reference)
+            await db.commit()
+        return True
+    except Exception:                                                     # noqa: BLE001 - metering must not break delivery
+        logging.getLogger(__name__).warning("cost ledger entry for %s failed", connector, exc_info=True)
+        return False
+
+
 async def cost_report(db: AsyncSession, days: int = 30) -> dict:
     """{"by_source": [{source, connector, currency, amount}], "totals": {currency: amount}} over the last `days` days."""
     from app.models.crm import AdCampaignDay, AdAccount
