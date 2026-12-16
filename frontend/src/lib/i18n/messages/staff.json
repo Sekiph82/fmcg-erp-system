@@ -48,7 +48,6 @@
     "staff.nav.admin": "Admin",
     "staff.nav.integrations": "Integrations",
     "staff.nav.help": "Help Center",
-
     "staff.shell.tagline": "Enterprise Suite",
     "staff.shell.expandSidebar": "Expand sidebar",
     "staff.shell.collapseSidebar": "Collapse sidebar",
@@ -58,7 +57,6 @@
     "staff.shell.notifications": "Notifications",
     "staff.shell.openNavigation": "Open navigation",
     "staff.shell.openSearch": "Open search",
-
     "staff.login.subtitle": "Sign in to your account",
     "staff.login.username": "Username",
     "staff.login.usernamePlaceholder": "your_username",
@@ -67,7 +65,6 @@
     "staff.login.ssoWith": "Sign in with {name}",
     "staff.login.ssoWithRequired": "Sign in with {name} (required)",
     "staff.login.ssoDefault": "single sign-on",
-
     "staff.dash.title": "Executive Dashboard",
     "staff.dash.updated": "Updated {time}",
     "staff.dash.refresh": "Refresh",
@@ -121,7 +118,11 @@
     "staff.dash.roleManager": "Manager",
     "staff.dash.percent": "{n}%",
     "staff.dash.providerKeysWaiting": "Waiting for provider keys: {list}.",
-    "staff.dash.enterKeys": "Enter keys"
+    "staff.dash.enterKeys": "Enter keys",
+    "View": "View",
+    "download only": "download only",
+    "This file contains active content and is not shown; download it instead.": "This file contains active content and is not shown; download it instead.",
+    "Close": "Close"
   },
   "sw": {
     "staff.nav.dashboard": "Dashibodi",
@@ -172,7 +173,6 @@
     "staff.nav.admin": "Usimamizi",
     "staff.nav.integrations": "Miunganisho",
     "staff.nav.help": "Kituo cha Msaada",
-
     "staff.shell.tagline": "Mfumo wa Biashara",
     "staff.shell.expandSidebar": "Panua upau wa pembeni",
     "staff.shell.collapseSidebar": "Kunja upau wa pembeni",
@@ -182,7 +182,6 @@
     "staff.shell.notifications": "Arifa",
     "staff.shell.openNavigation": "Fungua menyu",
     "staff.shell.openSearch": "Fungua utafutaji",
-
     "staff.login.subtitle": "Ingia kwenye akaunti yako",
     "staff.login.username": "Jina la mtumiaji",
     "staff.login.usernamePlaceholder": "jina_lako",
@@ -191,7 +190,6 @@
     "staff.login.ssoWith": "Ingia kwa {name}",
     "staff.login.ssoWithRequired": "Ingia kwa {name} (inahitajika)",
     "staff.login.ssoDefault": "kuingia mara moja (SSO)",
-
     "staff.dash.title": "Dashibodi ya Uongozi",
     "staff.dash.updated": "Imesasishwa {time}",
     "staff.dash.refresh": "Onyesha upya",
@@ -245,7 +243,11 @@
     "staff.dash.roleManager": "Meneja",
     "staff.dash.percent": "{n}%",
     "staff.dash.providerKeysWaiting": "Inasubiri funguo za watoa huduma: {list}.",
-    "staff.dash.enterKeys": "Weka funguo"
+    "staff.dash.enterKeys": "Weka funguo",
+    "View": "Tazama",
+    "download only": "pakua tu",
+    "This file contains active content and is not shown; download it instead.": "Faili hii ina maudhui amilifu na haionyeshwi; ipakue badala yake.",
+    "Close": "Funga"
   },
   "tr": {
     "staff.nav.dashboard": "Genel Bakış",
@@ -296,7 +298,6 @@
     "staff.nav.admin": "Yönetici",
     "staff.nav.integrations": "Entegrasyonlar",
     "staff.nav.help": "Yardım Merkezi",
-
     "staff.shell.tagline": "Kurumsal Paket",
     "staff.shell.expandSidebar": "Kenar çubuğunu genişlet",
     "staff.shell.collapseSidebar": "Kenar çubuğunu daralt",
@@ -306,7 +307,6 @@
     "staff.shell.notifications": "Bildirimler",
     "staff.shell.openNavigation": "Menüyü aç",
     "staff.shell.openSearch": "Aramayı aç",
-
     "staff.login.subtitle": "Hesabınıza giriş yapın",
     "staff.login.username": "Kullanıcı adı",
     "staff.login.usernamePlaceholder": "kullanici_adiniz",
@@ -315,7 +315,6 @@
     "staff.login.ssoWith": "{name} ile giriş yap",
     "staff.login.ssoWithRequired": "{name} ile giriş yap (zorunlu)",
     "staff.login.ssoDefault": "çoklu oturum açma",
-
     "staff.dash.title": "Yönetici Paneli",
     "staff.dash.updated": "Güncellendi {time}",
     "staff.dash.refresh": "Yenile",
@@ -369,6 +368,10 @@
     "staff.dash.roleManager": "Müdür",
     "staff.dash.percent": "%{n}",
     "staff.dash.providerKeysWaiting": "Sağlayıcı anahtarları bekleniyor: {list}.",
-    "staff.dash.enterKeys": "Anahtarları gir"
+    "staff.dash.enterKeys": "Anahtarları gir",
+    "View": "Görüntüle",
+    "download only": "yalnızca indir",
+    "This file contains active content and is not shown; download it instead.": "Bu dosya etkin içerik barındırıyor ve gösterilmiyor; bunun yerine indirin.",
+    "Close": "Kapat"
   }
 }
