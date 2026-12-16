@@ -40,4 +40,5 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    """The CRM value is not restored: nothing used it."""
+    """Puts the enum value back so the schema matches 20270111_0163 again (rows re-labelled GENERIC stay GENERIC)."""
+    op.get_bind().exec_driver_sql("ALTER TYPE integrationprovider ADD VALUE IF NOT EXISTS 'CRM'")
