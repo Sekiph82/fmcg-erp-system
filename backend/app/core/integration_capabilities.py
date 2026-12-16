@@ -474,7 +474,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         simulation_supported=True,
         production_execution_allowed=True,
         sla_minutes=60,
-        notes='Transactional SMS and OTP through Twilio.',
+        notes="Fallback SMS adapter: select it in Provider keys (SMS provider = twilio) when Africa's Talking is not used.",
     ),
     IntegrationCapability(
         provider="AFRICAS_TALKING_SMS",
@@ -491,7 +491,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         simulation_supported=True,
         production_execution_allowed=True,
         sla_minutes=60,
-        notes="Transactional SMS through Africa's Talking.",
+        notes="Default SMS provider (owner decision 2026-12-16): transactional SMS and OTP through Africa's Talking.",
     ),
     IntegrationCapability(
         provider="SMTP_EMAIL",

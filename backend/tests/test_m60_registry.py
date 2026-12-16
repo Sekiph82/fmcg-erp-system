@@ -46,3 +46,10 @@ def test_webhooks_flag_not_stale_and_production_flag_enforced():
     assert e.value.status_code == 400
     enforce_production_allowed("mpesa_daraja", "production")                  # M-Pesa unchanged
     assert not can_execute_in_environment(get_integration_capability("BANK_API"), environment="production")
+
+
+def test_africas_talking_is_the_default_sms_provider():
+    from app.core.config import Settings
+    assert Settings.model_fields["SMS_PROVIDER"].default == "africastalking"
+    assert "Default SMS provider" in get_integration_capability("AFRICAS_TALKING_SMS").notes
+    assert "Fallback" in get_integration_capability("TWILIO_SMS").notes

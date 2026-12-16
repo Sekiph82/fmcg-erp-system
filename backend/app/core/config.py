@@ -342,7 +342,7 @@ class Settings(BaseSettings):
     GOOGLE_CALENDAR_API_URL: str = "https://www.googleapis.com/calendar/v3"
 
     # ── SMS OTP delivery (Twilio or compatible) ────────────────────────────────
-    SMS_PROVIDER: str = ""          # "twilio" or ""
+    SMS_PROVIDER: str = "africastalking"   # owner decision 2026-12-16: Africa's Talking is the default; "twilio" is the fallback adapter
     SMS_ACCOUNT_SID: str = ""       # Twilio Account SID
     SMS_AUTH_TOKEN: str = ""        # Twilio Auth Token
     SMS_SENDER_ID: str = ""         # From number/sender ID
