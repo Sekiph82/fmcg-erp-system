@@ -85,7 +85,7 @@ async def test_stability_study_command_is_idempotent_conflict_safe_and_visible(w
     svc = SimpleNamespace(company_id=world["A"], id=uuid.uuid4())
     p = _stab(x["release_id"])
     async with company_db(world["A"]) as db:
-        first = await cmds._apply(db, {"type": "formula_release.stability_result", "payload": p}, svc, SimpleNamespace(id=world["qc"]))      # _apply takes the user (G2 stock commands)
+        first = await cmds._apply(db, {"type": "formula_release.stability_result", "payload": p}, svc, SimpleNamespace(id=world["qc"]))   # G2: _apply takes the user object
         assert first["status"] == "applied" and first["entity"] == "formula_release"
         again = await apply_stability_result(db, copy.deepcopy(p), svc, world["qc"])
         assert again == first["record_id"]                                                      # idempotent

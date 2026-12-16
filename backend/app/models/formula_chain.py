@@ -94,3 +94,13 @@ class ReconciliationFinding(Base, TimestampMixin):
     cleared_at = Column(DateTime(timezone=True), nullable=True)
     acknowledged_by_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     acknowledged_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class PilotBatchLimit(Base, TimestampMixin):
+    """M60 G7b: the company's pilot batch maximum (one row per company; no row = defaults 250 kg / 2000 pcs)."""
+    __tablename__ = "pilot_batch_limits"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    max_mass_kg = Column(Numeric(14, 3), nullable=False)
+    max_count_pcs = Column(Numeric(14, 0), nullable=False)
+    updated_by_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)

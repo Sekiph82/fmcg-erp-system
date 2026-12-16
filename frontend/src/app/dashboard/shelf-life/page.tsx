@@ -188,7 +188,7 @@ export default function ShelfLifeDashboardPage() {
           { label: tx("Lot Aging"), href: "/dashboard/shelf-life/lot-aging", color: "border-gray-200 hover:bg-gray-50" },
           { label: tx("Near-Expiry Board"), href: "/dashboard/shelf-life/near-expiry", color: "border-amber-200 hover:bg-amber-50" },
           { label: tx("Expired Board"), href: "/dashboard/shelf-life/expired", color: "border-red-200 hover:bg-red-50" },
-          { label: tx("Retest Queue"), href: "/dashboard/shelf-life/retest-queue", color: "border-blue-200 hover:bg-blue-50" },
+          { label: tx("Lot CoA and retest"), href: "/dashboard/shelf-life/retest-queue", color: "border-blue-200 hover:bg-blue-50" },
           { label: tx("Shipment Validation"), href: "/dashboard/shelf-life/shipment-validation", color: "border-green-200 hover:bg-green-50" },
           { label: tx("Production Validation"), href: "/dashboard/shelf-life/production-validation", color: "border-purple-200 hover:bg-purple-50" },
           { label: tx("Compliance Audit"), href: "/dashboard/shelf-life/compliance", color: "border-teal-200 hover:bg-teal-50" },

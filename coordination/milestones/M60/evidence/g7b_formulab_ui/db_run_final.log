@@ -1,0 +1,24 @@
+ab08c1a90f2461f606a94418ae7ff986b97de1d9
+code: ab08c1a90f2461f606a94418ae7ff986b97de1d9 tree_dirty=False
+[1/19] PASS             test_m08_s03_t002_production_inventory_atomicity_db.py: 5 passed, 12 warnings in 13.94s
+[2/19] PASS             test_m27_s02_t002_production_gate_db.py: 1 passed, 1 warning in 9.55s
+[3/19] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.69s
+[4/19] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 350.92s (0:05:50)
+[5/19] PASS             test_m56_document_templates_db.py: 6 passed, 88 warnings in 50.77s
+[6/19] PASS             test_m57_change_feed.py: 4 passed, 76 warnings in 21.59s
+[7/19] PASS             test_m57_formula_release_import.py: 1 passed, 79 warnings in 23.88s
+[8/19] PASS             test_m57_recipe_bom_link.py: 1 passed, 76 warnings in 21.02s
+[9/19] PASS             test_m60_brand_vault_db.py: 7 passed, 119 warnings in 33.31s
+[10/19] PASS             test_m60_g2_feed_db.py: 3 passed, 76 warnings in 22.90s
+[11/19] PASS             test_m60_g7_chain_feed_db.py: 3 passed, 97 warnings in 29.61s
+[12/19] PASS             test_m60_g7_claims_db.py: 2 passed, 97 warnings in 34.65s
+[13/19] PASS             test_m60_g7_pilot_db.py: 4 passed, 85 warnings in 38.46s
+[14/19] PASS             test_m60_g7_reconciliation_db.py: 1 passed, 91 warnings in 34.72s
+[15/19] PASS             test_m60_g7_retest_coa_db.py: 5 passed, 105 warnings in 40.68s
+[16/19] PASS             test_m60_g7_sds_db.py: 4 passed, 88 warnings in 35.58s
+[17/19] PASS             test_m60_g7b_claims_vault_db.py: 2 passed, 14 warnings in 17.84s
+[18/19] PASS             test_m60_g7b_pilot_limit_db.py: 3 passed, 82 warnings in 34.88s
+[19/19] PASS             test_m60_g7b_release_spec_db.py: 2 passed, 85 warnings in 38.31s
+TOTAL files=19 PASS=19
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\g7b_out\db_results_20261216_163649.md
+exit 0

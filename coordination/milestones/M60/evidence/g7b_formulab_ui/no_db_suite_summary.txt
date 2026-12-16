@@ -1,0 +1,4 @@
+no-DB backend suite (env -u DATABASE_URL, gate venv, from backend/): 2711 passed, 1268 skipped (DB-gated files skip without a database), 0 failed, 281 s.
+Also green in that run: test_m52_backend_message_catalog, test_m52_s01_t006_authz_inventory, test_m57_contract_v1 (contract 1.7.0 with the additive G7b entity/fixture).
+Frontend: npx tsc --noEmit -p frontend clean; eslint clean on all touched/new files; node --test tests/unit/*.test.mjs 33 of 34 pass (the one failure is "codemod would_wrap" = 24 untranslated literals in dashboard/crm, developer, integrations, marketing from other groups; none in G7b files, which add 0).
+Next build not run (coordinator builds after merge); next dev (webpack) compiled and served every new/changed route during the browser trial.

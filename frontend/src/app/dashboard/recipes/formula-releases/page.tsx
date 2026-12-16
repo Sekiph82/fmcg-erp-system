@@ -5,6 +5,7 @@ import Link from "next/link";
 import { apiClient } from "@/lib/api";
 import { idpStepUp, stepUp, takeIdpStepUp } from "@/lib/twoFactor";
 import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
+import { ChainNav } from "@/components/formulab/ChainNav";
 import { tx } from "@/lib/i18n/core";
 
 type Rel = { id: string; release_id: string; recipe_id: string; recipe_code: string; recipe_status: string; product: { sku: string; name: string };
@@ -37,6 +38,7 @@ function Review() {
   };
   return (
     <div className="max-w-6xl mx-auto py-6 px-4 space-y-4 text-sm">
+      <ChainNav />
       <div>
         <h1 className="text-2xl font-bold text-gray-900">{tx("FormuLab formula releases")}</h1>
         <p className="text-gray-500 mt-1">{tx("Each approved FormuLab release arrives as a DRAFT recipe. Production use needs an ERP approval by someone other than the FormuLab approver, confirmed with a second factor. The composition is visible only with the recipe composition right.")}</p>

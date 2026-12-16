@@ -377,7 +377,7 @@ export const shelfLifeApi = {
   // Retest
   createRetestRequest: (d: { lot_id: string; reason: string; scheduled_date?: string }) =>
     req<RetestRequest>(`${BASE}/retest-request`, { method: "POST", body: JSON.stringify(d) }),
-  recordRetestResult: (id: string, d: { result_passed: boolean; result_notes?: string; new_expiry_date?: string }) =>
+  recordRetestResult: (id: string, d: { result_passed: boolean; result_notes?: string; new_expiry_date?: string; new_retest_date?: string }) =>
     req<RetestRequest>(`${BASE}/retest-request/${id}/result`, { method: "POST", body: JSON.stringify(d) }),
   listRetestQueue: () => req<RetestRequest[]>(`${BASE}/retest-queue`),
 

@@ -1,0 +1,8 @@
+83487df5de47a951b9caf20af0605fcb62ac6cf2
+code: 83487df5de47a951b9caf20af0605fcb62ac6cf2 tree_dirty=True
+[1/3] PASS             test_m60_brand_vault_db.py: 7 passed, 119 warnings in 65.98s (0:01:05)
+[2/3] PASS             test_m60_g7_claims_db.py: 2 passed, 97 warnings in 39.83s
+[3/3] PASS             test_m60_g7b_claims_vault_db.py: 2 passed, 14 warnings in 16.89s
+TOTAL files=3 PASS=3
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\g7b_out\db_results_20261216_161913.md
+exit 0

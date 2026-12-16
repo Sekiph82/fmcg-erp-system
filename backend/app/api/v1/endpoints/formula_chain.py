@@ -47,6 +47,29 @@ class ReasonIn(BaseModel):
     reason: str
 
 
+class PilotLimitsIn(BaseModel):
+    max_mass_kg: str
+    max_count_pcs: str
+
+
+def _limits_view(lim: dict) -> dict:
+    return {"max_mass_kg": format(lim["max_mass_kg"].normalize(), "f"), "max_count_pcs": format(lim["max_count_pcs"].normalize(), "f"),
+            "is_default": lim["is_default"]}
+
+
+@router.get("/pilot/limits")
+async def get_pilot_limits(db: AsyncSession = Depends(get_db), user=Depends(require_permission("production", "view"))):
+    """Largest pilot batch (kg, or pcs for count units) this company allows; defaults 250 kg / 2000 pcs."""
+    return _limits_view(await pilot.get_limits(db))
+
+
+@router.put("/pilot/limits")
+async def put_pilot_limits(body: PilotLimitsIn, db: AsyncSession = Depends(get_db), user=Depends(require_permission("quality", "approve"))):
+    out = _limits_view(await pilot.set_limits(db, user.id, body.max_mass_kg, body.max_count_pcs))
+    await db.commit()
+    return out
+
+
 @router.put("/pilot/{order_id}/measurements")
 async def put_measurements(order_id: uuid.UUID, body: PilotMeasurementsIn, db: AsyncSession = Depends(get_db),
                            user=Depends(require_permission("production", "edit"))):

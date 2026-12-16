@@ -628,6 +628,27 @@ async def on_claims_changed(db: AsyncSession, sku: str, claims_digest: str) -> O
                                 payload={"claims_digest": claims_digest}, trigger_key=f"label_text_update:{sku}:{claims_digest[:16]}")
 
 
+async def request_label_text_update(db: AsyncSession, product_id, change: dict) -> Optional[VaultRequest]:
+    """The approved claims of a product changed (claims_service, FormuLab release): ask the Vault for the updated label text. One request
+    per SKU and claim state (claim keys + status + version), so repeating the same change creates nothing new; the Vault receives the ERP
+    request id as `erp_ref`. A request the Vault could not take yet stays `push_pending` and is retried by the sync."""
+    from app.models.master import Product
+    from app.models.product_claims import ProductClaim
+    product = await db.get(Product, product_id)
+    if product is None:
+        return None
+    claims = (await db.execute(select(ProductClaim).where(ProductClaim.product_id == product_id).order_by(ProductClaim.claim_key))).scalars().all()
+    digest = hashlib.sha256(json.dumps([[c.claim_key, c.status, c.version] for c in claims]).encode()).hexdigest()
+    approved = [{"claim": c.claim_text, "detail": c.status_detail, "conditions": c.conditions or []} for c in claims if c.status == "approved"]
+    return await create_request(
+        db, type="label_text_update", sku=product.sku, due_date=date.today() + timedelta(days=14), requester="system",
+        notes=f"Approved claims changed: added {len(change.get('added', []))}, changed {len(change.get('changed', []))}, "
+              f"withdrawn {len(change.get('withdrawn', []))}", source="trigger",
+        payload={"claims_digest": digest, "approved_claims": approved, "added": change.get("added", []),
+                 "changed": change.get("changed", []), "withdrawn": change.get("withdrawn", [])},
+        trigger_key=f"label_text_update:claims:{product.sku}:{digest[:16]}")
+
+
 async def scan_triggers(db: AsyncSession) -> dict:
     """Thin scan over events other modules already record, so those modules need no change: approved PackLab specs, FormuLab
     release imports with changed approved claims, products that became inactive. Idempotent through trigger keys."""
@@ -644,7 +665,9 @@ async def scan_triggers(db: AsyncSession) -> dict:
             out["packaging"] += 1
     rel = (await db.execute(text(
         "SELECT p.sku, i.approved_claims FROM formula_release_imports i JOIN products p ON p.id = i.product_id "
-        "WHERE i.approved_claims IS NOT NULL ORDER BY p.sku, i.released_at"))).all()
+        # a product whose claims are kept in product_claims asks for its label text through request_label_text_update (no second request)
+        "WHERE i.approved_claims IS NOT NULL AND NOT EXISTS (SELECT 1 FROM product_claims c WHERE c.product_id = i.product_id) "
+        "ORDER BY p.sku, i.released_at"))).all()
     last: dict[str, str] = {}
     for sku, claims in rel:
         digest = hashlib.sha256(json.dumps(claims, sort_keys=True).encode()).hexdigest()

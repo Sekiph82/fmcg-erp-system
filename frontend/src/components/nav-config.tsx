@@ -196,6 +196,11 @@ export const NAV_CONFIG: NavEntry[] = lx(() => [
     md("M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"),
     { permission: "recipe.view", searchHints: [
       { label: tx("Recipes / BOM"), href: "/dashboard/recipes",         permission: "recipe.view" },
+      { label: tx("FormuLab formula releases"), href: "/dashboard/recipes/formula-releases", permission: "recipe.view" },
+      { label: tx("Pilot batches"), href: "/dashboard/recipes/pilot", permission: "production.view" },
+      { label: tx("Claims and stability"), href: "/dashboard/recipes/claims", permission: "recipe.view" },
+      { label: tx("FormuLab reconciliation"), href: "/dashboard/recipes/reconciliation", permission: "integrations.view" },
+      { label: tx("Lot CoA and retest"), href: "/dashboard/shelf-life/retest-queue", permission: "inventory.view" },
     ]}),
 
   ws("quality",     "Quality",         "/dashboard/quality",
@@ -203,6 +208,7 @@ export const NAV_CONFIG: NavEntry[] = lx(() => [
     { permission: "quality.view", searchHints: [
       { label: tx("QMS & HACCP"),         tab: "qms" },
       { label: tx("Allergen Matrix"),     tab: "allergen" },
+      { label: tx("Safety Data Sheets"),  tab: "sds" },
       { label: tx("Consumer Complaints"), tab: "consumer-complaints", permission: "consumer_complaints.view" },
       { label: "CAPA",                tab: "qms" },
       { label: "COA",                 tab: "qms" },

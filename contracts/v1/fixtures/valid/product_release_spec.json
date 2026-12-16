@@ -1,0 +1,17 @@
+{
+  "id": "5a6d1f3e-2b44-4c1e-8f0a-91c7d3e4a210",
+  "product_id": "0c4f9a52-7e1b-4d3a-b6f8-1a2b3c4d5e6f",
+  "template_id": "8e2b7c10-4d59-4a6e-9c31-7f5e0d2a4b88",
+  "template_name": "POVU-ALC-1L finished goods release",
+  "attribute": "pH",
+  "parameter_type": "NUMERIC",
+  "unit": "pH",
+  "target": "7.0",
+  "min": "6",
+  "max": "7.5",
+  "is_critical": true,
+  "method_code": "PH-01",
+  "method": "pH meter, 25 C",
+  "method_reference": "ISO 4316",
+  "display_order": 1
+}
