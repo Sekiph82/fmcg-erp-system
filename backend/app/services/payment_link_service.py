@@ -88,7 +88,7 @@ async def public_view(db: AsyncSession, link: PaymentLink) -> dict:
     from app.services import card_payment_service as cards
     inv = await db.get(Invoice, link.invoice_id)
     cust = await db.get(Customer, inv.customer_id)
-    card_provider = await cards.active_provider(db)          # Pesapal or Flutterwave, whichever the company has set up
+    card_provider = await cards.active_provider(db, None, link.currency, link.id)   # company routing: KES -> Pesapal, USD -> Stripe by default
     receipts = list((await db.execute(select(PaymentLinkAttempt.receipt, PaymentLinkAttempt.amount, PaymentLinkAttempt.status)
                                       .where(PaymentLinkAttempt.link_id == link.id,
                                              PaymentLinkAttempt.status.in_(("SETTLED", "TEST_SETTLED"))))).all())

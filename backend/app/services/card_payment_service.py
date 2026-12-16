@@ -203,15 +203,66 @@ async def config(db: AsyncSession, lock: bool = False, provider: str = "PESAPAL"
     return (await db.execute(q)).scalar_one_or_none()
 
 
-CARD_PROVIDERS = ("PESAPAL", "FLUTTERWAVE")
+CARD_PROVIDERS = ("PESAPAL", "FLUTTERWAVE", "STRIPE")
+ROUTING_KEY = "card_routing"
+DEFAULT_ROUTING = {"by_currency": {"KES": "PESAPAL", "USD": "STRIPE"}, "default": None, "by_link": {}}
 
 
-async def active_provider(db: AsyncSession, requested: Optional[str] = None) -> str:
-    """The card provider a hosted checkout uses: the payer's/staff's choice when that provider is set up, else the first
-    set-up provider (Pesapal, then Flutterwave) whose mode is usable (LIVE / SIMULATED); else the requested or Pesapal one,
-    so start_checkout answers with that provider's own 'not available' reasons."""
-    order = ([requested] if requested in CARD_PROVIDERS else []) + [p for p in CARD_PROVIDERS if p != requested]
+async def get_routing(db: AsyncSession) -> dict:
+    """The company's card routing (M60): which provider a checkout uses by currency, or for one payment link.
+    Default: KES (local customers) -> Pesapal, USD (international cards) -> Stripe. Stored per company in system_configs."""
+    import json
+    from app.models.utilities import SystemConfig
+    row = (await db.execute(select(SystemConfig).where(SystemConfig.key == ROUTING_KEY))).scalar_one_or_none()
+    out = {"by_currency": dict(DEFAULT_ROUTING["by_currency"]), "default": None, "by_link": {}}
+    try:
+        saved = json.loads(row.value) if row and row.value else {}
+    except ValueError:
+        saved = {}
+    if isinstance(saved.get("by_currency"), dict):
+        out["by_currency"] = {str(k).upper(): v for k, v in saved["by_currency"].items() if v in CARD_PROVIDERS}
+    out["default"] = saved.get("default") if saved.get("default") in CARD_PROVIDERS else None
+    if isinstance(saved.get("by_link"), dict):
+        out["by_link"] = {str(k): v for k, v in saved["by_link"].items() if v in CARD_PROVIDERS}
+    return out
+
+
+async def save_routing(db: AsyncSession, user, by_currency: dict, default: Optional[str], by_link: dict) -> dict:
+    import json
+    from app.models.utilities import ConfigCategory, SystemConfig
+    for v in [*by_currency.values(), *by_link.values(), *([default] if default else [])]:
+        if v not in CARD_PROVIDERS:
+            raise CardError(422, f"Unknown card provider {v}.")
+    if any(len(str(k)) != 3 for k in by_currency):
+        raise CardError(422, "Currencies must be 3-letter codes.")
+    data = {"by_currency": {str(k).upper(): v for k, v in by_currency.items()}, "default": default,
+            "by_link": {str(k): v for k, v in by_link.items()}}
+    row = (await db.execute(select(SystemConfig).where(SystemConfig.key == ROUTING_KEY))).scalar_one_or_none()
+    if row is None:
+        row = SystemConfig(key=ROUTING_KEY, category=ConfigCategory.SYSTEM, is_editable=False, description="Card provider routing")
+        db.add(row)
+    row.value, row.updated_by_id = json.dumps(data), user.id
+    _audit(db, user, "CARD_ROUTING_SAVED", "card_provider", None, data)
+    await db.flush()
+    return await get_routing(db)
+
+
+async def active_provider(db: AsyncSession, requested: Optional[str] = None, currency: Optional[str] = None,
+                          link_id=None) -> str:
+    """The card provider a hosted checkout uses. Order of preference, each only if that provider is usable (LIVE / SIMULATED):
+    the payer's/staff's explicit choice; the payment link's own routing; the company's routing for the invoice currency (default
+    KES -> Pesapal, USD -> Stripe); the routing default; then any set-up provider (Pesapal, Flutterwave, Stripe). If none is usable the
+    requested or Pesapal one, so start_checkout answers with that provider's own 'not available' reasons."""
+    routing = await get_routing(db)
+    wanted = [requested if requested in CARD_PROVIDERS else None,
+              routing["by_link"].get(str(link_id)) if link_id else None,
+              routing["by_currency"].get((currency or "").upper()), routing["default"]]
+    order = [w for w in wanted if w] + list(CARD_PROVIDERS)
+    seen = set()
     for name in order:
+        if name in seen:
+            continue
+        seen.add(name)
         if mode(await config(db, provider=name)) in ("LIVE", "SIMULATED"):
             return name
     return requested if requested in CARD_PROVIDERS else "PESAPAL"
@@ -231,7 +282,7 @@ def mode(cfg: Optional[CardProviderConfig]) -> str:
     return "LIVE" if is_live(cfg) else "BLOCKED"
 
 
-NAMES = {"PESAPAL": "Pesapal", "FLUTTERWAVE": "Flutterwave"}
+NAMES = {"PESAPAL": "Pesapal", "FLUTTERWAVE": "Flutterwave", "STRIPE": "Stripe"}
 
 
 def disabled_reasons(cfg: Optional[CardProviderConfig], name: str = "PESAPAL") -> list[str]:
@@ -258,6 +309,9 @@ def provider(cfg: CardProviderConfig):
     if cfg.provider == "FLUTTERWAVE":                      # M52 R-E22: same PaymentProvider protocol, same settlement path
         from app.services.flutterwave_adapter import Flutterwave
         return Flutterwave(cfg.base_url, cfg.consumer_key, _read_webhook_secret(cfg.consumer_secret_stored) or "")
+    if cfg.provider == "STRIPE":                           # M60: same PaymentProvider protocol, same settlement path
+        from app.services.stripe_adapter import Stripe
+        return Stripe(cfg.base_url, cfg.consumer_key, _read_webhook_secret(cfg.consumer_secret_stored) or "")
     return Pesapal(cfg.base_url, cfg.consumer_key, _read_webhook_secret(cfg.consumer_secret_stored) or "", cfg.ipn_id)
 
 
@@ -316,6 +370,35 @@ async def save_flutterwave_config(db: AsyncSession, user, environment: str, publ
     cfg.live_active, cfg.live_requested_by_id, cfg.live_approved_by_id = False, None, None
     cfg.updated_by_id = user.id
     _audit(db, user, "CARD_PROVIDER_SAVED", "card_provider", "FLUTTERWAVE", {"environment": environment})
+    await db.flush()
+    return cfg
+
+
+async def save_stripe_config(db: AsyncSession, user, environment: str, publishable_key: str, secret_key: str,
+                             base_url: Optional[str] = None) -> CardProviderConfig:
+    """Stripe has one API host for test and live (the key prefix decides: sk_test_ / sk_live_); the webhook endpoint is added in the Stripe
+    dashboard with its signing secret kept in STRIPE_WEBHOOK_SECRET (Integrations > Provider keys), so ipn_id only marks it as ready."""
+    from urllib.parse import urlsplit
+    from app.services.stripe_adapter import STRIPE_BASE
+    from app.services.webhook_service import _store_webhook_secret
+    if environment not in ("SANDBOX", "LIVE"):
+        raise CardError(422, "Environment must be SANDBOX or LIVE.")
+    secret_key = secret_key.strip()
+    if environment == "SANDBOX" and secret_key.startswith("sk_live_"):     # a live key must never run as test money
+        raise CardError(422, "A live Stripe key (sk_live_) cannot be saved as SANDBOX; use environment LIVE.")
+    if base_url and base_url.rstrip("/") != STRIPE_BASE:
+        if egress_mode() == "live" or not _is_local_host(urlsplit(base_url).hostname or ""):
+            raise CardError(422, f"Only the official Stripe address ({STRIPE_BASE}) or a local simulator is allowed.")
+    cfg = await config(db, lock=True, provider="STRIPE")
+    if cfg is None:
+        cfg = CardProviderConfig(provider="STRIPE")
+        db.add(cfg)
+    cfg.environment, cfg.base_url = environment, (base_url or STRIPE_BASE).rstrip("/")
+    cfg.consumer_key, cfg.consumer_secret_stored = publishable_key.strip(), _store_webhook_secret(secret_key)
+    cfg.ipn_id, cfg.ipn_url = "dashboard-webhook", f"{settings.PUBLIC_API_URL.rstrip('/')}/api/v1/public/card-ipn/stripe"
+    cfg.live_active, cfg.live_requested_by_id, cfg.live_approved_by_id = False, None, None
+    cfg.updated_by_id = user.id
+    _audit(db, user, "CARD_PROVIDER_SAVED", "card_provider", "STRIPE", {"environment": environment})
     await db.flush()
     return cfg
 
@@ -645,7 +728,7 @@ async def decide_refund(db: AsyncSession, user, refund_id, approve: bool) -> Car
         ok, msg = await provider(cfg).refund(confirmation_code=p.confirmation_code, amount=r.amount,
                                              username=user.email or str(user.id), remarks=r.reason)
         r.status, r.provider_message = ("SUBMITTED" if ok else "FAILED"), msg
-        if ok and p.provider == "FLUTTERWAVE" and msg.startswith("completed"):   # Flutterwave answers the refund synchronously
+        if ok and ((p.provider == "FLUTTERWAVE" and msg.startswith("completed")) or (p.provider == "STRIPE" and msg.startswith("succeeded"))):   # these answer the refund synchronously
             p.status = "REVERSED"
             await _reverse(db, p)
     except ProviderUnknown as e:
