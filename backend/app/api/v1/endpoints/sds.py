@@ -9,7 +9,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.deps import get_current_user, require_any_permission, require_permission
+from app.core.access_control import require_any_permission
+from app.core.deps import get_current_user, require_permission
 from app.db.session import get_db
 from app.services import sds_service as svc
 

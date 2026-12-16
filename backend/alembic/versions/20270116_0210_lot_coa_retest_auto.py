@@ -19,9 +19,25 @@ depends_on = None
 
 TABLE = "lot_coa_records"
 
+def _has_table(name: str) -> bool:
+    return sa.inspect(op.get_bind()).has_table(name)
 
-def upgrade() -> None:
+
+def _has_col(table: str, col: str) -> bool:
+    return col in {c["name"] for c in sa.inspect(op.get_bind()).get_columns(table)}
+
+
+def upgrade() -> None:      # idempotent: the tenancy round trip re-runs every upgrade body on an upgraded database
     uid = postgresql.UUID(as_uuid=True)
+    if not _has_table(TABLE):
+        _create(uid)
+    if not _has_col("retest_requests", "auto_opened"):
+        op.add_column("retest_requests", sa.Column("auto_opened", sa.Boolean(), nullable=False, server_default=sa.false()))
+    if not _has_col("retest_requests", "qc_inspection_id"):
+        op.add_column("retest_requests", sa.Column("qc_inspection_id", uid, sa.ForeignKey("qc_inspections.id", ondelete="SET NULL")))
+
+
+def _create(uid) -> None:
     op.create_table(
         TABLE,
         sa.Column("id", uid, primary_key=True),
@@ -41,12 +57,10 @@ def upgrade() -> None:
     )
     op.create_index("ix_lot_coa_records_lot_id", TABLE, ["lot_id"])
     T.apply_tenant_table(op.get_bind(), TABLE, T.ensure_default_company(op.get_bind()))
-    op.add_column("retest_requests", sa.Column("auto_opened", sa.Boolean(), nullable=False, server_default=sa.false()))
-    op.add_column("retest_requests", sa.Column("qc_inspection_id", uid, sa.ForeignKey("qc_inspections.id", ondelete="SET NULL")))
 
 
 def downgrade() -> None:
-    op.drop_column("retest_requests", "qc_inspection_id")
-    op.drop_column("retest_requests", "auto_opened")
+    op.execute("ALTER TABLE retest_requests DROP COLUMN IF EXISTS qc_inspection_id")
+    op.execute("ALTER TABLE retest_requests DROP COLUMN IF EXISTS auto_opened")
     T.forget_tenant_table(op.get_bind(), TABLE)
     op.execute(f"DROP TABLE IF EXISTS {TABLE}")

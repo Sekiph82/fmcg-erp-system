@@ -22,6 +22,18 @@ RESULT_FIELDS = ("id,release_id,production_order_id,production_order_no,batch_no
                  "measurements,verdict,notes,approver,approved_at")
 DECISION_FIELDS = "id,release_id,status,decided_by,decided_at,reason,pilot_waiver"
 
+def _has_table(name: str) -> bool:
+    return sa.inspect(op.get_bind()).has_table(name)
+
+
+def _has_col(table: str, col: str) -> bool:
+    return col in {c["name"] for c in sa.inspect(op.get_bind()).get_columns(table)}
+
+
+def _add_check(table: str, name: str, expr: str) -> None:
+    op.execute(f"DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = '{name}') THEN "
+               f"ALTER TABLE {table} ADD CONSTRAINT {name} CHECK ({expr}); END IF; END $$")
+
 
 def _capture(entity: str, table: str, fields: str) -> None:
     bind = op.get_bind()
@@ -37,9 +49,23 @@ def _capture(entity: str, table: str, fields: str) -> None:
 def upgrade() -> None:
     uid = postgresql.UUID(as_uuid=True)
     ts = lambda: sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False)  # noqa: E731
-    op.add_column("production_orders", sa.Column("order_type", sa.String(10), nullable=False, server_default="REGULAR"))
-    op.create_check_constraint("ck_production_orders_order_type", "production_orders", "order_type IN ('REGULAR','PILOT')")
+    if not _has_col("production_orders", "order_type"):
+        op.add_column("production_orders", sa.Column("order_type", sa.String(10), nullable=False, server_default="REGULAR"))
+    _add_check("production_orders", "ck_production_orders_order_type", "order_type IN ('REGULAR','PILOT')")
+    if not _has_table("pilot_batch_records"):
+        _create_pilot_tables(uid, ts)
+    for c, col in (("status", sa.Column("status", sa.String(12), nullable=False, server_default="imported")),
+                   ("decided_by", sa.Column("decided_by", sa.String(255))), ("decided_at", sa.Column("decided_at", sa.String(30))),
+                   ("reason", sa.Column("reason", sa.Text())), ("pilot_waiver", sa.Column("pilot_waiver", sa.JSON()))):
+        if not _has_col("formula_release_imports", c):
+            op.add_column("formula_release_imports", col)
+    op.execute("UPDATE formula_release_imports SET status = 'approved' WHERE status = 'imported' AND recipe_id IN "
+               "(SELECT id FROM recipes WHERE status = 'APPROVED')")
+    _capture("pilot_batch_result", "pilot_batch_results", RESULT_FIELDS)
+    _capture("formula_release_decision", "formula_release_imports", DECISION_FIELDS)
 
+
+def _create_pilot_tables(uid, ts) -> None:
     op.create_table(
         "pilot_batch_records",
         sa.Column("id", uid, primary_key=True),
@@ -81,25 +107,15 @@ def upgrade() -> None:
     for t in ("pilot_batch_records", "pilot_batch_results"):
         T.apply_tenant_table(bind, t, default_company)
 
-    op.add_column("formula_release_imports", sa.Column("status", sa.String(12), nullable=False, server_default="imported"))
-    op.add_column("formula_release_imports", sa.Column("decided_by", sa.String(255)))
-    op.add_column("formula_release_imports", sa.Column("decided_at", sa.String(30)))
-    op.add_column("formula_release_imports", sa.Column("reason", sa.Text()))
-    op.add_column("formula_release_imports", sa.Column("pilot_waiver", sa.JSON()))
-    op.execute("UPDATE formula_release_imports SET status = 'approved' WHERE recipe_id IN "
-               "(SELECT id FROM recipes WHERE status = 'APPROVED')")
-    _capture("pilot_batch_result", "pilot_batch_results", RESULT_FIELDS)
-    _capture("formula_release_decision", "formula_release_imports", DECISION_FIELDS)
-
 
 def downgrade() -> None:
     for table, entity in (("formula_release_imports", "formula_release_decision"), ("pilot_batch_results", "pilot_batch_result")):
         op.execute(f"DROP TRIGGER IF EXISTS trg_sync_capture ON {table}")
         op.execute(f"DELETE FROM sync_change_events WHERE entity = '{entity}'")
     for c in ("pilot_waiver", "reason", "decided_at", "decided_by", "status"):
-        op.drop_column("formula_release_imports", c)
+        op.execute(f"ALTER TABLE formula_release_imports DROP COLUMN IF EXISTS {c}")
     for t in ("pilot_batch_results", "pilot_batch_records"):
         T.forget_tenant_table(op.get_bind(), t)
         op.execute(f"DROP TABLE IF EXISTS {t}")
-    op.drop_constraint("ck_production_orders_order_type", "production_orders", type_="check")
-    op.drop_column("production_orders", "order_type")
+    op.execute("ALTER TABLE production_orders DROP CONSTRAINT IF EXISTS ck_production_orders_order_type")
+    op.execute("ALTER TABLE production_orders DROP COLUMN IF EXISTS order_type")

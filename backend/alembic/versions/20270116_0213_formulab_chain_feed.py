@@ -23,6 +23,13 @@ LOT_FIELDS = ("id,lot_number,batch_number,manufacture_date,expiry_date,is_quaran
 LOT_FIELDS_OLD = "id,lot_number,batch_number,manufacture_date,expiry_date,is_quarantine,product_id,material_id,supplier_id"
 COA_FIELDS = "id,lot_id,supplier_id,coa_number,issued_date,retest_date,expiry_date,results"
 
+def _has_table(name: str) -> bool:
+    return sa.inspect(op.get_bind()).has_table(name)
+
+
+def _has_col(table: str, col: str) -> bool:
+    return col in {c["name"] for c in sa.inspect(op.get_bind()).get_columns(table)}
+
 
 def _trigger(table: str, entity: str, fields: str) -> None:
     op.execute(f"DROP TRIGGER IF EXISTS trg_sync_capture ON {table}")
@@ -37,8 +44,27 @@ def _baseline(table: str, entity: str, fields: str) -> None:
         f"ORDER BY t.id"), {"e": entity, "f": fields})
 
 
-def upgrade() -> None:
+def upgrade() -> None:      # idempotent (the tenancy round trip re-runs upgrade bodies on an upgraded database)
     uid = postgresql.UUID(as_uuid=True)
+    if not _has_table("stability_studies"):
+        _create_stability(uid)
+    fresh = not _has_col("lots", "qc_status")
+    if fresh:
+        op.add_column("lots", sa.Column("retest_date", sa.Date()))
+        op.add_column("lots", sa.Column("retest_overdue", sa.Boolean(), nullable=False, server_default=sa.false()))
+        op.add_column("lots", sa.Column("qc_status", sa.String(12), nullable=False, server_default="released"))
+        op.create_check_constraint("ck_lots_qc_status", "lots", "qc_status IN ('released','quarantine','rejected','pending')")
+        op.execute("UPDATE lots SET qc_status = 'quarantine' WHERE is_quarantine")
+        op.execute("UPDATE lots l SET retest_date = p.retest_date FROM lot_shelf_life_profiles p WHERE p.lot_id = l.id AND p.retest_date IS NOT NULL")
+    _trigger("lots", "lot", LOT_FIELDS)
+    if fresh:
+        _baseline("lots", "lot", LOT_FIELDS)
+    _trigger("lot_coa_records", "coa_result", COA_FIELDS)
+    if fresh:
+        _baseline("lot_coa_records", "coa_result", COA_FIELDS)
+
+
+def _create_stability(uid) -> None:
     op.create_table(
         "stability_studies",
         sa.Column("id", uid, primary_key=True),
@@ -66,24 +92,13 @@ def upgrade() -> None:
     bind = op.get_bind()
     T.apply_tenant_table(bind, "stability_studies", T.ensure_default_company(bind))
 
-    op.add_column("lots", sa.Column("retest_date", sa.Date()))
-    op.add_column("lots", sa.Column("retest_overdue", sa.Boolean(), nullable=False, server_default=sa.false()))
-    op.add_column("lots", sa.Column("qc_status", sa.String(12), nullable=False, server_default="released"))
-    op.create_check_constraint("ck_lots_qc_status", "lots", "qc_status IN ('released','quarantine','rejected','pending')")
-    op.execute("UPDATE lots SET qc_status = 'quarantine' WHERE is_quarantine")
-    op.execute("UPDATE lots l SET retest_date = p.retest_date FROM lot_shelf_life_profiles p WHERE p.lot_id = l.id AND p.retest_date IS NOT NULL")
-    _trigger("lots", "lot", LOT_FIELDS)
-    _baseline("lots", "lot", LOT_FIELDS)
-    _trigger("lot_coa_records", "coa_result", COA_FIELDS)
-    _baseline("lot_coa_records", "coa_result", COA_FIELDS)
-
 
 def downgrade() -> None:
     op.execute("DROP TRIGGER IF EXISTS trg_sync_capture ON lot_coa_records")
     op.execute("DELETE FROM sync_change_events WHERE entity = 'coa_result'")
     _trigger("lots", "lot", LOT_FIELDS_OLD)
-    op.drop_constraint("ck_lots_qc_status", "lots", type_="check")
+    op.execute("ALTER TABLE lots DROP CONSTRAINT IF EXISTS ck_lots_qc_status")
     for c in ("qc_status", "retest_overdue", "retest_date"):
-        op.drop_column("lots", c)
+        op.execute(f"ALTER TABLE lots DROP COLUMN IF EXISTS {c}")
     T.forget_tenant_table(op.get_bind(), "stability_studies")
     op.execute("DROP TABLE IF EXISTS stability_studies")

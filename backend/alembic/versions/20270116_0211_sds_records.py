@@ -16,8 +16,22 @@ depends_on = None
 
 TABLE = "sds_records"
 
+def _has_table(name: str) -> bool:
+    return sa.inspect(op.get_bind()).has_table(name)
 
-def upgrade() -> None:
+
+def _has_col(table: str, col: str) -> bool:
+    return col in {c["name"] for c in sa.inspect(op.get_bind()).get_columns(table)}
+
+
+def _add_check(table: str, name: str, expr: str) -> None:
+    op.execute(f"DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = '{name}') THEN "
+               f"ALTER TABLE {table} ADD CONSTRAINT {name} CHECK ({expr}); END IF; END $$")
+
+
+def upgrade() -> None:      # idempotent (the tenancy round trip re-runs upgrade bodies on an upgraded database)
+    if _has_table(TABLE):
+        return
     uid = postgresql.UUID(as_uuid=True)
     fk = lambda t, d="SET NULL": sa.ForeignKey(t, ondelete=d)   # noqa: E731
     op.create_table(

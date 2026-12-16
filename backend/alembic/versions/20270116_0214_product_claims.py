@@ -15,7 +15,17 @@ branch_labels = None
 depends_on = None
 
 
-def upgrade() -> None:
+def _has_table(name: str) -> bool:
+    return sa.inspect(op.get_bind()).has_table(name)
+
+
+def _has_col(table: str, col: str) -> bool:
+    return col in {c["name"] for c in sa.inspect(op.get_bind()).get_columns(table)}
+
+
+def upgrade() -> None:      # idempotent (tenancy round trip)
+    if _has_table("product_claims"):
+        return
     uid = postgresql.UUID(as_uuid=True)
     ts = lambda n: sa.Column(n, sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False)  # noqa: E731
     op.create_table(
