@@ -19,6 +19,7 @@ POST /api/v1/sync/commands, service account scope commands.write, own company on
 """
 from __future__ import annotations
 
+import json
 import uuid
 from decimal import Decimal
 
@@ -203,6 +204,19 @@ async def _apply(db: AsyncSession, cmd: dict, service, user_id) -> dict:
     return {"status": "applied", "entity": "packaging_spec_release", "record_id": out["id"]}
 
 
+async def _claim(db: AsyncSession, doc: dict, digest: str, service) -> bool:
+    """Atomic idempotency claim (INT-014): INSERT ... ON CONFLICT DO NOTHING on (company_id, idempotency_key). A concurrent duplicate
+    waits for the winner's transaction, then sees the stored result (replay) - or, if the winner released its claim (retryable
+    failure) or rolled back, claims and runs itself."""
+    got = await db.execute(text(
+        "INSERT INTO sync_commands (id, company_id, idempotency_key, payload_sha256, type, status, service_account_id, "
+        "issued_by_subject, payload, result) VALUES (:i, :c, :k, :h, :t, 'processing', :sa, :by, CAST(:p AS jsonb), '{}'::jsonb) "
+        "ON CONFLICT (company_id, idempotency_key) DO NOTHING RETURNING id"),
+        {"i": doc["command_id"], "c": service.company_id, "k": doc["idempotency_key"], "h": digest, "t": doc["type"],
+         "sa": service.id, "by": doc["issued_by"]["user_id"], "p": json.dumps(doc["payload"])})
+    return got.first() is not None
+
+
 async def handle(db: AsyncSession, doc: dict, service) -> tuple[dict, bool]:
     """(command_result, replayed). Raises CommandError for refusals before acceptance (nothing stored)."""
     from app.core.access_control import has_permission
@@ -214,15 +228,20 @@ async def handle(db: AsyncSession, doc: dict, service) -> tuple[dict, bool]:
     if uuid.UUID(doc["company_id"]) != service.company_id:
         raise CommandError(403, "forbidden", "The command names another company than this service account.")
     digest = canonical_sha256({k: v for k, v in doc.items() if k != "issued_at"})
-    prior = (await db.execute(select(SyncCommand).where(SyncCommand.idempotency_key == doc["idempotency_key"],
-                                                        text("company_id = :c").bindparams(c=service.company_id)))
-             ).scalar_one_or_none()
-    if prior is not None:
+    claimed = await _claim(db, doc, digest, service)
+    if not claimed:
+        prior = (await db.execute(select(SyncCommand).where(SyncCommand.idempotency_key == doc["idempotency_key"],
+                                                            text("company_id = :c").bindparams(c=service.company_id)))
+                 ).scalar_one()
         if prior.payload_sha256 != digest:
             raise CommandError(409, "idempotency_conflict", "This idempotency key was already used with a different command.")
         return prior.result, True
     target = doc.get("target") or {}
     if target.get("id"):
+        # INT-013: number every committed change first (same mechanism and advisory lock as the feed read), so a change the
+        # client has not read yet is still seen by the version check
+        from app.services.ecosystem_feed import sequence_pending
+        await sequence_pending(db, service.company_id)
         have = await current_version(db, service.company_id, uuid.UUID(target["id"]))
         if have != doc["expected_version"]:
             raise CommandError(409, "version_conflict", "The record changed since the client read it.", current_version=have)
@@ -249,9 +268,13 @@ async def handle(db: AsyncSession, doc: dict, service) -> tuple[dict, bool]:
                                   reference_type="sync_command", reference_id=doc["command_id"], error=str(exc)[:500],
                                   error_code="internal_error")
     validate("command_result", result)
-    db.add(SyncCommand(id=uuid.UUID(doc["command_id"]), idempotency_key=doc["idempotency_key"], payload_sha256=digest, type=doc["type"],
-                       status=result["status"], service_account_id=service.id, issued_by_subject=doc["issued_by"]["user_id"],
-                       target_id=uuid.UUID(target["id"]) if target.get("id") else None,
-                       payload=doc["payload"], result=result))
+    if (result.get("error") or {}).get("retryable"):
+        # INT-014/021: a retryable failure (internal error, timeout, lock conflict) is not a final result: release the claim so
+        # a resend of the same key runs the command again
+        await db.execute(text("DELETE FROM sync_commands WHERE id = :i"), {"i": doc["command_id"]})
+        return result, False
+    await db.execute(text("UPDATE sync_commands SET status = :s, result = CAST(:r AS jsonb), "
+                          "target_id = CAST(:t AS uuid) WHERE id = :i"),
+                     {"s": result["status"], "r": json.dumps(result), "t": target.get("id"), "i": doc["command_id"]})
     await db.flush()
     return result, False

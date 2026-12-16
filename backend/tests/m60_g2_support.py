@@ -1,0 +1,100 @@
+"""M60 G2 shared fixtures for the ecosystem command tests (ECO_DB=1): mock IdP, a company with a stock controller, one POVU product,
+one warehouse and a service account. FormuLab/PackLab/IdP are MOCKS. Synthetic POVU data only."""
+import copy
+import json
+import os
+import time
+from pathlib import Path
+from uuid import uuid4
+
+import jwt
+import pytest
+import pytest_asyncio
+from cryptography.hazmat.primitives.asymmetric import rsa
+
+DB = pytest.mark.skipif(os.environ.get("ECO_DB") != "1", reason="requires the task-owned disposable PostgreSQL")
+ISS, AUD = "https://idp.povu.example/realms/povu", "povu-erp-api"
+KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+VALID = Path(__file__).resolve().parents[2] / "contracts" / "v1" / "fixtures" / "valid"
+
+
+def token(sub, **extra):
+    now = int(time.time())
+    return jwt.encode({"iss": ISS, "aud": AUD, "sub": sub, "iat": now, "exp": now + 300, **extra}, KEY, algorithm="RS256",
+                      headers={"kid": "k1"})
+
+
+@pytest_asyncio.fixture(autouse=True)
+async def mock_idp(monkeypatch):
+    from app.services import ecosystem_identity as eid
+    jwk = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(KEY.public_key()))
+
+    async def fetch(_issuer):
+        return {"keys": [{**jwk, "kid": "k1", "use": "sig", "alg": "RS256"}]}
+
+    async def issuer(_db):
+        return ISS
+    monkeypatch.setattr(eid, "fetch_jwks", fetch)
+    monkeypatch.setattr(eid, "_issuer", issuer)
+    eid._JWKS.clear()
+    yield
+    if os.environ.get("ECO_DB") == "1":
+        from app.db.session import engine
+        await engine.dispose()
+
+
+async def seed(scopes=("commands.write", "feed.read"), company_id=None):
+    """-> dict(s, cid, boss_sub, ids, hdr, cmd, move). A fresh company-less seed uses the first company."""
+    from sqlalchemy import select
+
+    from app.db.session import AsyncSessionLocal
+    from app.models.company import Company
+    from app.models.ecosystem_identity import IdentityLink, ServiceAccount
+    from app.models.master import Product, ProductCategory, UnitOfMeasure, Warehouse, WarehouseType
+    from app.models.user import User
+    s = uuid4().hex[:8]
+    boss_sub = str(uuid4())
+    async with AsyncSessionLocal() as db:
+        company = (await db.execute(select(Company).limit(1))).scalar_one()
+        boss = User(email=f"wh-{s}@povu.example", username=f"wh{s}", full_name="POVU stock controller", hashed_password="x",
+                    is_superuser=True)
+        prod = Product(sku=f"POVU-DW-500-{s}", name=f"POVU dishwash 500 ml {s}", category=ProductCategory.HOUSEHOLD, uom=UnitOfMeasure.PCS)
+        wh = Warehouse(code=f"WH-FG-{s}", name=f"POVU finished goods {s}", warehouse_type=WarehouseType.FINISHED_GOODS,
+                       company_id=company.id)
+        db.add_all([boss, prod, wh])
+        await db.flush()
+        db.add_all([IdentityLink(user_id=boss.id, issuer=ISS, subject=boss_sub),
+                    ServiceAccount(name="PackLab server", client_id=f"packlab-{s}", app="packlab", company_id=company.id,
+                                   scopes=list(scopes))])
+        await db.commit()
+        cid, ids = str(company.id), dict(prod=prod.id, wh=wh.id, boss=boss.id)
+    base = json.loads((VALID / "command.json").read_text(encoding="utf-8"))
+
+    def cmd(type_, payload, who=boss_sub, **extra):
+        doc = copy.deepcopy(base)
+        doc.update(command_id=str(uuid4()), idempotency_key=f"packlab-{uuid4().hex}", company_id=cid, type=type_, payload=payload,
+                   source_system="packlab")
+        doc["issued_by"]["user_id"] = who
+        doc.pop("target"), doc.pop("expected_version")
+        doc.update(extra)
+        return doc
+
+    def move(direction, qty, reason="Pilot pallet (synthetic)", **p):
+        return {"item": {"id": str(ids["prod"]), "code": f"POVU-DW-500-{s}"}, "warehouse": {"id": str(ids["wh"]), "code": f"WH-FG-{s}"},
+                "quantity": {"value": str(qty), "unit": "pcs"}, "direction": direction, "reason": reason, **p}
+
+    hdr = {"Authorization": f"Bearer {token(str(uuid4()), azp=f'packlab-{s}', scope=' '.join(scopes))}"}
+    return dict(s=s, cid=cid, boss_sub=boss_sub, ids=ids, hdr=hdr, cmd=cmd, move=move)
+
+
+async def stock_qty(ids):
+    from decimal import Decimal
+
+    from sqlalchemy import func, select
+
+    from app.db.session import AsyncSessionLocal
+    from app.models.inventory import Stock
+    async with AsyncSessionLocal() as db:
+        v = (await db.execute(select(func.sum(Stock.quantity_on_hand)).where(Stock.product_id == ids["prod"],
+                                                                              Stock.warehouse_id == ids["wh"]))).scalar()
+        return v or Decimal("0")
