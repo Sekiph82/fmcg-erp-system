@@ -1,0 +1,20 @@
+5339f3862b0f97b39e436009cf4ed0b0699ace9e
+code: 5339f3862b0f97b39e436009cf4ed0b0699ace9e tree_dirty=True
+[1/15] PASS             test_m17_s02_t003_bank_statement_import_db.py: 1 passed, 1 warning in 10.15s
+[2/15] PASS             test_m17_s02_t004_label_dispatch_db.py: 1 passed, 1 warning in 16.67s
+[3/15] PASS             test_m17_s02_t005_graphql_db.py: 1 passed, 1 warning in 14.40s
+[4/15] SERVICE_REQUIRED test_m17_s02_t005_mqtt_db.py: MQTT_TEST_BROKER_URL: MQTT broker (Mosquitto), e.g. mqtt://127.0.0.1:51883
+[5/15] PASS             test_m17_s02_t005_shopify_db.py: 1 passed, 1 warning in 11.93s
+[6/15] PASS             test_m45_s01_t011_data_sync.py: 4 passed, 76 warnings in 39.58s
+[7/15] PASS             test_m50_s01_t009_common_data_sync.py: 11 passed, 2 warnings in 15.51s
+[8/15] PASS             test_m52_social_state_machines.py: 14 passed, 1 warning in 18.23s
+[9/15] PASS             test_m60_edge_ingest_db.py: 1 passed, 27 warnings in 17.86s
+[10/15] PASS             test_m60_g4_accountant_db.py: 3 passed, 83 warnings in 43.76s
+[11/15] PASS             test_m60_g4_channels_db.py: 7 passed, 93 warnings in 43.55s
+[12/15] PASS             test_m60_g4_sync_targets_db.py: 8 passed, 1 warning in 17.11s
+[13/15] PASS             test_m60_g4_warehouse_datasets.py: 4 passed, 1 warning in 20.91s
+[14/15] PASS             test_m60_integration_migrations_db.py: 2 passed in 2.52s
+[15/15] PASS             test_m60_integration_platform_db.py: 11 passed, 6 warnings in 25.71s
+TOTAL files=15 PASS=14 SERVICE_REQUIRED=1
+report: <home>\Desktop\fmcg-erp-system\.claude\worktrees\agent-ac21bc38606655f3f\coordination\milestones\M48\gate\db_results\db_results_20261216_155728.md
+exit 1
