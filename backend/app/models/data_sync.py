@@ -43,6 +43,7 @@ class SyncState(Base):
     sync_id = Column(UUID(as_uuid=True), ForeignKey("ds_syncs.id", ondelete="CASCADE"), nullable=False, index=True)
     key     = Column(String(255), nullable=False)
     hash    = Column(String(64), nullable=False)
+    target_hash = Column(String(64), nullable=True)           # fingerprint of the ERP record's synced fields as we last left them
 
 
 class SyncRun(Base):

@@ -742,7 +742,12 @@ async def resolve_conflict(db: AsyncSession, c: SyncConflict, sync, spec: dict, 
         obj = await ad.find(c.key)
         if obj is None:
             raise SyncError(404, "The ERP record no longer exists.")
-        from app.services.data_sync_service import check_type
+        from app.services.data_sync_service import _jsonable, check_type
+        now = _jsonable(ad.get(obj, c.field)) if c.field in spec["fields"] else None
+        now = None if now is None else str(now)
+        if now != c.erp_value:           # M60 INT-010: optimistic concurrency, the ERP value moved after the conflict was raised
+            raise SyncError(409, f"The ERP value of {c.field} changed since this conflict was raised (was {c.erp_value!r}, now {now!r}); "
+                                 "run the sync again to see the current difference.")
         if c.field not in spec["fields"] or c.field in (spec.get("refs") or {}):
             raise SyncError(422, f"{c.field} is a reference; change it in the ERP record itself.")
         try:

@@ -124,6 +124,11 @@ async def load_input(db: AsyncSession, run: SyncRun) -> list[dict]:
     return rows
 
 
+def _target_hash(ad, obj, vals: dict) -> str:
+    """Fingerprint of the ERP record's current values for the synchronised fields (M60 INT-009/030)."""
+    return hashlib.sha256(json.dumps({k: _jsonable(ad.get(obj, k)) for k in sorted(vals)}, sort_keys=True, default=str).encode()).hexdigest()
+
+
 def final_status(counts: dict) -> str:
     """SUCCESS: no row errors. PARTIAL_SUCCESS: some rows landed, some errored. FAILED: every row errored."""
     err = int(counts.get("error", 0) or 0)
@@ -449,19 +454,24 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
         key = str(mapped[spec["key"]])
         seen.add(key)
         h = hashlib.sha256(json.dumps(mapped, sort_keys=True, default=str).encode()).hexdigest()
-        if key in states and states[key].hash == h:
+        st = states.get(key)
+        vals.pop("link", None)
+        if st is not None and st.hash == h and ad.immutable:
             counts["unchanged"] += 1
             continue
-        vals.pop("link", None)
         try:
             obj = await ad.find(key, vals)
+            if st is not None and st.hash == h and st.target_hash and obj is not None and _target_hash(ad, obj, vals) == st.target_hash:
+                counts["unchanged"] += 1             # source unchanged AND the ERP record still holds what we last left there
+                continue
+            # source unchanged but the ERP record moved (or we never recorded its state): evaluate under the conflict rule again
             if obj is None:
                 counts["create"] += 1
                 diff.append({"key": key, "action": "create", "values": {k: _jsonable(v) for k, v in vals.items()}})
                 if not dry_run:
                     async with db.begin_nested():
                         obj = await ad.create(vals)
-                    before.append({"id": ad.ident(obj), "action": "create"})
+                    before.append({"id": ad.ident(obj), "action": "create", "f": sorted(vals), "fp": _target_hash(ad, obj, vals)})
             elif ad.immutable:
                 counts["unchanged"] += 1
             else:
@@ -491,10 +501,11 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
             errors.append({"row": i, "error": str(e)})
             continue
         if not dry_run:
+            th = None if ad.immutable or obj is None else _target_hash(ad, obj, vals)
             if key in states:
-                states[key].hash = h
+                states[key].hash, states[key].target_hash = h, th
             else:
-                states[key] = SyncState(sync_id=sync.id, key=key, hash=h)
+                states[key] = SyncState(sync_id=sync.id, key=key, hash=h, target_hash=th)
                 db.add(states[key])
     warnings: list[str] = []
     if full_snapshot and counts["error"] and set(states) - seen:
@@ -537,6 +548,8 @@ async def rollback(db: AsyncSession, run: SyncRun, user: str, actor=None) -> dic
     except ValueError as e:
         raise SyncError(403, str(e))
     restored = removed = deactivated = 0
+    skipped: list[dict] = []
+    fin = run.finished_at
     for b in reversed(run.before):
         obj = await ad.load(b["id"])
         if obj is None:
@@ -544,20 +557,30 @@ async def rollback(db: AsyncSession, run: SyncRun, user: str, actor=None) -> dic
         if b["action"] == "update":
             now_vals = b.get("after") or {}
             if any(_jsonable(ad.get(obj, k)) != v for k, v in now_vals.items()):
-                continue                                   # changed again since this run: leave the newer value
+                skipped.append({"id": b["id"], "reason": "changed again after this run; the newer value was left"})
+                continue
             await ad.restore(obj, b["values"])
             restored += 1
         else:
+            # M60 INT-009: only delete what is still exactly what the run created and nobody else touched or used
+            if b.get("fp") and _target_hash(ad, obj, dict.fromkeys(b.get("f", []))) != b["fp"]:
+                skipped.append({"id": b["id"], "reason": "changed after this run; not deleted"})
+                continue
+            upd = getattr(obj, "updated_at", None)
+            if fin is not None and upd is not None and upd > fin:
+                skipped.append({"id": b["id"], "reason": "edited after this run; not deleted"})
+                continue
             try:
                 async with db.begin_nested():
                     await ad.remove(obj)
                 removed += 1
             except IntegrityError:
-                if ad.deactivate(obj):
-                    deactivated += 1
+                skipped.append({"id": b["id"], "reason": "other records depend on it; not deleted"})
     await db.execute(SyncState.__table__.delete().where(SyncState.sync_id == sync.id))   # next run compares afresh
     run.status = "ROLLED_BACK"
-    return {"restored": restored, "removed": removed, "deactivated": deactivated}
+    if skipped:
+        run.warnings = [*(run.warnings or []), f"rollback skipped {len(skipped)} record(s): see reasons"]
+    return {"restored": restored, "removed": removed, "deactivated": deactivated, "skipped": skipped[:200], "skipped_count": len(skipped)}
 
 
 # ── sources and OUT ──────────────────────────────────────────────────────────

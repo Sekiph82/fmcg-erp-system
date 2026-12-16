@@ -588,3 +588,135 @@ async def test_int005_outbound_run_is_replayed_as_an_outbound_delivery(monkeypat
         assert len(mine) == 6                                              # delivered again, on purpose, under a new batch id
         await db.refresh(sync)
         assert (sync.watermark, sync.watermark_id) == wm                   # replay never moves the cursor
+
+
+# ── INT-009/010/030/150 hash skip vs target state, safe rollback of created rows, optimistic conflict resolution ─────
+
+LIMIT_MAP = [{"target": "code", "source": "Code", "transforms": ["trim", "upper"]}, {"target": "name", "source": "Name"},
+             {"target": "credit_limit", "source": "Limit", "transforms": ["number"]}]
+
+
+async def _mk_sync(db, name, rule="source_wins", mapping=LIMIT_MAP):
+    from app.models.data_sync import SyncDefinition
+    sync = SyncDefinition(name=name, source_kind="UPLOAD", target="customers", key_field="code", mapping=mapping, conflict_rule=rule,
+                          delete_mode="ignore", history=[])
+    db.add(sync)
+    await db.commit()
+    return sync
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int030_unchanged_source_row_does_not_hide_an_erp_drift_under_source_wins():
+    from decimal import Decimal
+    from sqlalchemy import select
+    from app.db.session import AsyncSessionLocal
+    from app.models.sales import Customer
+    s = uuid.uuid4().hex[:4].upper()
+    csv = f"Code,Name,Limit\nG3H{s}-1,Outlet,100\n"
+    async with AsyncSessionLocal() as db:
+        sync = await _mk_sync(db, f"G3 hash {s}")
+        r1 = await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")
+        await db.commit()
+        assert r1.counts["create"] == 1
+        c = (await db.execute(select(Customer).where(Customer.code == f"G3H{s}-1"))).scalar_one()
+        r2 = await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")
+        assert r2.counts["unchanged"] == 1 and r2.counts["update"] == 0              # nothing drifted: skipped
+        c.credit_limit = Decimal("120")                                                # someone edits the ERP
+        await db.commit()
+        r3 = await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")   # same source row, same hash
+        await db.commit()
+        assert r3.counts["update"] == 1 and r3.counts["unchanged"] == 0
+        await db.refresh(c)
+        assert c.credit_limit == Decimal("100")                                         # ERP 120 -> source value 100
+        r4 = await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")
+        assert r4.counts["unchanged"] == 1
+
+
+@DB
+@pytest.mark.asyncio
+async def test_erp_drift_under_skip_rule_is_raised_once_not_every_run():
+    from decimal import Decimal
+    from sqlalchemy import func, select
+    from app.db.session import AsyncSessionLocal
+    from app.models.m50_data_sso import SyncConflict
+    from app.models.sales import Customer
+    s = uuid.uuid4().hex[:4].upper()
+    csv = f"Code,Name,Limit\nG3K{s}-1,Outlet,100\n"
+    async with AsyncSessionLocal() as db:
+        sync = await _mk_sync(db, f"G3 skip {s}", rule="skip")
+        await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")
+        await db.commit()
+        c = (await db.execute(select(Customer).where(Customer.code == f"G3K{s}-1"))).scalar_one()
+        c.credit_limit = Decimal("120")
+        await db.commit()
+        r2 = await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")
+        r3 = await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")
+        await db.commit()
+        assert r2.counts["skip"] == 1 and r3.counts["unchanged"] == 1 and r3.counts["skip"] == 0
+        n = (await db.execute(select(func.count()).select_from(SyncConflict).where(SyncConflict.sync_id == sync.id))).scalar_one()
+        assert n == 1
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int009_rollback_does_not_delete_created_rows_that_changed_or_have_dependents():
+    from datetime import date
+    from sqlalchemy import select
+    from app.db.session import AsyncSessionLocal
+    from app.models.sales import Customer, SalesOrder
+    s = uuid.uuid4().hex[:4].upper()
+    csv = "Code,Name,Limit\n" + "".join(f"G3B{s}-{i},Outlet {i},100\n" for i in range(1, 5))
+    async with AsyncSessionLocal() as db:
+        sync = await _mk_sync(db, f"G3 rb {s}")
+        run = await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")
+        await db.commit()
+        cs = {c.code: c for c in (await db.execute(select(Customer).where(Customer.code.like(f"G3B{s}-%")))).scalars()}
+        cs[f"G3B{s}-1"].name = "Renamed by a person"                                    # changed after the run
+        db.add(SalesOrder(order_no=f"SO-G3B{s}", customer_id=cs[f"G3B{s}-2"].id, order_date=date.today(),     # has a dependent
+                          requested_delivery_date=date.today(), currency="KES"))
+        await db.commit()
+        out = await dss.rollback(db, run, "t")
+        await db.commit()
+        reasons = {x["reason"] for x in out["skipped"]}
+        assert out["removed"] == 2 and out["skipped_count"] == 2 and out["deactivated"] == 0
+        assert any("changed after" in r for r in reasons) and any("depend" in r for r in reasons)
+        left = {c.code for c in (await db.execute(select(Customer).where(Customer.code.like(f"G3B{s}-%")))).scalars()}
+        assert left == {f"G3B{s}-1", f"G3B{s}-2"} and run.status == "ROLLED_BACK" and run.warnings
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int150_conflict_resolution_refuses_when_the_erp_value_changed_since():
+    from decimal import Decimal
+    from sqlalchemy import select
+    from app.api.v1.endpoints import data_sync as api
+    from app.db.session import AsyncSessionLocal
+    from app.models.m50_data_sso import SyncConflict
+    from app.models.sales import Customer
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        admin = await _su(db)
+        sync = await _mk_sync(db, f"G3 cf {s}", rule="skip")
+        await dss.run_in(db, sync, dss.parse_upload(f"Code,Name,Limit\nG3F{s}-1,Outlet,100\nG3F{s}-2,Outlet 2,100\n", "csv"), dry_run=False, user="t")
+        await db.commit()
+        cs = {c.code: c for c in (await db.execute(select(Customer).where(Customer.code.like(f"G3F{s}-%")))).scalars()}
+        for c in cs.values():
+            c.credit_limit = Decimal("120")
+        await db.commit()
+        await dss.run_in(db, sync, dss.parse_upload(f"Code,Name,Limit\nG3F{s}-1,Outlet,150\nG3F{s}-2,Outlet 2,150\n", "csv"), dry_run=False, user="t")
+        await db.commit()
+        cf = {c.key: c for c in (await db.execute(select(SyncConflict).where(SyncConflict.sync_id == sync.id))).scalars()}
+        cf_ids = {k: c.id for k, c in cf.items()}
+        assert {c.erp_value for c in cf.values()} == {"120"}
+        cs[f"G3F{s}-1"].credit_limit = Decimal("130")                                  # ERP moved again after the conflict was raised
+        await db.commit()
+        with pytest.raises(HTTPException) as e:
+            await api.resolve_conflict(cf_ids[f"G3F{s}-1"], api.ResolveIn(resolution="SOURCE"), db, admin)
+        assert e.value.status_code == 409 and "changed since this conflict was raised" in e.value.detail
+        await db.rollback()
+        out = await api.resolve_conflict(cf_ids[f"G3F{s}-2"], api.ResolveIn(resolution="SOURCE"), db, admin)     # untouched: applies
+        assert out["resolution"] == "SOURCE"
+        await db.refresh(cs[f"G3F{s}-2"])
+        await db.refresh(cs[f"G3F{s}-1"])
+        assert cs[f"G3F{s}-2"].credit_limit == Decimal("150") and cs[f"G3F{s}-1"].credit_limit == Decimal("130")
