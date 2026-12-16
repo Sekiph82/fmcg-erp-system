@@ -215,7 +215,7 @@ class CustomObjectAdapter(ModelAdapter):
         return None
 
     def build(self, vals):
-        raise NotImplementedError("custom objects are written through custom_object_service")
+        raise NotImplementedError          # custom objects are written through custom_object_service
 
     def __init__(self, db, spec, actor=None, **_):
         from app.models.custom_objects import CustomObjectRecord
