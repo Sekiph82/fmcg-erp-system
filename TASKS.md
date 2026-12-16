@@ -4792,6 +4792,12 @@ Execution model:
   - KEBS permit tracking: INT-097.
   - API key module scopes: INT-035.
 
+- [ ] M60.S01.T010 — Free self-hosted map (owner 2026-12-16 asked for free; Claude chose Protomaps)
+  - CONNECT van map and the ERP driver map read a Kenya PMTiles file from our own server (protomaps-leaflet on the existing Leaflet). No API key, no usage limit; raster tile URL stays as fallback.
+  - Downloading the Kenya extract is a server-install step.
+  - Unblocks the tile-provider part of M59.S01.T001 and INT-139.
+  - Coordinator does this after the G1–G9 merges; it needs an npm dependency.
+
 ## M60.S02 — Owner / commissioning (built to activate on data entry, then waiting)
 
 - [!] M60.S02.T001 — Owner checklist

@@ -11,15 +11,21 @@ Bu ilk sürüm. Worker raporları gelince her connector için tam alan listesi (
 | A1 | Hangi banka(lar)ın API'si bağlanacak? | **2026-12-16: sahip henüz bilmiyor — AÇIK.** Şirketin banka hesabı açılınca, bankadan "corporate API / host-to-host" erişimi istenir. O zamana kadar ekstre dosyası import'u çalışıyor; ERP'de genel banka API arayüzü hazırlanıyor (G9). | INT-078, G-11 |
 | A2 | KRA eTIMS yolu | **2026-12-16: sahip henüz bilmiyor — AÇIK.** Claude önerisi: ERP'den doğrudan **OSCU** (ERP/fatura sistemi olan firmalar için çevrimiçi yol). Kesin seçim şirketin vergi danışmanı ya da muhasebecisiyle KRA'ya teyit edilecek. ERP üç yolu da seçilebilir yapıyor (G9). | INT-077, G-10 |
 | A3 | SMS sağlayıcısı | **2026-12-16 karar: Africa's Talking** (varsayılan). Twilio adaptörü yedek olarak kalıyor. | INT-090 |
-| A4 | E-posta altyapısı | Google Workspace / Microsoft 365 | INT-086..089 |
-| A5 | E-imza | DocuSign / Adobe Sign / ERP'nin kendi onay + PDF imzası yeterli | INT-091 |
-| A6 | Kart ödemesi | PesaPal + Stripe ikisi de mi; varsayılan hangisi? | INT-083, 084 |
-| A7 | Online satış kanalları | Shopify, WooCommerce, Jumia — hangileri gerçekten açılacak (üçü de hazırlanıyor) | INT-079..082 |
-| A8 | Muhasebeci | Hangi program ve dosya formatı (Excel, CSV, QuickBooks/Sage/Xero import formatı)? Teslim yolu: e-posta / SFTP / Google Drive | M60.G4 |
-| A9 | Bayi/distribütör yazılımı | Ürün adı, API'si var mı, yoksa Excel ile mi çalışıyorlar? | M60.G4 |
-| A10 | Veri ambarı | Snowflake / BigQuery / S3: kullanılacak mı, yoksa kapalı mı kalsın? | INT-098..100 |
-| A11 | Bayi hesabı iş modeli (CONNECT) | Bayi kendi siparişini mi verir, alt müşterilerine kendisi mi satar, hangi fiyat listesi, kredi limiti kimde? | INT-138 |
-| A12 | Harita sağlayıcısı (canlı van/sürücü haritası) | OpenStreetMap tabanlı ücretli sağlayıcı / kendi tile sunucusu | INT-139, M59.S01.T001 |
+| A4 | E-posta altyapısı | **2026-12-16 karar: Microsoft 365** (Outlook posta + takvim, Microsoft Graph). Google adaptörleri kapalı kalır. | INT-086..089 |
+| A5 | E-imza | **2026-12-16 karar: DocuSign + ERP'nin kendi imzası** (ikisi birlikte) | INT-091 |
+| A6 | Kart ödemesi | **2026-12-16 karar: ikisi de.** Claude yönlendirmesi: KES / yerel müşteri → PesaPal (M-Pesa ve yerel kart dahil), USD / yurtdışı kart → Stripe. Ayardan değiştirilebilir. | INT-083, 084 |
+| A7 | Online satış kanalları | **2026-12-16 karar: Shopify, WooCommerce, Jumia — üçü de açılacak** | INT-079..082 |
+| A8 | Muhasebeci | **Sahip bilmiyor — AÇIK.** Claude varsayılanı: standart Excel + CSV muhasebe paketi (faturalar, tahsilatlar, alımlar, cari bakiyeler, yevmiye); teslim e-posta veya SFTP. Muhasebeci belli olunca formatı ona göre ayarlanır. | M60.G4 |
+| A9 | Bayi/distribütör yazılımı | **Sahip bilmiyor — AÇIK.** Claude varsayılanı: Excel/CSV + genel HTTP JSON bağlantısı hazır; bayi yazılımı belli olunca eşleme yapılır. | M60.G4 |
+| A10 | Veri ambarı | **Sahip bilmiyor — Claude kararı:** Snowflake/BigQuery kapalı kalır (gerek yok). Kendi sunucumuzdaki S3 uyumlu depo (MinIO) export'u açık seçenek olarak hazır. | INT-098..100 |
+| A11 | Bayi hesabı iş modeli (CONNECT) | Sahibe açıklandı, cevap bekleniyor (aşağıdaki A11 notu) | INT-138 |
+| A12 | Harita sağlayıcısı | **2026-12-16 Claude kararı (ücretsiz):** Protomaps — Kenya harita dosyası (PMTiles) kendi sunucumuzda; API anahtarı yok, kullanım sınırı yok, ücret yok. Sunucu kurulumunda Kenya dosyası indirilip yerleştirilir. | INT-139, M59.S01.T001 |
+
+**A11 notu — bayi iş modeli seçenekleri:**
+- (a) **Distribütör modeli:** Bayi bizden toptan alır, kendi stoğuyla kendi müşterilerine satar. CONNECT'te bayi yalnızca kendi siparişini verir; kendi müşterilerini ERP'de görmeyiz.
+- (b) **Alt-bayi ağı modeli:** Bayi bizden alır ve kendi bölgesindeki marketlere satar. Marketler de CONNECT'e bağlıdır: siparişi CONNECT'ten verir, sipariş bayiye düşer, bayi teslim eder. ERP tüm zinciri görür (sell-out verisi).
+- (c) **Komisyon modeli:** Bayi stok tutmaz. Marketlerden sipariş toplar, sipariş bize gelir, teslimatı biz yaparız, bayi komisyon alır.
+- Her model için ayrıca karar gerekir: bayiye özel fiyat listesi/iskonto, kredi limiti ve vade, bölge münhasırlığı.
 
 ## B. Sunucular kurulunca girilecek bilgiler
 
@@ -45,9 +51,9 @@ Bu ilk sürüm. Worker raporları gelince her connector için tam alan listesi (
 | C7 | Stripe | Secret key, webhook signing secret | INT-083 |
 | C8 | PesaPal | Consumer key/secret, IPN kaydı | INT-084 |
 | C9 | WhatsApp (Meta Cloud API) | Business hesabı, telefon no id, kalıcı token, webhook doğrulama token'ı | INT-085 |
-| C10 | Google / Microsoft | OAuth uygulaması (client id/secret, yönlendirme adresi) | INT-086..089 |
+| C10 | Microsoft 365 | Microsoft Entra (Azure AD) uygulama kaydı: tenant id, client id, client secret, yönlendirme adresi, Graph izinleri (Mail, Calendars) | INT-087, 089 |
 | C11 | SMS (Africa's Talking) | Username, API key, onaylı gönderici adı (sender ID) ya da shortcode | INT-090 |
-| C12 | E-imza | A5'e göre hesap ve anahtarlar | INT-091 |
+| C12 | DocuSign | Integration key, user id, account id, RSA private key, base URI (ERP'nin kendi imzası için ek bilgi gerekmez) | INT-091 |
 | C13 | Google Sheets / SFTP | Servis hesabı JSON'u; SFTP host, kullanıcı, anahtar | M60.G4 |
 | C14 | Veri ambarı | A10'a göre hesap bilgileri | INT-098..100 |
 
