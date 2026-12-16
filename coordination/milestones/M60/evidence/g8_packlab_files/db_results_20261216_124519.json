@@ -1,0 +1,65 @@
+{
+  "sha": "0a4a18b90f87346e57f42f64e0f62b5d63b972f6",
+  "code_state_start": {
+    "sha": "0a4a18b90f87346e57f42f64e0f62b5d63b972f6",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_imports.py",
+      " M backend/app/core/config.py",
+      " M backend/app/core/module_registry.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/ecosystem_artifacts.py",
+      " M backend/tests/test_m60_artifact_upload_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "0a4a18b90f87346e57f42f64e0f62b5d63b972f6",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/ecosystem_imports.py",
+      " M backend/app/core/config.py",
+      " M backend/app/core/module_registry.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/ecosystem_artifacts.py",
+      " M backend/tests/test_m60_artifact_upload_db.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m63_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m60_artifact_upload_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_3f2ff80a8181b0aa7beb",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 76 warnings in 33.03s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

@@ -114,7 +114,9 @@ class Settings(BaseSettings):
     # M57.S03.T007 content-addressed engineering artifacts (FormuLab/PackLab); signed links point at the public https base URL
     ECOSYSTEM_ARTIFACT_PATH: str = "data/ecosystem_artifacts"
     ECOSYSTEM_PUBLIC_BASE_URL: str = "https://erp.povu.example"
-    ECOSYSTEM_ARTIFACT_MAX_BYTES: int = 200 * 1024 * 1024
+    ECOSYSTEM_ARTIFACT_MAX_BYTES: int = 1024 * 1024 * 1024   # M60 INT-126: default 1 GB
+    ECOSYSTEM_UPLOAD_MAX_CHUNK_BYTES: int = 64 * 1024 * 1024
+    ECOSYSTEM_UPLOAD_PART_TTL_SECONDS: int = 24 * 3600        # abandoned partial uploads are deleted after this
     # M57.S03.T008 shared load optimizer (services/load-optimizer); blank = not deployed (the solve endpoints answer 503)
     LOAD_OPTIMIZER_URL: str = ""
     LOAD_OPTIMIZER_TOKEN: str = ""
