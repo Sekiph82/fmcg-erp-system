@@ -11,7 +11,7 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status, Request
 from app.core import rate_limit as rl
 from app.core.callback_security import verify_mpesa_callback
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import Integer, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -1026,6 +1026,31 @@ async def transition_marketplace_connector(
     return out
 
 
+class EnablementIn(BaseModel):
+    enabled: bool
+    reason: str = Field(..., max_length=500)
+
+
+@router.get("/marketplace/enablement", dependencies=[Depends(require_permission("integrations", "view"))])
+async def marketplace_enablement(db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """Connectors that are off by default: switch, last written reason, who and when, and whether production would still be refused."""
+    from app.services import connector_enablement as ce
+    return {"can_administer": ce.may_administer(current_user), "connectors": await ce.states(db)}
+
+
+@router.post("/marketplace/{connector_code}/enablement", dependencies=[Depends(require_permission("integrations", "edit"))])
+async def marketplace_set_enablement(connector_code: str, payload: EnablementIn, db: AsyncSession = Depends(get_db),
+                                     current_user=Depends(get_current_user)):
+    """Enable or disable a connector that is off by default. Integrations administrators only; a written reason (10+ characters) is required
+    and the change is audited. Production execution stays gated by the connector's production flags."""
+    from app.services import connector_enablement as ce
+    if not ce.may_administer(current_user):
+        raise HTTPException(403, "Only an integrations administrator can switch connectors on or off.")
+    out = await ce.set_enabled(db, connector_code, payload.enabled, payload.reason, current_user)
+    await db.commit()
+    return out
+
+
 @router.post("/marketplace/{connector_code}/test",
              dependencies=[Depends(require_permission("integrations", "edit"))])
 async def test_connector(
@@ -1149,8 +1174,18 @@ async def integration_console_test(provider: str, db: AsyncSession = Depends(get
         raise HTTPException(e.status, e.detail)
 
 
+@router.get("/console/{provider}/sync-targets", dependencies=[Depends(require_permission("integrations", "view"))])
+async def integration_console_sync_targets(provider: str, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """The syncs / export jobs the console can run for a connector that acts on a chosen item (data sync, warehouse export)."""
+    from app.services import integration_console_service as console
+    try:
+        return await console.sync_targets(db, provider, current_user)
+    except console.SyncRefused as e:
+        raise HTTPException(e.status, e.detail)
+
+
 @router.post("/console/{provider}/sync", dependencies=[Depends(require_permission("integrations", "edit"))])
-async def integration_console_sync(provider: str, db: AsyncSession = Depends(get_db),
+async def integration_console_sync(provider: str, target: Optional[str] = Query(None, max_length=64), db: AsyncSession = Depends(get_db),
                                    current_user=Depends(get_current_user)):
     from datetime import datetime, timezone
     from fastapi.responses import JSONResponse
@@ -1160,7 +1195,7 @@ async def integration_console_sync(provider: str, db: AsyncSession = Depends(get
         if not (getattr(current_user, "is_superuser", False) or has_permission(current_user, "sales.create")):
             raise HTTPException(403, "Importing shop orders needs the right to create sales orders.")
     try:
-        return await console.run_sync(db, provider, current_user)
+        return await console.run_sync(db, provider, current_user, target)
     except console.SyncRefused as e:
         headers = {}
         if e.retry_at:

@@ -27,6 +27,12 @@ def _admin(u):
         raise HTTPException(403, "Only report administrators manage warehouse exports.")
 
 
+def _cloud_enabled() -> None:
+    """Snowflake / BigQuery are off by default: 409 connector_disabled until an integrations administrator switches them on."""
+    from app.services import connector_enablement as ce
+    ce.require_enabled("WAREHOUSE_EXPORT_CLOUD")
+
+
 @router.get("")
 async def overview(db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     _admin(current_user)
@@ -170,6 +176,7 @@ async def test_target(tid: uuid.UUID, db: AsyncSession = Depends(get_db), curren
     t = await _target(db, tid)
     if t.kind not in wes.CLOUD_KINDS:
         raise HTTPException(422, "Connection tests are for Snowflake/BigQuery targets.")
+    _cloud_enabled()
     tid_s = str(t.id)
     try:
         w = wes.writer(t)
@@ -209,6 +216,9 @@ async def run(jid: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=D
     if j is None:
         raise HTTPException(404, "Job not found")
     jid_s = str(j.id)
+    tgt = await db.get(ExportTarget, j.target_id)
+    if tgt is not None and tgt.kind in wes.CLOUD_KINDS:
+        _cloud_enabled()
     r = await wes.run_job(db, j)
     out = {"status": r.status, "rows": r.rows, "deleted": r.deleted, "error": r.error, "schema_change": r.schema_change,
            "mode": r.mode}
@@ -228,6 +238,7 @@ async def dry_run(jid: uuid.UUID, db: AsyncSession = Depends(get_db), current_us
     t = await _target(db, j.target_id)
     if t.kind not in wes.CLOUD_KINDS:
         raise HTTPException(422, "Dry run is for Snowflake/BigQuery targets.")
+    _cloud_enabled()
     spec = wes.DATASETS[j.dataset]
     params, where = {}, ""
     if j.watermark is not None:

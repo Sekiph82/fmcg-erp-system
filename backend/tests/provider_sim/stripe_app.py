@@ -68,6 +68,13 @@ def create_stripe_app() -> FastAPI:
             st["idem"][idempotency_key] = sid
         return _view(st["sessions"][sid], False)
 
+    @app.get("/v1/balance")
+    async def balance(authorization: Optional[str] = Header(None)):
+        if (bad := _bad(authorization)):
+            return bad
+        st["calls"].append(("GET", "/v1/balance"))
+        return {"object": "balance", "available": [{"amount": 0, "currency": "usd"}], "livemode": False}
+
     @app.get("/v1/checkout/sessions/{sid}")
     async def get(sid: str, request: Request, authorization: Optional[str] = Header(None)):
         if (bad := _bad(authorization)):

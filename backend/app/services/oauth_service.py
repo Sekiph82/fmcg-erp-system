@@ -113,9 +113,18 @@ def _dec(token: Optional[str]) -> str:
     return _cipher().decrypt(token.encode()).decode() if token else ""
 
 
+def _gate(provider: str, purpose: str) -> None:
+    """Gmail and Google Calendar are off by default (owner decision): an integrations administrator must switch them on."""
+    from app.services import connector_enablement as ce
+    cap = ce.GOOGLE_PURPOSE.get(purpose) if provider == "google" else None
+    if cap and not ce.is_enabled(cap):
+        raise OAuthError(ce.MESSAGE, 409, ce.CODE)
+
+
 def _check(provider: str, purpose: str) -> None:
     if (provider, purpose) not in SCOPES:
         raise OAuthError("Unsupported provider or purpose", 404, "unknown_provider")
+    _gate(provider, purpose)
     if not is_configured(provider):
         raise OAuthError(f"{provider} OAuth is not configured (no client id/secret). This is a setup step, "
                          "not a connection.", 409, "not_configured")
@@ -231,6 +240,7 @@ async def complete(db: AsyncSession, *, state: str, code: Optional[str], error: 
 
 async def access_token(db: AsyncSession, conn: OAuthConnection) -> str:
     """A valid access token for an API call, refreshed under a row lock when it is about to expire."""
+    _gate(conn.provider, conn.purpose)       # switched off again: stored connections stop working at once
     if conn.status != "CONNECTED" or not conn.access_token_enc:
         raise OAuthReauthRequired("This account is not connected.")
     if conn.expires_at and conn.expires_at - REFRESH_MARGIN > clock.utcnow():

@@ -1,0 +1,33 @@
+a051e42ce688797a95664d42b4d8825875323bd1
+code: a051e42ce688797a95664d42b4d8825875323bd1 tree_dirty=False
+[1/28] PASS             test_m36_s01_t001_mailbox_db.py: 2 passed, 2 warnings in 16.40s
+[2/28] PASS             test_m36_s01_t005_meetings_db.py: 3 passed, 1 warning in 15.64s
+[3/28] PASS             test_m36_s05_t003_integration_console_db.py: 2 passed, 1 warning in 18.39s
+[4/28] PASS             test_m43_s01_t001_t002_oauth_mail_db.py: 5 passed, 1 warning in 23.16s
+[5/28] PASS             test_m43_s01_t003_t004_calendar_sync_db.py: 6 passed, 1 warning in 17.70s
+[6/28] PASS             test_m43_s01_t005_booking_db.py: 4 passed, 76 warnings in 42.72s
+[7/28] PASS             test_m43_s01_t006_engagement_db.py: 5 passed, 1 warning in 14.00s
+[8/28] PASS             test_m43_s01_t007_quotas_db.py: 1 passed, 1 warning in 12.59s
+[9/28] PASS             test_m43_s01_t008_t009_voice_db.py: 6 passed, 83 warnings in 38.19s
+[10/28] PASS             test_m43_s01_t010_playbooks_db.py: 4 passed, 76 warnings in 31.74s
+[11/28] PASS             test_m43_s01_t011_pipelines_db.py: 1 passed, 1 warning in 8.34s
+[12/28] PASS             test_m43_s01_t012_deal_score_db.py: 1 passed, 1 warning in 6.86s
+[13/28] PASS             test_m43_s01_t013_workspace_db.py: 2 passed, 1 warning in 6.99s
+[14/28] PASS             test_m43_s01_t014_routing_db.py: 4 passed, 1 warning in 9.34s
+[15/28] PASS             test_m43_s01_t015_contacts_db.py: 2 passed, 1 warning in 10.98s
+[16/28] PASS             test_m43_s01_t016_teams_views_db.py: 2 passed, 1 warning in 10.26s
+[17/28] PASS             test_m43_s01_t017_coaching_db.py: 1 passed, 3 warnings in 7.94s
+[18/28] PASS             test_m45_s01_t020_warehouse_export.py: 2 passed, 1 warning in 13.00s
+[19/28] PASS             test_m48_s01_t007_snowflake.py: 12 passed, 78 warnings in 36.20s
+[20/28] PASS             test_m48_s01_t008_bigquery.py: 10 passed, 1 warning in 16.22s
+[21/28] PASS             test_m49_s01_t001_recurring_meetings.py: 16 passed, 1 warning in 46.78s
+[22/28] PASS             test_m49_s01_t002_calendar_webhooks.py: 18 passed, 1 warning in 44.78s
+[23/28] PASS             test_m49_s01_t003_shared_mailboxes.py: 5 passed, 1 warning in 19.73s
+[24/28] PASS             test_m52_s01_t006_authz_db.py: 9 passed, 86 warnings in 32.94s
+[25/28] FAIL             test_m60_g1b_db.py: 1 failed, 5 passed, 1 warning in 19.53s
+[26/28] FAIL             test_m60_g4_warehouse_datasets.py: 1 failed, 3 passed, 1 warning in 10.96s
+[27/28] PASS             test_m60_integration_migrations_db.py: 2 passed in 1.61s
+[28/28] FAIL             test_m60_integration_platform_db.py: 1 failed, 10 passed, 6 warnings in 15.58s
+TOTAL files=28 FAIL=3 PASS=25
+report: <home>\Desktop\fmcg-erp-system\.claude\worktrees\agent-a02980030be5883a5\coordination\milestones\M48\gate\db_results\db_results_20261216_161107.md
+exit 1

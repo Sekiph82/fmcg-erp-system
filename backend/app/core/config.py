@@ -524,6 +524,15 @@ class Settings(BaseSettings):
     # Client id/secret are NOT in it: the config names the environment variables that hold them.
     BANK_API_CONFIGS_JSON: str = ""
 
+    # ── Object storage (M51 media + exports): local disk, or an S3-compatible store (own MinIO, AWS S3). Entered in Provider keys.
+    M51_STORAGE_BACKEND: str = "local"      # local | s3
+    M51_S3_ENDPOINT: str = ""
+    M51_S3_BUCKET: str = ""
+    M51_S3_REGION: str = "us-east-1"
+    M51_S3_ACCESS_KEY: str = ""
+    M51_S3_SECRET_KEY: str = ""
+    M51_S3_ALLOW_PRIVATE: bool = False      # plain http to a private (LAN / docker) MinIO
+
     # ── Management user seed (optional) ──────────────────────────────────────────
     # Set ERP_SEED_MANAGEMENT_USERS=true to create top-level management accounts on
     # first deploy. Only roles with both EMAIL and PASSWORD set are created.

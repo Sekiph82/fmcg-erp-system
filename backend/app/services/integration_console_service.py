@@ -102,6 +102,25 @@ async def _webhooks(db: AsyncSession) -> dict:
     return {"by_status": by, "next_retry_at": nxt}
 
 
+# where each connector's credentials are entered when that is NOT Provider keys (they stay in their own encrypted tables)
+CONFIGURED_IN = {
+    "PESAPAL": ("card_payments", "/dashboard/sales/invoices"), "FLUTTERWAVE": ("card_payments", "/dashboard/sales/invoices"),
+    "STRIPE": ("card_payments", "/dashboard/sales/invoices"), "ESIGN": ("esign", "/dashboard/esign"),
+    "SSO": ("sso", "/dashboard/security/sso"), "DATA_SYNC": ("data_sync", "/dashboard/crm/data-sync"),
+    "WAREHOUSE_EXPORT": ("warehouse_exports", "/dashboard/security/warehouse-exports"), "EMAIL_SYNC": ("mailboxes", "/dashboard/email"),
+}
+
+
+def configured_in(cap) -> Optional[dict]:
+    """Pointer shown on the console: which screen holds this connector's credentials (key is translated by the frontend)."""
+    if cap.provider in CONFIGURED_IN:
+        key, route = CONFIGURED_IN[cap.provider]
+        return {"key": key, "route": route}
+    if cap.credential_store == "provider_credentials":
+        return {"key": "provider_keys", "route": "/dashboard/integrations"}
+    return None
+
+
 def _configured(key: str, creds: dict, mail: dict) -> Optional[bool]:
     if key in ("AFRICAS_TALKING_SMS", "TWILIO_SMS"):   # one SMS credential set; only the selected provider is "connected"
         want = "africastalking" if key == "AFRICAS_TALKING_SMS" else "twilio"
@@ -200,6 +219,7 @@ async def overview(db: AsyncSession) -> dict:
                                 (last_fail.error_message if last_fail and streak else None)),
             "consecutive_failures": streak,
             "next_retry_at": retry_at if retry_at and retry_at > now else None,
+            "needs_target": key in TARGETED,
             "can_sync": key in SYNC_OPS and health not in ("STUB_ONLY", "NOT_CONNECTED", "DISABLED"),
             "can_test": cap.live_capable and health not in ("STUB_ONLY", "DISABLED"),
             "last_test": await _last_test(db, key),
@@ -208,7 +228,7 @@ async def overview(db: AsyncSession) -> dict:
             "sla_missed": bool(last_ok and sla_missed(last_ok, cap.sla_minutes, now)) or health == "FAILING",
             "circuit": circuits.get(key, {}).get("state", "CLOSED"),
             "circuit_retry_at": (circuits.get(key) or {}).get("next_attempt_at") if circuits.get(key, {}).get("state") == "OPEN" else None,
-            "screen": cap.frontend_route, "notes": cap.notes,
+            "screen": cap.frontend_route, "notes": cap.notes, "configured_in": configured_in(cap),
         })
     mappings = {
         "ecommerce_orders": await _counts(db, EcommerceOrderMapping),
@@ -289,7 +309,117 @@ async def _op_social(db, user):
     return True, {"published": await social_service.publish_due(db), "reconciled": await social_service.reconcile_due(db)}, None
 
 
-SYNC_OPS = {"EMAIL_SYNC": _op_email, "ECOMMERCE_SYNC": _op_ecommerce, "CBK_FOREX": _op_cbk, "PESAPAL": _op_pesapal,
+# ── operations that act on one chosen item (M60 G1b): the caller names the sync / export job; the right to run it is checked here ──
+
+def _may(user, *perms: str) -> bool:
+    from app.core.access_control import has_any_permission
+    return bool(getattr(user, "is_superuser", False) or has_any_permission(user, perms))
+
+
+async def _op_data_sync(db, user, target=None):
+    """Run one chosen data sync now (the same service calls as POST /data-sync/{id}/run, dry_run off). Needs the target's own right."""
+    import uuid as _uuid
+    from app.models.data_sync import SyncDefinition
+    from app.services import data_sync_service as dss, pat_service as pats
+    try:
+        sid = _uuid.UUID(str(target))
+    except ValueError:
+        raise SyncRefused(422, "Choose which data sync to run.")
+    s = await db.get(SyncDefinition, sid)
+    if s is None:
+        raise SyncRefused(404, "Sync not found")
+    if not s.active:
+        raise SyncRefused(409, "This sync is switched off.")
+    try:
+        dss.check_run_permission(user, s.target, getattr(s, "direction", "IN"), s.mapping)
+        if s.direction == "OUT":
+            r = await dss.run_out(db, s, dry_run=False, user=user.username, actor=user)
+        elif s.source_kind in ("UPLOAD", "MANUAL") or not s.source_url:
+            raise SyncRefused(422, "This sync has no source address; upload its file on the Sync screen.")
+        else:
+            r = await dss.run_in(db, s, await dss.pull(s), dry_run=False, user=user.username, full_snapshot=True, actor=user)
+    except dss.SyncError as e:
+        raise SyncRefused(e.status, str(e))
+    pats.audit(db, user, "DATA_SYNC_RUN", "ds_sync", str(s.id), {"target": s.target, "direction": s.direction, "counts": r.counts,
+                                                              "run": str(r.id), "via": "integration console"})
+    counts = {k: v for k, v in (r.counts or {}).items() if isinstance(v, (int, float))}
+    ok = r.status == "SUCCESS"                          # a partial run is reported as failed, never as synced
+    return ok, {"sync": s.name, "status": r.status, **counts}, None if ok else f"The run ended as {r.status}; open the run on the Sync screen."
+
+
+async def _op_warehouse(db, user, target=None):
+    """Run one chosen export job now (the same service call as POST /warehouse-exports/jobs/{id}/run). Needs reports.admin."""
+    import uuid as _uuid
+    from app.models.warehouse_export import ExportJob, ExportTarget
+    from app.services import pat_service as pats, warehouse_export_service as wes
+    if not _may(user, "reports.admin"):
+        raise SyncRefused(403, "Only report administrators run warehouse exports.")
+    try:
+        jid = _uuid.UUID(str(target))
+    except ValueError:
+        raise SyncRefused(422, "Choose which export job to run.")
+    j = await db.get(ExportJob, jid)
+    if j is None:
+        raise SyncRefused(404, "Job not found")
+    t = await db.get(ExportTarget, j.target_id)
+    if t is not None and t.kind in wes.CLOUD_KINDS:
+        raise SyncRefused(409, "Snowflake / BigQuery exports are disabled by default; use the own S3-compatible or PostgreSQL target.")
+    jid_s = str(j.id)
+    r = await wes.run_job(db, j)
+    pats.audit(db, user, "DW_JOB_RUN", "dw_job", jid_s, {"status": r.status, "rows": r.rows, "via": "integration console"})
+    ok = r.status == "DONE"
+    return ok, {"status": r.status, "rows": r.rows, "deleted": r.deleted or 0}, None if ok else (r.error or f"The export ended as {r.status}.")
+
+
+async def _op_calendar(db, user, target=None):
+    """Sync the caller's own connected Microsoft calendar now (the same delta sync a Graph notification triggers)."""
+    from app.models.oauth_connection import OAuthConnection
+    from app.services import calendar_sync_service as cal, oauth_service as oauth
+    conns = (await db.execute(select(OAuthConnection).where(
+        OAuthConnection.user_id == user.id, OAuthConnection.purpose == "calendar", OAuthConnection.provider == "microsoft",
+        OAuthConnection.status == "CONNECTED"))).scalars().all()
+    if not conns:
+        raise SyncRefused(409, "Connect your Microsoft calendar first; nothing was synchronised.")
+    pushed = pulled = 0
+    errors: list[str] = []
+    for c in conns:
+        try:
+            res = await cal.sync_connection(db, c)
+            pushed += int(res.get("pushed", 0))
+            pulled += int(res.get("pulled", res.get("imported", 0)) or 0)
+        except (oauth.OAuthError, cal.CalendarApiError) as e:
+            errors.append(str(e)[:150])
+    await db.commit()
+    return not errors, {"accounts": len(conns), "pushed": pushed, "rows": pulled}, "; ".join(errors) or None
+
+
+TARGETED = {"DATA_SYNC": _op_data_sync, "WAREHOUSE_EXPORT": _op_warehouse}   # these need ?target=<id> of the sync / job to run
+
+
+async def sync_targets(db: AsyncSession, key: str, user) -> list[dict]:
+    """What the console can offer to run for a connector that acts on a chosen item."""
+    from app.models.data_sync import SyncDefinition
+    from app.models.warehouse_export import ExportJob, ExportTarget
+    from app.services import warehouse_export_service as wes
+    key = key.upper()
+    if key == "DATA_SYNC":
+        if not _may(user, "crm.view_all", "crm.edit_all"):
+            raise SyncRefused(403, "Only CRM administrators see data syncs.")
+        return [{"id": str(s.id), "label": f"{s.name} ({s.direction} {s.target})"}
+                for s in (await db.execute(select(SyncDefinition).where(SyncDefinition.active.is_(True)).order_by(SyncDefinition.name))).scalars()]
+    if key == "WAREHOUSE_EXPORT":
+        if not _may(user, "reports.admin"):
+            raise SyncRefused(403, "Only report administrators run warehouse exports.")
+        out = []
+        for j, t in (await db.execute(select(ExportJob, ExportTarget).join(ExportTarget, ExportTarget.id == ExportJob.target_id)
+                                      .order_by(ExportTarget.name, ExportJob.dataset))).all():
+            if t.kind not in wes.CLOUD_KINDS:
+                out.append({"id": str(j.id), "label": f"{t.name}: {j.dataset} ({j.file_format})"})
+        return out
+    return []
+
+
+SYNC_OPS = {"EMAIL_SYNC": _op_email, "CALENDAR_SYNC": _op_calendar, **TARGETED, "ECOMMERCE_SYNC": _op_ecommerce, "CBK_FOREX": _op_cbk, "PESAPAL": _op_pesapal,
             "SOCIAL_PUBLISHING": _op_social, **{k: _op_ads(k) for k in ADS_ADAPTER}}
 
 
@@ -329,7 +459,7 @@ async def acquire_run_lock(db: AsyncSession, key: str) -> bool:
         {"k": key.upper()})).scalar_one())
 
 
-async def run_sync(db: AsyncSession, key: str, user) -> dict:
+async def run_sync(db: AsyncSession, key: str, user, target: Optional[str] = None) -> dict:
     """Manual sync of one connector. Refuses stubs (501), unconnected (409) and runs inside backoff (429).
     Each run is recorded; a run that did nothing is never reported as synced."""
     key = key.upper()
@@ -360,7 +490,13 @@ async def run_sync(db: AsyncSession, key: str, user) -> dict:
     started = datetime.now(timezone.utc)
     prov = LOG_PROVIDER.get(key, IntegrationProvider.GENERIC)
     try:
-        ok, result, err = await res.call_with_retry(lambda: SYNC_OPS[key](db, user), res.RetryPolicy(attempts=2))
+        if key in TARGETED:     # an action on a chosen item is never repeated automatically
+            ok, result, err = await SYNC_OPS[key](db, user, target)
+        else:
+            ok, result, err = await res.call_with_retry(lambda: SYNC_OPS[key](db, user), res.RetryPolicy(attempts=2))
+    except SyncRefused:
+        await db.rollback()
+        raise
     except Exception as e:  # provider error: record it, never claim success
         await db.rollback()
         ok, result, err = False, {}, f"{type(e).__name__}: {e}"

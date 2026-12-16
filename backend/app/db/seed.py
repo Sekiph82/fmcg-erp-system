@@ -425,6 +425,7 @@ PERMISSIONS = [
     # ── Webhook / Event Engine ────────────────────────────────────────────────
     ("integrations", "webhooks", "Manage Webhooks",  "Create, delete, and test webhook subscriptions", False),
     ("integrations", "provider_keys", "Provider Keys", "Enter M-Pesa, SMS, WhatsApp and e-mail provider credentials", False),
+    ("integrations", "admin", "Integrations Administration", "Enable or disable connectors that are off by default (with a written reason)", False),
 
     # ── ESG / Sustainability ──────────────────────────────────────────────────
     ("esg",  "view",   "View ESG",    "View ESG activities, emissions, and targets",        False),
@@ -808,7 +809,7 @@ ROLE_DEFINITIONS = {
     "cto": {
         "description": "Chief Technology Officer — integrations, system config, AI, and full import authority",
         "permissions": [
-            "integrations.view", "integrations.edit", "integrations.webhooks",
+            "integrations.view", "integrations.edit", "integrations.webhooks", "integrations.admin",
             "users.view", "users.create", "users.edit",
             "roles.view", "roles.create", "roles.edit",
             "audit.view", "audit.export",

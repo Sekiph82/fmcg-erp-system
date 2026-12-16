@@ -103,7 +103,7 @@ async def test_no_blanket_ok_for_unprobed_or_disabled_connectors():
     assert (await cts.test_connection(None, "GMAIL_SYNC"))["state"] == cts.NOT_CONFIGURED     # disabled by default
     assert (await cts.test_connection(None, "WOOCOMMERCE"))["state"] == cts.NOT_CONFIGURED    # planned
     assert (await cts.test_connection(None, "NOPE"))["state"] == cts.NOT_CONFIGURED
-    assert (await cts.test_connection(None, "SOCIAL_PUBLISHING"))["probe"] is None            # honest: no probe yet
+    assert (await cts.test_connection(None, "VOICE"))["probe"] is None                       # honest: no probe yet
 
 
 async def _smtp_stub(accept_password: str):

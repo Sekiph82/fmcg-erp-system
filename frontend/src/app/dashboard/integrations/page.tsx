@@ -245,6 +245,7 @@ function IntegrationsDashboardTab() {
 }
 
 const IntegrationConsolePage      = dynamic(() => import("@/app/dashboard/integrations/console/page"),       { ssr: false });
+const IntegrationCostsPage         = dynamic(() => import("@/app/dashboard/integrations/costs/page"),         { ssr: false });
 const IntegrationsMpesaPage        = dynamic(() => import("@/app/dashboard/integrations/mpesa/page"),         { ssr: false });
 const ProviderKeysPage             = dynamic(() => import("@/app/dashboard/integrations/provider-keys/page"), { ssr: false });
 const IntegrationsSyncPage         = dynamic(() => import("@/app/dashboard/integrations/sync/page"),          { ssr: false });
@@ -258,6 +259,7 @@ export default function IntegrationsDashboardPage() {
   const tabs = [
     { key: "overview",        label: tx("Overview"),        permission: "integrations.view", content: <IntegrationsDashboardTab /> },
     { key: "console",         label: tx("Console"),         permission: "integrations.view", content: <IntegrationConsolePage /> },
+    { key: "costs",           label: tx("Costs"),           permission: "integrations.view", content: <IntegrationCostsPage /> },
     { key: "mpesa",           label: tx("M-Pesa"),          permission: "integrations.view&mpesa.view_transactions", content: <IntegrationsMpesaPage /> },
     { key: "sync",            label: tx("Sync"),            permission: "integrations.view", content: <IntegrationsSyncPage /> },
     { key: "marketplace",     label: tx("Marketplace"),     permission: "integrations.view", content: <IntegrationsMarketplacePage /> },

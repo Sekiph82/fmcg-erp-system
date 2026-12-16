@@ -104,6 +104,11 @@ class ExportError(Exception):
     pass
 
 
+class ConnectorDisabled(ExportError):
+    """Snowflake / BigQuery are off by default; an integrations administrator must switch them on (code connector_disabled)."""
+    code = "connector_disabled"
+
+
 def _now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -248,6 +253,9 @@ class PostgresWriter(Writer):
 
 def writer(t: ExportTarget) -> Writer:
     if t.kind in CLOUD_KINDS:
+        from app.services import connector_enablement as ce
+        if not ce.is_enabled("WAREHOUSE_EXPORT_CLOUD"):
+            raise ConnectorDisabled(ce.MESSAGE)
         if not getattr(t, "secret", None):
             raise ExportError(f"NOT_CONFIGURED: {CLOUD_KINDS[t.kind]}")
         from app.services import warehouse_cloud_writers as cw

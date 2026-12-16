@@ -5,14 +5,18 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api";
 import { tx, lx } from "@/lib/i18n/core";
 
-interface ProviderField { field: string; label: string; secret: boolean; is_set: boolean; value: string | null }
-interface Provider { provider: string; label: string; configured: boolean; fields: ProviderField[] }
+interface ProviderField { field: string; label: string; secret: boolean; is_set: boolean; value: string | null; multiline?: boolean }
+interface BankEntry { credentials_ref: string; source: "erp" | "env"; base_url: string | null }
+interface Provider { provider: string; label: string; configured: boolean; fields: ProviderField[]; entries?: BankEntry[] }
 
 const WHAT_FOR: Record<string, string> = lx(() => ({
   mpesa: tx("Shops pay their orders with M-Pesa (STK push) and payments reconcile automatically."),
   sms: "“Your order is on the way” messages when no WhatsApp sender is set up.",
   whatsapp: "“Your order is on the way” messages to shops on WhatsApp.",
   email: tx("Invoices e-mailed to shops at delivery and to marketplace buyers on payment; campaigns."),
+  ai: tx("Assistant answers, drafts and image generation. Enter at least one provider key."),
+  object_storage: tx("Where uploaded media and exports are kept: the server disk, or your own MinIO / S3 store."),
+  bank_api: tx("Read statements and balances straight from your bank. One entry per bank; the client secret is stored encrypted."),
 }));
 
 export default function ProviderKeysPage() {
@@ -41,6 +45,16 @@ export default function ProviderKeysPage() {
               </span>
             </div>
             <p className="text-xs text-gray-500">{WHAT_FOR[p.provider]}</p>
+            {p.provider === "bank_api" && (p.entries ?? []).length > 0 && (
+              <ul className="text-xs text-gray-600 space-y-0.5">
+                {(p.entries ?? []).map((e) => (
+                  <li key={e.credentials_ref}>
+                    <span className="font-medium">{e.credentials_ref}</span>{" "}
+                    <span className="text-gray-400">{e.source === "erp" ? tx("entered here") : tx("from the server environment")}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <button type="button" onClick={() => setOpen(p)} className="px-3 py-1.5 text-sm border rounded-lg hover:bg-gray-50">
               {p.configured ? tx("Change keys") : tx("Enter keys")}
             </button>
@@ -71,12 +85,21 @@ function KeysDialog({ provider, onClose }: { provider: Provider; onClose: () => 
         {provider.fields.map((f) => (
           <label key={f.field} className="block text-sm">
             <span className="text-gray-700">{f.label}</span>
-            <input
-              type={f.secret ? "password" : "text"} autoComplete="off" value={form[f.field] ?? ""}
-              placeholder={f.secret && f.is_set ? tx("•••••• (stored — leave blank to keep)") : ""}
-              onChange={(e) => setForm((s) => ({ ...s, [f.field]: e.target.value }))}
-              className="mt-1 w-full border rounded-lg px-3 py-2"
-            />
+            {f.multiline ? (
+              <textarea
+                rows={8} autoComplete="off" spellCheck={false} value={form[f.field] ?? ""}
+                placeholder={f.secret && f.is_set ? tx("•••••• (stored — leave blank to keep)") : ""}
+                onChange={(e) => setForm((s) => ({ ...s, [f.field]: e.target.value }))}
+                className="mt-1 w-full border rounded-lg px-3 py-2 font-mono text-xs"
+              />
+            ) : (
+              <input
+                type={f.secret ? "password" : "text"} autoComplete="off" value={form[f.field] ?? ""}
+                placeholder={f.secret && f.is_set ? tx("•••••• (stored — leave blank to keep)") : ""}
+                onChange={(e) => setForm((s) => ({ ...s, [f.field]: e.target.value }))}
+                className="mt-1 w-full border rounded-lg px-3 py-2"
+              />
+            )}
           </label>
         ))}
         {typeof err === "string" && <p className="text-sm text-red-600">{err}</p>}

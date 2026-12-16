@@ -86,7 +86,7 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="AI_PROVIDERS",
-        connector_code="ai_providers", category="AI", icon="🧠", auth_type="API_KEY", credential_store="own_table", live_capable=True, sla_minutes=60,
+        connector_code="ai_providers", category="AI", icon="🧠", auth_type="API_KEY", credential_provider="ai", credential_store="provider_credentials", live_capable=True, sla_minutes=60,
         label="AI Providers",
         status=IntegrationCapabilityStatus.SIMULATED_ONLY,
         live_env_vars=("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"),
@@ -327,6 +327,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="CALENDAR_SYNC",
+        sync_op="CALENDAR_SYNC",
         label="Calendar sync (Microsoft 365 / Outlook)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="calendar_sync",
@@ -361,6 +362,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="DATA_SYNC",
+        sync_op="DATA_SYNC",
         label="No-code data sync",
         status=IntegrationCapabilityStatus.LIVE_READY,
         connector_code="data_sync",
@@ -393,6 +395,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="WAREHOUSE_EXPORT",
+        sync_op="WAREHOUSE_EXPORT",
         label="Warehouse export (own MinIO / S3-compatible, PostgreSQL)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="warehouse_export",
@@ -529,7 +532,8 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         category="Platform",
         icon="🗄️",
         auth_type="API_KEY",
-        credential_store='own_table',
+        credential_provider='object_storage',
+        credential_store='provider_credentials',
         live_capable=True,
         sandbox_supported=True,
         production_execution_allowed=True,
@@ -606,9 +610,9 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     ),
     IntegrationCapability(
         provider="BANK_API_DIRECT", label="Bank API (direct connections)", status=IntegrationCapabilityStatus.SANDBOX_READY,
-        connector_code="bank_api_direct", category="Banking", icon="🏦", auth_type="OAUTH2", credential_store="env_only",
+        connector_code="bank_api_direct", category="Banking", icon="🏦", auth_type="OAUTH2", credential_provider="bank_api", credential_store="provider_credentials",
         live_capable=True, sandbox_supported=True, production_execution_allowed=True, frontend_route="/dashboard/bank-api",
-        sla_minutes=240, notes="Generic OAuth2 REST adapter configured by BANK_API_CONFIGS_JSON (one entry per bank); live-capable once configured. Payment initiation is not built: statements and balances only.",
+        sla_minutes=240, notes="Generic OAuth2 REST adapter, one entry per bank entered under Provider keys (client secret stored encrypted; BANK_API_CONFIGS_JSON in the environment stays as fallback); live-capable once configured. Payment initiation is not built: statements and balances only.",
     ),
     IntegrationCapability(
         provider="EDGE_COLLECTOR", label="Factory edge collector", status=IntegrationCapabilityStatus.LIVE_READY,
@@ -788,7 +792,26 @@ def get_integration_capability(provider: str) -> IntegrationCapability | None:
     return _CAPABILITY_BY_PROVIDER.get(provider.upper())
 
 
+# A connector that is DISABLED by default can be switched on by an integrations administrator (with a written reason). company id ->
+# set of enabled providers; filled from system_configs by app.services.connector_enablement.refresh (startup, refresh loop, after a change).
+ENABLED_OVERRIDES: dict = {}
+
+
+def _company_key():
+    from app.core import tenant_context as tc
+    return tc.current_company_id.get() or tc._default_cache["id"]
+
+
+FORCE_ENABLED: set = set()     # test hook only (tests/conftest.py): providers treated as enabled in every company; always empty in production
+
+
+def is_enabled_override(provider: str) -> bool:
+    return provider in FORCE_ENABLED or provider in ENABLED_OVERRIDES.get(_company_key(), ())
+
+
 def effective_capability_status(capability: IntegrationCapability) -> IntegrationCapabilityStatus:
+    if capability.status == IntegrationCapabilityStatus.DISABLED and is_enabled_override(capability.provider):
+        return IntegrationCapabilityStatus.SANDBOX_READY      # on, but never LIVE_READY: production stays gated by the flags below
     if capability.provider == "MPESA_DARAJA" and settings.MPESA_CONFIGURED:
         return (
             IntegrationCapabilityStatus.LIVE_READY

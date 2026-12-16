@@ -36,21 +36,27 @@ def _from_status(code: int, what: str, auth_codes=(401,), perm_codes=(403,)) -> 
     return UNREACHABLE, f"{what} answered HTTP {code}."
 
 
-async def _get(url: str, what: str, *, headers=None, auth=None, params=None, auth_codes=(401,), perm_codes=(403,)) -> Result:
+async def _send(method: str, url: str, what: str, *, headers=None, auth=None, params=None, json=None, data=None):
+    """One probe request through the egress guard with the shared retry. Returns the httpx.Response, or a (state, detail)
+    Result when nothing usable came back (blocked, busy, unreachable)."""
     from app.services import integration_resilience as res
 
     async def once() -> httpx.Response:
         async with provider_client(timeout=10.0) as c:
-            return res.raise_for_transient(await c.get(url, headers=headers, auth=auth, params=params))
+            return res.raise_for_transient(await c.request(method, url, headers=headers, auth=auth, params=params, json=json, data=data))
     try:
-        r = await res.call_with_retry(once, res.RetryPolicy(attempts=2, base=0.3))   # shared retry: backoff + jitter + Retry-After
+        return await res.call_with_retry(once, res.RetryPolicy(attempts=2, base=0.3))   # shared retry: backoff + jitter + Retry-After
     except EgressBlocked as e:
         return UNREACHABLE, f"Blocked by the egress policy: {mask_text(str(e), 120)}"
     except res.TransientError as e:
         return UNREACHABLE, f"{what} is busy or failing (HTTP {e})."
     except httpx.HTTPError as e:
         return UNREACHABLE, f"{what} is not reachable ({type(e).__name__})."
-    return _from_status(r.status_code, what, auth_codes, perm_codes)
+
+
+async def _get(url: str, what: str, *, headers=None, auth=None, params=None, auth_codes=(401,), perm_codes=(403,)) -> Result:
+    r = await _send("GET", url, what, headers=headers, auth=auth, params=params)
+    return r if isinstance(r, tuple) else _from_status(r.status_code, what, auth_codes, perm_codes)
 
 
 async def _mpesa(db) -> Result:
@@ -199,3 +205,8 @@ async def test_connection(db, provider: str) -> dict:
         state, detail, probe = NOT_CONFIGURED, "This connector has no automatic connection test yet; check its own screen.", None
     return {"provider": cap.provider, "state": state, "detail": detail, "probe": probe,
             "latency_ms": int((time.monotonic() - t0) * 1000), "checked_at": datetime.now(timezone.utc)}
+
+
+from app.services import connector_probes as _probes   # noqa: E402  (registers the remaining probes; keep last)
+
+PROBES.update(_probes.PROBES)

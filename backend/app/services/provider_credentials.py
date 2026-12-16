@@ -102,6 +102,25 @@ PROVIDERS: dict[str, dict[str, Any]] = {
         ("client_id", "GOOGLE_OAUTH_CLIENT_ID", "OAuth client ID", False),
         ("client_secret", "GOOGLE_OAUTH_CLIENT_SECRET", "OAuth client secret", True),
     ]},
+    # M60 G1b: AI providers, S3-compatible object storage and direct bank API connections (these were .env only).
+    "ai": {"label": "AI providers (Claude, OpenAI, Gemini)", "fields": [
+        ("provider", "AI_PROVIDER", "Preferred provider: auto, anthropic, openai, gemini or mock", False),
+        ("anthropic_api_key", "ANTHROPIC_API_KEY", "Anthropic (Claude) API key", True),
+        ("openai_api_key", "OPENAI_API_KEY", "OpenAI API key", True),
+        ("gemini_api_key", "GEMINI_API_KEY", "Google Gemini API key", True),
+    ]},
+    "object_storage": {"label": "Object storage (own MinIO or S3-compatible) for media and exports", "fields": [
+        ("backend", "M51_STORAGE_BACKEND", "Storage: local (server disk) or s3", False),
+        ("endpoint", "M51_S3_ENDPOINT", "Endpoint (https://minio.example.com)", False),
+        ("bucket", "M51_S3_BUCKET", "Bucket", False),
+        ("region", "M51_S3_REGION", "Region (us-east-1 for MinIO)", False),
+        ("access_key", "M51_S3_ACCESS_KEY", "Access key", False),
+        ("secret_key", "M51_S3_SECRET_KEY", "Secret key", True),
+        ("allow_private", "M51_S3_ALLOW_PRIVATE", "Plain http to a private LAN store (true/false)", False),
+    ]},
+    "bank_api": {"label": "Bank API connections (one entry per bank, statements and balances)", "fields": [
+        ("configs_json", "BANK_API_CONFIGS_JSON", "Bank connections as JSON: {\"<credentials_ref>\": {base_url, token_url, client_id, client_secret, ...}}", True),
+    ]},
     "microsoft": {"label": "Microsoft Entra app (Outlook mail, Outlook Calendar)", "fields": [
         ("client_id", "MICROSOFT_OAUTH_CLIENT_ID", "Application (client) ID", False),
         ("client_secret", "MICROSOFT_OAUTH_CLIENT_SECRET", "Client secret", True),
@@ -161,7 +180,10 @@ REQUIRED = {"voice": ("provider", "username", "api_key", "phone_number", "callba
             "etims": ("api_url", "pin", "branch_id"), "mqtt": ("broker_url",),
             "shopify": ("shop_domain", "access_token"), "woocommerce": ("site_url", "consumer_key", "consumer_secret"),
             "jumia": ("base_url", "user_id", "api_key"), "stripe": ("webhook_secret",),
-            "brand_vault": ("base_url", "api_key")}
+            "brand_vault": ("base_url", "api_key"), "ai": (), "object_storage": ("endpoint", "bucket", "access_key", "secret_key"),
+            "bank_api": ("configs_json",)}
+ANY_OF = {"ai": ("anthropic_api_key", "openai_api_key", "gemini_api_key")}     # configured when at least one of these is set
+MULTILINE = {("bank_api", "configs_json")}                                   # shown as a text area in the form
 
 
 def _cipher() -> Fernet:
@@ -180,6 +202,39 @@ async def _load(db) -> dict[str, dict[str, str]]:
         except (InvalidToken, ValueError):
             log.error("provider credentials %s cannot be decrypted (SECRET_KEY changed?)", name)
     return out
+
+
+def _json_dict(raw: str) -> dict:
+    try:
+        out = json.loads(raw) if raw else {}
+    except ValueError:
+        return {}
+    return out if isinstance(out, dict) else {}
+
+
+def bank_entries(stored_raw: str, env_raw: str) -> list[dict]:
+    """Which banks are set up and where each entry comes from; never the client id or secret."""
+    stored, env = _json_dict(stored_raw), _json_dict(env_raw)
+    return [{"credentials_ref": ref, "source": "erp" if ref in stored else "env",
+             "base_url": (stored.get(ref) or env.get(ref) or {}).get("base_url")} for ref in sorted({**env, **stored})]
+
+
+def validate_bank_configs(raw: str) -> dict:
+    """The entries must parse and name a base URL, a token URL and the client credentials (typed here or an env variable)."""
+    try:
+        cfgs = json.loads(raw)
+    except ValueError:
+        raise HTTPException(422, "Bank API connections must be valid JSON.") from None
+    if not isinstance(cfgs, dict) or not cfgs:
+        raise HTTPException(422, "Bank API connections must be a JSON object with one entry per bank.")
+    for ref, cfg in cfgs.items():
+        if not isinstance(cfg, dict):
+            raise HTTPException(422, f"Bank entry {ref}: must be an object.")
+        if not all(str(cfg.get(key) or "").startswith(("https://", "http://")) for key in ("base_url", "token_url")):
+            raise HTTPException(422, f"Bank entry {ref}: base_url and token_url must be web addresses starting with https://.")
+        if not all(cfg.get(what) or cfg.get(what + "_env") for what in ("client_id", "client_secret")):
+            raise HTTPException(422, f"Bank entry {ref}: client_id and client_secret are required.")
+    return cfgs
 
 
 def _coerce(attr: str, value: str):
@@ -211,8 +266,13 @@ async def apply(db) -> None:
                     overlay[attr] = _coerce(attr, values[field])
                 except ValueError:
                     log.warning("provider %s: bad value for %s", name, field)
+    if "BANK_API_CONFIGS_JSON" in overlay:        # entries typed in the ERP win per bank; banks only in the .env file stay usable
+        env_cfg = _json_dict(object.__getattribute__(settings, "BANK_API_CONFIGS_JSON"))
+        overlay["BANK_API_CONFIGS_JSON"] = json.dumps({**env_cfg, **_json_dict(overlay["BANK_API_CONFIGS_JSON"])})
     if cid is not None:
         COMPANY_OVERLAYS[cid] = overlay
+    from app.services import connector_enablement
+    await connector_enablement.refresh(db)        # connectors switched on although off by default
 
 
 async def status(db) -> list[dict]:
@@ -225,8 +285,14 @@ async def status(db) -> list[dict]:
             current = values.get(field) or getattr(settings, attr, "") or ""
             fields.append({"field": field, "label": label, "secret": secret, "is_set": bool(str(current).strip()),
                            "value": None if secret else str(current)})
-        configured = all(next(f for f in fields if f["field"] == r)["is_set"] for r in REQUIRED[name])
-        out.append({"provider": name, "label": spec["label"], "configured": configured, "fields": fields})
+        is_set = {f["field"]: f["is_set"] for f in fields}
+        configured = any(is_set[r] for r in ANY_OF[name]) if name in ANY_OF else all(is_set[r] for r in REQUIRED[name])
+        for f in fields:
+            f["multiline"] = (name, f["field"]) in MULTILINE
+        item = {"provider": name, "label": spec["label"], "configured": configured, "fields": fields}
+        if name == "bank_api":
+            item["entries"] = bank_entries(values.get("configs_json", ""), object.__getattribute__(settings, "BANK_API_CONFIGS_JSON"))
+        out.append(item)
     return out
 
 
@@ -243,7 +309,8 @@ async def save(db, provider: str, values: dict, user_id, commit: bool = True) ->
     merged = dict((await _load(db)).get(provider, {}))
     for field, raw in values.items():
         value = "" if raw is None else str(raw).strip()
-        if "\n" in value or "\r" in value or len(value) > 2000:
+        multiline = (provider, field) in MULTILINE
+        if (("\n" in value or "\r" in value) and not multiline) or len(value) > (20000 if multiline else 2000):
             raise HTTPException(422, f"{field}: invalid value")
         if allowed[field][3] and value == "":
             continue  # blank secret = keep the stored one
@@ -256,6 +323,15 @@ async def save(db, provider: str, values: dict, user_id, commit: bool = True) ->
         raise HTTPException(422, "environment must be sandbox or production")
     if provider == "brand_vault" and merged.get("base_url") and not str(merged["base_url"]).startswith(("http://", "https://")):
         raise HTTPException(422, "base_url must start with http:// or https://")
+    if provider == "bank_api" and merged.get("configs_json"):
+        validate_bank_configs(merged["configs_json"])
+    if provider == "ai" and merged.get("provider") not in (None, "", "auto", "anthropic", "openai", "gemini", "mock"):
+        raise HTTPException(422, "AI provider must be auto, anthropic, openai, gemini or mock")
+    if provider == "object_storage":
+        if merged.get("backend") not in (None, "", "local", "s3"):
+            raise HTTPException(422, "Storage must be local or s3")
+        if merged.get("endpoint") and not str(merged["endpoint"]).startswith(("http://", "https://")):
+            raise HTTPException(422, "endpoint must start with http:// or https://")
     if provider == "sms" and merged.get("provider") not in (None, "", "twilio", "africastalking"):
         raise HTTPException(422, "SMS provider must be africastalking or twilio")
     key = KEY_PREFIX + provider

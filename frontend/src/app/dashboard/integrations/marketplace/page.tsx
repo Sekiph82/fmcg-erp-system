@@ -12,6 +12,7 @@ import {
   DependencyMap,
 } from "@/lib/integrations";
 import { tx } from "@/lib/i18n/core";
+import OffByDefaultPanel from "./OffByDefaultPanel";
 
 const STATUS_COLOR: Record<string, string> = {
   active: "bg-green-100 text-green-700",
@@ -164,6 +165,8 @@ export default function IntegrationMarketplacePage() {
       </div>
 
       {error && <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">{error}</div>}
+
+      <OffByDefaultPanel onChanged={() => { void load(); }} />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[

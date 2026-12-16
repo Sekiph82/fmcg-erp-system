@@ -11,7 +11,9 @@ Config: settings.BANK_API_CONFIGS_JSON = {"<connection.credentials_ref>": {...}}
   transactions_path "/accounts/{account}/transactions", date_params ["from","to"], transactions_field "data.items",
   txn_fields {reference, date, description, amount, direction?, balance}, credit_values ["C","CREDIT"],
   payment_status_path "/payments/{ref}", payment_status_field "data.status".
-Secrets are read from the environment variables named in the config and never stored in the database."""
+Client id/secret: typed in the ERP under Provider keys > Bank API connections ("client_id", "client_secret" inside the entry; the
+whole entry is stored encrypted and never shown again), or read from the environment variables named in "client_id_env" /
+"client_secret_env" as the fallback. Never stored as plain text."""
 from __future__ import annotations
 
 import abc
@@ -84,9 +86,11 @@ class GenericOAuth2RestAdapter(BankAdapter):
     async def _bearer(self) -> str:
         if self._token and time.time() < self._expires - 30:
             return self._token
-        cid, secret = os.environ.get(self.cfg["client_id_env"], ""), os.environ.get(self.cfg["client_secret_env"], "")
+        # typed in the ERP (stored encrypted with the rest of the entry) first, the named environment variable as fallback
+        cid = self.cfg.get("client_id") or os.environ.get(self.cfg.get("client_id_env", ""), "")
+        secret = self.cfg.get("client_secret") or os.environ.get(self.cfg.get("client_secret_env", ""), "")
         if not cid or not secret:
-            raise BankAdapterError("bank client id/secret are not set in the environment")
+            raise BankAdapterError("bank client id/secret are not set (enter them in Provider keys or set the environment variables)")
         form = {"grant_type": "client_credentials", **({"scope": self.cfg["scope"]} if self.cfg.get("scope") else {})}
         async with provider_client(timeout=20.0) as client:
             r = await client.post(self.cfg["token_url"], data=form, auth=(cid, secret))
@@ -148,7 +152,9 @@ def load_adapter(credentials_ref: Optional[str], settings: Any) -> BankAdapter:
     cfg = cfgs.get(credentials_ref or "")
     if not cfg:
         raise BankAdapterError(f"no bank API configuration for credentials_ref {credentials_ref!r}")
-    for key in ("base_url", "token_url", "client_id_env", "client_secret_env"):
+    for key in ("base_url", "token_url"):
         if not cfg.get(key):
             raise BankAdapterError(f"bank API configuration is missing {key}")
+    if not all(cfg.get(what) or cfg.get(what + "_env") for what in ("client_id", "client_secret")):
+        raise BankAdapterError("bank API configuration is missing the client id or client secret")
     return GenericOAuth2RestAdapter(cfg)
