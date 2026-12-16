@@ -46,9 +46,13 @@ async def usage_report(db: AsyncSession, days: int = 30) -> list[dict]:
             for c, a, r, b, e in (await db.execute(q)).all()]
 
 
-def _mine(model):
-    from sqlalchemy import text
-    return text(f"{model.__tablename__}.company_id = app_default_company_id()")
+from sqlalchemy import text as _text
+
+_MINE = _text("company_id = app_default_company_id()")   # the active company only, even for a role without row-level security
+
+
+def _mine(_model):
+    return _MINE
 
 
 async def record_cost(db: AsyncSession, connector: str, source: str, amount, currency: str = "USD",
