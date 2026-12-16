@@ -16,10 +16,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.deps import get_current_user, get_db, require_permission
 from app.models.iot import (
     SensorDataPoint, MachineStateEvent, IoTAlertThreshold, IoTAlert,
-    IoTDevice, IoTChannel,
+    IoTDevice, IoTChannel, IoTEdgeEvent,
     MachineState, AlertSeverity, AlertStatus,
 )
 
+from app.services.edge_ingest import EdgeBatchIn, process_batch
 from app.services.iot_ingest import (
     SensorBatchIn, SensorIn, StateIn, ingest_reading, record_machine_state,
 )
@@ -364,3 +365,132 @@ async def iot_dashboard(
         "active_machines_24h": machines_r.scalar() or 0,
         "registered_devices": devices_r.scalar() or 0,
     }
+
+
+# ── Factory edge collector (M60 INT-101..115) ─────────────────────────────────
+
+class EdgeDeviceConfigIn(BaseModel):
+    name: Optional[str] = None
+    machine_id: Optional[str] = None
+    utility_device_id: Optional[uuid.UUID] = None
+    collector_id: Optional[str] = None
+    template: str = "generic"
+    protocol: str = "fake"
+    host: Optional[str] = None
+    port: Optional[int] = None
+    path: Optional[str] = None
+    unit_id: int = 1
+    frame_regex: Optional[str] = None
+    poll_interval_s: float = 5.0
+    tags: List[dict] = []
+    options: dict = {}
+
+
+_PROTOCOL_ENUM = {"modbus_tcp": "MODBUS", "tcp_ascii": "SCADA", "rest_poll": "API", "file_drop": "API", "fake": "MANUAL"}
+
+
+@router.post("/edge/ingest")
+async def edge_ingest(payload: EdgeBatchIn, db: AsyncSession = Depends(get_db),
+                      _=Depends(require_permission("iot", "ingest"))):
+    """Idempotent batch from the edge collector: per message accepted / duplicate / rejected."""
+    return {"results": await process_batch(db, payload)}
+
+
+@router.get("/edge/config")
+async def edge_config(collector_id: Optional[str] = None, db: AsyncSession = Depends(get_db),
+                      _=Depends(require_permission("iot", "ingest"))):
+    """Device list for a collector: active devices that have an edge configuration."""
+    rows = (await db.execute(select(IoTDevice).where(IoTDevice.status == "ACTIVE"))).scalars().all()
+    devices = []
+    for d in rows:
+        edge = (d.metadata_json or {}).get("edge")
+        if not edge or (collector_id and edge.get("collector_id") not in (None, collector_id)):
+            continue
+        devices.append({**{k: v for k, v in edge.items() if k != "collector_id"}, "device_code": d.device_code,
+                        "machine_id": d.machine_id})
+    return {"collector_id": collector_id, "devices": devices}
+
+
+@router.put("/edge/devices/{device_code}")
+async def edge_configure_device(device_code: str, payload: EdgeDeviceConfigIn, db: AsyncSession = Depends(get_db),
+                                _=Depends(require_permission("iot", "configure"))):
+    """Create or update the edge configuration of a device (what the collector polls and how it is read)."""
+    from app.edge.config import PROTOCOLS, TEMPLATES, DeviceConfig
+    if payload.template not in TEMPLATES or payload.protocol not in PROTOCOLS:
+        raise HTTPException(422, f"template must be one of {TEMPLATES} and protocol one of {PROTOCOLS}")
+    try:
+        DeviceConfig(device_code=device_code, **payload.model_dump(exclude={"name", "utility_device_id", "collector_id"}))
+    except Exception as exc:
+        raise HTTPException(422, str(exc)[:300])
+    dev = (await db.execute(select(IoTDevice).where(IoTDevice.device_code == device_code))).scalar_one_or_none()
+    if dev is None:
+        dev = IoTDevice(device_code=device_code, name=payload.name or device_code)
+        db.add(dev)
+    dev.protocol = _PROTOCOL_ENUM[payload.protocol]
+    if payload.machine_id:
+        dev.machine_id = payload.machine_id
+    if payload.utility_device_id:
+        dev.utility_device_id = payload.utility_device_id
+    edge = payload.model_dump(exclude={"name", "utility_device_id", "machine_id"}, exclude_none=True)
+    dev.metadata_json = {**(dev.metadata_json or {}), "edge": edge}
+    await db.commit()
+    return {"device_code": device_code, "edge": edge}
+
+
+def _event_row(e: IoTEdgeEvent) -> dict:
+    return {"id": str(e.id), "device_code": e.device_code, "event_type": e.event_type, "occurred_at": e.occurred_at.isoformat(),
+            "data": e.data, "review_status": e.review_status, "linked_ref_type": e.linked_ref_type, "linked_ref_id": e.linked_ref_id}
+
+
+@router.get("/edge/events")
+async def edge_events(event_type: Optional[str] = None, review_status: Optional[str] = None, limit: int = Query(100, le=500),
+                      db: AsyncSession = Depends(get_db), _=Depends(require_permission("iot", "view"))):
+    q = select(IoTEdgeEvent).order_by(desc(IoTEdgeEvent.occurred_at)).limit(limit)
+    if event_type:
+        q = q.where(IoTEdgeEvent.event_type == event_type)
+    if review_status:
+        q = q.where(IoTEdgeEvent.review_status == review_status)
+    return [_event_row(e) for e in (await db.execute(q)).scalars().all()]
+
+
+class EdgeEventReviewIn(BaseModel):
+    action: str  # link | dismiss
+    ref_type: Optional[str] = None  # goods_receipt | delivery | stock_movement ...
+    ref_id: Optional[str] = None
+
+
+@router.post("/edge/events/{event_id}/review")
+async def edge_event_review(event_id: uuid.UUID, payload: EdgeEventReviewIn, db: AsyncSession = Depends(get_db),
+                            _=Depends(require_permission("iot", "acknowledge"))):
+    """A person links a weighbridge ticket / RFID scan to the document it belongs to, or dismisses it."""
+    e = await db.get(IoTEdgeEvent, event_id)
+    if e is None:
+        raise HTTPException(404, "event not found")
+    if e.review_status != "PENDING_REVIEW":
+        raise HTTPException(409, f"event is already {e.review_status}")
+    if payload.action == "link":
+        if not (payload.ref_type and payload.ref_id):
+            raise HTTPException(422, "ref_type and ref_id are required to link")
+        e.review_status, e.linked_ref_type, e.linked_ref_id = "LINKED", payload.ref_type[:60], payload.ref_id[:100]
+    elif payload.action == "dismiss":
+        e.review_status = "DISMISSED"
+    else:
+        raise HTTPException(422, "action must be link or dismiss")
+    await db.commit()
+    return _event_row(e)
+
+
+@router.get("/edge/checkweigher-summary")
+async def checkweigher_summary(days: int = Query(1, ge=1, le=90), db: AsyncSession = Depends(get_db),
+                               _=Depends(require_permission("iot", "view"))):
+    """Under/over/OK counts per line and SKU from checkweigher results."""
+    since = datetime.utcnow() - timedelta(days=days)
+    rows = (await db.execute(select(IoTEdgeEvent).where(IoTEdgeEvent.event_type == "checkweigher_result",
+                                                        IoTEdgeEvent.occurred_at >= since))).scalars().all()
+    out: dict = {}
+    for e in rows:
+        k = (e.data.get("line"), e.data.get("sku"))
+        c = out.setdefault(k, {"line": k[0], "sku": k[1], "OK": 0, "UNDER": 0, "OVER": 0, "total": 0})
+        c[e.data.get("result", "OK")] = c.get(e.data.get("result", "OK"), 0) + 1
+        c["total"] += 1
+    return list(out.values())

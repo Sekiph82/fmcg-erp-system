@@ -1,0 +1,43 @@
+"""Edge collector configuration. Loaded from a local JSON file or fetched from the ERP (GET /api/v1/iot/edge/config)."""
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional
+
+from pydantic import BaseModel, Field
+
+TEMPLATES = ("checkweigher", "filling_machine", "industrial_scale", "weighbridge", "energy_meter", "solar_meter",
+             "water_meter", "steam_meter", "vision_inspection", "lab_instrument", "rfid_reader", "generic")
+PROTOCOLS = ("modbus_tcp", "tcp_ascii", "rest_poll", "file_drop", "fake")
+
+
+class TagConfig(BaseModel):
+    name: str = Field(min_length=1, max_length=100)     # logical tag the template understands (weight, plate, kwh ...)
+    address: Optional[str] = None                       # modbus: "holding:100:2"; rest: JSON path "a.b"; file_drop: CSV column
+    data_type: str = "float"                            # modbus: uint16|int16|uint32|int32|float32 ; others: float|int|str|bool
+    scale: float = 1.0
+    offset: float = 0.0
+    unit: Optional[str] = None
+
+
+class DeviceConfig(BaseModel):
+    device_code: str = Field(min_length=1, max_length=100)
+    template: str = "generic"
+    protocol: str = "fake"
+    host: Optional[str] = None
+    port: Optional[int] = None
+    path: Optional[str] = None                          # rest URL / file-drop folder
+    unit_id: int = 1                                    # modbus unit id
+    frame_regex: Optional[str] = None                   # tcp_ascii: named groups become tag values (e.g. (?P<weight>[-\d.]+)\s*kg)
+    poll_interval_s: float = Field(5.0, gt=0)
+    tags: List[TagConfig] = []
+    options: Dict[str, Any] = {}                        # template options: target, tolerance_*, sku, line, direction ...
+    machine_id: Optional[str] = None
+
+
+class EdgeConfig(BaseModel):
+    collector_id: str = "edge-1"
+    erp_url: str = "http://localhost:8000"
+    buffer_path: str = "edge_buffer.sqlite"
+    batch_size: int = Field(100, ge=1, le=500)
+    flush_interval_s: float = 5.0
+    devices: List[DeviceConfig] = []
