@@ -3789,7 +3789,14 @@
   "This retailer was just assigned by someone else; reload and try again.": "This retailer was just assigned by someone else; reload and try again.",
   "{product_name} is not sold by your dealer.": "{product_name} is not sold by your dealer.",
   "Not enough stock of {product_name}: {available} available, {ordered} ordered.": "Not enough stock of {product_name}: {available} available, {ordered} ordered.",
-  "A delivered quantity must be between zero and the ordered quantity.": "A delivered quantity must be between zero and the ordered quantity."
+  "A delivered quantity must be between zero and the ordered quantity.": "A delivered quantity must be between zero and the ordered quantity.",
+  "Price list not found.": "Price list not found.",
+  "A dealer tier with this code already exists.": "A dealer tier with this code already exists.",
+  "Dealer tier not found.": "Dealer tier not found.",
+  "Distributor not found.": "Distributor not found.",
+  "Customer not found.": "Customer not found.",
+  "This account is not an active dealer.": "This account is not an active dealer.",
+  "Your portal role cannot change dealer data.": "Your portal role cannot change dealer data."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7581,7 +7588,14 @@
   "This retailer was just assigned by someone else; reload and try again.": "Duka hili limepewa muuzaji sasa hivi na mtu mwingine; pakia upya ujaribu tena.",
   "{product_name} is not sold by your dealer.": "{product_name} haiuzwi na muuzaji wako.",
   "Not enough stock of {product_name}: {available} available, {ordered} ordered.": "Hisa ya {product_name} haitoshi: {available} zipo, {ordered} zimeagizwa.",
-  "A delivered quantity must be between zero and the ordered quantity.": "Kiasi kilichofikishwa lazima kiwe kati ya sifuri na kiasi kilichoagizwa."
+  "A delivered quantity must be between zero and the ordered quantity.": "Kiasi kilichofikishwa lazima kiwe kati ya sifuri na kiasi kilichoagizwa.",
+  "Price list not found.": "Orodha ya bei haijapatikana.",
+  "A dealer tier with this code already exists.": "Kiwango cha muuzaji chenye msimbo huu tayari kipo.",
+  "Dealer tier not found.": "Kiwango cha muuzaji hakijapatikana.",
+  "Distributor not found.": "Msambazaji hajapatikana.",
+  "Customer not found.": "Mteja hajapatikana.",
+  "This account is not an active dealer.": "Akaunti hii si ya muuzaji anayefanya kazi.",
+  "Your portal role cannot change dealer data.": "Jukumu lako kwenye tovuti haliruhusu kubadilisha data ya muuzaji."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11373,6 +11387,13 @@
   "This retailer was just assigned by someone else; reload and try again.": "Bu perakendeci az önce başka biri tarafından atandı; sayfayı yenileyip tekrar deneyin.",
   "{product_name} is not sold by your dealer.": "{product_name} bayiniz tarafından satılmıyor.",
   "Not enough stock of {product_name}: {available} available, {ordered} ordered.": "{product_name} stoku yetersiz: {available} mevcut, {ordered} sipariş edildi.",
-  "A delivered quantity must be between zero and the ordered quantity.": "Teslim edilen miktar sıfır ile sipariş miktarı arasında olmalıdır."
+  "A delivered quantity must be between zero and the ordered quantity.": "Teslim edilen miktar sıfır ile sipariş miktarı arasında olmalıdır.",
+  "Price list not found.": "Fiyat listesi bulunamadı.",
+  "A dealer tier with this code already exists.": "Bu kodlu bir bayi kademesi zaten var.",
+  "Dealer tier not found.": "Bayi kademesi bulunamadı.",
+  "Distributor not found.": "Distribütör bulunamadı.",
+  "Customer not found.": "Müşteri bulunamadı.",
+  "This account is not an active dealer.": "Bu hesap aktif bir bayi değil.",
+  "Your portal role cannot change dealer data.": "Portal rolünüz bayi verilerini değiştiremez."
  }
 }

@@ -153,6 +153,7 @@ const SalesReturnsPage      = dynamic(() => import("@/app/dashboard/sales/return
 const SalesPricingPage      = dynamic(() => import("@/app/dashboard/sales/pricing/page"),       { ssr: false });
 const SalesMarginPage       = dynamic(() => import("@/app/dashboard/sales/margin/page"),        { ssr: false });
 const SalesDistributorsPage = dynamic(() => import("@/app/dashboard/sales/distributors/page"),  { ssr: false });
+const SalesDealerNetworkPage = dynamic(() => import("@/app/dashboard/sales/dealer-network/page"), { ssr: false });
 const SalesFieldSalesPage   = dynamic(() => import("@/app/dashboard/sales/field-sales/page"),   { ssr: false });
 const SalesReportsPage      = dynamic(() => import("@/app/dashboard/sales/reports/page"),       { ssr: false });
 const PriceListsPage        = dynamic(() => import("@/app/dashboard/price-lists/page"),         { ssr: false });
@@ -184,6 +185,7 @@ export default function SalesPage() {
     { key: "secondary",      label: tx("Secondary Sales"), permission: "sales.view", content: <SecondarySalesPage /> },
     { key: "van-sales",      label: tx("Van Sales"),       permission: "sales.view", content: <VanSalesPage /> },
     { key: "distributors",   label: tx("Distributors"),    permission: "sales.view", exact: true, content: <SalesDistributorsPage /> },
+    { key: "dealer-network", label: tx("Dealer network"), permission: "sales.view", exact: true, content: <SalesDealerNetworkPage /> },
     { key: "field-sales",    label: tx("Field Sales"),     permission: "sales.view", exact: true, content: <SalesFieldSalesPage /> },
     { key: "margin",         label: tx("Margin"),          permission: "sales.view", content: <SalesMarginPage /> },
     { key: "portal",         label: tx("Customer Portal"), permission: "sales.view", exact: true, content: <PortalPage /> },
