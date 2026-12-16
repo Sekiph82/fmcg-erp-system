@@ -58,7 +58,32 @@ async def artifact_upload(artifact_id: uuid.UUID, request: Request, exp: str = "
     needs a service token with artifacts.write), so the client sends no bearer here, as with any presigned storage URL."""
     from app.services import ecosystem_artifacts as art
     art.check_signature("upload", artifact_id, exp, sig)
+    if request.headers.get("content-range"):            # M60 INT-126: resumable chunk (see docs/PACKLAB_ARTIFACT_UPLOAD.md)
+        from fastapi.responses import JSONResponse
+        body, done = await art.receive_chunk(db, artifact_id, request.headers["content-range"], request.stream())
+        await db.commit()
+        return JSONResponse(body, status_code=200 if done else 202, headers={"Upload-Offset": str(body.get("received_bytes", body["byte_size"]))})
     out = await art.receive_upload(db, artifact_id, request.stream())
+    await db.commit()
+    return out
+
+
+@public.get("/artifacts/upload/{artifact_id}")
+async def artifact_upload_status(artifact_id: uuid.UUID, response: Response, exp: str = "", sig: str = "", db: AsyncSession = Depends(get_db)):
+    """M60 INT-126: how many bytes of a chunked upload the ERP holds (resume from `received_bytes`)."""
+    from app.services import ecosystem_artifacts as art
+    art.check_signature("upload", artifact_id, exp, sig)
+    st = await art.upload_status(db, artifact_id)
+    response.headers["Upload-Offset"] = str(st["received_bytes"])
+    return st
+
+
+@public.post("/artifacts/upload/{artifact_id}/complete")
+async def artifact_upload_complete(artifact_id: uuid.UUID, exp: str = "", sig: str = "", db: AsyncSession = Depends(get_db)):
+    """M60 INT-126: verify and store a chunked upload whose bytes are all received (the last chunk already does this)."""
+    from app.services import ecosystem_artifacts as art
+    art.check_signature("upload", artifact_id, exp, sig)
+    out = await art.complete_chunked(db, artifact_id)
     await db.commit()
     return out
 

@@ -139,8 +139,8 @@ def _bearer(table: str, col: str) -> Resolver:
 # Global routes: they read only global tables (users, tokens, SSO) before a company exists; the default company stamps their audit rows.
 rule(r"^/(health|metrics|ops/job-heartbeats|auth/|sso/|public/mcp|public/crm-addin/)", None, "global: sign-in, SSO, token APIs (company chosen after authentication)")
 
-# M57.S03.T007 signed artifact download: the artifact row's company (the HMAC signature is checked by the handler)
-rule(r"^/ecosystem/artifacts/download/([0-9a-fA-F-]{36})$", _path("ecosystem_artifacts", "id"), "artifact id in the signed link")
+# M57.S03.T007 signed artifact download (M60: and the signed upload / chunk / status / complete links): the artifact row's company (the HMAC signature is checked by the handler)
+rule(r"^/ecosystem/artifacts/(?:download|upload)/([0-9a-fA-F-]{36})(?:/complete)?$", _path("ecosystem_artifacts", "id"), "artifact id in the signed link")
 
 # portal / supplier realm sign-in: the person's e-mail (ambiguous across companies -> closed)
 rule(r"^/portal-self/auth/", _body("portal_users", "email", ("email", "username", "login"), transform=lambda v: v.strip().lower()),
