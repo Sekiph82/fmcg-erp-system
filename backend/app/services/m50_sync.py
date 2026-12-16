@@ -25,7 +25,8 @@ NATURAL = {"customer": ("app.models.sales", "Customer", "code"), "crm_record": (
            "ticket": ("app.models.helpdesk", "HelpdeskTicket", "ticket_no")}
 CONTACT_TO = ("customer", "crm_record", "ticket", "sales_order")
 CO_TO = ("customer", "crm_record", "product", "sales_order")
-ENUM_MODULES = ("app.models.master", "app.models.helpdesk", "app.models.crm", "app.models.sales", "app.models.procurement")
+ENUM_MODULES = ("app.models.master", "app.models.helpdesk", "app.models.crm", "app.models.sales", "app.models.procurement",
+                *reg.EXTRA_ENUM_MODULES)
 
 
 def _now() -> datetime:
@@ -292,6 +293,9 @@ class AssocAdapter:
 
 
 def adapter(db, spec, actor=None):
+    if spec.get("adapter_kind"):                                   # M60.G4: zone / location / meter-reading adapters
+        from app.services import m60_sync_targets as m60
+        return m60.adapter_for(spec["adapter_kind"], db, spec, actor)
     kind = spec.get("adapter")
     if kind == "co":
         return CustomObjectAdapter(db, spec, actor=actor)
@@ -316,6 +320,8 @@ def record_conflicts(db: AsyncSession, sync_id, run_id, key: str, changes: dict)
 
 async def export_rows(db: AsyncSession, spec: dict, since: Optional[datetime], opts: dict, actor=None, limit: int = 1000) -> list[tuple]:
     """[(updated_at, {field: value})] changed after `since`, with natural keys instead of ids; read-only for the ERP."""
+    if spec.get("exporter"):                                         # M60.G4: declarative exporter of the new targets
+        return await spec["exporter"](db, since, limit)
     name = spec.get("export")
     if name:
         return await globals()["_export_" + name](db, since, limit)
@@ -428,6 +434,9 @@ async def accountable(db: AsyncSession, sync, user: str) -> str:
 async def stage(db: AsyncSession, sync, spec: dict, rows: list[dict], *, dry_run: bool, user: str, trigger: str, run,
                 proposer: Optional[str] = None) -> dict:
     """Validate and stage inbound order rows (one row per line, grouped by the order number). → counts, diff, errors."""
+    if spec.get("flat"):                                            # M60.G4: one row per change, applied by the target's own function
+        from app.services import m60_sync_targets as m60
+        return await m60.stage_flat(db, sync, spec, rows, dry_run=dry_run, user=user, run=run, proposer=proposer)
     user = proposer or await accountable(db, sync, user)
     from app.services.data_sync_service import _jsonable, map_row
     key_f, line_f = spec["key"], set(spec["line_fields"])
@@ -520,7 +529,7 @@ async def decide(db: AsyncSession, p: SyncProposal, approver, approve: bool, pay
         return p
     try:
         async with db.begin_nested():
-            p.applied_ref = str(await (_apply_so if p.target == "sales_orders" else _apply_po)(db, p, approver))
+            p.applied_ref = str(await (spec.get("apply") or (_apply_so if p.target == "sales_orders" else _apply_po))(db, p, approver))
         p.status, p.error = "APPLIED", None
     except HTTPException as e:
         p.status, p.error = "FAILED", str(e.detail)[:500]
