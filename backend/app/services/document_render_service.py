@@ -75,6 +75,12 @@ def builtin(doc_type: str) -> dict:
     return json.loads((BUILTIN_DIR / f"{RENDERABLE[doc_type]}.json").read_text(encoding="utf-8"))
 
 
+async def _sds_note(db, shipment_id) -> str:
+    """M60 INT-120: dangerous-goods SDS references on the delivery note (empty when none)."""
+    from app.services.sds_service import sds_note_for_shipment
+    return await sds_note_for_shipment(db, shipment_id)
+
+
 async def active_template(db: AsyncSession, doc_type: str, locale: str) -> tuple[dict, bool]:
     """(template JSON, is_builtin). RLS keeps this to the active company's own rows."""
     for loc in dict.fromkeys((locale, "en")):
@@ -192,7 +198,8 @@ async def build_inputs(db: AsyncSession, doc_type: str, record_id: uuid.UUID, L:
         return {**head, "note_number": sh.shipment_no, "note_date": (sh.dispatched_date or sh.scheduled_date).isoformat(),
                 "order_ref": f"{L['order']} {sh.so.order_no}", "customer_label": L["deliver_to"],
                 "customer": "\n".join(x for x in (c.name, c.delivery_address or c.address or "", c.phone or "") if x),
-                "lines": json.dumps(rows, ensure_ascii=False), "received_by": L["received_by"]}
+                "lines": json.dumps(rows, ensure_ascii=False), "received_by": L["received_by"],
+                "sds_note": await _sds_note(db, sh.id)}
     if doc_type == "POS_RECEIPT":
         from app.models.pos import POSSale, POSSaleLine
         s = (await db.execute(select(POSSale).where(POSSale.id == record_id).options(

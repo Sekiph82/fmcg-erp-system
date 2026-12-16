@@ -37,6 +37,9 @@ from app.services import shelf_life_service as svc
 
 router = APIRouter()
 
+from app.api.v1.endpoints.sds import router as _sds_router  # noqa: E402  M60 INT-120
+router.include_router(_sds_router, prefix="/sds", tags=["sds"])
+
 
 # ── Dashboard ─────────────────────────────────────────────────────────────────
 

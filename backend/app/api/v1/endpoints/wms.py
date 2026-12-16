@@ -286,6 +286,7 @@ async def scan_lot(
         "expiry_date": str(lot.expiry_date) if lot.expiry_date else None,
         "manufacture_date": str(lot.manufacture_date) if lot.manufacture_date else None,
         "is_quarantine": lot.is_quarantine,
+        "sds": await _lot_sds(db, lot.id),   # M60 INT-120: the current safety data sheets for picking / handling
         "stock_positions": [
             {
                 "warehouse_id": str(s.warehouse_id),
@@ -297,6 +298,11 @@ async def scan_lot(
             for s in stocks.scalars()
         ],
     }
+
+
+async def _lot_sds(db, lot_id) -> dict:
+    from app.services import sds_service
+    return await sds_service.current_for_lot(db, lot_id)
 
 
 @router.get("/scan/product/{barcode}", summary="Look up a product by barcode")
