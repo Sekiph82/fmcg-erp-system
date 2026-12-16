@@ -221,17 +221,18 @@ async def test_channel(cid: uuid.UUID, db: AsyncSession = Depends(get_db), user=
     _admin(user)
     c = await _channel(db, cid)
     from datetime import datetime, timezone
+    code = None
     try:
         detail = await ch.open_channel(c).ping()
         ok = True
     except ch.ChannelError as e:
-        detail, ok = str(e), False
+        detail, ok, code = str(e), False, e.code
     except Exception as e:               # egress refusal, network error: reported, never a 500 with internals
         detail, ok = f"{type(e).__name__}: {str(e)[:200]}", False
     c.last_test_at, c.last_test_ok, c.last_test_detail = datetime.now(timezone.utc), ok, detail[:500]
     pats.audit(db, user, "DATA_SYNC_CHANNEL_TESTED", "ds_channel", str(c.id), {"ok": ok})
     await db.commit()
-    return {"ok": ok, "detail": detail}
+    return {"ok": ok, "detail": detail, **({"code": code} if code else {})}
 
 
 class BindIn(BaseModel):
