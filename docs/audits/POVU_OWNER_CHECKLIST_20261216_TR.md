@@ -8,9 +8,9 @@ Bu ilk sürüm. Worker raporları gelince her connector için tam alan listesi (
 
 | # | Karar | Seçenekler / not | Etkilediği madde |
 |---|---|---|---|
-| A1 | Hangi banka(lar)ın API'si bağlanacak? | Equity (Jenga), KCB (Buni), Co-op Bank, NCBA, diğer. Bağlanana kadar ekstre dosyası import'u çalışıyor | INT-078, G-11 |
-| A2 | KRA eTIMS yolu | (a) KRA'ya doğrudan OSCU, (b) VSCU (yerel cihaz), (c) onaylı üçüncü taraf entegratör | INT-077, G-10 |
-| A3 | SMS sağlayıcısı | Africa's Talking (Kenya için önerim) / Twilio / ikisi | INT-090 |
+| A1 | Hangi banka(lar)ın API'si bağlanacak? | **2026-12-16: sahip henüz bilmiyor — AÇIK.** Şirketin banka hesabı açılınca, bankadan "corporate API / host-to-host" erişimi istenir. O zamana kadar ekstre dosyası import'u çalışıyor; ERP'de genel banka API arayüzü hazırlanıyor (G9). | INT-078, G-11 |
+| A2 | KRA eTIMS yolu | **2026-12-16: sahip henüz bilmiyor — AÇIK.** Claude önerisi: ERP'den doğrudan **OSCU** (ERP/fatura sistemi olan firmalar için çevrimiçi yol). Kesin seçim şirketin vergi danışmanı ya da muhasebecisiyle KRA'ya teyit edilecek. ERP üç yolu da seçilebilir yapıyor (G9). | INT-077, G-10 |
+| A3 | SMS sağlayıcısı | **2026-12-16 karar: Africa's Talking** (varsayılan). Twilio adaptörü yedek olarak kalıyor. | INT-090 |
 | A4 | E-posta altyapısı | Google Workspace / Microsoft 365 | INT-086..089 |
 | A5 | E-imza | DocuSign / Adobe Sign / ERP'nin kendi onay + PDF imzası yeterli | INT-091 |
 | A6 | Kart ödemesi | PesaPal + Stripe ikisi de mi; varsayılan hangisi? | INT-083, 084 |
@@ -46,7 +46,7 @@ Bu ilk sürüm. Worker raporları gelince her connector için tam alan listesi (
 | C8 | PesaPal | Consumer key/secret, IPN kaydı | INT-084 |
 | C9 | WhatsApp (Meta Cloud API) | Business hesabı, telefon no id, kalıcı token, webhook doğrulama token'ı | INT-085 |
 | C10 | Google / Microsoft | OAuth uygulaması (client id/secret, yönlendirme adresi) | INT-086..089 |
-| C11 | SMS | A3'e göre: Africa's Talking username + API key, gönderici adı; ya da Twilio SID/token/numara | INT-090 |
+| C11 | SMS (Africa's Talking) | Username, API key, onaylı gönderici adı (sender ID) ya da shortcode | INT-090 |
 | C12 | E-imza | A5'e göre hesap ve anahtarlar | INT-091 |
 | C13 | Google Sheets / SFTP | Servis hesabı JSON'u; SFTP host, kullanıcı, anahtar | M60.G4 |
 | C14 | Veri ambarı | A10'a göre hesap bilgileri | INT-098..100 |
