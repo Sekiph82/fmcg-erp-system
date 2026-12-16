@@ -177,8 +177,14 @@ async def _voice_campaigns(db) -> None:
     await voice_campaign_service.tick(db)
 
 
+async def _ecommerce_reconcile(db) -> None:
+    """M60 INT-080: web-shop orders cancelled / edited / refunded after import (webhooks are the fast path, this is the safety net)."""
+    from app.services import ecommerce_jobs
+    await ecommerce_jobs.hub_job(db)
+
+
 JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm, _textbacks,
-        _voice_ai_stale, _voice_campaigns]
+        _voice_ai_stale, _voice_campaigns, _ecommerce_reconcile]
 
 
 async def tick() -> None:
