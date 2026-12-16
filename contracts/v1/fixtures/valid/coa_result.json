@@ -1,0 +1,19 @@
+{
+  "id": "3f2b1c64-0a6e-4c53-9d7a-5d8d2a9e1b10",
+  "lot_id": "b8d0a2f1-9e44-4a58-8a3c-2d1f7e6b5c40",
+  "supplier_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "coa_number": "SUP-COA-1",
+  "issued_date": "2026-11-02",
+  "retest_date": "2027-11-02",
+  "expiry_date": "2028-11-02",
+  "results": [
+    {
+      "attribute": "purity",
+      "value": "98.6",
+      "unit": "%",
+      "spec_min": "98.0",
+      "spec_max": "100",
+      "in_spec": true
+    }
+  ]
+}

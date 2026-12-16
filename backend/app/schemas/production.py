@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field, field_validator
-from typing import Optional, List
+from typing import Literal, Optional, List
 from decimal import Decimal
 from datetime import datetime
 import uuid
@@ -74,6 +74,7 @@ class ProductionOrderCreate(BaseModel):
     planned_quantity: Decimal
     uom: str = "KG"
     batch_no: Optional[str] = None
+    order_type: Literal["REGULAR", "PILOT"] = "REGULAR"   # M60: PILOT runs the DRAFT recipe of a FormuLab release (small batch)
     target_warehouse_id: uuid.UUID
     source_warehouse_id: Optional[uuid.UUID] = None
     scheduled_start: datetime
@@ -102,6 +103,7 @@ class ProductionOrderRead(BaseModel):
     backordered_quantity: Decimal = Decimal("0")
     batch_no: Optional[str] = None
     uom: str
+    order_type: str = "REGULAR"
     status: ProductionOrderStatus
     target_warehouse_id: uuid.UUID
     source_warehouse_id: Optional[uuid.UUID] = None

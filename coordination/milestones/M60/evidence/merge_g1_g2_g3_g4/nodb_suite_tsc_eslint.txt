@@ -1,0 +1,5 @@
+2702 passed, 1242 skipped, 20160 warnings in 162.08s (0:02:42)
+tsc exit 2
+eslint exit 0
+connect tsc exit 0
+ERP tsc re-run after deleting stale generated .next/types (gitignored): exit 0

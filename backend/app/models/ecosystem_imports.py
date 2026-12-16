@@ -6,7 +6,7 @@ comes from the importing service account's company).
 """
 import uuid
 
-from sqlalchemy import JSON, Column, DateTime, ForeignKey, Integer, String, UniqueConstraint, text
+from sqlalchemy import JSON, Column, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, text
 from sqlalchemy.dialects.postgresql import UUID
 
 from app.db.base import Base
@@ -34,4 +34,11 @@ class FormulaReleaseImport(Base):
     shelf_life_days = Column(Integer, nullable=True)
     approved_claims = Column(JSON, nullable=True)
     imported_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    # M60 (feed entity formula_release_decision): the ERP decision on the release and the QA waiver of the pilot precondition
+    status = Column(String(12), nullable=False, default="imported", server_default="imported")   # imported | approved | rejected
+    decided_by = Column(String(255), nullable=True)      # IdP subject of the deciding person (ERP user id when not linked)
+    decided_at = Column(String(30), nullable=True)       # ISO-8601 UTC, Z
+    reason = Column(Text, nullable=True)
+    pilot_waiver = Column(JSON, nullable=True)           # {by, role, reason, at}
+    composition_sha256 = Column(String(64), nullable=True)   # fingerprint of the recipe lines at import (reconciliation)
 

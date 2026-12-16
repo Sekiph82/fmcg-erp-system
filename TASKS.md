@@ -4724,7 +4724,22 @@ Execution model:
 
 ## M60.S01 — Worker groups (in progress since 2026-12-16)
 
-- [~] M60.S01.G1 — Integrator platform
+- [~] M60.S01.G1 — Integrator platform. **Merged 2026-12-16 (4d949503).**
+  - **Done:**
+    - Recursive secret masking and log retention; per-company connector lock.
+    - Registry-built catalog with production gate; HubSpot/Salesforce/Zoho and the MARKETING_SYNC stub removed.
+    - Owner defaults applied.
+    - Encrypted credentials for ads/social/eTIMS/MQTT/commerce; real probes for 13 connectors.
+    - Console for every connector; retry, circuit breaker and SLA; usage/cost/reconciliation API; config versions with rollback.
+  - **Tests on main (G1+G2+G3+G4 merged, template m65_tmpl at 20270110_0154):** DB 88 files: 84 PASS first run; 2 fixed (G4 channel tests follow G3 statuses, CRM enum downgrade) and re-run PASS; MQTT and load-optimizer files PASS with a temporary broker/optimizer. No-DB 2702 passed / 0 failed; ERP + CONNECT tsc clean, eslint 0 errors. Evidence: coordination/milestones/M60/evidence/merge_g1_g2_g3_g4/.
+  - **Open — G1b running (owner OK 2026-12-16):**
+    - Probes for the remaining connectors.
+    - Move the remaining credentials to the central store; bank API configuration in the UI.
+    - Cost/usage UI.
+    - Console sync for data sync, warehouse and calendar.
+    - Admin enable of DISABLED connectors with a reason.
+    - Regenerate the authz inventory and OpenAPI.
+  - Earlier plan line (kept):
   - Recursive secret masking and log retention: INT-001/036/037/038/155.
   - Per-company connector lock: INT-039/153.
   - Single derived registry and catalog: INT-041, G-03/05/16/17, YENİ-2, INT-084 catalog.
@@ -4736,7 +4751,20 @@ Execution model:
   - Shared retry, circuit breaker and SLA alarms: INT-052/055.
   - Usage/cost metering and reconciliation: INT-053/054/056.
   - Config versioning, compatibility and dependency map: INT-045/046/051/165.
-- [~] M60.S01.G2 — Ecosystem commands and material stock
+- [~] M60.S01.G2 — Ecosystem commands and material stock. **Merged 2026-12-16 (f5956e06).**
+  - **Done:**
+    - Version check with sequencing; per-company atomic idempotency (YENI-1).
+    - Units, bins and exact stock rows.
+    - Raw-material count/transfer/scrap/sample with mandatory lot, approved by the responsible manager; plant manager at ≥ KES 25,000 or ≥ 2 %.
+    - Handheld screens and the approval inbox.
+    - Real DRAFT BOMs (INT-018), plus the INT-125 PackLab spec link (3c577b08).
+    - Price normalisation; feed ack, retention and restore epoch. Contract 1.7.0.
+  - **Tests on main (G1+G2+G3+G4 merged, template m65_tmpl at 20270110_0154):** DB 88 files: 84 PASS first run; 2 fixed (G4 channel tests follow G3 statuses, CRM enum downgrade) and re-run PASS; MQTT and load-optimizer files PASS with a temporary broker/optimizer. No-DB 2702 passed / 0 failed; ERP + CONNECT tsc clean, eslint 0 errors. Evidence: coordination/milestones/M60/evidence/merge_g1_g2_g3_g4/.
+  - **Open:**
+    - Handheld screens not yet run in a browser or phone viewport.
+    - Restore epoch bump belongs in the restore runbook.
+    - FormuLab/PackLab must adopt contract 1.7.0.
+  - Earlier plan line (kept):
   - Version check and atomic idempotency: INT-013/014/021/144/150, YENİ-1.
   - Unit, location and lot: INT-015/016/157/158.
   - Raw-material count/transfer/scrap/sample with mandatory lot, plus FormuLab lab draws.
@@ -4749,7 +4777,14 @@ Execution model:
     - row lock: INT-022;
     - permissions: INT-034.
   - Feed ack, background sequencing and snapshot pin: INT-023/024/025/160/164.
-- [~] M60.S01.G3 — Data sync engine
+- [x] M60.S01.G3 — Data sync engine. **Merged 2026-12-16 (57b631dd).**
+  - Run statuses; outbound batch id with idempotency keys and backoff; composite (updated_at, id) cursor.
+  - Creator-run scheduled/webhook syncs with token rotation.
+  - Faithful replay; drift-safe hash skip; safe rollback.
+  - Lease with heartbeat; definitions export/import; RETRY_PENDING resume.
+  - 100k-row block flush (779 rows/s).
+  - **Tests on main (G1+G2+G3+G4 merged, template m65_tmpl at 20270110_0154):** DB 88 files: 84 PASS first run; 2 fixed (G4 channel tests follow G3 statuses, CRM enum downgrade) and re-run PASS; MQTT and load-optimizer files PASS with a temporary broker/optimizer. No-DB 2702 passed / 0 failed; ERP + CONNECT tsc clean, eslint 0 errors. Evidence: coordination/milestones/M60/evidence/merge_g1_g2_g3_g4/.
+  - Earlier plan line (kept):
   - Snapshot deactivation and statuses: INT-004/012/148.
   - Outbound idempotency, backoff and counters: INT-007/028/029/145.
   - Composite cursor: INT-008/147.
@@ -4759,7 +4794,18 @@ Execution model:
   - Job lease and trigger type: INT-026/027/149.
   - Sync definition packages: INT-057.
   - Scale and outage: INT-146/151.
-- [~] M60.S01.G4 — Data sync targets and channels
+- [~] M60.S01.G4 — Data sync targets and channels. **Merged 2026-12-16 (dc095ccb).**
+  - **Done:**
+    - 27 targets with owner modes; employees read-only, HR-gated and off by default.
+    - Excel/CSV and Google Sheets channels.
+    - Accountant package (xlsx/CSV zip by e-mail or SFTP).
+    - 20 warehouse datasets to own MinIO.
+    - Adapted to the G3 cursor and statuses at merge.
+  - **Tests on main (G1+G2+G3+G4 merged, template m65_tmpl at 20270110_0154):** DB 88 files: 84 PASS first run; 2 fixed (G4 channel tests follow G3 statuses, CRM enum downgrade) and re-run PASS; MQTT and load-optimizer files PASS with a temporary broker/optimizer. No-DB 2702 passed / 0 failed; ERP + CONNECT tsc clean, eslint 0 errors. Evidence: coordination/milestones/M60/evidence/merge_g1_g2_g3_g4/.
+  - **Open:**
+    - Real SFTP transport needs `paramiko` (connector logic tested in memory; returns 501 until installed).
+    - Accountant column mapping waits for the owner's accountant.
+  - Earlier plan line (kept):
   - Targets INT-061..073 and 075 with the owner modes.
   - Channels: Excel/CSV, Google Sheets, SFTP (INT-060) and generic HTTP for dealer software.
   - Accountant export package.

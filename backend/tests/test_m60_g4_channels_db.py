@@ -169,7 +169,7 @@ async def test_template_export_and_xlsx_import_with_a_validation_report(world):
         assert (await db.execute(select(Machine).where(Machine.machine_code.like(f"FM-{s}-%")))).first() is None      # dry run wrote nothing
     async with client(world["admin"]) as c:
         real = await c.post(f"{G}/syncs/{sid}/file-import", files={"file": ("m.xlsx", data)}, data={"dry_run": "false"})
-        assert real.status_code == 200 and real.json()["run"]["status"] == "SUCCESS"
+        assert real.status_code == 200 and real.json()["run"]["status"] == "PARTIAL_SUCCESS"      # G3: one row errored, the rest landed
         ex = await c.get(f"{G}/targets/machines/export?format=csv")
         assert f"FM-{s}-1" in ex.content.decode("utf-8-sig") and f"FM-{s}-2" not in ex.content.decode("utf-8-sig")
         fx = await c.get(f"{G}/syncs/{sid}/file-export?format=xlsx")
@@ -250,7 +250,7 @@ async def test_sheets_channel_credentials_test_bind_in_and_out_runs(world, sheet
         dry = await c.post(f"{G}/syncs/{sid}/channel-run?dry_run=true")
         assert dry.status_code == 200 and dry.json()[0]["counts"]["create"] >= 1 and dry.json()[0]["counts"]["error"] == 1
         run = await c.post(f"{G}/syncs/{sid}/channel-run?dry_run=false")
-        assert run.status_code == 200 and run.json()[0]["status"] == "SUCCESS"
+        assert run.status_code == 200 and run.json()[0]["status"] == "PARTIAL_SUCCESS"      # G3: the bad row is reported, the rest landed
         # OUT: machines -> sheet "Out", with a mapped header
         out = await _mk_sync(world, "sheet-out", "machines", "machine_code", ["machine_code", "machine_name"], direction="OUT")
         await c.put(f"{G}/syncs/{out}/channel", json={"channel_id": cid, "path": "Out"})
@@ -320,7 +320,7 @@ async def test_sftp_in_files_are_processed_then_moved_and_out_files_are_dropped(
         sid = await _mk_sync(world, "dealer-in", "distributors", "code", ["code", "name", "email"])
         await c.put(f"{G}/syncs/{sid}/channel", json={"channel_id": cid, "path": "*.csv"})
         runs = (await c.post(f"{G}/syncs/{sid}/channel-run?dry_run=false")).json()
-        assert [x["status"] for x in runs] == ["SUCCESS", "SUCCESS", "FAILED"]
+        assert [x["status"] for x in runs] == ["SUCCESS", "FAILED", "FAILED"]      # G3: d2 has only a bad row -> FAILED
         assert runs[0]["counts"]["create"] == 1 and runs[1]["counts"]["error"] == 1 and "missing column" in runs[2]["errors"][0]["error"]
         names = set(mem.FILES)
         assert any(n.startswith("/dealer/in/processed/") and n.endswith("-d1.csv") for n in names)      # clean file moved to processed

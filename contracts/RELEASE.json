@@ -5,7 +5,7 @@
   "released_at": "2026-12-16",
   "schema": "v1/povu-contract.schema.json",
   "schema_id": "urn:povu:contract:v1",
-  "content_sha256": "02ee6252c2ab1a8579b87d4b4024842b601cea35ab385aa1f36a0ca76f6c2da4",
+  "content_sha256": "aae240870e7d02ec4cee2bf854b74d1dc7dc3f960eac3b080f7c5a6beeecf44b",
   "consumers": {
     "formulab": "pin version + content_sha256; dependency ECO-03.001",
     "packlab": "pin version + content_sha256; dependency PL-0507"
@@ -14,7 +14,7 @@
   "changelog": [
     {
       "version": "1.7.0",
-      "change": "M60 stock commands (additive): error code unit_mismatch (quantity.unit not convertible to the ERP stock unit); stock_movement_payload gains optional reason_code (COUNT, TRANSFER, SCRAP, SAMPLE_DRAW, LAB_SAMPLE, LAB_TRIAL, STABILITY), reference (trial/study id) and to_location_code. Raw-material commands are limited to those reason codes, require a lot, and book only after manager approval (command_result status pending_approval). Every 1.6.x payload stays valid."
+      "change": "M60 stock commands (additive): error code unit_mismatch (quantity.unit not convertible to the ERP stock unit); stock_movement_payload gains optional reason_code (COUNT, TRANSFER, SCRAP, SAMPLE_DRAW, LAB_SAMPLE, LAB_TRIAL, STABILITY), reference (trial/study id) and to_location_code. Raw-material commands are limited to those reason codes, require a lot, and book only after manager approval (command_result status pending_approval). Every 1.6.x payload stays valid. FormuLab chain, ERP side (additive, all optional): artifact gains language + revision_date (kind sds = the final SDS PDF of the finished product, linked to the ERP product SDS record); formula_release gains approved_claim_details [{claim, status supported|supported_with_conditions, conditions[]}] and revoked_claims[]; command type formula_release.stability_result with payload $defs stability_study_result_payload (reviewed stability studies: conditions, time points, one result row per measured attribute, conclusion, shelf-life justification); feed entities pilot_batch_result ($defs pilot_batch_result: ERP pilot of a release, keyed by release_id, verdict passed|passed_with_deviations|failed, measurements with units and limits, approver, approved_at), formula_release_decision ($defs formula_release_decision: imported|approved|rejected, decided_by/at, reason, QA pilot waiver) and coa_result ($defs coa_result: supplier CoA per lot); lot data gains retest_date, retest_overdue and qc_status (released|quarantine|rejected|pending). Every 1.6.x payload and digest stays valid."
     },
     {
       "version": "1.6.0",

@@ -411,9 +411,14 @@ async def catalog(search: Optional[str] = Query(None, max_length=100), page: int
     # coarse availability only (no stock figures): in stock now, or on backorder with the next planned supply date
     avail = await atp_service.availability_flags(db, [p.id for p, _ in rows])
     items = []
+    from app.services import claims_service      # M60 (C3): the shop shows approved claims only
+    guard = await claims_service.guard_sets(db, [p.id for p, _ in rows])
+    by_product = await claims_service.approved_by_product(db, [p.id for p, _ in rows])
     for p, price in rows:
         a = avail.get(str(p.id), {"status": "on_backorder", "next_supply_date": None})
         items.append({"product_id": str(p.id), "sku": p.sku, "name": p.name, "uom": p.uom.value,
+                      "description": claims_service.public_text(p.description or "", guard) or None,
+                      "claims": by_product.get(p.id, []),
                       "units_per_carton": p.units_per_carton,
                       "unit_price": float(price) if user.account.can_view_prices else None,
                       "availability": a["status"], "next_supply_date": a["next_supply_date"]})

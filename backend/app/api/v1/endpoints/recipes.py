@@ -17,7 +17,10 @@ from app.schemas.recipe import (
 from app.schemas.master import MasterMergeRequest, MasterMergeResult
 from app.api.v1.endpoints.master_lifecycle import deactivate_master, merge_master
 
+from app.api.v1.endpoints.formula_chain import router as _chain_router  # M60
+
 router = APIRouter()
+router.include_router(_chain_router)   # M60: pilot batches, pilot gate, release decision
 
 _FROZEN_BOM = ("APPROVED", "RELEASED")
 
@@ -237,7 +240,11 @@ async def approve_recipe(
                                              "message": "The FormuLab approver cannot also give the ERP production approval."})
         from app.services.ecosystem_identity import require_step_up
         require_step_up(request, current_user, "recipe.approve")
+        from app.services import pilot_service   # M60 C4: a passed pilot (or a QA waiver) comes first
+        await pilot_service.require_pilot(db, imported)
     obj = await crud.approve_recipe(db, obj, current_user.id)
+    if imported is not None:
+        await pilot_service.record_decision(db, imported, "approved", current_user)
     await db.commit()
     await db.refresh(obj)
     return RecipeRead.model_validate(obj)
