@@ -1,0 +1,82 @@
+{
+  "sha": "bc6173111a9891a67cc5961e74632c8525946646",
+  "code_state_start": {
+    "sha": "bc6173111a9891a67cc5961e74632c8525946646",
+    "tree_dirty": false,
+    "dirty_paths": []
+  },
+  "code_state_end": {
+    "sha": "bc6173111a9891a67cc5961e74632c8525946646",
+    "tree_dirty": false,
+    "dirty_paths": []
+  },
+  "env_var_names": [
+    "LOAD_OPTIMIZER_TEST_URL",
+    "MQTT_TEST_BROKER_URL",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m65_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 2
+  },
+  "results": [
+    {
+      "file": "test_m17_s02_t005_mqtt_db.py",
+      "flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m17_s02_t005_0546a22ce3fb2847ee7e35a9",
+      "needs_db2": false,
+      "prep": false,
+      "services": [
+        "MQTT_TEST_BROKER_URL"
+      ],
+      "class": "SERVICE_REQUIRED",
+      "note": "MQTT_TEST_BROKER_URL: MQTT broker (Mosquitto), e.g. mqtt://127.0.0.1:51883",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m17_s02_t005_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 27 warnings in 5.42s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_load_optimizer.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_2ad9a19f34141828a6cd",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 76 warnings in 16.21s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}
