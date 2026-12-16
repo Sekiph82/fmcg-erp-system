@@ -256,6 +256,7 @@ const QualityComplaintsPage = dynamic(() => import("@/app/dashboard/quality/cons
 const QualityReportsPage    = dynamic(() => import("@/app/dashboard/quality/reports/page"),              { ssr: false });
 const QMSPage               = dynamic(() => import("@/app/dashboard/qms/page"),                          { ssr: false });
 const AllergenPage          = dynamic(() => import("@/app/dashboard/allergen/page"),                     { ssr: false });
+const SdsPage               = dynamic(() => import("@/app/dashboard/quality/sds/page"),                  { ssr: false });
 const BrandAssetsPage       = dynamic(() => import("@/app/dashboard/brand-assets/page"),                 { ssr: false });
 const QualityGateWorkspace  = dynamic(() => import("@/components/quality/QualityGateWorkspace").then((module) => module.QualityGateWorkspace), { ssr: false });
 const QAEnterpriseWorkspace = dynamic(() => import("@/components/quality/qa-enterprise/QAEnterpriseWorkspace").then((module) => module.QAEnterpriseWorkspace), { ssr: false });
@@ -271,6 +272,7 @@ export default function QualityPage() {
     { key: "qms",                label: "QMS",                 permission: "quality.view", content: <QMSPage /> },
     { key: "qa-governance",      label: tx("QA Governance"),       permission: "quality.view", exact: true, content: <QAEnterpriseWorkspace /> },
     { key: "allergen",           label: tx("Allergen"),            permission: "quality.view", content: <AllergenPage /> },
+    { key: "sds",                label: tx("Safety Data Sheets"),  permission: "quality.view", content: <SdsPage /> },
     { key: "brand-assets",       label: tx("Brand Assets"),        permission: "quality.view", content: <BrandAssetsPage /> },
   ];
   return (

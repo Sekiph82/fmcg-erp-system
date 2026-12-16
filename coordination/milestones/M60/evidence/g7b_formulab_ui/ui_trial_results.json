@@ -1,0 +1,462 @@
+{
+ "at": "2026-12-16T13:18:43.983Z",
+ "pass": 91,
+ "fail": 0,
+ "results": [
+  {
+   "name": "lot_coa_retest [desktop] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "lot_coa_retest [desktop] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "lot_coa_retest [desktop] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "coa [desktop] existing certificate shown with its retest date",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "coa [desktop] capture saves and lists the new certificate",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "retest [desktop] pass needs a new retest date",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "retest [desktop] QC pass releases the lot",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "lot_coa_retest [desktop] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "sds_library [desktop] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "sds_library [desktop] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "sds_library [desktop] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "sds [desktop] upload registers the current revision",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "sds_library [desktop] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "sds [desktop] material shows the supplier vs internal comparison",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot_batches [desktop] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot_batches [desktop] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot_batches [desktop] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "pilot [desktop] limit panel shows 250 kg / 2000 pcs",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot [desktop] a 300 kg pilot is refused with the limit message",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot [desktop] a 10 kg pilot order is created and listed",
+   "ok": true,
+   "extra": "PIL-F-7dfd43ui1-MXQ5N8QS"
+  },
+  {
+   "name": "pilot_batches [desktop] no console errors",
+   "ok": true,
+   "extra": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) || failed: "
+  },
+  {
+   "name": "pilot [desktop] measurements saved, both in specification",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot [desktop] an out-of-limit value is flagged",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot_measure [desktop] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "pilot [desktop] QA verdict closes the result",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot [desktop] the release shows Pilot passed",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot [desktop] a waiver reason under 20 characters cannot be recorded",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot [desktop] QA waiver recorded for the unchanged formula",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot [desktop] limits can be saved",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot_qa [desktop] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "recipe_stability [desktop] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "recipe_stability [desktop] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "recipe_stability [desktop] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "stability [desktop] the recipe shows the FormuLab stability study",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [desktop] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [desktop] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [desktop] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "claims [desktop] approved claims listed, withdrawn hidden",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [desktop] withdrawn claim visible on request",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [desktop] resolving a flag removes it from the open list",
+   "ok": true,
+   "extra": "2 -> 1"
+  },
+  {
+   "name": "claims [desktop] the product shows its stability studies",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [desktop] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "reconciliation [desktop] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "reconciliation [desktop] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "reconciliation [desktop] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "reconciliation [desktop] acknowledging a finding moves it out of the open list",
+   "ok": true,
+   "extra": "2 -> 1"
+  },
+  {
+   "name": "reconciliation [desktop] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "lot_coa_retest [mobile] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "lot_coa_retest [mobile] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "lot_coa_retest [mobile] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "coa [mobile] existing certificate shown with its retest date",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "coa [mobile] capture saves and lists the new certificate",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "retest [mobile] sweep runs",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "lot_coa_retest [mobile] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "sds_library [mobile] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "sds_library [mobile] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "sds_library [mobile] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "sds [mobile] upload registers the current revision",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "sds [mobile] history keeps the superseded revision",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "sds_library [mobile] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "sds [mobile] material shows the supplier vs internal comparison",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot_batches [mobile] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot_batches [mobile] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot_batches [mobile] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "pilot [mobile] limit panel shows 250 kg / 2000 pcs",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot [mobile] a 300 kg pilot is refused with the limit message",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot [mobile] a 10 kg pilot order is created and listed",
+   "ok": true,
+   "extra": "PIL-F-7dfd43ui1-MXQ5OL4Q"
+  },
+  {
+   "name": "pilot_batches [mobile] no console errors",
+   "ok": true,
+   "extra": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) || failed: "
+  },
+  {
+   "name": "pilot [mobile] measurements saved, both in specification",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot [mobile] an out-of-limit value is flagged",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot_measure [mobile] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "pilot [mobile] QA verdict closes the result",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "pilot_qa [mobile] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "recipe_stability [mobile] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "recipe_stability [mobile] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "recipe_stability [mobile] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "stability [mobile] the recipe shows the FormuLab stability study",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [mobile] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [mobile] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [mobile] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "claims [mobile] approved claims listed, withdrawn hidden",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [mobile] withdrawn claim visible on request",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [mobile] resolving a flag removes it from the open list",
+   "ok": true,
+   "extra": "1 -> 0"
+  },
+  {
+   "name": "claims [mobile] the product shows its stability studies",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "claims [mobile] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  },
+  {
+   "name": "reconciliation [mobile] loads",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "reconciliation [mobile] axe no serious/critical",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "reconciliation [mobile] no horizontal page overflow",
+   "ok": true,
+   "extra": "overflow 0px"
+  },
+  {
+   "name": "reconciliation [mobile] acknowledging a finding moves it out of the open list",
+   "ok": true,
+   "extra": "1 -> 0"
+  },
+  {
+   "name": "reconciliation [mobile] run now re-checks",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "reconciliation [mobile] no console errors",
+   "ok": true,
+   "extra": " || failed: "
+  }
+ ]
+}

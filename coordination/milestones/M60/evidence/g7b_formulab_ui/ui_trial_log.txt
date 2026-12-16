@@ -1,0 +1,92 @@
+PASS lot_coa_retest [desktop] loads
+PASS lot_coa_retest [desktop] axe no serious/critical
+PASS lot_coa_retest [desktop] no horizontal page overflow overflow 0px
+PASS coa [desktop] existing certificate shown with its retest date
+PASS coa [desktop] capture saves and lists the new certificate
+PASS retest [desktop] pass needs a new retest date
+PASS retest [desktop] QC pass releases the lot
+PASS lot_coa_retest [desktop] no console errors  || failed: 
+PASS sds_library [desktop] loads
+PASS sds_library [desktop] axe no serious/critical
+PASS sds_library [desktop] no horizontal page overflow overflow 0px
+PASS sds [desktop] upload registers the current revision
+PASS sds_library [desktop] no console errors  || failed: 
+PASS sds [desktop] material shows the supplier vs internal comparison
+PASS pilot_batches [desktop] loads
+PASS pilot_batches [desktop] axe no serious/critical
+PASS pilot_batches [desktop] no horizontal page overflow overflow 0px
+PASS pilot [desktop] limit panel shows 250 kg / 2000 pcs
+PASS pilot [desktop] a 300 kg pilot is refused with the limit message
+PASS pilot [desktop] a 10 kg pilot order is created and listed PIL-F-7dfd43ui1-MXQ5N8QS
+PASS pilot_batches [desktop] no console errors Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) || failed: 
+PASS pilot [desktop] measurements saved, both in specification
+PASS pilot [desktop] an out-of-limit value is flagged
+PASS pilot_measure [desktop] no console errors  || failed: 
+PASS pilot [desktop] QA verdict closes the result
+PASS pilot [desktop] the release shows Pilot passed
+PASS pilot [desktop] a waiver reason under 20 characters cannot be recorded
+PASS pilot [desktop] QA waiver recorded for the unchanged formula
+PASS pilot [desktop] limits can be saved
+PASS pilot_qa [desktop] no console errors  || failed: 
+PASS recipe_stability [desktop] loads
+PASS recipe_stability [desktop] axe no serious/critical
+PASS recipe_stability [desktop] no horizontal page overflow overflow 0px
+PASS stability [desktop] the recipe shows the FormuLab stability study
+PASS claims [desktop] loads
+PASS claims [desktop] axe no serious/critical
+PASS claims [desktop] no horizontal page overflow overflow 0px
+PASS claims [desktop] approved claims listed, withdrawn hidden
+PASS claims [desktop] withdrawn claim visible on request
+PASS claims [desktop] resolving a flag removes it from the open list 2 -> 1
+PASS claims [desktop] the product shows its stability studies
+PASS claims [desktop] no console errors  || failed: 
+PASS reconciliation [desktop] loads
+PASS reconciliation [desktop] axe no serious/critical
+PASS reconciliation [desktop] no horizontal page overflow overflow 0px
+PASS reconciliation [desktop] acknowledging a finding moves it out of the open list 2 -> 1
+PASS reconciliation [desktop] no console errors  || failed: 
+PASS lot_coa_retest [mobile] loads
+PASS lot_coa_retest [mobile] axe no serious/critical
+PASS lot_coa_retest [mobile] no horizontal page overflow overflow 0px
+PASS coa [mobile] existing certificate shown with its retest date
+PASS coa [mobile] capture saves and lists the new certificate
+PASS retest [mobile] sweep runs
+PASS lot_coa_retest [mobile] no console errors  || failed: 
+PASS sds_library [mobile] loads
+PASS sds_library [mobile] axe no serious/critical
+PASS sds_library [mobile] no horizontal page overflow overflow 0px
+PASS sds [mobile] upload registers the current revision
+PASS sds [mobile] history keeps the superseded revision
+PASS sds_library [mobile] no console errors  || failed: 
+PASS sds [mobile] material shows the supplier vs internal comparison
+PASS pilot_batches [mobile] loads
+PASS pilot_batches [mobile] axe no serious/critical
+PASS pilot_batches [mobile] no horizontal page overflow overflow 0px
+PASS pilot [mobile] limit panel shows 250 kg / 2000 pcs
+PASS pilot [mobile] a 300 kg pilot is refused with the limit message
+PASS pilot [mobile] a 10 kg pilot order is created and listed PIL-F-7dfd43ui1-MXQ5OL4Q
+PASS pilot_batches [mobile] no console errors Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) || failed: 
+PASS pilot [mobile] measurements saved, both in specification
+PASS pilot [mobile] an out-of-limit value is flagged
+PASS pilot_measure [mobile] no console errors  || failed: 
+PASS pilot [mobile] QA verdict closes the result
+PASS pilot_qa [mobile] no console errors  || failed: 
+PASS recipe_stability [mobile] loads
+PASS recipe_stability [mobile] axe no serious/critical
+PASS recipe_stability [mobile] no horizontal page overflow overflow 0px
+PASS stability [mobile] the recipe shows the FormuLab stability study
+PASS claims [mobile] loads
+PASS claims [mobile] axe no serious/critical
+PASS claims [mobile] no horizontal page overflow overflow 0px
+PASS claims [mobile] approved claims listed, withdrawn hidden
+PASS claims [mobile] withdrawn claim visible on request
+PASS claims [mobile] resolving a flag removes it from the open list 1 -> 0
+PASS claims [mobile] the product shows its stability studies
+PASS claims [mobile] no console errors  || failed: 
+PASS reconciliation [mobile] loads
+PASS reconciliation [mobile] axe no serious/critical
+PASS reconciliation [mobile] no horizontal page overflow overflow 0px
+PASS reconciliation [mobile] acknowledging a finding moves it out of the open list 1 -> 0
+PASS reconciliation [mobile] run now re-checks
+PASS reconciliation [mobile] no console errors  || failed: 
+TOTAL pass=91 fail=0

@@ -19,6 +19,7 @@ import { Select } from "@/components/ui/Select";
 import { ToastContainer } from "@/components/ui/Toast";
 import { useToast } from "@/hooks/useToast";
 import { PermissionGuard, RequirePermission } from "@/components/PermissionGuard";
+import { StabilityList } from "@/components/formulab/StabilityList";
 import { tx } from "@/lib/i18n/core";
 
 const UOMS = [
@@ -346,6 +347,12 @@ export default function RecipeDetailPage() {
             },
           ]}
         />
+      </div>
+
+      {/* M60: reviewed stability studies FormuLab sent for this release */}
+      <div className="mb-6" data-testid="recipe-stability">
+        <h2 className="text-lg font-semibold text-gray-800 mb-2">{tx("Stability studies")}</h2>
+        <StabilityList recipeId={id} />
       </div>
 
       {/* Add Item Modal */}
