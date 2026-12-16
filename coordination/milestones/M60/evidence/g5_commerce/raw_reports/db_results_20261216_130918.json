@@ -1,0 +1,119 @@
+{
+  "sha": "76458b61242027cd0021206343cf73c838fe8e31",
+  "code_state_start": {
+    "sha": "76458b61242027cd0021206343cf73c838fe8e31",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/card_payments_public.py",
+      " M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/api/v1/endpoints/payment_links.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/card_payment_service.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/payment_link_service.py",
+      " M backend/tests/test_m52_re22_flutterwave.py",
+      "?? backend/app/services/stripe_adapter.py",
+      "?? backend/tests/provider_sim/stripe_app.py",
+      "?? backend/tests/test_m60_g5_stripe.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "76458b61242027cd0021206343cf73c838fe8e31",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/card_payments_public.py",
+      " M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/api/v1/endpoints/payment_links.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/card_payment_service.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/payment_link_service.py",
+      " M backend/tests/test_m52_re22_flutterwave.py",
+      "?? backend/app/services/stripe_adapter.py",
+      "?? backend/tests/provider_sim/stripe_app.py",
+      "?? backend/tests/test_m60_g5_dispatch_db.py",
+      "?? backend/tests/test_m60_g5_stripe.py"
+    ]
+  },
+  "env_var_names": [
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m63_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 2,
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "file": "test_m48_s01_t010_card_payments.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_ea044cabbb5f8d58ee42",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "10 passed, 76 warnings in 55.16s",
+      "counts": {
+        "passed": 10
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_re22_flutterwave.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_48dcbf537f7f394ad110",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "9 passed, 1 warning in 20.08s",
+      "counts": {
+        "passed": 9
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g5_stripe.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_79796dc20343a73bcd9c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "3 failed, 5 passed, 1 warning in 17.40s",
+      "counts": {
+        "failed": 3,
+        "passed": 5
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m60_g5_stripe.py:191: in test_stripe_settles_once_kes_and_usd_and_wrong_currency_is_parked\ntests\\test_m60_g5_stripe.py:152: in _enable\napp\\services\\card_payment_service.py:388: in save_stripe_config\nE   app.services.card_payment_service.CardError: The secret key does not match the environment (sk_test_ for SANDBOX, sk_live_ for LIVE).\ntests\\test_m60_g5_stripe.py:214: in test_signed_webhook_settles_and_replay_is_harmless\ntests\\test_m60_g5_stripe.py:152: in _enable\napp\\services\\card_payment_service.py:388: in save_stripe_config\nE   app.services.card_payment_service.CardError: The secret key does not match the environment (sk_test_ for SANDBOX, sk_live_ for LIVE).\ntests\\test_m60_g5_stripe.py:241: in test_refund_two_people_reverses_once\ntests\\test_m60_g5_stripe.py:152: in _enable\napp\\services\\card_payment_service.py:388: in save_stripe_config\nE   app.services.card_payment_service.CardError: The secret key does not match the environment (sk_test_ for SANDBOX, sk_live_ for LIVE).",
+      "status": "FAIL",
+      "tail": "....FFF.                                                                 [100%]\n================================== FAILURES ===================================\n______ test_stripe_settles_once_kes_and_usd_and_wrong_currency_is_parked ______\ntests\\test_m60_g5_stripe.py:191: in test_stripe_settles_once_kes_and_usd_and_wrong_currency_is_parked\n    await _enable(db, wk)\ntests\\test_m60_g5_stripe.py:152: in _enable\n    cfg = await cards.save_stripe_config(db, SimpleNamespace(id=w.fin1, email=\"fin1@example.com\", full_name=\"POVU Finance Officer\"),\napp\\services\\card_payment_service.py:388: in save_stripe_config\n    raise CardError(422, \"The secret key does not match the environment (sk_test_ for SANDBOX, sk_live_ for LIVE).\")\nE   app.services.card_payment_service.CardError: The secret key does not match the environment (sk_test_ for SANDBOX, sk_live_ for LIVE).\n_____________ test_signed_webhook_settles_and_replay_is_harmless ______________\ntests\\test_m60_g5_stripe.py:214: in test_signed_webhook_settles_and_replay_is_harmless\n    await _enable(db, w)\ntests\\test_m60_g5_stripe.py:152: in _enable\n    cfg = await cards.save_stripe_config(db, SimpleNamespace(id=w.fin1, email=\"fin1@example.com\", full_name=\"POVU Finance Officer\"),\napp\\services\\card_payment_service.py:388: in save_stripe_config\n    raise CardError(422, \"The secret key does not match the environment (sk_test_ for SANDBOX, sk_live_ for LIVE).\")\nE   app.services.card_payment_service.CardError: The secret key does not match the environment (sk_test_ for SANDBOX, sk_live_ for LIVE).\n____________________ test_refund_two_people_reverses_once _____________________\ntests\\test_m60_g5_stripe.py:241: in test_refund_two_people_reverses_once\n    await _enable(db, w)\ntests\\test_m60_g5_stripe.py:152: in _enable\n    cfg = await cards.save_stripe_config(db, SimpleNamespace(id=w.fin1, email=\"fin1@example.com\", full_name=\"POVU Finance Officer\"),\napp\\services\\card_payment_service.py:388: in save_stripe_config\n    raise CardError(422, \"The secret key does not match the environment (sk_test_ for SANDBOX, sk_live_ for LIVE).\")\nE   app.services.card_payment_service.CardError: The secret key does not match the environment (sk_test_ for SANDBOX, sk_live_ for LIVE).\n============================== warnings summary ===============================\ntests/test_m60_g5_stripe.py::test_stripe_settles_once_kes_and_usd_and_wrong_currency_is_parked\n  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 failed, 5 passed, 1 warning in 17.40s\nC:\\Users\\sekip\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    }
+  ]
+}

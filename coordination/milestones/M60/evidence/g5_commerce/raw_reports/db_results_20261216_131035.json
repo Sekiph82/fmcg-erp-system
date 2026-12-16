@@ -1,0 +1,96 @@
+{
+  "sha": "76458b61242027cd0021206343cf73c838fe8e31",
+  "code_state_start": {
+    "sha": "76458b61242027cd0021206343cf73c838fe8e31",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/card_payments_public.py",
+      " M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/api/v1/endpoints/payment_links.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/card_payment_service.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/payment_link_service.py",
+      " M backend/tests/test_m52_re22_flutterwave.py",
+      "?? backend/app/services/stripe_adapter.py",
+      "?? backend/tests/provider_sim/stripe_app.py",
+      "?? backend/tests/test_m60_g5_dispatch_db.py",
+      "?? backend/tests/test_m60_g5_stripe.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "76458b61242027cd0021206343cf73c838fe8e31",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/card_payments_public.py",
+      " M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/api/v1/endpoints/payment_links.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/card_payment_service.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/payment_link_service.py",
+      " M backend/tests/test_m52_re22_flutterwave.py",
+      "?? backend/app/services/stripe_adapter.py",
+      "?? backend/tests/provider_sim/stripe_app.py",
+      "?? backend/tests/test_m60_g5_dispatch_db.py",
+      "?? backend/tests/test_m60_g5_stripe.py"
+    ]
+  },
+  "env_var_names": [
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m63_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 2
+  },
+  "results": [
+    {
+      "file": "test_m60_g5_dispatch_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_b0d239e808b4549fb23b",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 1 warning in 17.07s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g5_stripe.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_45106f03c554f92139ee",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "8 passed, 1 warning in 21.60s",
+      "counts": {
+        "passed": 8
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "sha": "50fc1764dfc93c404bfc83ceaf0638b7fcddc0fc",
+  "code_state_start": {
+    "sha": "50fc1764dfc93c404bfc83ceaf0638b7fcddc0fc",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/core/config.py",
+      " M backend/app/core/module_registry.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/hub_tick.py",
+      " M backend/app/services/provider_credentials.py",
+      " M backend/app/services/shopify_service.py",
+      "?? backend/app/api/v1/endpoints/ecommerce_webhooks_public.py",
+      "?? backend/app/services/ecommerce_import.py",
+      "?? backend/app/services/ecommerce_jobs.py",
+      "?? backend/app/services/ecommerce_reconcile.py",
+      "?? backend/app/services/woocommerce_service.py",
+      "?? backend/tests/m60_commerce_world.py",
+      "?? backend/tests/test_m60_g5_shopify_reconcile_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "50fc1764dfc93c404bfc83ceaf0638b7fcddc0fc",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/core/config.py",
+      " M backend/app/core/module_registry.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/hub_tick.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/provider_credentials.py",
+      " M backend/app/services/shopify_service.py",
+      "?? backend/app/api/v1/endpoints/ecommerce_webhooks_public.py",
+      "?? backend/app/services/ecommerce_import.py",
+      "?? backend/app/services/ecommerce_jobs.py",
+      "?? backend/app/services/ecommerce_platforms.py",
+      "?? backend/app/services/ecommerce_reconcile.py",
+      "?? backend/app/services/jumia_service.py",
+      "?? backend/app/services/woocommerce_service.py",
+      "?? backend/tests/m60_commerce_world.py",
+      "?? backend/tests/provider_sim/jumia_app.py",
+      "?? backend/tests/provider_sim/woocommerce_app.py",
+      "?? backend/tests/test_m60_g5_jumia_client.py",
+      "?? backend/tests/test_m60_g5_shopify_reconcile_db.py",
+      "?? backend/tests/test_m60_g5_woocommerce_client.py"
+    ]
+  },
+  "env_var_names": [
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m63_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 6,
+    "SERVICE_REQUIRED": 1
+  },
+  "results": [
+    {
+      "file": "test_m17_s02_t005_graphql_db.py",
+      "flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m17_s02_t005_3f041e7ddd329beea489a634",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m17_s02_t005_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 1 warning in 11.62s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m17_s02_t005_mqtt_db.py",
+      "flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m17_s02_t005_49e8b10de9b56f024a9f0edf",
+      "needs_db2": false,
+      "prep": false,
+      "services": [
+        "MQTT_TEST_BROKER_URL"
+      ],
+      "class": "SERVICE_REQUIRED",
+      "note": "MQTT_TEST_BROKER_URL: MQTT broker (Mosquitto), e.g. mqtt://127.0.0.1:51883",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m17_s02_t005_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "status": "SERVICE_REQUIRED",
+      "summary": ""
+    },
+    {
+      "file": "test_m17_s02_t005_shopify_db.py",
+      "flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m17_s02_t005_3b6cdaa8425d7e9ed3fd911a",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m17_s02_t005_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 1 warning in 11.22s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m36_s05_t003_integration_console_db.py",
+      "flags": [
+        "M36_S05_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M36_S05_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m36_s05_t003_a799f322163c31f3fcee2edd",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m36_s05_t003_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "2 passed, 1 warning in 11.44s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_fk_indexes_after_tenancy.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_3db0e13330599cd73268",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed in 2.32s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t017_tenancy_db.py",
+      "flags": [
+        "M52_T017_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_07daa634c93c88aa766d",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "46 passed, 131 warnings in 474.54s (0:07:54)",
+      "counts": {
+        "passed": 46
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g5_shopify_reconcile_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_2b3e4ba0fe3200b849bc",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 82 warnings in 49.49s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}
