@@ -174,3 +174,90 @@ async def test_bom_approval_creates_a_real_draft_bom_and_returns_its_id_int018()
             assert pid2 not in {x["command_id"] for x in (await c.get("/api/v1/ecosystem-proposals")).json()}
     finally:
         app.dependency_overrides.pop(get_current_user, None)
+
+
+async def _spec(env, material_id, revision, status, sha):
+    from datetime import datetime, timezone
+
+    from sqlalchemy import select
+
+    from app.db.session import AsyncSessionLocal
+    from app.models.ecosystem_identity import ServiceAccount
+    from app.models.ecosystem_packaging import PackagingSpec
+    async with AsyncSessionLocal() as db:
+        sa = (await db.execute(select(ServiceAccount).where(ServiceAccount.client_id == f"packlab-{env['s']}"))).scalar_one()
+        now = datetime.now(timezone.utc)
+        db.add(PackagingSpec(release_id=uuid4(), material_id=material_id, source_asset_id=f"asset-{env['s']}", source_revision_id=revision,
+                             family="bottle", dimensions={}, release_body={}, content_sha256=sha, status=status,
+                             approver_subject=env["boss_sub"], source_approver_user_id=env["ids"]["boss"], released_at=now,
+                             approved_by=env["ids"]["boss"] if status == "APPROVED" else None,
+                             approved_at=now if status == "APPROVED" else None, service_account_id=sa.id))
+        await db.commit()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_packaging_bom_lines_link_the_erp_approved_packlab_spec_int125():
+    """INT-125: an approved PackLab packaging proposal becomes a DRAFT packaging BOM whose packaging lines carry the ERP-approved
+    spec revision and content sha256; a spec still in DRAFT, or a revision the ERP never approved, is refused and no BOM is made."""
+    from sqlalchemy import select
+
+    from app.core.deps import get_current_user
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.bom import AdvancedBOM, AdvancedBOMLine, BOMLifecycle, BOMType
+    from app.models.master import Material, MaterialType, UnitOfMeasure
+    env = await seed()
+    s = env["s"]
+    async with AsyncSessionLocal() as db:
+        bottle = Material(code=f"PK-BTL-{s}", name="POVU bottle 500 ml", material_type=MaterialType.PACKAGING, uom=UnitOfMeasure.PCS)
+        cap = Material(code=f"PK-CAP-{s}", name="POVU cap 28 mm", material_type=MaterialType.PACKAGING, uom=UnitOfMeasure.PCS)
+        label = Material(code=f"PK-LBL-{s}", name="POVU front label", material_type=MaterialType.PACKAGING, uom=UnitOfMeasure.PCS)
+        db.add_all([bottle, cap, label])
+        await db.commit()
+        ids = {"bottle": bottle.id, "cap": cap.id, "label": label.id}
+        codes = {"bottle": bottle.code, "cap": cap.code, "label": label.code}
+    sha_ok, sha_old = "c" * 64, "d" * 64
+    await _spec(env, ids["bottle"], f"bottle-rev-2-{s}", "APPROVED", sha_ok)
+    await _spec(env, ids["bottle"], f"bottle-rev-3-{s}", "DRAFT", "e" * 64)
+    await _spec(env, ids["cap"], f"cap-rev-1-{s}", "DRAFT", sha_old)
+
+    def payload(lines):
+        return {"bom_kind": "packaging", "parent": {"id": str(env["ids"]["prod"]), "code": f"POVU-DW-500-{s}"},
+                "basis": {"value": "1", "unit": "pcs"}, "lines": lines,
+                "source": {"system": "packlab", "revision_id": f"packaging-asset:{'a' * 64}"}}
+
+    def line(n, key, ref=None):
+        out = {"line_no": n, "item_kind": "packaging_item", "item": {"id": str(ids[key]), "code": codes[key]},
+               "quantity": {"value": "1", "unit": "pcs"}}
+        if ref:
+            out["source_ref"] = ref
+        return out
+    approver = await _approver()
+    app.dependency_overrides[get_current_user] = lambda: approver
+    try:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+            for bad in (payload([line(1, "bottle", f"bottle-rev-3-{s}")]),        # revision still DRAFT in the ERP
+                        payload([line(1, "bottle", f"bottle-rev-9-{s}")]),        # revision the ERP never imported
+                        payload([line(1, "bottle"), line(2, "cap")])):            # cap has PackLab specs, none approved
+                pid, _ = await _propose(c, env, "bom.propose_draft", bad)
+                r = await c.post(DECIDE.format(pid), json={"approve": True})
+                assert r.status_code == 422 and r.json()["detail"]["code"] == "packaging_spec_not_approved", r.text
+            async with AsyncSessionLocal() as db:
+                assert (await db.execute(select(AdvancedBOM).where(AdvancedBOM.product_id == env["ids"]["prod"]))).first() is None
+            doc = env["cmd"]("bom.propose_draft", payload([line(1, "bottle", f"bottle-rev-2-{s}"), line(2, "label")]))
+            pid = (await c.post(URL, json=doc, headers=env["hdr"])).json()["command_id"]
+            r = await c.post(DECIDE.format(pid), json={"approve": True})
+            assert r.status_code == 200 and r.json()["decision"] == "approved", r.text
+            replay = (await c.post(URL, json=doc, headers=env["hdr"])).json()
+            assert replay["status"] == "applied" and replay["entity"] == "bom", replay
+            async with AsyncSessionLocal() as db:
+                bom = await db.get(AdvancedBOM, __import__("uuid").UUID(replay["record_id"]))
+                assert bom.lifecycle == BOMLifecycle.DRAFT and bom.bom_type == BOMType.PACKAGING
+                lines = (await db.execute(select(AdvancedBOMLine).where(AdvancedBOMLine.bom_id == bom.id)
+                                          .order_by(AdvancedBOMLine.line_no))).scalars().all()
+                assert lines[0].item_id == ids["bottle"] and lines[0].notes == f"PackLab spec bottle-rev-2-{s}; sha256 {sha_ok}"
+                assert lines[1].item_id == ids["label"] and lines[1].notes is None      # bought-in label: no PackLab spec
+                assert len((await db.execute(select(AdvancedBOM).where(AdvancedBOM.product_id == env["ids"]["prod"]))).all()) == 1
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)

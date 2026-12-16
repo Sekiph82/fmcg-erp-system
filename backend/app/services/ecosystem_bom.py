@@ -21,6 +21,29 @@ def _bad(code: str, message: str) -> HTTPException:
     return HTTPException(422, detail={"code": code, "message": message})
 
 
+async def _packaging_spec_link(db: AsyncSession, ln: dict, mat) -> str | None:
+    """M60 INT-125: a packaging BOM line is tied to the ERP-approved PackLab spec of its packaging item.
+
+    source_ref names a spec revision -> that revision must be imported and APPROVED for this item. Without source_ref the latest
+    APPROVED spec of the item is used. An item that has PackLab specs but none approved is refused; an item with no PackLab spec at
+    all (e.g. a bought-in label) stays unlinked. The line notes keep the spec revision and its content sha256."""
+    from app.models.ecosystem_packaging import PackagingSpec
+    specs = (await db.execute(select(PackagingSpec).where(PackagingSpec.material_id == mat.id)
+                              .order_by(PackagingSpec.approved_at.desc().nulls_last(), PackagingSpec.imported_at.desc()))).scalars().all()
+    ref = ln.get("source_ref")
+    if ref:
+        spec = next((x for x in specs if x.source_revision_id == ref), None)
+    else:
+        spec = next((x for x in specs if x.status == "APPROVED"), None)
+        if spec is None and not specs:
+            return None
+    if spec is None or spec.status != "APPROVED":
+        raise _bad("packaging_spec_not_approved",
+                   f"Line {ln['line_no']}: {mat.code} has no ERP-approved PackLab packaging spec"
+                   + (f" for revision {ref}." if ref else "."))
+    return f"PackLab spec {spec.source_revision_id}; sha256 {spec.content_sha256}"
+
+
 async def create_draft(db: AsyncSession, cmd, user_id) -> uuid.UUID:
     from app.models.bom import (AdvancedBOM, AdvancedBOMLine, BOMLifecycle, BOMType, BasisType, ComponentType, ItemLinkType)
     from app.models.master import Material, MaterialType, Product
@@ -50,7 +73,8 @@ async def create_draft(db: AsyncSession, cmd, user_id) -> uuid.UUID:
             qty = es.convert_exact(Decimal(ln["quantity"]["value"]), ln["quantity"]["unit"], mat.uom)
         except Exception as exc:                       # CommandError (unit_mismatch) -> a staff-facing refusal
             raise _bad("unit_mismatch", getattr(exc, "detail", str(exc))) from exc
-        lines.append((ln, mat, qty, is_pack))
+        spec_note = await _packaging_spec_link(db, ln, mat) if (packaging and is_pack) else None
+        lines.append((ln, mat, qty, is_pack, spec_note))
     base = p["basis"]
     code = f"{parent.sku}-{'PK' if packaging else 'FM'}-{str(cmd.id)[:8].upper()}"
     note = (f"Proposed by {p['source']['system']} revision {p['source']['revision_id']}"
@@ -62,10 +86,10 @@ async def create_draft(db: AsyncSession, cmd, user_id) -> uuid.UUID:
                       lifecycle=BOMLifecycle.DRAFT, is_default=False, created_by_id=user_id, notes=note)
     db.add(bom)
     await db.flush()
-    for ln, mat, qty, is_pack in lines:
+    for ln, mat, qty, is_pack, spec_note in lines:
         db.add(AdvancedBOMLine(bom_id=bom.id, line_no=ln["line_no"], component_type=ComponentType.PACKAGING if is_pack else ComponentType.RAW,
                                item_type=ItemLinkType.MATERIAL, item_id=mat.id, item_name=mat.name, item_code=mat.code,
                                required_qty=qty, required_uom=getattr(mat.uom, "value", str(mat.uom)), basis_type=BasisType.PER_BATCH,
-                               wastage_pct=Decimal(ln.get("scrap_percent") or 0), notes=ln.get("source_ref")))
+                               wastage_pct=Decimal(ln.get("scrap_percent") or 0), notes=spec_note or ln.get("source_ref")))
     await db.flush()
     return bom.id
