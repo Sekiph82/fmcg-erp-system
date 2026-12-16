@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """TEST ONLY (M52 walkthrough): move today's MANUAL agent runs of the M52 walk personas (m52_*) to yesterday, so the per-user
-"manual agent runs per day" cap (default 200) does not refuse a walk that runs the agent flows on every locale x viewport, more
+"manual agent runs per day" cap (default 50) does not refuse a walk that runs the agent flows on every locale x viewport, more
 than once a day. The cap itself is unchanged and still tested (AI-5b). Refuses any database whose name does not start with m52_.
 
     DATABASE_URL=postgresql://postgres:***@127.0.0.1:25432/m52_walk python backend/scripts/m52_age_ai_runs.py

@@ -972,7 +972,7 @@ flow("AI-3", "ai", "Agent builder: create an agent from a template, edit, valida
 // the CTO publishes it in the UI; the owner runs it; the CTO (not the runner) approves the parked step in the UI; the next
 // worker tick finishes the run and its trace shows the approved branch.
 flow("AB-1", "ai", "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path", [
-  ["fixture", "m52_age_ai_runs.py"],   // earlier walks today must not use up the per-user manual-run cap (200/day by default) this flow needs
+  ["fixture", "m52_age_ai_runs.py"],   // earlier walks today must not use up the per-user manual-run cap (50/day by default) this flow needs
   // four eyes, three people: cto builds the agent and asks for publication, m52_owner (own browser session) publishes it in the UI
   ["apiKeep", "ag", "POST /api/v1/ai-agents", { name: "M52 {u} approval agent", definition: { trigger: { type: "manual" }, tools: [], steps: [
     { id: "s1", type: "approval", message: "M52 {u}: send the POVU weekly stock note?", next: "s2", on_deny: "s3" },
@@ -991,7 +991,7 @@ flow("AB-1", "ai", "Agent builder: publish by a second person, run, decide the a
   ["api", "GET", "/api/v1/ai-agents/gates", { absent: "M52 {u}: send the POVU weekly stock note?" }],   // the decided gate is no longer waiting
 ], { personas: ["cto"], setup: [] });
 flow("AB-2", "ai", "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path", [
-  ["fixture", "m52_age_ai_runs.py"],   // earlier walks today must not use up the per-user manual-run cap (200/day by default) this flow needs
+  ["fixture", "m52_age_ai_runs.py"],   // earlier walks today must not use up the per-user manual-run cap (50/day by default) this flow needs
   // four eyes, three people: cto builds the agent and asks for publication, m52_owner (own browser session) publishes it in the UI
   ["apiKeep", "ag", "POST /api/v1/ai-agents", { name: "M52 {u} denial agent", definition: { trigger: { type: "manual" }, tools: [], steps: [
     { id: "s1", type: "approval", message: "M52 {u}: send the POVU weekly stock note?", next: "s2", on_deny: "s3" },
@@ -1040,7 +1040,7 @@ flow("AI-5", "ai", "AI governance and cost: budget/usage dashboard shows spend, 
 // AI-5b: a published agent's run reserves and spends budget (AGENT counter), then a per-user cap below one run's reservation
 // makes the next run BLOCKED with the budget reason; the cap is put back to its default (2).
 flow("AI-5b", "ai", "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored", [
-  ["fixture", "m52_age_ai_runs.py"],   // earlier walks today must not use up the per-user manual-run cap (200/day by default) this flow needs
+  ["fixture", "m52_age_ai_runs.py"],   // earlier walks today must not use up the per-user manual-run cap (50/day by default) this flow needs
   ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} budget agent"], ["expectText", "pending"],
   ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }],
   ["act", "Run published v", { expect: "POST /api/v1/ai-agents/.*/run" }], ["expectLast", "\"status\":\"DONE\""],
