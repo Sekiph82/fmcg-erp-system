@@ -18,7 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.access_control import has_permission
-from app.core.deps import get_current_user, get_db
+from app.core.deps import get_current_user, get_db, require_permission
 from app.models.m60_accountant import AccountantExportJob
 from app.services import m60_accountant_package as pk
 from app.services import pat_service as pats
@@ -43,13 +43,13 @@ def _out(j: AccountantExportJob) -> dict:
             "last_period": j.last_period, "last_files": j.last_files}
 
 
-@router.get("/datasets")
+@router.get("/datasets", dependencies=[Depends(require_permission("finance", "export"))])
 async def datasets(user=Depends(get_current_user)):
     _export(user)
     return {"datasets": pk.DATASET_COLUMNS, "periods": pk.PERIODS, "frequencies": pk.FREQUENCIES, "formats": pk.FORMATS}
 
 
-@router.get("/download")
+@router.get("/download", dependencies=[Depends(require_permission("finance", "export"))])
 async def download(date_from: date, date_to: date, format: Literal["xlsx", "zip"] = "xlsx", datasets: Optional[str] = Query(None),
                    db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     _export(user)
@@ -100,13 +100,13 @@ async def _channel_ok(db, delivery: dict):
             raise HTTPException(404, "SFTP channel not found.")
 
 
-@router.get("/jobs")
+@router.get("/jobs", dependencies=[Depends(require_permission("finance", "export"))])
 async def jobs(db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     _export(user)
     return [_out(j) for j in (await db.execute(select(AccountantExportJob).order_by(AccountantExportJob.name))).scalars()]
 
 
-@router.post("/jobs", status_code=201)
+@router.post("/jobs", status_code=201, dependencies=[Depends(require_permission("finance", "approve"))])
 async def create_job(body: JobIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     _admin(user)
     delivery = _check(body.datasets, body.delivery)
@@ -129,7 +129,7 @@ async def _job(db, jid) -> AccountantExportJob:
     return j
 
 
-@router.patch("/jobs/{jid}")
+@router.patch("/jobs/{jid}", dependencies=[Depends(require_permission("finance", "approve"))])
 async def update_job(jid: uuid.UUID, body: JobPatch, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     _admin(user)
     j = await _job(db, jid)
@@ -148,7 +148,7 @@ async def update_job(jid: uuid.UUID, body: JobPatch, db: AsyncSession = Depends(
     return _out(j)
 
 
-@router.delete("/jobs/{jid}", status_code=204)
+@router.delete("/jobs/{jid}", status_code=204, dependencies=[Depends(require_permission("finance", "approve"))])
 async def delete_job(jid: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     _admin(user)
     j = await _job(db, jid)
@@ -157,7 +157,7 @@ async def delete_job(jid: uuid.UUID, db: AsyncSession = Depends(get_db), user=De
     await db.commit()
 
 
-@router.post("/jobs/{jid}/run")
+@router.post("/jobs/{jid}/run", dependencies=[Depends(require_permission("finance", "export"))])
 async def run_job(jid: uuid.UUID, deliver: bool = True, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     _export(user)
     j = await _job(db, jid)
