@@ -64,6 +64,10 @@ class Lot(Base, TimestampMixin):
     manufacture_date = Column(Date, nullable=True)
     expiry_date = Column(Date, nullable=True)
     is_quarantine = Column(Boolean, default=False, nullable=False)
+    # M60 (feed entity lot): supplier-CoA retest date, true while held because it was reached, and the QC state FormuLab reads
+    retest_date = Column(Date, nullable=True)
+    retest_overdue = Column(Boolean, default=False, nullable=False, server_default="false")
+    qc_status = Column(String(12), default="released", nullable=False, server_default="released")   # released|quarantine|rejected|pending
     notes = Column(Text, nullable=True)
 
     product_id = Column(UUID(as_uuid=True), ForeignKey("products.id", ondelete="RESTRICT"), nullable=True)

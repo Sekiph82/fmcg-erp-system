@@ -1,0 +1,15 @@
+{
+  "id": "3f2b1c64-0a6e-4c53-9d7a-5d8d2a9e1b10",
+  "release_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "status": "approved",
+  "decided_by": "5f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f",
+  "decided_at": "2026-12-16T12:00:00.000Z",
+  "reason": null,
+  "pilot_waiver": {
+    "by": "5f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f",
+    "name": "POVU QA Manager",
+    "role": "QA manager",
+    "reason": "Equivalent-spec supplier swap, same composition",
+    "at": "2026-12-16T11:00:00.000Z"
+  }
+}

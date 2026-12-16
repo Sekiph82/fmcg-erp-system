@@ -54,7 +54,7 @@ async def register_sds(db: AsyncSession, *, product_id=None, material_id=None, s
     from app.models.master import Material, Product
 
     if source not in SDS_SOURCES:
-        raise SdsError(f"source must be one of {', '.join(SDS_SOURCES)}")
+        raise SdsError("source must be formulab, supplier or internal")
     if (product_id is None) == (material_id is None):
         raise SdsError("give exactly one of product_id / material_id")
     if source == "formulab" and material_id is not None:
@@ -89,8 +89,7 @@ async def register_sds(db: AsyncSession, *, product_id=None, material_id=None, s
     prior = (await db.execute(select(SdsRecord).where(*cond).order_by(SdsRecord.revision_no.desc()))).scalars().all()
     current = next((p for p in prior if p.status == "current"), None)
     if current is not None and revision_date < current.revision_date:
-        raise SdsError(f"a newer revision ({current.revision_date}) is already current; register older sheets as history by "
-                       "dating them correctly", 409)
+        raise SdsError(f"a newer revision ({current.revision_date}) is already current", 409)
     if current is not None and content_sha256 and current.content_sha256 == content_sha256:
         raise SdsError("this exact SDS file is already the current revision", 409)
     row = SdsRecord(product_id=product_id, material_id=material_id, source=source, supplier_id=supplier_id, language=language,

@@ -51,7 +51,7 @@ async def _setup():
         from app.models.role import Permission, Role
         perms = []
         for mod in MODULES:
-            for act in ("view", "create", "edit", "approve", "delete", "export"):
+            for act in ("view", "create", "edit", "approve", "delete", "export", "release", "complete", "execute", "hold", "dispose", "report", "manage", "close", "cancel"):
                 p = (await db.execute(select(Permission).where(Permission.code == f"{mod}.{act}"))).scalar_one_or_none()
                 perms.append(p or Permission(code=f"{mod}.{act}", name=f"{mod}.{act}", module=mod, action=act))
         role = Role(name=f"m60-g7-{s}", description="synthetic", permissions=perms)

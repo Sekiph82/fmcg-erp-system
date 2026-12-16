@@ -24,8 +24,9 @@
     "system": {"enum": ["erp", "formulab", "packlab", "brand_vault"]},
     "entity": {"enum": ["product", "material", "packaging_item", "supplier", "supplier_price", "fx_rate", "stock_balance",
                         "warehouse", "bom", "recipe", "formula_release", "packaging_spec_release", "artifact", "crosswalk",
-                        "packaging_qc_result", "product_barcode", "bom_line", "lot", "filling_target"],
-               "description": "1.3.0 packaging_qc_result: an ERP QC result recorded from a packaging_spec.qc_result command. GTIN is not a separate entity: it is the product feed entity's data.barcode. 1.4.0 product_barcode: the ERP GS1 product configuration, one per product: data.product_id (ERP product id), data.gtin (GS1 GTIN of the unit, may be null), data.barcode_type (symbology of that GTIN: EAN13 | UPC_A | ITF14 | GS1_128 | GS1_DATAMATRIX | CODE128 | QR_CODE), data.packaging_level (UNIT | INNER_PACK | CARTON | PALLET), data.carton_gtin and data.pallet_gtin (GTIN-14, may be null), data.is_active. 1.5.0: data.carton_barcode_type and data.pallet_barcode_type (same values as barcode_type; null or absent = not set in the ERP, so no carton/pallet barcode may be derived). Consumers must not infer the symbology from the GTIN length when a product_barcode record exists. 1.6.0 (PackLab PL-0508) published ERP projections, no costs: bom = ERP BOM header (bom_code, bom_name, bom_type FORMULA|PACKAGING|..., product_id, base_qty, base_uom, expected_process_yield_pct, version_no, revision_no, is_default, lifecycle, effective_from, effective_to); bom_line = one BOM line, its own record linked by data.bom_id (line_no, component_type RAW|PACKAGING|..., item_type, item_id, item_code, child_bom_id, required_qty, required_uom, basis_type, wastage_pct, process_loss_pct, is_optional, critical_component); a deleted line is a tombstone; lot = ERP lot (lot_number, batch_number, manufacture_date, expiry_date, is_quarantine, product_id, material_id, supplier_id); stock_balance = on hand of a product or material per warehouse_id, location_id and lot_id (stock_type PRODUCT|MATERIAL, quantity_on_hand, quantity_reserved, quantity_available, is_blocked; quantities in the item's ERP uom), read-only: changes only through stock.* commands; filling_target = ERP fill profile (profile_code, profile_name, version_no, effective_from, effective_to, source_product_id = bulk, target_product_id = finished SKU, standard_fill_volume + fill_volume_uom, fill_tolerance_pct (symmetric), density_g_per_ml, linked_packaging_bom_id, is_active)."},
+                        "packaging_qc_result", "product_barcode", "bom_line", "lot", "filling_target", "pilot_batch_result",
+                        "formula_release_decision", "coa_result"],
+               "description": "1.3.0 packaging_qc_result: an ERP QC result recorded from a packaging_spec.qc_result command. GTIN is not a separate entity: it is the product feed entity's data.barcode. 1.4.0 product_barcode: the ERP GS1 product configuration, one per product: data.product_id (ERP product id), data.gtin (GS1 GTIN of the unit, may be null), data.barcode_type (symbology of that GTIN: EAN13 | UPC_A | ITF14 | GS1_128 | GS1_DATAMATRIX | CODE128 | QR_CODE), data.packaging_level (UNIT | INNER_PACK | CARTON | PALLET), data.carton_gtin and data.pallet_gtin (GTIN-14, may be null), data.is_active. 1.5.0: data.carton_barcode_type and data.pallet_barcode_type (same values as barcode_type; null or absent = not set in the ERP, so no carton/pallet barcode may be derived). Consumers must not infer the symbology from the GTIN length when a product_barcode record exists. 1.6.0 (PackLab PL-0508) published ERP projections, no costs: bom = ERP BOM header (bom_code, bom_name, bom_type FORMULA|PACKAGING|..., product_id, base_qty, base_uom, expected_process_yield_pct, version_no, revision_no, is_default, lifecycle, effective_from, effective_to); bom_line = one BOM line, its own record linked by data.bom_id (line_no, component_type RAW|PACKAGING|..., item_type, item_id, item_code, child_bom_id, required_qty, required_uom, basis_type, wastage_pct, process_loss_pct, is_optional, critical_component); a deleted line is a tombstone; lot = ERP lot (lot_number, batch_number, manufacture_date, expiry_date, is_quarantine, product_id, material_id, supplier_id); stock_balance = on hand of a product or material per warehouse_id, location_id and lot_id (stock_type PRODUCT|MATERIAL, quantity_on_hand, quantity_reserved, quantity_available, is_blocked; quantities in the item's ERP uom), read-only: changes only through stock.* commands; filling_target = ERP fill profile (profile_code, profile_name, version_no, effective_from, effective_to, source_product_id = bulk, target_product_id = finished SKU, standard_fill_volume + fill_volume_uom, fill_tolerance_pct (symmetric), density_g_per_ml, linked_packaging_bom_id, is_active). 1.7.0 (FormuLab chain, additive): lot also carries data.retest_date (supplier CoA retest date, may be null), data.retest_overdue (true while the lot sits in quarantine because its retest date was reached) and data.qc_status (released | quarantine | rejected | pending); stock_balance.is_blocked follows the lot hold. pilot_batch_result = $defs pilot_batch_result (the ERP pilot of a released formula, keyed by data.release_id exactly as sent; published only when QA approved it). formula_release_decision = $defs formula_release_decision (ERP decision on an imported release: imported | approved | rejected, with the QA pilot waiver when one was granted). coa_result = $defs coa_result (supplier CoA of a lot: measured values against the supplier specification)."},
     "erp_ref": {"type": "object", "additionalProperties": false, "required": ["id", "code"],
                 "description": "Reference to an ERP master record: immutable UUID plus its current code.",
                 "properties": {"id": {"$ref": "#/$defs/uuid"}, "code": {"$ref": "#/$defs/code"}}},
@@ -61,8 +62,9 @@
                                "company_id": {"$ref": "#/$defs/uuid"},
                                "type": {"enum": ["supplier_price.propose", "bom.propose_draft", "recipe.import_formula_release",
                                                  "packaging_spec.import_release", "stock.movement", "stock.count", "stock.correction",
-                                                 "crosswalk.link", "packaging_spec.qc_result", "packaging_spec.revision_evidence"],
-                                        "description": "1.3.0 adds packaging_spec.qc_result (payload packaging_qc_result_payload) and packaging_spec.revision_evidence (payload packaging_revision_evidence_payload)."},
+                                                 "crosswalk.link", "packaging_spec.qc_result", "packaging_spec.revision_evidence",
+                                                 "formula_release.stability_result"],
+                                        "description": "1.3.0 adds packaging_spec.qc_result (payload packaging_qc_result_payload) and packaging_spec.revision_evidence (payload packaging_revision_evidence_payload). 1.7.0 adds formula_release.stability_result (payload stability_study_result_payload: a REVIEWED stability study of an imported formula release; needs quality.create; stored on the ERP release/recipe, never changes a release or its shelf life by itself)."},
                                "target": {"type": "object", "additionalProperties": false, "required": ["entity"],
                                           "properties": {"entity": {"$ref": "#/$defs/entity"}, "id": {"$ref": "#/$defs/uuid"}}},
                                "expected_version": {"type": "integer", "minimum": 0,
@@ -153,7 +155,11 @@
                                                         "model/stl", "model/gltf-binary", "model/obj", "image/vnd.dxf", "application/json"]},
                                 "byte_size": {"type": "integer", "minimum": 1}, "content_sha256": {"$ref": "#/$defs/sha256"},
                                 "file_name": {"type": "string", "minLength": 1, "maxLength": 255, "pattern": "^[^/\\\\]+$"},
-                                "kind": {"enum": ["drawing", "dieline", "model_3d", "label_artwork", "lab_report", "sds", "coa", "other"]}}},
+                                "kind": {"enum": ["drawing", "dieline", "model_3d", "label_artwork", "lab_report", "sds", "coa", "other"]},
+                                "language": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$",
+                                             "description": "1.7.0 (optional): language of a document artifact, e.g. the final SDS PDF (kind sds). Default en."},
+                                "revision_date": {"$ref": "#/$defs/date",
+                                                  "description": "1.7.0 (optional): revision date printed on a document artifact (kind sds: the SDS revision date). Default: the release date."}}},
 
     "formula_line": {"type": "object", "additionalProperties": false, "required": ["material", "percent"],
                      "properties": {"material": {"$ref": "#/$defs/erp_ref"}, "source_material_id": {"$ref": "#/$defs/external_id"},
@@ -180,6 +186,12 @@
                                        "lines": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/formula_line"}},
                                        "shelf_life_days": {"type": "integer", "minimum": 1},
                                        "approved_claims": {"type": "array", "items": {"type": "string", "maxLength": 300}},
+                                       "approved_claim_details": {"type": "array", "description": "1.7.0 (optional): the claims of approved_claims with their review outcome. The ERP product master keeps the claims of the LATEST release; a claim missing from a later release is withdrawn. Claims are the same in every market.",
+                                                                  "items": {"type": "object", "additionalProperties": false, "required": ["claim", "status"],
+                                                                            "properties": {"claim": {"type": "string", "maxLength": 300},
+                                                                                           "status": {"enum": ["supported", "supported_with_conditions"]},
+                                                                                           "conditions": {"type": "array", "items": {"type": "string", "maxLength": 500}}}}},
+                                       "revoked_claims": {"type": "array", "description": "1.7.0 (optional): claims whose review outcome was revoked since the previous release; they are withdrawn in the ERP at once.", "items": {"type": "string", "maxLength": 300}},
                                        "artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}},
                                        "content_sha256": {"$ref": "#/$defs/sha256",
                                                           "description": "SHA-256 of the canonical JSON of {product, source, basis, lines} (keys sorted, no whitespace)."},
@@ -307,6 +319,504 @@
                                                            "asset_id": {"$ref": "#/$defs/external_id"},
                                                            "content_sha256": {"$ref": "#/$defs/sha256"},
                                                            "reason": {"type": "string", "minLength": 1, "maxLength": 2000},
-                                                           "release_id": {"$ref": "#/$defs/uuid"}}}
+                                                           "release_id": {"$ref": "#/$defs/uuid"}}},
+
+    "pilot_batch_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_id",
+        "production_order_id",
+        "production_order_no",
+        "planned",
+        "actual",
+        "yield_pct",
+        "measurements",
+        "verdict",
+        "approver",
+        "approved_at"
+      ],
+      "description": "1.7.0 feed entity data (ERP -> FormuLab): the approved result of a PILOT production order run from the DRAFT recipe of a formula release. release_id echoes the formula_release.release_id exactly. Published once, immutable. A measurement that was not taken is absent, never 0.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "release_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "production_order_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "production_order_no": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "batch_no": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 100
+        },
+        "planned": {
+          "$ref": "#/$defs/erp_quantity"
+        },
+        "actual": {
+          "$ref": "#/$defs/erp_quantity"
+        },
+        "yield_pct": {
+          "$ref": "#/$defs/decimal"
+        },
+        "scrap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/erp_quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scrap_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pilot_measurement"
+          }
+        },
+        "verdict": {
+          "enum": [
+            "passed",
+            "passed_with_deviations",
+            "failed"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approver": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "subject",
+            "name",
+            "role"
+          ],
+          "properties": {
+            "subject": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        },
+        "approved_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+
+    "erp_quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "description": "1.7.0: a quantity in the ERP's own unit of measure (KG, L, PCS ...), decimal string.",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/decimal"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        }
+      }
+    },
+
+    "pilot_measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attribute",
+        "value"
+      ],
+      "properties": {
+        "attribute": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "temperature_c": {
+          "$ref": "#/$defs/decimal"
+        },
+        "spindle": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "speed": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "spec_min": {
+          "$ref": "#/$defs/decimal"
+        },
+        "spec_max": {
+          "$ref": "#/$defs/decimal"
+        },
+        "in_spec": {
+          "type": "boolean"
+        }
+      }
+    },
+
+    "formula_release_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_id",
+        "status"
+      ],
+      "description": "1.7.0 feed entity data (ERP -> FormuLab): the ERP decision on an imported formula release (imported = waiting, approved = approved for regular production, rejected). pilot_waiver is present when QA waived the pilot batch for a minor change (same formula content), with the mandatory reason.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "release_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "status": {
+          "enum": [
+            "imported",
+            "approved",
+            "rejected"
+          ]
+        },
+        "decided_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decided_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pilot_waiver": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "by",
+                "reason",
+                "at"
+              ],
+              "properties": {
+                "by": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "at": {
+                  "$ref": "#/$defs/timestamp"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+
+    "coa_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lot_id",
+        "results"
+      ],
+      "description": "1.7.0 feed entity data (ERP -> FormuLab): the supplier Certificate of Analysis of a lot, captured at goods receipt: retest date / expiry the supplier states and the measured values against the supplier specification.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "lot_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "supplier_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coa_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "issued_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retest_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expiry_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "results": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "required": [
+              "attribute",
+              "value"
+            ],
+            "properties": {
+              "attribute": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "spec_min": {
+                "type": "string"
+              },
+              "spec_max": {
+                "type": "string"
+              },
+              "in_spec": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "stability_study_result_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_id",
+        "study_id",
+        "status",
+        "has_open_critical_failure",
+        "reviewer",
+        "reviewed_at",
+        "conditions",
+        "time_points",
+        "results"
+      ],
+      "description": "1.7.0 payload of command formula_release.stability_result (FormuLab -> ERP): a REVIEWED stability study of the formula release release_id (only reviewed results are sent). One row in results per measured attribute at one condition and time point. The ERP stores it with the release and shows it on the product / recipe; it never changes shelf_life_days itself.",
+      "properties": {
+        "release_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "study_id": {
+          "$ref": "#/$defs/external_id"
+        },
+        "status": {
+          "type": "string",
+          "pattern": "^[a-z][a-z_]{0,39}$",
+          "description": "completed | failed | ... as FormuLab reports it."
+        },
+        "has_open_critical_failure": {
+          "type": "boolean"
+        },
+        "failure_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "reviewer": {
+          "$ref": "#/$defs/actor"
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "label"
+            ],
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/code"
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "temperature_c": {
+                "$ref": "#/$defs/decimal"
+              },
+              "humidity_percent": {
+                "$ref": "#/$defs/decimal"
+              },
+              "light_condition": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "orientation": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          }
+        },
+        "time_points": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "days_from_start"
+            ],
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/code"
+              },
+              "days_from_start": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "results": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "condition_code",
+              "time_point_code",
+              "test_code",
+              "pass_fail"
+            ],
+            "properties": {
+              "condition_code": {
+                "$ref": "#/$defs/code"
+              },
+              "time_point_code": {
+                "$ref": "#/$defs/code"
+              },
+              "test_code": {
+                "$ref": "#/$defs/code"
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 20
+              },
+              "pass_fail": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "not_evaluated"
+                ]
+              }
+            }
+          }
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "shelf_life_justification": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "shelf_life_days": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
   }
 }

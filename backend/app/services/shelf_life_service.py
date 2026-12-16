@@ -753,6 +753,7 @@ async def resolve_retest(db: AsyncSession, request_id: uuid.UUID, *, passed: boo
         profile.qc_release_date = new_release_date or today
         await qms_service._set_lot_stock_blocked(db, req.lot_id, blocked=False, reason="Retest passed", released_by_id=by_id)
         lot.is_quarantine = False
+        lot.qc_status, lot.retest_overdue, lot.retest_date = "released", False, new_retest_date
         lqs.hold_flag = lqs.quarantine_flag = False
         lqs.release_status = qms_service.ReleaseStatus.RELEASED
         lqs.qc_status = "PASSED"
@@ -768,6 +769,7 @@ async def resolve_retest(db: AsyncSession, request_id: uuid.UUID, *, passed: boo
         lqs.release_status = qms_service.ReleaseStatus.QUARANTINED
         lqs.hold_flag = lqs.quarantine_flag = True
         lqs.fefo_eligible = lqs.shipment_eligible = False
+        lot.qc_status = "rejected"
         db.add(DispositionSuggestion(lot_id=req.lot_id, product_id=lot.product_id, material_id=lot.material_id,
                                      action=DispositionAction.scrap, reason=f"Retest failed ({req.request_number}): reject / dispose the lot.",
                                      urgency_score=90))
@@ -816,6 +818,7 @@ async def record_lot_coa(db: AsyncSession, lot_id: uuid.UUID, *, retest_date: Op
     profile = await get_or_create_lot_profile(db, lot_id)
     if retest_date:
         profile.retest_date = retest_date
+        lot.retest_date = retest_date
     if expiry_date:
         profile.expiry_date = expiry_date
         lot.expiry_date = expiry_date
@@ -861,6 +864,7 @@ async def sweep_retest_due(db: AsyncSession, today: Optional[date] = None, warn_
             continue
         reason = f"Supplier retest date {profile.retest_date} reached"
         await qms_service.hold_lot(db, lot_id, reason, quarantine=True)
+        lot.retest_overdue = True
         profile.shelf_life_status = ShelfLifeStatus.quarantine
         profile.blocked_for_issue_flag = profile.blocked_for_shipment_flag = profile.blocked_for_consumption_flag = True
         profile.hold_reason, profile.status_changed_at = reason, datetime.utcnow()

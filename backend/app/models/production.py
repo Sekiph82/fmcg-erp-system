@@ -114,6 +114,8 @@ class ProductionOrder(Base, TimestampMixin):
     backordered_quantity = Column(Numeric(14, 3), nullable=False, default=0, server_default="0")
     batch_no = Column(String(100), nullable=True, index=True)
     uom = Column(String(20), nullable=False, default="KG")
+    # M60 (C4): PILOT = small development batch of a FormuLab release made from its DRAFT recipe; its output is never sellable stock
+    order_type = Column(String(10), nullable=False, default="REGULAR", server_default="REGULAR")
     status = Column(Enum(ProductionOrderStatus), nullable=False, default=ProductionOrderStatus.PLANNED)
     target_warehouse_id = Column(UUID(as_uuid=True), ForeignKey("warehouses.id", ondelete="RESTRICT"), nullable=False)
     source_warehouse_id = Column(UUID(as_uuid=True), ForeignKey("warehouses.id", ondelete="RESTRICT"), nullable=True)

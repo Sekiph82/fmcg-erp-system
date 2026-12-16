@@ -31,7 +31,8 @@ from app.services.ecosystem_contract import canonical_sha256, validate
 RIGHTS = {"stock.movement": "inventory.create", "stock.count": "inventory.edit", "stock.correction": "inventory.edit",
           "recipe.import_formula_release": "recipe.create", "packaging_spec.import_release": "quality.create",
           "supplier_price.propose": "procurement.create", "bom.propose_draft": "bom.create", "crosswalk.link": "products.edit",
-          "packaging_spec.qc_result": "quality.create", "packaging_spec.revision_evidence": "quality.create"}
+          "packaging_spec.qc_result": "quality.create", "packaging_spec.revision_evidence": "quality.create",
+          "formula_release.stability_result": "quality.create"}
 PROPOSALS = {"supplier_price.propose", "bom.propose_draft", "crosswalk.link"}
 PACKAGING_EVIDENCE = {"packaging_spec.qc_result": "packaging_qc_result_payload",
                       "packaging_spec.revision_evidence": "packaging_revision_evidence_payload"}
@@ -193,6 +194,9 @@ async def _apply(db: AsyncSession, cmd: dict, service, user_id) -> dict:
             return {"status": "applied", "entity": "packaging_qc_result", "record_id": await _qc_result(db, p, service, user_id)}
         await _revision_evidence(db, p, user_id)
         return {"status": "applied"}
+    if t == "formula_release.stability_result":   # M60 (INT-121): reviewed stability study of an imported release
+        from app.services.formula_chain_service import apply_stability_result
+        return {"status": "applied", "entity": "formula_release", "record_id": await apply_stability_result(db, cmd["payload"], service, user_id)}
     if t == "recipe.import_formula_release":
         from app.services.formula_import import import_release
         out, _ = await import_release(db, cmd["payload"], service)
