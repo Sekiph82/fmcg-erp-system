@@ -386,7 +386,8 @@ class EdgeDeviceConfigIn(BaseModel):
     options: dict = {}
 
 
-_PROTOCOL_ENUM = {"modbus_tcp": "MODBUS", "tcp_ascii": "SCADA", "rest_poll": "API", "file_drop": "API", "fake": "MANUAL"}
+_PROTOCOL_ENUM = {"modbus_tcp": "MODBUS", "tcp_ascii": "SCADA", "rest_poll": "API", "file_drop": "API", "fake": "MANUAL",
+                  "opcua": "OPC_UA", "modbus_pymodbus": "MODBUS", "serial": "SCADA"}
 
 
 @router.post("/edge/ingest")

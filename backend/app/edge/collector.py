@@ -102,12 +102,16 @@ class Collector:
     async def run(self, stop: Optional[asyncio.Event] = None) -> None:
         stop = stop or asyncio.Event()
         next_flush = 0.0
-        while not stop.is_set():
-            await self.poll_due()
-            if time.monotonic() >= next_flush:
-                await self.flush()
-                next_flush = time.monotonic() + self.cfg.flush_interval_s
-            await asyncio.sleep(0.2)
+        try:
+            while not stop.is_set():
+                await self.poll_due()
+                if time.monotonic() >= next_flush:
+                    await self.flush()
+                    next_flush = time.monotonic() + self.cfg.flush_interval_s
+                await asyncio.sleep(0.2)
+        finally:
+            for d in self.drivers.values():                       # close kept connections (OPC-UA subscriptions)
+                await d.close()
 
 
 def main() -> None:
@@ -115,6 +119,7 @@ def main() -> None:
     ap.add_argument("--config", help="local JSON config (EdgeConfig); omit to fetch the device list from the ERP")
     ap.add_argument("--erp-url", default=os.environ.get("EDGE_ERP_URL"))
     ap.add_argument("--collector-id", default=os.environ.get("EDGE_COLLECTOR_ID", "edge-1"))
+    ap.add_argument("--test-connections", action="store_true", help="read every configured device once, print the result and exit")
     args = ap.parse_args()
     token = os.environ.get("EDGE_API_TOKEN", "")
     logging.basicConfig(level=logging.INFO)
@@ -125,6 +130,11 @@ def main() -> None:
         cfg = asyncio.run(fetch_remote_config(args.erp_url, token, args.collector_id))
     if args.erp_url:
         cfg.erp_url = args.erp_url
+    if args.check_connections:
+        from app.edge.drivers import check_connection
+        results = {d.device_code: asyncio.run(check_connection(d)) for d in cfg.devices}
+        print(json.dumps(results, indent=2))
+        raise SystemExit(0 if all(r["ok"] for r in results.values()) else 1)
     collector = Collector(cfg, EdgeBuffer(cfg.buffer_path), http_transport(cfg, token))
     asyncio.run(collector.run())
 

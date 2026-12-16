@@ -3932,7 +3932,18 @@
   "This connector needs ERP version {min_erp_version} or newer; this server runs {have}.": "This connector needs ERP version {min_erp_version} or newer; this server runs {have}.",
   "Config version not found": "Config version not found",
   "Other installed connectors need this one: {needed_by}.": "Other installed connectors need this one: {needed_by}.",
-  "a cost cannot be negative": "a cost cannot be negative"
+  "a cost cannot be negative": "a cost cannot be negative",
+  "cannot connect to the modbus device ({path})": "cannot connect to the modbus device ({path})",
+  "modbus error reading {tag}: {rr}": "modbus error reading {tag}: {rr}",
+  "modbus needs at least one tag with address like holding:100:2": "modbus needs at least one tag with address like holding:100:2",
+  "modbus rtu needs path = the serial port (e.g. COM3 or /dev/ttyUSB0)": "modbus rtu needs path = the serial port (e.g. COM3 or /dev/ttyUSB0)",
+  "modbus tcp needs host": "modbus tcp needs host",
+  "modbus_pymodbus options.transport must be tcp, rtu or rtu_over_tcp": "modbus_pymodbus options.transport must be tcp, rtu or rtu_over_tcp",
+  "opcua needs host (and port, default 4840)": "opcua needs host (and port, default 4840)",
+  "opcua options.mode must be read or subscribe": "opcua options.mode must be read or subscribe",
+  "opcua: every tag needs address = the NodeId, e.g. ns=2;s=Line1.Weight": "opcua: every tag needs address = the NodeId, e.g. ns=2;s=Line1.Weight",
+  "serial frame_regex is not a valid pattern: {exc}": "serial frame_regex is not a valid pattern: {exc}",
+  "serial needs path = the serial port (e.g. COM3, /dev/ttyUSB0) or a pyserial URL": "serial needs path = the serial port (e.g. COM3, /dev/ttyUSB0) or a pyserial URL"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7867,7 +7878,18 @@
   "This connector needs ERP version {min_erp_version} or newer; this server runs {have}.": "Kiunganishi hiki kinahitaji toleo la ERP {min_erp_version} au jipya zaidi; seva hii inatumia {have}.",
   "Config version not found": "Toleo la usanidi halikupatikana",
   "Other installed connectors need this one: {needed_by}.": "Viunganishi vingine vilivyosakinishwa vinahitaji hiki: {needed_by}.",
-  "a cost cannot be negative": "gharama haiwezi kuwa hasi"
+  "a cost cannot be negative": "gharama haiwezi kuwa hasi",
+  "cannot connect to the modbus device ({path})": "kifaa cha modbus hakipatikani ({path})",
+  "modbus error reading {tag}: {rr}": "hitilafu ya modbus wakati wa kusoma {tag}: {rr}",
+  "modbus needs at least one tag with address like holding:100:2": "modbus inahitaji angalau tagi moja yenye anwani kama holding:100:2",
+  "modbus rtu needs path = the serial port (e.g. COM3 or /dev/ttyUSB0)": "modbus rtu inahitaji path = mlango wa serial (mfano COM3 au /dev/ttyUSB0)",
+  "modbus tcp needs host": "modbus tcp inahitaji host",
+  "modbus_pymodbus options.transport must be tcp, rtu or rtu_over_tcp": "modbus_pymodbus options.transport lazima iwe tcp, rtu au rtu_over_tcp",
+  "opcua needs host (and port, default 4840)": "opcua inahitaji host (na port, chaguo-msingi 4840)",
+  "opcua options.mode must be read or subscribe": "opcua options.mode lazima iwe read au subscribe",
+  "opcua: every tag needs address = the NodeId, e.g. ns=2;s=Line1.Weight": "opcua: kila tagi inahitaji address = NodeId, mfano ns=2;s=Line1.Weight",
+  "serial frame_regex is not a valid pattern: {exc}": "serial frame_regex si muundo halali: {exc}",
+  "serial needs path = the serial port (e.g. COM3, /dev/ttyUSB0) or a pyserial URL": "serial inahitaji path = mlango wa serial (mfano COM3, /dev/ttyUSB0) au URL ya pyserial"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11802,6 +11824,17 @@
   "This connector needs ERP version {min_erp_version} or newer; this server runs {have}.": "Bu bağlayıcı ERP {min_erp_version} veya daha yeni sürüm gerektirir; bu sunucu {have} çalıştırıyor.",
   "Config version not found": "Yapılandırma sürümü bulunamadı",
   "Other installed connectors need this one: {needed_by}.": "Kurulu diğer bağlayıcılar buna ihtiyaç duyuyor: {needed_by}.",
-  "a cost cannot be negative": "maliyet negatif olamaz"
+  "a cost cannot be negative": "maliyet negatif olamaz",
+  "cannot connect to the modbus device ({path})": "modbus cihazına bağlanılamıyor ({path})",
+  "modbus error reading {tag}: {rr}": "{tag} okunurken modbus hatası: {rr}",
+  "modbus needs at least one tag with address like holding:100:2": "modbus için holding:100:2 gibi adresli en az bir etiket gerekir",
+  "modbus rtu needs path = the serial port (e.g. COM3 or /dev/ttyUSB0)": "modbus rtu için path = seri port gerekir (örn. COM3 veya /dev/ttyUSB0)",
+  "modbus tcp needs host": "modbus tcp için host gerekir",
+  "modbus_pymodbus options.transport must be tcp, rtu or rtu_over_tcp": "modbus_pymodbus options.transport tcp, rtu veya rtu_over_tcp olmalıdır",
+  "opcua needs host (and port, default 4840)": "opcua için host gerekir (ve port, varsayılan 4840)",
+  "opcua options.mode must be read or subscribe": "opcua options.mode read veya subscribe olmalıdır",
+  "opcua: every tag needs address = the NodeId, e.g. ns=2;s=Line1.Weight": "opcua: her etiket için address = NodeId gerekir, örn. ns=2;s=Line1.Weight",
+  "serial frame_regex is not a valid pattern: {exc}": "serial frame_regex geçerli bir desen değil: {exc}",
+  "serial needs path = the serial port (e.g. COM3, /dev/ttyUSB0) or a pyserial URL": "serial için path = seri port (örn. COM3, /dev/ttyUSB0) veya bir pyserial URL'si gerekir"
  }
 }

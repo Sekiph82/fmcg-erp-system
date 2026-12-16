@@ -29,7 +29,7 @@ def test_marketplace_status_is_derived_from_registry():
 
 
 def test_catalog_entries_without_code_are_coming_soon_and_never_executable():
-    for code in ("quickbooks", "xero", "sage", "dhl_express", "opc_ua"):
+    for code in ("quickbooks", "xero", "sage", "dhl_express"):
         cap = get_capability_by_connector_code(code)
         assert cap.status == St.PLANNED and marketplace_status(cap) == "coming_soon"
         assert not can_execute_in_environment(cap, environment="development")
@@ -151,5 +151,5 @@ def test_commerce_and_regulatory_entries_follow_the_code():
     assert "polling only" in g("JUMIA_SELLER").notes.lower() or "polling" in g("JUMIA_SELLER").notes.lower()
     assert "oscu" in g("ETIMS").notes and not g("ETIMS").production_execution_allowed      # unverified against KRA: not production-approved
     assert g("BANK_API").status == St.SIMULATED_ONLY and g("BANK_API_DIRECT").live_capable and "not built" in g("BANK_API_DIRECT").notes
-    assert g("EDGE_COLLECTOR").status == St.LIVE_READY and "pending" in g("EDGE_COLLECTOR").notes
+    assert g("EDGE_COLLECTOR").status == St.LIVE_READY and "simulators" in g("EDGE_COLLECTOR").notes
     assert g("KEBS").credential_store == "none" and "no external API" in g("KEBS").notes
