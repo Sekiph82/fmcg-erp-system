@@ -299,3 +299,30 @@ async def test_pesapal_and_stripe_both_active_route_by_currency_and_link(sim):
         # the public page shows the routed provider and lists both
         view = await pl.pls.public_view(db, await pl.pls.resolve(db, w.token))
         assert view["providers"]["card_provider"] == "PESAPAL" and set(view["providers"]["card_providers"]) == {"PESAPAL", "STRIPE"}
+
+
+@DB
+@pytest.mark.asyncio
+async def test_currency_without_a_routing_rule_is_refused_until_configured(sim):
+    from app.db.session import AsyncSessionLocal
+    from app.models.payments_hub import PaymentLink
+    from app.services import card_payment_service as cards
+    from tests.test_m48_s01_t010_card_payments import _world
+    w = await _world(total="5000.00", currency="KES")
+    async with AsyncSessionLocal() as db:
+        await _enable(db, w)
+        fin1 = SimpleNamespace(id=w.fin1, email="fin1@example.com", full_name="POVU Finance Officer")
+        await cards.save_routing(db, fin1, {"USD": "STRIPE"}, None, {})            # KES has no rule and there is no default
+        await db.commit()
+    async with AsyncSessionLocal() as db:
+        link = await cards._lock(db, PaymentLink, w.link)
+        with pytest.raises(cards.CardError) as e:
+            await cards.start_checkout(db, link, None, None, None, provider_name="STRIPE")
+        assert e.value.status == 422 and "KES" in str(e.value)
+        await db.rollback()
+    async with AsyncSessionLocal() as db:
+        fin1 = SimpleNamespace(id=w.fin1, email="fin1@example.com", full_name="POVU Finance Officer")
+        await cards.save_routing(db, fin1, {"KES": "STRIPE"}, None, {})
+        await db.commit()
+    pid, _sid = await _checkout(w)                                                  # configured: the checkout starts
+    assert pid

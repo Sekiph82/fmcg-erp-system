@@ -3950,7 +3950,8 @@
   "artifact not found or not uploaded yet": "artifact not found or not uploaded yet",
   "RetestRequest already resolved": "RetestRequest already resolved",
   "A passed retest needs a new retest date in the future": "A passed retest needs a new retest date in the future",
-  "Finding not found": "Finding not found"
+  "Finding not found": "Finding not found",
+  "No card provider is configured for {currency}. Set the card routing first.": "No card provider is configured for {currency}. Set the card routing first."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7903,7 +7904,8 @@
   "artifact not found or not uploaded yet": "faili haijapatikana au bado halijapakiwa",
   "RetestRequest already resolved": "Ombi la kupima upya tayari limeshughulikiwa",
   "A passed retest needs a new retest date in the future": "Jaribio la kupima upya lililofaulu linahitaji tarehe mpya ya baadaye ya kupima upya",
-  "Finding not found": "Matokeo hayajapatikana"
+  "Finding not found": "Matokeo hayajapatikana",
+  "No card provider is configured for {currency}. Set the card routing first.": "Hakuna mtoa huduma wa kadi aliyewekwa kwa {currency}. Weka uelekezaji wa kadi kwanza."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11856,6 +11858,7 @@
   "artifact not found or not uploaded yet": "dosya bulunamadı veya henüz yüklenmedi",
   "RetestRequest already resolved": "Yeniden test talebi zaten sonuçlandı",
   "A passed retest needs a new retest date in the future": "Başarılı bir yeniden test için gelecekte yeni bir yeniden test tarihi gerekir",
-  "Finding not found": "Bulgu bulunamadı"
+  "Finding not found": "Bulgu bulunamadı",
+  "No card provider is configured for {currency}. Set the card routing first.": "{currency} için kart sağlayıcısı yapılandırılmamış. Önce kart yönlendirmesini ayarlayın."
  }
 }
