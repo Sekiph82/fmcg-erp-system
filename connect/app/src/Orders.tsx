@@ -40,6 +40,7 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
   const [search, setSearch] = useState("");
   const [items, setItems] = useState<Item[]>([]);
   const [currency, setCurrency] = useState("");
+  const [suppliedBy, setSuppliedBy] = useState("");   // M60.G10: the dealer whose price list and stock this retailer sees
   const [cart, setCart] = useState<Record<string, number>>({});
   const [names, setNames] = useState<Record<string, string>>({});
   const [pay, setPay] = useState<{ allowed: string[]; default: string }>();
@@ -79,8 +80,8 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
   useEffect(() => {
     if (view !== "new") return;
     const id = setTimeout(() => run(async () => {
-      const c = await call<{ currency: string; items: Item[] }>(`catalog?search=${encodeURIComponent(search)}`);
-      setItems(c.items); setCurrency(c.currency);
+      const c = await call<{ currency: string; items: Item[]; supplied_by?: string }>(`catalog?search=${encodeURIComponent(search)}`);
+      setItems(c.items); setCurrency(c.currency); setSuppliedBy(c.supplied_by ?? "");
       setNames((n) => ({ ...n, ...Object.fromEntries(c.items.map((i) => [i.product_id, i.name])) }));
     }), 300);
     return () => clearTimeout(id);
@@ -103,6 +104,7 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
               <span className="muted">{money(o.currency, o.total)}</span></button></li>))}</ul>)}
       </>)}
       {view === "new" && (<>
+        {suppliedBy && <span className="muted">{t("dealer.suppliedBy")}: {suppliedBy}</span>}
         <input type="search" aria-label={t("orders.search")} placeholder={t("orders.search")} value={search} onChange={(e) => setSearch(e.target.value)} />
         <ul className="order-list">{items.map((i) => (
           <li key={i.product_id} className="card">
@@ -161,7 +163,7 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
                   catch (x) { w?.close(); setErr(x instanceof Error ? x.message : t("orders.failed")); }
                   setBusy(false); }}>{t("orders.pay")}</button>}</span>))}
           {/* M54.S02.T001: the partner may withdraw the order until staff confirm it; after that the sales team decides */}
-          {status(detail.status) === "DRAFT" && <Button size="md" kind="secondary" disabled={busy}
+          {["DRAFT", "PENDING"].includes(status(detail.status)) && <Button size="md" kind="secondary" disabled={busy}
             onClick={() => window.confirm(t("orders.cancelAsk")) && run(async () => {
               await call(`orders/${detail.id}/cancel`, {}); setDetail(await call<Detail>(`orders/${detail.id}`)); })}>{t("orders.cancel")}</Button>}
           <Button size="md" kind="primary" onClick={() => {

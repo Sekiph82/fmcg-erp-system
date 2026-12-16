@@ -1,0 +1,77 @@
+{
+  "sha": "093df53186bb38bd195333824f5e7132d4ded26f",
+  "code_state_start": {
+    "sha": "093df53186bb38bd195333824f5e7132d4ded26f",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/portal_self.py",
+      " M backend/app/core/external_auth.py",
+      " M backend/app/core/module_registry.py",
+      " M backend/app/services/connect_partner_events.py",
+      " M backend/app/services/dealer_network.py",
+      " M backend/tests/m60_g10_support.py",
+      "?? backend/app/api/v1/endpoints/dealer_network.py",
+      "?? backend/app/api/v1/endpoints/dealer_self.py",
+      "?? backend/tests/test_m60_g10_dealer_routing_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "093df53186bb38bd195333824f5e7132d4ded26f",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/portal_self.py",
+      " M backend/app/core/external_auth.py",
+      " M backend/app/core/module_registry.py",
+      " M backend/app/services/connect_partner_events.py",
+      " M backend/app/services/dealer_network.py",
+      " M backend/tests/m60_g10_support.py",
+      "?? backend/app/api/v1/endpoints/dealer_network.py",
+      "?? backend/app/api/v1/endpoints/dealer_self.py",
+      "?? backend/tests/test_m60_g10_dealer_routing_db.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "g10_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m60_g10_dealer_routing_db.py",
+      "flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "m48r_e8692dd84941fc66dd2f",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [],
+        "startswith": []
+      },
+      "summary": "2 passed, 113 warnings in 90.95s (0:01:30)",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

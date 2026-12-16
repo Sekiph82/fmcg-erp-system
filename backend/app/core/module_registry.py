@@ -488,6 +488,8 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="tpm", route_prefix="/tpm", import_path="app.api.v1.endpoints.tpm", tags=('tpm',)),
     EndpointRouteDefinition(key="portal", route_prefix="/portal", import_path="app.api.v1.endpoints.portal", tags=('portal',)),
     EndpointRouteDefinition(key="portal_self", route_prefix="/portal-self", import_path="app.api.v1.endpoints.portal_self", tags=('portal-self',), external_realm=True),
+    EndpointRouteDefinition(key="dealer_network", route_prefix="/dealer-network", import_path="app.api.v1.endpoints.dealer_network", tags=('dealer-network',)),
+    EndpointRouteDefinition(key="dealer_self", route_prefix="/dealer-self", import_path="app.api.v1.endpoints.dealer_self", tags=('dealer-self',), external_realm=True),
     EndpointRouteDefinition(key="supplier_portal", route_prefix="/supplier-portal", import_path="app.api.v1.endpoints.supplier_portal", tags=('supplier-portal',)),
     EndpointRouteDefinition(key="supplier_self", route_prefix="/supplier-self", import_path="app.api.v1.endpoints.supplier_self", tags=('supplier-self',), external_realm=True),
     EndpointRouteDefinition(key="dunning", route_prefix="/dunning", import_path="app.api.v1.endpoints.dunning", tags=('dunning',)),

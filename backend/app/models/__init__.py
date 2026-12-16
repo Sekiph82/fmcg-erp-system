@@ -62,6 +62,7 @@ from app.models.quality import (
 
 # ── Distribution layer (must load before sales) ───────────────────────────────
 from app.models.distribution import Distributor, DistributorPricingTier
+from app.models import dealer_network  # noqa: F401  M60.G10
 from app.models.secondary_sales import (
     RetailerMaster, SecondarySalesHeader, SecondarySalesLine, DistributorInventorySnapshot,
 )

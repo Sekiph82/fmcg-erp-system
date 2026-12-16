@@ -28,7 +28,7 @@ from app.core.config import settings
 from app.db.session import get_db
 from app.models.portal import PortalActivityType, PortalUser, PortalUserRole, phone_e164
 from app.schemas.portal import PortalClaimCreate
-from app.services import portal_service as svc
+from app.services import dealer_network, portal_service as svc
 
 public = APIRouter()   # sign-in endpoints (no session yet)
 router = APIRouter()   # everything else: signed-in portal user only
@@ -98,6 +98,19 @@ def _distributor_id(user: PortalUser):
         return uuid.UUID(user.account.linked_distributor_id) if user.account.linked_distributor_id else None
     except ValueError:
         return None
+
+
+async def _dealer_context(db: AsyncSession, user: PortalUser, customer) -> dict:
+    """M60.G10: is this account a dealer (dealer screens in CONNECT), or a retailer served by one (who supplies it)."""
+    from app.models.distribution import Distributor, DistributorStatus
+    from app.services import dealer_network as dn
+
+    dist = _distributor_id(user)
+    d = await db.get(Distributor, dist) if dist else None
+    if d is not None and d.status == DistributorStatus.ACTIVE:
+        return {"is_dealer": True, "dealer_name": d.name, "supplied_by": None}
+    serving = await dn.assigned_dealer(db, customer.id) if customer is not None and customer.is_active else None
+    return {"is_dealer": False, "dealer_name": None, "supplied_by": {"name": serving.name, "phone": serving.phone} if serving else None}
 
 
 def _me(user: PortalUser, customer=None) -> dict:
@@ -318,7 +331,7 @@ async def me(user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession =
         customer = await db.get(Customer, uuid.UUID(cid)) if cid else None
     except ValueError:
         customer = None
-    return {**_me(user, customer), "linked": customer is not None and customer.is_active}
+    return {**_me(user, customer), "linked": customer is not None and customer.is_active, **await _dealer_context(db, user, customer)}
 
 
 class WebIdentityIn(BaseModel):
@@ -374,11 +387,17 @@ async def catalog(search: Optional[str] = Query(None, max_length=100), page: int
     from app.models.master import Product
 
     customer = await _customer(db, user)
+    dist = _distributor_id(user)
+    serving = None if dist else await dealer_network.assigned_dealer(db, customer.id)
+    if serving is not None:   # M60.G10: a retailer sees its dealer's own price list and stock, not the company's
+        items, more = await dealer_network.dealer_catalog(db, serving, search, page)
+        show = bool(user.account.can_view_prices)
+        return {"currency": customer.currency, "page": page, "has_more": more, "supplied_by": serving.name,
+                "items": [{**{k: v for k, v in i.items() if k != "price"}, "unit_price": float(i["price"]) if show else None} for i in items]}
     q = select(Product).where(Product.is_active.is_(True))
     if search:
         like = f"%{search.strip()}%"
         q = q.where(or_(Product.name.ilike(like), Product.sku.ilike(like)))
-    dist = _distributor_id(user)
     from app.services import atp_service
 
     # page over the orderable products: a product without a price is skipped BEFORE paging, so unpriced products that sort
@@ -448,7 +467,13 @@ async def quote_order(body: OrderIn, user: PortalUser = Depends(ext.get_portal_u
     if user.role_type not in ORDERING_ROLES:
         raise HTTPException(403, "Your portal role cannot place orders.")
     customer = await _customer(db, user)
-    priced, method = await _priced(db, body, customer, _distributor_id(user))
+    dist = _distributor_id(user)
+    serving = None if dist else await dealer_network.assigned_dealer(db, customer.id)
+    if serving is not None:
+        priced = await dealer_network.price_lines(db, serving, body.lines)
+        method = "cash"
+    else:
+        priced, method = await _priced(db, body, customer, dist)
     show = bool(user.account.can_view_prices)
     lines = [{"product_id": str(p.id), "sku": p.sku, "name": p.name, "quantity": float(q), "uom": p.uom.value,
               "unit_price": float(price) if show else None, "line_total": float(q * price) if show else None} for p, q, price in priced]
@@ -466,12 +491,28 @@ async def place_order(body: OrderIn, user: PortalUser = Depends(ext.get_portal_u
     customer = await _customer(db, user)
     if body.requested_delivery_date < date.today():
         raise HTTPException(422, "The delivery date cannot be in the past.")
+    dist = _distributor_id(user)
+    serving = None if dist else await dealer_network.assigned_dealer(db, customer.id)
+    if serving is not None:   # M60.G10: the retailer's dealer fulfils it; it is the dealer's sale, not a company sales order
+        priced = await dealer_network.price_lines(db, serving, body.lines)
+        order, dup = await dealer_network.place_order(
+            db, serving, customer, priced, client_ref=body.client_ref, delivery_date=body.requested_delivery_date, payment_method="cash",
+            notes=body.notes, placed_by=f"{user.full_name} ({'POVU CONNECT' if getattr(user, 'via_connect', False) else 'Portal'})")
+        await svc._log_activity(db, str(user.id), str(user.portal_account_id), PortalActivityType.SUBMIT_ORDER, "dealer_order", str(order.id))
+        await db.commit()
+        show = bool(user.account.can_view_prices)
+        return {"id": str(order.id), "order_no": order.order_no, "status": order.status, "currency": order.currency,
+                "total": float(order.total) if show else None, "promotions": [], "duplicate": dup, "supplied_by": serving.name}
     offline_id = f"portal:{user.account.id}:{body.client_ref}"
     existing = (await db.execute(select(SalesOrder).where(SalesOrder.offline_id == offline_id))).scalar_one_or_none()
     if existing is not None:  # same submission again (double click, retry): the first order, never a second
         return {"id": str(existing.id), "order_no": existing.order_no, "status": existing.status.value, "duplicate": True}
-    dist = _distributor_id(user)
     priced, method = await _priced(db, body, customer, dist)
+    if dist is not None and method == "credit":   # M60.G10: a dealer's own credit purchase is checked against its limit when it orders
+        from app.models.distribution import Distributor
+        d = await db.get(Distributor, dist)
+        if d is not None:
+            await dealer_network.check_dealer_credit(db, d, sum((q * pr for _, q, pr in priced), Decimal("0")))
     so = SalesOrder(order_no=f"WEB-{date.today():%y%m%d}-{secrets.token_hex(5).upper()}", customer_id=customer.id,
                     order_date=date.today(), requested_delivery_date=body.requested_delivery_date,
                     status=SOStatus.DRAFT, currency=customer.currency, payment_method=PaymentMethod(method),
@@ -527,7 +568,10 @@ async def my_promotions(user: PortalUser = Depends(ext.get_portal_user), db: Asy
 
 @router.get("/payment-options")
 async def get_payment_options(user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
-    return payment_options(await _customer(db, user))
+    customer = await _customer(db, user)
+    if _distributor_id(user) is None and await dealer_network.assigned_dealer(db, customer.id) is not None:
+        return {"allowed": ["cash"], "default": "cash", "prepaid": False, "terms_days": 0, "credit_limit": None}   # paid to the dealer on delivery
+    return payment_options(customer)
 
 
 @router.post("/orders/{order_id}/pay-mpesa", status_code=201)
@@ -589,12 +633,41 @@ async def pay_mpesa(order_id: uuid.UUID, user: PortalUser = Depends(ext.get_port
 @router.get("/orders")
 async def orders(status: Optional[str] = Query(None, max_length=20), page: int = Query(1, ge=1, le=500),
                  user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
-    await _customer(db, user)
+    customer = await _customer(db, user)
     rows = await svc.get_portal_orders(db, user.account, status=status, skip=(page - 1) * 50, limit=50)
+    if _distributor_id(user) is None:   # M60.G10: orders routed to the dealer are listed with the company's own
+        from app.models.dealer_network import DealerOrder
+        dq = select(DealerOrder).where(DealerOrder.customer_id == customer.id)
+        if status:
+            dq = dq.where(DealerOrder.status == status.upper())
+        mine = (await db.execute(dq.order_by(DealerOrder.order_date.desc(), DealerOrder.created_at.desc()).offset((page - 1) * 50).limit(50))).scalars().all()
+        if mine:
+            rows = sorted([*rows, *[dealer_network.order_out(o, with_lines=False) for o in mine]],
+                          key=lambda r: str(r["order_date"]), reverse=True)[:50]
     if not user.account.can_view_prices:
         for r in rows:
             r["total"] = None
     return rows
+
+
+DEALER_STAGE = {"PENDING": "received", "ACCEPTED": "confirmed", "DELIVERED": "delivered", "REJECTED": "cancelled", "CANCELLED": "cancelled"}
+
+
+async def _dealer_order_detail(db: AsyncSession, customer, order_id: uuid.UUID, show_prices: bool) -> Optional[dict]:
+    """An order the retailer's dealer handles, shaped like a company order so CONNECT shows it the same way (no invoice, no van)."""
+    from app.models.dealer_network import DealerOrder
+    from app.models.distribution import Distributor
+
+    o = (await db.execute(select(DealerOrder).where(DealerOrder.id == order_id, DealerOrder.customer_id == customer.id))).scalar_one_or_none()
+    if o is None:
+        return None
+    await db.refresh(o, ["lines"])
+    out = dealer_network.order_out(o, await dealer_network.product_names(db, [l.product_id for l in o.lines]), show_prices=show_prices)
+    out["supplied_by"] = (await db.get(Distributor, o.distributor_id)).name
+    out["tracking"] = {"stage": DEALER_STAGE[o.status], "stages": ["received", "confirmed", "delivered"], "eta_date": o.requested_delivery_date.isoformat(),
+                       "delivered_at": o.delivered_at.isoformat() if o.delivered_at else None, "eta": None, "stops_before": None}
+    out["invoices"] = []
+    return out
 
 
 @router.get("/orders/{order_id}")
@@ -602,9 +675,12 @@ async def order_detail(order_id: uuid.UUID, user: PortalUser = Depends(ext.get_p
                        db: AsyncSession = Depends(get_db)):
     from app.models.master import Product
 
-    await _customer(db, user)
+    customer = await _customer(db, user)
     order = await svc.get_portal_order_detail(db, user.account, str(order_id))
     if not order:
+        dealer_order = await _dealer_order_detail(db, customer, order_id, bool(user.account.can_view_prices))
+        if dealer_order:
+            return dealer_order
         raise HTTPException(404, "Order not found")
     from app.models.sales import SalesOrder
     from app.services.delivery_eta import order_tracking
@@ -631,9 +707,11 @@ async def cancel_order(order_id: uuid.UUID, user: PortalUser = Depends(ext.get_p
 
     if user.role_type not in ORDERING_ROLES:
         raise HTTPException(403, "Your portal role cannot change orders.")
-    await _customer(db, user)
+    customer = await _customer(db, user)
     if not await svc.get_portal_order_detail(db, user.account, str(order_id)):
-        raise HTTPException(404, "Order not found")
+        o = await dealer_network.cancel_by_retailer(db, customer.id, order_id)   # 404 when it is not this retailer's dealer order
+        await db.commit()
+        return {"id": str(o.id), "order_no": o.order_no, "status": o.status}
     so = (await db.execute(select(SalesOrder).where(SalesOrder.id == order_id).with_for_update()
                            .execution_options(populate_existing=True))).scalar_one()   # staff may be confirming it right now
     if so.status == SOStatus.CANCELLED:

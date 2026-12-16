@@ -1,0 +1,221 @@
+{
+  "sha": "093df53186bb38bd195333824f5e7132d4ded26f",
+  "code_state_start": {
+    "sha": "093df53186bb38bd195333824f5e7132d4ded26f",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/portal_self.py",
+      " M backend/app/core/external_auth.py",
+      " M backend/app/core/module_registry.py",
+      " M backend/app/services/connect_partner_events.py",
+      " M backend/app/services/dealer_network.py",
+      " M backend/tests/m60_g10_support.py",
+      "?? backend/app/api/v1/endpoints/dealer_network.py",
+      "?? backend/app/api/v1/endpoints/dealer_self.py",
+      "?? backend/tests/test_m60_g10_connect_paths.py",
+      "?? backend/tests/test_m60_g10_dealer_routing_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "093df53186bb38bd195333824f5e7132d4ded26f",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/portal_self.py",
+      " M backend/app/core/external_auth.py",
+      " M backend/app/core/module_registry.py",
+      " M backend/app/services/connect_partner_events.py",
+      " M backend/app/services/dealer_network.py",
+      " M backend/tests/m60_g10_support.py",
+      "?? backend/app/api/v1/endpoints/dealer_network.py",
+      "?? backend/app/api/v1/endpoints/dealer_self.py",
+      "?? backend/tests/test_m60_g10_connect_paths.py",
+      "?? backend/tests/test_m60_g10_dealer_routing_db.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "g10_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 7
+  },
+  "results": [
+    {
+      "file": "test_m36_s04_t004_portal_ticket_files_db.py",
+      "flags": [
+        "M36_S04_T004_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M36_S04_T004_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m36_s04_t004_a9c9099af9e5723c9f0828eb",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m36_s04_t004_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 1 warning in 21.39s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m38_s01_distributor_portal_db.py",
+      "flags": [
+        "M38_S01_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M38_S01_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m38_s01_7ebbee8d569f3cf2ccdafe9e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m38_s01_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "6 passed, 128 warnings in 65.60s (0:01:05)",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m54_connect_live_delivery_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_787648e350f1b0e117f6",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 77 warnings in 42.88s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m54_connect_notices_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c4d2682439ddd272267b",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 8 warnings in 9.13s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m54_connect_orders_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_d982ed78b35d60b62596",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 81 warnings in 38.59s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g10_dealer_model_db.py",
+      "flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "m48r_f8f2a47798cfde095fc2",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [],
+        "startswith": []
+      },
+      "summary": "4 passed, 1 warning in 31.66s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g10_dealer_routing_db.py",
+      "flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "m48r_5e466f5e1fa335b4d084",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [],
+        "startswith": []
+      },
+      "summary": "2 passed, 113 warnings in 73.75s (0:01:13)",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

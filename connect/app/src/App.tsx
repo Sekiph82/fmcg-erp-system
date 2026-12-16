@@ -14,16 +14,18 @@ import Conversation from "./Conversation";
 import Profile from "./Profile";
 import NewChat from "./NewChat";
 import Orders from "./Orders";
+import Dealer from "./Dealer";
+import DealerIcon from "@vector-im/compound-design-tokens/assets/web/icons/home";
 import VanMap from "./VanMap";
 import { roomTitle, nameOf, unread, useClientTick } from "./rooms";
 import Call, { RTC_NOTIFY, callMembers } from "./Call";
 
 // ERP pages open in POVU ERP itself; the ERP decides what this account may see.
 const ERP = (import.meta.env.VITE_ERP_URL as string | undefined) ?? "http://localhost:3000";
-type Tab = "chats" | "calls" | "orders" | "vans" | "alerts" | "profile";
+type Tab = "chats" | "calls" | "orders" | "dealer" | "vans" | "alerts" | "profile";
 const TABS: { id: Tab; icon: typeof ChatIcon; label: Key }[] = [
   { id: "chats", icon: ChatIcon, label: "tab.chats" }, { id: "calls", icon: CallIcon, label: "tab.calls" },
-  { id: "orders", icon: OrdersIcon, label: "tab.orders" }, { id: "vans", icon: VansIcon, label: "tab.vans" },
+  { id: "orders", icon: OrdersIcon, label: "tab.orders" }, { id: "dealer", icon: DealerIcon, label: "tab.dealer" }, { id: "vans", icon: VansIcon, label: "tab.vans" },
   { id: "alerts", icon: AlertsIcon, label: "tab.alerts" },
   { id: "profile", icon: ProfileIcon, label: "tab.profile" },
 ];
@@ -94,15 +96,22 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
     return () => { c.off(sdk.RoomStateEvent.Events, look); c.off(sdk.ClientEvent.Sync, look); };
   }, [c]);
   const me = c?.getUserId() ?? null;
+  const [isDealer, setIsDealer] = useState(false);   // the ERP says whether this partner account is a dealer (M60.G10)
+  useEffect(() => {
+    if (!isPartner(me)) return;
+    fetch(`${BASE_URL}/erp-api/api/v1/portal-self/me`, { headers: { Authorization: `Bearer ${c!.getAccessToken()}` } })
+      .then((r) => (r.ok ? r.json() : null)).then((j) => setIsDealer(Boolean(j?.is_dealer))).catch(() => {});
+  }, [me]);
   useEffect(() => {   // partners get their POVU Assistant chat (made by the ERP on first use, kept afterwards)
     if (!isPartner(me)) return;
     fetch(`${BASE_URL}/erp-api/api/v1/portal-self/assistant`, { method: "POST", headers: { Authorization: `Bearer ${c!.getAccessToken()}` } })
       .catch(() => {});   // offline or CONNECT not live: the next start tries again
   }, [me]);
+  useEffect(() => { if (isDealer && openOrder) setTab("dealer"); }, [isDealer]);   // a tapped dealer notice opens the dealer inbox
   if (!c) return null;   // signed out: App switches to the login screen
   const offline = [sdk.SyncState.Error, sdk.SyncState.Reconnecting].includes(c.getSyncState()!);
   const partner = isPartner(c.getUserId());
-  const tabs = partner ? TABS.filter((x) => x.id !== "alerts") : TABS.filter((x) => x.id !== "vans" && (!isSupplier(c.getUserId()) || (x.id !== "alerts" && x.id !== "orders")));   // the van map is for customers
+  const tabs = partner ? TABS.filter((x) => x.id !== "alerts" && (x.id !== "dealer" || isDealer)) : TABS.filter((x) => x.id !== "vans" && x.id !== "dealer" && (!isSupplier(c.getUserId()) || (x.id !== "alerts" && x.id !== "orders")));   // the van map is for customers
   const total = c.getRooms().reduce((n, r) => n + (r.getMyMembership() === "join" ? unread(r) : 0), 0);
 
   if (call) return <Call roomId={call.roomId} video={call.video} onClose={() => setCall(undefined)} />;
@@ -126,6 +135,7 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
         {tab === "chats" && <ChatList onOpen={setRoomId} onNew={() => setNewChat(true)} />}
         {tab === "calls" && <CallsTab onJoin={(id) => setCall({ roomId: id, video: true })} />}
         {tab === "orders" && (partner ? <Orders key={orderStart} start={orderStart > 0} open={orderStart ? undefined : openOrder} preset={orderStart ? undefined : preset} /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
+        {tab === "dealer" && partner && isDealer && <Dealer open={openOrder} />}
         {tab === "vans" && partner && <VanMap />}
         {tab === "alerts" && !partner && <ErpPanel text="alerts.text" path="/dashboard/notification-center" />}
         {tab === "profile" && <Profile onSignedOut={onSignedOut} />}

@@ -38,6 +38,10 @@ class Distributor(Base, TimestampMixin):
     warehouse_id = Column(UUID(as_uuid=True), ForeignKey("warehouses.id", ondelete="SET NULL"), nullable=True)
     warehouse = relationship("Warehouse")
 
+    # M60.G10 dealer network: wholesale tier, and the customer record the dealer buys from the company under (credit limit and terms live there)
+    tier_id = Column(UUID(as_uuid=True), ForeignKey("dealer_tiers.id", ondelete="SET NULL"), nullable=True)
+    customer_id = Column(UUID(as_uuid=True), ForeignKey("customers.id", ondelete="SET NULL", use_alter=True, name="fk_distributors_customer_id"), nullable=True)
+
     # Relationships
     customers = relationship("Customer", back_populates="distributor",
                              primaryjoin="Customer.distributor_id == Distributor.id",
