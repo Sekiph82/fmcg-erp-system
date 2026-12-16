@@ -251,6 +251,7 @@ function QCInspectionsTab() {
 }
 
 const QualityCertsPage      = dynamic(() => import("@/app/dashboard/quality/certificates/page"),         { ssr: false });
+const QualityKebsPage        = dynamic(() => import("@/app/dashboard/quality/kebs/page"),                  { ssr: false });
 const QualityParamsPage     = dynamic(() => import("@/app/dashboard/quality/parameters/page"),           { ssr: false });
 const QualityComplaintsPage = dynamic(() => import("@/app/dashboard/quality/consumer-complaints/page"),  { ssr: false });
 const QualityReportsPage    = dynamic(() => import("@/app/dashboard/quality/reports/page"),              { ssr: false });
@@ -264,6 +265,7 @@ export default function QualityPage() {
   const tabs = [
     { key: "inspections",        label: tx("Inspections"),         permission: "quality.view", content: <QCInspectionsTab /> },
     { key: "certificates",       label: tx("Certificates"),        permission: "quality.view", content: <QualityCertsPage /> },
+    { key: "kebs",               label: tx("KEBS permits"),        permission: "quality.view", content: <QualityKebsPage /> },
     { key: "parameters",         label: tx("Parameters"),          permission: "quality.view", content: <QualityParamsPage /> },
     { key: "consumer-complaints",label: tx("Consumer Complaints"), permission: "consumer_complaints.view", content: <QualityComplaintsPage /> },
     { key: "reports",            label: tx("Reports"),             permission: "quality.view", content: <QualityReportsPage /> },

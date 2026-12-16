@@ -109,6 +109,7 @@ async def create_cert(payload: CertIn, db: AsyncSession = Depends(get_db), curre
         renewal_notes=payload.renewal_notes,
     )
     db.add(cert)
+    await db.flush()   # the audit entry needs cert.id (it was None before, so registering a certificate failed with a 500)
     # Audit entry
     entry = CertAuditEntry(
         cert_id=cert.id,

@@ -1,0 +1,24 @@
+[
+ {
+  "check": "g9-kebs-order-override",
+  "viewport": "desktop",
+  "route": "/dashboard/sales/orders/44e52bd1-38fe-422d-a619-b8341b5828fc",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "409 warning listed the SKU; continue needs a reason; confirmed with the override reason",
+  "console_errors": [],
+  "bad_api_responses": []
+ },
+ {
+  "check": "g9-kebs-order-override",
+  "viewport": "mobile",
+  "route": "/dashboard/sales/orders/336fb85c-7186-490c-bdef-e25cbcbef4db",
+  "ok": true,
+  "axe": [],
+  "no_sideways_scroll": true,
+  "action": "409 warning listed the SKU; continue needs a reason; confirmed with the override reason",
+  "console_errors": [],
+  "bad_api_responses": []
+ }
+]

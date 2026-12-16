@@ -21,6 +21,8 @@ export default function SODetailPage() {
   const qc = useQueryClient();
   const { toasts, toast, dismiss } = useToast();
 
+  const [kebsGaps, setKebsGaps] = useState<{ sku: string; name: string; problem: string; permit_no: string | null; expired_on: string | null }[] | null>(null);
+  const [kebsReason, setKebsReason] = useState("");
   const [showAllocate, setShowAllocate] = useState(false);
   const [allocWarehouse, setAllocWarehouse] = useState("");
   const [allocPartial, setAllocPartial] = useState(false);
@@ -61,9 +63,14 @@ export default function SODetailPage() {
   const warehouseOpts = warehouses.map((w: any) => ({ value: w.id, label: w.name }));
 
   const confirmMut = useMutation({
-    mutationFn: () => salesApi.confirmOrder(id),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["sales-order", id] }); qc.invalidateQueries({ queryKey: ["sales-order-atp", id] }); toast("success", xlate("Order confirmed")); },
-    onError: (e) => toast("error", extractApiError(e)),
+    mutationFn: (kebsReason?: string) => salesApi.confirmOrder(id, kebsReason),
+    onSuccess: () => { setKebsGaps(null); setKebsReason(""); qc.invalidateQueries({ queryKey: ["sales-order", id] }); qc.invalidateQueries({ queryKey: ["sales-order-atp", id] }); toast("success", xlate("Order confirmed")); },
+    onError: (e) => {
+      // M60 INT-097: a missing/expired KEBS permit answers 409 with the SKUs; a compliance manager can continue with a written reason
+      const d = (e as { response?: { data?: { detail?: { code?: string; items?: typeof kebsGaps } } } })?.response?.data?.detail;
+      if (d && typeof d === "object" && d.code === "KEBS_PERMIT_WARNING") { setKebsGaps(d.items ?? []); return; }
+      toast("error", extractApiError(e));
+    },
   });
 
   const discountMut = useMutation({
@@ -205,7 +212,7 @@ export default function SODetailPage() {
             </>
           )}
           {canConfirm && !["PENDING_DISCOUNT", "DISCOUNT_REJECTED"].includes(so.approval_status ?? "") && (
-            <Button onClick={() => confirmMut.mutate()} disabled={confirmMut.isPending}>{xlate("Confirm")}</Button>
+            <Button onClick={() => confirmMut.mutate(undefined)} disabled={confirmMut.isPending}>{xlate("Confirm")}</Button>
           )}
           {canAllocate && (
             <Button onClick={() => setShowAllocate(true)}>{xlate("Allocate Stock")}</Button>
@@ -440,6 +447,22 @@ export default function SODetailPage() {
       )}
 
       {/* Allocate Modal */}
+      <Modal open={kebsGaps !== null} onClose={() => setKebsGaps(null)} title={xlate("KEBS permit warning")}>
+        <div className="space-y-4" data-testid="kebs-override">
+          <p className="text-sm text-gray-600">{xlate("These products have no valid KEBS permit. A compliance manager can confirm the order anyway with a written reason; it is recorded in the audit log.")}</p>
+          <ul className="text-sm space-y-1">
+            {(kebsGaps ?? []).map((g) => (
+              <li key={g.sku}><span className="font-medium">{g.sku}</span> {g.name} · {g.problem === "EXPIRED" ? xlate("permit expired") : xlate("no permit")}{g.expired_on ? ` (${g.expired_on})` : ""}</li>
+            ))}
+          </ul>
+          <Input label={xlate("Reason for continuing")} value={kebsReason} onChange={(e) => setKebsReason(e.target.value)} />
+          <div className="flex justify-end gap-3">
+            <Button variant="secondary" onClick={() => setKebsGaps(null)}>{xlate("Cancel")}</Button>
+            <Button onClick={() => confirmMut.mutate(kebsReason.trim())} disabled={confirmMut.isPending || kebsReason.trim().length < 5}>{xlate("Confirm anyway")}</Button>
+          </div>
+        </div>
+      </Modal>
+
       <Modal open={showAllocate} onClose={() => setShowAllocate(false)} title={xlate("Allocate Stock")}>
         <div className="space-y-4">
           <p className="text-sm text-gray-600">{xlate("Select a warehouse to reserve stock for this order.")}</p>

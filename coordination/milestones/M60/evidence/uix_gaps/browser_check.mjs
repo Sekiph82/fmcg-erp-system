@@ -48,17 +48,27 @@ async function runCheck(name, vpName) {
   const res = { check: name, viewport: vpName, route: chk.route, ok: false };
   try {
     await login(page);
-    await page.goto(`${FE}${chk.route}`, { waitUntil: "load", timeout: 120000 });
-    await page.getByText(chk.ready).first().waitFor({ timeout: 60000 });
+    const BE = process.env.UIX_BE || "http://localhost:8271";
+    const api = async (method, p, data) => {
+      const company = await page.evaluate(() => localStorage.getItem("erp_company"));
+      const r = await page.request.fetch(BE + p, { method, data, headers: { Origin: FE, ...(company ? { "X-Company-Id": company } : {}) } });
+      let body = null; try { body = await r.json(); } catch {}
+      return { status: r.status(), body };
+    };
+    const seed = chk.seed ? await chk.seed({ api, vpName }) : {};
+    const route = typeof chk.route === "function" ? chk.route(seed) : chk.route;
+    res.route = route;
+    await page.goto(`${FE}${route}`, { waitUntil: "load", timeout: 120000 });
+    await page.getByText(typeof chk.ready === "function" ? chk.ready(seed) : chk.ready).first().waitFor({ timeout: 60000 });
     await page.waitForTimeout(1500);
     consoleErrors.length = 0; badResponses.length = 0;
     const ax = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     res.axe = ax.violations.filter((v) => ["serious", "critical"].includes(v.impact)).map((v) => `${v.id}:${v.nodes.length}`);
     const noScroll = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     res.no_sideways_scroll = noScroll;
-    if (chk.action) res.action = await chk.action(page, { vpName });
+    if (chk.action) res.action = await chk.action(page, { vpName, api, seed });
     await page.waitForTimeout(500);
-    res.console_errors = consoleErrors.slice(0, 5);
+    res.console_errors = consoleErrors.filter((c) => !(chk.allowConsole || []).some((rx) => rx.test(c))).slice(0, 5);
     res.bad_api_responses = badResponses.filter((b) => !(chk.allow || []).some((a) => b.includes(a))).slice(0, 8);
     await page.screenshot({ path: path.join(OUT, `${name}-${vpName}.jpg`), type: "jpeg", quality: 50 });
     res.ok = res.axe.length === 0 && res.console_errors.length === 0 && res.bad_api_responses.length === 0 && noScroll && !String(res.action).startsWith("FAIL");

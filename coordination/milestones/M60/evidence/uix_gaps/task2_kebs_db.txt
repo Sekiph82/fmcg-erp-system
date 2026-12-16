@@ -1,0 +1,5 @@
+code: 545e009d1968dd3a117fe58eaf0fe67d4ee5bb32 tree_dirty=True
+[1/1] PASS             test_m60_kebs_permits_db.py: 4 passed, 24 warnings in 26.56s
+TOTAL files=1 PASS=1
+report: <home>\Desktop\fmcg-erp-system\.claude\worktrees\agent-aa32318cb41d55fe8\coordination\milestones\M48\gate\db_results\db_results_20261216_154710.md
+exit 0

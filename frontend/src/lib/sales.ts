@@ -395,8 +395,8 @@ export const salesApi = {
     const res = await apiClient.post<SalesOrder>(`/api/v1/sales/orders/${id}/discount/${approve ? "approve" : "reject"}`, { reason });
     return res.data;
   },
-  async confirmOrder(id: string): Promise<SalesOrder> {
-    const res = await apiClient.post<SalesOrder>(`/api/v1/sales/orders/${id}/confirm`, {});
+  async confirmOrder(id: string, kebsOverrideReason?: string): Promise<SalesOrder> {
+    const res = await apiClient.post<SalesOrder>(`/api/v1/sales/orders/${id}/confirm`, {}, kebsOverrideReason ? { params: { kebs_override_reason: kebsOverrideReason } } : undefined);
     return res.data;
   },
   async allocateOrder(id: string, warehouse_id: string, allow_partial = false): Promise<SalesOrder> {
