@@ -35,9 +35,10 @@ FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
 
 
 class ChannelError(Exception):
-    def __init__(self, status: int, msg: str):
+    def __init__(self, status: int, msg: str, code: Optional[str] = None):
         super().__init__(msg)
         self.status = status
+        self.code = code                # machine-readable reason (SFTP: AUTH_FAILED, HOST_KEY_MISMATCH, CONNECT_FAILED, TIMEOUT)
 
 
 # ── cell formatting ──────────────────────────────────────────────────────────
@@ -433,6 +434,9 @@ class Remote:
     def close(self) -> None: ...
 
 
+CONNECT_TIMEOUT, IO_TIMEOUT = 15, 60
+
+
 class ParamikoRemote(Remote):
     def __init__(self, cfg: dict, secret: dict):
         try:
@@ -445,15 +449,23 @@ class ParamikoRemote(Remote):
             raise ChannelError(422, "Pin the server's host-key fingerprint (SHA256) in the channel settings; the connection is refused without it.")
         host, port = cfg["host"], int(cfg.get("port") or 22)
         check_remote_host(host)
-        tr = paramiko.Transport((host, port))
-        tr.banner_timeout = tr.auth_timeout = 20
+        import base64
+        import hashlib
+        import socket
         try:
-            tr.start_client(timeout=20)
-            import base64
-            import hashlib
+            sock = socket.create_connection((host, port), timeout=CONNECT_TIMEOUT)         # connect timeout; the socket then keeps the I/O timeout
+        except socket.timeout:
+            raise ChannelError(504, f"TIMEOUT: {host}:{port} did not answer within {CONNECT_TIMEOUT} seconds.", "TIMEOUT")
+        except OSError as e:
+            raise ChannelError(502, f"CONNECT_FAILED: cannot reach {host}:{port} ({type(e).__name__}).", "CONNECT_FAILED")
+        sock.settimeout(IO_TIMEOUT)
+        tr = paramiko.Transport(sock)
+        tr.banner_timeout = tr.auth_timeout = CONNECT_TIMEOUT
+        try:
+            tr.start_client(timeout=CONNECT_TIMEOUT)
             seen = "SHA256:" + base64.b64encode(hashlib.sha256(tr.get_remote_server_key().asbytes()).digest()).decode().rstrip("=")
-            if seen != pin and seen.replace("SHA256:", "") != pin.replace("SHA256:", ""):
-                raise ChannelError(403, "The server's host key does not match the pinned fingerprint. Connection refused.")
+            if seen != pin and seen.replace("SHA256:", "") != pin.replace("SHA256:", ""):                 # pinned before any credential is sent
+                raise ChannelError(403, "HOST_KEY_MISMATCH: the server's host key does not match the pinned fingerprint. Connection refused.", "HOST_KEY_MISMATCH")
             if secret.get("private_key"):
                 key = None
                 for cls in (paramiko.Ed25519Key, paramiko.ECDSAKey, paramiko.RSAKey):
@@ -468,12 +480,19 @@ class ParamikoRemote(Remote):
             else:
                 tr.auth_password(cfg["username"], secret.get("password") or "")
             self.sftp = paramiko.SFTPClient.from_transport(tr)
+            self.sftp.get_channel().settimeout(IO_TIMEOUT)
         except ChannelError:
             tr.close()
             raise
+        except paramiko.AuthenticationException:
+            tr.close()
+            raise ChannelError(401, "AUTH_FAILED: the server refused the user name or credentials.", "AUTH_FAILED")
+        except (socket.timeout, TimeoutError):
+            tr.close()
+            raise ChannelError(504, "TIMEOUT: the server stopped answering.", "TIMEOUT")
         except Exception as e:
             tr.close()
-            raise ChannelError(502, f"SFTP connection failed ({type(e).__name__}).")
+            raise ChannelError(502, f"CONNECT_FAILED: SFTP connection failed ({type(e).__name__}).", "CONNECT_FAILED")
         self.tr = tr
 
     def listdir(self, d):
@@ -489,7 +508,14 @@ class ParamikoRemote(Remote):
             f.write(data)
 
     def rename(self, a, b):
-        self.sftp.rename(a, b)
+        try:
+            self.sftp.posix_rename(a, b)             # replaces an existing file in one step (OpenSSH); plain SFTP rename refuses
+        except (IOError, OSError, AttributeError):
+            try:
+                self.sftp.rename(a, b)
+            except (IOError, OSError):
+                self.sftp.remove(b)
+                self.sftp.rename(a, b)
 
     def mkdir(self, d):
         try:

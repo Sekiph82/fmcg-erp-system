@@ -205,7 +205,8 @@ async def test_package_content_filters_balances_and_rights(world):
         r = await c.get(f"{G}/download?{q}&format=zip")
         z = zipfile.ZipFile(io.BytesIO(r.content))
         assert json.loads(z.read("manifest.json"))["datasets"]["invoices"]["rows"] == 0
-        assert all(v["rows"] == 0 for v in json.loads(z.read("manifest.json"))["datasets"].values())
+        assert all(v["rows"] == (1 if k == "vat_summary" else 0) for k, v in json.loads(z.read("manifest.json"))["datasets"].items())   # the VAT return is always one (zero) row
+        assert json.loads(z.read("manifest.json"))["datasets"]["vat_summary"]["totals"]["net_vat_payable"] == "0"
 
 
 @DB
@@ -288,3 +289,121 @@ async def test_scheduled_job_delivers_by_sftp_and_email_records_failures_and_che
     async with client(world["fin"]) as c:
         assert (await c.patch(f"{G}/jobs/{job['id']}", json={"frequency": "manual"})).json()["next_run_at"] is None
         assert (await c.delete(f"{G}/jobs/{job['id']}")).status_code == 204
+
+
+@DB
+@pytest.mark.asyncio
+async def test_kenya_package_columns_come_from_real_erp_data_and_reconcile(world):
+    """The six standard Kenya datasets over real rows: eTIMS CU number, KRA PINs, FX, withholding, cost centre/branch, M-Pesa/bank
+    references; journal debits = credits, trial balance closes, the VAT summary is the sum of the invoices."""
+    from decimal import Decimal as D
+
+    from app.core.tenant_context import company_context
+    from app.models.company import Branch
+    from app.models.dimensions import CostCenter
+    from app.models.finance import (AccountType, ChartOfAccount, ExchangeRate, JournalEntry, JournalLine, JournalStatus, PurchaseInvoice,
+                                    PurchaseInvoiceStatus, PurchasePayment)
+    from app.models.master import Product, Supplier
+    from app.models.procurement import PurchaseOrder
+    from app.models.sales import Customer, Invoice, InvoiceLine, InvoiceStatus, Payment, SalesOrder
+    from app.models.tax_regulatory import ETimsStatus, ETimsSubmission, WithholdingTaxRecord
+    from app.services import m60_sync_channels as ch
+    s = world["s"]
+    k = f"K{s}"
+    async with _S() as db:
+        with company_context(world["A"]):
+            br = Branch(company_id=world["A"], name="POVU Nairobi", branch_code=f"NB{s[:4]}")
+            cc = CostCenter(cost_center_code=f"CC-{k}", cost_center_name="Distribution")
+            cust, sup = Customer(code=f"KC-{s}", name="Duka Kenya", tax_id="P051111111K", currency="KES"), Supplier(code=f"KS-{s}", name="Pack Kenya", tax_id="P052222222L")
+            std, zero, ex = (Product(sku=f"POVU-ALC-1L-{s}-{n}", name=f"POVU AllClean {n}", category="HOUSEHOLD", selling_price=D("100"), etims_tax_type=tt)
+                             for n, tt in (("B", "B"), ("C", "C"), ("A", "A")))
+            db.add_all([br, cc, cust, sup, std, zero, ex])
+            if not (await db.execute(select(ExchangeRate.id).where(ExchangeRate.currency == "USD", ExchangeRate.rate_date == date(2026, 11, 1)))).first():
+                db.add(ExchangeRate(currency="USD", rate_date=date(2026, 11, 1), rate_to_kes=D("129.500000")))
+            await db.flush()
+            usd = (await db.execute(select(ExchangeRate.rate_to_kes).where(ExchangeRate.currency == "USD", ExchangeRate.rate_date <= date(2026, 11, 12))
+                                    .order_by(ExchangeRate.rate_date.desc()).limit(1))).scalar_one()
+            so = SalesOrder(order_no=f"KSO-{s}", customer_id=cust.id, order_date=date(2026, 11, 2), requested_delivery_date=date(2026, 11, 5), branch_id=br.id)
+            db.add(so)
+            await db.flush()
+
+            def inv(no, d, net, vat, prod, cur="KES", paid="0", status=InvoiceStatus.ISSUED):
+                i = Invoice(invoice_no=f"{no}-{s}", so_id=so.id, customer_id=cust.id, invoice_date=d, due_date=d + timedelta(days=30), status=status, currency=cur,
+                            subtotal=D(net), tax_amount=D(vat), total_amount=D(net) + D(vat), paid_amount=D(paid))
+                i.lines = [InvoiceLine(product_id=prod.id, quantity=D("1"), unit_price=D(net), tax_rate=D(vat) / D(net) if D(net) else D("0"), line_total=D(net))]
+                return i
+            i_std, i_zero, i_ex, i_usd = (inv("KINV-STD", date(2026, 11, 4), "1000", "160", std, paid="1160", status=InvoiceStatus.PAID), inv("KINV-ZERO", date(2026, 11, 5), "500", "0", zero),
+                                          inv("KINV-EX", date(2026, 11, 6), "300", "0", ex), inv("KINV-USD", date(2026, 11, 12), "100", "16", std, cur="USD"))
+            db.add_all([i_std, i_zero, i_ex, i_usd])
+            await db.flush()
+            db.add_all([ETimsSubmission(invoice_id=i_std.id, status=ETimsStatus.ACCEPTED, control_unit_invoice_no=f"KRACU{s}0001"),
+                        Payment(invoice_id=i_std.id, payment_date=date(2026, 11, 7), amount=D("1160"), method="mpesa", reference=f"QKM{s}"),
+                        PurchaseOrder(po_no=f"KPO-{s}", supplier_id=sup.id, order_date=date(2026, 11, 1), expected_delivery_date=date(2026, 11, 9), currency="KES")])
+            await db.flush()
+            po = (await db.execute(select(PurchaseOrder).where(PurchaseOrder.po_no == f"KPO-{s}"))).scalar_one()
+            p1 = PurchaseInvoice(invoice_no=f"KPINV-1-{s}", supplier_id=sup.id, po_id=po.id, invoice_date=date(2026, 11, 8), due_date=date(2026, 12, 8),
+                                 status=PurchaseInvoiceStatus.PARTIALLY_PAID, currency="KES", subtotal=D("2000"), tax_amount=D("320"), total_amount=D("2320"), paid_amount=D("1000"))
+            db.add(p1)
+            await db.flush()
+            db.add_all([PurchasePayment(invoice_id=p1.id, payment_date=date(2026, 11, 15), amount=D("1000"), method="bank", reference=f"BNK{s}"),
+                        WithholdingTaxRecord(direction="DEDUCTED", entity_type="SUPPLIER", entity_id=sup.id, invoice_id=p1.id, payment_date=date(2026, 11, 15),
+                                             gross_amount=D("1000"), wht_rate=D("5"), wht_amount=D("50"), net_amount=D("950"), period_ym="2026-11")])
+            a1, a2 = ChartOfAccount(code=f"{k}1", name="Bank KES", account_type=AccountType.ASSET), ChartOfAccount(code=f"{k}2", name="Sales KES", account_type=AccountType.REVENUE)
+            db.add_all([a1, a2])
+            await db.flush()
+            e_old = JournalEntry(entry_no=f"KJE-{s}-0", entry_date=date(2026, 10, 15), description="Opening sale", status=JournalStatus.POSTED, is_posted=True)
+            e_new = JournalEntry(entry_no=f"KJE-{s}-1", entry_date=date(2026, 11, 7), description="Receipt", source_module="sales", source_event="PAYMENT", source_ref=f"KINV-STD-{s}",
+                                 status=JournalStatus.POSTED, is_posted=True, branch_id=br.id, cost_center_id=cc.id, posted_by_id=world["fin"])
+            db.add_all([e_old, e_new])
+            await db.flush()
+            db.add_all([JournalLine(entry_id=e_old.id, account_id=a1.id, debit=D("300"), credit=D("0")), JournalLine(entry_id=e_old.id, account_id=a2.id, debit=D("0"), credit=D("300")),
+                        JournalLine(entry_id=e_new.id, account_id=a1.id, debit=D("1160"), credit=D("0"), description="MPESA receipt"),
+                        JournalLine(entry_id=e_new.id, account_id=a2.id, debit=D("0"), credit=D("1160"), currency="USD")])
+            await db.commit()
+    q = "date_from=2026-11-01&date_to=2026-11-30&format=zip&datasets=general_ledger_journal,sales_invoices,purchase_invoices,receipts_payments,vat_summary,trial_balance"
+    async with client(world["exp"]) as c:
+        r = await c.get(f"{G}/download?{q}")
+        assert r.status_code == 200, r.text
+        z = zipfile.ZipFile(io.BytesIO(r.content))
+        man = json.loads(z.read("manifest.json"))
+
+        def rows(name):
+            return ch.parse_file(f"{name}.csv", z.read(f"{name}.csv"))[1]
+        for ds, cols in {"general_ledger_journal": 16, "sales_invoices": 16, "purchase_invoices": 16, "receipts_payments": 11, "vat_summary": 7, "trial_balance": 8}.items():
+            assert z.read(f"{ds}.csv").decode("utf-8-sig").splitlines()[0].count(",") == cols - 1, ds          # header row = the agreed columns
+        gl = rows("general_ledger_journal")
+        mine = [r for r in gl if r["journal_no"] == f"KJE-{s}-1"]
+        assert len(mine) == 2 and {r["cost_centre"] for r in mine} == {f"CC-{k}"} and {r["branch"] for r in mine} == {f"NB{s[:4]}"}
+        assert {r["posted_by"] for r in mine} == {world["uname"]["fin"]} and {r["document_type"] for r in mine} == {"PAYMENT"} and {r["document_no"] for r in mine} == {f"KINV-STD-{s}"}
+        usd_line = next(r for r in mine if r["currency"] == "USD")
+        assert D(usd_line["fx_rate"]) == usd and D(usd_line["amount_fcy"]) == (D("1160") / usd).quantize(D("0.01")) and D(usd_line["credit_kes"]) == D("1160")
+        assert sum(D(r["debit_kes"]) for r in gl) == sum(D(r["credit_kes"]) for r in gl)                       # the journal balances
+        sales = {r["invoice_no"]: r for r in rows("sales_invoices")}
+        sd = sales[f"KINV-STD-{s}"]
+        assert (sd["etims_cu_invoice_no"], sd["customer_kra_pin"], D(sd["vat_rate"]), sd["payment_status"], sd["sales_order_no"], sd["branch"]) == (
+            f"KRACU{s}0001", "P051111111K", D("16"), "PAID", f"KSO-{s}", f"NB{s[:4]}")
+        su = sales[f"KINV-USD-{s}"]
+        assert D(su["fx_rate"]) == usd and D(su["net_kes"]) == (D("100") * usd).quantize(D("0.01")) and D(su["vat_kes"]) == (D("16") * usd).quantize(D("0.01"))
+        pu = next(r for r in rows("purchase_invoices") if r["supplier_invoice_no"] == f"KPINV-1-{s}")
+        assert (pu["supplier_kra_pin"], pu["purchase_order_no"], D(pu["withholding_tax_kes"]), pu["payment_status"], D(pu["total_kes"])) == (
+            "P052222222L", f"KPO-{s}", D("50"), "PARTIAL", D("2320"))
+        rp = {r["direction"]: r for r in rows("receipts_payments") if r["allocated_invoice_nos"] in (f"KINV-STD-{s}", f"KPINV-1-{s}")}
+        assert rp["RECEIPT"]["method"] == "MPESA" and rp["RECEIPT"]["mpesa_receipt_no"] == f"QKM{s}" and rp["RECEIPT"]["bank_reference"] == ""
+        assert rp["PAYMENT"]["method"] == "BANK" and rp["PAYMENT"]["bank_reference"] == f"BNK{s}" and rp["PAYMENT"]["party_code"] == f"KS-{s}"
+        # the VAT summary is the sum of the invoices; zero-rated and exempt are the net values of the VAT-free invoices
+        vat = rows("vat_summary")[0]
+        sl, pl = rows("sales_invoices"), rows("purchase_invoices")
+        assert vat["period"] == "2026-11"
+        assert D(vat["output_vat_standard"]) == sum(D(r["vat_kes"]) for r in sl) == D(man["datasets"]["sales_invoices"]["totals"]["vat_kes"])
+        assert D(vat["input_vat"]) == sum(D(r["vat_kes"]) for r in pl)
+        assert D(vat["net_vat_payable"]) == D(vat["output_vat_standard"]) - D(vat["input_vat"])
+        assert D(vat["output_vat_zero_rated"]) >= D("500") and D(vat["output_vat_exempt"]) >= D("300") and vat["withholding_vat_credits"] == ""
+        # trial balance: opening from before the period, closing = opening + period, debits = credits
+        tb = rows("trial_balance")
+        t1 = next(r for r in tb if r["account_code"] == f"{k}1")
+        assert (D(t1["opening_debit"]), D(t1["opening_credit"]), D(t1["period_debit"]), D(t1["period_credit"]), D(t1["closing_debit"]), D(t1["closing_credit"])) == (
+            D("300"), D("0"), D("1160"), D("0"), D("1460"), D("0"))
+        t2 = next(r for r in tb if r["account_code"] == f"{k}2")
+        assert (D(t2["opening_credit"]), D(t2["period_credit"]), D(t2["closing_credit"]), D(t2["closing_debit"])) == (D("300"), D("1160"), D("1460"), D("0"))
+        for col_d, col_c in (("opening_debit", "opening_credit"), ("period_debit", "period_credit"), ("closing_debit", "closing_credit")):
+            assert sum(D(r[col_d]) for r in tb) == sum(D(r[col_c]) for r in tb), col_d

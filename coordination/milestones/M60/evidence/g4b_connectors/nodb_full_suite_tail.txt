@@ -1,0 +1,7 @@
+g: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    db.add(batch)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2713 passed, 1244 skipped, 20160 warnings in 328.66s (0:05:28)

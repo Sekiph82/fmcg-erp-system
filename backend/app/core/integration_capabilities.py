@@ -618,7 +618,7 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         provider="EDGE_COLLECTOR", label="Factory edge collector", status=IntegrationCapabilityStatus.LIVE_READY,
         connector_code="edge_collector", category="IoT", icon="🏭", auth_type="API_KEY", credential_store="own_table",
         live_capable=True, sandbox_supported=True, production_execution_allowed=True, frontend_route="/dashboard/iot", sla_minutes=15,
-        depends_on=("IOT",), notes="Modbus TCP, ASCII scales, REST poll and file drop are live-ready; OPC-UA, Modbus RTU and serial devices are pending packages.",
+        depends_on=("IOT",), notes="Modbus (TCP, RTU, RTU over TCP), OPC-UA (read/subscribe), serial scales and barcode readers, ASCII scales over TCP, REST poll and file drop are live-ready; tested against in-process simulators, not yet against a physical device.",
     ),
 )
 
@@ -740,12 +740,14 @@ _PLANNED_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     IntegrationCapability(
         provider="OPC_UA",
         label="OPC-UA (PLC/SCADA)",
-        status=IntegrationCapabilityStatus.PLANNED,
+        status=IntegrationCapabilityStatus.LIVE_READY,
         connector_code="opc_ua",
         category="IoT",
         icon="⚙️",
         auth_type="BASIC",
-        notes='Pending a package: OPC-UA, Modbus RTU and serial devices are not built yet; the edge collector (EDGE_COLLECTOR) covers Modbus TCP, ASCII scales, REST poll and file drop.',
+        live_capable=True, sandbox_supported=True, production_execution_allowed=True, frontend_route="/dashboard/iot", sla_minutes=15,
+        depends_on=("IOT",),
+        notes='Read and subscribe through the factory edge collector (EDGE_COLLECTOR, asyncua); tested against an in-process OPC-UA server. Needs a reachable PLC/SCADA endpoint and NodeIds in the device configuration.',
     ),
     IntegrationCapability(
         provider="GOOGLE_ANALYTICS",
