@@ -142,12 +142,12 @@ async def test_bom_approval_creates_a_real_draft_bom_and_returns_its_id_int018()
     try:
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
             # refusals leave no BOM behind
+            # contract 1.8.0: refused when it arrives, with the contract code; never queued for an approver
             for bad, code in ((payload([line(1, "bottle", f"PK-BTL-{s}", qty="2", unit="kg")]), "unit_mismatch"),
-                              (payload([line(1, "sles", f"RM-SLES-{s}", kind="packaging_item", unit="kg")]), "invalid_bom"),
-                              (payload([line(1, "bottle", "PK-WRONG")]), "erp_record_mismatch")):
-                pid, _ = await _propose(c, env, "bom.propose_draft", bad)
-                r = await c.post(DECIDE.format(pid), json={"approve": True})
-                assert r.status_code == 422 and r.json()["detail"]["code"] == code, r.text
+                              (payload([line(1, "sles", f"RM-SLES-{s}", kind="packaging_item", unit="kg")]), "validation_failed"),
+                              (payload([line(1, "bottle", "PK-WRONG")]), "not_found")):
+                r = await c.post(URL, json=env["cmd"]("bom.propose_draft", bad), headers=env["hdr"])
+                assert r.status_code == 200 and r.json()["status"] == "rejected" and r.json()["error"]["code"] == code, r.text
             async with AsyncSessionLocal() as db:
                 assert (await db.execute(select(AdvancedBOM).where(AdvancedBOM.product_id == env["ids"]["prod"]))).first() is None
             doc = env["cmd"]("bom.propose_draft", good)
@@ -240,9 +240,28 @@ async def test_packaging_bom_lines_link_the_erp_approved_packlab_spec_int125():
             for bad in (payload([line(1, "bottle", f"bottle-rev-3-{s}")]),        # revision still DRAFT in the ERP
                         payload([line(1, "bottle", f"bottle-rev-9-{s}")]),        # revision the ERP never imported
                         payload([line(1, "bottle"), line(2, "cap")])):            # cap has PackLab specs, none approved
-                pid, _ = await _propose(c, env, "bom.propose_draft", bad)
-                r = await c.post(DECIDE.format(pid), json={"approve": True})
-                assert r.status_code == 422 and r.json()["detail"]["code"] == "packaging_spec_not_approved", r.text
+                # refused when it arrives (PackLab learns at once), never queued for an approver
+                r = await c.post(URL, json=env["cmd"]("bom.propose_draft", bad), headers=env["hdr"])
+                assert r.status_code == 200 and r.json()["status"] == "rejected", r.text
+                assert r.json()["error"]["code"] == "packaging_spec_not_approved" and not r.json()["error"]["retryable"], r.text
+            # approved when submitted, no longer approved when the approver decides: closed as rejected with the code
+            from app.models.ecosystem_packaging import PackagingSpec
+
+            async def _set(status):
+                async with AsyncSessionLocal() as db:
+                    sp = (await db.execute(select(PackagingSpec).where(PackagingSpec.source_revision_id == f"bottle-rev-2-{s}"))).scalar_one()
+                    sp.status = status
+                    await db.commit()
+            late = env["cmd"]("bom.propose_draft", payload([line(1, "bottle", f"bottle-rev-2-{s}")]))
+            lid = (await c.post(URL, json=late, headers=env["hdr"])).json()
+            assert lid["status"] == "pending_approval", lid
+            await _set("DRAFT")
+            r = await c.post(DECIDE.format(lid["command_id"]), json={"approve": True})
+            assert r.status_code == 422 and r.json()["detail"]["code"] == "packaging_spec_not_approved", r.text
+            again = (await c.post(URL, json=late, headers=env["hdr"])).json()
+            assert again["status"] == "rejected" and again["error"]["code"] == "packaging_spec_not_approved", again
+            assert (await c.post(DECIDE.format(lid["command_id"]), json={"approve": True})).status_code in (404, 409)
+            await _set("APPROVED")
             async with AsyncSessionLocal() as db:
                 assert (await db.execute(select(AdvancedBOM).where(AdvancedBOM.product_id == env["ids"]["prod"]))).first() is None
             doc = env["cmd"]("bom.propose_draft", payload([line(1, "bottle", f"bottle-rev-2-{s}"), line(2, "label")]))

@@ -75,6 +75,8 @@ class StabilityStudy(Base, TimestampMixin):
     shelf_life_justification = Column(Text, nullable=True)
     shelf_life_days = Column(Integer, nullable=True)
     payload_sha256 = Column(String(64), nullable=False)
+    supersedes_study_id = Column(String(200), nullable=True)      # contract 1.8.0: the study this corrected one replaces
+    superseded_by_id = Column(UUID(as_uuid=True), ForeignKey("stability_studies.id", ondelete="SET NULL"), nullable=True, index=True)
 
 
 class ReconciliationFinding(Base, TimestampMixin):

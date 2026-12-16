@@ -21,7 +21,8 @@ export type PilotGate = { release_id: string; pilot_passed: boolean; satisfied: 
   waiver: { name: string; role: string; reason: string; at: string } | null };
 export type PilotLimits = { max_mass_kg: string; max_count_pcs: string; is_default: boolean };
 export type Stability = { id: string; study_id: string; status: string; has_open_critical_failure: boolean; reviewed_at: string; conclusion: string | null;
-  shelf_life_days: number | null; conditions: unknown[]; formula_code?: string; version_number?: number; failure_types: string[] };
+  shelf_life_days: number | null; conditions: unknown[]; formula_code?: string; version_number?: number; failure_types: string[];
+  supersedes_study_id?: string | null; superseded?: boolean };
 export type Claim = { claim: string; status: string; detail: string; conditions: string[]; version: number; withdrawn_at: string | null };
 export type ClaimFlag = { id: string; product_id: string; claim: string; kind: string; surface: string; reference_type: string; reference_id: string;
   detail: string; status: string };

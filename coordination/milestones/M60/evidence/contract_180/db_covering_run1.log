@@ -1,0 +1,31 @@
+a0a8d0b8a99a7f4d117a6fb6e4b9ae40443a28d6
+ M backend/app/api/v1/endpoints/ecosystem_proposals.py
+ M backend/app/models/formula_chain.py
+ M backend/app/services/ecosystem_bom.py
+ M backend/app/services/ecosystem_commands.py
+ M backend/app/services/formula_chain_service.py
+code: a0a8d0b8a99a7f4d117a6fb6e4b9ae40443a28d6 tree_dirty=True
+[1/21] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.03s
+[2/21] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 167.64s (0:02:47)
+[3/21] PASS             test_m57_change_feed.py: 4 passed, 76 warnings in 17.44s
+[4/21] PASS             test_m57_commands.py: 1 passed, 77 warnings in 16.49s
+[5/21] PASS             test_m57_formula_release_import.py: 1 passed, 79 warnings in 17.24s
+[6/21] PASS             test_m57_packaging_qc_evidence.py: 1 passed, 76 warnings in 15.32s
+[7/21] PASS             test_m57_packaging_release_import.py: 1 passed, 79 warnings in 14.59s
+[8/21] PASS             test_m57_recipe_bom_link.py: 1 passed, 76 warnings in 14.88s
+[9/21] PASS             test_m60_g2_adjustments_db.py: 3 passed, 98 warnings in 16.01s
+[10/21] PASS             test_m60_g2_commands_db.py: 5 passed, 76 warnings in 16.31s
+[11/21] PASS             test_m60_g2_feed_db.py: 3 passed, 76 warnings in 15.23s
+[12/21] FAIL             test_m60_g2_proposals_db.py: 1 failed, 2 passed, 76 warnings in 15.39s
+[13/21] PASS             test_m60_g7_chain_feed_db.py: 4 passed, 99 warnings in 20.99s
+[14/21] PASS             test_m60_g7_claims_db.py: 2 passed, 97 warnings in 20.20s
+[15/21] PASS             test_m60_g7_pilot_db.py: 4 passed, 85 warnings in 22.57s
+[16/21] PASS             test_m60_g7_reconciliation_db.py: 1 passed, 91 warnings in 19.83s
+[17/21] PASS             test_m60_g7_retest_coa_db.py: 5 passed, 105 warnings in 21.46s
+[18/21] PASS             test_m60_g7_sds_db.py: 4 passed, 88 warnings in 20.83s
+[19/21] PASS             test_m60_g7b_claims_vault_db.py: 2 passed, 14 warnings in 9.95s
+[20/21] PASS             test_m60_g7b_pilot_limit_db.py: 3 passed, 82 warnings in 20.41s
+[21/21] PASS             test_m60_g7b_release_spec_db.py: 2 passed, 85 warnings in 20.73s
+TOTAL files=21 FAIL=1 PASS=20
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261216_191104.md
+exit 1

@@ -16862,7 +16862,9 @@
   "Till number": "Till number",
   "CSV (zip)": "CSV (zip)",
   "Excel": "Excel",
-  "Google Sheets": "Google Sheets"
+  "Google Sheets": "Google Sheets",
+  "Superseded by a corrected study": "Superseded by a corrected study",
+  "Replaces study {id}": "Replaces study {id}"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33727,7 +33729,9 @@
   "Till number": "Namba ya till",
   "CSV (zip)": "CSV (zip)",
   "Excel": "Excel",
-  "Google Sheets": "Google Sheets"
+  "Google Sheets": "Google Sheets",
+  "Superseded by a corrected study": "Imebadilishwa na utafiti uliosahihishwa",
+  "Replaces study {id}": "Inabadilisha utafiti {id}"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -50592,6 +50596,8 @@
   "Till number": "Kasa (till) numarası",
   "CSV (zip)": "CSV (zip)",
   "Excel": "Excel",
-  "Google Sheets": "Google Sheets"
+  "Google Sheets": "Google Sheets",
+  "Superseded by a corrected study": "Düzeltilmiş bir çalışma yerine geçti",
+  "Replaces study {id}": "{id} çalışmasının yerine geçer"
  }
 }

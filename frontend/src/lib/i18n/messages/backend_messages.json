@@ -4009,7 +4009,10 @@
   "The dealer must accept the order before it can be paid.": "The dealer must accept the order before it can be paid.",
   "This dealer has not set up M-Pesa yet.": "This dealer has not set up M-Pesa yet.",
   "This payment is not a retailer payment.": "This payment is not a retailer payment.",
-  "This payment is not waiting for review.": "This payment is not waiting for review."
+  "This payment is not waiting for review.": "This payment is not waiting for review.",
+  "A study cannot supersede itself.": "A study cannot supersede itself.",
+  "The superseded stability study was never recorded for this release.": "The superseded stability study was never recorded for this release.",
+  "That stability study was already superseded by another one.": "That stability study was already superseded by another one."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -8021,7 +8024,10 @@
   "The dealer must accept the order before it can be paid.": "Muuzaji lazima akubali agizo kabla halijalipwa.",
   "This dealer has not set up M-Pesa yet.": "Muuzaji huyu bado hajaweka M-Pesa.",
   "This payment is not a retailer payment.": "Malipo haya si ya muuzaji wa rejareja.",
-  "This payment is not waiting for review.": "Malipo haya hayasubiri ukaguzi."
+  "This payment is not waiting for review.": "Malipo haya hayasubiri ukaguzi.",
+  "A study cannot supersede itself.": "Utafiti hauwezi kujibadilisha wenyewe.",
+  "The superseded stability study was never recorded for this release.": "Utafiti wa uthabiti unaobadilishwa haujawahi kurekodiwa kwa toleo hili.",
+  "That stability study was already superseded by another one.": "Utafiti huo wa uthabiti tayari umebadilishwa na mwingine."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -12033,6 +12039,9 @@
   "The dealer must accept the order before it can be paid.": "Sipariş ödenmeden önce bayi tarafından kabul edilmelidir.",
   "This dealer has not set up M-Pesa yet.": "Bu bayi henüz M-Pesa'yı ayarlamadı.",
   "This payment is not a retailer payment.": "Bu ödeme bir perakendeci ödemesi değil.",
-  "This payment is not waiting for review.": "Bu ödeme incelemede beklemiyor."
+  "This payment is not waiting for review.": "Bu ödeme incelemede beklemiyor.",
+  "A study cannot supersede itself.": "Bir çalışma kendi yerine geçemez.",
+  "The superseded stability study was never recorded for this release.": "Yerine geçilen stabilite çalışması bu sürüm için hiç kaydedilmedi.",
+  "That stability study was already superseded by another one.": "Bu stabilite çalışmasının yerine zaten başka bir çalışma geçti."
  }
 }

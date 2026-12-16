@@ -44,12 +44,17 @@ async def _packaging_spec_link(db: AsyncSession, ln: dict, mat) -> str | None:
     return f"PackLab spec {spec.source_revision_id}; sha256 {spec.content_sha256}"
 
 
-async def create_draft(db: AsyncSession, cmd, user_id) -> uuid.UUID:
-    from app.models.bom import (AdvancedBOM, AdvancedBOMLine, BOMLifecycle, BOMType, BasisType, ComponentType, ItemLinkType)
+# contract error code for each ERP refusal of a BOM proposal (at submit time and at approval time)
+CONTRACT_CODES = {"invalid_bom": "validation_failed", "erp_record_mismatch": "not_found", "unit_mismatch": "unit_mismatch",
+                  "packaging_spec_not_approved": "packaging_spec_not_approved"}
+
+
+async def check_draft(db: AsyncSession, p: dict):
+    """Every check the DRAFT BOM needs, without writing anything. Runs when the proposal arrives (so the proposer learns at once)
+    and again at approval (the ERP may have changed in between)."""
     from app.models.master import Material, MaterialType, Product
     from app.services import ecosystem_stock as es
     from app.services.ecosystem_contract import validate
-    p = cmd.payload
     try:
         validate("bom_propose_draft_payload", p)
     except HTTPException:
@@ -75,6 +80,13 @@ async def create_draft(db: AsyncSession, cmd, user_id) -> uuid.UUID:
             raise _bad("unit_mismatch", getattr(exc, "detail", str(exc))) from exc
         spec_note = await _packaging_spec_link(db, ln, mat) if (packaging and is_pack) else None
         lines.append((ln, mat, qty, is_pack, spec_note))
+    return parent, packaging, lines
+
+
+async def create_draft(db: AsyncSession, cmd, user_id) -> uuid.UUID:
+    from app.models.bom import (AdvancedBOM, AdvancedBOMLine, BOMLifecycle, BOMType, BasisType, ComponentType, ItemLinkType)
+    p = cmd.payload
+    parent, packaging, lines = await check_draft(db, p)
     base = p["basis"]
     code = f"{parent.sku}-{'PK' if packaging else 'FM'}-{str(cmd.id)[:8].upper()}"
     note = (f"Proposed by {p['source']['system']} revision {p['source']['revision_id']}"

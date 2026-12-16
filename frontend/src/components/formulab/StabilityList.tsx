@@ -22,7 +22,9 @@ export function StabilityList({ recipeId, productId }: { recipeId?: string; prod
             {s.formula_code && <span className="text-gray-600">{s.formula_code} {tx("Version")} {s.version_number}</span>}
             <span className={`px-2 rounded text-xs ${s.has_open_critical_failure ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"}`}>{s.has_open_critical_failure ? tx("Open critical failure") : s.status}</span>
             <span className="text-gray-500">{tx("Reviewed")} {new Date(s.reviewed_at).toLocaleDateString()}</span>
-            {s.shelf_life_days ? <span>{tx("Shelf life {d} days", { d: String(s.shelf_life_days) })}</span> : null}</div>
+            {s.shelf_life_days ? <span>{tx("Shelf life {d} days", { d: String(s.shelf_life_days) })}</span> : null}
+            {s.superseded ? <span className="px-2 rounded text-xs bg-gray-200 text-gray-800">{tx("Superseded by a corrected study")}</span> : null}
+            {s.supersedes_study_id ? <span className="text-gray-600">{tx("Replaces study {id}", { id: s.supersedes_study_id })}</span> : null}</div>
           {s.failure_types.length > 0 && <p className="text-red-800">{tx("Failures")}: {s.failure_types.join(", ")}</p>}
           {s.conclusion && <p>{s.conclusion}</p>}
         </li>

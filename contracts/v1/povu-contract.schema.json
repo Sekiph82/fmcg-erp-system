@@ -47,7 +47,8 @@
               "properties": {"error": {"type": "string"},
                              "code": {"enum": ["validation_failed", "not_found", "forbidden", "unauthenticated", "version_conflict",
                                                "idempotency_conflict", "policy_requires_approval", "cursor_expired", "rate_limited",
-                                               "unavailable", "internal_error", "unit_mismatch"]},
+                                               "unavailable", "internal_error", "unit_mismatch",
+                                               "packaging_spec_not_approved"]},
                              "detail": {"type": "string"}, "retryable": {"type": "boolean"},
                              "correlation_id": {"type": "string"},
                              "current_version": {"type": "integer", "minimum": 0, "description": "Set on version_conflict."},
@@ -713,6 +714,10 @@
         },
         "study_id": {
           "$ref": "#/$defs/external_id"
+        },
+        "supersedes_study_id": {
+          "$ref": "#/$defs/external_id",
+          "description": "1.8.0: the study_id (same release) this corrected study replaces. The ERP keeps the old study and marks it superseded; a study can be superseded once."
         },
         "status": {
           "type": "string",

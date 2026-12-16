@@ -185,8 +185,24 @@ async def decide(command_id: uuid.UUID, body: DecisionIn, db: AsyncSession = Dep
         elif cmd.type == "supplier_price.propose":
             await _price(db, cmd, user.id)
         elif cmd.type == "bom.propose_draft":
-            from app.services.ecosystem_bom import create_draft
-            record = await create_draft(db, cmd, user.id)         # INT-018: a real DRAFT BOM, or the approval fails
+            from app.services.ecosystem_bom import CONTRACT_CODES, create_draft
+            try:
+                record = await create_draft(db, cmd, user.id)     # INT-018: a real DRAFT BOM, or the approval fails
+            except HTTPException as exc:
+                if exc.status_code != 422:
+                    raise
+                # the ERP changed since submission (e.g. the PackLab spec is no longer approved): the proposal can never be approved
+                # as sent, so it is closed as rejected with the contract code and the proposer's replay learns why
+                d = exc.detail if isinstance(exc.detail, dict) else {}
+                code, msg = CONTRACT_CODES.get(d.get("code"), "validation_failed"), d.get("message") or "The proposal is not valid."
+                cmd.decision, cmd.decided_by, cmd.decided_at = "rejected", user.id, datetime.now(timezone.utc)
+                cmd.result = {"command_id": str(cmd.id), "status": "rejected",
+                              "error": {"error": msg, "code": code, "detail": msg, "retryable": False, "correlation_id": str(cmd.id)}}
+                await audit_crud.log_event(db, event_type="ECOSYSTEM_PROPOSAL_INVALID", actor_id=user.id,
+                                           actor_email=getattr(user, "email", None), target_type="sync_command",
+                                           target_id=str(cmd.id), target_name=f"{cmd.type} invalid: {code}"[:255])
+                await db.commit()
+                raise
     cmd.decision, cmd.decided_by, cmd.decided_at = ("approved" if body.approve else "rejected"), user.id, datetime.now(timezone.utc)
     # the decision becomes the stored command_result, so the client's replay of the same idempotency key learns the outcome
     if body.approve:

@@ -224,6 +224,14 @@ async def _apply(db: AsyncSession, cmd: dict, service, user) -> dict:
     user_id = user.id
     t = cmd["type"]
     if t in PROPOSALS:
+        if t == "bom.propose_draft":     # M60 (PackLab ask): refuse at once what no approver could approve, with the contract code
+            from app.services.ecosystem_bom import CONTRACT_CODES, check_draft
+            try:
+                await check_draft(db, cmd["payload"])
+            except HTTPException as exc:
+                d = exc.detail if isinstance(exc.detail, dict) else {}
+                raise CommandError(exc.status_code, CONTRACT_CODES.get(d.get("code"), "validation_failed"),
+                                   d.get("message") or str(exc.detail)) from exc
         return {"status": "pending_approval", "approval_request_id": cmd["command_id"]}
     if t.startswith("stock."):
         out = await _stock(db, cmd, user, service.company_id)

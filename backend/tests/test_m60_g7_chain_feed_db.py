@@ -107,6 +107,33 @@ async def test_stability_study_command_is_idempotent_conflict_safe_and_visible(w
 
 
 @DB
+async def test_corrected_stability_study_supersedes_the_earlier_one_once_contract_180(world):
+    from app.services.formula_chain_service import apply_stability_result
+    x = await _release(world, "sup")
+    svc = SimpleNamespace(company_id=world["A"], id=uuid.uuid4())
+    p = _stab(x["release_id"])
+    fix = _stab(x["release_id"], study_id="stab-2026-015", conclusion="Corrected: viscosity re-measured at 25 C.")
+    async with company_db(world["A"]) as db:
+        await apply_stability_result(db, p, svc, world["qc"])
+        for bad, code in (({**fix, "supersedes_study_id": "stab-2026-015"}, "invalid_supersedes"),
+                          ({**fix, "supersedes_study_id": "never-sent"}, "unknown_study")):
+            with pytest.raises(HTTPException) as e:
+                await apply_stability_result(db, bad, svc, world["qc"])
+            assert e.value.detail["code"] == code
+        new_id = await apply_stability_result(db, {**fix, "supersedes_study_id": "stab-2026-014"}, svc, world["qc"])
+        assert await apply_stability_result(db, {**fix, "supersedes_study_id": "stab-2026-014"}, svc, world["qc"]) == new_id   # idempotent
+        third = _stab(x["release_id"], study_id="stab-2026-016", supersedes_study_id="stab-2026-014")
+        with pytest.raises(HTTPException) as e:                                                 # a study is superseded once
+            await apply_stability_result(db, third, svc, world["qc"])
+        assert e.value.detail["code"] == "study_already_superseded"
+        await db.commit()
+    async with client(world["qc"]) as c:
+        studies = {s["study_id"]: s for s in (await c.get(f"{R}/{x['recipe']}/stability")).json()}
+        assert studies["stab-2026-014"]["superseded"] is True and studies["stab-2026-014"]["conclusion"]      # old content kept
+        assert studies["stab-2026-015"]["superseded"] is False and studies["stab-2026-015"]["supersedes_study_id"] == "stab-2026-014"
+
+
+@DB
 async def test_release_sds_artifact_becomes_the_product_sds_record(world):
     from app.models.ecosystem_imports import FormulaReleaseImport
     from app.models.master import Product

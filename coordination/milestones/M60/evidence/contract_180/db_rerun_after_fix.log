@@ -1,0 +1,13 @@
+a0a8d0b8a99a7f4d117a6fb6e4b9ae40443a28d6
+ M backend/app/api/v1/endpoints/ecosystem_proposals.py
+ M backend/app/models/formula_chain.py
+ M backend/app/services/ecosystem_bom.py
+ M backend/app/services/ecosystem_commands.py
+ M backend/app/services/formula_chain_service.py
+code: a0a8d0b8a99a7f4d117a6fb6e4b9ae40443a28d6 tree_dirty=True
+[1/3] PASS             test_m25_s02_t002_volume_migration_db.py: 1 passed in 0.80s
+[2/3] PASS             test_m60_g2_proposals_db.py: 3 passed, 76 warnings in 15.21s
+[3/3] PASS             test_m60_integration_migrations_db.py: 2 passed in 0.76s
+TOTAL files=3 PASS=3
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261216_191158.md
+exit 0

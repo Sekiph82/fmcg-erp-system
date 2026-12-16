@@ -1,17 +1,21 @@
 {
   "contract": "povu-ecosystem",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "status": "released",
   "released_at": "2026-12-16",
   "schema": "v1/povu-contract.schema.json",
   "schema_id": "urn:povu:contract:v1",
-  "content_sha256": "0f1767cf537d54a2148a60c2fda57f32c2aa3f19127c914cfffeb6ce91fedfef",
+  "content_sha256": "b730ae4c286458564ce699a0a0c54e675483cdec0f3dc3784a6bcf10efe452a2",
   "consumers": {
     "formulab": "pin version + content_sha256; dependency ECO-03.001",
     "packlab": "pin version + content_sha256; dependency PL-0507"
   },
   "compatibility": "1.x adds optional fields or new $defs only; a removed/renamed field, a new required field or a narrowed enum is 2.0.0",
   "changelog": [
+    {
+      "version": "1.8.0",
+      "change": "Additive (PackLab and FormuLab asks after 1.7.0 acceptance): error code packaging_spec_not_approved (a packaging line of bom.propose_draft whose packaging item has no ERP-approved PackLab spec, or whose source_ref names a revision the ERP has not approved). The ERP now refuses such a proposal when it arrives (command_result rejected with this code, not retryable) and, if the spec stops being approved before an ERP approver decides, closes the proposal as rejected with this code, so a replay of the same idempotency key returns it. Other BOM proposal refusals map to validation_failed / not_found / unit_mismatch. stability_study_result_payload gains optional supersedes_study_id: a corrected study (new study_id) names the earlier study of the same release it replaces; the ERP keeps the old study, marks it superseded and shows the new one; a study can be superseded once (409 study_already_superseded), the superseded study must exist (422 unknown_study). Every 1.7.x payload stays valid."
+    },
     {
       "version": "1.7.0",
       "change": "M60 stock commands (additive): error code unit_mismatch (quantity.unit not convertible to the ERP stock unit); stock_movement_payload gains optional reason_code (COUNT, TRANSFER, SCRAP, SAMPLE_DRAW, LAB_SAMPLE, LAB_TRIAL, STABILITY), reference (trial/study id) and to_location_code. Raw-material commands are limited to those reason codes, require a lot, and book only after manager approval (command_result status pending_approval). Every 1.6.x payload stays valid. FormuLab chain, ERP side (additive, all optional): artifact gains language + revision_date (kind sds = the final SDS PDF of the finished product, linked to the ERP product SDS record); formula_release gains approved_claim_details [{claim, status supported|supported_with_conditions, conditions[]}] and revoked_claims[]; command type formula_release.stability_result with payload $defs stability_study_result_payload (reviewed stability studies: conditions, time points, one result row per measured attribute, conclusion, shelf-life justification); feed entities pilot_batch_result ($defs pilot_batch_result: ERP pilot of a release, keyed by release_id, verdict passed|passed_with_deviations|failed, measurements with units and limits, approver, approved_at), formula_release_decision ($defs formula_release_decision: imported|approved|rejected, decided_by/at, reason, QA pilot waiver) and coa_result ($defs coa_result: supplier CoA per lot); lot data gains retest_date, retest_overdue and qc_status (released|quarantine|rejected|pending). Every 1.6.x payload and digest stays valid. FormuLab asks, G7b (additive): feed entity product_release_spec ($defs product_release_spec: one record per line of the active finished-product QC specification of a product, with attribute, method, unit, min / max / target, critical flag; also in snapshots) and stock_balance data gains qc_status (the QC status of the stock's lot: released | quarantine | rejected | pending, null without a lot; republished when the lot status changes)."
@@ -50,6 +54,12 @@
     }
   ],
   "previous": [
+    {
+      "version": "1.7.0",
+      "released_at": "2026-12-16",
+      "content_sha256": "0f1767cf537d54a2148a60c2fda57f32c2aa3f19127c914cfffeb6ce91fedfef",
+      "erp_commit": "a0a8d0b8"
+    },
     {
       "version": "1.6.0",
       "released_at": "2026-12-09",
