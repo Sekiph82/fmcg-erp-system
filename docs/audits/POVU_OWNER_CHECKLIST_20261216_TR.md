@@ -33,6 +33,11 @@ Bu ilk sürüm. Worker raporları gelince her connector için tam alan listesi (
 - **Bölge:** Her market coğrafyaya göre tek bir bayiye atanır (yumuşak münhasırlık). Atamayı satış müdürü değiştirebilir. Bayi yoksa sipariş doğrudan bize düşer.
 - **Market fiyatı:** Bayi kendi marketlerine kendi fiyat listesini uygular. ERP önerilen perakende fiyatı (RRP) gösterir; isteğe bağlı taban fiyat kontrolü.
 - **Görünürlük:** Bayi yalnızca kendi bölgesindeki marketlerin siparişlerini görür. ERP, bayi stoğunu ve market satışlarını (sell-out) raporlar.
+- **Bayi ödemesi (2026-12-16 sahip kararı):** M-Pesa. Her bayinin kendi M-Pesa Till/Paybill numarası olur; marketlerin ödemesi bayinin numarasına STK push ile gelir ve faturaya eşlenir; bayi bize Paybill ile öder (hesap = bayi kodu). Bayi siparişlerinde kapıda nakit yok.
+
+**G7 kararları (2026-12-16 sahip):** pilot muafiyeti (en az 20 karakter gerekçe, formül değişmemişse) uygun; FormuLab uyuşmazlık eşikleri (500 kayıt / 30 dakika) uygun; pilot parti en fazla **250 kg veya 2000 adet**.
+
+**A8 muhasebe kolonları (sahip: Claude karar versin, 2026-12-16):** Kenya standardı altı dosya: yevmiye, satış faturaları (KRA PIN, eTIMS CU no, KDV), alış faturaları (KRA PIN, KDV, stopaj), tahsilat/ödemeler (M-Pesa makbuz no, banka referansı), KDV özeti (iTax VAT3 biçimi), mizan. Muhasebecinin yazılımı başka başlık isterse şirket ayarından başlıklar yeniden adlandırılır.
 
 ## B. Sunucular kurulunca girilecek bilgiler
 

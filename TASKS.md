@@ -4835,7 +4835,13 @@ Execution model:
   - Vault server/API, new code under POVU-Brand-Vault `server/`. Assets are never modified.
   - ERP connector: SKU master push, history, ERP approval, ERP→Vault requests, checksum, card reconciliation report.
   - Claims: INT-131..137, INT-163, G-09.
-- [~] M60.S01.G7 — FormuLab chain, ERP side
+- [~] M60.S01.G7 — FormuLab chain, ERP side. **Merged 2026-12-16 (f56bb07c).**
+  - Done: INT-118 reconciliation, INT-120 SDS, INT-121 CoA/retest/stability, INT-122 claims, INT-123 pilot batch; INT-119 ERP side.
+  - Contract 1.7.0 now carries the G2 stock-command and the G7 FormuLab-chain additions (sha aae24087..., release.py --check OK).
+  - **Tests on main (m66_tmpl, head 20270116_0215):** DB 113 files: 112 PASS; test_m60_g7_chain_feed_db fixed (test passed a user id to _apply) and re-run PASS. No-DB 2710 passed / 0 failed; ERP tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g7/.
+  - Owner 2026-12-16: pilot waiver rule OK; reconciliation thresholds OK; pilot batch maximum 250 kg or 2000 pcs (G7b implementing).
+  - Open (G7b running): pilot limit, finished-product release specs feed, Brand Vault label-text link, staff screens.
+  - Earlier plan line (kept):
   - CoA retest → auto quarantine + QC task; lot retest/QC status in the feed.
   - SDS PDF documents (products and materials).
   - PILOT order, pilot_batch_result and approval precondition.

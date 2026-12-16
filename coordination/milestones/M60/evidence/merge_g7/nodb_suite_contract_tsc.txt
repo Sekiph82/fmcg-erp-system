@@ -1,0 +1,4 @@
+2710 passed, 1261 skipped, 20160 warnings in 182.64s (0:03:02)
+aae240870e7d02ec4cee2bf854b74d1dc7dc3f960eac3b080f7c5a6beeecf44b
+tsc exit 0
+[exited with code 0]
