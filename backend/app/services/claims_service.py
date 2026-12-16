@@ -4,7 +4,7 @@ The product master keeps the claims of the LATEST FormuLab release (`approved_cl
 strings). Same for every market. A claim a later release no longer lists, or lists in `revoked_claims`, is withdrawn. Uses:
 (a) Shop / CONNECT product text shows only approved claims (`public_text`); (b) marketing AI copy gets the approved claims as the only
 allowed claims and a guard blocks claim sentences that are not on the list or that use a withdrawn claim (`review_findings`);
-(c) a claims change asks for a label text update (Brand Vault `request_label_text_update` hook, else an internal flag + notice);
+(c) a claims change asks for a label text update (a Brand Vault request when the Vault is set up, else an internal flag + notice);
 (d) sales sheets / catalogue read `approved_texts`. Withdrawal flags every active use to the brand manager."""
 from __future__ import annotations
 
@@ -80,15 +80,11 @@ async def _on_change(db: AsyncSession, product_id, change: dict) -> None:
 
 
 async def request_label_text_update(db: AsyncSession, product_id, product_name: str, change: dict) -> None:
-    """Hook for Brand Vault (G6): `app.services.brand_vault_service.request_label_text_update(db, product_id, change)` when that
-    module exists; otherwise an internal label_text_update flag and a notice to the brand manager."""
-    try:
-        from app.services import brand_vault_service as bv      # noqa: F401  (merged later; no hard dependency)
-        fn = getattr(bv, "request_label_text_update", None)
-    except ImportError:
-        fn = None
-    if fn is not None:
-        await fn(db, product_id, change)
+    """Asks the Brand Vault for the updated label text (idempotent per claim state, erp_ref = the ERP request id). While the Vault is not
+    set up, the fallback is an internal label_text_update flag and a notice to the brand manager."""
+    from app.services import brand_vault_service as bv
+    if bv.configured():
+        await bv.request_label_text_update(db, product_id, change)
         return
     db.add(ClaimUseFlag(product_id=product_id, claim_key="*", kind="label_text_update", surface="label",
                         reference_type="product", reference_id=str(product_id),
