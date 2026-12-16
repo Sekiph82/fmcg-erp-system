@@ -392,3 +392,77 @@ async def test_usage_metering_cost_ledger_and_volume_reconciliation():
             await db.execute(text(f"DELETE FROM {t}"))
         await db.execute(text("DELETE FROM integration_logs WHERE provider = 'MPESA'"))
         await db.commit()
+
+
+async def test_config_versioning_upgrade_rollback_compatibility_and_dependency_guard(monkeypatch):
+    import json
+    from types import SimpleNamespace
+    from fastapi import HTTPException
+    from sqlalchemy import select, text, update
+    from app.api.v1.endpoints.integrations import _ensure_seed
+    from app.core import integration_capabilities as caps
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import ConnectorRegistry, PluginLifecycleAction as A
+    from app.services import integration_service as svc
+
+    async with AsyncSessionLocal() as db:
+        await _ensure_seed(db)
+        row = await svc.install_plugin(db, connector_code="woocommerce", tenant_key="m60-v", environment="sandbox",
+                                       config={"note": "v1"})
+        await svc.update_plugin_config(db, connector_code="woocommerce", tenant_key="m60-v", config={"note": "v2"})
+        await db.commit()
+        versions = await svc.list_config_versions(db, "woocommerce", "m60-v")
+        assert [v.version_no for v in versions] == [2, 1] and json.loads(versions[1].config_json)["note"] == "v1"
+
+        # connector upgrade: a new connector version is installed and recorded as version 3
+        await db.execute(update(ConnectorRegistry).where(ConnectorRegistry.connector_code == "woocommerce").values(current_version="1.1.0"))
+        await db.commit()
+        up = await svc.transition_plugin(db, connector_code="woocommerce", action=A.UPDATE, tenant_key="m60-v")
+        await db.commit()
+        assert up.installed_version == "1.1.0" and (await svc.list_config_versions(db, "woocommerce", "m60-v"))[0].version_no == 3
+
+        # rollback to version 1: config and connector version are restored, history keeps growing
+        rb = await svc.rollback_plugin_config(db, connector_code="woocommerce", version_no=1, tenant_key="m60-v")
+        await db.commit()
+        assert json.loads(rb.config_json)["note"] == "v1" and rb.installed_version == "1.0.0"
+        newest = (await svc.list_config_versions(db, "woocommerce", "m60-v"))[0]
+        assert newest.version_no == 4 and newest.reason == "rollback to version 1"
+        with pytest.raises(HTTPException) as e:
+            await svc.rollback_plugin_config(db, connector_code="woocommerce", version_no=99, tenant_key="m60-v")
+        assert e.value.status_code == 404
+
+        # compatibility: a connector that needs a newer ERP is refused on install and on upgrade
+        from dataclasses import replace
+        woo = caps.get_integration_capability("WOOCOMMERCE")
+        monkeypatch.setitem(caps._CAPABILITY_BY_PROVIDER, "WOOCOMMERCE", replace(woo, min_erp_version="9.0.0"))
+        monkeypatch.setattr(caps, "CAPABILITIES", tuple(replace(woo, min_erp_version="9.0.0") if c.provider == "WOOCOMMERCE" else c for c in caps.CAPABILITIES))
+        with pytest.raises(HTTPException) as e:
+            await svc.transition_plugin(db, connector_code="woocommerce", action=A.UPDATE, tenant_key="m60-v")
+        assert e.value.status_code == 400 and "9.0.0" in str(e.value.detail)
+        await db.rollback()
+        monkeypatch.undo()
+        assert svc.parse_version("1.10.0") > svc.parse_version("1.9.9") and svc.parse_version("0.1.0") < svc.parse_version("1.0")
+
+        # dependency map + guard: audience sync needs the ad platforms; a needed connector cannot be removed
+        dm = await svc.dependency_map(db, "m60-v")
+        nodes = {n["connector_code"]: n for n in dm["nodes"]}
+        assert "meta_ads" in nodes["audience_sync"]["depends_on"] and "audience_sync" in nodes["meta_ads"]["required_by"]
+        assert {"from": "audience_sync", "to": "meta_ads"} in dm["edges"]
+        await svc.install_plugin(db, connector_code="meta_ads", tenant_key="m60-v", environment="sandbox")
+        for dep in ("google_ads", "linkedin_ads", "tiktok_ads"):
+            await svc.install_plugin(db, connector_code=dep, tenant_key="m60-v", environment="sandbox")
+        await svc.install_plugin(db, connector_code="audience_sync", tenant_key="m60-v", environment="sandbox")
+        await db.commit()
+        with pytest.raises(HTTPException) as e:
+            await svc.transition_plugin(db, connector_code="meta_ads", action=A.DISABLE, tenant_key="m60-v")
+        assert e.value.status_code == 400 and "audience_sync" in str(e.value.detail)
+        await db.rollback()
+        await svc.transition_plugin(db, connector_code="audience_sync", action=A.UNINSTALL, tenant_key="m60-v")
+        await svc.transition_plugin(db, connector_code="meta_ads", action=A.DISABLE, tenant_key="m60-v")     # now allowed
+        await db.commit()
+        for t in ("integration_config_versions", "integration_plugin_installations", "integration_plugin_lifecycle_events"):
+            try:
+                await db.execute(text(f"DELETE FROM {t} WHERE tenant_key = 'm60-v'"))
+            except Exception:
+                await db.rollback()
+        await db.commit()

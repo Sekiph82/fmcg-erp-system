@@ -906,6 +906,29 @@ async def marketplace_categories(db: AsyncSession = Depends(get_db)):
     return [{"category": row.category, "total": row.total, "active": int(row.active or 0)} for row in r.all()]
 
 
+@router.get("/marketplace/dependency-map", dependencies=[Depends(require_permission("integrations", "view"))])
+async def marketplace_dependency_map(tenant_key: str = "default", db: AsyncSession = Depends(get_db)):
+    """Which connector needs which (and what needs it), with the installed state; disabling or removing a needed one is refused."""
+    return await svc.dependency_map(db, tenant_key)
+
+
+@router.get("/marketplace/{connector_code}/config-versions", dependencies=[Depends(require_permission("integrations", "view"))])
+async def marketplace_config_versions(connector_code: str, tenant_key: str = "default", db: AsyncSession = Depends(get_db)):
+    rows = await svc.list_config_versions(db, connector_code, tenant_key)
+    return [{"version_no": r.version_no, "environment": r.environment, "installed_version": r.installed_version,
+             "reason": r.reason, "config_json": mask_json_text(r.config_json), "created_at": r.created_at} for r in rows]
+
+
+@router.post("/marketplace/{connector_code}/config-rollback", dependencies=[Depends(require_permission("integrations", "edit"))])
+async def marketplace_config_rollback(connector_code: str, version_no: int = Query(..., ge=1), tenant_key: str = "default",
+                                      db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    row = await svc.rollback_plugin_config(db, connector_code=connector_code, version_no=version_no, tenant_key=tenant_key,
+                                           actor_id=current_user.id)
+    out = await _installation_view(db, row)
+    await db.commit()
+    return out
+
+
 @router.get("/marketplace/installations", response_model=List[PluginInstallationRead],
             dependencies=[Depends(require_permission("integrations", "view"))])
 async def list_marketplace_installations(

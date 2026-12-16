@@ -1,0 +1,86 @@
+{
+  "sha": "15d14df8e7484eeeffe88dec235a960651ba83d7",
+  "code_state_start": {
+    "sha": "15d14df8e7484eeeffe88dec235a960651ba83d7",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/core/integration_capabilities.py",
+      " M backend/app/models/__init__.py",
+      " M backend/app/models/integrations.py",
+      " M backend/app/services/integration_service.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/alembic/versions/20270110_0154_integration_config_versions.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "15d14df8e7484eeeffe88dec235a960651ba83d7",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/core/integration_capabilities.py",
+      " M backend/app/models/__init__.py",
+      " M backend/app/models/integrations.py",
+      " M backend/app/services/integration_service.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/alembic/versions/20270110_0154_integration_config_versions.py"
+    ]
+  },
+  "env_var_names": [
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m63_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 2
+  },
+  "results": [
+    {
+      "file": "test_m60_integration_migrations_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_cbc981017e861e0c4c1e",
+      "needs_db2": false,
+      "prep": true,
+      "services": [],
+      "class": "RUN",
+      "note": "legacy prep: downgrade/seed/upgrade",
+      "summary": "2 passed in 1.95s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_integration_platform_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_0103828e3a268cec0a74",
+      "needs_db2": false,
+      "prep": true,
+      "services": [],
+      "class": "RUN",
+      "note": "legacy prep: downgrade/seed/upgrade",
+      "summary": "11 passed, 6 warnings in 19.69s",
+      "counts": {
+        "passed": 11
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

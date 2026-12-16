@@ -127,6 +127,24 @@ class IntegrationCircuit(Base, TimestampMixin):
     sla_alerted_at = Column(DateTime(timezone=True), nullable=True)
 
 
+# ── Connector config versions (M60 INT-046) ───────────────────────────────────
+
+class IntegrationConfigVersion(Base, TimestampMixin):
+    """Every change of an installation's config / environment / connector version is kept, so it can be rolled back.
+    config_json holds only non-secret settings and the credential reference; secrets live in the encrypted store."""
+    __tablename__ = "integration_config_versions"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    connector_code = Column(String(100), nullable=False, index=True)
+    tenant_key = Column(String(100), nullable=False, default="default")
+    version_no = Column(Integer, nullable=False)
+    config_json = Column(Text, nullable=True)
+    environment = Column(String(20), nullable=False, default="sandbox")
+    installed_version = Column(String(40), nullable=False, default="1.0.0")
+    reason = Column(String(200), nullable=True)
+    created_by_id = Column(UUID(as_uuid=True), nullable=True)
+
+
 # ── Usage metering, cost ledger and volume reconciliation (M60 INT-053/054/056) ───────────────────────────────
 
 class IntegrationUsage(Base, TimestampMixin):

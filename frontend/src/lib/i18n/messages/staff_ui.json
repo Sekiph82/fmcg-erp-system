@@ -16411,7 +16411,10 @@
   "Disabled by default": "Disabled by default",
   "The connection test could not be run.": "The connection test could not be run.",
   "Last test": "Last test",
-  "E-commerce and IoT machine sync": "E-commerce and IoT machine sync"
+  "E-commerce and IoT machine sync": "E-commerce and IoT machine sync",
+  "Could not load the version history.": "Could not load the version history.",
+  "The rollback was refused.": "The rollback was refused.",
+  "Needed by:": "Needed by:"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32825,7 +32828,10 @@
   "Disabled by default": "Imezimwa awali",
   "The connection test could not be run.": "Jaribio la muunganisho halikuweza kuendeshwa.",
   "Last test": "Jaribio la mwisho",
-  "E-commerce and IoT machine sync": "Usawazishaji wa biashara ya mtandaoni na mashine za IoT"
+  "E-commerce and IoT machine sync": "Usawazishaji wa biashara ya mtandaoni na mashine za IoT",
+  "Could not load the version history.": "Historia ya matoleo haikuweza kupakiwa.",
+  "The rollback was refused.": "Urejeshaji ulikataliwa.",
+  "Needed by:": "Inahitajika na:"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49239,6 +49245,9 @@
   "Disabled by default": "Varsayılan olarak kapalı",
   "The connection test could not be run.": "Bağlantı testi çalıştırılamadı.",
   "Last test": "Son test",
-  "E-commerce and IoT machine sync": "E-ticaret ve IoT makine senkronizasyonu"
+  "E-commerce and IoT machine sync": "E-ticaret ve IoT makine senkronizasyonu",
+  "Could not load the version history.": "Sürüm geçmişi yüklenemedi.",
+  "The rollback was refused.": "Geri alma reddedildi.",
+  "Needed by:": "Gerekli olduğu yer:"
  }
 }

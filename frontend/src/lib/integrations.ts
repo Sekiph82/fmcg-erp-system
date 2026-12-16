@@ -249,6 +249,15 @@ export interface MarketplaceConnector {
   credentials_state?: string | null;
 }
 
+export interface DependencyNode {
+  connector_code: string; label: string; status: string; depends_on: string[]; required_by: string[];
+  min_erp_version: string; installed: boolean; installed_status: string | null;
+}
+export interface DependencyMap { nodes: DependencyNode[]; edges: { from: string; to: string }[] }
+export interface ConfigVersion {
+  version_no: number; environment: string; installed_version: string; reason: string | null; config_json: string | null; created_at: string;
+}
+
 export interface MarketplaceCategory {
   category: string;
   total: number;
@@ -458,6 +467,22 @@ export const integrationsApi = {
       null,
       { params: { tenant_key: tenantKey } },
     );
+    return res.data;
+  },
+
+  getDependencyMap: async (tenantKey = "default"): Promise<DependencyMap> => {
+    const res = await apiClient.get<DependencyMap>(`${BASE}/marketplace/dependency-map`, { params: { tenant_key: tenantKey } });
+    return res.data;
+  },
+
+  listConfigVersions: async (connectorCode: string, tenantKey = "default"): Promise<ConfigVersion[]> => {
+    const res = await apiClient.get<ConfigVersion[]>(`${BASE}/marketplace/${connectorCode}/config-versions`, { params: { tenant_key: tenantKey } });
+    return res.data;
+  },
+
+  rollbackConfig: async (connectorCode: string, versionNo: number, tenantKey = "default"): Promise<PluginInstallation> => {
+    const res = await apiClient.post<PluginInstallation>(`${BASE}/marketplace/${connectorCode}/config-rollback`, null,
+      { params: { version_no: versionNo, tenant_key: tenantKey } });
     return res.data;
   },
 

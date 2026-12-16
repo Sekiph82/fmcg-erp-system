@@ -3804,7 +3804,11 @@
   "WooCommerce returned a non-JSON page.": "WooCommerce returned a non-JSON page.",
   "WooCommerce returned an unexpected answer (is the REST API enabled?).": "WooCommerce returned an unexpected answer (is the REST API enabled?).",
   "WooCommerce {method} {split} returned {status_code}: {text}": "WooCommerce {method} {split} returned {status_code}: {text}",
-  "{name} must be a UUID.": "{name} must be a UUID."
+  "{name} must be a UUID.": "{name} must be a UUID.",
+  "This connector needs ERP version {min_erp_version} or newer; this server runs {have}.": "This connector needs ERP version {min_erp_version} or newer; this server runs {have}.",
+  "Config version not found": "Config version not found",
+  "Other installed connectors need this one: {needed_by}.": "Other installed connectors need this one: {needed_by}.",
+  "a cost cannot be negative": "a cost cannot be negative"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7611,7 +7615,11 @@
   "WooCommerce returned a non-JSON page.": "WooCommerce ilirudisha ukurasa usio JSON.",
   "WooCommerce returned an unexpected answer (is the REST API enabled?).": "WooCommerce ilirudisha jibu lisilotarajiwa (je, REST API imewashwa?).",
   "WooCommerce {method} {split} returned {status_code}: {text}": "WooCommerce {method} {split} ilirudisha {status_code}: {text}",
-  "{name} must be a UUID.": "{name} lazima iwe UUID."
+  "{name} must be a UUID.": "{name} lazima iwe UUID.",
+  "This connector needs ERP version {min_erp_version} or newer; this server runs {have}.": "Kiunganishi hiki kinahitaji toleo la ERP {min_erp_version} au jipya zaidi; seva hii inatumia {have}.",
+  "Config version not found": "Toleo la usanidi halikupatikana",
+  "Other installed connectors need this one: {needed_by}.": "Viunganishi vingine vilivyosakinishwa vinahitaji hiki: {needed_by}.",
+  "a cost cannot be negative": "gharama haiwezi kuwa hasi"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11418,6 +11426,10 @@
   "WooCommerce returned a non-JSON page.": "WooCommerce JSON olmayan bir sayfa döndürdü.",
   "WooCommerce returned an unexpected answer (is the REST API enabled?).": "WooCommerce beklenmeyen bir yanıt döndürdü (REST API etkin mi?).",
   "WooCommerce {method} {split} returned {status_code}: {text}": "WooCommerce {method} {split} işlemi {status_code} döndürdü: {text}",
-  "{name} must be a UUID.": "{name} bir UUID olmalıdır."
+  "{name} must be a UUID.": "{name} bir UUID olmalıdır.",
+  "This connector needs ERP version {min_erp_version} or newer; this server runs {have}.": "Bu bağlayıcı ERP {min_erp_version} veya daha yeni sürüm gerektirir; bu sunucu {have} çalıştırıyor.",
+  "Config version not found": "Yapılandırma sürümü bulunamadı",
+  "Other installed connectors need this one: {needed_by}.": "Kurulu diğer bağlayıcılar buna ihtiyaç duyuyor: {needed_by}.",
+  "a cost cannot be negative": "maliyet negatif olamaz"
  }
 }

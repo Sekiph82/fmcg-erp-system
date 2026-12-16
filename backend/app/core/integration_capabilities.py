@@ -40,7 +40,7 @@ class IntegrationCapability:
     sync_op: str | None = None        # name of the console manual-sync operation, when one exists
     sla_minutes: int = 60             # target: a connector with no success for this long is a missed SLA (INT-055)
     version: str = "1.0.0"
-    min_erp_version: str = "1.0.0"
+    min_erp_version: str = "0.1.0"        # lowest ERP (settings.VERSION) this connector runs on
     depends_on: tuple[str, ...] = ()  # capability providers this one needs (dependency map, INT-051)
 
     def to_dict(self) -> dict:

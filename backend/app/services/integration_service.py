@@ -18,7 +18,7 @@ from app.models.integrations import (
     IntegrationConfig, IntegrationLog, IntegrationProvider,
     IntegrationLogStatus, IntegrationStatus,
     ConnectorRegistry, ConnectorStatus, PluginInstallation,
-    PluginInstallStatus, PluginLifecycleEvent, PluginLifecycleAction,
+    PluginInstallStatus, PluginLifecycleEvent, PluginLifecycleAction, IntegrationConfigVersion,
 )
 
 
@@ -249,6 +249,90 @@ async def credentials_state(db: AsyncSession, connector_code: str, config_json: 
     return NEEDS_REENTRY if marker else "NOT_SET"
 
 
+def parse_version(v: str) -> tuple[int, ...]:
+    out = []
+    for part in str(v or "0").split("."):
+        digits = "".join(ch for ch in part if ch.isdigit())
+        out.append(int(digits or 0))
+    return tuple(out)
+
+
+def check_compatibility(connector_code: str, erp_version: Optional[str] = None) -> None:
+    """The connector's minimum ERP version must not be above this server's version (INT-045)."""
+    from fastapi import HTTPException
+    from app.core.config import settings
+    from app.core.integration_capabilities import get_capability_by_connector_code
+    cap = get_capability_by_connector_code(connector_code)
+    have = erp_version or settings.VERSION
+    if cap is not None and parse_version(cap.min_erp_version) > parse_version(have):
+        raise HTTPException(400, f"This connector needs ERP version {cap.min_erp_version} or newer; this server runs {have}.")
+
+
+async def record_config_version(db: AsyncSession, installation: PluginInstallation, reason: str,
+                                actor_id: Optional[uuid.UUID]) -> IntegrationConfigVersion:
+    last = (await db.execute(select(func.max(IntegrationConfigVersion.version_no)).where(
+        IntegrationConfigVersion.connector_code == installation.connector_code,
+        IntegrationConfigVersion.tenant_key == installation.tenant_key))).scalar() or 0
+    row = IntegrationConfigVersion(connector_code=installation.connector_code, tenant_key=installation.tenant_key,
+                                   version_no=last + 1, config_json=installation.config_json, environment=installation.environment,
+                                   installed_version=installation.installed_version, reason=reason[:200], created_by_id=actor_id)
+    db.add(row)
+    await db.flush()
+    return row
+
+
+async def list_config_versions(db: AsyncSession, connector_code: str, tenant_key: str = "default") -> List[IntegrationConfigVersion]:
+    return list((await db.execute(select(IntegrationConfigVersion).where(
+        IntegrationConfigVersion.connector_code == connector_code, IntegrationConfigVersion.tenant_key == tenant_key)
+        .order_by(IntegrationConfigVersion.version_no.desc()))).scalars().all())
+
+
+async def rollback_plugin_config(db: AsyncSession, *, connector_code: str, version_no: int, tenant_key: str = "default",
+                                 actor_id: Optional[uuid.UUID] = None) -> PluginInstallation:
+    """Restore config, environment and connector version of an earlier version (kept as a NEW version, history is never rewritten).
+    Secrets are not versioned: they stay in the encrypted store."""
+    from fastapi import HTTPException
+    installation = await get_installation(db, connector_code, tenant_key=tenant_key)
+    if not installation or installation.status == PluginInstallStatus.UNINSTALLED:
+        raise HTTPException(404, "Plugin installation not found")
+    target = (await db.execute(select(IntegrationConfigVersion).where(
+        IntegrationConfigVersion.connector_code == connector_code, IntegrationConfigVersion.tenant_key == tenant_key,
+        IntegrationConfigVersion.version_no == version_no))).scalar_one_or_none()
+    if target is None:
+        raise HTTPException(404, "Config version not found")
+    installation.config_json, installation.environment = target.config_json, target.environment
+    installation.installed_version = target.installed_version
+    installation.last_updated_at = datetime.now(timezone.utc)
+    await db.flush()
+    new = await record_config_version(db, installation, f"rollback to version {version_no}", actor_id)
+    await record_plugin_event(db, installation=installation, connector_code=connector_code, tenant_key=tenant_key,
+                              action=PluginLifecycleAction.CONFIGURE, previous_status=installation.status.value,
+                              new_status=installation.status.value, actor_id=actor_id,
+                              message=f"Config rolled back to version {version_no}", metadata={"restored": version_no, "new_version": new.version_no})
+    await db.refresh(installation)
+    return installation
+
+
+async def dependency_map(db: AsyncSession, tenant_key: str = "default") -> dict:
+    """Connector graph from the registry: what each needs, what needs it, and the installed state."""
+    from app.core.integration_capabilities import get_integration_capability, marketplace_capabilities, marketplace_status
+    installed = {i.connector_code: i for i in await list_installations(db, tenant_key=tenant_key)
+                 if i.status in (PluginInstallStatus.INSTALLED, PluginInstallStatus.UPDATE_AVAILABLE, PluginInstallStatus.DISABLED)}
+    nodes: dict[str, dict] = {}
+    for cap in marketplace_capabilities():
+        needs = [c.connector_code for d in cap.depends_on if (c := get_integration_capability(d)) and c.connector_code]
+        nodes[cap.connector_code] = {"connector_code": cap.connector_code, "label": cap.label, "status": marketplace_status(cap),
+                                     "depends_on": needs, "required_by": [], "min_erp_version": cap.min_erp_version,
+                                     "installed": cap.connector_code in installed,
+                                     "installed_status": installed[cap.connector_code].status.value if cap.connector_code in installed else None}
+    for code, n in nodes.items():
+        for need in n["depends_on"]:
+            if need in nodes:
+                nodes[need]["required_by"].append(code)
+    edges = [{"from": c, "to": d} for c, n in nodes.items() for d in n["depends_on"]]
+    return {"nodes": list(nodes.values()), "edges": edges}
+
+
 async def get_connector(db: AsyncSession, connector_code: str) -> ConnectorRegistry:
     result = await db.execute(
         select(ConnectorRegistry).where(ConnectorRegistry.connector_code == connector_code)
@@ -348,6 +432,7 @@ async def install_plugin(
         raise HTTPException(400, "Connector is not installable in its current lifecycle status")
 
     enforce_production_allowed(connector_code, environment)
+    check_compatibility(connector_code)
 
     missing = []
     for dep_code in _loads_list(connector.dependency_codes):
@@ -387,6 +472,7 @@ async def install_plugin(
         db.add(installation)
     connector.is_configured = True
     await db.flush()
+    await record_config_version(db, installation, "install", actor_id)
     await record_plugin_event(
         db,
         installation=installation,
@@ -419,6 +505,11 @@ async def transition_plugin(
 
     previous = installation.status.value
     now = datetime.now(timezone.utc)
+    if action in (PluginLifecycleAction.DISABLE, PluginLifecycleAction.UNINSTALL):
+        needed_by = [n["connector_code"] for n in (await dependency_map(db, tenant_key))["nodes"]
+                     if connector_code in n["depends_on"] and n["installed_status"] in ("installed", "update_available")]
+        if needed_by:
+            raise HTTPException(400, f"Other installed connectors need this one: {', '.join(needed_by)}.")
     if action == PluginLifecycleAction.DISABLE:
         installation.status = PluginInstallStatus.DISABLED
         installation.disabled_at = now
@@ -429,6 +520,7 @@ async def transition_plugin(
         installation.status = PluginInstallStatus.UNINSTALLED
         installation.disabled_at = now
     elif action == PluginLifecycleAction.UPDATE:
+        check_compatibility(connector_code)
         connector = await get_connector(db, connector_code)
         installation.installed_version = connector.current_version
         installation.status = PluginInstallStatus.INSTALLED
@@ -437,6 +529,8 @@ async def transition_plugin(
 
     installation.last_updated_at = now
     await db.flush()
+    if action == PluginLifecycleAction.UPDATE:
+        await record_config_version(db, installation, f"upgrade to {installation.installed_version}", actor_id)
     await record_plugin_event(
         db,
         installation=installation,
@@ -476,6 +570,7 @@ async def update_plugin_config(
         installation.notes = notes
     installation.last_updated_at = datetime.now(timezone.utc)
     await db.flush()
+    await record_config_version(db, installation, "configuration changed", actor_id)
     await record_plugin_event(
         db,
         installation=installation,

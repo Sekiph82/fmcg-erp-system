@@ -113,7 +113,7 @@ from app.models.tax_regulatory import (
     ProductTaxMapping, RegulatoryFlag, TransactionTax,
 )
 from app.models.integrations import (
-    IntegrationCircuit, IntegrationCostEntry, IntegrationReconciliation, IntegrationUsage, IntegrationConfig, IntegrationLog, IntegrationMpesaTransaction,
+    IntegrationConfigVersion, IntegrationCircuit, IntegrationCostEntry, IntegrationReconciliation, IntegrationUsage, IntegrationConfig, IntegrationLog, IntegrationMpesaTransaction,
     CrmCustomerMapping, EcommerceOrderMapping, EcommerceProductMapping,
     MachineEvent, BarcodeLabel,
     ConnectorRegistry, PluginInstallation, PluginLifecycleEvent,
@@ -726,7 +726,7 @@ __all__ = [
     "CustomsDocument", "CustomsClearance", "ArrivalNotification",
     "CountryTaxConfig", "TaxCategory", "TaxRule",
     "ProductTaxMapping", "RegulatoryFlag", "TransactionTax",
-    "IntegrationCircuit", "IntegrationCostEntry", "IntegrationReconciliation", "IntegrationUsage", "IntegrationConfig", "IntegrationLog", "IntegrationMpesaTransaction",
+    "IntegrationConfigVersion", "IntegrationCircuit", "IntegrationCostEntry", "IntegrationReconciliation", "IntegrationUsage", "IntegrationConfig", "IntegrationLog", "IntegrationMpesaTransaction",
     "CrmCustomerMapping", "EcommerceOrderMapping", "EcommerceProductMapping",
     "MachineEvent", "BarcodeLabel",
     "ConnectorRegistry", "PluginInstallation", "PluginLifecycleEvent",
