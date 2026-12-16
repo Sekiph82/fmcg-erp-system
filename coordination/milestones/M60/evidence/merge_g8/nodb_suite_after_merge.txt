@@ -1,0 +1,4 @@
+1 failed, 2527 passed, 1138 skipped, 20160 warnings in 370.50s (0:06:10)
+
+[exited with code 0]
+after catalogue fix: tests/test_m52_backend_message_catalog.py 4 passed

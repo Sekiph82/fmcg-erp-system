@@ -11,6 +11,7 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status, Request
 from app.core import rate_limit as rl
 from app.core.callback_security import verify_mpesa_callback
+from pydantic import BaseModel
 from sqlalchemy import Integer, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -526,14 +527,24 @@ def _reject_unconnected(provider: str, detail: str) -> None:
 # E-COMMERCE
 # ═══════════════════════════════════════════════════════════════════════════════
 
-async def _shopify_client():
-    from app.services import shopify_service as shopify
+def _ecommerce_platform(name: str, what: str):
+    """The configured connector for a platform name (SHOPIFY | WOOCOMMERCE | JUMIA), else the honest 501 the console shows."""
+    from app.services import ecommerce_platforms as platforms
 
-    if not shopify.shopify_configured():
-        _reject_unconnected("SHOPIFY", "Shopify is not configured (SHOPIFY_SHOP_DOMAIN / SHOPIFY_ACCESS_TOKEN); nothing was synchronised.")
+    p = platforms.get(name)
+    if p is None:
+        _reject_unconnected("ECOMMERCE_SYNC", f"No {name} store connector is implemented; no {what} was synchronised.")
+    if not p.configured():
+        _reject_unconnected(p.code, f"{p.label} is not configured ({p.needs_setup}); nothing was synchronised.")
+    return p
+
+
+def _ecommerce_client(p):
+    from app.services.ecommerce_import import ConnectorError
+
     try:
-        return shopify.ShopifyClient.from_settings()
-    except shopify.ShopifyError as exc:
+        return p.client()
+    except ConnectorError as exc:
         raise HTTPException(503, str(exc))
 
 
@@ -545,13 +556,12 @@ async def import_ecommerce_orders(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    """Import Shopify orders as DRAFT sales orders (each order once; unknown SKUs are recorded as FAILED)."""
+    """Import Shopify / WooCommerce / Jumia orders as DRAFT sales orders (each order once; unknown SKUs are recorded as FAILED)."""
     from datetime import datetime as _dt, timezone as _tz
 
-    from app.services import shopify_service as shopify
+    from app.services.ecommerce_import import ConnectorError
 
-    if body.platform.upper() != "SHOPIFY":
-        _reject_unconnected("ECOMMERCE_SYNC", f"No {body.platform} store connector is implemented; no orders were imported.")
+    p = _ecommerce_platform(body.platform, "orders")
     since = None
     if body.since_date:
         try:
@@ -560,51 +570,73 @@ async def import_ecommerce_orders(
             raise HTTPException(422, "since_date must be an ISO date or datetime.")
         if since.tzinfo is None:
             since = since.replace(tzinfo=_tz.utc)
-    client = await _shopify_client()
+    client = _ecommerce_client(p)
     try:
         from app.models.sales import Customer
         from app.services.commercial_access_service import ensure_commercial_action_allowed
 
         try:
-            web_customer = await db.get(Customer, uuid.UUID(settings.SHOPIFY_CUSTOMER_ID))
+            web_customer = await db.get(Customer, uuid.UUID(p.customer_id()))
         except ValueError:
             web_customer = None  # import_orders reports the misconfiguration
         if web_customer is not None:  # orders and new buyers are created in this account's commercial scope
             ensure_commercial_action_allowed(current_user, web_customer, "create", "sales")
-        result = await shopify.import_orders(db, client, since, current_user.id, limit=body.limit)
-    except shopify.ShopifyError as exc:
+        result = await p.module.import_orders(db, client, since, current_user.id, limit=body.limit)
+    except ConnectorError as exc:
         await db.rollback()
         raise HTTPException(502, str(exc))
     finally:
         await client.aclose()
     await db.commit()
-    return EcommerceImportResult(platform="SHOPIFY", imported=result.imported, mapped=result.imported,
+    return EcommerceImportResult(platform=p.code, imported=result.imported, mapped=result.imported,
                                  failed=result.failed, errors=result.errors[:10])
 
 
 @router.post("/ecommerce/sync-inventory", response_model=InventorySyncResult,
              dependencies=[Depends(require_permission("integrations", "edit"))])
 async def sync_ecommerce_inventory(
-    platform: str = Query(..., description="SHOPIFY | WOOCOMMERCE"),
+    platform: str = Query(..., description="SHOPIFY | WOOCOMMERCE | JUMIA"),
     db: AsyncSession = Depends(get_db),
 ):
-    """Set Shopify location stock to the ERP warehouse's available quantity for every SKU-matched variant."""
-    from app.services import shopify_service as shopify
+    """Set the platform's stock to the ERP warehouse's available quantity for every SKU-matched item."""
+    from app.services.ecommerce_import import ConnectorError
 
-    if platform.upper() != "SHOPIFY":
-        _reject_unconnected("ECOMMERCE_SYNC", f"No {platform} store connector is implemented; no inventory was pushed.")
-    client = await _shopify_client()
+    p = _ecommerce_platform(platform, "inventory")
+    client = _ecommerce_client(p)
     try:
-        result = await shopify.sync_inventory(db, client)
-    except shopify.ShopifyError as exc:
+        result = await p.module.sync_inventory(db, client)
+    except ConnectorError as exc:
         await db.rollback()
         raise HTTPException(502, str(exc))
     finally:
         await client.aclose()
     await db.commit()
-    return InventorySyncResult(platform="SHOPIFY", products_synced=result.synced, failed=result.failed,
-                               errors=(result.errors + ([f"{result.unmatched} Shopify variant(s) have no matching ERP SKU"]
+    return InventorySyncResult(platform=p.code, products_synced=result.synced, failed=result.failed,
+                               errors=(result.errors + ([f"{result.unmatched} {p.label} item(s) have no matching ERP SKU"]
                                                         if result.unmatched else []))[:10])
+
+
+class JumiaShipBody(BaseModel):
+    external_order_id: str
+    tracking_number: str
+    shipping_provider: str
+
+
+@router.post("/ecommerce/jumia/ready-to-ship", dependencies=[Depends(require_permission("integrations", "edit"))])
+async def jumia_ready_to_ship(body: JumiaShipBody, db: AsyncSession = Depends(get_db)):
+    """Tell Jumia the order's open items are packed and ready to ship (ERP -> Jumia status update)."""
+    from app.services import jumia_service as jum
+    from app.services.ecommerce_import import ConnectorError
+
+    p = _ecommerce_platform("JUMIA", "status updates")
+    client = _ecommerce_client(p)
+    try:
+        n = await jum.mark_ready_to_ship(db, client, body.external_order_id, body.tracking_number, body.shipping_provider)
+    except ConnectorError as exc:
+        raise HTTPException(502, str(exc))
+    finally:
+        await client.aclose()
+    return {"platform": "JUMIA", "order": body.external_order_id, "items_updated": n}
 
 
 @router.get("/ecommerce/orders", response_model=List[EcommerceOrderMappingRead],

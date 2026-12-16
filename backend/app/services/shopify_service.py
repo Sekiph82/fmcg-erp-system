@@ -26,6 +26,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.provider_http import provider_client
 from app.core.config import settings
+from app.services.ecommerce_import import ConnectorError
 from app.crud import sales as sales_crud
 from app.models.integrations import CrmCustomerMapping, EcommerceOrderMapping, EcommerceProductMapping, SyncStatus
 from app.models.inventory import Lot, Stock, StockType
@@ -41,7 +42,7 @@ PAGE_SIZE = 250
 _PAID = {"paid", "partially_paid", "partially_refunded", "refunded"}
 
 
-class ShopifyError(RuntimeError):
+class ShopifyError(ConnectorError):
     pass
 
 
@@ -114,6 +115,18 @@ class ShopifyClient:
         if created_at_min is not None:
             params["created_at_min"] = created_at_min.astimezone(timezone.utc).isoformat()
         return await self._paged("orders.json", "orders", params)
+
+    async def orders_updated(self, updated_at_min: datetime) -> list[dict]:
+        """Orders changed since `updated_at_min` (cancelled, edited, refunded...), any status."""
+        return await self._paged("orders.json", "orders", {
+            "status": "any", "updated_at_min": updated_at_min.astimezone(timezone.utc).isoformat()})
+
+    async def order(self, order_id: str) -> dict:
+        response = await self._request("GET", f"{self._base}/orders/{int(order_id)}.json")
+        try:
+            return response.json()["order"]
+        except (ValueError, KeyError, TypeError) as exc:
+            raise ShopifyError("Shopify returned an order without an order object.") from exc
 
     async def variants(self) -> list[dict]:
         products = await self._paged("products.json", "products", {"fields": "id,variants"})
@@ -408,3 +421,44 @@ async def sync_inventory(db: AsyncSession, client: ShopifyClient) -> InventoryRe
         db.add(mapping)
     await db.flush()
     return result
+
+
+# ── M60 INT-080: cancelled / edited / refunded after import ───────────────────────────────────────
+
+def verify_webhook(raw_body: bytes, header: Optional[str], secret: str) -> bool:
+    """X-Shopify-Hmac-Sha256 = base64(HMAC-SHA256(client secret, raw body)); an unset secret rejects everything."""
+    import base64
+    import hashlib
+    import hmac
+
+    if not secret or not header:
+        return False
+    digest = base64.b64encode(hmac.new(secret.encode(), raw_body, hashlib.sha256).digest()).decode()
+    return hmac.compare_digest(digest, header.strip())
+
+
+def to_platform_order(order: dict):
+    from app.services.ecommerce_reconcile import PlatformOrder
+
+    status = (order.get("financial_status") or "").lower()
+    lines: dict[str, Decimal] = {}
+    for li in order.get("line_items") or []:
+        sku, qty = (li.get("sku") or "").strip(), _line_quantity(li)
+        if sku and qty > 0:
+            lines[sku] = lines.get(sku, Decimal("0")) + qty
+    return PlatformOrder(external_id=str(order.get("id")), cancelled=bool(order.get("cancelled_at")),
+                         fully_refunded=status == "refunded", partially_refunded=status == "partially_refunded",
+                         lines=lines, label=str(order.get("name") or order.get("order_number") or order.get("id")),
+                         status_text=status)
+
+
+async def reconcile_orders(db: AsyncSession, orders: list[dict]):
+    """Reconcile already-fetched Shopify orders (webhook payload or the periodic pass)."""
+    from app.services import ecommerce_reconcile as rec
+
+    return await rec.reconcile_many(db, PLATFORM, [(o.get("name") or o.get("id"), to_platform_order(o)) for o in orders])
+
+
+async def reconcile_recent(db: AsyncSession, client: ShopifyClient, since: datetime) -> ReconcileResult:
+    """Periodic safety net behind the webhooks: every order Shopify changed since `since`."""
+    return await reconcile_orders(db, await client.orders_updated(since))

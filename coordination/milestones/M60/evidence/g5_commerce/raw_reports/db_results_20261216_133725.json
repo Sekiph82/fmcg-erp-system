@@ -1,0 +1,50 @@
+{
+  "sha": "9548cca87908d3ffea4d50bdfe8e5cf77441e24f",
+  "code_state_start": {
+    "sha": "9548cca87908d3ffea4d50bdfe8e5cf77441e24f",
+    "tree_dirty": false,
+    "dirty_paths": []
+  },
+  "code_state_end": {
+    "sha": "9548cca87908d3ffea4d50bdfe8e5cf77441e24f",
+    "tree_dirty": false,
+    "dirty_paths": []
+  },
+  "env_var_names": [
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m63_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m52_s01_t017_tenancy_db.py",
+      "flags": [
+        "M52_T017_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_8fd073dcd4a7b6efe523",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "46 passed, 131 warnings in 573.64s (0:09:33)",
+      "counts": {
+        "passed": 46
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

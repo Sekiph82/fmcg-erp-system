@@ -126,6 +126,13 @@ async def _shopify(db) -> Result:
                       headers={"X-Shopify-Access-Token": settings.SHOPIFY_ACCESS_TOKEN})
 
 
+async def _woocommerce(db) -> Result:
+    if not (settings.WOOCOMMERCE_SITE_URL and settings.WOOCOMMERCE_CONSUMER_KEY and settings.WOOCOMMERCE_CONSUMER_SECRET):
+        return NOT_CONFIGURED, "WooCommerce shop address, consumer key and secret are not entered."
+    return await _get(f"{settings.WOOCOMMERCE_SITE_URL.rstrip('/')}/wp-json/wc/v3/system_status", "WooCommerce",
+                      auth=(settings.WOOCOMMERCE_CONSUMER_KEY, settings.WOOCOMMERCE_CONSUMER_SECRET))
+
+
 async def _pesapal(db) -> Result:
     from app.services import card_payment_service as cps
     cfg = await cps.config(db, provider="PESAPAL")
@@ -170,7 +177,7 @@ async def _smtp(db) -> Result:
 PROBES: dict[str, Callable[..., Awaitable[Result]]] = {
     "MPESA_DARAJA": _mpesa, "AFRICAS_TALKING_SMS": _africas_talking, "TWILIO_SMS": _twilio, "WHATSAPP": _whatsapp,
     "META_ADS": _ads("meta"), "GOOGLE_ADS": _ads("google"), "LINKEDIN_ADS": _ads("linkedin"), "TIKTOK_ADS": _ads("tiktok"),
-    "ECOMMERCE_SYNC": _shopify, "PESAPAL": _pesapal, "SMTP_EMAIL": _smtp,
+    "ECOMMERCE_SYNC": _shopify, "WOOCOMMERCE": _woocommerce, "PESAPAL": _pesapal, "SMTP_EMAIL": _smtp,
 }
 
 

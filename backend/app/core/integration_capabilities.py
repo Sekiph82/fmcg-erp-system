@@ -141,15 +141,9 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
         production_execution_allowed=False,
         requires_signature_validation=True,
         frontend_route="/dashboard/finance/etims",
-        notes=(
-            "Connector-ready skeleton implemented. "
-            "SimulationETIMSConnector active when ETIMS_PROVIDER=simulation (default). "
-            "HttpETIMSConnector skeleton prepared for KRA OSCU/VSCU or certified middleware. "
-            "Final provider/middleware decision still pending. "
-            "KRA sandbox credentials, official API spec, and device registration required before live use. "
-            "Set ETIMS_PROVIDER=http and all ETIMS_* vars to enable HTTP connector. "
-            "Not production-ready — production_execution_allowed=False until KRA validation is complete."
-        ),
+        notes=("Providers: oscu (direct KRA OSCU, live-capable once configured; field names are unverified against the KRA sandbox), "
+               "http (third-party middleware) and simulation (default). Not production-approved: production_execution_allowed stays False "
+               "until KRA sandbox validation is complete."),
     ),
     IntegrationCapability(
         provider="IOT",
@@ -167,15 +161,13 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
     IntegrationCapability(
         provider="ECOMMERCE_SYNC",
         connector_code="shopify", category="E-Commerce", icon="🛒", auth_type="OAUTH2", credential_provider="shopify", credential_store="provider_credentials", live_capable=True, sync_op="ECOMMERCE_SYNC", sla_minutes=60,
-        label="E-commerce Sync (Shopify)",
+        label="E-commerce sync (Shopify, WooCommerce, Jumia)",
         status=IntegrationCapabilityStatus.SANDBOX_READY,
         live_env_vars=("SHOPIFY_SHOP_DOMAIN", "SHOPIFY_ACCESS_TOKEN", "SHOPIFY_LOCATION_ID",
                        "SHOPIFY_CUSTOMER_ID", "SHOPIFY_WAREHOUSE_ID"),
         production_execution_allowed=True,
         frontend_route="/dashboard/integrations/sync",
-        notes="Shopify Admin API connector: orders import as draft sales orders (SKU-matched, once per order) and "
-              "warehouse stock is pushed to a Shopify location; verified against a mocked Admin API. Live store "
-              "acceptance needs the store's custom-app token. WooCommerce has no connector.",
+        notes="Order import and stock push dispatch to every configured store (Shopify, WooCommerce, Jumia; several can be active). Shopify is beta and becomes live-ready after its first real-store run; each store keeps its own credentials in Provider keys.",
     ),
     IntegrationCapability(
         provider="BARCODE_PRINTING",
@@ -192,8 +184,8 @@ CAPABILITIES: tuple[IntegrationCapability, ...] = (
         status=IntegrationCapabilityStatus.SIMULATED_ONLY,
         simulation_supported=True,
         frontend_route="/dashboard/bank-api",
-        notes="Direct bank API sync is simulated (mock Kenyan transactions) and refused in production; "
-              "use statement file import (BANK_STATEMENT_FILES) for real bank data.",
+        notes=("Mock Kenyan sync stays simulated and is refused in production. Real bank connections are BANK_API_DIRECT; "
+               "statement file import (BANK_STATEMENT_FILES) works with no bank credentials."),
     ),
     IntegrationCapability(
         provider="BANK_STATEMENT_FILES",
@@ -612,6 +604,18 @@ _ADAPTER_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         connector_code="warehouse_cloud", category="Analytics", icon="☁️", auth_type="API_KEY", live_capable=True, depends_on=("WAREHOUSE_EXPORT",),
         notes="Adapters exist but are disabled by default (owner decision 2026-12-16).",
     ),
+    IntegrationCapability(
+        provider="BANK_API_DIRECT", label="Bank API (direct connections)", status=IntegrationCapabilityStatus.SANDBOX_READY,
+        connector_code="bank_api_direct", category="Banking", icon="🏦", auth_type="OAUTH2", credential_store="env_only",
+        live_capable=True, sandbox_supported=True, production_execution_allowed=True, frontend_route="/dashboard/bank-api",
+        sla_minutes=240, notes="Generic OAuth2 REST adapter configured by BANK_API_CONFIGS_JSON (one entry per bank); live-capable once configured. Payment initiation is not built: statements and balances only.",
+    ),
+    IntegrationCapability(
+        provider="EDGE_COLLECTOR", label="Factory edge collector", status=IntegrationCapabilityStatus.LIVE_READY,
+        connector_code="edge_collector", category="IoT", icon="🏭", auth_type="API_KEY", credential_store="own_table",
+        live_capable=True, sandbox_supported=True, production_execution_allowed=True, frontend_route="/dashboard/iot", sla_minutes=15,
+        depends_on=("IOT",), notes="Modbus TCP, ASCII scales, REST poll and file drop are live-ready; OPC-UA, Modbus RTU and serial devices are pending packages.",
+    ),
 )
 
 # Catalog entries with no adapter code yet: listed as coming soon, never executable.
@@ -619,32 +623,35 @@ _PLANNED_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     IntegrationCapability(
         provider="STRIPE",
         label="Stripe Payments",
-        status=IntegrationCapabilityStatus.PLANNED,
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="stripe",
         category="Payment",
         icon="💳",
         auth_type="API_KEY",
-        notes='Card payments run on Pesapal AND Stripe once the Stripe connector ships (owner decision 2026-12-16; being built in M60): shown as coming soon until its service ships.',
+        notes='Stripe is a card provider beside Pesapal (beta): routing KES to Pesapal and USD to Stripe via /payment-links/card/routing. API keys are saved in Finance > card payments; the webhook signing secret in Provider keys.',
+        credential_provider='stripe', credential_store='provider_credentials', live_capable=True, sandbox_supported=True, production_execution_allowed=True, requires_signature_validation=True, sla_minutes=60,
     ),
     IntegrationCapability(
         provider="WOOCOMMERCE",
         label="WooCommerce",
-        status=IntegrationCapabilityStatus.PLANNED,
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="woocommerce",
         category="E-Commerce",
         icon="🛍️",
         auth_type="API_KEY",
-        notes='No connector code yet (M60 builds it): shown as coming soon until its service ships.',
+        notes='WooCommerce REST API v3 order import, stock push and signed webhooks, behind the shared e-commerce dispatch (beta: not yet run against a live store).',
+        credential_provider='woocommerce', credential_store='provider_credentials', live_capable=True, sandbox_supported=True, production_execution_allowed=True, requires_signature_validation=True, sync_op=None, sla_minutes=60,
     ),
     IntegrationCapability(
         provider="JUMIA_SELLER",
         label="Jumia Seller API",
-        status=IntegrationCapabilityStatus.PLANNED,
+        status=IntegrationCapabilityStatus.SANDBOX_READY,
         connector_code="jumia_seller",
         category="E-Commerce",
         icon="🏪",
         auth_type="API_KEY",
-        notes='No connector code yet (M60 builds it): shown as coming soon until its service ships.',
+        notes='Jumia Seller Center API (HMAC-signed): order polling and stock push only. Unverified against a live Jumia account (beta).',
+        credential_provider='jumia', credential_store='provider_credentials', live_capable=True, production_execution_allowed=True, sla_minutes=120,
     ),
     IntegrationCapability(
         provider="SENDGRID",
@@ -734,7 +741,7 @@ _PLANNED_CAPABILITIES: tuple[IntegrationCapability, ...] = (
         category="IoT",
         icon="⚙️",
         auth_type="BASIC",
-        notes='Not built: OPC-UA needs an edge gateway publishing to MQTT.',
+        notes='Pending a package: OPC-UA, Modbus RTU and serial devices are not built yet; the edge collector (EDGE_COLLECTOR) covers Modbus TCP, ASCII scales, REST poll and file drop.',
     ),
     IntegrationCapability(
         provider="GOOGLE_ANALYTICS",
@@ -749,12 +756,12 @@ _PLANNED_CAPABILITIES: tuple[IntegrationCapability, ...] = (
     IntegrationCapability(
         provider="KEBS",
         label="KEBS Standards API",
-        status=IntegrationCapabilityStatus.PLANNED,
+        status=IntegrationCapabilityStatus.LIVE_READY,
         connector_code="kebs",
         category="Regulatory",
         icon="✅",
         auth_type="API_KEY",
-        notes='Not built.',
+        notes='Permit tracking only, inside the ERP: KEBS offers no external API, so there is nothing to connect.',
     ),
     IntegrationCapability(
         provider="EQUITY_BANK",

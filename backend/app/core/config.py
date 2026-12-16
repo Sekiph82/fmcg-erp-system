@@ -114,7 +114,9 @@ class Settings(BaseSettings):
     # M57.S03.T007 content-addressed engineering artifacts (FormuLab/PackLab); signed links point at the public https base URL
     ECOSYSTEM_ARTIFACT_PATH: str = "data/ecosystem_artifacts"
     ECOSYSTEM_PUBLIC_BASE_URL: str = "https://erp.povu.example"
-    ECOSYSTEM_ARTIFACT_MAX_BYTES: int = 200 * 1024 * 1024
+    ECOSYSTEM_ARTIFACT_MAX_BYTES: int = 1024 * 1024 * 1024   # M60 INT-126: default 1 GB
+    ECOSYSTEM_UPLOAD_MAX_CHUNK_BYTES: int = 64 * 1024 * 1024
+    ECOSYSTEM_UPLOAD_PART_TTL_SECONDS: int = 24 * 3600        # abandoned partial uploads are deleted after this
     # M57.S03.T008 shared load optimizer (services/load-optimizer); blank = not deployed (the solve endpoints answer 503)
     LOAD_OPTIMIZER_URL: str = ""
     LOAD_OPTIMIZER_TOKEN: str = ""
@@ -378,6 +380,25 @@ class Settings(BaseSettings):
     SHOPIFY_LOCATION_ID: str = ""          # Shopify location whose stock the ERP sets
     SHOPIFY_CUSTOMER_ID: str = ""          # ERP customer that web orders are booked against
     SHOPIFY_WAREHOUSE_ID: str = ""         # ERP warehouse for web orders and stock
+    SHOPIFY_WEBHOOK_SECRET: str = ""       # M60 INT-080: app "client secret"; verifies X-Shopify-Hmac-Sha256 on webhooks
+    SHOPIFY_WEBHOOK_TOKEN: str = ""        # M60: ?t= value in the webhook URL, only to pick the company on a multi-company server
+    # WooCommerce REST API v3 (consumer key / secret over HTTPS), M60.
+    WOOCOMMERCE_SITE_URL: str = ""         # https://shop.example.com
+    WOOCOMMERCE_CONSUMER_KEY: str = ""
+    WOOCOMMERCE_CONSUMER_SECRET: str = ""
+    WOOCOMMERCE_WEBHOOK_SECRET: str = ""   # the "Secret" typed on each WooCommerce webhook; verifies X-WC-Webhook-Signature
+    WOOCOMMERCE_WEBHOOK_TOKEN: str = ""
+    WOOCOMMERCE_CUSTOMER_ID: str = ""      # ERP customer that web orders are booked against
+    WOOCOMMERCE_WAREHOUSE_ID: str = ""     # ERP warehouse for web orders and stock
+    # Jumia Seller Center (Seller API: UserID + API key, HMAC-SHA256 signed requests), M60.
+    JUMIA_BASE_URL: str = ""               # country Seller API host, e.g. the Kenya one given by Jumia
+    JUMIA_USER_ID: str = ""                # seller account e-mail (UserID)
+    JUMIA_API_KEY: str = ""
+    JUMIA_CUSTOMER_ID: str = ""
+    JUMIA_WAREHOUSE_ID: str = ""
+    JUMIA_PUSH_PRICE: bool = False         # also push Product.selling_price with the stock (off: stock only)
+    # Stripe webhook signing secret (whsec_...), M60; API keys live in card_provider_configs like Pesapal's.
+    STRIPE_WEBHOOK_SECRET: str = ""
 
     # MQTT -> IoT ingest bridge (broker-agnostic). Empty broker URL disables it.
     MQTT_BROKER_URL: str = ""              # mqtt://host:1883 or mqtts://host:8883 (TLS required in production)

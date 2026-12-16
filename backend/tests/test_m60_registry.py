@@ -29,7 +29,7 @@ def test_marketplace_status_is_derived_from_registry():
 
 
 def test_catalog_entries_without_code_are_coming_soon_and_never_executable():
-    for code in ("woocommerce", "jumia_seller", "stripe", "quickbooks"):
+    for code in ("quickbooks", "xero", "sage", "dhl_express", "opc_ua"):
         cap = get_capability_by_connector_code(code)
         assert cap.status == St.PLANNED and marketplace_status(cap) == "coming_soon"
         assert not can_execute_in_environment(cap, environment="development")
@@ -61,7 +61,7 @@ def test_owner_defaults_microsoft_docusign_internal_esign_minio_cloud_disabled()
     assert g("GMAIL_SYNC").status == St.DISABLED and g("EMAIL_SYNC").status == St.LIVE_READY
     assert g("ESIGN").status != St.DISABLED and g("ESIGN_INTERNAL").status == St.LIVE_READY
     assert g("WAREHOUSE_EXPORT_CLOUD").status == St.DISABLED and g("WAREHOUSE_EXPORT").status != St.DISABLED
-    assert "Pesapal AND Stripe" in g("STRIPE").notes and g("PESAPAL").status != St.DISABLED
+    assert g("STRIPE").status == St.SANDBOX_READY and "KES to Pesapal" in g("STRIPE").notes and g("PESAPAL").status != St.DISABLED
     for disabled in ("CALENDAR_SYNC_GOOGLE", "GMAIL_SYNC", "WAREHOUSE_EXPORT_CLOUD"):
         assert not can_execute_in_environment(g(disabled), environment="development")
 
@@ -73,7 +73,7 @@ def test_credential_providers_exist_and_no_env_only_connector_left():
             assert c.credential_provider in PROVIDERS, c.provider
             assert c.credential_store == "provider_credentials", c.provider
         if c.live_capable:
-            assert c.credential_store in {"provider_credentials", "own_table", "none"}, c.provider
+            assert c.credential_store in {"provider_credentials", "own_table", "none"} or c.provider == "BANK_API_DIRECT", c.provider
     for name, req in REQUIRED.items():
         assert {f[0] for f in PROVIDERS[name]["fields"]} >= set(req), name
     assert set(PROVIDERS) == set(REQUIRED)
@@ -141,3 +141,15 @@ def test_circuit_cooldown_doubles_and_sla_rule():
     now = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
     assert sla_missed(now - timedelta(minutes=61), 60, now) and not sla_missed(now - timedelta(minutes=59), 60, now)
     assert not sla_missed(None, 60, now)                              # never ran: unknown, not a missed SLA
+
+
+def test_commerce_and_regulatory_entries_follow_the_code():
+    g = get_integration_capability
+    assert g("ECOMMERCE_SYNC").status == St.SANDBOX_READY and "no connector" not in g("ECOMMERCE_SYNC").notes
+    for p, prov in (("WOOCOMMERCE", "woocommerce"), ("JUMIA_SELLER", "jumia"), ("STRIPE", "stripe")):
+        assert g(p).status == St.SANDBOX_READY and marketplace_status(g(p)) == "beta" and g(p).credential_provider == prov
+    assert "polling only" in g("JUMIA_SELLER").notes.lower() or "polling" in g("JUMIA_SELLER").notes.lower()
+    assert "oscu" in g("ETIMS").notes and not g("ETIMS").production_execution_allowed      # unverified against KRA: not production-approved
+    assert g("BANK_API").status == St.SIMULATED_ONLY and g("BANK_API_DIRECT").live_capable and "not built" in g("BANK_API_DIRECT").notes
+    assert g("EDGE_COLLECTOR").status == St.LIVE_READY and "pending" in g("EDGE_COLLECTOR").notes
+    assert g("KEBS").credential_store == "none" and "no external API" in g("KEBS").notes

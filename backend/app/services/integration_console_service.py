@@ -109,13 +109,13 @@ def _configured(key: str, creds: dict, mail: dict) -> Optional[bool]:
         return creds.get(CRED_KEY[key], False)
     from app.core.integration_capabilities import get_integration_capability
     cap = get_integration_capability(key)
-    if cap is not None and cap.credential_provider and cap.credential_provider in creds and key not in ("EMAIL_SYNC",):
+    if cap is not None and cap.credential_provider and cap.credential_provider in creds and key not in ("EMAIL_SYNC", "ECOMMERCE_SYNC"):
         return creds[cap.credential_provider]
     if key == "EMAIL_SYNC":
         return mail["connected"] > 0
     if key == "ECOMMERCE_SYNC":
-        from app.services.shopify_service import shopify_configured
-        return shopify_configured()
+        from app.services import ecommerce_platforms
+        return bool(ecommerce_platforms.configured_platforms())
     if key == "ETIMS":
         return bool(settings.ETIMS_CONFIGURED)
     if key == "AI_PROVIDERS":
@@ -229,15 +229,28 @@ async def _op_email(db, user):
         None if ok else f"{r['failed']} mailbox(es) failed; see the mailbox error."
 
 
-async def _op_shopify(db, user):  # Shopify order import
-    from app.services import shopify_service as shopify
-    client = shopify.ShopifyClient.from_settings()
-    try:
-        res = await shopify.import_orders(db, client, None, user.id, limit=50)
-    finally:
-        await client.aclose()
-    ok = not res.errors and not res.failed  # a partial import is reported as failed, with its errors
-    return ok, {"imported": res.imported, "failed": res.failed}, None if ok else "; ".join(res.errors[:3])
+async def _op_ecommerce(db, user):  # order import for every configured store (Shopify, WooCommerce, Jumia: several can be active)
+    from app.services import ecommerce_platforms
+    imported = failed = 0
+    errors: list[str] = []
+    platforms = ecommerce_platforms.configured_platforms()
+    for plat in platforms:
+        client = None
+        try:
+            client = plat.client()
+            res = await plat.module.import_orders(db, client, None, user.id, limit=50)
+            await db.commit()
+            imported, failed = imported + res.imported, failed + res.failed
+            errors += [f"{plat.label}: {e}" for e in res.errors[:3]]
+        except Exception as e:  # one store failing never hides the others
+            await db.rollback()
+            failed += 1
+            errors.append(f"{plat.label}: {type(e).__name__}: {e}")
+        finally:
+            if client is not None:
+                await client.aclose()
+    ok = not errors and not failed  # a partial import is reported as failed, with its errors
+    return ok, {"imported": imported, "failed": failed, "stores": len(platforms)}, None if ok else "; ".join(errors[:3])
 
 
 def _op_ads(key: str):
@@ -275,7 +288,7 @@ async def _op_social(db, user):
     return True, {"published": await social_service.publish_due(db), "reconciled": await social_service.reconcile_due(db)}, None
 
 
-SYNC_OPS = {"EMAIL_SYNC": _op_email, "ECOMMERCE_SYNC": _op_shopify, "CBK_FOREX": _op_cbk, "PESAPAL": _op_pesapal,
+SYNC_OPS = {"EMAIL_SYNC": _op_email, "ECOMMERCE_SYNC": _op_ecommerce, "CBK_FOREX": _op_cbk, "PESAPAL": _op_pesapal,
             "SOCIAL_PUBLISHING": _op_social, **{k: _op_ads(k) for k in ADS_ADAPTER}}
 
 

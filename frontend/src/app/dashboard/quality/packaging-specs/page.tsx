@@ -5,13 +5,14 @@ import { apiClient } from "@/lib/api";
 import { idpStepUp, stepUp, takeIdpStepUp } from "@/lib/twoFactor";
 import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
+import { ArtifactViewer } from "@/components/ArtifactViewer";
 
 type Spec = { id: string; status: string; family: string; content_sha256: string; source_revision_id: string; designed_dimensions: number;
   first_article_recorded: boolean; approved_by: string | null; material?: { code: string; name: string } | null };
 type Dim = { name: string; nominal: { value: string; unit: string }; tolerance_minus?: { value: string }; tolerance_plus?: { value: string };
   evidence: { provenance: string; scale_state: string } };
 type Detail = Spec & { dimensions: Dim[]; first_article: { reference: string; measurements: { name: string; value: string; unit: string }[] } | null;
-  artifacts: { id: string; file_name: string; kind: string | null }[] };
+  artifacts: { id: string; file_name: string; kind: string | null; media_type?: string }[] };
 const err = (e: unknown) => {
   const d = (e as { response?: { data?: { detail?: unknown } } }).response?.data?.detail;
   if (typeof d === "string") return d;
@@ -49,7 +50,6 @@ function Gate() {
       setMsg(tx("Specification approved for production.")); show(open.id); load();
     } catch (e) { setMsg(err(e)); }
   };
-  const download = (id: string) => apiClient.get(`/api/v1/packaging-specs/artifacts/${id}/download-url`).then((r) => window.open(r.data.url, "_blank", "noopener")).catch((e) => setMsg(err(e)));
 
   return (
     <div className="max-w-6xl mx-auto py-6 px-4 space-y-4 text-sm">
@@ -76,7 +76,7 @@ function Gate() {
           <table className="text-xs w-full"><thead><tr className="text-left"><th>{tx("Dimension")}</th><th>{tx("Nominal")}</th><th>{tx("Tolerance")}</th><th>{tx("Evidence")}</th></tr></thead>
             <tbody>{open.dimensions.map((d) => <tr key={d.name} className="border-t"><td>{d.name}</td><td>{d.nominal.value} {d.nominal.unit}</td>
               <td>-{d.tolerance_minus?.value ?? "0"} / +{d.tolerance_plus?.value ?? "0"}</td><td>{d.evidence.provenance} · {d.evidence.scale_state}</td></tr>)}</tbody></table>
-          {open.artifacts.length > 0 && <div className="text-xs space-x-2">{tx("Files")}: {open.artifacts.map((a) => <button key={a.id} className="underline text-indigo-700" onClick={() => download(a.id)}>{a.file_name}</button>)}</div>}
+          {open.artifacts.length > 0 && <div className="text-xs space-x-2">{tx("Files")}: {open.artifacts.map((a) => <ArtifactViewer key={a.id} artifact={a} onError={(e) => setMsg(err(e))} />)}</div>}
           {open.status === "DRAFT" && designed.length > 0 && <PermissionGuard permission="quality.create">
             <fieldset data-testid="m52-quality-create" className="border rounded p-2 space-y-1"><legend className="text-xs font-semibold px-1">{tx("First-article measurements (calibrated instrument)")}</legend>
               {open.first_article && <p className="text-xs text-emerald-700">{tx("Recorded: {ref}", { ref: open.first_article.reference })}</p>}

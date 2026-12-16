@@ -15,6 +15,7 @@
     "test:field-outbox": "node --test tests/unit/field-outbox.test.mjs",
     "test:pwa-install": "node --test tests/unit/pwa-install.test.mjs",
     "test:i18n": "node --test tests/unit/i18n.test.mjs",
+    "test:artifact-view": "node --test tests/unit/artifact-view.test.mjs",
     "manual:screenshots": "node scripts/capture-user-manual-screenshots.mjs",
     "manual:validate-routes": "node scripts/validate-manual-routes.mjs",
     "check:api-parity": "node scripts/check-api-parity.mjs",

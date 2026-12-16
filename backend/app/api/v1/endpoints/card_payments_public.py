@@ -99,3 +99,35 @@ async def flutterwave_webhook(request: Request, db: AsyncSession = Depends(get_d
         return JSONResponse({"status": "ignored"})
     p = await _handle(db, ref, ref)
     return JSONResponse({"status": "success" if p is not None else "retry"}, status_code=200 if p is not None else 409)
+
+
+@router.post("/stripe")
+async def stripe_webhook(request: Request, db: AsyncSession = Depends(get_db)):
+    """M60 Stripe webhook. `Stripe-Signature` (HMAC-SHA256 over "<t>.<raw body>" with the endpoint's signing secret, 5 minute window) must verify;
+    the event only names a Checkout Session we issued (order_tracking_id = session id) and the settlement comes from re-fetching the Session,
+    so a replayed, reordered or late event is harmless. Non-200 makes Stripe retry: an unverified-yet payment answers 409, an unknown session is
+    acknowledged and ignored. charge.refunded (a refund made in the Stripe dashboard) re-checks the payment it belongs to."""
+    import json
+    from app.services.stripe_adapter import verify_signature
+    raw = await request.body()
+    if not verify_signature(raw, request.headers.get("stripe-signature"), settings.STRIPE_WEBHOOK_SECRET):
+        return JSONResponse({"status": "error", "message": "bad signature"}, status_code=401)
+    try:
+        event = json.loads(raw)
+        etype, obj = str(event.get("type") or ""), (event.get("data") or {}).get("object") or {}
+    except (ValueError, AttributeError):
+        return JSONResponse({"status": "ignored"})
+    if etype.startswith("checkout.session."):
+        q = select(CardPayment.id).where(CardPayment.order_tracking_id == str(obj.get("id") or ""), CardPayment.provider == "STRIPE")
+        ref = str(obj.get("id") or "")
+    elif etype == "charge.refunded":
+        pi = str(obj.get("payment_intent") or "")
+        row = (await db.execute(select(CardPayment.order_tracking_id).where(CardPayment.confirmation_code == pi, CardPayment.provider == "STRIPE"))).first() if pi else None
+        ref = row[0] if row else ""
+        q = select(CardPayment.id).where(CardPayment.order_tracking_id == ref, CardPayment.provider == "STRIPE")
+    else:
+        return JSONResponse({"status": "ignored"})
+    if not ref or (await db.execute(q)).first() is None:
+        return JSONResponse({"status": "ignored"})
+    p = await _handle(db, ref, "")
+    return JSONResponse({"status": "success" if p is not None else "retry"}, status_code=200 if p is not None else 409)

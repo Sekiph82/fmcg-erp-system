@@ -75,6 +75,16 @@ async def test_mpesa_twilio_whatsapp_shopify(monkeypatch):
     assert (await cts.test_connection(None, "ECOMMERCE_SYNC"))["state"] == cts.OK
 
 
+async def test_woocommerce_probe(monkeypatch):
+    _set(monkeypatch, WOOCOMMERCE_SITE_URL="http://shop.test", WOOCOMMERCE_CONSUMER_KEY="ck_1", WOOCOMMERCE_CONSUMER_SECRET="cs_1")
+    _wire(lambda req: httpx.Response(200, json={}) if req.url.path == "/wp-json/wc/v3/system_status" and req.headers.get("authorization") else httpx.Response(404))
+    assert (await cts.test_connection(None, "WOOCOMMERCE"))["state"] == cts.OK
+    _wire(lambda req: httpx.Response(401, json={"code": "woocommerce_rest_cannot_view"}))
+    assert (await cts.test_connection(None, "WOOCOMMERCE"))["state"] == cts.AUTH_FAILED
+    _set(monkeypatch, WOOCOMMERCE_CONSUMER_SECRET="")
+    assert (await cts.test_connection(None, "WOOCOMMERCE"))["state"] == cts.NOT_CONFIGURED
+
+
 async def test_ads_adapters_probe_maps_platform_errors(monkeypatch):
     _set(monkeypatch, META_ADS_ACCESS_TOKEN="tok", META_ADS_API_URL="http://graph.test")
     _wire(lambda req: httpx.Response(200, json={"data": [{"account_id": "1", "name": "POVU"}]}))

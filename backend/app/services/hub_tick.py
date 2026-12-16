@@ -201,8 +201,14 @@ async def _integration_sla(db) -> None:   # M60 INT-055: connectors past their S
     await for_each_company(_one)
 
 
+async def _ecommerce_reconcile(db) -> None:
+    """M60 INT-080: web-shop orders cancelled / edited / refunded after import (webhooks are the fast path, this is the safety net)."""
+    from app.services import ecommerce_jobs
+    await ecommerce_jobs.hub_job(db)
+
+
 JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm, _textbacks,
-        _voice_ai_stale, _voice_campaigns, _integration_sla]
+        _voice_ai_stale, _voice_campaigns, _ecommerce_reconcile, _integration_sla]
 
 
 async def tick() -> None:

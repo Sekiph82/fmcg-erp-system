@@ -139,8 +139,8 @@ def _bearer(table: str, col: str) -> Resolver:
 # Global routes: they read only global tables (users, tokens, SSO) before a company exists; the default company stamps their audit rows.
 rule(r"^/(health|metrics|ops/job-heartbeats|auth/|sso/|public/mcp|public/crm-addin/)", None, "global: sign-in, SSO, token APIs (company chosen after authentication)")
 
-# M57.S03.T007 signed artifact download: the artifact row's company (the HMAC signature is checked by the handler)
-rule(r"^/ecosystem/artifacts/download/([0-9a-fA-F-]{36})$", _path("ecosystem_artifacts", "id"), "artifact id in the signed link")
+# M57.S03.T007 signed artifact download (M60: and the signed upload / chunk / status / complete links): the artifact row's company (the HMAC signature is checked by the handler)
+rule(r"^/ecosystem/artifacts/(?:download|upload)/([0-9a-fA-F-]{36})(?:/complete)?$", _path("ecosystem_artifacts", "id"), "artifact id in the signed link")
 
 # portal / supplier realm sign-in: the person's e-mail (ambiguous across companies -> closed)
 rule(r"^/portal-self/auth/", _body("portal_users", "email", ("email", "username", "login"), transform=lambda v: v.strip().lower()),
@@ -214,6 +214,7 @@ rule(r"^/public/data-sync/([^/]+)", _path("ds_syncs", "id"), "data sync id")
 rule(r"^/public/media-files/member/([^/]+)", _path("cms_media", "id"), "CMS media id")
 rule(r"^/webhooks/inbound/(.+)$", _path("webhook_inbound_endpoints", "endpoint_path"), "inbound endpoint path (globally unique)")
 rule(r"^/traceability/blockchain/public/([^/]+)", _path("trace_blockchain_anchors", "public_qr_token"), "QR token (globally unique)")
+rule(r"^/public/card-ipn/stripe$", _body("card_payments", "order_tracking_id", ("id",)), "Stripe Checkout Session id (= our tracking id, globally unique); charge.refunded events resolve only on a single-company server")
 rule(r"^/public/card-ipn/flutterwave$", _body("card_payments", "order_tracking_id", ("tx_ref",)), "Flutterwave tx_ref (= our tracking id, globally unique)")
 rule(r"^/public/card-ipn/", _query("card_payments", "order_tracking_id", "OrderTrackingId"), "Pesapal tracking id (globally unique)")
 rule(r"^/integrations/oauth/callback", _query("oauth_states", "state", "state"), "OAuth state (globally unique)")
@@ -317,6 +318,13 @@ async def _voice(request, m, db):
 
 
 rule(r"^/calls/provider/callback", _voice, "the company holding that voice callback secret")
+
+async def _shop(request, m, db):
+    """Web-shop webhooks: the company whose stored webhook token equals ?t= in the URL we gave the platform (one company: its own)."""
+    return _by_secret(f"{m.group(1).upper()}_WEBHOOK_TOKEN", request.query_params.get("t", ""))
+
+
+rule(r"^/public/ecommerce/(shopify|woocommerce)/", _shop, "the company holding that web-shop webhook token (?t=)")
 
 # anything else public: the site's domain
 rule(r"^/public/", lambda r, m, db: _by_host(db, r), "site domain (Host / Origin vs cms_sites.domain)")

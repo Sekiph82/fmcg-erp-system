@@ -1,0 +1,71 @@
+{
+  "sha": "d861ef3811155e23ea33bab56e41dfb141792ea0",
+  "code_state_start": {
+    "sha": "d861ef3811155e23ea33bab56e41dfb141792ea0",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/services/integration_console_service.py",
+      "?? backend/app/services/jumia_service.py",
+      "?? backend/app/services/stripe_adapter.py",
+      "?? backend/tests/provider_sim/jumia_app.py",
+      "?? backend/tests/test_m60_g5_jumia_client.py",
+      "?? backend/tests/test_m60_g5_jumia_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "d861ef3811155e23ea33bab56e41dfb141792ea0",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/card_payments_public.py",
+      " M backend/app/api/v1/endpoints/integrations.py",
+      " M backend/app/api/v1/endpoints/payment_links.py",
+      " M backend/app/core/public_resolver.py",
+      " M backend/app/services/card_payment_service.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/payment_link_service.py",
+      "?? backend/app/services/jumia_service.py",
+      "?? backend/app/services/stripe_adapter.py",
+      "?? backend/tests/provider_sim/jumia_app.py",
+      "?? backend/tests/test_m60_g5_jumia_client.py",
+      "?? backend/tests/test_m60_g5_jumia_db.py"
+    ]
+  },
+  "env_var_names": [
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m63_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m60_g5_jumia_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_ac7b792a3e7ad810a953",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 9 warnings in 17.04s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}
