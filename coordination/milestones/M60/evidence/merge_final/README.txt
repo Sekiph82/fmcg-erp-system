@@ -1,0 +1,1 @@
+DB: 206 files on template m67_tmpl (m66_tmpl + alembic upgrade head = 20270121_0260), runner on the integration branch 7e4dc2d9 (main is that plus a frontend-only commit). 205 PASS + test_m38_clamav_scan_db PASS with a temporary clamav/clamav:stable. MQTT broker and load optimizer ran temporarily. All temporary containers removed.

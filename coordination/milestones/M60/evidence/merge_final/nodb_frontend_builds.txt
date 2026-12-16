@@ -1,0 +1,9 @@
+no-DB suite (integration branch 7e4dc2d9, identical backend to aa0127bc):
+2768 passed, 1286 skipped, 20161 warnings in 197.15s (0:03:17)
+frontend unit tests: 37 pass / 0 fail (node --test tests/unit/*.test.mjs); i18n codemod would_wrap 0
+ERP tsc 0; CONNECT tsc 0; eslint 0 errors on touched pages
+ERP next build (turbopack) at aa0127bc:
+✓ Compiled successfully in 18.5s
+✓ Generating static pages using 15 workers (807/807) in 3.2s
+next build 0
+CONNECT vite build: ok

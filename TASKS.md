@@ -4724,7 +4724,9 @@ Execution model:
 
 ## M60.S01 — Worker groups (in progress since 2026-12-16)
 
-- [~] M60.S01.G1 — Integrator platform. **Merged 2026-12-16 (4d949503).**
+- [x] M60.S01.G1 — Integrator platform. **Merged 2026-12-16 (4d949503).**
+  - **G1b merged (28d886bd):** probes for Jumia/Stripe/Flutterwave/social/DocuSign/S3/eTIMS/MQTT/M365/SSO/warehouse; AI, object storage and bank API keys in the central store (card, DocuSign, SSO and sync secrets stay in their own encrypted tables by decision; the console links to them); costs/usage/reconciliation console; console sync for data sync, warehouse, calendar; off-by-default connectors enabled by an admin with a reason, enforced at runtime; authz inventory and OpenAPI regenerated.
+  - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - **Done:**
     - Recursive secret masking and log retention; per-company connector lock.
     - Registry-built catalog with production gate; HubSpot/Salesforce/Zoho and the MARKETING_SYNC stub removed.
@@ -4751,7 +4753,9 @@ Execution model:
   - Shared retry, circuit breaker and SLA alarms: INT-052/055.
   - Usage/cost metering and reconciliation: INT-053/054/056.
   - Config versioning, compatibility and dependency map: INT-045/046/051/165.
-- [~] M60.S01.G2 — Ecosystem commands and material stock. **Merged 2026-12-16 (f5956e06).**
+- [x] M60.S01.G2 — Ecosystem commands and material stock. **Merged 2026-12-16 (f5956e06).**
+  - **Closed:** handheld stock and approval inbox screens checked on desktop and phone (UIx); restore runbook bumps the change-feed epoch (docs/DISASTER_RECOVERY.md); contract 1.7.0 merged with G7 and G7b additions (sha 0f1767cf...).
+  - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - **Done:**
     - Version check with sequencing; per-company atomic idempotency (YENI-1).
     - Units, bins and exact stock rows.
@@ -4794,7 +4798,9 @@ Execution model:
   - Job lease and trigger type: INT-026/027/149.
   - Sync definition packages: INT-057.
   - Scale and outage: INT-146/151.
-- [~] M60.S01.G4 — Data sync targets and channels. **Merged 2026-12-16 (dc095ccb).**
+- [x] M60.S01.G4 — Data sync targets and channels. **Merged 2026-12-16 (dc095ccb).**
+  - **G4b merged (b8ac49cc):** accountant package ships the Kenya column sets (GL journal, sales/purchase invoices with KRA PIN and eTIMS CU no, receipts/payments with M-Pesa receipt, VAT3 summary, trial balance), header renames per company; real SFTP with paramiko (host key pinned before credentials) tested against a real SFTP container; OPC-UA, Modbus and serial edge drivers tested on simulators (no physical device yet).
+  - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - **Done:**
     - 27 targets with owner modes; employees read-only, HR-gated and off by default.
     - Excel/CSV and Google Sheets channels.
@@ -4810,7 +4816,9 @@ Execution model:
   - Channels: Excel/CSV, Google Sheets, SFTP (INT-060) and generic HTTP for dealer software.
   - Accountant export package.
   - Warehouse export datasets: YENİ-3.
-- [~] M60.S01.G5 — Commerce connectors. **Merged 2026-12-16 (7c41392f).**
+- [x] M60.S01.G5 — Commerce connectors. **Merged 2026-12-16 (7c41392f).**
+  - **Closed (UIx 204146b5):** Card payments screen (Stripe keys masked, KES → Pesapal / USD → Stripe routing editor); a currency without a routing rule is refused.
+  - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - **Done:**
     - Shopify cancel/edit/refund webhooks + 10-min reconcile: open orders cancelled, invoiced/shipped become a manager exception (INT-080).
     - WooCommerce REST v3 connector.
@@ -4822,7 +4830,9 @@ Execution model:
     - Stripe config/routing UI not built (backend endpoints exist).
     - `charge.refunded` resolves its company only on a single-company server.
     - Live credentials are owner items (checklist C).
-- [~] M60.S01.G6 — Brand Vault. **Merged 2026-12-16 (b8e4f2f5).**
+- [x] M60.S01.G6 — Brand Vault. **Merged 2026-12-16 (b8e4f2f5).**
+  - **Closed (UIx, INT-163):** the ERP reconciles the product cards it publishes (CONNECT dealer catalogue with RRP, Shopify/WooCommerce/Jumia listings) with the Brand Vault every 3 hours and on demand; dealer tier price never compared.
+  - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - **Done:**
     - Vault server in POVU-Brand-Vault `server/`: registry, feed, signed webhooks, requests inbox. Committed locally; no remote until our servers exist.
     - ERP connector: SKU push, ERP approval, full history, sha256, mismatch to manager, ERP→Vault requests (INT-131..137, G-09).
@@ -4835,7 +4845,9 @@ Execution model:
   - Vault server/API, new code under POVU-Brand-Vault `server/`. Assets are never modified.
   - ERP connector: SKU master push, history, ERP approval, ERP→Vault requests, checksum, card reconciliation report.
   - Claims: INT-131..137, INT-163, G-09.
-- [~] M60.S01.G7 — FormuLab chain, ERP side. **Merged 2026-12-16 (f56bb07c).**
+- [x] M60.S01.G7 — FormuLab chain, ERP side. **Merged 2026-12-16 (f56bb07c).**
+  - **G7b merged (fb2928fb):** pilot batch limit 250 kg / 2000 pcs per company; product_release_spec feed + stock_balance.qc_status (contract 1.7.0); approved-claims change opens a Brand Vault label-text request; staff screens (CoA/retest, SDS, pilot, stability, claims, reconciliation) checked on desktop and phone. FormuLab server acceptance is FormuLab's work (contract sent).
+  - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - Done: INT-118 reconciliation, INT-120 SDS, INT-121 CoA/retest/stability, INT-122 claims, INT-123 pilot batch; INT-119 ERP side.
   - Contract 1.7.0 now carries the G2 stock-command and the G7 FormuLab-chain additions (sha aae24087..., release.py --check OK).
   - **Tests on main (m66_tmpl, head 20270116_0215):** DB 113 files: 112 PASS; test_m60_g7_chain_feed_db fixed (test passed a user id to _apply) and re-run PASS. No-DB 2710 passed / 0 failed; ERP tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g7/.
@@ -4849,7 +4861,9 @@ Execution model:
   - CoA results and release decision in the feed.
   - Reconciliation report and alarm.
   - Claims: INT-118/120/121/122/123.
-- [~] M60.S01.G8 — PackLab technical files. **Merged 2026-12-16 (e06ab0b3).**
+- [x] M60.S01.G8 — PackLab technical files. **Merged 2026-12-16 (e06ab0b3).**
+  - **Closed (UIx):** GLB 3D viewer with @google/model-viewer 4.4.0 (bundled, no CDN; compressed/external GLBs refused).
+  - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - **Done:**
     - Atomic claim (FOR UPDATE NOWAIT): INT-040/156.
     - Resumable chunked upload documented in docs/PACKLAB_ARTIFACT_UPLOAD.md: INT-126.
@@ -4862,7 +4876,9 @@ Execution model:
   - Resumable upload: INT-126.
   - Safe viewer for GLB/PDF/SVG/PNG/JPEG (STL if feasible), STEP/DXF download only: INT-127, G-08.
   - Packaging BOM line check: INT-125.
-- [~] M60.S01.G9 — Live readiness. **Merged 2026-12-16 (505b9462).**
+- [x] M60.S01.G9 — Live readiness. **Merged 2026-12-16 (505b9462).**
+  - **Closed (UIx):** KEBS permits screen and the order-confirm override dialog; certificate registration 500 fixed.
+  - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - **Done:**
     - Edge collector: Modbus TCP, ASCII scales, REST, file-drop, store-and-forward, idempotent ingest.
     - eTIMS OSCU connector with retry queue; KRA field names unverified.
@@ -4882,13 +4898,17 @@ Execution model:
   - KEBS permit tracking: INT-097.
   - API key module scopes: INT-035.
 
-- [ ] M60.S01.T010 — Free self-hosted map (owner 2026-12-16 asked for free; Claude chose Protomaps)
+- [x] M60.S01.T010 — Free self-hosted map (owner 2026-12-16 asked for free; Claude chose Protomaps)
+  - **Done (G10b c692b7f5):** Protomaps base map in CONNECT (van map, delivery map, dealer shops map) from our own /maps/kenya.pmtiles; degrades without tiles; docs/MAP_TILES.md. Staff ERP has no map screen.
+  - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - CONNECT van map and the ERP driver map read a Kenya PMTiles file from our own server (protomaps-leaflet on the existing Leaflet). No API key, no usage limit; raster tile URL stays as fallback.
   - Downloading the Kenya extract is a server-install step.
   - Unblocks the tile-provider part of M59.S01.T001 and INT-139.
   - Coordinator does this after the G1–G9 merges; it needs an npm dependency.
 
-- [~] M60.S01.T011 — Dealer network in CONNECT (owner A11 2026-12-16: distributor + sub-dealer models together; INT-138)
+- [x] M60.S01.T011 — Dealer network in CONNECT (owner A11 2026-12-16: distributor + sub-dealer models together; INT-138)
+  - **G10b merged (7e4dc2d9):** owner 2026-12-16 dealer payment = M-Pesa: own till/paybill + encrypted Daraja keys per dealer, STK + C2B matched to dealer orders, review queue, dealer pays POVU by paybill; cash removed for dealer orders; dealer screens checked on desktop and phone; CONNECT proxy routes fixed.
+  - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - **Dealer:** buys from us at its tier price list, holds secondary stock and sells to its own customers.
   - **Retailers:** each retailer in a territory is assigned to one dealer (soft exclusivity, changeable by the sales manager). Its CONNECT orders route to that dealer for fulfilment; with no dealer, the order routes to us.
   - **Commercial terms:** credit limit and terms per dealer from finance. The dealer sets its own retail price list, with RRP shown and an optional floor.
