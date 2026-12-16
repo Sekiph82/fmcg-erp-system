@@ -407,6 +407,8 @@ async def _receipt_finished_goods(
                 batch_number=batch_no or order.batch_no,
                 expiry_date=expiry,
                 manufacture_date=_now().date(),
+                is_quarantine=order.order_type == "PILOT",    # M60: a pilot batch is never sellable stock
+                notes="Pilot batch: not for sale" if order.order_type == "PILOT" else None,
             )
             db.add(lot)
             await db.flush()
@@ -572,6 +574,14 @@ async def approve_order(
     await db.refresh(order)
     return order
 
+async def _pilot_may_use_draft(db: AsyncSession, order: ProductionOrder, recipe: Recipe) -> bool:
+    """M60 (C4): a PILOT order of a FormuLab release runs the imported DRAFT recipe (nothing else may)."""
+    if getattr(order, "order_type", "REGULAR") != "PILOT" or recipe.status.value != "DRAFT":
+        return False
+    from app.services.formula_import import imported_formula
+    return await imported_formula(db, recipe.id) is not None
+
+
 async def release_order(
     db: AsyncSession, order: ProductionOrder, user_id: uuid.UUID
 ) -> ProductionOrder:
@@ -587,7 +597,7 @@ async def release_order(
         .where(Recipe.id == order.recipe_id)
     )
     recipe = r.scalar_one_or_none()
-    if not recipe or recipe.status.value != "APPROVED":
+    if not recipe or (recipe.status.value != "APPROVED" and not await _pilot_may_use_draft(db, order, recipe)):
         raise HTTPException(422, detail="Cannot release: Recipe must be in APPROVED status.")
 
     from app.services.qms_service import (

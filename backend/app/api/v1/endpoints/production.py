@@ -282,6 +282,9 @@ async def create_order(
     current_user=Depends(get_current_user),
 ):
     _require_order_create_scope(current_user, data)
+    if data.order_type == "PILOT":
+        from app.services.pilot_service import validate_pilot_order
+        await validate_pilot_order(db, data)
     obj = await crud.create_order(db, data, current_user.id)
     await db.commit()
     order = await crud.get_order(db, obj.id)

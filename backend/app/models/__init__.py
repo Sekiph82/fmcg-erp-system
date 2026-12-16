@@ -280,6 +280,9 @@ from app.models.ecosystem_imports import FormulaReleaseImport  # noqa: F401  M57
 from app.models.ecosystem_packaging import PackagingQcResult, PackagingSpec  # noqa: F401  M57.S03.T006, contract 1.3.0
 from app.models.ecosystem_artifacts import EcosystemArtifact  # noqa: F401  M57.S03.T007
 from app.models.stock_adjustment import StockAdjustment  # noqa: F401  M60
+from app.models.sds import SdsRecord  # noqa: F401  M60 (INT-120)
+from app.models.formula_chain import PilotBatchRecord, PilotBatchResult, StabilityStudy  # noqa: F401  M60 INT-119..123
+from app.models.product_claims import ClaimUseFlag, ProductClaim  # noqa: F401  M60 INT-122
 from app.models.ecosystem_sync import EcosystemCrosswalk, SyncChangeEvent, SyncCommand, SyncSnapshot  # noqa: F401  M57.S03.T001-T004
 from app.models.sales_targets import SalesTarget  # noqa: F401  M57.S01.T020 (E4)
 
@@ -369,7 +372,7 @@ from app.models.shelf_life import (
     CustomerRuleType, FEFOContext,
     ItemShelfLifeConfig, PickingStrategyConfig, CustomerShelfLifeRule,
     LotShelfLifeProfile, RetestRequest, BulkHoldRecord, ShelfLifeAlert,
-    DispositionSuggestion, FEFOAuditLog, SLAIRecommendation,
+    DispositionSuggestion, FEFOAuditLog, SLAIRecommendation, LotCoaRecord,
 )
 
 # ── Promotional Schemes Auto-Apply ───────────────────────────────────────────
@@ -830,7 +833,7 @@ __all__ = [
     "AlertType", "AlertSeverity", "SLAIAgentType", "SLAIRecStatus", "StrategyScope",
     "CustomerRuleType", "FEFOContext",
     "ItemShelfLifeConfig", "PickingStrategyConfig", "CustomerShelfLifeRule",
-    "LotShelfLifeProfile", "RetestRequest", "BulkHoldRecord", "ShelfLifeAlert",
+    "LotCoaRecord", "LotShelfLifeProfile", "RetestRequest", "BulkHoldRecord", "ShelfLifeAlert",
     "DispositionSuggestion", "FEFOAuditLog", "SLAIRecommendation",
     # Subcontracting System
     "SCOrderStatus", "SCIssueStatus", "SCReceiptStatus", "SCYieldStatus",

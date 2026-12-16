@@ -1536,6 +1536,9 @@ async def update_lot_qc_status_from_inspection(db: AsyncSession, inspection: QCI
             lqs.shipment_eligible = True
 
     elif inspection.decision == QCDecision.REJECT:
+        lot_row = await db.get(Lot, inspection.lot_id)
+        if lot_row is not None:
+            lot_row.qc_status = "rejected"
         lqs.qc_status = "FAILED"
         lqs.hold_flag = True
         lqs.quarantine_flag = True
@@ -1601,6 +1604,8 @@ async def _set_lot_stock_blocked(
     lot = lot_result.scalar_one_or_none()
     if lot is not None and (blocked or lot.is_quarantine):
         lot.is_quarantine = blocked and quarantine
+    if lot is not None and (not blocked or lot.qc_status != "rejected"):
+        lot.qc_status = "quarantine" if blocked else "released"      # M60: the QC state FormuLab reads on the lot feed entity
     await db.flush()
     return len(changed)
 

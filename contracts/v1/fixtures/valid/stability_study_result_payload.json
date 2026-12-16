@@ -1,0 +1,53 @@
+{
+  "release_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "study_id": "stab-2026-014",
+  "status": "completed",
+  "has_open_critical_failure": false,
+  "failure_types": [],
+  "reviewer": {
+    "user_id": "b8d0a2f1-9e44-4a58-8a3c-2d1f7e6b5c40",
+    "display_name": "POVU Stability Reviewer"
+  },
+  "reviewed_at": "2026-12-15T09:00:00.000Z",
+  "conditions": [
+    {
+      "code": "LT25",
+      "label": "Long term 25C/60%RH",
+      "temperature_c": "25",
+      "humidity_percent": "60",
+      "light_condition": "dark",
+      "orientation": "upright"
+    }
+  ],
+  "time_points": [
+    {
+      "code": "T0",
+      "days_from_start": 0
+    },
+    {
+      "code": "M3",
+      "days_from_start": 90
+    }
+  ],
+  "results": [
+    {
+      "condition_code": "LT25",
+      "time_point_code": "T0",
+      "test_code": "ph",
+      "value": "6.8",
+      "unit": "pH",
+      "pass_fail": "pass"
+    },
+    {
+      "condition_code": "LT25",
+      "time_point_code": "M3",
+      "test_code": "ph",
+      "value": "6.7",
+      "unit": "pH",
+      "pass_fail": "pass"
+    }
+  ],
+  "conclusion": "Stable for 24 months at 25C.",
+  "shelf_life_justification": "No trend over 3 months; accelerated study supports 24 months.",
+  "shelf_life_days": 730
+}

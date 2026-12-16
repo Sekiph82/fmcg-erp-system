@@ -6,6 +6,7 @@ Synthetic POVU home-care data only.
 """
 import copy
 import json
+import uuid
 import os
 import time
 from pathlib import Path
@@ -149,8 +150,15 @@ async def test_formula_release_becomes_a_draft_recipe_with_independent_approval(
             r = await c.post(f"/api/v1/recipes/{rid}/approve")
             assert r.status_code == 401 and r.json()["detail"]["code"] == "step_up_required"
             from app.core.totp import create_stepup_token
-            r = await c.post(f"/api/v1/recipes/{rid}/approve",
-                             headers={"X-Step-Up-Token": create_stepup_token(str(U["plant"].id), "recipe.approve")})
+            hdr = {"X-Step-Up-Token": create_stepup_token(str(U["plant"].id), "recipe.approve")}
+            r = await c.post(f"/api/v1/recipes/{rid}/approve", headers=hdr)
+            assert r.status_code == 409 and r.json()["detail"]["code"] == "pilot_required", r.text   # M60 C4: pilot (or QA waiver) first
+            from app.models.ecosystem_imports import FormulaReleaseImport
+            async with AsyncSessionLocal() as wdb:      # a recorded QA waiver stands in for a pilot here (waiver rules: M60 pilot test)
+                imp = (await wdb.execute(select(FormulaReleaseImport).where(FormulaReleaseImport.recipe_id == uuid.UUID(rid)))).scalar_one()
+                imp.pilot_waiver = {"by": "qa", "role": "QA manager", "reason": "equivalent supplier swap, same composition", "at": "x"}
+                await wdb.commit()
+            r = await c.post(f"/api/v1/recipes/{rid}/approve", headers=hdr)
             assert r.status_code == 200 and r.json()["status"] == "APPROVED", r.text
         finally:
             app.dependency_overrides.pop(get_current_user, None)

@@ -12,7 +12,7 @@ ERP approval: the FormuLab approver cannot approve it, and approval needs a fres
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 
 from fastapi import HTTPException
@@ -104,7 +104,29 @@ async def import_release(db: AsyncSession, doc: dict, service) -> tuple[dict, bo
         shelf_life_days=doc.get("shelf_life_days"), approved_claims=doc.get("approved_claims"))
     db.add(record)
     await db.flush()
+    from app.services.formulab_reconciliation import composition_fingerprint   # C5: what was released = what is produced
+    record.composition_sha256 = composition_fingerprint((await db.execute(select(RecipeItem).where(RecipeItem.recipe_id == recipe.id))).scalars().all())
+    await _link_sds(db, doc, product, record)
+    from app.services import claims_service   # M60 C3: the product's approved claims follow the latest release
+    await claims_service.apply_release(db, product.id, record.release_id, doc, record.released_at)
     return _out(record), True
+
+
+async def _link_sds(db: AsyncSession, doc: dict, product, record) -> None:
+    """M60 (INT-120): the release's artifact of kind `sds` is the final finished-product SDS PDF: it becomes the product's SDS
+    record (source formulab). The same file or an older revision than the current one is skipped, not an import failure."""
+    from app.services.sds_service import SdsError, register_sds
+    for art in doc.get("artifacts") or []:
+        if art.get("kind") != "sds":
+            continue
+        try:
+            await register_sds(db, product_id=product.id, source="formulab", language=art.get("language") or "en",
+                               revision_date=date.fromisoformat(art.get("revision_date") or doc["released_at"][:10]),
+                               artifact_id=uuid.UUID(art["artifact_id"]), content_sha256=art["content_sha256"],
+                               file_name=art["file_name"], formula_release_import_id=record.id, commit=False)
+        except SdsError as exc:
+            if exc.status != 409:
+                raise _err(422, "sds_artifact_refused", str(exc))
 
 
 def _out(r) -> dict:

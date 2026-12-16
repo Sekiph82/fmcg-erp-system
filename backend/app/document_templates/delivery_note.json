@@ -205,6 +205,18 @@
     "alignment": "left"
    },
    {
+    "name": "sds_note",
+    "type": "text",
+    "position": {
+     "x": 15,
+     "y": 112
+    },
+    "width": 180,
+    "height": 10,
+    "fontSize": 8,
+    "alignment": "left"
+   },
+   {
     "name": "sign_line",
     "type": "line",
     "position": {
