@@ -258,3 +258,23 @@ class IoTAlert(Base):
     threshold = relationship("IoTAlertThreshold", foreign_keys=[threshold_id])
     device = relationship("IoTDevice")
     channel = relationship("IoTChannel")
+
+
+class IoTEdgeEvent(Base):
+    """Domain event from the factory edge collector (checkweigher result, weighbridge ticket, vision/lab result, RFID scan).
+    Tenant table (company_id and row-level security from the migration). review_status: RECORDED (informational) or
+    PENDING_REVIEW (a person must link/approve it, e.g. weighbridge ticket -> goods receipt) -> LINKED / DISMISSED."""
+    __tablename__ = "iot_edge_events"
+    __table_args__ = (Index("ix_iot_edge_events_type_time", "event_type", "occurred_at"),)
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    device_id = Column(UUID(as_uuid=True), ForeignKey("iot_devices.id", ondelete="SET NULL"), nullable=True, index=True)
+    device_code = Column(String(100), nullable=False, index=True)
+    message_id = Column(String(255), nullable=True)
+    event_type = Column(String(60), nullable=False)
+    occurred_at = Column(DateTime, nullable=False)
+    data = Column(JSONB, nullable=False, default=dict)
+    review_status = Column(String(20), nullable=False, default="RECORDED", index=True)
+    linked_ref_type = Column(String(60), nullable=True)
+    linked_ref_id = Column(String(100), nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)

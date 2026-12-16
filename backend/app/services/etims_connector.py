@@ -6,7 +6,8 @@ Architecture:
 
 Provider routing:
   ETIMS_PROVIDER=simulation (default) → SimulationETIMSConnector (no network)
-  ETIMS_PROVIDER=http               → HttpETIMSConnector (skeleton, live when configured)
+  ETIMS_PROVIDER=http               → HttpETIMSConnector (third-party integrator, skeleton)
+  ETIMS_PROVIDER=oscu               → OscuETIMSConnector (KRA OSCU direct, app/services/etims_oscu.py)
 
 The final provider (direct KRA OSCU/VSCU, certified middleware, or third-party)
 is NOT yet confirmed. Keep ETIMS_PROVIDER=simulation until KRA sandbox credentials
@@ -395,4 +396,7 @@ def get_etims_connector(settings: Any) -> SimulationETIMSConnector | HttpETIMSCo
             submit_path=settings.ETIMS_SALES_SUBMIT_PATH,
             settings=settings,
         )
+    if getattr(settings, "ETIMS_CONFIGURED", False) and getattr(settings, "ETIMS_PROVIDER", "simulation") == "oscu":
+        from app.services.etims_oscu import OscuETIMSConnector
+        return OscuETIMSConnector(settings)
     return SimulationETIMSConnector()

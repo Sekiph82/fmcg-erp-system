@@ -57,6 +57,7 @@ class RegulatoryCertificate(Base):
     country = Column(String(100), default="Kenya", nullable=False)
     issuing_body = Column(String(300), nullable=True)
     scope = Column(Text, nullable=True)                           # what exactly is certified
+    permit_type = Column(String(30), nullable=True)               # KEBS: SM (Standardization Mark) | DM (Diamond Mark) | ISM (import standardization mark)
     issued_date = Column(Date, nullable=True)
     expiry_date = Column(Date, nullable=True, index=True)
     status = Column(Enum(CertStatus, name="regulatory_certstatus"), nullable=False, default=CertStatus.ACTIVE, index=True)
@@ -84,3 +85,14 @@ class CertAuditEntry(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     certificate = relationship("RegulatoryCertificate", back_populates="audit_entries")
+
+
+class KEBSPermitRequirement(Base):
+    """A product (SKU) that needs a valid KEBS permit to be labelled and sold. Tenant table (company_id and row-level security
+    from the migration). One row per product."""
+    __tablename__ = "kebs_permit_requirements"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    product_id = Column(UUID(as_uuid=True), ForeignKey("products.id", ondelete="CASCADE"), nullable=False, unique=True)
+    note = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)

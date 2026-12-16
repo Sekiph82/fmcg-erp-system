@@ -10,12 +10,12 @@ from datetime import datetime, date, timedelta
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select, func, and_, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.deps import get_current_user, get_db
+from app.core.deps import get_current_user, get_db, require_permission
 from app.models.regulatory_certs import (
     RegulatoryCertificate, CertAuditEntry,
     CertAuthority, CertEntityType, CertStatus,
@@ -44,6 +44,7 @@ def _out(c: RegulatoryCertificate) -> dict:
         "country": c.country,
         "issuing_body": c.issuing_body,
         "scope": c.scope,
+        "permit_type": c.permit_type,
         "issued_date": str(c.issued_date) if c.issued_date else None,
         "expiry_date": str(c.expiry_date) if c.expiry_date else None,
         "days_to_expiry": days_to_expiry,
@@ -66,6 +67,7 @@ class CertIn(BaseModel):
     country: str = "Kenya"
     issuing_body: Optional[str] = None
     scope: Optional[str] = None
+    permit_type: Optional[str] = Field(None, pattern=r"^(SM|DM|ISM)$")   # KEBS: Standardization Mark, Diamond Mark, import mark
     issued_date: Optional[date] = None
     expiry_date: Optional[date] = None
     status: CertStatus = CertStatus.ACTIVE
@@ -74,6 +76,7 @@ class CertIn(BaseModel):
 
 
 class CertUpdate(BaseModel):
+    permit_type: Optional[str] = Field(None, pattern=r"^(SM|DM|ISM)$")
     status: Optional[CertStatus] = None
     expiry_date: Optional[date] = None
     issued_date: Optional[date] = None
@@ -98,6 +101,7 @@ async def create_cert(payload: CertIn, db: AsyncSession = Depends(get_db), curre
         country=payload.country,
         issuing_body=payload.issuing_body,
         scope=payload.scope,
+        permit_type=payload.permit_type,
         issued_date=payload.issued_date,
         expiry_date=payload.expiry_date,
         status=payload.status,
@@ -209,6 +213,55 @@ async def cert_stats(db: AsyncSession = Depends(get_db), _=Depends(get_current_u
     }
 
 
+@router.get("/kebs/check")
+async def kebs_check(product_ids: str = Query(..., description="comma separated product ids"),
+                     db: AsyncSession = Depends(get_db), _=Depends(get_current_user)):
+    """Warning list for a sales order or label job: products that need a KEBS permit and have no valid one."""
+    from app.services.kebs_compliance import permit_gaps
+    try:
+        ids = [uuid.UUID(x) for x in product_ids.split(",") if x.strip()][:200]
+    except ValueError:
+        raise HTTPException(422, "product_ids must be comma separated product ids")
+    return {"gaps": await permit_gaps(db, ids)}
+
+
+@router.post("/kebs/run-alerts")
+async def kebs_run_alerts(db: AsyncSession = Depends(get_db), _=Depends(require_permission("quality", "approve"))):
+    """Send the 90/60/30 day KEBS expiry alerts now (the daily scheduler step does the same)."""
+    from app.services.kebs_compliance import run_expiry_alerts
+    return await run_expiry_alerts(db)
+
+
+class KebsRequirementIn(BaseModel):
+    required: bool = True
+    note: Optional[str] = Field(None, max_length=500)
+
+
+@router.put("/kebs/requirements/{product_id}")
+async def kebs_set_requirement(product_id: uuid.UUID, payload: KebsRequirementIn, db: AsyncSession = Depends(get_db),
+                               _=Depends(require_permission("quality", "approve"))):
+    """Mark a product as needing a valid KEBS permit (or remove the requirement)."""
+    from app.models.regulatory_certs import KEBSPermitRequirement
+    row = (await db.execute(select(KEBSPermitRequirement).where(KEBSPermitRequirement.product_id == product_id))).scalar_one_or_none()
+    if payload.required and row is None:
+        db.add(KEBSPermitRequirement(product_id=product_id, note=payload.note))
+    elif payload.required and row is not None:
+        row.note = payload.note
+    elif row is not None:
+        await db.delete(row)
+    await db.commit()
+    return {"product_id": str(product_id), "required": payload.required}
+
+
+@router.get("/kebs/requirements")
+async def kebs_list_requirements(db: AsyncSession = Depends(get_db), _=Depends(get_current_user)):
+    from app.models.master import Product
+    from app.models.regulatory_certs import KEBSPermitRequirement
+    rows = (await db.execute(select(KEBSPermitRequirement, Product).join(Product, Product.id == KEBSPermitRequirement.product_id)
+                             .order_by(Product.sku))).all()
+    return [{"product_id": str(r.product_id), "sku": p.sku, "name": p.name, "note": r.note} for r, p in rows]
+
+
 @router.get("/{cert_id}")
 async def get_cert(cert_id: str, db: AsyncSession = Depends(get_db), _=Depends(get_current_user)):
     r = await db.execute(
@@ -239,8 +292,11 @@ async def update_cert(cert_id: str, payload: CertUpdate, db: AsyncSession = Depe
     if payload.status and payload.status != cert.status:
         action = payload.status.value
 
+    renewed = payload.expiry_date is not None and payload.expiry_date != cert.expiry_date
     for field, val in payload.model_dump(exclude_none=True, exclude={"performed_by", "notes"}).items():
         setattr(cert, field, val)
+    if renewed:   # a new expiry date starts the 90/60/30 day alerts again
+        cert.alert_sent_30d = cert.alert_sent_60d = cert.alert_sent_90d = False
 
     entry = CertAuditEntry(
         cert_id=cert.id,

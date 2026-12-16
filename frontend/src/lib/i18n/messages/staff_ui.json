@@ -16457,7 +16457,10 @@
   "approved in the Vault by": "approved in the Vault by",
   "not yet sent": "not yet sent",
   "revision": "revision",
-  "Brand Vault": "Brand Vault"
+  "Brand Vault": "Brand Vault",
+  "none (module scopes only)": "none (module scopes only)",
+  "Module scopes (optional)": "Module scopes (optional)",
+  "Comma separated module:action scopes, e.g. inventory:read, sales_orders:write, ecosystem:commands. With read above the key can still read everything; with none it reaches only these modules.": "Comma separated module:action scopes, e.g. inventory:read, sales_orders:write, ecosystem:commands. With read above the key can still read everything; with none it reaches only these modules."
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32917,7 +32920,10 @@
   "approved in the Vault by": "imeidhinishwa kwenye Vault na",
   "not yet sent": "bado haijatumwa",
   "revision": "toleo",
-  "Brand Vault": "Brand Vault"
+  "Brand Vault": "Brand Vault",
+  "none (module scopes only)": "hakuna (wigo za moduli tu)",
+  "Module scopes (optional)": "Wigo za moduli (hiari)",
+  "Comma separated module:action scopes, e.g. inventory:read, sales_orders:write, ecosystem:commands. With read above the key can still read everything; with none it reaches only these modules.": "Wigo za module:action zilizotenganishwa kwa koma, mf. inventory:read, sales_orders:write, ecosystem:commands. Ukichagua read hapo juu, ufunguo bado unaweza kusoma kila kitu; bila hiyo unafikia moduli hizi tu."
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49377,6 +49383,9 @@
   "approved in the Vault by": "Vault'ta onaylayan",
   "not yet sent": "henüz gönderilmedi",
   "revision": "revizyon",
-  "Brand Vault": "Brand Vault"
+  "Brand Vault": "Brand Vault",
+  "none (module scopes only)": "yok (yalnızca modül kapsamları)",
+  "Module scopes (optional)": "Modül kapsamları (isteğe bağlı)",
+  "Comma separated module:action scopes, e.g. inventory:read, sales_orders:write, ecosystem:commands. With read above the key can still read everything; with none it reaches only these modules.": "Virgülle ayrılmış module:action kapsamları, örn. inventory:read, sales_orders:write, ecosystem:commands. Yukarıda read seçiliyse anahtar yine her şeyi okuyabilir; seçili değilse yalnızca bu modüllere erişir."
  }
 }

@@ -168,7 +168,8 @@ async def test_private_only_refuses_link_local_addresses():
 
 def test_no_plain_httpx_client_is_left_outside_provider_http():
     offenders = [str(p.relative_to(APP)) for p in APP.rglob("*.py")
-                 if p.name != "provider_http.py" and "httpx.AsyncClient(" in p.read_text(encoding="utf-8", errors="ignore")]
+                 if p.name != "provider_http.py" and p.relative_to(APP).parts[0] != "edge"   # app/edge runs on the plant LAN, outside the ERP egress guard
+                 and "httpx.AsyncClient(" in p.read_text(encoding="utf-8", errors="ignore")]
     assert offenders == []
 
 

@@ -113,17 +113,7 @@ async def sync_connection(db: AsyncSession, connection_id: uuid.UUID) -> BankSyn
         raise ValueError("Connection is disconnected")
 
     if conn.api_type == BankApiType.DIRECT:
-        log = BankSyncLog(
-            connection_id=conn.id,
-            synced_at=now,
-            transactions_fetched=0,
-            status=BankSyncStatus.FAILED,
-            message="Direct bank API sync requires bank-specific credentials and adapter configuration.",
-        )
-        db.add(log)
-        await db.commit()
-        await db.refresh(log)
-        raise ValueError("Direct bank API adapter is not configured")
+        return await _sync_direct(db, conn, now)
 
     latest_balance = (await db.execute(
         select(BankTransaction.balance_after)
@@ -164,6 +154,51 @@ async def sync_connection(db: AsyncSession, connection_id: uuid.UUID) -> BankSyn
         status=BankSyncStatus.SUCCESS,
         message=f"Mock sync fetched {count} Kenyan bank transactions.",
     )
+    db.add(log)
+    await db.commit()
+    await db.refresh(conn)
+    await db.refresh(log)
+    for txn in txns:
+        await db.refresh(txn)
+    return BankSyncResult(connection=conn, log=log, transactions=txns)
+
+
+async def _sync_direct(db: AsyncSession, conn: BankConnection, now: datetime) -> BankSyncResult:
+    """Real bank API sync through the configured adapter. New transactions only (a bank reference is stored once)."""
+    from app.core.config import settings
+    from app.services.bank_adapters import BankAdapterError, load_adapter
+
+    async def fail(message: str):
+        log = BankSyncLog(connection_id=conn.id, synced_at=now, transactions_fetched=0, status=BankSyncStatus.FAILED, message=message[:500])
+        db.add(log)
+        await db.commit()
+        raise ValueError(message)
+
+    try:
+        adapter = load_adapter(conn.credentials_ref, settings)
+        start = (conn.last_synced_at.date() - timedelta(days=2)) if conn.last_synced_at else date.today() - timedelta(days=30)
+        fetched = await adapter.get_transactions(conn.account_number, start, date.today())
+        balance = await adapter.get_balance(conn.account_number)
+    except BankAdapterError as exc:
+        await fail(f"Bank API sync failed: {exc}")
+    except Exception as exc:  # network down, bad JSON
+        await fail(f"Bank API unreachable: {exc}")
+    known = set((await db.execute(select(BankTransaction.reference).where(BankTransaction.connection_id == conn.id))).scalars().all())
+    txns: List[BankTransaction] = []
+    for t in sorted(fetched, key=lambda x: x.txn_date):
+        if t.reference in known:
+            continue
+        known.add(t.reference)
+        txn = BankTransaction(connection_id=conn.id, txn_date=t.txn_date, value_date=t.txn_date, description=t.description,
+                              amount=t.amount, direction=BankTxnDirection.CREDIT if t.is_credit else BankTxnDirection.DEBIT,
+                              reference=t.reference[:100], balance_after=t.balance_after, classification=classify_description(t.description))
+        db.add(txn)
+        txns.append(txn)
+    if txns:  # the account balance reported by the bank belongs on the newest line
+        txns[-1].balance_after = balance
+    conn.last_synced_at = now
+    log = BankSyncLog(connection_id=conn.id, synced_at=now, transactions_fetched=len(txns), status=BankSyncStatus.SUCCESS,
+                      message=f"Bank API sync stored {len(txns)} new transactions; bank balance {balance}.")
     db.add(log)
     await db.commit()
     await db.refresh(conn)

@@ -148,7 +148,8 @@ async def _api_key(db: AsyncSession, request: Request, raw: str) -> Principal:
     key.last_used_at = now
     db.add(ApiKeyUsageLog(key_id=key.key_id, endpoint=str(request.url.path)[:500], method=request.method))
     await db.commit()
-    return Principal("user", user_id=str(key.user_id), scopes=frozenset(scopes), read_only="write" not in scopes)
+    from app.core.api_key_scopes import has_write_power
+    return Principal("user", user_id=str(key.user_id), scopes=frozenset(scopes), read_only=not has_write_power(scopes))
 
 
 def requested_scopes(claims: dict) -> set:
@@ -211,6 +212,11 @@ async def resolve(db: AsyncSession, request: Request) -> Optional[Principal]:
             principal = Principal("user", user_id=str(link.user_id), claims=claims)
     if principal.kind == "user" and principal.read_only and request.method.upper() not in SAFE_METHODS:
         raise HTTPException(403, detail="This API key is read-only.")
+    if principal.kind == "user" and principal.scopes and not principal.claims:   # M60 INT-035: module/action scopes of an API-portal key
+        from app.core.api_key_scopes import allows
+        ok, need = allows(principal.scopes, request.method, request.url.path)
+        if not ok:
+            raise HTTPException(403, detail=f"This API key lacks the scope {need}.")
     request.state.bearer = principal
     return principal
 
