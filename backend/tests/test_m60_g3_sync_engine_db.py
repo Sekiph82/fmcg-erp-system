@@ -115,8 +115,8 @@ def _target_app(mode: str):
     async def inbox(request: Request):
         key, batch = request.headers.get("Idempotency-Key"), request.headers.get("X-POVU-Batch-Id")
         st["calls"].append((key, batch))
-        if mode == "down":
-            return JSONResponse({"error": "down"}, status_code=500)
+        if mode == "down" or (mode == "toggle" and st.get("down")) or (mode == "toggle" and st.get("down2") and key.endswith(":2")):
+            return JSONResponse({"error": "down"}, status_code=503 if mode == "toggle" else 500)
         if mode == "throttle" and len(st["calls"]) == 1:
             return JSONResponse({"error": "slow down"}, status_code=429, headers={"Retry-After": "2"})
         body = await request.json()
@@ -198,7 +198,8 @@ async def test_failed_run_never_reports_delivered_and_keeps_the_watermark(monkey
             await db.commit()
         finally:
             provider_http.set_test_transport(None)
-        assert run.status == "FAILED" and run.counts["attempted"] == 2          # first chunk only, then stop
+        assert run.status == "RETRY_PENDING" and run.counts["attempted"] == 2 and run.finished_at is None   # first chunk only, then stop
+        assert run.next_retry_at is not None
         assert run.counts["delivered"] == 0 and run.counts["acknowledged"] == 0
         assert sync.watermark == before and "HTTP 500" in run.errors[0]["error"]
         assert len({k for k, _ in app.state.st["calls"]}) == 1 and len(app.state.st["calls"]) == 3   # same key every try
@@ -891,3 +892,151 @@ async def test_int057_definitions_package_round_trip_without_secrets_and_with_pe
             await api.import_definitions(api.ImportIn(package=fresh), db, crm_only)
         assert e.value.status_code == 422 and "may not change customers" in e.value.detail
         assert not (await db.execute(select(SyncDefinition).where(SyncDefinition.name.like(f"%{s} other")))).scalars().all()
+
+
+# ── INT-151 outage: RETRY_PENDING and resume ───────────────────────────────────────────────────────────────────────
+
+@DB
+@pytest.mark.asyncio
+async def test_int151_target_down_run_waits_in_retry_pending_and_resumes_once_without_duplicates(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import select, update
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition, SyncRun
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        uid, uname, _ = await _real_user(db, "g3out", ("sales.view_all",))
+        app, sync, _w = await _out_sync(db, s, "toggle", monkeypatch, n_rows=5, chunk=2)
+        sync.created_by, sync.every_minutes, sync.next_run_at = uname, 15, datetime.now(timezone.utc) - timedelta(minutes=1)
+        sid, wm0 = sync.id, sync.watermark
+        await db.commit()
+        st = app.state.st
+        try:
+            st["down2"] = True                                   # chunk 1 goes through, chunk 2 hits an outage
+            run = await dss.run_out(db, sync, dry_run=False, user=uname)
+            await db.commit()
+            assert run.status == "RETRY_PENDING" and run.counts["delivered"] == 2 and run.counts["acknowledged"] == 2
+            assert [c["ok"] for c in run.chunks] == [True, False] and run.retries == 0
+            rid, batch = run.id, run.batch_id
+            # while a run is pending the scheduler does not start another one for the same sync (no overlapping/duplicate batch)
+            await dss.tick(db)
+            assert len((await db.execute(select(SyncRun).where(SyncRun.sync_id == sid))).scalars().all()) == 1
+            # still down at the first resume: stays pending, retries counted, back-off grows
+            await db.execute(update(SyncRun).where(SyncRun.id == rid).values(next_retry_at=datetime.now(timezone.utc) - timedelta(seconds=1)))
+            await db.commit()
+            await dss.resume_pending(db)
+            r = (await db.execute(select(SyncRun).where(SyncRun.id == rid))).scalar_one()
+            await db.refresh(r)
+            assert r.status == "RETRY_PENDING" and r.retries == 1 and r.next_retry_at > datetime.now(timezone.utc) + timedelta(seconds=90)
+            # the target comes back: the resume re-sends only the undelivered chunks under the SAME keys
+            st["down2"] = False
+            st["calls"].clear()
+            await db.execute(update(SyncRun).where(SyncRun.id == rid).values(next_retry_at=datetime.now(timezone.utc) - timedelta(seconds=1)))
+            await db.commit()
+            assert await dss.resume_pending(db) == 1
+            await db.refresh(r)
+            assert r.status == "SUCCESS" and r.finished_at and r.retries == 2 and r.batch_id == batch
+            assert {k for k, _b in st["calls"]} == {f"{batch}:2", f"{batch}:3"}
+            assert r.counts["attempted"] == r.counts["delivered"] == r.counts["acknowledged"] == 5
+            mine = [x["id"] for x in st["applied_rows"] if x["id"].startswith(f"G3O{s}-")]
+            assert len(mine) == 5 == len(set(mine))                              # nothing duplicated, nothing lost
+            await db.refresh(sync)
+            assert sync.watermark > wm0 and sync.watermark_id                    # cursor moved to the end of the payload
+            # now the next scheduled slot may run (nothing new, still SCHEDULED + lease released)
+            await dss.tick(db)
+        finally:
+            provider_http.set_test_transport(None)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int151_gives_up_after_the_retry_limit_and_when_the_owner_lost_permission(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import delete, select, update
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncRun
+    from app.models.notifications import Notification
+    from app.models.user import user_role
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        admin_id, _an, _ = await _real_user(db, "g3adm2", ("crm.edit_all",))
+        uid, uname, _ = await _real_user(db, "g3out2", ("sales.view_all",))
+        app, sync, _w = await _out_sync(db, s, "toggle", monkeypatch, n_rows=2, chunk=5)
+        sync.created_by = uname
+        sid = sync.id
+        await db.commit()
+        app.state.st["down"] = True
+        try:
+            run = await dss.run_out(db, sync, dry_run=False, user=uname)
+            await db.commit()
+            rid = run.id
+            assert run.status == "RETRY_PENDING"
+            # the owner loses the right while the job waits: the resume fails it and notifies an administrator
+            await db.execute(delete(user_role).where(user_role.c.user_id == uid))
+            await db.execute(update(SyncRun).where(SyncRun.id == rid).values(next_retry_at=datetime.now(timezone.utc) - timedelta(seconds=1)))
+            await db.commit()
+            await dss.resume_pending(db)
+            r = (await db.execute(select(SyncRun).where(SyncRun.id == rid))).scalar_one()
+            await db.refresh(r)
+            assert r.status == "FAILED" and r.errors[0]["error"].startswith("owner lacks permission")
+            assert (await db.execute(select(Notification).where(Notification.user_id == str(admin_id), Notification.reference_id == str(sid)))).scalars().first()
+            # retry limit: a pending run at its last retry that fails again is FAILED, not pending forever
+            app.state.st["down"] = True
+            run2 = await dss.run_out(db, sync, dry_run=False, user=uname)
+            assert run2.status == "RETRY_PENDING"
+            run2.retries = dss.RETRY_MAX
+            failed = {"error": "HTTP 503", "transient": True}
+            await dss._finish_failed(db, run2, failed, 0)
+            assert run2.status == "FAILED" and run2.next_retry_at is None
+        finally:
+            provider_http.set_test_transport(None)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int151_inbound_source_down_is_retried_and_the_real_run_follows(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    import httpx
+    from fastapi import FastAPI
+    from fastapi.responses import JSONResponse
+    from sqlalchemy import select, update
+    from app.core import provider_http
+    from app.core.config import settings
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncDefinition, SyncRun
+    from app.models.sales import Customer
+    s = uuid.uuid4().hex[:4].upper()
+    src, state = FastAPI(), {"up": False}
+
+    @src.get("/rows")
+    async def rows():
+        if not state["up"]:
+            return JSONResponse({"error": "down"}, status_code=503)
+        return {"rows": [{"Code": f"G3I{s}-1", "Name": "Back Online"}]}
+    monkeypatch.setattr(settings, "PROVIDER_EGRESS", "local")
+    provider_http.set_test_transport(httpx.ASGITransport(app=src))
+    async with AsyncSessionLocal() as db:
+        uid, uname, _ = await _real_user(db, "g3in", ("sales.edit",))
+        sync = SyncDefinition(name=f"G3 in-out {s}", direction="IN", source_kind="HTTP_JSON", source_url="http://src.test/rows", target="customers",
+                              key_field="code", every_minutes=15, created_by=uname, history=[], next_run_at=datetime.now(timezone.utc) - timedelta(minutes=1),
+                              mapping=[{"target": "code", "source": "Code"}, {"target": "name", "source": "Name"}])
+        db.add(sync)
+        await db.commit()
+        sid = sync.id
+        try:
+            await dss.tick(db)
+            runs = (await db.execute(select(SyncRun).where(SyncRun.sync_id == sid))).scalars().all()
+            assert [r.status for r in runs] == ["RETRY_PENDING"] and "not reachable" in runs[0].errors[0]["error"]
+            assert (await db.execute(select(Customer).where(Customer.code == f"G3I{s}-1"))).first() is None
+            state["up"] = True                                    # the source is back
+            await db.execute(update(SyncRun).where(SyncRun.id == runs[0].id).values(next_retry_at=datetime.now(timezone.utc) - timedelta(seconds=1)))
+            await db.commit()
+            await dss.tick(db)
+            runs = {r.status: r for r in (await db.execute(select(SyncRun).where(SyncRun.sync_id == sid))).scalars().all()}
+            assert set(runs) == {"CANCELLED", "SUCCESS"} and runs["SUCCESS"].trigger == "SCHEDULED" and runs["SUCCESS"].counts["create"] == 1
+            assert "retried successfully" in runs["CANCELLED"].errors[-1]["error"]
+            assert (await db.execute(select(Customer).where(Customer.code == f"G3I{s}-1"))).scalar_one().name == "Back Online"
+        finally:
+            provider_http.set_test_transport(None)

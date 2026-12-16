@@ -156,6 +156,10 @@ class SyncError(Exception):
         self.status = status
 
 
+class SourceUnavailable(SyncError):
+    """The inbound source could not be reached: transient, the run is retried later (RETRY_PENDING)."""
+
+
 def _now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -225,12 +229,7 @@ async def authorize_owner(db: AsyncSession, sync: SyncDefinition):
     return owner
 
 
-async def fail_without_running(db: AsyncSession, sync: SyncDefinition, trigger: str, reason: str) -> SyncRun:
-    """Record a FAILED run that never started, and tell the people who administer syncs."""
-    run = SyncRun(sync_id=sync.id, version=sync.version, trigger=trigger, status="FAILED", errors=[{"error": reason}],
-                  run_by=sync.created_by or "scheduler", finished_at=_now(), counts={})
-    db.add(run)
-    await db.flush()
+async def _notify_admins(db: AsyncSession, sync: SyncDefinition, reason: str) -> None:
     try:
         from app.services.notifications_service import notify_permission_holders
         from app.models.notifications import NotificationType
@@ -239,6 +238,15 @@ async def fail_without_running(db: AsyncSession, sync: SyncDefinition, trigger: 
     except Exception:           # a notification problem must not hide the FAILED run
         import logging
         logging.getLogger(__name__).exception("data sync: could not notify administrators")
+
+
+async def fail_without_running(db: AsyncSession, sync: SyncDefinition, trigger: str, reason: str) -> SyncRun:
+    """Record a FAILED run that never started, and tell the people who administer syncs."""
+    run = SyncRun(sync_id=sync.id, version=sync.version, trigger=trigger, status="FAILED", errors=[{"error": reason}],
+                  run_by=sync.created_by or "scheduler", finished_at=_now(), counts={})
+    db.add(run)
+    await db.flush()
+    await _notify_admins(db, sync, reason)
     return run
 
 
@@ -598,7 +606,7 @@ async def pull(sync: SyncDefinition, attempts: int = 3) -> list[dict]:
             last = f"HTTP {r.status_code}"
         except Exception as e:          # network errors: retried
             last = f"{type(e).__name__}: {e}"
-    raise SyncError(502, f"Source not reachable after {attempts} attempts ({last}).")
+    raise SourceUnavailable(502, f"Source not reachable after {attempts} attempts ({last}).")
 
 
 OUT_CHUNK = 500                 # rows per request; one Idempotency-Key per chunk
@@ -695,6 +703,8 @@ async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user
     payload = [{m["source"]: _jsonable(transform(r.get(m["target"]), m.get("transforms", []), {}))
                 for m in sync.mapping if m.get("source")} for _u, r in rows]
     run = await _make_out_run(db, sync, payload, dry_run=dry_run, user=user, trigger=trigger)
+    if rows:
+        run.end_cursor = _cursor_json(rows[-1][0])
     rows_delivered = 0
     if payload and not dry_run:
         rows_delivered, failed = await _deliver(sync, run, payload, attempts)
@@ -718,35 +728,131 @@ async def _make_out_run(db, sync, payload, *, dry_run, user, trigger) -> SyncRun
     return run
 
 
-async def _deliver(sync, run: SyncRun, payload: list[dict], attempts: int) -> tuple[int, Optional[dict]]:
-    """Send `payload` in chunks under run.batch_id; returns (rows delivered in whole chunks, the failure of the first bad chunk)."""
-    batch = run.batch_id
+RETRY_MAX = 8                    # resumes of a RETRY_PENDING run before it is given up as FAILED (about three hours of back-off)
+
+
+def retry_delay(retries: int) -> timedelta:
+    return timedelta(minutes=min(60, 2 ** max(0, retries)))
+
+
+async def _deliver(sync, run: SyncRun, payload: list[dict], attempts: int, *, start_chunk: int = 1,
+                   size: int = 0) -> tuple[int, Optional[dict]]:
+    """Send `payload` in chunks under run.batch_id from chunk `start_chunk` on (a resume re-sends the undelivered chunks under the
+    same keys). Returns (rows delivered in whole chunks, the failure of the first bad chunk). Counters are recomputed from the
+    per-chunk record: attempted, delivered, acknowledged."""
+    batch, size = run.batch_id, size or OUT_CHUNK
     headers = {"Authorization": f"Bearer {decrypt(sync.secret)}"} if sync.secret else {}
     budget = {"waited": 0.0}
-    delivered_rows, failed, chunks = 0, None, []
-    for n, start in enumerate(range(0, len(payload), OUT_CHUNK), start=1):
-        part = payload[start:start + OUT_CHUNK]
+    chunks = [c for c in (run.chunks or []) if c["n"] < start_chunk]
+    failed = None
+    for n in range(start_chunk, (len(payload) + size - 1) // size + 1):
+        start = (n - 1) * size
+        part = payload[start:start + size]
         res = await _post_chunk(sync.source_url, {**headers, "Idempotency-Key": f"{batch}:{n}", "X-POVU-Batch-Id": batch},
                                 part, attempts, budget)
         run.attempts = max(run.attempts or 1, res["attempts"])
-        run.counts["attempted"] += len(part)
-        chunks.append({"n": n, "rows": len(part), "ok": res["ok"], "attempts": res["attempts"], "error": res["error"]})
+        chunks.append({"n": n, "rows": len(part), "ok": res["ok"], "attempts": res["attempts"], "error": res["error"],
+                       "ack": res["ack"], "transient": res["transient"]})
         if not res["ok"]:
             failed = res
             break
-        delivered_rows += len(part)
-        run.counts["delivered"] += len(part)
-        run.counts["acknowledged"] += res["ack"]
-    run.counts["sent"] = run.counts["attempted"]
     run.chunks = chunks
-    return delivered_rows, failed
+    ok = [c for c in chunks if c["ok"]]
+    run.counts = {**(run.counts or {}), "attempted": sum(c["rows"] for c in chunks), "delivered": sum(c["rows"] for c in ok),
+                  "acknowledged": sum(c.get("ack", c["rows"]) for c in ok)}
+    run.counts["sent"] = run.counts["attempted"]
+    return run.counts["delivered"], failed
 
 
 async def _finish_failed(db, run: SyncRun, failed: dict, delivered_rows: int) -> SyncRun:
-    run.status, run.finished_at = ("PARTIAL_SUCCESS" if delivered_rows else "FAILED"), _now()
     run.errors = [{"error": failed["error"], "chunk": run.chunks[-1]["n"]}]
+    if failed.get("transient") and (run.retries or 0) < RETRY_MAX:     # target down / throttled: keep the run, resume it later
+        run.status, run.finished_at = "RETRY_PENDING", None
+        run.next_retry_at = _now() + retry_delay(run.retries or 0)
+    else:
+        run.status, run.finished_at, run.next_retry_at = ("PARTIAL_SUCCESS" if delivered_rows else "FAILED"), _now(), None
     await db.flush()
     return run
+
+
+def _cursor_json(c) -> list:
+    return [c[0].isoformat(), c[1]]
+
+
+async def resume_out(db: AsyncSession, run: SyncRun, *, attempts: int = 3) -> SyncRun:
+    """Re-send the undelivered chunks of a RETRY_PENDING OUT run under the same batch id and chunk keys (the target dedups what it
+    already processed). On completion the sync's cursor moves to the end of the run's payload."""
+    sync = await db.get(SyncDefinition, run.sync_id)
+    await authorize_owner(db, sync)                     # still allowed to run as its creator?
+    payload = await load_input(db, run)
+    size = run.chunks[0]["rows"] if run.chunks else OUT_CHUNK
+    first = next((c["n"] for c in run.chunks or [] if not c["ok"]), len(run.chunks or []) + 1)
+    delivered, failed = await _deliver(sync, run, payload, attempts, start_chunk=first, size=size)
+    run.retries = (run.retries or 0) + 1
+    if failed:
+        return await _finish_failed(db, run, failed, delivered)
+    run.status, run.finished_at, run.next_retry_at, run.errors = "SUCCESS", _now(), None, []
+    if run.end_cursor:
+        from datetime import datetime as _dt
+        end = (_dt.fromisoformat(run.end_cursor[0]), run.end_cursor[1])
+        cur = (sync.watermark, sync.watermark_id or "")
+        if sync.watermark is None or (end[0], end[1] or "") > cur:
+            sync.watermark, sync.watermark_id = end
+    await db.flush()
+    return run
+
+
+async def resume_in(db: AsyncSession, run: SyncRun) -> SyncRun:
+    """A scheduled inbound run that found its source down: pull again; on success the real run is executed and this one closed."""
+    sync = await db.get(SyncDefinition, run.sync_id)
+    owner = await authorize_owner(db, sync)
+    run.retries = (run.retries or 0) + 1
+    try:
+        rows = await pull(sync)
+    except SourceUnavailable as e:
+        run.errors = [{"error": str(e)}]
+        if run.retries < RETRY_MAX:
+            run.next_retry_at = _now() + retry_delay(run.retries)
+        else:
+            run.status, run.finished_at, run.next_retry_at = "FAILED", _now(), None
+        await db.flush()
+        return run
+    new = await run_in(db, sync, rows, dry_run=False, user=owner.username, trigger="SCHEDULED", actor=owner)
+    run.status, run.finished_at, run.next_retry_at = "CANCELLED", _now(), None
+    run.errors = [*(run.errors or []), {"error": f"retried successfully as run {new.id}"}]
+    await db.flush()
+    return new
+
+
+async def resume_pending(db: AsyncSession, limit: int = 5) -> int:
+    """Resume RETRY_PENDING runs whose back-off has passed (claimed under SKIP LOCKED, claim committed before the work)."""
+    now = _now()
+    runs = (await db.execute(select(SyncRun).where(SyncRun.status == "RETRY_PENDING", SyncRun.next_retry_at <= now)
+                             .order_by(SyncRun.next_retry_at).limit(limit).with_for_update(skip_locked=True))).scalars().all()
+    for r in runs:
+        r.next_retry_at = now + LEASE_TTL                  # claimed: nobody else resumes it while this worker works
+    await db.commit()
+    n = 0
+    for r in runs:
+        rid = r.id
+        try:
+            sync = await db.get(SyncDefinition, r.sync_id)
+            if sync is None or not sync.active:
+                r.status, r.finished_at, r.next_retry_at = "CANCELLED", _now(), None
+            elif sync.direction == "OUT":
+                await resume_out(db, r)
+            else:
+                await resume_in(db, r)
+        except Exception as e:
+            await db.rollback()
+            r = await db.get(SyncRun, rid)
+            r.status, r.finished_at, r.next_retry_at = "FAILED", _now(), None
+            r.errors = [{"error": str(e) if isinstance(e, SyncError) else f"unexpected {type(e).__name__}: {e}"}]
+            if str(e).startswith("owner lacks permission"):
+                await _notify_admins(db, await db.get(SyncDefinition, r.sync_id), str(e))
+        await db.commit()
+        n += 1
+    return n
 
 
 async def replay_out(db: AsyncSession, sync: SyncDefinition, source: SyncRun, *, user: str, attempts: int = 3) -> SyncRun:
@@ -916,7 +1022,9 @@ async def claim_due(db: AsyncSession, limit: int = 5) -> list[tuple[SyncDefiniti
     due = (await db.execute(select(SyncDefinition).where(SyncDefinition.active.is_(True), SyncDefinition.every_minutes.is_not(None),
                                                          SyncDefinition.source_kind == "HTTP_JSON",
                                                          (SyncDefinition.next_run_at.is_(None)) | (SyncDefinition.next_run_at <= now),
-                                                         (SyncDefinition.lease_expires_at.is_(None)) | (SyncDefinition.lease_expires_at <= now))
+                                                         (SyncDefinition.lease_expires_at.is_(None)) | (SyncDefinition.lease_expires_at <= now),
+                                                         ~select(SyncRun.id).where(SyncRun.sync_id == SyncDefinition.id,
+                                                                                   SyncRun.status == "RETRY_PENDING").exists())
                               .order_by(SyncDefinition.next_run_at.asc().nullsfirst()).limit(limit)
                               .with_for_update(skip_locked=True, of=SyncDefinition))).scalars().all()
     out = []
@@ -963,7 +1071,7 @@ async def complete_lease(db: AsyncSession, sync_id, token: str) -> None:
 
 async def tick(db: AsyncSession) -> int:
     import asyncio
-    n = 0
+    n = await resume_pending(db)
     for s, token, _recovered in await claim_due(db):
         sid, stop = s.id, asyncio.Event()
         hb = asyncio.create_task(_heartbeat(sid, token, stop))
@@ -978,7 +1086,10 @@ async def tick(db: AsyncSession) -> int:
                 await db.rollback()
                 await db.refresh(s)                       # the rollback expired it
                 msg = str(e) if isinstance(e, SyncError) else f"unexpected {type(e).__name__}: {e}"
-                if msg.startswith("owner lacks permission"):
+                if isinstance(e, SourceUnavailable):      # source down: keep the slot as RETRY_PENDING, resumed with back-off
+                    db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULED", status="RETRY_PENDING", errors=[{"error": msg}],
+                                   run_by=s.created_by or "scheduler", counts={}, retries=0, next_retry_at=_now() + retry_delay(0)))
+                elif msg.startswith("owner lacks permission"):
                     await fail_without_running(db, s, "SCHEDULED", msg)
                 else:
                     db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULED", status="FAILED", errors=[{"error": msg}],

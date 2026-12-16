@@ -71,6 +71,9 @@ class SyncRun(Base):
     input_truncated = Column(Boolean, nullable=False, default=False)        # too large to keep: replay is refused
     input_blob  = deferred(Column(LargeBinary, nullable=True))              # gzip JSON of the complete input when > MAX_INPUT_KEEP rows
     attempts    = Column(Integer, nullable=False, default=1)
+    retries     = Column(Integer, nullable=False, default=0)                # RETRY_PENDING: resumes done so far
+    next_retry_at = Column(DateTime(timezone=True), nullable=True)          # RETRY_PENDING: when the next resume is due
+    end_cursor  = Column(JSON, nullable=True)                               # OUT: [updated_at, id] of the last row of the payload
     batch_id    = Column(String(64), nullable=True)                          # OUT: id sent as X-POVU-Batch-Id; chunk keys are <batch>:<n>
     chunks      = Column(JSON, nullable=False, default=list)                # OUT: per chunk {n, rows, ok, attempts, error}
     run_by      = Column(String(100), nullable=True)
