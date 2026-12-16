@@ -1149,8 +1149,18 @@ async def integration_console_test(provider: str, db: AsyncSession = Depends(get
         raise HTTPException(e.status, e.detail)
 
 
+@router.get("/console/{provider}/sync-targets", dependencies=[Depends(require_permission("integrations", "view"))])
+async def integration_console_sync_targets(provider: str, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """The syncs / export jobs the console can run for a connector that acts on a chosen item (data sync, warehouse export)."""
+    from app.services import integration_console_service as console
+    try:
+        return await console.sync_targets(db, provider, current_user)
+    except console.SyncRefused as e:
+        raise HTTPException(e.status, e.detail)
+
+
 @router.post("/console/{provider}/sync", dependencies=[Depends(require_permission("integrations", "edit"))])
-async def integration_console_sync(provider: str, db: AsyncSession = Depends(get_db),
+async def integration_console_sync(provider: str, target: Optional[str] = Query(None, max_length=64), db: AsyncSession = Depends(get_db),
                                    current_user=Depends(get_current_user)):
     from datetime import datetime, timezone
     from fastapi.responses import JSONResponse
@@ -1160,7 +1170,7 @@ async def integration_console_sync(provider: str, db: AsyncSession = Depends(get
         if not (getattr(current_user, "is_superuser", False) or has_permission(current_user, "sales.create")):
             raise HTTPException(403, "Importing shop orders needs the right to create sales orders.")
     try:
-        return await console.run_sync(db, provider, current_user)
+        return await console.run_sync(db, provider, current_user, target)
     except console.SyncRefused as e:
         headers = {}
         if e.retry_at:
