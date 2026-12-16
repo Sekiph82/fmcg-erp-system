@@ -76,20 +76,14 @@ def _serialize_legacy_utc(value: Optional[datetime]) -> Optional[str]:
     return normalized.isoformat()
 
 
+def _scope_catalog() -> dict:
+    from app.core.api_key_scopes import catalog
+    return catalog()
+
+
 def _canonicalize_scopes(value: str) -> str:
-    parts = [item.strip().lower() for item in value.split(",")]
-    if not parts or any(not item for item in parts):
-        raise ValueError("Scopes must be a comma-separated list of read, write, or admin.")
-    if len(parts) != len(set(parts)):
-        raise ValueError("Scopes must not contain duplicates.")
-    unknown = sorted(set(parts) - set(API_KEY_SCOPE_ORDER))
-    if unknown:
-        raise ValueError(f"Unsupported API key scope: {', '.join(unknown)}.")
-    if "admin" in parts:
-        if len(parts) != 1:
-            raise ValueError("The admin API key scope must be used alone.")
-        return "admin"
-    return ",".join(scope for scope in API_KEY_SCOPE_ORDER if scope in parts)
+    from app.core.api_key_scopes import canonicalize   # legacy read/write/admin plus module:action scopes (M60 INT-035)
+    return canonicalize(value)
 
 
 async def _log_partner_event(
@@ -139,7 +133,7 @@ async def _owned_active_application(
 class ApiKeyCreate(BaseModel):
     application_id: uuid.UUID
     key_name: str = Field(min_length=1, max_length=200)
-    scopes: Optional[str] = Field(default="read", max_length=32)
+    scopes: Optional[str] = Field(default="read", max_length=600)
     rate_limit_per_min: int = Field(
         default=API_KEY_DEFAULT_RATE_LIMIT_PER_MIN,
         ge=API_KEY_MIN_RATE_LIMIT_PER_MIN,
@@ -1036,11 +1030,19 @@ async def developer_dashboard(
         "success_calls": success_calls,
         "error_calls": error_calls,
         "available_scopes": list(API_KEY_SCOPE_ORDER),
+        "module_scopes": _scope_catalog(),
         "default_rate_limit": API_KEY_DEFAULT_RATE_LIMIT_PER_MIN,
     }
 
 
 # ── GraphQL ───────────────────────────────────────────────────────────────────
+
+@router.get("/scopes")
+async def api_key_scope_catalog(_=Depends(get_current_user)):
+    """Scopes a key can carry: legacy read/write/admin and <module>:<action> (e.g. inventory:read, ecosystem:commands)."""
+    from app.core.api_key_scopes import catalog
+    return catalog()
+
 
 @router.get("/graphql/schema")
 async def graphql_schema_info(_=Depends(get_current_user)):
@@ -1097,6 +1099,7 @@ async def developer_resources(_=Depends(get_current_user)):
             "read": "Future key-authenticated GET/HEAD read ceiling; not currently enforced.",
             "write": "Future key-authenticated read plus POST/PUT/PATCH/DELETE ceiling; not currently enforced.",
             "admin": "Future full-access ceiling, issued by a superuser and used alone; not currently enforced.",
+            "module:action": "Enforced on Bearer keys: <module>:read (GET), <module>:write (every method), <module>:<action> (e.g. ecosystem:commands), <module>:*.",
         },
         "partner_audit": {
             "endpoint": "/api/v1/developer/audit",

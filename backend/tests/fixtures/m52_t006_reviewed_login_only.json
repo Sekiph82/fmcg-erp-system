@@ -39,6 +39,7 @@
 "GET /developer/dashboard",
 "GET /developer/graphql/schema",
 "GET /developer/resources",
+"GET /developer/scopes",
 "GET /email/templates",
 "GET /email/threads/{thread_id}",
 "GET /ess-self/attendance",

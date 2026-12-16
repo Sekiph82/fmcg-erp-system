@@ -58,12 +58,16 @@ async def sync_connection(
     db: AsyncSession = Depends(get_db),
     _: User = Depends(get_current_user),
 ):
+    from app.core.config import settings
     capability = get_integration_capability("BANK_API")
+    blocked = capability is not None and not can_execute_in_environment(capability)
+    if blocked and not settings.BANK_API_CONFIGS_JSON:
+        # Mock sync generates random demo transactions; never in production (rejected before any data is read).
+        raise HTTPException(status_code=503, detail=production_block_reason(capability))
     conn = await db.get(BankConnection, connection_id)
     if conn is None:
         raise HTTPException(status_code=404, detail="Bank connection not found")
-    if conn.api_type == BankApiType.MOCK and capability is not None and not can_execute_in_environment(capability):
-        # Mock sync generates random demo transactions; never in production. A DIRECT connection talks to the real bank.
+    if blocked and conn.api_type == BankApiType.MOCK:   # a DIRECT connection talks to the real bank through its adapter
         raise HTTPException(status_code=503, detail=production_block_reason(capability))
     try:
         return await svc.sync_connection(db, connection_id)

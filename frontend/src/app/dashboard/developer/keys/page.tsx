@@ -4,13 +4,22 @@ import { devPortalApi, ApiKeyOut, ApiKeyCreated, ApiClientApplication } from "@/
 import { tx } from "@/lib/i18n/core";
 
 const SCOPE_OPTS = ["read", "write", "read,write", "admin"];
+const NO_BASE = "none";
 
 interface NewKeyForm {
   application_id: string;
   key_name: string;
   scopes: string;
+  modules: string;
   rate_limit_per_min: number;
   description: string;
+}
+
+/** Legacy ceiling plus optional module:action scopes (inventory:read, sales_orders:write, ecosystem:commands). */
+function joinScopes(base: string, modules: string): string {
+  const extra = modules.split(",").map((m) => m.trim().toLowerCase()).filter(Boolean);
+  const parts = base === NO_BASE ? extra : [base, ...extra];
+  return parts.join(",");
 }
 
 export default function ApiKeysPage() {
@@ -18,11 +27,12 @@ export default function ApiKeysPage() {
   const [applications, setApplications] = useState<ApiClientApplication[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState<NewKeyForm>({ application_id: "", key_name: "", scopes: "read", rate_limit_per_min: 60, description: "" });
+  const [form, setForm] = useState<NewKeyForm>({ application_id: "", key_name: "", scopes: "read", modules: "", rate_limit_per_min: 60, description: "" });
   const [creating, setCreating] = useState(false);
   const [newKey, setNewKey] = useState<ApiKeyCreated | null>(null);
   const [rotateTarget, setRotateTarget] = useState<ApiKeyOut | null>(null);
   const [rotationScopes, setRotationScopes] = useState("read");
+  const [rotationModules, setRotationModules] = useState("");
   const [rotationRate, setRotationRate] = useState(60);
   const [revoking, setRevoking] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -50,7 +60,7 @@ export default function ApiKeysPage() {
       const result = await devPortalApi.createKey({
         application_id: form.application_id,
         key_name: form.key_name,
-        scopes: form.scopes,
+        scopes: joinScopes(form.scopes, form.modules),
         rate_limit_per_min: form.rate_limit_per_min,
         description: form.description || undefined,
       });
@@ -79,7 +89,10 @@ export default function ApiKeysPage() {
 
   const openRotation = (key: ApiKeyOut) => {
     setRotateTarget(key);
-    setRotationScopes(key.scopes || "read");
+    const current = (key.scopes || "read").split(",");
+    const legacy = current.filter((x) => !x.includes(":"));
+    setRotationScopes(legacy.length ? legacy.join(",") : NO_BASE);
+    setRotationModules(current.filter((x) => x.includes(":")).join(", "));
     setRotationRate(key.rate_limit_per_min);
     setError(null);
   };
@@ -91,7 +104,7 @@ export default function ApiKeysPage() {
     setError(null);
     try {
       const result = await devPortalApi.rotateKey(rotateTarget.key_id, {
-        scopes: rotationScopes,
+        scopes: joinScopes(rotationScopes, rotationModules),
         rate_limit_per_min: rotationRate,
       });
       setNewKey(result);
@@ -176,8 +189,20 @@ export default function ApiKeysPage() {
                 className="mt-1 w-full border border-gray-300 rounded px-3 py-1.5 text-sm text-gray-800"
               >
                 {SCOPE_OPTS.map((scope) => <option key={scope} value={scope}>{scope}</option>)}
+                <option value={NO_BASE}>{tx("none (module scopes only)")}</option>
               </select>
               <span className="mt-1 block">{tx("Admin scope can only be issued by a superuser.")}</span>
+            </label>
+            <label className="text-xs text-gray-500">
+              {tx("Module scopes (optional)")}
+              <input
+                type="text"
+                value={rotationModules}
+                onChange={(event) => setRotationModules(event.target.value)}
+                placeholder="inventory:read, sales_orders:write"
+                className="mt-1 w-full border border-gray-300 rounded px-3 py-1.5 text-sm text-gray-800"
+              />
+              <span className="mt-1 block">{tx("Comma separated module:action scopes, e.g. inventory:read, sales_orders:write, ecosystem:commands. With read above the key can still read everything; with none it reaches only these modules.")}</span>
             </label>
             <label className="text-xs text-gray-500">
               {tx("Rate limit (1–1,000 req/min)")}
@@ -246,7 +271,19 @@ export default function ApiKeysPage() {
                 className="w-full border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
               >
                 {SCOPE_OPTS.map((s) => <option key={s} value={s}>{s}</option>)}
+                <option value={NO_BASE}>{tx("none (module scopes only)")}</option>
               </select>
+            </div>
+            <div>
+              <label className="text-xs text-gray-500 block mb-1">{tx("Module scopes (optional)")}</label>
+              <input
+                type="text"
+                value={form.modules}
+                onChange={(e) => setForm((p) => ({ ...p, modules: e.target.value }))}
+                placeholder="inventory:read, sales_orders:write"
+                className="w-full border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
+              />
+              <span className="mt-1 block text-xs text-gray-500">{tx("Comma separated module:action scopes, e.g. inventory:read, sales_orders:write, ecosystem:commands. With read above the key can still read everything; with none it reaches only these modules.")}</span>
             </div>
             <div>
               <label className="text-xs text-gray-500 block mb-1">{tx("Rate Limit (1–1,000 req/min; default 60)")}</label>
