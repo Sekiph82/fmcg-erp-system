@@ -80,6 +80,66 @@ async def release_import_of(db: AsyncSession, recipe_id):
     return await imported_formula(db, recipe_id)
 
 
+DEFAULT_MAX_KG = Decimal("250")
+DEFAULT_MAX_PCS = Decimal("2000")
+_TO_KG = {"KG": Decimal("1"), "G": Decimal("0.001")}
+_TO_LITRE = {"L": Decimal("1"), "ML": Decimal("0.001")}
+
+
+async def get_limits(db: AsyncSession) -> dict:
+    """The company's pilot batch maximum (owner default 250 kg or 2000 pcs when the company set none)."""
+    from app.models.formula_chain import PilotBatchLimit
+    row = (await db.execute(select(PilotBatchLimit))).scalars().first()
+    return {"max_mass_kg": row.max_mass_kg if row else DEFAULT_MAX_KG, "max_count_pcs": row.max_count_pcs if row else DEFAULT_MAX_PCS,
+            "is_default": row is None}
+
+
+async def set_limits(db: AsyncSession, user_id, max_mass_kg, max_count_pcs) -> dict:
+    from app.models.formula_chain import PilotBatchLimit
+    kg, pcs = _dec(max_mass_kg), _dec(max_count_pcs)
+    if kg is None or pcs is None or kg <= 0 or pcs <= 0:
+        raise _err(422, "bad_pilot_limit", "The pilot limits must be positive numbers.")
+    row = (await db.execute(select(PilotBatchLimit).with_for_update())).scalars().first()
+    if row is None:
+        row = PilotBatchLimit(max_mass_kg=kg, max_count_pcs=pcs, updated_by_id=user_id)
+        db.add(row)
+    else:
+        row.max_mass_kg, row.max_count_pcs, row.updated_by_id = kg, pcs, user_id
+    await db.flush()
+    return await get_limits(db)
+
+
+async def _density_kg_per_l(db: AsyncSession, product_id) -> Decimal:
+    """kg per litre of the product: its active conversion profile density (g/mL = kg/L), else 1 (1 L counts as 1 kg)."""
+    from app.models.bom import BOMConversionProfile as C
+    row = (await db.execute(select(C.density_g_per_ml).where(
+        C.is_active.is_(True), C.density_g_per_ml.is_not(None), C.density_g_per_ml > 0,
+        (C.target_product_id == product_id) | (C.source_product_id == product_id)).order_by(C.created_at.desc()))).first()
+    return Decimal(row[0]) if row else Decimal("1")
+
+
+async def check_batch_size(db: AsyncSession, data) -> None:
+    """A pilot is a small development batch: above the company limit (mass in kg, or a count in pieces) it is refused."""
+    from app.models.master import Product
+    uom = str(getattr(data.uom, "value", data.uom)).strip().upper()
+    qty = Decimal(str(data.planned_quantity))
+    limits = await get_limits(db)
+    if uom in _TO_KG or uom in _TO_LITRE:
+        kg = qty * _TO_KG[uom] if uom in _TO_KG else qty * _TO_LITRE[uom] * await _density_kg_per_l(db, data.product_id)
+        if kg > limits["max_mass_kg"]:
+            raise _err(422, "pilot_batch_too_large",
+                       f"A pilot batch may not exceed {limits['max_mass_kg'].normalize():f} kg: this order is {kg.normalize():f} kg.")
+        return
+    pcs = qty
+    if uom == "CARTON":
+        pcs = qty * ((await db.get(Product, data.product_id)).units_per_carton or 1)
+    elif uom != "PCS":
+        raise _err(422, "pilot_uom_unsupported", "A pilot order is planned in kg, g, L, mL, pcs or cartons.")
+    if pcs > limits["max_count_pcs"]:
+        raise _err(422, "pilot_batch_too_large",
+                   f"A pilot batch may not exceed {limits['max_count_pcs'].normalize():f} pcs: this order is {pcs.normalize():f} pcs.")
+
+
 async def validate_pilot_order(db: AsyncSession, data) -> None:
     """PILOT creation: the recipe must be an imported FormuLab release recipe (DRAFT, or already approved) of the same product."""
     from app.models.recipe import Recipe, RecipeStatus
@@ -90,6 +150,7 @@ async def validate_pilot_order(db: AsyncSession, data) -> None:
         raise _err(422, "not_a_release_recipe", "A pilot order needs the recipe imported from a FormuLab release.")
     if recipe.status == RecipeStatus.OBSOLETE:
         raise _err(422, "recipe_obsolete", "An obsolete recipe cannot be piloted.")
+    await check_batch_size(db, data)
 
 
 async def _order(db: AsyncSession, order_id, lock: bool = False):
