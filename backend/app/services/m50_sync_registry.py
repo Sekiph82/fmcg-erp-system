@@ -105,6 +105,14 @@ DEPENDS: dict[str, list[str]] = {
 }
 EXTRA_CONTROLLED = {"standard_cost", "selling_price", "expected_revenue"}   # prices/costs/revenue: admin-run syncs only
 
+# M60.G4 (INT-061..075): supplier prices, packaging, recipes, BOMs, production, machines, maintenance, QC, warehouses, lots, shipments,
+# distributors, utility readings, employees (see m60_sync_targets for each target's mode)
+from app.services import m60_sync_targets as _m60   # noqa: E402  (pure registration; its models are imported lazily)
+
+EXTRA_TARGETS.update(_m60.SPECS)
+DEPENDS.update(_m60.DEPENDS)
+EXTRA_ENUM_MODULES = _m60.EXTRA_ENUM_MODULES
+
 
 def order(targets: list[str]) -> list[str]:
     """Dependency order of the given targets (dependencies first; a target whose dependency is not in the list is fine)."""

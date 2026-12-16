@@ -138,6 +138,10 @@ async def _sla(db) -> None:
 async def _data_sync(db) -> None:
     from app.services import data_sync_service
     await data_sync_service.tick(db)
+    from app.services import m60_sync_channels   # M60.G4: syncs bound to a Google Sheet / SFTP channel
+    await m60_sync_channels.tick(db)
+    from app.services import m60_accountant_package   # M60.G4: scheduled accountant package
+    await m60_accountant_package.tick(db)
 
 
 async def _reconcile(db) -> None:

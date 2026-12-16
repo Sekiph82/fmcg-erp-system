@@ -4,13 +4,13 @@ ds_runs.status widens to 20 characters; the old DONE becomes SUCCESS, or PARTIAL
 New ds_runs.warnings (e.g. "deactivation skipped: N validation errors").
 
 Revision ID: 20270112_0170
-Revises: 20270105_0148
+Revises: 20270119_0240
 """
 import sqlalchemy as sa
 from alembic import op
 
 revision = "20270112_0170"
-down_revision = "20270105_0148"
+down_revision = "20270119_0240"
 branch_labels = None
 depends_on = None
 
