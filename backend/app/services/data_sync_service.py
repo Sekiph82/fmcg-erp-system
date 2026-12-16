@@ -443,10 +443,91 @@ async def pull(sync: SyncDefinition, attempts: int = 3) -> list[dict]:
     raise SyncError(502, f"Source not reachable after {attempts} attempts ({last}).")
 
 
-async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user: str, attempts: int = 3, actor=None) -> SyncRun:
-    """Send rows changed since the watermark to the destination; the mapping reads ERP field `target` into `source`.
-    Reading is all an OUT sync does to the ERP, so it is allowed for read-only targets (stock, invoices)."""
+OUT_CHUNK = 500                 # rows per request; one Idempotency-Key per chunk
+OUT_BASE_DELAY, OUT_MAX_DELAY, OUT_MAX_TOTAL_WAIT = 0.5, 30.0, 60.0
+TRANSIENT_STATUS = {408, 425, 429, 500, 502, 503, 504}
+
+
+async def _sleep(seconds: float) -> None:       # indirection so tests need not wait
+    import asyncio
+    await asyncio.sleep(seconds)
+
+
+def retry_after_seconds(value: Optional[str]) -> Optional[float]:
+    """Retry-After as delta-seconds or an HTTP date; None when absent or unreadable."""
+    if not value:
+        return None
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+        return max(0.0, (parsedate_to_datetime(value) - _now()).total_seconds())
+    except (TypeError, ValueError):
+        return None
+
+
+def backoff_delay(attempt: int, retry_after: Optional[float] = None, *, rand=None) -> float:
+    """Exponential backoff with jitter (50-100% of the step); a server's Retry-After is a floor."""
+    import random
+    step = min(OUT_MAX_DELAY, OUT_BASE_DELAY * (2 ** (attempt - 1)))
+    d = step * (0.5 + 0.5 * (rand or random.random)())
+    return max(d, retry_after) if retry_after is not None else d
+
+
+def _ack_count(resp, rows: int) -> int:
+    """Rows the target confirms. A 2xx without an acknowledgement body acknowledges the whole chunk; a body such as
+    {"acknowledged": 480} or {"ack": false} narrows it."""
+    try:
+        body = resp.json()
+    except Exception:
+        return rows
+    if not isinstance(body, dict):
+        return rows
+    for k in ("acknowledged", "ack", "accepted"):
+        if k in body:
+            v = body[k]
+            if isinstance(v, bool):
+                return rows if v else 0
+            if isinstance(v, (int, float)):
+                return max(0, min(rows, int(v)))
+    return rows
+
+
+async def _post_chunk(url: str, headers: dict, rows: list[dict], attempts: int, budget: dict) -> dict:
+    """POST one chunk with the same Idempotency-Key on every try. Returns {"ok", "ack", "attempts", "error", "transient"}."""
     from app.core.provider_http import provider_client
+    err, transient, n = None, True, 0
+    for n in range(1, attempts + 1):
+        retry_after = None
+        try:
+            async with provider_client() as c:
+                r = await c.post(url, json={"rows": rows}, headers=headers)
+            if r.status_code < 300:
+                return {"ok": True, "ack": _ack_count(r, len(rows)), "attempts": n, "error": None, "transient": False}
+            err, transient = f"HTTP {r.status_code}", r.status_code in TRANSIENT_STATUS
+            retry_after = retry_after_seconds(r.headers.get("Retry-After"))
+        except Exception as e:                   # network failure or a dropped response: the target may have processed it
+            err, transient = f"{type(e).__name__}: {e}", True
+        if not transient or n == attempts:
+            break
+        wait = backoff_delay(n, retry_after)
+        if budget["waited"] + wait > OUT_MAX_TOTAL_WAIT:
+            err = f"{err} (retry wait budget of {int(OUT_MAX_TOTAL_WAIT)}s used up)"
+            break
+        budget["waited"] += wait
+        await _sleep(wait)
+    return {"ok": False, "ack": 0, "attempts": n, "error": err, "transient": transient}
+
+
+async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user: str, attempts: int = 3, actor=None,
+                  trigger: str = "MANUAL") -> SyncRun:
+    """Send rows changed since the watermark to the destination; the mapping reads ERP field `target` into `source`.
+    Reading is all an OUT sync does to the ERP, so it is allowed for read-only targets (stock, invoices).
+    Every run has a batch id; each chunk carries `Idempotency-Key: <batch>:<n>` and `X-POVU-Batch-Id`, identical on retries.
+    Counters: attempted (rows we tried to send), delivered (rows in chunks that got a 2xx), acknowledged (rows the target
+    confirmed). The watermark only moves past chunks that were delivered."""
     from app.services import m50_sync as m50
     await db.refresh(sync)
     opts = await m50.options(db, sync)
@@ -454,28 +535,40 @@ async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user
     rows = await m50.export_rows(db, spec, sync.watermark, opts, actor)
     payload = [{m["source"]: _jsonable(transform(r.get(m["target"]), m.get("transforms", []), {}))
                 for m in sync.mapping if m.get("source")} for _u, r in rows]
-    run = SyncRun(sync_id=sync.id, version=sync.version, dry_run=dry_run, trigger="MANUAL", run_by=user, input=payload[:MAX_INPUT_KEEP],
-                  counts={"sent": 0 if dry_run else len(payload)}, diff=payload[:200])
+    batch = str(uuid.uuid4())
+    run = SyncRun(sync_id=sync.id, version=sync.version, dry_run=dry_run, trigger=trigger, run_by=user, input=payload[:MAX_INPUT_KEEP],
+                  batch_id=batch, counts={"sent": 0, "attempted": 0, "delivered": 0, "acknowledged": 0}, diff=payload[:200])
     db.add(run)
+    chunks: list[dict] = []
     if payload and not dry_run:
-        last = None
-        for n in range(1, attempts + 1):
-            run.attempts = n
-            try:
-                async with provider_client() as c:
-                    r = await c.post(sync.source_url, json={"rows": payload},
-                                     headers={"Authorization": f"Bearer {decrypt(sync.secret)}"} if sync.secret else {})
-                if r.status_code < 300:
-                    last = None
-                    break
-                last = f"HTTP {r.status_code}"
-            except Exception as e:
-                last = f"{type(e).__name__}: {e}"
-        if last:
-            run.status, run.errors, run.finished_at = "FAILED", [{"error": last}], _now()
+        headers = {"Authorization": f"Bearer {decrypt(sync.secret)}"} if sync.secret else {}
+        budget = {"waited": 0.0}
+        delivered_rows = 0
+        failed = None
+        for n, start in enumerate(range(0, len(payload), OUT_CHUNK), start=1):
+            part = payload[start:start + OUT_CHUNK]
+            res = await _post_chunk(sync.source_url, {**headers, "Idempotency-Key": f"{batch}:{n}", "X-POVU-Batch-Id": batch},
+                                    part, attempts, budget)
+            run.attempts = max(run.attempts or 1, res["attempts"])
+            run.counts["attempted"] += len(part)
+            chunks.append({"n": n, "rows": len(part), "ok": res["ok"], "attempts": res["attempts"], "error": res["error"]})
+            if not res["ok"]:
+                failed = res
+                break
+            delivered_rows += len(part)
+            run.counts["delivered"] += len(part)
+            run.counts["acknowledged"] += res["ack"]
+        run.counts["sent"] = run.counts["attempted"]
+        run.chunks = chunks
+        if delivered_rows:
+            sync.watermark = rows[delivered_rows - 1][0]
+        if failed:
+            run.status, run.finished_at = ("PARTIAL_SUCCESS" if delivered_rows else "FAILED"), _now()
+            run.errors = [{"error": failed["error"], "chunk": chunks[-1]["n"]}]
             await db.flush()
             return run
-        sync.watermark = rows[-1][0]
+    elif payload:
+        run.counts["sent"] = 0
     run.status, run.finished_at = "SUCCESS", _now()
     await db.flush()
     return run

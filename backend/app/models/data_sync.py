@@ -59,6 +59,8 @@ class SyncRun(Base):
     before      = Column(JSON, nullable=False, default=list)                # rollback images
     input       = Column(JSON, nullable=True)                               # rows received (replay), capped
     attempts    = Column(Integer, nullable=False, default=1)
+    batch_id    = Column(String(64), nullable=True)                          # OUT: id sent as X-POVU-Batch-Id; chunk keys are <batch>:<n>
+    chunks      = Column(JSON, nullable=False, default=list)                # OUT: per chunk {n, rows, ok, attempts, error}
     run_by      = Column(String(100), nullable=True)
     started_at  = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     finished_at = Column(DateTime(timezone=True), nullable=True)

@@ -70,7 +70,7 @@ def _out(s: SyncDefinition) -> dict:
 
 def _run(r: SyncRun) -> dict:
     return {"id": str(r.id), "version": r.version, "dry_run": r.dry_run, "trigger": r.trigger, "status": r.status, "counts": r.counts,
-            "diff": r.diff[:50], "errors": r.errors[:50], "warnings": r.warnings or [], "attempts": r.attempts, "started_at": r.started_at.isoformat()}
+            "diff": r.diff[:50], "errors": r.errors[:50], "warnings": r.warnings or [], "attempts": r.attempts, "batch_id": r.batch_id, "chunks": r.chunks or [], "started_at": r.started_at.isoformat()}
 
 
 @router.get("")

@@ -78,3 +78,142 @@ async def test_int148_validation_error_keeps_key_seen_and_skips_deactivation():
         with pytest.raises(dss.SyncError):
             await dss.rollback(db, r4, "t")
         await db.commit()
+
+
+# ── INT-007/028/029 outbound idempotency, backoff, counters ────────────────────────────────────────────────────
+
+def test_backoff_and_retry_after_and_ack_parsing():
+    assert dss.retry_after_seconds("3") == 3.0 and dss.retry_after_seconds(None) is None and dss.retry_after_seconds("junk") is None
+    d1, d2, d3 = (dss.backoff_delay(n, rand=lambda: 1.0) for n in (1, 2, 3))
+    assert (d1, d2, d3) == (0.5, 1.0, 2.0)                                   # exponential
+    assert dss.backoff_delay(1, rand=lambda: 0.0) == 0.25                    # jitter lower bound = 50%
+    assert dss.backoff_delay(1, 7.0, rand=lambda: 1.0) == 7.0                # Retry-After is a floor
+    assert dss.backoff_delay(20, rand=lambda: 1.0) == dss.OUT_MAX_DELAY      # capped step
+
+    class R:
+        def __init__(self, b): self._b = b
+        def json(self):
+            if isinstance(self._b, Exception): raise self._b
+            return self._b
+    assert dss._ack_count(R(ValueError()), 5) == 5 and dss._ack_count(R({"ok": 1}), 5) == 5
+    assert dss._ack_count(R({"acknowledged": 3}), 5) == 3 and dss._ack_count(R({"ack": False}), 5) == 0
+    assert dss._ack_count(R({"accepted": 99}), 5) == 5
+
+
+def _target_app(mode: str):
+    """Local mock target. Honours Idempotency-Key (a repeated key returns the stored answer without processing again).
+    mode 'drop_once': processes the first request of the first chunk, then drops the response. 'down': always 500.
+    'throttle': 429 + Retry-After first, then fine."""
+    from fastapi import FastAPI, Request
+    from fastapi.responses import JSONResponse
+    app = FastAPI()
+    st = {"processed": {}, "calls": [], "dropped": False, "applied_rows": []}
+
+    @app.post("/inbox")
+    async def inbox(request: Request):
+        key, batch = request.headers.get("Idempotency-Key"), request.headers.get("X-POVU-Batch-Id")
+        st["calls"].append((key, batch))
+        if mode == "down":
+            return JSONResponse({"error": "down"}, status_code=500)
+        if mode == "throttle" and len(st["calls"]) == 1:
+            return JSONResponse({"error": "slow down"}, status_code=429, headers={"Retry-After": "2"})
+        body = await request.json()
+        if key not in st["processed"]:
+            st["applied_rows"].extend(body["rows"])
+            st["processed"][key] = {"acknowledged": len(body["rows"])}
+        if mode == "drop_once" and not st["dropped"]:
+            st["dropped"] = True
+            raise RuntimeError("connection reset after processing")      # the response never reaches the ERP
+        return st["processed"][key]
+    app.state.st = st
+    return app
+
+
+async def _out_sync(db, s, mode, monkeypatch, n_rows=5, chunk=2):
+    from datetime import datetime, timedelta, timezone
+    import httpx
+    from app.core import provider_http
+    from app.core.config import settings
+    from app.models.data_sync import SyncDefinition
+    from app.models.sales import Customer
+    mark = datetime.now(timezone.utc)
+    for i in range(n_rows):
+        db.add(Customer(code=f"G3O{s}-{i}", name=f"POVU Outlet {i}", currency="KES"))
+    app = _target_app(mode)
+    monkeypatch.setattr(settings, "PROVIDER_EGRESS", "local")
+    monkeypatch.setattr(dss, "OUT_CHUNK", chunk)
+    waits = []
+
+    async def fake_sleep(x):
+        waits.append(x)
+    monkeypatch.setattr(dss, "_sleep", fake_sleep)
+    provider_http.set_test_transport(httpx.ASGITransport(app=app, raise_app_exceptions=True))
+    sync = SyncDefinition(name=f"G3 out {s} {mode}", direction="OUT", source_kind="HTTP_JSON", source_url="http://target.test/inbox",
+                          target="customers", key_field="code", watermark=mark, history=[],
+                          mapping=[{"target": "code", "source": "id"}, {"target": "name", "source": "title"}])
+    db.add(sync)
+    await db.commit()
+    return app, sync, waits
+
+
+@DB
+@pytest.mark.asyncio
+async def test_int145_dropped_response_does_not_duplicate_on_idempotent_target(monkeypatch):
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        app, sync, waits = await _out_sync(db, s, "drop_once", monkeypatch)
+        try:
+            run = await dss.run_out(db, sync, dry_run=False, user="t")
+            await db.commit()
+        finally:
+            provider_http.set_test_transport(None)
+        st = app.state.st
+        mine = [r for r in st["applied_rows"] if r["id"].startswith(f"G3O{s}-")]
+        assert len(mine) == 5 and len({r["id"] for r in mine}) == 5            # each row exactly once at the target
+        assert run.status == "SUCCESS" and run.attempts == 2 and run.batch_id
+        assert run.counts["attempted"] == run.counts["delivered"] == run.counts["acknowledged"] == 5
+        keys = [k for k, _b in st["calls"]]
+        assert keys[0] == keys[1] == f"{run.batch_id}:1"                       # retry reuses the key
+        assert [k for k in dict.fromkeys(keys)] == [f"{run.batch_id}:{n}" for n in (1, 2, 3)]
+        assert {b for _k, b in st["calls"]} == {run.batch_id}
+        assert len(waits) == 1 and 0.25 <= waits[0] <= 0.5                      # one jittered backoff
+        assert [c["ok"] for c in run.chunks] == [True, True, True]
+
+
+@DB
+@pytest.mark.asyncio
+async def test_failed_run_never_reports_delivered_and_keeps_the_watermark(monkeypatch):
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        app, sync, waits = await _out_sync(db, s, "down", monkeypatch)
+        before = sync.watermark
+        try:
+            run = await dss.run_out(db, sync, dry_run=False, user="t", attempts=3)
+            await db.commit()
+        finally:
+            provider_http.set_test_transport(None)
+        assert run.status == "FAILED" and run.counts["attempted"] == 2          # first chunk only, then stop
+        assert run.counts["delivered"] == 0 and run.counts["acknowledged"] == 0
+        assert sync.watermark == before and "HTTP 500" in run.errors[0]["error"]
+        assert len({k for k, _ in app.state.st["calls"]}) == 1 and len(app.state.st["calls"]) == 3   # same key every try
+        assert len(waits) == 2
+
+
+@DB
+@pytest.mark.asyncio
+async def test_retry_after_is_honoured(monkeypatch):
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    s = uuid.uuid4().hex[:4].upper()
+    async with AsyncSessionLocal() as db:
+        app, sync, waits = await _out_sync(db, s, "throttle", monkeypatch, n_rows=2, chunk=10)
+        try:
+            run = await dss.run_out(db, sync, dry_run=False, user="t")
+        finally:
+            provider_http.set_test_transport(None)
+        assert run.status == "SUCCESS" and waits == [2.0]
+        assert run.counts["delivered"] == 2
