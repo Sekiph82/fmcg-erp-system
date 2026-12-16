@@ -46,6 +46,13 @@ def create_flutterwave_app() -> FastAPI:
         return {"status": "success", "message": "Hosted Link",
                 "data": {"link": f"https://checkout.flutterwave.com/v3/hosted/pay/{secrets.token_hex(8)}"}}
 
+    @app.get("/v3/balances")
+    async def balances(authorization: Optional[str] = Header(None)):
+        if (bad := _bad_auth(authorization)):
+            return bad
+        st["calls"].append(("GET", "/v3/balances"))
+        return {"status": "success", "message": "Balances fetched", "data": [{"currency": "KES", "available_balance": 0}]}
+
     @app.get("/v3/transactions/verify_by_reference")
     async def verify(tx_ref: str = "", authorization: Optional[str] = Header(None)):
         if (bad := _bad_auth(authorization)):

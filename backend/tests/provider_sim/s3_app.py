@@ -12,6 +12,19 @@ STORE: dict[str, bytes] = {}
 app = FastAPI()
 
 
+ACCESS_KEY: str | None = None      # when set, a request must be signed with this access key id (the signature itself is not checked)
+
+
+@app.get("/{bucket}")
+async def list_bucket(bucket: str, request: Request):
+    if ACCESS_KEY is not None and f"Credential={ACCESS_KEY}/" not in request.headers.get("authorization", ""):
+        return Response(status_code=403, media_type="application/xml",
+                        content="<Error><Code>InvalidAccessKeyId</Code><Message>The access key id does not exist</Message></Error>")
+    if bucket == "missing-bucket":
+        return Response(status_code=404, media_type="application/xml", content="<Error><Code>NoSuchBucket</Code></Error>")
+    return Response(media_type="application/xml", content=f"<ListBucketResult><Name>{bucket}</Name><KeyCount>0</KeyCount></ListBucketResult>")
+
+
 @app.put("/{bucket}/{key:path}")
 async def put(bucket: str, key: str, request: Request):
     STORE[f"{bucket}/{key}"] = await request.body()

@@ -161,6 +161,8 @@ def create_app() -> FastAPI:
             if digest.rstrip(b"=").decode() != c["challenge"]:
                 return JSONResponse({"error": "invalid_grant", "error_description": "PKCE mismatch"}, 400)
             return issue(provider, c["scope"])
+        if form.get("grant_type") == "client_credentials":      # app-only token (connection test); no refresh token, no user
+            return {"access_token": "sim-app-" + secrets.token_urlsafe(8), "token_type": "Bearer", "expires_in": 3600}
         if form.get("grant_type") == "refresh_token":
             r = st["refresh"].get(form.get("refresh_token", ""))
             if r is None or r["provider"] != provider:

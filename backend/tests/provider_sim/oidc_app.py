@@ -15,7 +15,7 @@ from urllib.parse import urlencode
 import jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 
 ISSUER = "http://idp.test"
 
@@ -59,6 +59,8 @@ def create_oidc_app(client_id: str = "erp-client", client_secret: str = "sim-sec
     async def token(grant_type: str = Form(...), code: str = Form(...), redirect_uri: str = Form(...),
                     client_id_: str = Form(..., alias="client_id"), client_secret_: str = Form("", alias="client_secret"),
                     code_verifier: str = Form(...)):
+        if client_id_ != client_id or client_secret_ != client_secret:       # OAuth 2.0 client authentication failure (RFC 6749 5.2)
+            return JSONResponse({"error": "invalid_client"}, status_code=401)
         c = codes.pop(code, None)
         if grant_type != "authorization_code" or c is None or client_id_ != client_id or client_secret_ != client_secret:
             raise HTTPException(400, "invalid_grant")
