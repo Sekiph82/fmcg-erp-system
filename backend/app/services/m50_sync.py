@@ -123,13 +123,49 @@ async def resolve(db: AsyncSession, spec: dict, vals: dict, cache: dict) -> dict
 
 class ModelAdapter:
     immutable = False
+    bulk = False                 # M60: True = creates/updates may be deferred and flushed per block (see data_sync_service.run_in)
+    _cache = None
+    _absent: set = frozenset()
 
     def __init__(self, db, spec, **_):
         self.db, self.spec = db, spec
         self.M = _cls(spec["model"])
         self.keycol = getattr(self.M, spec["key"])
+        from sqlalchemy import String
+        from sqlalchemy.dialects.postgresql import UUID as PGUUID
+        idc = self.M.__table__.c.get("id")
+        # bulk needs a text natural key (prefetch by IN) and a client-side UUID primary key (known before the INSERT)
+        self.bulk = (isinstance(self.keycol.type, String) and idc is not None and isinstance(idc.type, PGUUID)
+                     and idc.default is not None and idc.server_default is None)
+
+    async def prefetch(self, keys: list[str]) -> None:
+        """Load the records of these natural keys in one query (FOR UPDATE), so find() answers from memory for the block."""
+        if not self.bulk:
+            return
+        found = (await self.db.execute(select(self.M).where(self.keycol.in_(list(set(keys)))).with_for_update())).scalars().all()
+        self._cache = {str(getattr(o, self.spec["key"])): o for o in found}
+        self._absent = {str(k) for k in keys} - set(self._cache)
+
+    def reset_cache(self) -> None:
+        self._cache, self._absent = None, frozenset()
+
+    def build(self, vals):
+        """A new record queued in the session without flushing (bulk adapters only); its id is assigned here."""
+        obj = self.M(**vals)
+        if getattr(obj, "id", None) is None:
+            obj.id = uuid.uuid4()
+        self.db.add(obj)
+        if self._cache is not None:
+            self._cache[str(getattr(obj, self.spec["key"]))] = obj
+        return obj
 
     async def find(self, key, vals=None):
+        if self._cache is not None:
+            k = str(key)
+            if k in self._cache:
+                return self._cache[k]
+            if k in self._absent:
+                return None
         return (await self.db.execute(select(self.M).where(self.keycol == key).with_for_update())).scalar_one_or_none()
 
     async def create(self, vals):
@@ -173,6 +209,14 @@ class ModelAdapter:
 
 
 class CustomObjectAdapter(ModelAdapter):
+    bulk = False
+
+    async def prefetch(self, keys):
+        return None
+
+    def build(self, vals):
+        raise NotImplementedError("custom objects are written through custom_object_service")
+
     def __init__(self, db, spec, actor=None, **_):
         from app.models.custom_objects import CustomObjectRecord
         self.db, self.spec, self.actor, self.M, self.t = db, spec, actor, CustomObjectRecord, spec["type"]
@@ -220,6 +264,13 @@ def _plain(d: dict) -> dict:
 class AssocAdapter:
     """Links: contact → record, or custom-object record → record. Existing links are never changed, only created/removed."""
     immutable = True
+    bulk = False
+
+    async def prefetch(self, keys):
+        return None
+
+    def reset_cache(self) -> None:
+        return None
 
     def __init__(self, db, spec, **_):
         from app.models.crm import CRMContactAssociation

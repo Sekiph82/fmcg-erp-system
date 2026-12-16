@@ -448,9 +448,17 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
     diff, errors, before = [], [], []
     states = {s.key: s for s in (await db.execute(select(SyncState).where(SyncState.sync_id == sync.id))).scalars()}
     seen, cache = set(), {}
-    for i, raw in enumerate(rows, start=1):
+    from sqlalchemy.exc import SQLAlchemyError
+
+    def note(entry: dict) -> None:           # the diff keeps the first 200 changes only (a 100,000-row run must not hold them all)
+        if len(diff) < 200:
+            diff.append(entry)
+
+    async def process_row(i: int, raw: dict, mapped, err, fast: bool) -> None:
+        """One source row. fast=True: no per-row savepoint/flush (the block is flushed once and, if that fails, redone with fast=False)."""
         try:
-            mapped = map_row(sync, raw, spec)
+            if err is not None:
+                raise err
             vals = await m50.resolve(db, spec, mapped, cache)
         except (ValueError, TypeError) as e:
             counts["error"] += 1
@@ -458,7 +466,7 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
             ek = _parse_key(sync, raw, spec)         # a failing row is still present in the source: never a delete
             if ek is not None:
                 seen.add(ek)
-            continue
+            return
         key = str(mapped[spec["key"]])
         seen.add(key)
         h = hashlib.sha256(json.dumps(mapped, sort_keys=True, default=str).encode()).hexdigest()
@@ -466,19 +474,24 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
         vals.pop("link", None)
         if st is not None and st.hash == h and ad.immutable:
             counts["unchanged"] += 1
-            continue
+            return
+        op = None
         try:
             obj = await ad.find(key, vals)
             if st is not None and st.hash == h and st.target_hash and obj is not None and _target_hash(ad, obj, vals) == st.target_hash:
                 counts["unchanged"] += 1             # source unchanged AND the ERP record still holds what we last left there
-                continue
+                return
             # source unchanged but the ERP record moved (or we never recorded its state): evaluate under the conflict rule again
             if obj is None:
+                op = "create"
                 counts["create"] += 1
-                diff.append({"key": key, "action": "create", "values": {k: _jsonable(v) for k, v in vals.items()}})
+                note({"key": key, "action": "create", "values": {k: _jsonable(v) for k, v in vals.items()}})
                 if not dry_run:
-                    async with db.begin_nested():
-                        obj = await ad.create(vals)
+                    if fast:
+                        obj = ad.build(vals)
+                    else:
+                        async with db.begin_nested():
+                            obj = await ad.create(vals)
                     before.append({"id": ad.ident(obj), "action": "create", "f": sorted(vals), "fp": _target_hash(ad, obj, vals)})
             elif ad.immutable:
                 counts["unchanged"] += 1
@@ -488,7 +501,7 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
                     counts["unchanged"] += 1
                 elif sync.conflict_rule == "skip" or (sync.conflict_rule == "target_wins" and key in states):
                     counts["skip"] += 1
-                    diff.append({"key": key, "action": "skip", "changes": changes})
+                    note({"key": key, "action": "skip", "changes": changes})
                     if not dry_run:
                         m50.record_conflicts(db, sync.id, run.id, key, changes)
                 else:
@@ -497,17 +510,29 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
                         if not dry_run:
                             m50.record_conflicts(db, sync.id, run.id, key, {k: c for k, c in changes.items() if k not in kept})
                         changes = kept
+                    op = "update"
                     counts["update"] += 1
-                    diff.append({"key": key, "action": "update", "changes": changes})
+                    note({"key": key, "action": "update", "changes": changes})
                     if not dry_run:
                         before.append({"id": ad.ident(obj), "action": "update", "values": {k: c[0] for k, c in changes.items()},
                                        "after": {k: c[1] for k, c in changes.items()}})
-                        async with db.begin_nested():
+                        if fast:
                             await ad.update(obj, {k: vals[k] for k in changes})
+                        else:
+                            async with db.begin_nested():
+                                await ad.update(obj, {k: vals[k] for k in changes})
         except ValueError as e:
             counts["error"] += 1
             errors.append({"row": i, "error": str(e)})
-            continue
+            return
+        except SQLAlchemyError as e:                 # the database refused this one row (length, constraint): a row error, not a crash
+            if fast:
+                raise                                # the block is redone row by row
+            if op:
+                counts[op] -= 1
+            counts["error"] += 1
+            errors.append({"row": i, "error": str(getattr(e, "orig", e)).splitlines()[0][:300]})
+            return
         if not dry_run:
             th = None if ad.immutable or obj is None else _target_hash(ad, obj, vals)
             if key in states:
@@ -515,16 +540,50 @@ async def run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, dr
             else:
                 states[key] = SyncState(sync_id=sync.id, key=key, hash=h, target_hash=th)
                 db.add(states[key])
+
+    BLOCK = 1000
+    fast_ok = bool(getattr(ad, "bulk", False)) and not dry_run
+    for b0 in range(0, len(rows), BLOCK):
+        block = []
+        for j, raw in enumerate(rows[b0:b0 + BLOCK], start=b0 + 1):
+            try:
+                block.append((j, raw, map_row(sync, raw, spec), None))
+            except (ValueError, TypeError) as e:
+                block.append((j, raw, None, e))
+        if fast_ok:
+            # one query for the block's existing records, then every create/update/state change of the block is flushed together
+            # in one savepoint; if that flush fails the savepoint is rolled back and the block is redone row by row (exact errors)
+            await ad.prefetch([str(m[spec["key"]]) for _j, _r, m, e in block if e is None])
+            snap = (dict(counts), len(before), len(errors), len(diff), set(seen), dict(states))
+            nested = await db.begin_nested()
+            try:
+                with db.no_autoflush:
+                    for item in block:
+                        await process_row(*item, True)
+                await db.flush()
+                await nested.commit()
+                continue
+            except SQLAlchemyError:
+                await nested.rollback()                  # required even when the failed flush left it inactive
+                counts.clear(), counts.update(snap[0])
+                del before[snap[1]:], errors[snap[2]:], diff[snap[3]:]
+                seen.clear(), seen.update(snap[4])
+                states.clear(), states.update(snap[5])
+                ad.reset_cache()
+        for item in block:
+            await process_row(*item, False)
+        if fast_ok:
+            ad.reset_cache()
     warnings: list[str] = []
     if full_snapshot and counts["error"] and set(states) - seen:
         # INT-012: with any validation error the snapshot is not trustworthy enough to deactivate anything.
         warnings.append(f"deactivation skipped: {counts['error']} validation errors")
-        diff.append({"action": "deactivation-skipped", "reason": warnings[-1], "keys_not_seen": len(set(states) - seen)})
+        note({"action": "deactivation-skipped", "reason": warnings[-1], "keys_not_seen": len(set(states) - seen)})
     elif full_snapshot:
         for key in sorted(set(states) - seen):
             counts["delete"] += 1
             can_off = sync.delete_mode == "deactivate" and not ad.immutable
-            diff.append({"key": key, "action": "delete" if can_off else "delete-ignored"})
+            note({"key": key, "action": "delete" if can_off else "delete-ignored"})
             if not dry_run and can_off:
                 try:
                     obj = await ad.find(key)

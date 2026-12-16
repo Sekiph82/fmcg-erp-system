@@ -1040,3 +1040,34 @@ async def test_int151_inbound_source_down_is_retried_and_the_real_run_follows(mo
             assert (await db.execute(select(Customer).where(Customer.code == f"G3I{s}-1"))).scalar_one().name == "Back Online"
         finally:
             provider_http.set_test_transport(None)
+
+
+# ── block flush with per-row fallback (INT-146 performance path) ───────────────────────────────────────────────────
+
+@DB
+@pytest.mark.asyncio
+async def test_block_flush_failure_falls_back_to_exact_per_row_errors():
+    from sqlalchemy import func, select
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncState
+    from app.models.sales import Customer
+    s = uuid.uuid4().hex[:4].upper()
+    mapping = [{"target": "code", "source": "Code"}, {"target": "name", "source": "Name"}, {"target": "city", "source": "City"}]
+    lines = [f"G3Z{s}-{i},Outlet {i},Nairobi" for i in range(1, 6)] + [f"G3Z{s}-6,Too Far,{'X' * 150}"] + [f"G3Z{s}-1,Outlet 1 renamed,Nairobi"]
+    csv = "Code,Name,City\n" + "\n".join(lines) + "\n"
+    async with AsyncSessionLocal() as db:
+        sync = await _mk_sync(db, f"G3 block {s}", mapping=mapping)
+        run = await dss.run_in(db, sync, dss.parse_upload(csv, "csv"), dry_run=False, user="t")
+        await db.commit()
+        # row 6 does not fit city(100): the block flush fails, the block is redone row by row, only row 6 is an error;
+        # the duplicate of key 1 later in the same file updates the record created earlier in the file
+        assert run.status == "PARTIAL_SUCCESS" and run.counts["create"] == 5 and run.counts["update"] == 1 and run.counts["error"] == 1
+        assert run.errors[0]["row"] == 6 and run.warnings == []
+        names = {c.code: c.name for c in (await db.execute(select(Customer).where(Customer.code.like(f"G3Z{s}-%")))).scalars()}
+        assert len(names) == 5 and names[f"G3Z{s}-1"] == "Outlet 1 renamed" and f"G3Z{s}-6" not in names
+        keys = set((await db.execute(select(SyncState.key).where(SyncState.sync_id == sync.id))).scalars())
+        assert keys == {f"G3Z{s}-{i}" for i in range(1, 7)} - {f"G3Z{s}-6"} or keys == {f"G3Z{s}-{i}" for i in range(1, 6)}
+        assert len([b for b in run.before if b["action"] == "create"]) == 5
+        out = await dss.rollback(db, run, "t")
+        await db.commit()
+        assert out["removed"] + out["skipped_count"] == 5

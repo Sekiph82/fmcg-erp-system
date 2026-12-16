@@ -1,0 +1,63 @@
+{
+ "rows": 100000,
+ "python": "3.12.10",
+ "note": "single process, local PostgreSQL in Docker, laptop",
+ "create_all": {
+  "seconds": 128.4,
+  "rows_per_second": 779,
+  "counts": {
+   "create": 100000,
+   "update": 0,
+   "unchanged": 0,
+   "skip": 0,
+   "error": 0,
+   "delete": 0
+  },
+  "status": "SUCCESS",
+  "peak_rss_mb_so_far": 663.5,
+  "input_stored": {
+   "rows": 100000,
+   "inline": 5000,
+   "truncated": false
+  }
+ },
+ "rerun_unchanged": {
+  "seconds": 17.7,
+  "rows_per_second": 5639,
+  "counts": {
+   "create": 0,
+   "update": 0,
+   "unchanged": 100000,
+   "skip": 0,
+   "error": 0,
+   "delete": 0
+  },
+  "status": "SUCCESS",
+  "peak_rss_mb_so_far": 663.5,
+  "input_stored": {
+   "rows": 100000,
+   "inline": 5000,
+   "truncated": false
+  }
+ },
+ "change_and_vanish": {
+  "seconds": 35.1,
+  "rows_per_second": 2817,
+  "counts": {
+   "create": 0,
+   "update": 1000,
+   "unchanged": 98000,
+   "skip": 0,
+   "error": 0,
+   "delete": 1000
+  },
+  "status": "SUCCESS",
+  "peak_rss_mb_so_far": 663.5,
+  "input_stored": {
+   "rows": 99000,
+   "inline": 5000,
+   "truncated": false
+  }
+ },
+ "peak_rss_mb": 663.5
+}
