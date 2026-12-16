@@ -575,6 +575,7 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="data_sync", route_prefix="/data-sync", import_path="app.api.v1.endpoints.data_sync", tags=('integrations',)),
     EndpointRouteDefinition(key="data_sync_public", route_prefix="/public/data-sync", import_path="app.api.v1.endpoints.data_sync_public", tags=('integrations',)),
     EndpointRouteDefinition(key="data_sync_io", route_prefix="/data-sync-io", import_path="app.api.v1.endpoints.data_sync_io", tags=('integrations',)),
+    EndpointRouteDefinition(key="accountant_export", route_prefix="/accountant-export", import_path="app.api.v1.endpoints.accountant_export", tags=('finance',)),
     EndpointRouteDefinition(key="cpq", route_prefix="/cpq", import_path="app.api.v1.endpoints.cpq", tags=('sales',)),
     EndpointRouteDefinition(key="customer_intel", route_prefix="/customer-intel", import_path="app.api.v1.endpoints.customer_intel", tags=('crm',)),
     EndpointRouteDefinition(key="marketing_assets", route_prefix="/marketing-assets", import_path="app.api.v1.endpoints.marketing_assets", tags=('marketing',)),
