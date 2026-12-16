@@ -4846,6 +4846,7 @@ Execution model:
   - ERP connector: SKU master push, history, ERP approval, ERP→Vault requests, checksum, card reconciliation report.
   - Claims: INT-131..137, INT-163, G-09.
 - [x] M60.S01.G7 — FormuLab chain, ERP side. **Merged 2026-12-16 (f56bb07c).**
+  - **FormuLab accepted contract 1.7.0 (2026-12-16):** FormuLab main 031f515 (ECO-03.014..018), sha reproduced over contracts/v1; shared 2591/2591, server 62/62 (real Postgres + mock ERP), desktop 2037/2037. Agreed: QC hold is lot-level only; reviewer = IdP subject; pilot_batch_result is ERP production evidence only; approved_claims alone = supported. Real-server acceptance (S04) waits for the owner's servers.
   - **G7b merged (fb2928fb):** pilot batch limit 250 kg / 2000 pcs per company; product_release_spec feed + stock_balance.qc_status (contract 1.7.0); approved-claims change opens a Brand Vault label-text request; staff screens (CoA/retest, SDS, pilot, stability, claims, reconciliation) checked on desktop and phone. FormuLab server acceptance is FormuLab's work (contract sent).
   - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
   - Done: INT-118 reconciliation, INT-120 SDS, INT-121 CoA/retest/stability, INT-122 claims, INT-123 pilot batch; INT-119 ERP side.
@@ -4906,6 +4907,7 @@ Execution model:
   - Unblocks the tile-provider part of M59.S01.T001 and INT-139.
   - Coordinator does this after the G1–G9 merges; it needs an npm dependency.
 
+- [ ] M60.S01.T012 — Contract 1.8.0: optional `supersedes_study_id` on formula_release.stability_result (FormuLab request 2026-12-16); ERP keeps the old study, marks it superseded, shows the new one. Additive minor.
 - [x] M60.S01.T011 — Dealer network in CONNECT (owner A11 2026-12-16: distributor + sub-dealer models together; INT-138)
   - **G10b merged (7e4dc2d9):** owner 2026-12-16 dealer payment = M-Pesa: own till/paybill + encrypted Daraja keys per dealer, STK + C2B matched to dealer orders, review queue, dealer pays POVU by paybill; cash removed for dealer orders; dealer screens checked on desktop and phone; CONNECT proxy routes fixed.
   - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
