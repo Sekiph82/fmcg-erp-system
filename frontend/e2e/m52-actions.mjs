@@ -1689,20 +1689,25 @@ async function actionsJob(browser, env, persona, vpName, locale, flows, out) {
 const CAT_NAMES = { crm: "4.1 Core CRM", comm: "4.2 Sales / communication", auto: "4.3 Sales automation", ads: "4.4 Advertising", audience: "4.5 Audience", social: "4.6 Social", mkt: "4.7 Marketing", svc: "4.8 Service", data: "4.9 Data / integration", ai: "4.10 AI", fin: "4.11 CPQ / finance", cms: "4.12 CMS", mfg: "4.13 Manufacturing", stock: "4.14 Stock / warehouse", quality: "4.15 Quality", proc: "4.16 Procurement", log: "4.17 Logistics / field", hr: "4.18 HR / payroll", loc: "4.19 Localization / mobile", sec: "4.20 Security" };
 
 function ingestDelegates(env) {
-  const dir = path.join(env.RESULTS, "social_ads"); const sum = {};
+  const dir = path.join(env.RESULTS, "social_ads"); const sum = {}; const last = {};
   try {
-    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+    // a re-run file repeats cells of an earlier file: count each cell once, the newest file's status wins
+    const files = fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort((a, b) => fs.statSync(path.join(dir, a)).mtimeMs - fs.statSync(path.join(dir, b)).mtimeMs);
+    for (const f of files) {
       const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); const dom = f.split("-")[0];
-      for (const [k, c] of Object.entries(j.cells || {})) { const e = (k.split("|")[1] || ""); const s = (sum[dom] ||= {}); const kk = `${e}`; (s[kk] ||= { PASS: 0, FAIL: 0, BLOCKED: 0 })[c.status] = ((s[kk] || {})[c.status] || 0) + 1; }
+      for (const [k, c] of Object.entries(j.cells || {})) (last[dom] ||= {})[k] = c.status;
     }
   } catch { /* none run yet */ }
+  for (const [dom, cells] of Object.entries(last))
+    for (const [k, st] of Object.entries(cells)) { const s = (sum[dom] ||= {}); const kk = k.split("|")[1] || ""; (s[kk] ||= { PASS: 0, FAIL: 0, BLOCKED: 0 })[st] = (s[kk][st] || 0) + 1; }
   return sum;
 }
 
 /** HEAD and whether the code under test (app, UI, harness) differs from it: stamped on every cell and the summary */
 export function codeState(root) {
   const git = (...a) => { try { return execFileSync("git", a, { cwd: root, encoding: "utf8" }).trim(); } catch { return ""; } };
-  const dirty = git("status", "--porcelain", "--", "backend/app", "frontend/src", "frontend/e2e").split(/\r?\n/).filter(Boolean);
+  const dirty = git("status", "--porcelain", "--", "backend/app", "backend/alembic", "backend/scripts", "frontend/src", "frontend/e2e", "frontend/scripts",
+    "frontend/public/sw.js", "frontend/next.config.mjs").split(/\r?\n/).filter(Boolean);
   return { sha: git("rev-parse", "HEAD"), tree_dirty: dirty.length > 0, dirty_paths: dirty.slice(0, 50) };
 }
 
