@@ -1,0 +1,21 @@
+code: 4117b7f2f5a821879b3ebc270bc583dc1bbea026 tree_dirty=True
+[1/17] PASS             test_m39_invoicing_db.py: 6 passed, 1 warning in 6.60s
+[2/17] PASS             test_m52_s01_t013_integrated_regression.py: 4 passed, 92 warnings in 19.87s
+[3/17] PASS             test_m52_s01_t016_review_fixes_db.py: 14 passed, 1 warning in 14.07s
+[4/17] PASS             test_m56_pos_cashup_db.py: 5 passed, 87 warnings in 22.68s
+[5/17] PASS             test_m57_commands.py: 1 passed, 77 warnings in 13.98s
+[6/17] PASS             test_m57_review_fixes.py: 2 passed, 76 warnings in 13.71s
+[7/17] PASS             test_m57_sync_health.py: 1 passed, 76 warnings in 13.81s
+[8/17] PASS             test_m59_van_day_end_db.py: 1 passed, 82 warnings in 13.71s
+[9/17] PASS             test_m60_brand_vault_db.py: 10 passed, 137 warnings in 24.01s
+[10/17] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.06s
+[11/17] PASS             test_m60_g2_adjustments_db.py: 4 passed, 122 warnings in 16.28s
+[12/17] PASS             test_m60_g3_sync_engine_db.py: 36 passed, 87 warnings in 18.82s
+[13/17] PASS             test_m60_g4_channels_db.py: 7 passed, 93 warnings in 17.31s
+[14/17] PASS             test_m60_g4_sync_targets_db.py: 8 passed, 1 warning in 6.35s
+[15/17] PASS             test_m60_g4_warehouse_datasets.py: 4 passed, 1 warning in 7.31s
+[16/17] PASS             test_m60_g7_reconciliation_db.py: 1 passed, 91 warnings in 19.01s
+[17/17] PASS             test_r24_mpesa_analytics_failed_db.py: 1 passed, 1 warning in 4.57s
+TOTAL files=17 PASS=17
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\t009g2\db_results_20261217_032257.md
+exit 0

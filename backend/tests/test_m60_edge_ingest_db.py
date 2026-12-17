@@ -130,9 +130,9 @@ async def test_r026_meter_readings_reach_the_utility_meter_in_its_unit_and_count
             ts = (t0 + timedelta(hours=i)).isoformat()
             return {"message_id": f"r026-{i}-{s}", "device_code": code, "template": "energy_meter",
                     "readings": [{"machine_id": f"INC-{s}", "metric_name": m, "value": v, "unit": u, "recorded_at": ts} for m, v, u in readings]}
-        batch = EdgeBatchIn(items=[msg(0, ("voltage", 230, "V"), ("energy", 1000, "kWh")),
-                                   msg(1, ("energy", 1500000, "Wh"), ("flow", 3, "m³")),
-                                   msg(2, ("energy", 20, "kWh"))])
+        batch = EdgeBatchIn(items=[msg(0, ("voltage", 230, "V"), ("energy_kwh", 1000, "kWh")),
+                                   msg(1, ("energy_kwh", 1500000, "Wh"), ("flow", 3, "m³")),
+                                   msg(2, ("energy_kwh", 20, "kWh"))])
         assert [x["status"] for x in (await ep.edge_ingest(batch, db=db, _=None))["results"]] == ["accepted"] * 3
         rows = (await db.execute(select(UtilityReading).where(UtilityReading.device_id == meter.id)
                                  .options(selectinload(UtilityReading.device)).order_by(UtilityReading.reading_datetime))).scalars().all()
@@ -146,4 +146,60 @@ async def test_r026_meter_readings_reach_the_utility_meter_in_its_unit_and_count
         for no_consumption in (rows[0], reset):
             with pytest.raises(ValueError, match="no consumption"):
                 await create_from_reading(db, no_consumption)
+        await db.rollback()
+
+
+@pytest.mark.asyncio
+async def test_a04_a05_only_the_meter_register_reaches_the_meter_and_a_backdated_reading_does_not_double_count():
+    """Own audit A04: every reading of a meter message convertible to the meter's unit was forwarded, so an export register (kWh)
+    sent before the import register became the meter reading. Only the configured meter metric is forwarded now.
+    A05: a reading inserted between two others kept the later reading's interval, so consumption was counted twice; the next
+    reading's interval is now recomputed. A11: the forwarded reading time was a naive UTC value written to a time-zone column, so
+    the database read it as Nairobi time and every edge meter reading was stored three hours early."""
+    from datetime import datetime, timedelta, timezone
+    from decimal import Decimal
+    from uuid import uuid4
+    from sqlalchemy import select
+    from sqlalchemy.orm import selectinload
+    from app.api.v1.endpoints import iot as ep
+    from app.db.session import AsyncSessionLocal
+    from app.models.utility_management import DeviceType, ReadingType, UtilityDevice, UtilityReading, UtilityType
+    from app.schemas.utility_management import UtilityReadingCreate
+    from app.services.edge_ingest import EdgeBatchIn
+    from app.services import utility_reading_service as urs
+    s = uuid4().hex[:6]
+    code = f"POVU-EM-{s}"
+    t0 = datetime(2026, 12, 17, 8, 0, tzinfo=timezone.utc)
+    async with AsyncSessionLocal() as db:
+        meter = UtilityDevice(device_code=f"UM-{s}", name=f"POVU incomer {s}", device_type=DeviceType.METER,
+                              utility_type=UtilityType.ELECTRICITY, unit_of_measure="kWh", reading_type=ReadingType.CUMULATIVE)
+        db.add(meter)
+        await db.flush()
+        await ep.edge_configure_device(code, ep.EdgeDeviceConfigIn(template="energy_meter", protocol="modbus_tcp", host="10.0.0.9",
+                                       port=502, machine_id=f"INC-{s}", utility_device_id=meter.id), db=db, _=None)
+
+        def msg(i, *readings):
+            return {"message_id": f"a04-{i}-{s}", "device_code": code, "template": "energy_meter",
+                    "readings": [{"machine_id": f"INC-{s}", "metric_name": m, "value": v, "unit": u,
+                                  "recorded_at": (t0 + timedelta(hours=4 * i)).isoformat()} for m, v, u in readings]}
+        batch = EdgeBatchIn(items=[msg(0, ("export_kwh", 50, "kWh"), ("energy_kwh", 100, "kWh")),
+                                   msg(1, ("export_kwh", 55, "kWh"), ("energy_kwh", 200, "kWh"))])
+        assert [x["status"] for x in (await ep.edge_ingest(batch, db=db, _=None))["results"]] == ["accepted"] * 2
+
+        async def rows():
+            return (await db.execute(select(UtilityReading).where(UtilityReading.device_id == meter.id)
+                                     .options(selectinload(UtilityReading.device))
+                                     .order_by(UtilityReading.reading_datetime))).scalars().all()
+        got = await rows()
+        assert [Decimal(r.raw_value) for r in got] == [100, 200], [(r.raw_value, r.reading_datetime) for r in got]
+        assert [r.reading_datetime for r in got] == [t0, t0 + timedelta(hours=4)]    # A11: the device's instant, not shifted by +3 h
+        assert Decimal(got[1].interval_consumption) == 100
+
+        # A05: a manual reading at 10:00 between 08:00 (100) and 12:00 (200)
+        await urs.ingest_reading(db, UtilityReadingCreate(device_id=meter.id, reading_datetime=t0 + timedelta(hours=2),
+                                                         raw_value=Decimal(150), unit_of_measure="kWh"))
+        await db.flush()
+        got = await rows()
+        assert [Decimal(r.raw_value) for r in got] == [100, 150, 200]
+        assert [None if r.interval_consumption is None else Decimal(r.interval_consumption) for r in got] == [None, 50, 50]
         await db.rollback()

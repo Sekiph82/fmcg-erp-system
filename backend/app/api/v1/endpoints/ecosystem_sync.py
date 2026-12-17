@@ -66,8 +66,10 @@ async def change_feed(cursor: str = "", limit: int = 500, db: AsyncSession = Dep
         await db.commit()
         return out
     # M57.S03.T009 sync health: how far this service account has read its company's feed
+    # own audit A08: a re-read of an older page (a client retry) never moves the read position back
     await db.execute(update(ServiceAccount).where(ServiceAccount.id == p.service.id).values(
-        last_feed_sequence=decode_cursor(p.service.company_id, out["next_cursor"]), last_feed_at=func.now()))
+        last_feed_sequence=func.greatest(func.coalesce(ServiceAccount.last_feed_sequence, 0),
+                                         decode_cursor(p.service.company_id, out["next_cursor"])), last_feed_at=func.now()))
     await db.commit()
     return out
 

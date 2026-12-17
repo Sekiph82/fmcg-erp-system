@@ -134,3 +134,15 @@ async def test_opcua_subscription_reports_a_lost_server_and_subscribes_again():
             await srv2.stop()
     finally:
         await d.close()
+
+
+def test_a04_meter_template_gives_the_meter_unit_only_to_the_meter_reading():
+    """Own audit A04: every numeric field of a meter got the meter's unit (a voltage arrived as kWh). Other fields now carry only
+    the unit configured for their tag."""
+    from app.edge.config import DeviceConfig
+    from app.edge.templates import interpret
+    cfg = DeviceConfig(device_code="POVU-EM-1", template="energy_meter")
+    r, _ = interpret(cfg, {"fields": {"reading": 1234.5, "voltage": 230, "export_kwh": 12}, "ts": "2026-12-17T08:00:00+03:00",
+                           "quality": True}, {})
+    units = {x["metric_name"]: x["unit"] for x in r}
+    assert units == {"energy_kwh": "kWh", "voltage": None, "export_kwh": None}, units

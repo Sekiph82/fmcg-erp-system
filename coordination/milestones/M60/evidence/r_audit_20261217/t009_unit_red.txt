@@ -1,0 +1,7 @@
+                logging.getLogger("app.r023.tb").exception("push failed")
+        assert "push failed" in out and "Traceback" in out and "RuntimeError" in out
+E       AssertionError: app.r023.tb push failed
+ERROR    app.r023.tb:test_m60_r023_pii.py:74 push failed
+FAILED tests/test_m60_r025_edge_hardening.py::test_a04_meter_template_gives_the_meter_unit_only_to_the_meter_reading
+FAILED tests/test_m60_r023_pii.py::test_a09_tracebacks_and_http_client_lines_are_masked_too
+2 failed, 9 passed in 4.88s

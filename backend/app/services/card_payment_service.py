@@ -563,9 +563,19 @@ async def refresh(db: AsyncSession, payment_id, *, notified: bool = False, force
         if p.status in ("PENDING", "EXPIRED", "INVALID"):
             p.status = "FAILED"
     elif s["state"] == "REVERSED":
-        if p.status != "REVERSED":
-            p.status = "REVERSED"
-            await _reverse(db, p, s.get("refunded_amount"))
+        # own audit A03: a provider that reports the total refunded so far (Stripe) has only the part not reversed yet reversed
+        # now, so a second dashboard refund after a partial one is booked too (it used to be ignored once the payment was
+        # REVERSED). A provider that reports no amount (Pesapal) is reversed once, as before.
+        if s.get("refunded_amount") is None:
+            if p.status != "REVERSED":
+                p.status = "REVERSED"
+                await _reverse(db, p)
+        else:
+            new = min(Decimal(s["refunded_amount"]), Decimal(p.amount)) - Decimal(p.reversed_amount or 0)
+            if p.status != "REVERSED" or new > 0:
+                p.status = "REVERSED"
+                if new > 0:
+                    await _reverse(db, p, new)
     elif p.status == "PENDING" and p.created_at < _now() - CARD_PENDING_TTL:
         p.status = "INVALID"                             # never paid; a later COMPLETED still settles (money moved)
     return p
@@ -611,7 +621,10 @@ async def _reverse(db: AsyncSession, p: CardPayment, reported: Optional[Decimal]
     from app.models.sales import Invoice, InvoiceStatus
     refund = (await db.execute(select(CardRefund).where(CardRefund.card_payment_id == p.id).with_for_update())).scalar_one_or_none()
     ours = refund is not None and refund.status in ("SUBMITTED", "UNKNOWN")
-    amount = Decimal(refund.amount) if ours else min(Decimal(reported), Decimal(p.amount)) if reported else Decimal(p.amount)
+    left = Decimal(p.amount) - Decimal(p.reversed_amount or 0)
+    amount = Decimal(refund.amount) if ours else min(Decimal(reported), left) if reported else left
+    p.reversed_amount = Decimal(p.reversed_amount or 0) + amount
+    done = Decimal(p.reversed_amount)
     link = await _lock(db, PaymentLink, p.link_id)
     if p.settlement in ("TEST_SETTLED", "COLLECTION"):
         link.settled_amount = max(Decimal("0"), Decimal(link.settled_amount) - amount)
@@ -642,10 +655,10 @@ async def _reverse(db: AsyncSession, p: CardPayment, reported: Optional[Decimal]
                           InvoiceStatus.OVERDUE if inv.due_date < date.today() else InvoiceStatus.ISSUED)
     if refund is not None and refund.status in ("SUBMITTED", "UNKNOWN"):
         refund.status, refund.decided_at = "COMPLETED", refund.decided_at or _now()
-        if amount >= Decimal(p.amount):
+        if done >= Decimal(p.amount):
             p.settlement = "REFUNDED"
-    elif amount < Decimal(p.amount):
-        p.status_description = (f"Partly reversed at the provider ({amount} of {p.amount} {p.currency}) without a refund from us: "
+    elif done < Decimal(p.amount):
+        p.status_description = (f"Partly reversed at the provider ({done} of {p.amount} {p.currency}) without a refund from us: "
                                 "finance review.")
         if p.settlement == "NONE":
             p.settlement = "NEEDS_REVIEW"

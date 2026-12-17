@@ -1,0 +1,70 @@
+{
+  "sha": "4117b7f2f5a821879b3ebc270bc583dc1bbea026",
+  "code_state_start": {
+    "sha": "4117b7f2f5a821879b3ebc270bc583dc1bbea026",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/tests/test_m52_s01_t003_followups_db.py",
+      " M backend/tests/test_m57_crosswalks.py",
+      " M backend/tests/test_m60_edge_ingest_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_g5_stripe.py",
+      " M backend/tests/test_m60_r023_pii.py",
+      " M backend/tests/test_m60_r025_edge_hardening.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "4117b7f2f5a821879b3ebc270bc583dc1bbea026",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/tests/test_m52_s01_t003_followups_db.py",
+      " M backend/tests/test_m57_crosswalks.py",
+      " M backend/tests/test_m60_edge_ingest_db.py",
+      " M backend/tests/test_m60_g2_feed_db.py",
+      " M backend/tests/test_m60_g5_stripe.py",
+      " M backend/tests/test_m60_r023_pii.py",
+      " M backend/tests/test_m60_r025_edge_hardening.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m72_tmpl",
+  "s3_service": "",
+  "totals": {
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "file": "test_m60_edge_ingest_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_b5fe76ac824091d60c0d",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 failed, 3 passed, 59 warnings in 8.72s",
+      "counts": {
+        "failed": 1,
+        "passed": 3
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m60_edge_ingest_db.py:193: in test_a04_a05_only_the_meter_register_reaches_the_meter_and_a_backdated_reading_does_not_double_count\nE   AssertionError: [(Decimal('50.0000'), datetime.datetime(2026, 12, 17, 5, 0, tzinfo=datetime.timezone.utc)), (Decimal('55.0000'), datetime.datetime(2026, 12, 17, 9, 0, tzinfo=datetime.timezone.utc))]\nE   assert [Decimal('50....al('55.0000')] == [100, 200]\nE     \nE     At index 0 diff: Decimal('50.0000') != 100\nE     Use -v to get more diff\ntests/test_m60_edge_ingest_db.py: 57 warnings",
+      "status": "FAIL",
+      "tail": "...F                                                                     [100%]\n================================== FAILURES ===================================\n_ test_a04_a05_only_the_meter_register_reaches_the_meter_and_a_backdated_reading_does_not_double_count _\ntests\\test_m60_edge_ingest_db.py:193: in test_a04_a05_only_the_meter_register_reaches_the_meter_and_a_backdated_reading_does_not_double_count\n    assert [Decimal(r.raw_value) for r in got] == [100, 200], [(r.raw_value, r.reading_datetime) for r in got]\nE   AssertionError: [(Decimal('50.0000'), datetime.datetime(2026, 12, 17, 5, 0, tzinfo=datetime.timezone.utc)), (Decimal('55.0000'), datetime.datetime(2026, 12, 17, 9, 0, tzinfo=datetime.timezone.utc))]\nE   assert [Decimal('50....al('55.0000')] == [100, 200]\nE     \nE     At index 0 diff: Decimal('50.0000') != 100\nE     Use -v to get more diff\n============================== warnings summary ===============================\ntests/test_m60_edge_ingest_db.py::test_edge_batch_idempotent_events_review_and_summary\n  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)\n\ntests/test_m60_edge_ingest_db.py: 57 warnings\n  <home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\sql\\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501\n\ntests/test_m60_edge_ingest_db.py::test_edge_batch_idempotent_events_review_and_summary\n  <home>\\Desktop\\fmcg-erp-system\\backend\\app\\api\\v1\\endpoints\\iot.py:492: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    since = datetime.utcnow() - timedelta(days=days)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 3 passed, 59 warnings in 8.72s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    }
+  ]
+}

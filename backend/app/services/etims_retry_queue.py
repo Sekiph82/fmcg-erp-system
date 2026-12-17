@@ -25,20 +25,25 @@ async def run_retry_queue(db: AsyncSession, connector: Any, now: Optional[dateti
                           limit: int = 50) -> Dict[str, Any]:
     from app.api.v1.endpoints.tax_regulatory import _apply_etims_response_to_submission
     now = now or datetime.now(timezone.utc)
-    subs: List[ETimsSubmission] = (await db.execute(select(ETimsSubmission).where(
+    ids: List = (await db.execute(select(ETimsSubmission.id).where(
         ETimsSubmission.status == ETimsStatus.RETRY_PENDING).order_by(ETimsSubmission.created_at).limit(limit))).scalars().all()
     sent = accepted = still_pending = gave_up = 0
-    for sub in subs:
+    for sid in ids:
+        # own audit A10: claim the row (another process running the same queue skips it) and commit each submission on its own,
+        # so KRA never receives the same invoice twice from two workers and a finished answer is never overwritten
+        sub = (await db.execute(select(ETimsSubmission).where(
+            ETimsSubmission.id == sid, ETimsSubmission.status == ETimsStatus.RETRY_PENDING)
+            .with_for_update(skip_locked=True))).scalar_one_or_none()
+        if sub is None:
+            continue
         if (sub.attempt_count or 0) >= max_attempts:
             sub.status, sub.error_code = ETimsStatus.ERROR, "RETRIES_EXHAUSTED"
             gave_up += 1
-            continue
-        if not due_for_retry(sub, now, max_attempts):
-            continue
-        result = await connector.submit_invoice(sub.request_payload)
-        _apply_etims_response_to_submission(sub, sub.request_payload, result, now, increment_attempt=True, update_transmitted=True)
-        sent += 1
-        accepted += result.status == "ACCEPTED"
-        still_pending += result.status == "RETRY_PENDING"
-    await db.commit()
-    return {"examined": len(subs), "sent": sent, "accepted": accepted, "still_pending": still_pending, "gave_up": gave_up}
+        elif due_for_retry(sub, now, max_attempts):
+            result = await connector.submit_invoice(sub.request_payload)
+            _apply_etims_response_to_submission(sub, sub.request_payload, result, now, increment_attempt=True, update_transmitted=True)
+            sent += 1
+            accepted += result.status == "ACCEPTED"
+            still_pending += result.status == "RETRY_PENDING"
+        await db.commit()
+    return {"examined": len(ids), "sent": sent, "accepted": accepted, "still_pending": still_pending, "gave_up": gave_up}

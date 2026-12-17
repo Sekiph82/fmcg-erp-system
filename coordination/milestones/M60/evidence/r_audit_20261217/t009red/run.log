@@ -1,0 +1,9 @@
+code: 4117b7f2f5a821879b3ebc270bc583dc1bbea026 tree_dirty=True
+[1/5] FAIL             test_m52_s01_t003_followups_db.py: 1 failed, 11 passed, 1 warning in 15.95s
+[2/5] FAIL             test_m57_crosswalks.py: 1 failed, 1 passed, 76 warnings in 14.70s
+[3/5] FAIL             test_m60_edge_ingest_db.py: 1 error in 0.28s
+[4/5] FAIL             test_m60_g2_feed_db.py: 1 failed, 7 passed, 76 warnings in 17.34s
+[5/5] FAIL             test_m60_g5_stripe.py: 2 failed, 11 passed, 76 warnings in 18.51s
+TOTAL files=5 FAIL=5
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\t009red\db_results_20261217_025918.md
+exit 1

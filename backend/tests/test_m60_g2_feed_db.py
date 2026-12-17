@@ -362,3 +362,24 @@ async def test_r022_prune_waits_for_a_snapshot_being_created_and_then_keeps_what
         page = (await c.get(f"{SNAP}/{snap['snapshot_id']}/supplier_price", headers=env["hdr"])).json()
     got = {e["record_id"]: e for e in page["events"]}.get(str(pid))
     assert got is not None and got["data"]["unit_price"] == 191.0, got
+
+
+@DB
+@pytest.mark.asyncio
+async def test_a08_rereading_an_older_page_does_not_move_the_read_position_back():
+    """Own audit A08: the feed stored the cursor of the page just served as the account's read position, so re-reading an older page
+    (a retry after a timeout) moved it backwards and a valid ack of what had already been handed out was refused."""
+    from app.main import app
+    env = await seed()
+    pid = await _price()
+    await _set_price(pid, 193)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+        snap = (await c.post(SNAP, headers=env["hdr"])).json()
+        await _set_price(pid, 194)
+        await _set_price(pid, 195)                                                         # two changes after the snapshot
+        _events, cursor, head = await _drain(c, env["hdr"], snap["resume_cursor"])
+        assert head > snap["as_of_sequence"]
+        r = await c.get(FEED, params={"cursor": snap["resume_cursor"], "limit": 1}, headers=env["hdr"])     # the retry of an older page
+        assert r.status_code == 200
+        r = await c.post(ACK, json={"sequence": head, "cursor": cursor}, headers=env["hdr"])
+        assert r.status_code == 200 and r.json()["acked_sequence"] == head, r.text

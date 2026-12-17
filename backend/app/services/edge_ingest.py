@@ -59,7 +59,9 @@ async def _forward_to_utility(db: AsyncSession, device: IoTDevice, reading: Sens
     from app.models.utility_management import SourceMethod
     from app.schemas.utility_management import UtilityReadingCreate
     from app.services.utility_reading_service import ingest_reading as utility_ingest
-    payload = UtilityReadingCreate(device_id=device.utility_device_id, reading_datetime=parse_recorded_at(reading.recorded_at),
+    # own audit A11: the utility ledger stores an instant (timestamptz); a naive UTC value was read as Nairobi time (3 h early)
+    at = parse_recorded_at(reading.recorded_at).replace(tzinfo=timezone.utc)
+    payload = UtilityReadingCreate(device_id=device.utility_device_id, reading_datetime=at,
                                    raw_value=Decimal(str(reading.value)), unit_of_measure=reading.unit,
                                    source_method=SourceMethod.IOT, source_reference=key[:200])
     try:
@@ -70,15 +72,25 @@ async def _forward_to_utility(db: AsyncSession, device: IoTDevice, reading: Sens
 
 
 async def _forward_meter_readings(db: AsyncSession, device: IoTDevice, readings: List[SensorIn], key: str) -> None:
-    """INT-R026: every reading of the message in (or convertible to) the utility meter's unit goes to the meter, not only the first
-    one (which could be a voltage); a reading without a unit only when it is the message's single reading."""
+    """INT-R026 / own audit A04: only the meter's own register goes to the utility meter. For a device configured with a meter
+    template that is the template's metric (options.metric or the template default, e.g. energy_kwh); an export register or a
+    second tariff register in the same unit is not the meter reading. Without a template, a reading in (or convertible to) the
+    meter's unit, or a unit-less reading that is the message's only one. The reading must be convertible to the meter's unit."""
+    from app.edge.templates import METER_DEFAULTS
     from app.models.utility_management import UtilityDevice
     from app.services.utility_reading_service import unit_factor
     meter = await db.get(UtilityDevice, device.utility_device_id)
     if meter is None:
         return
+    edge = (device.metadata_json or {}).get("edge") or {}
+    template = edge.get("template")
+    expected = ((edge.get("options") or {}).get("metric") or METER_DEFAULTS[template][0]) if template in METER_DEFAULTS else None
     for r in readings:
-        if (r.unit and unit_factor(r.unit, meter.unit_of_measure) is not None) or (not r.unit and len(readings) == 1):
+        convertible = r.unit is None or unit_factor(r.unit, meter.unit_of_measure) is not None
+        if expected is not None:
+            if r.metric_name == expected and convertible:
+                await _forward_to_utility(db, device, r, key)
+        elif (r.unit and convertible) or (not r.unit and len(readings) == 1):
             await _forward_to_utility(db, device, r, key)
 
 

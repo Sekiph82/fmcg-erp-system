@@ -225,11 +225,32 @@ async def ingest_reading(
         "Reading ingested: no=%s device=%s dt=%s anomaly=%s quality=%s",
         obj.reading_no, device.device_code, data.reading_datetime, anomaly, quality.value,
     )
+    if device.reading_type == ReadingType.CUMULATIVE:
+        await _recompute_following(db, data.device_id, data.reading_datetime, raw)
 
     # ── 10. Build response ────────────────────────────────────────────────────
     # Reload with device relationship for denormalised fields
     obj = await crud.get_reading(db, obj.id)
     return _enrich_reading(obj)
+
+
+async def _recompute_following(db: AsyncSession, device_id, at, raw: float) -> None:
+    """Own audit A05: a reading inserted before an existing one (manual entry, CSV or sync backfill) splits that reading's interval.
+    The next reading's interval is recomputed from the new one, so the consumption is not counted twice."""
+    from sqlalchemy import select
+    from app.models.utility_management import UtilityReading
+    nxt = (await db.execute(select(UtilityReading).where(UtilityReading.device_id == device_id, UtilityReading.reading_datetime > at)
+                            .order_by(UtilityReading.reading_datetime).limit(1).with_for_update())).scalar_one_or_none()
+    if nxt is None:
+        return
+    delta = float(nxt.raw_value) - raw
+    nxt.interval_consumption = delta if delta >= 0 else None
+    if delta < 0:
+        nxt.is_anomaly, nxt.quality = True, DataQuality.SUSPECT
+        nxt.validated_status = ValidatedStatus.PENDING
+        note = f"Counter went backwards ({raw} → {float(nxt.raw_value)}) after an earlier reading was added; no consumption is taken"
+        nxt.anomaly_note = f"{nxt.anomaly_note}; {note}" if nxt.anomaly_note else note
+    await db.flush()
 
 
 def _enrich_reading(obj) -> UtilityReadingRead:

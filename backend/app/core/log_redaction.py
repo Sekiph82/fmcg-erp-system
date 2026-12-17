@@ -44,6 +44,19 @@ def _scrub(record: logging.LogRecord) -> None:
         record.args = tuple(_scrub_arg(a) for a in record.args)
     elif isinstance(record.args, dict):
         record.args = {k: _scrub_arg(v) for k, v in record.args.items()}
+    # own audit A09: a logged exception's text (provider URLs with ?token=, payloads with phone numbers) is rendered here, masked,
+    # and stored as exc_text, which logging formatters print instead of formatting the exception again
+    if record.exc_info and record.exc_info[0] is not None and not record.exc_text:
+        from app.core.secret_masking import mask_pii_text, mask_text
+        record.exc_text = mask_pii_text(mask_text(_FMT.formatException(record.exc_info)))
+    if record.stack_info:
+        from app.core.secret_masking import mask_pii_text, mask_text
+        record.stack_info = mask_pii_text(mask_text(record.stack_info))
+
+
+_FMT = logging.Formatter()
+# the application's loggers, plus the HTTP client, whose request lines carry provider URLs (query keys) at INFO
+_SCRUBBED = ("app", "httpx", "httpcore")
 
 
 _FACTORY_MARK = "_povu_pii_factory"
@@ -60,7 +73,7 @@ def install() -> None:
 
     def factory(*args, **kwargs):
         rec = old(*args, **kwargs)
-        if rec.name == "app" or rec.name.startswith("app."):
+        if rec.name.split(".", 1)[0] in _SCRUBBED:
             try:
                 _scrub(rec)
             except Exception:       # masking must never lose the log line

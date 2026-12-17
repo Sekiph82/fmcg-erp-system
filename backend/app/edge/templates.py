@@ -95,7 +95,10 @@ def interpret(cfg: DeviceConfig, sample: Dict[str, Any], state: Dict[str, Any]) 
         for name, value in f.items():
             n = _num(f, name)
             if n is not None:
-                reading(metric if name in ("value", "reading") else name, n, unit_of.get(name) or unit)
+                if name in ("value", "reading"):     # own audit A04: only the meter register carries the meter's unit
+                    reading(metric, n, unit_of.get(name) or unit)
+                else:
+                    reading(name, n, unit_of.get(name))
     elif t == "vision_inspection":
         passed = _truthy(f.get("result", f.get("passed", False)))
         event("vision_result", {"passed": passed, "defect_code": f.get("defect_code") or None,

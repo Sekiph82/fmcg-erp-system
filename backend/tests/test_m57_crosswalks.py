@@ -191,3 +191,38 @@ async def test_crosswalk_and_price_proposals_need_an_independent_erp_decision():
         revs = (await db.execute(select(func.count()).select_from(SupplierItemPriceRevision)
                                  .where(SupplierItemPriceRevision.price_id == ids["price"]))).scalar()
         assert revs == 2                                                            # the old price stays in the history
+
+
+@DB
+@pytest.mark.asyncio
+async def test_a07_two_companies_may_link_the_same_specialist_id_one_company_only_once():
+    """Own audit A07: the crosswalk unique key was global (system, entity, external_id). The "already linked" check runs under the
+    company's row security and cannot see another company's link, so a second company's approval of the same FormuLab id failed with
+    an IntegrityError (500) that also told it the id exists elsewhere. The key is now per company."""
+    import uuid
+    from sqlalchemy.exc import IntegrityError
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.models.company import Company
+    from app.models.ecosystem_sync import EcosystemCrosswalk
+    s = uuid4().hex[:6]
+    async with AsyncSessionLocal() as db:
+        cos = [Company(name=f"POVU crosswalk co {s}{n}", short_code=f"X{s}{n}") for n in "AB"]
+        db.add_all(cos)
+        await db.commit()
+        ids = [c.id for c in cos]
+    ext = f"FL-POVU-{s}"
+
+    def row(code):
+        return EcosystemCrosswalk(id=uuid.uuid4(), entity="product", erp_id=uuid.uuid4(), erp_code=code, system="formulab",
+                                  external_id=ext, status="active")
+    for cid in ids:
+        with company_context(cid):
+            async with AsyncSessionLocal() as db:
+                db.add(row(f"POVU-DW-500-{s}"))
+                await db.commit()                                   # the old global key refused company B here
+    with company_context(ids[0]):
+        async with AsyncSessionLocal() as db:
+            db.add(row(f"POVU-DW-750-{s}"))
+            with pytest.raises(IntegrityError):                      # inside one company the id still links once
+                await db.commit()

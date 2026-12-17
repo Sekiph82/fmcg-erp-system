@@ -9,9 +9,9 @@ import uuid
 import enum
 from sqlalchemy import (
     Column, String, Text, Numeric, Boolean, Integer, BigInteger,
-    ForeignKey, Enum, DateTime, Date, UniqueConstraint,
+    ForeignKey, Enum, DateTime, Date, UniqueConstraint, text,
 )
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import ARRAY, UUID
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base, TimestampMixin
@@ -206,6 +206,8 @@ class IntegrationMpesaTransaction(Base, TimestampMixin):
     currency = Column(String(10), nullable=False, default="KES")
     merchant_reference = Column(String(200), nullable=False)   # AccountReference in STK Push
     checkout_request_id = Column(String(200), nullable=True, index=True, unique=True)
+    # own audit A06: CheckoutRequestIDs of earlier pushes of a retried transaction (a late callback of the first prompt still matches)
+    previous_checkout_ids = Column(ARRAY(String(200)), nullable=False, default=list, server_default=text("'{}'::varchar[]"))
     merchant_request_id = Column(String(200), nullable=True)
     mpesa_receipt_number = Column(String(100), nullable=True, index=True)  # on success
 

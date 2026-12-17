@@ -323,3 +323,52 @@ async def test_poster_file_is_deleted_only_after_commit(tmp_path, monkeypatch):
         assert (tmp_path / k2).exists()                    # not before the commit
         await db.commit()
     assert not (tmp_path / k2).exists() and (tmp_path / k1).exists()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_a06_a_retried_push_keeps_its_first_checkout_so_a_late_payment_settles_and_a_second_payment_is_flagged(monkeypatch):
+    """Own audit A06: a retry replaced the CheckoutRequestID, so a late SUCCESS for the first prompt matched no transaction (the
+    customer paid, the transaction stayed open); and when both prompts were paid the second SUCCESS was dropped as a duplicate.
+    The earlier checkout ids are kept: the first prompt's payment settles the transaction, a second payment goes to reconciliation."""
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import IntegrationMpesaTransaction as T, MpesaTxStatus
+    from app.services import mpesa_daraja_service as mp
+    from app.services import reliability_service as rel
+    ck1, ck2 = (f"ws_CO_{uuid.uuid4().hex[:20]}" for _ in range(2))
+    async with AsyncSessionLocal() as db:
+        t = T(phone_number="254700000002", amount=Decimal("250"), merchant_reference=f"POVU-{uuid.uuid4().hex[:6]}",
+              checkout_request_id=ck1, status=MpesaTxStatus.CANCELLED)      # a status query said "timed out"
+        db.add(t)
+        await db.commit()
+        tid = t.id
+
+    async def push(**kw):
+        return ck2, "mr-2", {"CheckoutRequestID": ck2, "ResponseCode": "0", "_simulated": True}
+    monkeypatch.setattr(mp, "_stk_push_request", push)
+    flagged = []
+
+    async def isolated(source, key, **kw):
+        flagged.append((source, key, kw.get("error_code")))
+    monkeypatch.setattr(rel, "record_isolated", isolated)
+    async with AsyncSessionLocal() as db:
+        await mp.retry_transaction(db, tid)
+        await db.commit()
+
+    def cb(ck, receipt):
+        return {"Body": {"stkCallback": {"CheckoutRequestID": ck, "ResultCode": 0, "ResultDesc": "ok",
+                                         "CallbackMetadata": {"Item": [{"Name": "MpesaReceiptNumber", "Value": receipt},
+                                                                        {"Name": "Amount", "Value": 250}]}}}}
+    async with AsyncSessionLocal() as db:                    # the customer approves the FIRST prompt after all
+        await mp.handle_callback(db, cb(ck1, "SIMA06A"))
+        await db.commit()
+    async with AsyncSessionLocal() as db:
+        tx = await db.get(T, tid)
+        assert (tx.status, tx.mpesa_receipt_number) == (MpesaTxStatus.SUCCESS, "SIMA06A"), (tx.status, tx.mpesa_receipt_number, flagged)
+    async with AsyncSessionLocal() as db:                    # ... and the second prompt too: money moved twice
+        await mp.handle_callback(db, cb(ck2, "SIMA06B"))
+        await db.commit()
+    async with AsyncSessionLocal() as db:
+        tx = await db.get(T, tid)
+        assert (tx.status, tx.mpesa_receipt_number) == (MpesaTxStatus.SUCCESS, "SIMA06A")
+    assert [f for f in flagged if f[2] == "second_payment"], flagged

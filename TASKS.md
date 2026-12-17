@@ -4993,7 +4993,7 @@ Audit text: `docs/audits/POVU_M60_POST_REMEDIATION_AUDIT_20261217_TR.md`. Each f
     - Scrap and QC sample draws may take quarantined stock; a transfer keeps the available rule.
     - Own audit (T009) A01/A02, fixed here before the commit: a WMS quarantine holds the whole row as reserved, so scrap of it was still refused; now a blocked row can be scrapped and the hold shrinks with the stock (available stays 0). The movement is linked to its journal (POSTED), so a plain stock reversal is refused (409 MOVEMENT_POSTED_TO_GL) instead of leaving the journal and the consumed layers behind.
   - [x] R022 snapshots: a restore (epoch bump) closes the company's open snapshots, expired snapshots are deleted a day after expiry, and snapshot creation and pruning take turns per company (advisory lock), so a prune never deletes an event that an uncommitted snapshot pins.
-  - [x] R023 personal data. Phone numbers and e-mail addresses in stored integration payloads, endpoints and errors are masked (last 3 digits kept), as are M-Pesa {"Name","Value"} items. App loggers scrub arguments through a log record factory. The Daraja 502 no longer returns the provider body. Finished data-sync run inputs are dropped after SYNC_INPUT_RETENTION_DAYS (90) by a daily hub step. Tracebacks and the worker process are not covered yet (own audit A09, T009).
+  - [x] R023 personal data. Phone numbers and e-mail addresses in stored integration payloads, endpoints and errors are masked (last 3 digits kept), as are M-Pesa {"Name","Value"} items. App loggers scrub arguments through a log record factory. The Daraja 502 no longer returns the provider body. Finished data-sync run inputs are dropped after SYNC_INPUT_RETENTION_DAYS (90) by a daily hub step. Tracebacks and httpx lines were added in T009 (own audit A09).
   - [x] R024 technical file upload and viewer.
     - The abandoned-part cleanup and an upload in progress take the same advisory lock, so the cleanup never removes parts of a live upload. A finish whose part has disappeared answers 409 with offset 0.
     - The viewer refuses files above its in-page limits (image 25 MB, PDF and model 50 MB; unknown size counts as too large) and offers the download.
@@ -5014,7 +5014,7 @@ Audit text: `docs/audits/POVU_M60_POST_REMEDIATION_AUDIT_20261217_TR.md`. Each f
     - A cumulative counter going backwards is an anomaly (SUSPECT, no consumption) and cannot be posted as consumption.
     - Edge meter messages forward only readings convertible to the meter's unit.
     - `create_from_reading` has no caller; it was made safe and posting stays manual.
-    - Own audit A04 (two kWh registers in one message) and A05 (a backdated reading) are open in T009.
+    - Own audit A04 (two kWh registers in one message) and A05 (a backdated reading) were fixed in T009.
   - [x] R027 honest connection-test states.
     - An internal check answers INTERNAL_OK and the eTIMS simulation answers SIMULATED; neither is shown as "Provider answered".
     - The log status uses `works()`.
@@ -5032,18 +5032,21 @@ Audit text: `docs/audits/POVU_M60_POST_REMEDIATION_AUDIT_20261217_TR.md`. Each f
     - Unit: `r021_027_unit_green.txt` 78 passed; R028 and registry 20 passed.
     - Frontend: tsc 0, eslint 0, unit 38/38 (`r028_*`).
     - No-DB suite: 2806 passed, 0 failed (`nodb_after_r028.log`).
-- [ ] M60.S04.T009 — Own independent audit of the integrator areas, fixes
-  - Read-only Opus review of every integrator area, including the uncommitted R021..R027 work; 10 findings.
-  - A01, A02: fixed in T007/R021 (see above).
-  - Open:
-    - A03: a second Stripe refund after a partial one is ignored.
-    - A04: several kWh registers in one meter message.
-    - A05: a backdated cumulative reading double-counts.
-    - A06: an M-Pesa retry loses the first push's late callback.
-    - A07: the crosswalk unique key is global across companies.
-    - A08: the feed read position can move backwards.
-    - A09: tracebacks and the worker process are not scrubbed.
-    - A10: the eTIMS retry queue has no row claim.
+- [x] M60.S04.T009 — Own independent audit of the integrator areas, fixes
+  - Read-only Opus review of every integrator area, including the uncommitted R021..R027 work; 10 findings (A01..A10), one more found while testing (A11).
+  - A01, A02: fixed in T007/R021 (see above). A01's first half (available quantity) was not real: the stock listener and trigger keep a blocked row at 0.
+  - [x] A03 Stripe: a second dashboard refund after a partial one was ignored once the payment was REVERSED. `card_payments.reversed_amount` keeps what was reversed; a provider that reports the refunded total has only the new part reversed, and a full total sets settlement REFUNDED. Pesapal (no amount) is reversed once, as before.
+  - [x] A04 edge meter: an export or second-tariff kWh register in the same message reached the meter. Only the meter template's register (options.metric or the template default) is forwarded, and the template gives the meter unit only to that register.
+  - [x] A05 utility readings: a reading added before an existing one (manual, CSV, backfill) double-counted. The next reading's interval is recomputed; a counter that then goes backwards is SUSPECT with no consumption.
+  - [x] A06 M-Pesa: a retry replaced the CheckoutRequestID, so the first prompt's late callback was unknown. `previous_checkout_ids` keeps earlier ids; a late success of an earlier push settles the transaction, a late failure of it is ignored, and a second payment with another receipt is recorded for refund (reliability event `second_payment`). The callback and the retry lock the row.
+  - [x] A07 crosswalks: the specialist-id key was global, so a second company's link failed and revealed the id. Now UNIQUE (company_id, system, entity, external_id).
+  - [x] A08 change feed: re-reading an older page moved the read position back, so an ack of the head answered 422. The position only moves forward (GREATEST).
+  - [x] A09 logs: exception tracebacks and httpx/httpcore request lines are masked too. The worker part of the finding was not real: `app.worker.main` imports `app.main`, which installs the scrubber.
+  - [x] A10 eTIMS retry queue: two workers could resend the same invoice. Each submission is claimed (FOR UPDATE SKIP LOCKED, still RETRY_PENDING) and committed on its own.
+  - [x] A11 (found by the A05 test): an edge meter reading's naive UTC time was written to a time-zone column and stored three hours early (read as Nairobi time). It is now passed as an instant.
+  - Migration 20270127_0340 (A03, A06, A07): up/down/up on a copy of the m72 lineage (`mk_m73.log`); fresh vs lineage parity 0 differences (`t009_parity.json`, `t009_parity_summary.txt`).
+  - Red: `t009red` (followups, crosswalks, feed, Stripe x2 failed; the edge file had a test-file NameError, rerun in `t009red_edge`: 1 failed); unit `t009_unit_red.txt` (A04 template, A09 failed).
+  - Green: `t009g` 22 DB files and `t009g2` 17 DB files on fresh m73 databases, all PASS (payments, M-Pesa, POS, tenancy, populated downgrade, feed, commands, proposals, crosswalks, edge ingest, data sync, sync targets, warehouse datasets, Brand Vault, adjustments, invoicing). Unit `t009_unit_green.txt` 60 passed. No-DB suite 2808 passed, 0 failed (`nodb_after_t009.log`).
 - [ ] M60.S04.T010 — Deliverables (second deep audit, INT-001..165 closure matrix, R001..R030 CSV, final acceptance, remaining commissioning), INT-R029 full gate on the final SHA, INT-R030 TASKS cleanup
 
 ## M60.S02 — Owner / commissioning (built to activate on data entry, then waiting)

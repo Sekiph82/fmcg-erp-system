@@ -61,6 +61,7 @@ class EcosystemCrosswalk(Base):
     """M57.S03.T004: explicit mapping ERP record (UUID + code) <-> FormuLab/PackLab id. Never derived from names; created only by an
     ERP decision on a crosswalk.link proposal (four-eyes) and published in the change feed as entity `crosswalk`."""
     __tablename__ = "ecosystem_crosswalks"
+    # per company in the database (migration 20270127_0340, own audit A07): (company_id, system, entity, external_id)
     __table_args__ = (UniqueConstraint("system", "entity", "external_id", name="uq_ecosystem_crosswalks_external"),)
 
     id = Column(UUID(as_uuid=True), primary_key=True)

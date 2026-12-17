@@ -122,6 +122,7 @@ def test_retry_queue_run_resends_stored_payload_and_marks_accepted(sim):
 
     class Res:
         def scalars(self): return Scalars()
+        def scalar_one_or_none(self): return sub          # the per-submission claim (own audit A10)
 
     class FakeDb:
         committed = 0

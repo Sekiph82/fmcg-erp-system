@@ -1,0 +1,26 @@
+code: 4117b7f2f5a821879b3ebc270bc583dc1bbea026 tree_dirty=True
+[1/22] PASS             test_m45_s01_t021_payment_links.py: 1 passed, 80 warnings in 15.39s
+[2/22] PASS             test_m48_s01_t010_card_payments.py: 10 passed, 81 warnings in 22.16s
+[3/22] PASS             test_m49_s01_t004_contact_center.py: 14 passed, 29 warnings in 14.40s
+[4/22] PASS             test_m52_re22_flutterwave.py: 9 passed, 1 warning in 7.75s
+[5/22] PASS             test_m52_re22_mpesa_reversal.py: 3 passed, 1 warning in 4.55s
+[6/22] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed, 2 warnings in 80.02s (0:01:20)
+[7/22] PASS             test_m52_s01_t003_followups_db.py: 12 passed, 4 warnings in 16.58s
+[8/22] PASS             test_m52_s01_t016_mpesa_so_db.py: 7 passed, 1 warning in 5.63s
+[9/22] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 142.33s (0:02:22)
+[10/22] PASS             test_m56_pos_completion_db.py: 7 passed, 93 warnings in 18.65s
+[11/22] PASS             test_m57_change_feed.py: 4 passed, 76 warnings in 14.62s
+[12/22] PASS             test_m57_crosswalks.py: 2 passed, 76 warnings in 13.98s
+[13/22] PASS             test_m57_mpesa_callback_checks.py: 4 passed, 7 warnings in 4.31s
+[14/22] PASS             test_m57_mpesa_ledger.py: 1 passed, 79 warnings in 11.76s
+[15/22] PASS             test_m60_edge_ingest_db.py: 4 passed, 59 warnings in 8.40s
+[16/22] PASS             test_m60_g10b_dealer_mpesa_db.py: 7 passed, 171 warnings in 57.74s
+[17/22] PASS             test_m60_g2_commands_db.py: 7 passed, 76 warnings in 18.50s
+[18/22] PASS             test_m60_g2_feed_db.py: 8 passed, 76 warnings in 16.69s
+[19/22] PASS             test_m60_g2_proposals_db.py: 4 passed, 76 warnings in 14.91s
+[20/22] PASS             test_m60_g5_stripe.py: 13 passed, 76 warnings in 17.88s
+[21/22] PASS             test_m60_g7_chain_feed_db.py: 4 passed, 99 warnings in 19.92s
+[22/22] PASS             test_m60_integration_platform_db.py: 15 passed, 6 warnings in 8.34s
+TOTAL files=22 PASS=22
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\t009g\db_results_20261217_031716.md
+exit 0

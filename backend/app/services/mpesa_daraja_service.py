@@ -31,7 +31,7 @@ from typing import Any, Dict, Optional, Tuple
 
 import httpx
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.provider_http import provider_client
@@ -369,11 +369,13 @@ async def handle_callback(
         await db.flush()
         return None
 
-    # Find transaction
+    # Find transaction (own audit A06: also by an earlier push of a retried transaction; the row is locked against a parallel callback)
     result = await db.execute(
         select(IntegrationMpesaTransaction).where(
-            IntegrationMpesaTransaction.checkout_request_id == checkout_id, IntegrationMpesaTransaction.channel == "integration"
-        )
+            or_(IntegrationMpesaTransaction.checkout_request_id == checkout_id,
+                IntegrationMpesaTransaction.previous_checkout_ids.any(checkout_id)),
+            IntegrationMpesaTransaction.channel == "integration"
+        ).with_for_update()
     )
     tx = result.scalar_one_or_none()
 
@@ -397,8 +399,25 @@ async def handle_callback(
         await db.flush()
         return None
 
-    # M52.S01.T003: a real SUCCESS that arrives after a status query cancelled/failed the push is honoured (the money moved)
-    late_success = tx.status in (MpesaTxStatus.CANCELLED, MpesaTxStatus.FAILED) and result_code == 0
+    superseded = checkout_id != tx.checkout_request_id
+    if result_code == 0 and tx.status == MpesaTxStatus.SUCCESS:
+        # own audit A06: a second payment for the same transaction (both prompts of a retry approved) is money to give back, not a
+        # duplicate to drop; the same receipt again is a replay
+        items = stk_cb.get("CallbackMetadata", {}).get("Item", [])
+        receipt = str({i.get("Name"): i.get("Value") for i in items if isinstance(i, dict)}.get("MpesaReceiptNumber") or "")
+        if receipt and receipt != (tx.mpesa_receipt_number or ""):
+            from app.services import reliability_service as rel
+            await rel.record_isolated("mpesa_callback", f"mpesa-second:{checkout_id}", kind="UNKNOWN_OUTCOME", provider="mpesa",
+                                      reference_type="checkout_request", reference_id=checkout_id,
+                                      error=f"Second M-Pesa payment for {tx.merchant_reference}: refund or credit the customer",
+                                      error_code="second_payment", payload={"receipt": receipt, "first_receipt": tx.mpesa_receipt_number})
+        return tx
+    if superseded and result_code != 0:
+        logger.info("Failure callback for an earlier push %s of %s: the later push decides", checkout_id, tx.merchant_reference)
+        return tx
+    # M52.S01.T003: a real SUCCESS that arrives after a status query cancelled/failed the push is honoured (the money moved);
+    # own audit A06: so is a SUCCESS of an earlier push of a retried transaction
+    late_success = result_code == 0 and (tx.status in (MpesaTxStatus.CANCELLED, MpesaTxStatus.FAILED) or superseded)
     # Idempotency: already processed
     if tx.status != MpesaTxStatus.PENDING and not late_success:
         logger.info("Duplicate callback for %s (status=%s) — ignored", checkout_id, tx.status)
@@ -510,6 +529,7 @@ async def retry_transaction(
     """
     result = await db.execute(
         select(IntegrationMpesaTransaction).where(IntegrationMpesaTransaction.id == transaction_id, IntegrationMpesaTransaction.channel == "integration")
+        .with_for_update()
     )
     tx = result.scalar_one_or_none()
     if not tx:
@@ -528,6 +548,8 @@ async def retry_transaction(
     )
 
     tx.status = MpesaTxStatus.PENDING
+    if tx.checkout_request_id:                     # own audit A06: the first prompt may still be approved late
+        tx.previous_checkout_ids = [*(tx.previous_checkout_ids or []), tx.checkout_request_id]
     tx.checkout_request_id = checkout_id
     tx.merchant_request_id = merchant_req_id
     tx.retry_count += 1

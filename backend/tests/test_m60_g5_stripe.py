@@ -461,3 +461,76 @@ async def test_r019_pesapal_post_ipn_resolves_by_its_body_and_payment_jobs_run_f
             assert {own, other} <= companies, job                              # every company, not only the default one
     finally:
         await _drop_company(other)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_a03_a_second_dashboard_refund_after_a_partial_one_reverses_the_rest(sim):
+    """Own audit A03: after a partial Stripe refund the payment is REVERSED, and a later refund of the rest was ignored (the status
+    was already REVERSED), so the collection stayed at the partly reversed amount although all the money went back. Each refund
+    event now reverses what the provider reports beyond what was already reversed."""
+    from app.db.session import AsyncSessionLocal
+    from app.main import app as erp
+    from app.models.m48_payments import CardPayment
+    from tests.test_m48_s01_t010_card_payments import _collections, _world
+    w = await _world()
+    async with AsyncSessionLocal() as db:
+        await _enable(db, w)
+    pid, sid = await _checkout(w)
+    pi = (await _pay(sim, sid, "paid"))["payment_intent"]
+    assert await _refresh(pid) == ("COMPLETED", "COLLECTION")
+    url = "/api/v1/public/card-ipn/stripe"
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=erp), base_url="http://erp.test") as c:
+        for minor, total, full in (("120000", 120000, False), ("380000", 500000, True)):    # 1200.00, then the other 3800.00
+            async with _ctl(sim) as s:
+                r = await s.post("/v1/refunds", data={"payment_intent": pi, "amount": minor}, headers={"Authorization": f"Bearer {SIM_SK}"})
+                assert r.status_code == 200, r.text
+            body, headers = _refund_event(pi, total, full)
+            r = await c.post(url, content=body, headers=headers)
+            assert r.status_code == 200, r.text
+            (col,) = await _collections(w.inv)
+            if not full:
+                assert (col.status, col.amount) == ("PENDING", Decimal("3800.00"))
+    assert col.status == "CANCELLED", (col.status, col.amount)
+    async with AsyncSessionLocal() as db:
+        p = await db.get(CardPayment, pid)
+        assert p.status == "REVERSED" and p.settlement == "REFUNDED" and Decimal(p.reversed_amount) == Decimal("5000.00")
+
+
+@DB
+@pytest.mark.asyncio
+async def test_a10_two_workers_never_resend_the_same_etims_invoice():
+    """Own audit A10: the eTIMS retry queue read RETRY_PENDING submissions without claiming them. With background jobs in more than one
+    process (web and worker), both resent the same invoice to KRA, and the later answer (e.g. a duplicate refusal) overwrote an
+    ACCEPTED status. Each submission is now claimed (FOR UPDATE SKIP LOCKED) and committed on its own."""
+    from datetime import datetime, timedelta, timezone
+    from app.db.session import AsyncSessionLocal
+    from app.models.tax_regulatory import ETimsStatus, ETimsSubmission
+    from app.services.etims_connector import ETimsConnectorResponse
+    from app.services.etims_retry_queue import run_retry_queue
+    from tests.test_m48_s01_t010_card_payments import _world
+    w = await _world()
+    async with AsyncSessionLocal() as db:
+        sub = ETimsSubmission(invoice_id=w.inv, status=ETimsStatus.RETRY_PENDING, attempt_count=1, retry_count=1,
+                              request_payload={"invcNo": f"POVU-A10-{w.s}"},
+                              last_attempt_at=datetime.now(timezone.utc) - timedelta(hours=2))
+        db.add(sub)
+        await db.commit()
+        sid = sub.id
+    calls = []
+
+    class Kra:
+        async def submit_invoice(self, payload):
+            calls.append(payload["invcNo"])
+            await asyncio.sleep(0.5)                            # KRA takes its time; the other worker runs meanwhile
+            return ETimsConnectorResponse(success=True, status="ACCEPTED", provider_name="sim", environment="sandbox",
+                                          control_unit_invoice_no=f"SIM-A10-{len(calls)}")
+
+    async def worker():
+        async with AsyncSessionLocal() as db:
+            return await run_retry_queue(db, Kra())
+    await asyncio.gather(worker(), worker())
+    assert calls == [f"POVU-A10-{w.s}"], calls
+    async with AsyncSessionLocal() as db:
+        s = await db.get(ETimsSubmission, sid)
+        assert s.status == ETimsStatus.ACCEPTED and s.control_unit_invoice_no == "SIM-A10-1" and s.attempt_count == 2

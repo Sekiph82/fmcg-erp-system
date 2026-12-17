@@ -1,0 +1,29 @@
+create chk 0
+['upgrade', 'head'] 0 
+ rev_col | prev_col |                  crosswalk_key                   
+---------+----------+--------------------------------------------------
+       1 |        1 | UNIQUE (company_id, system, entity, external_id)
+(1 row)
+
+
+['downgrade', '20270127_0330'] 0 
+ rev_col | prev_col |            crosswalk_key             
+---------+----------+--------------------------------------
+       0 |        0 | UNIQUE (system, entity, external_id)
+(1 row)
+
+
+['upgrade', 'head'] 0 
+ rev_col | prev_col |                  crosswalk_key                   
+---------+----------+--------------------------------------------------
+       1 |        1 | UNIQUE (company_id, system, entity, external_id)
+(1 row)
+
+
+m73_tmpl 0 
+m73_tmpl upgrade 0 
+seed 0 
+m73_tmpl  20270127_0340
+m73l_tmpl 0 
+m73l_tmpl upgrade 0 
+m73l_tmpl  20270127_0340

@@ -51,3 +51,31 @@ def test_application_log_lines_are_masked_without_breaking_other_loggers(caplog)
     rec = logging.getLogRecordFactory()("uvicorn.access", logging.INFO, __file__, 1, '%s - "%s %s HTTP/%s" %d',
                                          ("127.0.0.1:1", "GET", "/x", "1.1", 200), None)
     assert rec.args == ("127.0.0.1:1", "GET", "/x", "1.1", 200)                 # other loggers' argument tuples are left alone
+
+
+def test_a09_tracebacks_and_http_client_lines_are_masked_too():
+    """Own audit A09: only the message and its arguments were masked; a logged exception (its text often carries the provider URL
+    with ?token= or a phone number) and the HTTP client's request lines were written as they were."""
+    import io
+    import logging
+    from app.core.log_redaction import install
+    install()
+    buf = io.StringIO()
+    h = logging.StreamHandler(buf)
+    h.setFormatter(logging.Formatter("%(name)s %(message)s"))
+    for name in ("app.r023.tb", "httpx"):
+        lg = logging.getLogger(name)
+        lg.addHandler(h)
+        lg.setLevel(logging.INFO)
+    try:
+        try:
+            raise RuntimeError("Daraja said no for 254712345678 at https://sandbox.example/stk?token=s3cr3tvalue&x=1")
+        except RuntimeError:
+            logging.getLogger("app.r023.tb").exception("push failed")
+        logging.getLogger("httpx").info('HTTP Request: %s %s "%s"', "POST", "https://api.example/v1/send?api_key=abcdef123456", "200 OK")
+    finally:
+        for name in ("app.r023.tb", "httpx"):
+            logging.getLogger(name).removeHandler(h)
+    out = buf.getvalue()
+    assert "push failed" in out and "Traceback" in out and "RuntimeError" in out
+    assert "254712345678" not in out and "s3cr3tvalue" not in out and "abcdef123456" not in out, out
