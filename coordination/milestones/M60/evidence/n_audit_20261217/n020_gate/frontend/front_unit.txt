@@ -1,0 +1,79 @@
+(node:51036) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/api.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authenticated 2FA settings refresh after an expired access token (273.8022ms)
+✔ 2FA login challenge failures do not attempt refresh or redirect (3.9436ms)
+✔ a wrong step-up code or a missing step-up keeps the session (no refresh, no sign-out) (4.0191ms)
+(node:63268) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/artifact_view.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ view modes by media type (1.2228ms)
+✔ passive SVG is accepted, active SVG refused (0.9674ms)
+✔ GLB view mode (0.1653ms)
+✔ a plain GLB is accepted (1.1518ms)
+✔ compressed, external and malformed GLBs are refused (1.4824ms)
+✔ INT-R024: files too large to open in the page are download-only (the browser would hold them whole in memory) (0.4982ms)
+✔ binary STL becomes a well-formed, self-contained GLB (1.1531ms)
+✔ ASCII STL and OBJ (polygons, negative indices) are read; OBJ material links are ignored (1.2366ms)
+✔ hostile or broken geometry is refused, never shown (0.8183ms)
+✔ a mesh above the triangle cap or the byte cap is download-only (620.9216ms)
+(node:55904) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/crm_bulk.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only the fields that were set are sent (2.3209ms)
+✔ a refusal names how many records blocked it, and never reads as a partial save (0.4852ms)
+✔ row selection: toggle one, select all, clear all (0.4107ms)
+(node:52352) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/csv.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ quotes commas, quotes and line breaks; keeps numbers (1.3878ms)
+✔ formula-like text gets a leading apostrophe (0.2108ms)
+✔ no rows gives an empty string (0.1335ms)
+(node:7744) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/field_outbox.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ queue is per user and the same ref is not queued twice (2.8405ms)
+✔ sends in the order made; no network stops and keeps the rest (1.2445ms)
+✔ a refusal is recorded with the server's message and the next item still goes; server down is retried (0.8338ms)
+✔ two flushes at once send each item once (26.2806ms)
+✔ missing-key report is empty for customer screens (1947.1305ms)
+✔ number, money and date formats follow the locale (16.0855ms)
+✔ no <option> without value carries tx() text, and no data attribute is translated (1243.3565ms)
+✔ the option scanner flags the unsafe patterns (1.1861ms)
+✔ the codemod is idempotent and leaves option text alone (1311.6443ms)
+✔ logistics arrivals: the create testid is only on the control gated by logistics.create (2.8773ms)
+(node:25576) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/pwa_install.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Android/Chromium: the browser event becomes our Install button, used once (1.9265ms)
+✔ a declined dialog leaves the app not installed and the button gone until the browser offers again (0.4879ms)
+✔ appinstalled (installed from the browser menu) hides the offer; stop listening removes the handlers (1.2487ms)
+✔ iOS: Safari gets the manual steps (iPadOS too); other iOS browsers and desktop Safari get nothing (0.4137ms)
+✔ 'Not now' hides the hint for 14 days, and blocked storage never throws (0.8069ms)
+✔ ignores non-GET, cross-origin API and unlisted same-origin requests (3.2885ms)
+✔ navigation is network-only and never stored (1.863ms)
+✔ navigation falls back to the static offline page when the network fails (1.1602ms)
+✔ hashed build assets are cached (5.2817ms)
+✔ the field app shell is kept, and opens from the copy without network (4.6638ms)
+(node:57608) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/van_outbox.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ two users on one device and one van keep separate queues (1.775ms)
+✔ one user's vans are separate, and syncing one queue leaves the others (0.3194ms)
+✔ signed out falls back to a shared 'anon' queue and damaged storage reads as empty (0.3562ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4904.4702
+exit 0

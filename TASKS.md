@@ -10,10 +10,10 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 
 - Current Milestone: M55 local acceptance done 2026-12-05 (M48, M49, M50 ACCEPTED 2026-11-26; M51 ACCEPTED 2026-11-27)
 - Current Sprint: M52.S03 (closure gate)
-- Current Task: M60.S05 third integrator audit INT-N001..N020 (owner 2026-12-17: before the M52 closure gate). Then the M52 closure gate (owner go 2026-12-16): one frozen SHA, full backend/DB/frontend run, full forced persona matrix (desktop/mobile, en/sw/tr), walk actions/a11y, public flows, social/ads matrix, then an independent Opus re-score 26. M60 code complete (contract 1.8.0 pinned by FormuLab and PackLab); M58.S01.T002 [v] awaits owner acceptance
+- Current Task: the M52 closure gate (owner go 2026-12-16): one frozen SHA, full backend/DB/frontend run, full forced persona matrix (desktop/mobile, en/sw/tr), walk actions/a11y, public flows, social/ads matrix, then an independent Opus re-score 26. M60 code complete (contract 1.8.0 pinned by FormuLab and PackLab); M58.S01.T002 [v] awaits owner acceptance
 - Current Task Status: M52 re-score 25 at 0f92f4c9 (2026-12-14, independent read-only Opus, `coordination/milestones/M52/gate/25_rescore_0f92f4c9.json`): 29 of 29 categories at or above 9.0, average 9.25. Still open: owner-only items (Kenya server perf run and pilot, live Twilio phone, PDL key, native Kiswahili/Turkish review, real phones) and the re-score 25 discrepancies listed under 'Re-score 25'. (History: M52 NOT DONE 2026-11-28, remediation M52.S01.T019.)
 - Next Task/Action: Claude autonomously executes all 60 audit recommendations plus mandatory full persona/mobile acceptance, fixes any newly verified software defect and closes M48–M52 only through consolidated milestone gates. No real company accounts or factory needed. After M52 acceptance and synchronization, continue autonomously with M53–M55 POVU CONNECT.
-- Last Completed: M60.S04.T010 (2026-12-17). Integrator remediation INT-R001–R030 is closed in code (26 fixed and verified, 4 partly fixed pending live accounts or hardware). The final gate on backend dfb1084a passed 413/413 DB files, ClamAV and the no-DB suite with 0 failures. Summary: `docs/audits/POVU_INTEGRATOR_FINAL_ACCEPTANCE_TR.md`. No connector is live-accepted yet (M60.S02 commissioning).
+- Last Completed: M60.S05.T006 (2026-12-17). Third integrator audit INT-N001–N020 is closed: 19 accepted locally, N010 waits for an owner decision. The gate on frozen df4ea414 is green: 414 DB files (1 environment failure rerun PASS), ClamAV, no-DB 0 failed, service files 25/25, frontend and CONNECT builds. Result in `docs/audits/POVU_INTEGRATOR_THIRD_ACCEPTANCE_TR.md`.
 - Required Actor: CLAUDE (sole active autonomous task runner and tracker writer)
 - Tracking Repository: Sekiph82/fmcg-erp-system
 - Tracking Branch: main
@@ -94,7 +94,7 @@ M60.S01 ones carry a dated status (closed / still open) since INT-R030.
   production map tile provider (M59).
 - **Deferred by owner:** M60.S03.T001 (INT-044/047/048/049/050/058/059).
 - **Integrator audit INT-R001..R030:** M60.S04; result in `docs/audits/POVU_INTEGRATOR_FINAL_ACCEPTANCE_TR.md`.
-- **Third integrator audit INT-N001..N020 (2026-12-17):** M60.S05, in progress; the M52 closure gate waits for it.
+- **Third integrator audit INT-N001..N020 (2026-12-17):** M60.S05, closed; result in `docs/audits/POVU_INTEGRATOR_THIRD_ACCEPTANCE_TR.md`.
 
 ## Mandatory Execution Rules
 
@@ -5108,7 +5108,14 @@ Source: `docs/audits/POVU_INTEGRATOR_THIRD_DEEP_AUDIT_20261217_TR.md` (external,
 - [x] M60.S05.T005 — Phase 4: N016, N017, N019 edge, utility, cost metering (2026-12-17)
   - N016: a configured device answers only through its own collector (others rejected, audited); the device's server-side template decides meter forwarding; the same message id with another body is `conflict`; a database error that is not this message stored is `error` (the collector resends). N017: readings of one meter take turns (device row lock); one reading per meter and time is a partial unique index (migration `20270129_0360`, existing duplicates REJECTED with a note); an earlier reading inserted later re-runs the jump check on the next reading. N019: the provider's actual cost replaces an estimate for the same reference (never the other way); the report adds `totals_by_basis`; the not-metered list follows connectors as switched on now; `record_cost_detached` returns False for a bill already recorded.
   - Tests (8 new, R014/R018 adjusted): red on the old code 8/8 for the right reasons, green x3; changed files 16/16, 17/17, 6/6; covering DB files 18/18 PASS (MQTT after the local broker was started); no-DB 2811 passed, 0 failed (after adding the en/sw/tr catalogue entry of the new 409 text); frontend type-check clean. Evidence `coordination/milestones/M60/evidence/n_audit_20261217/n011_n019/` (NOTES.md explains each file). Commissioning list updated (K5, K6 and row notes).
-- [ ] M60.S05.T006 — N020: deliverables `POVU_INTEGRATOR_REMEDIATION_N001_N020.csv`, `POVU_INTEGRATOR_THIRD_ACCEPTANCE_TR.md`, full gate on one frozen SHA
+- [x] M60.S05.T006 — N020: deliverables `POVU_INTEGRATOR_REMEDIATION_N001_N020.csv`, `POVU_INTEGRATOR_THIRD_ACCEPTANCE_TR.md`, full gate on one frozen SHA (2026-12-17)
+  - Gate on frozen df4ea414 (tree clean at start and end).
+    - DB: 414 files, template m74_tmpl, ClamAV included. First run 413 PASS and 1 FAIL: `test_m51_s01_t010_storage.py` got S3 403 InvalidAccessKeyId. Moto had been restarted just before the gate and the test still used the old server's key, so this is an environment problem, not a code defect. With fresh credentials the file and all M51 files were rerun at the same SHA: 10/10 PASS.
+    - no-DB: 2811 passed, 1349 skipped, 0 failed. The skips are DB tests (run in the DB gate) plus 4 service files; those 4 ran with moto SigV4, Redis and the SFTP container: 25/25.
+    - Frontend: tsc 0, eslint 0 errors, 42/42 unit tests, next build 0.
+    - CONNECT: tsc and build 0.
+    - Migration parity: m74 clean.
+  - Deliverables: CSV with 20 rows (19 ACCEPTED_LOCAL, N010 OWNER) and `docs/audits/POVU_INTEGRATOR_THIRD_ACCEPTANCE_TR.md`. Evidence `coordination/milestones/M60/evidence/n_audit_20261217/n020_gate/`.
 
 ## M60.S02 — Owner / commissioning (built to activate on data entry, then waiting)
 
