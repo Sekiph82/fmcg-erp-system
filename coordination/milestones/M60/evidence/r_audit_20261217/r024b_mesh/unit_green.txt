@@ -1,0 +1,22 @@
+(node:104132) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/artifact_view.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ view modes by media type (1.1417ms)
+✔ passive SVG is accepted, active SVG refused (0.8901ms)
+✔ GLB view mode (0.132ms)
+✔ a plain GLB is accepted (0.8695ms)
+✔ compressed, external and malformed GLBs are refused (1.0443ms)
+✔ INT-R024: files too large to open in the page are download-only (the browser would hold them whole in memory) (0.2871ms)
+✔ binary STL becomes a well-formed, self-contained GLB (0.5998ms)
+✔ ASCII STL and OBJ (polygons, negative indices) are read; OBJ material links are ignored (0.7089ms)
+✔ hostile or broken geometry is refused, never shown (0.3773ms)
+✔ a mesh above the triangle cap or the byte cap is download-only (539.6971ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 680.0701

@@ -1,0 +1,88 @@
+(node:98420) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/artifact_view.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ view modes by media type (1.667ms)
+✔ passive SVG is accepted, active SVG refused (0.6395ms)
+✔ GLB view mode (0.4106ms)
+✔ a plain GLB is accepted (0.8309ms)
+✔ compressed, external and malformed GLBs are refused (0.3376ms)
+✔ INT-R024: files too large to open in the page are download-only (the browser would hold them whole in memory) (1.0924ms)
+✖ binary STL becomes a well-formed, self-contained GLB (0.2277ms)
+✖ ASCII STL and OBJ (polygons, negative indices) are read; OBJ material links are ignored (0.1075ms)
+✖ hostile or broken geometry is refused, never shown (0.1482ms)
+✖ a mesh above the triangle cap or the byte cap is download-only (0.1993ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 5
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.132
+
+✖ failing tests:
+
+test at tests\unit\artifact-view.test.mjs:7:1
+✖ view modes by media type (1.667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'download' !== 'mesh'
+  
+      at TestContext.<anonymous> (file:///<home>/Desktop/fmcg-erp-system/frontend/tests/unit/artifact-view.test.mjs:11:73)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'download',
+    expected: 'mesh',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\unit\artifact-view.test.mjs:92:1
+✖ binary STL becomes a well-formed, self-contained GLB (0.2277ms)
+  TypeError [Error]: meshToGlb is not a function
+      at TestContext.<anonymous> (file:///<home>/Desktop/fmcg-erp-system/frontend/tests/unit/artifact-view.test.mjs:93:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\unit\artifact-view.test.mjs:104:1
+✖ ASCII STL and OBJ (polygons, negative indices) are read; OBJ material links are ignored (0.1075ms)
+  TypeError [Error]: meshToGlb is not a function
+      at TestContext.<anonymous> (file:///<home>/Desktop/fmcg-erp-system/frontend/tests/unit/artifact-view.test.mjs:106:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\unit\artifact-view.test.mjs:114:1
+✖ hostile or broken geometry is refused, never shown (0.1482ms)
+  TypeError [Error]: meshToGlb is not a function
+      at TestContext.<anonymous> (file:///<home>/Desktop/fmcg-erp-system/frontend/tests/unit/artifact-view.test.mjs:115:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\unit\artifact-view.test.mjs:128:1
+✖ a mesh above the triangle cap or the byte cap is download-only (0.1993ms)
+  RangeError [Error]: Offset is outside the bounds of the DataView
+      at DataView.prototype.setUint32 (<anonymous>)
+      at TestContext.<anonymous> (file:///<home>/Desktop/fmcg-erp-system/frontend/tests/unit/artifact-view.test.mjs:131:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

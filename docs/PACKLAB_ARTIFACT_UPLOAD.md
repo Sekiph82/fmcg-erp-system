@@ -33,4 +33,8 @@ Partial uploads not touched for 24 hours (`ECOSYSTEM_UPLOAD_PART_TTL_SECONDS`) a
 Staff open files in the packaging specification screen. In page: PNG/JPEG and SVG (SVG only if it has no script, event handler or
 external reference; shown as an image, so nothing runs), PDF (browser viewer) and GLB 3D (`@google/model-viewer`, loaded on demand from the app bundle,
 no CDN; a GLB with Draco/Meshopt/KTX2 compression or an external buffer/image link is not shown, because their decoders or files would load from outside).
-STEP, DXF, STL, OBJ are download-only. The download link always carries nosniff and a restrictive CSP.
+STL (binary or ASCII) and OBJ (INT-R024): the page parses the file itself, checks it (at most 1,000,000 triangles, every coordinate
+finite, a binary STL's size must match its triangle count, OBJ face indices must point at existing vertices; OBJ material and texture
+links are ignored, so nothing is fetched from outside) and shows a generated GLB in the same viewer; a file that fails a check is
+download-only with a message. Files above 50 MB are download-only. STEP and DXF are download-only (no CAD engine in the page).
+The download link always carries nosniff and a restrictive CSP.
