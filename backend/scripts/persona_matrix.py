@@ -279,6 +279,8 @@ def guards_in(text: str):
             tag = re.search(r"<(\w+)[^<>]*$", window[:hm.start()])
             if hm.group(1).strip() in ("Cancel", "Close", "Back") or hm.group(1).rstrip().endswith(("…", "...")) or (tag and tag.group(1) in ("h1", "h2", "h3", "h4", "label", "p")) or re.search(r"placeholder=\{\s*$", window[:hm.start()]):
                 continue
+            if window[:hm.start()].rstrip().endswith(","):
+                continue   # a later argument of a call, e.g. the success message of run(() => post(..), tx("Sync finished.")): not the control's label
             hint = hm
             break
         tid = re.search(r'data-testid="([^"]+)"', window)   # a stable id needs no translation

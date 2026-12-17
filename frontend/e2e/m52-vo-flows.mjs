@@ -99,4 +99,20 @@ export function addVoFlows(flow, C = {}) {
     ["goto", "/dashboard/bom/{k:bom}"], ["act", "Archive", { expect: "POST /api/v1/bom/[^/]+/archive" }],
     ["api", "GET", "/api/v1/bom/{k:bom}", { contains: "ARCHIVED" }],
   ], { personas: ["admin"], setup: [["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU BOM to archive" }]] });
+
+  // ------------------------------------------------------------ quality: SDS review reminders (each cell makes its own SDS due today)
+  // the sweep reminds every quality.edit holder once per record, so a parallel cell may have sent this record's reminder already:
+  // the readback is the persona's own notification, which exists either way
+  flow("VO-SDS", "quality", "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)", [
+    ["goto", "/dashboard/quality/sds"], ["act", "Send review reminders", { expect: "POST /api/v1/shelf-life/sds/review-sweep" }],
+    ["expectLast", "\"notified\":"],
+    ["api", "GET", "/api/v1/notifications/me?limit=100", { contains: "M52 {u} POVU SDS.pdf" }],
+  ], { personas: ["owner", "quality_manager"], setup: [["fixtureKeep", ["sds", "m52_fixture_sds_due.py", "{u}"]]] });
+
+  // ------------------------------------------------------------ marketing: Brand Vault sync (local Brand Vault server, see run_stack.md)
+  flow("VO-BV", "mkt", "Brand Vault: Sync now runs one cycle against the local Brand Vault server and pushes the ERP's SKUs", [
+    ["goto", "/dashboard/marketing/brand-vault"], ["act", "Sync now", { expect: "POST /api/v1/brand-vault/sync" }],
+    ["expectLast", "\"configured\":true"], ["expectLast", "\"sku_push\""],
+    ["api", "GET", "/api/v1/brand-vault/status", { absent: "\"last_sku_push_at\":null" }],
+  ], { personas: ["owner", "cmo", "marketing_manager", "brand_manager", "trade_marketing_manager", "digital_marketing_manager"], lock: "brand-vault" });
 }

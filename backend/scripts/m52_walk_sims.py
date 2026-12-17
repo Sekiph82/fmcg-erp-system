@@ -87,6 +87,17 @@ if sys.argv[1] == "https-media":
     uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("M52_MEDIA_PORT", "8766")), ssl_keyfile=key, ssl_certfile=crt)
     sys.exit()
 
+if sys.argv[1] == "brand-vault":   # VO-BV: the real Brand Vault server code on sqlite in a temp folder (webhook worker off)
+    import tempfile
+    sys.path.insert(0, os.environ.get("POVU_VAULT_SERVER_DIR", "C:/Users/sekip/Desktop/POVU-Brand-Vault/server"))
+    from povu_vault.app import create_app as create_vault_app
+    from povu_vault.config import Settings as VaultSettings
+    tmp = tempfile.mkdtemp(prefix="m52-vault-")
+    vs = VaultSettings(database_url=f"sqlite:///{tmp}/v.db", storage_path=f"{tmp}/blobs", webhook_worker=False,
+                       bootstrap_admin_key=os.environ["M52_VAULT_ADMIN_KEY"])
+    uvicorn.run(create_vault_app(vs), host="127.0.0.1", port=int(os.environ.get("M52_VAULT_PORT", "8770")))
+    sys.exit()
+
 phase = sys.argv[2]
 os.environ.update({"BACKEND_CORS_ORIGINS": f'["{ORIGIN}"]', "PUBLIC_APP_URL": ORIGIN, "PUBLIC_API_URL": f"http://localhost:{PORT}",
                    "SEED_INITIAL_ADMIN": "false", "SEED_DEMO_DATA": "false", "PROVIDER_EGRESS": "local",
@@ -128,6 +139,8 @@ elif phase == "web":
         hp = os.environ["M52_PDF_RENDER"]
         hosts = [h for h in (vals.get("INTERNAL_SERVICE_HOSTS") or os.environ.get("INTERNAL_SERVICE_HOSTS", "")).split(",") if h.strip()]
         vals.update(PDF_RENDER_URL=f"http://{hp}", INTERNAL_SERVICE_HOSTS=",".join(hosts + [hp]), INTERNAL_SERVICE_TOKEN=os.environ["M52_INTERNAL_TOKEN"])
+    if os.environ.get("M52_BRAND_VAULT_URL"):   # VO-BV: the local Brand Vault server (mode brand-vault) and its erp-role key
+        vals.update(BRAND_VAULT_URL=os.environ["M52_BRAND_VAULT_URL"], BRAND_VAULT_API_KEY=os.environ["M52_BRAND_VAULT_KEY"])
     if os.environ.get("M52_SMTP"):   # MK-1/MK-2: campaign mail goes to a local Mailpit (host:port of its SMTP side), no auth, no TLS
         host, port = os.environ["M52_SMTP"].rsplit(":", 1)
         vals.update(CRM_OUTBOUND_EMAIL_ENABLED=True, SMTP_HOST=host, SMTP_PORT=int(port), SMTP_USE_TLS=False, SMTP_USERNAME="")

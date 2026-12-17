@@ -610,6 +610,7 @@ const ROW_FLOW = {
   "nav:finance#exchange-rates::finance.create": "VO-FX", "nav:finance#posting-rules::finance.configure": "VO-PRP", "nav:finance#posting-rules::finance.approve": "VO-PRV",
   "nav:documents#esign::esign.request": "VO-ER", "nav:documents#esign::esign.cancel": "VO-EC", "page:/dashboard/documents/templates::document_templates.approve": "VO-DT",
   "nav:inventory::inventory.receive_all": "VO-IR", "nav:inventory::inventory.dispatch_all": "VO-II", "nav:inventory::inventory.transfer_all": "VO-IT",
+  "nav:quality#sds::quality.edit": "VO-SDS", "nav:marketing#brand-vault::marketing.edit": "VO-BV",
 };
 let FLOW_CELLS = null;
 function flowProof(pid, rowId, cellKey) {
@@ -1349,11 +1350,11 @@ async function runJob(browser, pid, locale, vpName, results) {
 
 // ---------------------------------------------------------------- public flows (run with --flows): real pages and endpoints, synthetic data, local mode
 
-/** Newest message to `email` in the local Mailpit (M52_MAILPIT_API, its HTTP side), or null. Test stack only: mail never leaves the machine. */
+/** Newest message to `email` in the local Mailpit (M52_MAILPIT, its HTTP side, as in m52-actions.mjs), or null. Test stack only: mail never leaves the machine. */
+const MAILPIT = (process.env.M52_MAILPIT || "http://127.0.0.1:48025").replace(/\/$/, "");
 async function mailpitNewest(email) {
-  if (!process.env.M52_MAILPIT_API) return null;
   try {
-    const r = await fetch(`${process.env.M52_MAILPIT_API.replace(/\/$/, "")}/api/v1/search?limit=1&query=${encodeURIComponent(`to:"${email}"`)}`);
+    const r = await fetch(`${MAILPIT}/api/v1/search?limit=1&query=${encodeURIComponent(`to:"${email}"`)}`);
     return ((await r.json()).messages || [])[0] || null;
   } catch { return null; }
 }
@@ -1538,12 +1539,12 @@ async function runFlows(browser, locale, vpName) {
       const log = fs.readFileSync(process.env.M52_BACKEND_LOG, "utf8"), at = log.toLowerCase().lastIndexOf(marker);
       if (at >= 0) code = log.slice(at + marker.length, at + marker.length + 6);
     }
-    for (let i = 0; i < 20 && !/^\d{6}$/.test(code) && process.env.M52_MAILPIT_API; i++) {   // SMTP mode: the code is mailed to the local Mailpit
+    for (let i = 0; i < 20 && !/^\d{6}$/.test(code); i++) {   // SMTP mode: the code is mailed to the local Mailpit
       await sleep(500);
       const m = await mailpitNewest(email);
       if (m && m.ID !== mailpitBefore?.ID) code = (/\b(\d{6})\b/.exec(m.Snippet || "") || [])[1] || "";
     }
-    if (!/^\d{6}$/.test(code)) return { status: "BLOCKED", note: "the signer code is not in the local visitor outbox, the backend log (M52_BACKEND_LOG) or the local Mailpit (M52_MAILPIT_API)" };
+    if (!/^\d{6}$/.test(code)) return { status: "BLOCKED", note: "the signer code is not in the local visitor outbox, the backend log (M52_BACKEND_LOG) or the local Mailpit (M52_MAILPIT)" };
     await page.locator("[inputmode=numeric]").first().fill(code); await page.locator("input[type=checkbox]").first().check();
     const [dec] = await Promise.all([page.waitForResponse((r) => /\/decision$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), page.locator("button.bg-emerald-600").first().click()]);
     await page.reload({ waitUntil: "load" }); await settle(page);
