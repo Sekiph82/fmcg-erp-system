@@ -1,0 +1,36 @@
+create chk 0
+['upgrade', 'head'] 0 
+ seq_col | idx 
+---------+-----
+       1 |   3
+(1 row)
+
+
+['downgrade', '20270127_0340'] 0 
+ seq_col | idx 
+---------+-----
+       0 |   0
+(1 row)
+
+
+dups 0 
+['upgrade', 'head'] 0 
+ seq_col | idx 
+---------+-----
+       1 |   3
+(1 row)
+
+
+ active_left | kept_rev | open_left |                   readings                   
+-------------+----------+-----------+----------------------------------------------
+           1 |        1 |         1 | MIG-N017-1=AUTO_APPROVED,MIG-N017-2=REJECTED
+(1 row)
+
+
+m74_tmpl 0 
+m74_tmpl upgrade 0 
+seed 0 
+m74_tmpl  20270129_0360
+m74l_tmpl 0 
+m74l_tmpl upgrade 0 
+m74l_tmpl  20270129_0360

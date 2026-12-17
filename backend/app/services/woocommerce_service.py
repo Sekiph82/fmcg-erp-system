@@ -122,14 +122,16 @@ class WooClient:
             raise WooError("WooCommerce returned a non-JSON order.") from exc
 
     async def stock_keepers(self) -> list[dict]:
-        """Every product / variation that can hold stock: {id, parent_id, sku}."""
+        """Every product / variation that can hold stock: {id, parent_id, sku, manage_stock, stock}."""
         out = []
         for p in await self._paged("/products", {}):
             if p.get("type") == "variable":
                 for v in await self._paged(f"/products/{int(p['id'])}/variations", {}):
-                    out.append({"id": v["id"], "parent_id": p["id"], "sku": v.get("sku") or ""})
+                    out.append({"id": v["id"], "parent_id": p["id"], "sku": v.get("sku") or "",
+                                "manage_stock": bool(v.get("manage_stock")), "stock": v.get("stock_quantity")})
             else:
-                out.append({"id": p["id"], "parent_id": None, "sku": p.get("sku") or ""})
+                out.append({"id": p["id"], "parent_id": None, "sku": p.get("sku") or "",
+                            "manage_stock": bool(p.get("manage_stock")), "stock": p.get("stock_quantity")})
         return out
 
     async def set_stock(self, item: dict, quantity: int) -> None:

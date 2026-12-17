@@ -1,0 +1,789 @@
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...F.F..........                                                         [100%]
+================================== FAILURES ===================================
+_______ test_revisions_supersede_history_reactivation_and_local_tamper ________
+
+world = {'s': '900044', 'A': UUID('7fb9c9f8-d792-41f4-b53a-c47a4c930c58'), 'root': UUID('46069fba-a008-4387-a347-e865bdc7ebe0'), 'viewer': UUID('b6c7d74c-d228-4ec4-a231-0faa4049322c'), ...}
+vault = <tests.test_m60_brand_vault_db.Vault object at 0x0000021218719FD0>
+
+    @DB
+    async def test_revisions_supersede_history_reactivation_and_local_tamper(world, vault):
+        w, s = world, world["s"]
+        keys = await _connect(w, vault)
+        sku = f"POVU-BBW-48-{s}"
+        await _push(w, vault)
+        p1 = PNG + b"rev1"
+        p2 = PNG + b"rev2"
+        v1 = await _vault_publish(vault, keys, sku, body=p1)
+        await _push(w, vault)
+        row1 = (await _vers(w, sku=sku))[0]
+        async with client(w["manager"]) as c:
+            ra = await c.post(f"{B}/versions/{row1['id']}/approve", json={})
+            assert ra.status_code == 200, (ra.text, row1)
+        v2 = await _vault_publish(vault, keys, sku, body=p2)       # Vault retires rev 1 ("superseded") and publishes rev 2
+        await _push(w, vault)
+        by_rev = {v["revision"]: v for v in await _vers(w, sku=sku)}
+        assert by_rev[1]["erp_status"] == "active" and by_rev[2]["erp_status"] == "pending_approval"   # old stays in use until decided
+        assert by_rev[1]["vault_status"] == "retired"
+        async with client(w["manager"]) as c:
+            await c.post(f"{B}/versions/{by_rev[2]['id']}/approve", json={})
+            hist = (await c.get(f"{B}/versions/{by_rev[2]['id']}/history")).json()
+            assert [h["revision"] for h in hist] == [2, 1] and {h["erp_status"] for h in hist} == {"active", "superseded"}
+            assert [m["revision"] for m in (await c.get(f"{B}/products/{sku}/media")).json()] == [2]
+        # Vault re-activates revision 1 -> ERP decides again (nothing automatic)
+        async with vault.http(keys["approver"]) as a:
+            assert (await a.post(f"/v1/assets/versions/{v1['id']}/status", json={"status": "approved"})).status_code == 200
+        await _push(w, vault)
+        by_rev = {v["revision"]: v for v in await _vers(w, sku=sku)}
+        assert by_rev[1]["erp_status"] == "pending_approval" and by_rev[2]["erp_status"] == "active"
+        async with client(w["manager"]) as c:
+>           assert (await c.post(f"{B}/versions/{by_rev[1]['id']}/approve", json={})).status_code == 200
+E           assert 409 == 200
+E            +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\test_m60_brand_vault_db.py:390: AssertionError
+______ test_reconciliation_routes_to_manager_never_auto_fixes_and_cards _______
+
+world = {'s': '900044', 'A': UUID('7fb9c9f8-d792-41f4-b53a-c47a4c930c58'), 'root': UUID('46069fba-a008-4387-a347-e865bdc7ebe0'), 'viewer': UUID('b6c7d74c-d228-4ec4-a231-0faa4049322c'), ...}
+vault = <tests.test_m60_brand_vault_db.Vault object at 0x0000021218719FD0>
+
+    @DB
+    async def test_reconciliation_routes_to_manager_never_auto_fixes_and_cards(world, vault):
+        w, s = world, world["s"]
+        await _connect(w, vault)
+        sku = f"POVU-DSC-5L-{s}"
+        await _push(w, vault)
+        await _sql("UPDATE products SET name = 'POVU Disc 5L renamed' WHERE sku = :s", s=sku)   # ERP changed after the push
+        async with client(w["editor"]) as c:
+            r = await c.post(f"{B}/reconcile")
+            assert r.status_code == 200 and r.json()["vault_checked"] and r.json()["new"] >= 1
+            again = (await c.post(f"{B}/reconcile")).json()
+            assert again["new"] == 0                                            # no duplicates
+        async with client(w["manager"]) as c:
+            diffs = [d for d in (await c.get(f"{B}/differences")).json() if d["sku"] == sku and d["kind"] == "name_mismatch"]
+            assert len(diffs) == 1 and diffs[0]["details"] == {"erp": "POVU Disc 5L renamed", "vault": "POVU Disc 5L"}
+            assert (await c.post(f"{B}/differences/{diffs[0]['id']}/decide", json={"decision": "nope"})).status_code == 422
+            d = (await c.post(f"{B}/differences/{diffs[0]['id']}/decide", json={"decision": "accept_erp", "note": "ERP is master"})).json()
+            assert d["status"] == "resolved" and d["decided_by"].startswith("POVU Manager")
+            assert (await c.post(f"{B}/differences/{diffs[0]['id']}/decide", json={"decision": "dismiss"})).status_code == 409
+        for who in ("viewer", "editor"):
+            async with client(w[who]) as c:
+                assert (await c.post(f"{B}/differences/{diffs[0]['id']}/decide", json={"decision": "dismiss"})).status_code == 403
+        # nothing was changed automatically
+        assert (await _sql("SELECT name FROM products WHERE sku = :s", s=sku))[0][0] == "POVU Disc 5L renamed"
+        async with client(w["editor"]) as c:
+>           assert (await c.post(f"{B}/reconcile")).json()["new"] == 0           # the decided difference is not raised again
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           assert 1 == 0
+
+tests\test_m60_brand_vault_db.py:474: AssertionError
+============================== warnings summary ===============================
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:63: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineOut(MachineCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:87: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class OperatorProfileOut(OperatorProfileCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamOut(TeamCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:120: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamMemberOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:147: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillCertOut(SkillCertCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:177: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineSkillRequirementOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:225: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(AssignmentCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:237: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentHistoryOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:265: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RuntimeLogOut(RuntimeLogCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:308: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class LaborTimeOut(LaborTimeCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:322: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PerformanceSnapshotOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:553: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DowntimeIntelOut(DowntimeIntelCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:576: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SupervisorReviewOut(SupervisorReviewCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:587: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MOAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:31: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowStageOut(FlowStageCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowLineOut(FlowLineCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:95: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowTransactionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:224: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationLineOut(ReservationLineCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:247: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:301: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ConsumptionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:351: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreparedLotOut(PreparedLotCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:391: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TankOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:443: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:474: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MFAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:23: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_id: str = Field(min_length=1, max_length=50, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:24: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:25: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: str = Field(min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:54: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: Optional[str] = Field(default=None, min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:55: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: Optional[str] = Field(default=None, min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:126: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    calibration_authority: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:127: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    certificate_ref: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:133: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    entity_type: str = Query("material", regex="^(material|product)$"),
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:402: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    review_type: str = Query(..., regex="^(label|qc)$"),
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:38: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalPeriodOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:69: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalTemplateOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:107: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KPILineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:142: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CompetencyLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:176: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DevelopmentPlanOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:234: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalRecordOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:285: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class APAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:65: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class EmployeeSkillOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TrainingProgramOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:154: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SessionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:192: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:236: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CertificationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:270: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FeedbackOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:307: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TRAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:45: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ApprovalLogOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:130: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:183: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TSAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ColumnOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CommentOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:72: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ActivityOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:121: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:166: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class BoardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KBAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFieldOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:54: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFilterOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CalcFieldOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class WidgetOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DashboardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RBAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRecordRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRequestRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py: 15 warnings
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_m60_brand_vault_db.py: 14 warnings
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+tests/test_m60_brand_vault_db.py: 29 warnings
+  <home>\Desktop\fmcg-erp-system\backend\app\services\notifications_service.py:596: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_m60_brand_vault_db.py: 29 warnings
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m60_brand_vault_db.py::test_revisions_supersede_history_reactivation_and_local_tamper
+FAILED tests/test_m60_brand_vault_db.py::test_reconciliation_routes_to_manager_never_auto_fixes_and_cards
+2 failed, 14 passed, 163 warnings in 63.67s (0:01:03)
+RUN 1 exit 1
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.................                                                        [100%]
+============================== warnings summary ===============================
+tests/test_m60_integration_platform_db.py::test_log_call_masks_request_response_and_error_and_purge_keeps_recent
+  <home>\Desktop\fmcg-erp-system\backend\app\services\integration_service.py:42: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+    log = IntegrationLog(
+
+tests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_integration_platform_db.py::test_circuit_breaker_per_company_opens_probes_closes_and_alerts_admins
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+17 passed, 6 warnings in 20.33s
+RUN 1 exit 0
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+......                                                                   [100%]
+============================== warnings summary ===============================
+tests/test_m60_edge_ingest_db.py::test_edge_batch_idempotent_events_review_and_summary
+  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+
+tests/test_m60_edge_ingest_db.py: 73 warnings
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+tests/test_m60_edge_ingest_db.py::test_edge_batch_idempotent_events_review_and_summary
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\iot.py:492: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    since = datetime.utcnow() - timedelta(days=days)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 75 warnings in 21.63s
+RUN 1 exit 0
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+................                                                         [100%]
+============================== warnings summary ===============================
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:63: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineOut(MachineCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:87: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class OperatorProfileOut(OperatorProfileCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamOut(TeamCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:120: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamMemberOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:147: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillCertOut(SkillCertCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:177: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineSkillRequirementOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:225: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(AssignmentCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:237: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentHistoryOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:265: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RuntimeLogOut(RuntimeLogCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:308: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class LaborTimeOut(LaborTimeCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:322: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PerformanceSnapshotOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:553: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DowntimeIntelOut(DowntimeIntelCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:576: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SupervisorReviewOut(SupervisorReviewCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:587: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MOAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:31: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowStageOut(FlowStageCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowLineOut(FlowLineCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:95: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowTransactionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:224: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationLineOut(ReservationLineCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:247: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:301: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ConsumptionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:351: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreparedLotOut(PreparedLotCreate):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:391: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TankOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:443: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:474: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MFAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:23: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_id: str = Field(min_length=1, max_length=50, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:24: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:25: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: str = Field(min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:54: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: Optional[str] = Field(default=None, min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:55: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: Optional[str] = Field(default=None, min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:126: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    calibration_authority: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:127: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    certificate_ref: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:133: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    entity_type: str = Query("material", regex="^(material|product)$"),
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:402: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    review_type: str = Query(..., regex="^(label|qc)$"),
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:38: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalPeriodOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:69: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalTemplateOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:107: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KPILineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:142: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CompetencyLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:176: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DevelopmentPlanOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:234: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalRecordOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:285: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class APAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:65: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class EmployeeSkillOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TrainingProgramOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:154: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SessionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:192: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:236: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CertificationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:270: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FeedbackOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:307: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TRAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:45: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ApprovalLogOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:130: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:183: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TSAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ColumnOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CommentOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:72: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ActivityOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:121: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:166: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class BoardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KBAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFieldOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:54: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFilterOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CalcFieldOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class WidgetOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DashboardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RBAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRecordRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_credentials_status_and_rbac
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRequestRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py: 15 warnings
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_m60_brand_vault_db.py: 14 warnings
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+tests/test_m60_brand_vault_db.py: 30 warnings
+  <home>\Desktop\fmcg-erp-system\backend\app\services\notifications_service.py:596: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_m60_brand_vault_db.py: 30 warnings
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 165 warnings in 62.79s (0:01:02)
+RUN 1 exit 0

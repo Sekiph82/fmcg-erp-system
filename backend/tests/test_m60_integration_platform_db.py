@@ -410,6 +410,7 @@ async def test_usage_metering_cost_ledger_and_volume_reconciliation():
         await db.commit()
 
 
+@pytest.mark.connector_gate   # INT-N019: the unmetered list follows what is switched on, so the real defaults apply here
 async def test_r018_costs_are_billed_once_marked_actual_or_estimated_scoped_and_unmetered_connectors_listed():
     """INT-R018: a re-delivered bill is one ledger row; every figure says whether it is the provider's or the ERP's estimate; another
     company's AI usage is not in this company's report; console runs are counted apart from provider calls; live connectors that
@@ -605,8 +606,11 @@ async def test_r014_brand_vault_formulab_packlab_health_comes_from_their_own_syn
             st = VaultSyncState(feed_cursor=0, last_poll_at=now, last_ok_at=now - timedelta(minutes=5), last_error="Vault feed answered 503")
             db.add(st)
             cid = (await db.execute(text("SELECT app_default_company_id()"))).scalar()
+            head = (await db.execute(text("SELECT COALESCE(max(sequence), 0) FROM sync_change_events "
+                                          "WHERE company_id = app_default_company_id()"))).scalar()
             db.add(ServiceAccount(name="POVU FormuLab", client_id=f"formulab-r014-{uuid.uuid4().hex[:6]}", app="formulab", company_id=cid,
-                                  scopes=["feed.read"], is_active=True, last_feed_at=now - timedelta(minutes=2)))
+                                  scopes=["feed.read"], is_active=True, last_feed_at=now - timedelta(minutes=2),
+                                  acked_sequence=head, acked_at=now - timedelta(minutes=2)))   # INT-N015: health follows the ack
             await db.flush()
             r = await rows(db)
             assert r["BRAND_VAULT"]["health"] == "FAILING" and "503" in r["BRAND_VAULT"]["last_error"]
@@ -671,3 +675,85 @@ async def test_r023_stored_payloads_mask_personal_data_and_old_sync_inputs_are_d
         with pytest.raises(ValueError):
             await dss.purge_old_inputs(db, days=0)
     assert "sync_input_retention" in hub_tick.DAILY
+
+
+async def test_n015_formulab_health_follows_what_each_client_applied_not_what_it_read():
+    """INT-N015: the console called FormuLab/PackLab healthy when a service account had read the feed recently, although a client
+    that reads but never applies (acknowledges) the changes falls further behind. Health now follows each client's acknowledgement:
+    a client with changes not applied for longer than the SLA makes the connector fail by name, even while another client is fine."""
+    import uuid
+    from datetime import datetime, timedelta, timezone
+
+    from sqlalchemy import text
+    from app.db.session import AsyncSessionLocal
+    from app.models.ecosystem_identity import ServiceAccount
+    from app.services import integration_console_service as console
+
+    async def row(db):
+        return {r["provider"]: r for r in (await console.overview(db))["connectors"]}["FORMULAB"]
+    now = datetime.now(timezone.utc)
+    async with AsyncSessionLocal() as db:
+        try:
+            await db.execute(text("UPDATE service_accounts SET is_active = false WHERE app IN ('formulab', 'packlab')"))
+            cid = (await db.execute(text("SELECT app_default_company_id()"))).scalar()
+            head = int((await db.execute(text("SELECT COALESCE(max(sequence), 0) FROM sync_change_events"))).scalar()) + 1
+            await db.execute(text("INSERT INTO sync_change_events (entity, record_id, op, sequence, company_id) "
+                                  "VALUES ('product', :r, 'upsert', :q, :c)"), {"r": uuid.uuid4(), "q": head, "c": cid})
+            fine = ServiceAccount(name="POVU FormuLab Nairobi", client_id=f"formulab-n015a-{uuid.uuid4().hex[:6]}", app="formulab",
+                                  company_id=cid, scopes=["feed.read"], is_active=True, last_feed_at=now, last_feed_sequence=head,
+                                  acked_sequence=head, acked_at=now - timedelta(minutes=1))
+            stuck = ServiceAccount(name="POVU FormuLab Mombasa", client_id=f"formulab-n015b-{uuid.uuid4().hex[:6]}", app="formulab",
+                                   company_id=cid, scopes=["feed.read"], is_active=True, last_feed_at=now, last_feed_sequence=head,
+                                   acked_sequence=head - 1, acked_at=now - timedelta(hours=3))
+            db.add_all([fine, stuck])
+            await db.flush()
+            r = await row(db)
+            assert r["health"] == "FAILING" and "POVU FormuLab Mombasa" in (r["last_error"] or ""), r
+            stuck.acked_sequence, stuck.acked_at = head, now
+            await db.flush()
+            r = await row(db)
+            assert r["health"] == "HEALTHY" and r["last_error"] is None, r
+        finally:
+            await db.rollback()
+
+
+@pytest.mark.connector_gate
+async def test_n019_actual_replaces_estimate_totals_split_by_basis_and_switched_on_connectors_count_as_unmetered():
+    """INT-N019: an estimate recorded first kept the provider's actual bill for the same send out (on conflict do nothing); the total
+    added provider bills and the ERP's own estimates without saying so; a connector an administrator switched on (default disabled)
+    was missing from the not-metered list; and the detached ledger entry reported success for a bill already recorded."""
+    import uuid
+    from decimal import Decimal
+    from sqlalchemy import select, text
+    from app.core import integration_capabilities as caps
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import IntegrationCostEntry
+    from app.services import integration_usage_service as usage
+    tag = "n019-" + uuid.uuid4().hex[:8]
+    try:
+        async with AsyncSessionLocal() as db:
+            assert await usage.record_cost(db, "AI_PROVIDERS", "image", "0.04", "USD", tag, basis="estimated") is True
+            assert await usage.record_cost(db, "AI_PROVIDERS", "image", "0.05", "USD", tag, basis="actual") is True    # the real bill
+            assert await usage.record_cost(db, "AI_PROVIDERS", "image", "0.04", "USD", tag, basis="estimated") is False
+            assert await usage.record_cost(db, "AI_PROVIDERS", "image", "0.09", "USD", tag, basis="actual") is False   # billed once
+            await usage.record_cost(db, "TWILIO_SMS", "sms", "0.10", "USD", tag + "-sms")
+            await db.commit()
+            rows = (await db.execute(select(IntegrationCostEntry).where(IntegrationCostEntry.reference == tag))).scalars().all()
+            assert [(Decimal(r.amount), r.basis) for r in rows] == [(Decimal("0.05"), "actual")]
+            rpt = await usage.cost_report(db, 1)
+            assert rpt["totals_basis"] == "actual + estimated"
+            by = rpt["totals_by_basis"]
+            assert Decimal(by["actual"]["USD"]) + Decimal(by["estimated"].get("USD", "0")) == Decimal(rpt["totals"]["USD"])
+            assert Decimal(by["actual"]["USD"]) >= Decimal("0.15")
+            assert "GMAIL_SYNC" not in {u["connector"] for u in rpt["unmetered"]}
+            caps.FORCE_ENABLED.add("GMAIL_SYNC")                     # an administrator switched it on
+            try:
+                assert "GMAIL_SYNC" in {u["connector"] for u in usage.unmetered_connectors()}
+            finally:
+                caps.FORCE_ENABLED.discard("GMAIL_SYNC")
+        assert await usage.record_cost_detached("TWILIO_SMS", "sms", "0.10", "USD", tag + "-sms") is False      # already recorded
+        assert await usage.record_cost_detached("TWILIO_SMS", "sms", "0.10", "USD", tag + "-sms2") is True
+    finally:
+        async with AsyncSessionLocal() as db:
+            await db.execute(text("DELETE FROM integration_cost_ledger WHERE reference LIKE :t"), {"t": tag + "%"})
+            await db.commit()

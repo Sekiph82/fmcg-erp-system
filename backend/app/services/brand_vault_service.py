@@ -30,7 +30,7 @@ from typing import Any, Optional
 
 import httpx
 from fastapi import HTTPException
-from sqlalchemy import and_, func, select
+from sqlalchemy import and_, func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -101,12 +101,19 @@ def _sha_file(p: Path) -> str:
     return h.hexdigest()
 
 
-async def state(db: AsyncSession) -> VaultSyncState:
-    s = (await db.execute(select(VaultSyncState).limit(1))).scalar_one_or_none()
+async def state(db: AsyncSession, lock: bool = False) -> VaultSyncState:
+    """The company's sync state row (created on first use). lock: FOR UPDATE, so two polls of one company take turns (INT-N013)."""
+    q = select(VaultSyncState).limit(1)
+    q = q.with_for_update() if lock else q
+    s = (await db.execute(q)).scalar_one_or_none()
     if s is None:
-        s = VaultSyncState(feed_cursor=0)
-        db.add(s)
-        await db.flush()
+        try:
+            async with db.begin_nested():
+                s = VaultSyncState(feed_cursor=0)
+                db.add(s)
+                await db.flush()
+        except IntegrityError:          # INT-N013: another first run of this company created it a moment ago
+            s = (await db.execute(q)).scalar_one()
     return s
 
 
@@ -143,11 +150,20 @@ def _fp(kind: str, sku: Optional[str], source: str, details: dict) -> str:
 async def _mismatch(db: AsyncSession, kind: str, sku: Optional[str], severity: str, details: dict,
                     source: str = "vault") -> Optional[VaultMismatch]:
     fp = _fp(kind, sku, source, details)
-    if (await db.execute(select(VaultMismatch.id).where(VaultMismatch.fingerprint == fp))).first():
-        return None   # already open, or the manager already decided exactly this difference
+    # already open, or accepted by the manager as it is (dismiss, accept_erp, accept_vault). INT-N013: a difference the manager sent
+    # back to be fixed at its source (fix_in_source) that is still or again there is raised again; one open row per fingerprint is a
+    # unique index
+    if (await db.execute(select(VaultMismatch.id).where(
+            VaultMismatch.fingerprint == fp,
+            VaultMismatch.status.in_(("open", "dismissed")) | VaultMismatch.decision.in_(("accept_erp", "accept_vault"))))).first():
+        return None
     m = VaultMismatch(kind=kind, sku=sku, severity=severity, source=source, details=details, fingerprint=fp, status="open")
-    db.add(m)
-    await db.flush()
+    try:
+        async with db.begin_nested():
+            db.add(m)
+            await db.flush()
+    except IntegrityError:              # raised by another intake a moment ago
+        return None
     return m
 
 
@@ -271,9 +287,25 @@ async def ingest_event(db: AsyncSession, ev: dict) -> str:
                 await _notify(db, "Brand Vault asset re-published, waiting for your approval",
                               f"{v.kind} {v.sku or '(brand)'} revision {v.revision}.", str(v.id))
             return "republished"
-        if v is None:
-            return "unknown_version"
         reason = data.get("retired_reason") or ""
+        if v is None:
+            # INT-N012: a retire that overtook its publish is kept as a tombstone, so the late publish (older sequence) is a duplicate
+            # instead of a version waiting for approval that the Vault has already withdrawn
+            if not all(k in data for k in ("asset_id", "revision", "kind", "sha256", "size", "mime")):
+                return "unknown_version"
+            v = VaultAssetVersion(vault_version_id=vid, vault_asset_id=data["asset_id"], revision=data["revision"],
+                                  sku=data.get("sku"), packaging_item_code=data.get("packaging_item_code"), kind=data["kind"],
+                                  slot=(data.get("meta") or {}).get("slot"), sha256=data["sha256"], size=data["size"],
+                                  mime=data["mime"], vault_status="retired", vault_approver=data.get("approver"),
+                                  vault_retired_reason=reason[:200], erp_decided_by="Brand Vault", erp_decided_at=_now(),
+                                  erp_status="superseded" if reason.startswith("superseded") else "retired", last_event_seq=seq)
+            try:
+                async with db.begin_nested():
+                    db.add(v)
+                    await db.flush()
+            except IntegrityError:
+                return "duplicate"
+            return "retired"
         v.last_event_seq, v.vault_status, v.vault_retired_reason = seq, "retired", reason[:200]
         superseded = reason.startswith("superseded")
         if v.erp_status == "pending_approval":
@@ -284,11 +316,11 @@ async def ingest_event(db: AsyncSession, ev: dict) -> str:
                           f"{v.kind} {v.sku or '(brand)'} revision {v.revision}: {reason or 'retired'}. It is no longer active.", str(v.id))
         return "retired"
     if name in ("request.created", "request.updated"):
-        return await _ingest_request(db, data)
+        return await _ingest_request(db, data, seq)
     return "ignored"
 
 
-async def _ingest_request(db: AsyncSession, data: dict) -> str:
+async def _ingest_request(db: AsyncSession, data: dict, seq: int = 0) -> str:
     try:
         rid = uuid.UUID(str(data.get("erp_ref")))
     except (ValueError, TypeError):
@@ -296,6 +328,8 @@ async def _ingest_request(db: AsyncSession, data: dict) -> str:
     r = (await db.execute(select(VaultRequest).where(VaultRequest.id == rid))).scalar_one_or_none()
     if r is None:
         return "unknown_request"
+    if seq and seq <= (r.last_event_seq or 0):     # INT-N012: an older echo (redelivery, or overtaken by a newer one) changes nothing
+        return "duplicate"
     st = data.get("status")
     # the Vault side moves a request forward; ERP-side decisions (accepted/rejected) are never overwritten by a stale echo
     forward = st in ("in_progress", "delivered") and r.status in ("open", "in_progress", "rejected") and (
@@ -308,6 +342,13 @@ async def _ingest_request(db: AsyncSession, data: dict) -> str:
                           f"Request {r.type} for {r.sku or 'the brand'} is delivered. Review and accept it.", str(r.id))
     if st == "rejected" and r.status in ("open", "in_progress"):   # the Vault declined it
         r.status, r.reject_reason = "rejected", data.get("reject_reason") or r.reject_reason
+    elif st in ("accepted", "rejected") and r.status == "delivered":
+        # INT-N012: the ERP's own decision, sent to the Vault before a crash lost the local commit, comes back: adopt it
+        r.status = st
+        if st == "rejected":
+            r.reject_reason = data.get("reject_reason") or r.reject_reason
+    if seq:
+        r.last_event_seq = seq
     r.vault_request_id, r.push_pending = data.get("id") or r.vault_request_id, False
     if data.get("delivered_version_id") is not None:
         r.delivered_vault_version_id = data["delivered_version_id"]
@@ -327,7 +368,7 @@ async def handle_webhook(db: AsyncSession, body: bytes, signature: str) -> str:
 
 async def poll_feed(db: AsyncSession, page: int = 200, max_pages: int = 50) -> dict:
     """Fallback (and catch-up) intake: read the commit-ordered feed from the stored cursor. Safe to run any time."""
-    st = await state(db)
+    st = await state(db, lock=True)     # INT-N013: one poll of a company at a time; the cursor only moves forward
     st.last_poll_at = _now()
     n = 0
     try:
@@ -335,8 +376,19 @@ async def poll_feed(db: AsyncSession, page: int = 200, max_pages: int = 50) -> d
             r = await _call("GET", "/v1/feed", params={"cursor": st.feed_cursor, "limit": page})
             if r.status_code != 200:
                 raise VaultError(502, f"Vault feed answered {r.status_code}")
-            body = r.json()
-            for ev in body["events"]:
+            try:
+                events = r.json()["events"]
+            except (ValueError, KeyError, TypeError):
+                raise VaultError(502, "The Vault feed answered without an events list") from None
+            if not isinstance(events, list):
+                raise VaultError(502, "The Vault feed answered without an events list")
+            for ev in events:
+                if not isinstance(ev, dict) or isinstance(ev.get("seq"), bool) or not isinstance(ev.get("seq"), int):
+                    # INT-N013: without a sequence the cursor cannot move past it; intake stops here openly (never skips silently)
+                    await _mismatch(db, "bad_event", None, "critical",
+                                    {"after_cursor": st.feed_cursor, "event": str(ev)[:200], "error": "event without an integer sequence"})
+                    raise VaultError(502, f"The Vault feed sent an event without a sequence after cursor {st.feed_cursor}; "
+                                          "intake stops there until it is corrected in the Vault.")
                 try:   # M60 INT-R010: one malformed event is parked as a manager difference, it never blocks the feed
                     async with db.begin_nested():
                         await ingest_event(db, ev)
@@ -345,7 +397,7 @@ async def poll_feed(db: AsyncSession, page: int = 200, max_pages: int = 50) -> d
                                     {"seq": ev.get("seq"), "event": str(ev.get("event"))[:80], "error": f"{type(e).__name__}: {e}"[:300]})
                 st.feed_cursor = max(st.feed_cursor, ev["seq"])
                 n += 1
-            if len(body["events"]) < page:
+            if len(events) < page:
                 break
         st.last_ok_at, st.last_error = _now(), None
     except VaultError as e:
@@ -387,11 +439,22 @@ async def approve_version(db: AsyncSession, vid: uuid.UUID, who: str, note: str 
         v.erp_status, v.storage_key = "checksum_failed", None
         await db.flush()
         raise HTTPException(409, "The stored file no longer matches its checksum. It was not activated.")
+    # INT-N011: approvals of one slot take turns (a second one sees the first one's activation)
+    await db.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(company_id::text || :k, 0)) FROM vault_asset_versions "
+                          "WHERE id = :i"), {"k": f"|vault-slot|{v.kind}|{v.sku or ''}|{v.slot or ''}", "i": v.id})
+    # a newer revision the Vault approved after its last word on this one wins (the Vault retires this one next). A revision the
+    # Vault re-approved later than the newer one (deliberate reactivation) may be approved again.
+    newer = (await db.execute(select(VaultAssetVersion.revision).where(
+        VaultAssetVersion.vault_asset_id == v.vault_asset_id, VaultAssetVersion.revision > v.revision,
+        VaultAssetVersion.vault_status == "approved", VaultAssetVersion.last_event_seq > v.last_event_seq).limit(1))).scalar()
+    if newer is not None:
+        raise HTTPException(409, f"A newer revision ({newer}) of this asset is approved in the Vault; this older one cannot become active.")
     same_slot = and_(VaultAssetVersion.erp_status == "active", VaultAssetVersion.kind == v.kind, VaultAssetVersion.id != v.id,
                      VaultAssetVersion.sku == v.sku if v.sku is not None else VaultAssetVersion.sku.is_(None),
                      VaultAssetVersion.slot == v.slot if v.slot is not None else VaultAssetVersion.slot.is_(None))
     for old in (await db.execute(select(VaultAssetVersion).where(same_slot))).scalars():
         old.erp_status, old.erp_decision_note, old.updated_at = "superseded", f"superseded by revision {v.revision}", _now()
+    await db.flush()                    # superseded first: one active version per slot is a unique index
     v.erp_status, v.erp_decided_by, v.erp_decided_at = "active", who, _now()
     v.erp_decision_note, v.updated_at = (note[:400] or None), _now()
     await db.flush()
@@ -603,13 +666,15 @@ ALL_FIELDS = frozenset({"name", "price", "image", "listing"})
 
 
 async def reconcile_cards(db: AsyncSession, source: str, cards: list[dict], fields=frozenset({"name", "price", "image"}),
-                          price_basis: str = "selling", expected_skus: Optional[set] = None) -> dict:
+                          price_basis: str = "selling", expected_skus: Optional[set] = None,
+                          expected_stock: Optional[dict] = None) -> dict:
     """Compare a product card list [{sku, name, price, image_sha256}] of CONNECT, the Shop or a web-shop channel with ERP (name, price)
     and the active Vault media (image). Name/price/stock belong to ERP, images to the Vault: any difference is reported, never corrected.
     `fields` limits the comparison to what the channel really carries ("listing" also reports a listed product that is no longer active).
     `price_basis` "rrp" compares against the company RRP (dealer tier / retail prices are never compared) and skips a card or product without one.
     M60 INT-R013: a SKU carried by more than one card is card_duplicate_sku; a SKU of `expected_skus` (what the channel should list) without
-    any card is card_missing."""
+    any card is card_missing. INT-N014: an active ERP product listed although the channel should not carry it is card_unexpected_listing;
+    with "stock" in `fields`, a listed quantity other than `expected_stock` (what the ERP offers for sale) is card_stock_mismatch."""
     from collections import Counter
 
     from app.models.dealer_network import DealerPriceGuide
@@ -628,6 +693,11 @@ async def reconcile_cards(db: AsyncSession, source: str, cards: list[dict], fiel
         else:
             if "listing" in fields and not p.is_active:
                 found.append(("card_inactive_product", "warning", {"erp_active": False}))
+            elif "listing" in fields and expected_skus is not None and sku not in expected_skus:
+                found.append(("card_unexpected_listing", "warning", {"mapped_to_channel": False}))
+            if ("stock" in fields and expected_stock is not None and sku in expected_stock and c.get("stock") is not None
+                    and _dec(c.get("stock")) != Decimal(expected_stock[sku])):
+                found.append(("card_stock_mismatch", "warning", {"erp": expected_stock[sku], "card": str(_dec(c.get("stock")))}))
             if "name" in fields and (c.get("name") or "") != p.name:
                 found.append(("card_name_mismatch", "warning", {"erp": p.name, "card": c.get("name")}))
             expected = _dec(rrp.get(p.id)) if price_basis == "rrp" else _dec(p.selling_price)
@@ -683,9 +753,11 @@ async def channel_cards(db: AsyncSession, platform: str) -> tuple[list[dict], fr
     return cards, frozenset({"listing", "price"} if push_price else {"listing"})
 
 
-async def _live_listing(platform: str) -> Optional[list[str]]:
-    """M60 INT-R012: the SKUs the channel really lists, read back from the channel. None = it cannot be read back (not set up, or no
-    read API in the ERP: Jumia). A read failure raises (the channel's result shows the error; nothing is assumed)."""
+async def _live_listing(platform: str) -> Optional[list[dict]]:
+    """M60 INT-R012: the SKUs the channel really lists, read back from the channel: [{sku, stock}]. None = it cannot be read back (not
+    set up, or no read API in the ERP: Jumia). A read failure raises (the channel's result shows the error; nothing is assumed).
+    INT-N014: WooCommerce also reports each item's stock (when it manages stock). Shopify's variant quantity is the sum over all
+    locations while the ERP sets one location, so it is not compared (stock None)."""
     from app.services import ecommerce_platforms as ep
     p = ep.get(platform)
     if platform not in ("SHOPIFY", "WOOCOMMERCE") or p is None or not p.configured():
@@ -695,7 +767,25 @@ async def _live_listing(platform: str) -> Optional[list[str]]:
         items = await (client.variants() if platform == "SHOPIFY" else client.stock_keepers())
     finally:
         await client.aclose()
-    return [s for s in ((i.get("sku") or "").strip() for i in items) if s]
+    out = []
+    for i in items:
+        sku = (i.get("sku") or "").strip()
+        if sku:
+            out.append({"sku": sku, "stock": i.get("stock") if platform == "WOOCOMMERCE" and i.get("manage_stock") else None})
+    return out
+
+
+async def _expected_stock(db: AsyncSession, platform: str) -> Optional[dict]:
+    """INT-N014: what the ERP offers the channel for sale per SKU (the quantity its stock push sends); None without a stock warehouse."""
+    from app.models.master import Product
+    from app.services.ecommerce_import import available_by_product
+    wh = getattr(settings, f"{platform}_WAREHOUSE_ID", "") or ""
+    try:
+        wid = uuid.UUID(wh)
+    except ValueError:
+        return None
+    avail = await available_by_product(db, wid)
+    return {p.sku: int(Decimal(str(avail.get(p.id, 0)))) for p in (await db.execute(select(Product))).scalars()}
 
 
 async def reconcile_published(db: AsyncSession, sources=PUBLISHED_SOURCES, builders: Optional[dict] = None) -> dict:
@@ -707,7 +797,7 @@ async def reconcile_published(db: AsyncSession, sources=PUBLISHED_SOURCES, build
     out: dict[str, Any] = {}
     for src in sources:
         try:
-            expected, read_back = None, "not_available"
+            expected, stock, read_back = None, None, "not_available"
             if builders and src in builders:
                 cards, fields, basis = await builders[src](db)
             elif src == "connect":
@@ -718,8 +808,11 @@ async def reconcile_published(db: AsyncSession, sources=PUBLISHED_SOURCES, build
                 live = await _live_listing(src.upper())
                 if live is not None:
                     expected = {c["sku"] for c in cards if c.get("active")}
-                    cards, fields, read_back = [{"sku": sku, "name": None, "price": None} for sku in live], frozenset({"listing"}), "live"
-            out[src] = {**await reconcile_cards(db, src, cards, fields, basis, expected), "read_back": read_back}
+                    if any(i["stock"] is not None for i in live):
+                        stock = await _expected_stock(db, src.upper())
+                    cards = [{"sku": i["sku"], "name": None, "price": None, "stock": i["stock"]} for i in live]
+                    fields, read_back = frozenset({"listing", "stock"} if stock is not None else {"listing"}), "live"
+            out[src] = {**await reconcile_cards(db, src, cards, fields, basis, expected, stock), "read_back": read_back}
         except Exception as e:  # noqa: BLE001 - one channel never stops the others
             log.exception("published card reconcile failed for %s", src)
             out[src] = {"error": type(e).__name__}
@@ -736,6 +829,7 @@ async def decide_mismatch(db: AsyncSession, mid: uuid.UUID, decision: str, note:
         raise HTTPException(409, "Already decided")
     m.status = "dismissed" if decision == "dismiss" else "resolved"
     m.decision, m.decision_note, m.decided_by, m.decided_at = decision, note[:400], who, _now()
+    await db.flush()                    # INT-N013: the decision is what the next intake checks against (no autoflush)
     return m
 
 

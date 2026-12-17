@@ -746,3 +746,207 @@ async def test_r012_r013_shop_cards_are_read_back_duplicates_and_missing_listing
     kinds = {(r[0], r[1]) for r in await _sql("SELECT kind, sku FROM vault_mismatches WHERE source = 'woocommerce' AND "
                                               "(sku LIKE :p OR sku = :f)", p=f"POVU-RBK-%{s}", f=f"POVU-NOT-IN-ERP-{s}")}
     assert kinds == {("card_duplicate_sku", a), ("card_missing", b), ("card_unknown_sku", f"POVU-NOT-IN-ERP-{s}")}, kinds
+
+
+# ── M60.S05 third integrator audit: INT-N011..N013 ──────────────────────────────────────────────────────────────────
+
+async def _ingested(w, *versions):
+    """Feed the publish events of `versions` in order (each a later Vault sequence), as the feed delivers them."""
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import brand_vault_service as S
+    with company_context(w["A"]):
+        async with AsyncSessionLocal() as db:
+            for i, v in enumerate(versions, 1):
+                ev = {"seq": 30_000_000 + i, "event": "asset_version.published", "data": v}
+                assert await S.ingest_event(db, ev) == "created"
+            await db.commit()
+    return [(await _sql("SELECT id FROM vault_asset_versions WHERE vault_version_id = :v", v=v["id"]))[0][0] for v in versions]
+
+
+@DB
+async def test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older(world, vault):
+    """INT-N011: each approval locked only its own version row, so two revisions of one slot approved at the same time both became
+    active (neither saw the other's uncommitted activation), and an older revision approved after the newer one replaced it for good
+    (the Vault's later 'superseded' retire of the older one is not applied to an active version). Approvals of one slot now take
+    turns, an older revision is refused once a newer one is approved in the Vault, and one active version per slot is a DB rule."""
+    from fastapi import HTTPException
+    from sqlalchemy.exc import IntegrityError
+
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import brand_vault_service as S
+    w, s = world, world["s"]
+    keys = await _connect(w, vault)
+    sku = f"POVU-DSC-5L-{s}"
+    await _push(w, vault)
+    v1 = await _vault_publish(vault, keys, sku, slot="n011", body=PNG + b"n011-rev1")
+    v2 = await _vault_publish(vault, keys, sku, slot="n011", body=PNG + b"n011-rev2")
+    assert v1["asset_id"] == v2["asset_id"] and v2["revision"] > v1["revision"]
+    r1, r2 = await _ingested(w, v1, v2)                     # the Vault's retire of revision 1 has not arrived yet
+    with company_context(w["A"]):
+        async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+            assert (await S.approve_version(a, r2, "POVU Manager")).erp_status == "active"
+            race = asyncio.create_task(S.approve_version(b, r1, "POVU Manager 2"))
+            await _wait_for_a_blocked_lock(race)
+            await a.commit()
+            with pytest.raises(HTTPException) as e:
+                await race
+            assert e.value.status_code == 409 and "newer revision" in e.value.detail
+            await b.rollback()
+    rows = await _sql("SELECT id, erp_status FROM vault_asset_versions WHERE slot = 'n011' AND sku = :s", s=sku)
+    assert {r[0] for r in rows if r[1] == "active"} == {r2}, rows
+    with pytest.raises(IntegrityError):                     # the database keeps one active version per slot as well
+        await _sql("UPDATE vault_asset_versions SET erp_status = 'active' WHERE id = :i", i=r1)
+
+
+@DB
+async def test_n012_a_retire_before_its_publish_and_a_stale_request_echo_change_nothing(world, vault):
+    """INT-N012: a retire of a version the ERP had not seen yet was dropped (unknown_version), so the late publish of that version then
+    created a version waiting for approval although the Vault had already retired it. A request update carried no order: an older
+    echo re-opened a request the Vault had rejected. An echo of the ERP's own accept/reject (sent before a crash lost the local
+    commit) is now adopted."""
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.models.m60_brand_vault import VaultRequest
+    from app.services import brand_vault_service as S
+    w, s = world, world["s"]
+    keys = await _connect(w, vault)
+    sku = f"POVU-DSC-5L-{s}"
+    await _push(w, vault)
+    v = await _vault_publish(vault, keys, sku, slot="n012", body=PNG + b"n012")
+    base = 10_000_000
+    with company_context(w["A"]):
+        async with AsyncSessionLocal() as db:
+            retired = {**v, "status": "retired", "retired_reason": "withdrawn by POVU brand team"}
+            assert await S.ingest_event(db, {"seq": base + 2, "event": "asset_version.retired", "data": retired}) == "retired"
+            assert await S.ingest_event(db, {"seq": base + 1, "event": "asset_version.published", "data": v}) == "duplicate"
+            await db.commit()
+        row = (await _sql("SELECT erp_status, vault_status FROM vault_asset_versions WHERE vault_version_id = :v", v=v["id"]))
+        assert [tuple(r) for r in row] == [("retired", "retired")]
+        async with AsyncSessionLocal() as db:
+            r = await S.create_request(db, type="image_needed", sku=sku, due_date=None, requester="POVU Marketing")
+            await db.commit()
+            rid = r.id
+            echo = {"erp_ref": str(rid), "id": r.vault_request_id or 1}
+            assert await S.ingest_event(db, {"seq": base + 50, "event": "request.updated", "data": {**echo, "status": "rejected"}}) \
+                == "request_updated"
+            assert await S.ingest_event(db, {"seq": base + 40, "event": "request.updated", "data": {**echo, "status": "in_progress"}}) \
+                == "duplicate"
+            assert (await db.get(VaultRequest, rid)).status == "rejected"
+            assert await S.ingest_event(db, {"seq": base + 60, "event": "request.updated",
+                                             "data": {**echo, "status": "delivered", "delivered_version_id": v["id"]}}) == "request_updated"
+            assert (await db.get(VaultRequest, rid)).status == "delivered"
+            # the ERP accepted it in the Vault, then crashed before its own commit: the echo carries the decision
+            assert await S.ingest_event(db, {"seq": base + 70, "event": "request.updated", "data": {**echo, "status": "accepted"}}) \
+                == "request_updated"
+            assert (await db.get(VaultRequest, rid)).status == "accepted"
+            await db.commit()
+
+
+@DB
+async def test_n013_feed_polls_take_turns_malformed_events_stop_the_feed_openly_and_a_resolved_difference_can_recur(world, vault, monkeypatch):
+    """INT-N013: two polls moved the stored cursor without a lock; an event without a sequence crashed the whole cycle (outside the
+    try); a difference once resolved was never raised again; two first runs of a company raced on its state row."""
+    from sqlalchemy import select
+
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.models.m60_brand_vault import VaultMismatch
+    from app.services import brand_vault_service as S
+    w, s = world, world["s"]
+    await _connect(w, vault)
+    base = ((await _sql("SELECT feed_cursor FROM vault_sync_state WHERE company_id = :c", c=w["A"])) or [(0,)])[0][0]
+    feed = {"body": None, "upto": base + 3}
+
+    async def fake(method, path, params=None, **kw):
+        b = feed["body"]
+        if b is None:                                       # events after the cursor asked for, up to "upto"
+            b = {"events": [{"seq": k, "event": "povu.noop", "data": {}} for k in range(params["cursor"] + 1, feed["upto"] + 1)]}
+        return httpx.Response(200, content=b) if isinstance(b, bytes) else httpx.Response(200, json=b)
+    monkeypatch.setattr(S, "_call", fake)
+    with company_context(w["A"]):
+        async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+            assert (await S.poll_feed(a))["cursor"] == base + 3
+            feed["upto"] = base + 1                         # a second poll that starts from the old cursor must not move it back
+            race = asyncio.create_task(S.poll_feed(b))
+            await _wait_for_a_blocked_lock(race)
+            await a.commit()
+            await race
+            await b.commit()
+        async with AsyncSessionLocal() as db:
+            cur = (await S.state(db)).feed_cursor
+            assert cur == base + 3
+            for bad in ({"events": [{"event": "asset_version.published", "data": {}}]}, {"events": ["x"]}, {"rows": []}, b"not json"):
+                feed["body"] = bad
+                out = await S.poll_feed(db)
+                assert "error" in out and (await S.state(db)).feed_cursor == cur, (bad, out)
+            assert (await db.execute(select(VaultMismatch).where(VaultMismatch.kind == "bad_event",
+                                                                 VaultMismatch.status == "open"))).scalars().first()
+            await db.commit()
+            # a difference sent back to be fixed at its source that is still there is raised again; one accepted as it is stays quiet
+            d = {"n013": s}
+            m = await S._mismatch(db, "card_price_mismatch", f"POVU-N013-{s}", "critical", d)
+            await S.decide_mismatch(db, m.id, "fix_in_source", "fixed at the source", "POVU Manager")
+            again = await S._mismatch(db, "card_price_mismatch", f"POVU-N013-{s}", "critical", d)
+            assert again is not None and again.id != m.id
+            await S.decide_mismatch(db, again.id, "dismiss", "known and accepted", "POVU Manager")
+            assert await S._mismatch(db, "card_price_mismatch", f"POVU-N013-{s}", "critical", d) is None
+            await db.commit()
+    cn = uuid.uuid4()
+    await _sql("INSERT INTO companies (id, name, short_code, country, base_currency, is_active, is_default, created_at, updated_at) "
+               "VALUES (:i, 'POVU Demo Rwanda Ltd', :c, 'Rwanda', 'RWF', true, false, now(), now())", i=cn, c=f"RW{s[:4]}".upper())
+    with company_context(cn):
+        async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+            first = await S.state(a)
+            race = asyncio.create_task(S.state(b))
+            await _wait_for_a_blocked_lock(race)
+            await a.commit()
+            assert (await race).id == first.id
+            await b.commit()
+
+
+@DB
+async def test_n014_the_shop_listing_an_unmapped_product_and_a_stock_level_other_than_the_erps_are_raised(world, vault, monkeypatch):
+    """INT-N014: the WooCommerce read-back compared only which SKUs are listed. An active ERP product the shop lists although it is not
+    mapped to this channel passed unseen, and the stock the shop shows was never compared with what the ERP offers for sale."""
+    from app.core import provider_http
+    from app.core.config import settings
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import brand_vault_service as S
+    from tests.provider_sim import woocommerce_app
+    w, s = world, world["s"]
+    await _connect(w, vault)
+    mapped, extra = f"POVU-N14-M-{s}", f"POVU-N14-X-{s}"
+    for sku in (mapped, extra):
+        await _sql("INSERT INTO products (id, sku, name, category, uom, units_per_carton, reorder_point, is_active, selling_price, created_at, "
+                   "updated_at) VALUES (gen_random_uuid(), :s, 'POVU Read-back', 'HOUSEHOLD', 'PCS', 1, 0, true, 100, now(), now())", s=sku)
+    await _sql("INSERT INTO ecommerce_product_mappings (id, source_platform, external_product_id, external_sku, product_id, sync_status, "
+               "created_at, updated_at) SELECT gen_random_uuid(), 'WOOCOMMERCE', CAST(:s AS varchar), CAST(:s AS varchar), id, 'SYNCED', now(), "
+               "now() FROM products WHERE sku = :s", s=mapped)
+    wh = uuid.uuid4()
+    await _sql("INSERT INTO warehouses (id, code, name, warehouse_type, is_active, company_id, created_at, updated_at) VALUES "
+               "(:i, :c, 'POVU web warehouse', 'FINISHED_GOODS', true, :co, now(), now())", i=wh, c=f"WEB-N14-{s}", co=w["A"])
+    woo = woocommerce_app.create_woocommerce_app()
+
+    class _Both(httpx.AsyncBaseTransport):
+        async def handle_async_request(self, request):
+            if request.url.host == "woo-sim.test":
+                return await httpx.ASGITransport(app=woo).handle_async_request(request)
+            return await _via(vault, request)
+    provider_http.set_test_transport(_Both())
+    for k, v in {"WOOCOMMERCE_SITE_URL": woocommerce_app.BASE, "WOOCOMMERCE_CONSUMER_KEY": woocommerce_app.SIM_KEY,
+                 "WOOCOMMERCE_CONSUMER_SECRET": woocommerce_app.SIM_SECRET, "WOOCOMMERCE_WAREHOUSE_ID": str(wh)}.items():
+        monkeypatch.setattr(settings, k, v)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=woo), base_url=woocommerce_app.BASE) as c:
+        await c.post("/_sim/products", json={"id": 41, "sku": mapped, "manage_stock": True, "stock_quantity": 7})   # ERP offers 0
+        await c.post("/_sim/products", json={"id": 42, "sku": extra, "manage_stock": True, "stock_quantity": 0})
+    with company_context(w["A"]):
+        async with AsyncSessionLocal() as db:
+            out = await S.reconcile_published(db, sources=("woocommerce",))
+            await db.commit()
+    assert out["woocommerce"]["read_back"] == "live", out
+    kinds = {(r[0], r[1]) for r in await _sql("SELECT kind, sku FROM vault_mismatches WHERE source = 'woocommerce' AND sku LIKE :p",
+                                              p=f"POVU-N14-%{s}")}
+    assert kinds == {("card_unexpected_listing", extra), ("card_stock_mismatch", mapped)}, kinds

@@ -1,0 +1,471 @@
+{
+  "sha": "b536d62f54fe477fd305f71bd1f335a15b6544cb",
+  "code_state_start": {
+    "sha": "b536d62f54fe477fd305f71bd1f335a15b6544cb",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/models/m60_brand_vault.py",
+      " M backend/app/models/utility_management.py",
+      " M backend/app/services/brand_vault_service.py",
+      " M backend/app/services/edge_ingest.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/integration_usage_service.py",
+      " M backend/app/services/utility_reading_service.py",
+      " M backend/app/services/woocommerce_service.py",
+      " M backend/tests/test_m60_brand_vault_db.py",
+      " M backend/tests/test_m60_edge_ingest_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/alembic/versions/20270128_0350_vault_slot_requests_mismatch_keys.py",
+      "?? backend/alembic/versions/20270129_0360_utility_reading_unique_time.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "b536d62f54fe477fd305f71bd1f335a15b6544cb",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/models/m60_brand_vault.py",
+      " M backend/app/models/utility_management.py",
+      " M backend/app/services/brand_vault_service.py",
+      " M backend/app/services/edge_ingest.py",
+      " M backend/app/services/integration_console_service.py",
+      " M backend/app/services/integration_usage_service.py",
+      " M backend/app/services/utility_reading_service.py",
+      " M backend/app/services/woocommerce_service.py",
+      " M backend/tests/test_m60_brand_vault_db.py",
+      " M backend/tests/test_m60_edge_ingest_db.py",
+      " M backend/tests/test_m60_integration_platform_db.py",
+      "?? backend/alembic/versions/20270128_0350_vault_slot_requests_mismatch_keys.py",
+      "?? backend/alembic/versions/20270129_0360_utility_reading_unique_time.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "GATE_S3_SERVICE",
+    "LOAD_OPTIMIZER_TEST_URL",
+    "M51_S3_TEST_ENDPOINT",
+    "M51_S3_TEST_KEY",
+    "M51_S3_TEST_SECRET",
+    "MQTT_TEST_BROKER_URL",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SMTP_TEST_SERVER",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m74_tmpl",
+  "s3_service": "moto_server SigV4-enforcing 127.0.0.1:9011",
+  "totals": {
+    "PASS": 17,
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "file": "test_m08_s03_t003_qc_finance_closure.py",
+      "flags": [
+        "M08_S03_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M08_S03_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m08_s03_t003_23bc1b6df736be01a9a5e464",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m08_s03_t003_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "26 passed, 12 warnings in 15.38s",
+      "counts": {
+        "passed": 26
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m17_s02_t005_mqtt_db.py",
+      "flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m17_s02_t005_92a0ec15f60a3885f0acaacd",
+      "needs_db2": false,
+      "prep": false,
+      "services": [
+        "MQTT_TEST_BROKER_URL"
+      ],
+      "class": "SERVICE_REQUIRED",
+      "note": "MQTT_TEST_BROKER_URL: MQTT broker (Mosquitto), e.g. mqtt://127.0.0.1:51883",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m17_s02_t005_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 failed, 4 warnings in 22.74s",
+      "counts": {
+        "failed": 1
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m17_s02_t005_mqtt_db.py:70: in test_broker_messages_flow_into_native_iot_ingest\nE   AssertionError: {'enabled': True, 'connected': False, 'broker': 'mqtt://127.0.0.1:41883', 'topics': ['fmcg-test-87c81d50ae/#'], ...}\nE   assert False",
+      "status": "FAIL",
+      "tail": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________ test_broker_messages_flow_into_native_iot_ingest _______________\ntests\\test_m17_s02_t005_mqtt_db.py:70: in test_broker_messages_flow_into_native_iot_ingest\n    assert await _until(lambda: _true(mqtt_bridge.STATUS[\"connected\"]), 10), mqtt_bridge.STATUS\nE   AssertionError: {'enabled': True, 'connected': False, 'broker': 'mqtt://127.0.0.1:41883', 'topics': ['fmcg-test-87c81d50ae/#'], ...}\nE   assert False\n============================== warnings summary ===============================\ntests/test_m17_s02_t005_mqtt_db.py::test_broker_messages_flow_into_native_iot_ingest\n  <home>\\Desktop\\fmcg-erp-system\\backend\\tests\\test_m17_s02_t005_mqtt_db.py:56: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)\n    device = IoTDevice(device_code=device_code, name=\"Synthetic gateway\", protocol=IoTDeviceProtocol.MQTT,\n\ntests/test_m17_s02_t005_mqtt_db.py::test_broker_messages_flow_into_native_iot_ingest\ntests/test_m17_s02_t005_mqtt_db.py::test_broker_messages_flow_into_native_iot_ingest\ntests/test_m17_s02_t005_mqtt_db.py::test_broker_messages_flow_into_native_iot_ingest\n  <home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\sqlalchemy\\sql\\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 4 warnings in 22.74s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    },
+    {
+      "file": "test_m17_s02_t005_shopify_db.py",
+      "flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m17_s02_t005_871fe14ca5590156936df62c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m17_s02_t005_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 1 warning in 12.21s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m21_s05_t003_costing_integration_db.py",
+      "flags": [
+        "M21_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M21_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m21_s05_t003_1bc8da05a3e38c703fcb2ad7",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m21_s05_t003_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 1 warning in 12.74s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m36_s05_t003_integration_console_db.py",
+      "flags": [
+        "M36_S05_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M36_S05_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m36_s05_t003_82b2f6bdd576f44ed0c19652",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m36_s05_t003_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "2 passed, 1 warning in 15.15s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_chemical_kpi_scope.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_bc849f17085c62dba898",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 1 warning in 12.19s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t003_followups_db.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_fe025cae0702cad3f3bb",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "12 passed, 4 warnings in 37.34s",
+      "counts": {
+        "passed": 12
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_brand_vault_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_9272ff84a54f0dbbe2f3",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "16 passed, 165 warnings in 62.02s (0:01:02)",
+      "counts": {
+        "passed": 16
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_edge_ingest_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_fd044b82af632d626780",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 75 warnings in 22.05s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g1b_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_af1bb057b9419d08ae1d",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 1 warning in 19.26s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g4_sync_targets_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_2691ed8513906b88c9c4",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "8 passed, 1 warning in 14.96s",
+      "counts": {
+        "passed": 8
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g5_dispatch_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_1214214f517e9fb412bc",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 1 warning in 14.17s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g5_jumia_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_fd8e4345eee5f5d4e651",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 9 warnings in 13.19s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g5_shopify_reconcile_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_578c916b8efb34479239",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 82 warnings in 36.98s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g5_woocommerce_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c1cb5707439af222bff7",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 79 warnings in 37.71s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g7b_claims_vault_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_a480a03658f4a323403a",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 14 warnings in 23.99s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_integration_migrations_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_22b8d95a435d48e3e73a",
+      "needs_db2": false,
+      "prep": true,
+      "services": [],
+      "class": "RUN",
+      "note": "legacy prep: downgrade/seed/upgrade",
+      "summary": "2 passed in 2.11s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_integration_platform_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_651f95dbf8aab4bc03bd",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "17 passed, 6 warnings in 20.27s",
+      "counts": {
+        "passed": 17
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

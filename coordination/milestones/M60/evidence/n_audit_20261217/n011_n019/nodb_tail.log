@@ -1,0 +1,12 @@
+## first run (catalogue entry for the new 409 text missing)
+SHA b536d62f54fe477fd305f71bd1f335a15b6544cb tree_dirty=[ M backend/app/models/m60_brand_vault.py  M backend/app/models/utility_management.py  M backend/app/services/brand_vault_service.py  M backend/app/services/edge_ingest.py  M backend/app/services/integration_console_service.py  M backend/app/services/integration_usage_service.py  M backend/app/services/utility_reading_service.py  M backend/app/services/woocommerce_service.py ?? backend/alembic/versions/20270128_0350_vault_slot_requests_mismatch_keys.py ?? backend/alembic/versions/20270129_0360_utility_reading_unique_time.py ]
+FAILED tests/test_m52_backend_message_catalog.py::test_every_backend_text_is_in_the_catalogue
+1 failed, 2810 passed, 1349 skipped, 20158 warnings in 177.89s (0:02:57)
+exit 1
+FAILED tests/test_m52_backend_message_catalog.py::test_every_backend_text_is_in_the_catalogue
+## after adding the catalogue entry (en/sw/tr)
+SHA b536d62f54fe477fd305f71bd1f335a15b6544cb tree_dirty=[ M backend/app/models/m60_brand_vault.py  M backend/app/models/utility_management.py  M backend/app/services/brand_vault_service.py  M backend/app/services/edge_ingest.py  M backend/app/services/integration_console_service.py  M backend/app/services/integration_usage_service.py  M backend/app/services/utility_reading_service.py  M backend/app/services/woocommerce_service.py ?? backend/alembic/versions/20270128_0350_vault_slot_requests_mismatch_keys.py ?? backend/alembic/versions/20270129_0360_utility_reading_unique_time.py ]
+2811 passed, 1349 skipped, 20158 warnings in 181.27s (0:03:01)
+exit 0
+## frontend type-check
+i18n split: up to date

@@ -203,3 +203,127 @@ async def test_a04_a05_only_the_meter_register_reaches_the_meter_and_a_backdated
         assert [Decimal(r.raw_value) for r in got] == [100, 150, 200]
         assert [None if r.interval_consumption is None else Decimal(r.interval_consumption) for r in got] == [None, 50, 50]
         await db.rollback()
+
+
+async def _meter(db, ep, s, collector_id=None):
+    from app.models.utility_management import DeviceType, ReadingType, UtilityDevice, UtilityType
+    meter = UtilityDevice(device_code=f"UM-{s}", name=f"POVU incomer {s}", device_type=DeviceType.METER,
+                          utility_type=UtilityType.ELECTRICITY, unit_of_measure="kWh", reading_type=ReadingType.CUMULATIVE)
+    db.add(meter)
+    await db.flush()
+    await ep.edge_configure_device(f"POVU-EM-{s}", ep.EdgeDeviceConfigIn(template="energy_meter", protocol="modbus_tcp", host="10.0.0.9",
+                                   port=502, machine_id=f"INC-{s}", utility_device_id=meter.id, collector_id=collector_id), db=db, _=None)
+    return meter
+
+
+@pytest.mark.asyncio
+async def test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading():
+    """INT-N016: the batch's collector id was never compared with the device binding, so any collector could write any device's
+    readings; meter forwarding followed the template the message claimed (a meter message without it reached no meter, a
+    non-meter message with it could); the same message id with another body was answered duplicate (the changed reading was lost
+    without a trace); and any database error was reported as a duplicate, so the collector dropped readings never stored."""
+    from datetime import datetime, timezone
+    from sqlalchemy import func, select
+    from app.api.v1.endpoints import iot as ep
+    from app.db.session import AsyncSessionLocal
+    from app.models.iot import SensorDataPoint
+    from app.models.utility_management import UtilityReading
+    from app.services import edge_ingest
+    from app.services.edge_ingest import EdgeBatchIn
+    s = uuid.uuid4().hex[:6]
+    code = f"POVU-EM-{s}"
+    ts = datetime(2026, 12, 17, 6, 0, tzinfo=timezone.utc).isoformat()
+
+    def msg(i, value, template=None):
+        m = {"message_id": f"n016-{i}-{s}", "device_code": code,
+             "readings": [{"machine_id": f"INC-{s}", "metric_name": "energy_kwh", "value": value, "unit": "kWh", "recorded_at": ts}]}
+        return {**m, "template": template} if template else m
+    async with AsyncSessionLocal() as db:
+        meter = await _meter(db, ep, s, collector_id=f"edge-gate-{s}")
+        await db.commit()
+        # another collector cannot write this device
+        r = (await ep.edge_ingest(EdgeBatchIn(collector_id="edge-1", items=[msg(1, 100)]), db=db, _=None))["results"][0]
+        assert r["status"] == "rejected" and "collector" in r["error"], r
+        # its own collector can; the message claims no template, the server's energy_meter forwards the reading to the meter
+        r = (await ep.edge_ingest(EdgeBatchIn(collector_id=f"edge-gate-{s}", items=[msg(1, 100)]), db=db, _=None))["results"][0]
+        assert r["status"] == "accepted", r
+        n = (await db.execute(select(func.count()).select_from(UtilityReading).where(UtilityReading.device_id == meter.id))).scalar()
+        assert n == 1
+        # the same id with another body is a conflict, not a duplicate
+        r = (await ep.edge_ingest(EdgeBatchIn(collector_id=f"edge-gate-{s}", items=[msg(1, 999)]), db=db, _=None))["results"][0]
+        assert r["status"] == "conflict", r
+        r = (await ep.edge_ingest(EdgeBatchIn(collector_id=f"edge-gate-{s}", items=[msg(1, 100)]), db=db, _=None))["results"][0]
+        assert r["status"] == "duplicate", r
+
+        # a database error that is not this message stored already is an error the collector retries, not a duplicate
+        real = edge_ingest.ingest_reading
+
+        async def broken(db_, reading, **kw):
+            from sqlalchemy.exc import IntegrityError
+            raise IntegrityError("INSERT", {}, Exception("check constraint violated"))
+        edge_ingest.ingest_reading = broken
+        try:
+            r = (await ep.edge_ingest(EdgeBatchIn(collector_id=f"edge-gate-{s}", items=[msg(2, 120)]), db=db, _=None))["results"][0]
+        finally:
+            edge_ingest.ingest_reading = real
+        assert r["status"] == "error", r
+        r = (await ep.edge_ingest(EdgeBatchIn(collector_id=f"edge-gate-{s}", items=[msg(2, 120)]), db=db, _=None))["results"][0]
+        assert r["status"] == "accepted", r
+        assert (await db.execute(select(func.count()).select_from(SensorDataPoint).where(SensorDataPoint.machine_id == f"INC-{s}"))).scalar() == 2
+
+
+@pytest.mark.asyncio
+async def test_n017_readings_of_one_meter_take_turns_and_an_inserted_reading_rechecks_the_next_jump():
+    """INT-N017: two readings of one cumulative meter stored at the same time both took the same previous reading (both intervals
+    counted the same consumption) and nothing kept one reading per meter and time; a reading inserted before an existing one
+    recomputed that reading's interval but not its jump check, so an approved reading kept an implausible interval."""
+    import asyncio
+    from datetime import datetime, timedelta, timezone
+    from decimal import Decimal
+    from sqlalchemy import select, text
+    from sqlalchemy.exc import IntegrityError
+    from app.api.v1.endpoints import iot as ep
+    from app.db.session import AsyncSessionLocal
+    from app.models.utility_management import UtilityReading, ValidatedStatus
+    from app.schemas.utility_management import UtilityReadingCreate
+    from app.services import utility_reading_service as urs
+    s = uuid.uuid4().hex[:6]
+    t0 = datetime(2026, 12, 17, 8, 0, tzinfo=timezone.utc)
+
+    def rd(meter, h, v):
+        return UtilityReadingCreate(device_id=meter.id, reading_datetime=t0 + timedelta(hours=h), raw_value=Decimal(v), unit_of_measure="kWh")
+    async with AsyncSessionLocal() as db:
+        meter = await _meter(db, ep, s)
+        await urs.ingest_reading(db, rd(meter, 0, 1000))
+        await db.commit()
+    # two readings at once: the second waits for the first and takes it as its previous reading
+    async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+        await urs.ingest_reading(a, rd(meter, 2, 1100))
+        race = asyncio.create_task(urs.ingest_reading(b, rd(meter, 4, 1200)))
+        for _ in range(100):
+            await asyncio.sleep(0.05)
+            async with AsyncSessionLocal() as w:
+                if (await w.execute(text("SELECT count(*) FROM pg_stat_activity WHERE wait_event_type = 'Lock' "
+                                         "AND datname = current_database()"))).scalar():
+                    break
+        assert not race.done()
+        await a.commit()
+        await race
+        await b.commit()
+    async with AsyncSessionLocal() as db:
+        got = (await db.execute(select(UtilityReading).where(UtilityReading.device_id == meter.id)
+                                .order_by(UtilityReading.reading_datetime))).scalars().all()
+        assert [None if r.interval_consumption is None else Decimal(r.interval_consumption) for r in got] == [None, 100, 100]
+        with pytest.raises(IntegrityError):                 # one reading per meter and time is a database rule as well
+            await db.execute(text("INSERT INTO utility_readings (id, reading_no, device_id, reading_datetime, raw_value, unit_of_measure, "
+                                  "source_method, quality, is_anomaly, validated_status, created_at, updated_at) VALUES (gen_random_uuid(), "
+                                  ":n, :d, :t, 1, 'kWh', 'MANUAL', 'GOOD', false, 'PENDING', now(), now())"),
+                             {"n": f"N017-{s}", "d": meter.id, "t": t0 + timedelta(hours=2)})
+        await db.rollback()
+        # a reading inserted at 3h of 101 makes the 4h interval (1200 - 101) a jump far above the threshold: back to review
+        await urs.ingest_reading(db, rd(meter, 3, 101))
+        await db.commit()
+        nxt = (await db.execute(select(UtilityReading).where(UtilityReading.device_id == meter.id,
+                                                             UtilityReading.reading_datetime == t0 + timedelta(hours=4)))).scalar_one()
+        assert nxt.validated_status == ValidatedStatus.PENDING and nxt.is_anomaly and "jump" in (nxt.anomaly_note or "").lower(), \
+            (nxt.validated_status, nxt.anomaly_note)

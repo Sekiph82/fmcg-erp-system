@@ -168,7 +168,7 @@ async def _ads_runs(db: AsyncSession, key: str) -> dict:
 
 async def _ecosystem_runs(db: AsyncSession, key: str) -> Optional[dict]:
     """M60 INT-R014: the ecosystem servers keep their own sync state (no integration_logs rows): the Brand Vault its feed poll,
-    FormuLab/PackLab their service accounts' feed reads."""
+    FormuLab/PackLab their service accounts' acknowledgements (INT-N015)."""
     if key == "BRAND_VAULT":
         from app.models.m60_brand_vault import VaultSyncState
         st = (await db.execute(select(VaultSyncState).limit(1))).scalar_one_or_none()
@@ -180,7 +180,19 @@ async def _ecosystem_runs(db: AsyncSession, key: str) -> Optional[dict]:
         from app.models.ecosystem_identity import ServiceAccount
         rows = (await db.execute(select(ServiceAccount).where(ServiceAccount.app == key.lower(), ServiceAccount.is_active.is_(True),
                                                               ServiceAccount.company_id == text("app_default_company_id()")))).scalars().all()
-        return {"connected": bool(rows), "last_ok": max((a.last_feed_at for a in rows if a.last_feed_at), default=None), "error": None}
+        # INT-N015: reading the feed is not applying it. Health follows each client's acknowledgement (what it applied): the oldest
+        # acknowledgement is the last moment every client was known to be current, and a client that has left changes unapplied for
+        # longer than the SLA makes the connector fail (by name), even while another client is fine
+        head = int((await db.execute(text("SELECT COALESCE(max(sequence), 0) FROM sync_change_events "
+                                          "WHERE company_id = app_default_company_id()"))).scalar() or 0)
+        sla = int(getattr(settings, "SYNC_ACK_SLA_MINUTES", 30) or 30)
+        now = datetime.now(timezone.utc)
+        behind = [(a, head - int(a.acked_sequence or 0)) for a in rows
+                  if head - int(a.acked_sequence or 0) > 0 and (a.acked_at is None or a.acked_at < now - timedelta(minutes=sla))]
+        acked = [a.acked_at for a in rows if a.acked_at]
+        error = (f"{behind[0][0].name}: {behind[0][1]} change(s) not applied for more than {sla} minutes"
+                 + (f" (+{len(behind) - 1} more client(s))" if len(behind) > 1 else "")) if behind else None
+        return {"connected": bool(rows), "last_ok": min(acked) if rows and len(acked) == len(rows) else None, "error": error}
     return None
 
 

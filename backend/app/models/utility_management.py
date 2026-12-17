@@ -568,6 +568,7 @@ class UtilityReading(Base, TimestampMixin):
     __table_args__ = (
         Index("ix_utility_readings_device_dt", "device_id", "reading_datetime"),
         Index("ix_utility_readings_datetime", "reading_datetime"),
+        # INT-N017: one reading per meter and time is the partial unique index uq_utility_readings_device_dt (migration 20270129_0360)
     )
 
     id               = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)

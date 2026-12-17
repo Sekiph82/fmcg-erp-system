@@ -128,6 +128,10 @@ async def ingest_reading(
     device = await crud.get_device(db, data.device_id)
     if not device:
         raise ValueError(f"Device {data.device_id} not found")
+    # INT-N017: readings of one meter take turns (each sees the previous one; one reading per meter and time is a unique index)
+    from sqlalchemy import select
+    from app.models.utility_management import UtilityDevice
+    await db.execute(select(UtilityDevice.id).where(UtilityDevice.id == device.id).with_for_update())
 
     # ── 2. Duplicate check ────────────────────────────────────────────────────
     is_dup = await crud.check_duplicate_reading(db, data.device_id, data.reading_datetime)
@@ -245,10 +249,18 @@ async def _recompute_following(db: AsyncSession, device_id, at, raw: float) -> N
         return
     delta = float(nxt.raw_value) - raw
     nxt.interval_consumption = delta if delta >= 0 else None
+    notes = []
     if delta < 0:
+        notes.append(f"Counter went backwards ({raw} → {float(nxt.raw_value)}) after an earlier reading was added; no consumption is taken")
+    elif raw != 0 and abs(delta) / abs(raw) * 100 > JUMP_THRESHOLD_PCT:
+        # INT-N017: the new interval gets the same jump check a new reading gets
+        notes.append(f"Abnormal jump: {abs(delta) / abs(raw) * 100:.1f}% change from the earlier reading added later "
+                     f"({raw} → {float(nxt.raw_value)})")
+    if notes:
         nxt.is_anomaly, nxt.quality = True, DataQuality.SUSPECT
-        nxt.validated_status = ValidatedStatus.PENDING
-        note = f"Counter went backwards ({raw} → {float(nxt.raw_value)}) after an earlier reading was added; no consumption is taken"
+        if nxt.validated_status != ValidatedStatus.REJECTED:
+            nxt.validated_status = ValidatedStatus.PENDING
+        note = "; ".join(notes)
         nxt.anomaly_note = f"{nxt.anomaly_note}; {note}" if nxt.anomaly_note else note
     await db.flush()
 

@@ -66,7 +66,8 @@ BASES = ("actual", "estimated")
 
 async def record_cost(db: AsyncSession, connector: str, source: str, amount, currency: str = "USD",
                       reference: Optional[str] = None, occurred_at: Optional[datetime] = None, basis: str = "actual") -> bool:
-    """One ledger row; False when this (connector, source, reference) bill is already recorded (a retried or re-delivered send)."""
+    """One ledger row; False when this (connector, source, reference) bill is already recorded (a retried or re-delivered send).
+    INT-N019: the provider's actual cost replaces an estimate recorded for the same reference (True); nothing replaces an actual."""
     amount = Decimal(str(amount))
     if amount < 0:
         raise ValueError("a cost cannot be negative")
@@ -75,8 +76,10 @@ async def record_cost(db: AsyncSession, connector: str, source: str, amount, cur
     ins = insert(IntegrationCostEntry).values(
         id=uuid.uuid4(), connector=connector, source=source[:20], amount=amount, currency=currency.upper()[:3],
         reference=(reference or None) and reference[:200], occurred_at=occurred_at or _now(), basis=basis)
-    res = await db.execute(ins.on_conflict_do_nothing(index_elements=["company_id", "connector", "source", "reference"],
-                                                      index_where=_text("reference IS NOT NULL")))
+    res = await db.execute(ins.on_conflict_do_update(
+        index_elements=["company_id", "connector", "source", "reference"], index_where=_text("reference IS NOT NULL"),
+        set_={"amount": ins.excluded.amount, "currency": ins.excluded.currency, "basis": ins.excluded.basis},
+        where=(IntegrationCostEntry.basis == "estimated") & (ins.excluded.basis == "actual")))
     return bool(res.rowcount)
 
 
@@ -98,9 +101,9 @@ async def record_cost_detached(connector: str, source: str, amount, currency: st
     from app.db.session import AsyncSessionLocal
     try:
         async with AsyncSessionLocal() as db:
-            await record_cost(db, connector, source, amount, currency, reference, basis=basis)
+            ok = await record_cost(db, connector, source, amount, currency, reference, basis=basis)
             await db.commit()
-        return True
+        return ok                                                         # INT-N019: False = this bill was already recorded
     except Exception:                                                     # noqa: BLE001 - metering must not break delivery
         logging.getLogger(__name__).warning("cost ledger entry for %s failed", connector, exc_info=True)
         return False
@@ -109,9 +112,10 @@ async def record_cost_detached(connector: str, source: str, amount, currency: st
 def unmetered_connectors() -> list[dict]:
     """Live-capable connectors that record no cost anywhere: free, or billed outside the ERP. Shown so a total is never read as
     "everything else cost nothing"."""
-    from app.core.integration_capabilities import IntegrationCapabilityStatus as S, list_integration_capabilities
-    return [{"connector": c.provider, "label": c.label} for c in list_integration_capabilities()
-            if c.live_capable and c.cost_metering == "none" and c.status not in (S.DISABLED, S.PLANNED, S.STUB_ONLY)]
+    from app.core.integration_capabilities import (IntegrationCapabilityStatus as S, effective_capability_status,
+                                                   list_integration_capabilities)
+    return [{"connector": c.provider, "label": c.label} for c in list_integration_capabilities()      # INT-N019: as switched on now
+            if c.live_capable and c.cost_metering == "none" and effective_capability_status(c) not in (S.DISABLED, S.PLANNED, S.STUB_ONLY)]
 
 
 async def cost_report(db: AsyncSession, days: int = 30) -> dict:
@@ -141,10 +145,16 @@ async def cost_report(db: AsyncSession, days: int = 30) -> dict:
     by_source = [{"source": s, "connector": c, "currency": cur, "amount": str(amt.quantize(Decimal("0.0001"))), "basis": b}
                  for (s, c, cur, b), amt in sorted(rows.items())]
     totals: dict[str, Decimal] = defaultdict(Decimal)
-    for (_s, _c, cur, _b), amt in rows.items():
+    by_basis: dict[str, dict[str, Decimal]] = {b: defaultdict(Decimal) for b in BASES}
+    for (_s, _c, cur, b), amt in rows.items():
         totals[cur] += amt
-    return {"days": days, "by_source": by_source, "totals": {k: str(v.quantize(Decimal("0.0001"))) for k, v in totals.items()},
-            "unmetered": unmetered_connectors()}
+        by_basis[b][cur] += amt
+
+    def q(d):
+        return {k: str(v.quantize(Decimal("0.0001"))) for k, v in d.items()}
+    # INT-N019: "totals" adds billed (actual) and estimated amounts; each part is shown on its own as well
+    return {"days": days, "by_source": by_source, "totals": q(totals), "totals_basis": "actual + estimated",
+            "totals_by_basis": {b: q(v) for b, v in by_basis.items()}, "unmetered": unmetered_connectors()}
 
 
 # ── applied-volume reconciliation ────────────────────────────────────────────

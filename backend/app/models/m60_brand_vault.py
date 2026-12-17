@@ -78,6 +78,7 @@ class VaultRequest(Base):
     vault_request_id    = Column(Integer, nullable=True)
     push_pending        = Column(Boolean, nullable=False, default=True)
     delivered_vault_version_id = Column(Integer, nullable=True)
+    last_event_seq      = Column(Integer, nullable=False, default=0, server_default="0")   # INT-N012: Vault feed sequence last applied
     reject_reason       = Column(String(400), nullable=True)
     created_at          = _ts()
     updated_at          = Column(DateTime(timezone=True), nullable=False, server_default=func.now())

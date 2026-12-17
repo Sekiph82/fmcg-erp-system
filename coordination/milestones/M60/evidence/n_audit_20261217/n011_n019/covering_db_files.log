@@ -1,0 +1,67 @@
+SHA b536d62f54fe477fd305f71bd1f335a15b6544cb tree_dirty=[ M backend/app/models/m60_brand_vault.py
+ M backend/app/models/utility_management.py
+ M backend/app/services/brand_vault_service.py
+ M backend/app/services/edge_ingest.py
+ M backend/app/services/integration_console_service.py
+ M backend/app/services/integration_usage_service.py
+ M backend/app/services/utility_reading_service.py
+ M backend/app/services/woocommerce_service.py
+?? backend/alembic/versions/20270128_0350_vault_slot_requests_mismatch_keys.py
+?? backend/alembic/versions/20270129_0360_utility_reading_unique_time.py]
+code: b536d62f54fe477fd305f71bd1f335a15b6544cb tree_dirty=True
+[1/18] PASS             test_m08_s03_t003_qc_finance_closure.py: 26 passed, 12 warnings in 15.38s
+[2/18] FAIL             test_m17_s02_t005_mqtt_db.py: 1 failed, 4 warnings in 22.74s
+[3/18] PASS             test_m17_s02_t005_shopify_db.py: 1 passed, 1 warning in 12.21s
+[4/18] PASS             test_m21_s05_t003_costing_integration_db.py: 1 passed, 1 warning in 12.74s
+[5/18] PASS             test_m36_s05_t003_integration_console_db.py: 2 passed, 1 warning in 15.15s
+[6/18] PASS             test_m52_chemical_kpi_scope.py: 2 passed, 1 warning in 12.19s
+[7/18] PASS             test_m52_s01_t003_followups_db.py: 12 passed, 4 warnings in 37.34s
+[8/18] PASS             test_m60_brand_vault_db.py: 16 passed, 165 warnings in 62.02s (0:01:02)
+[9/18] PASS             test_m60_edge_ingest_db.py: 6 passed, 75 warnings in 22.05s
+[10/18] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 19.26s
+[11/18] PASS             test_m60_g4_sync_targets_db.py: 8 passed, 1 warning in 14.96s
+[12/18] PASS             test_m60_g5_dispatch_db.py: 2 passed, 1 warning in 14.17s
+[13/18] PASS             test_m60_g5_jumia_db.py: 2 passed, 9 warnings in 13.19s
+[14/18] PASS             test_m60_g5_shopify_reconcile_db.py: 4 passed, 82 warnings in 36.98s
+[15/18] PASS             test_m60_g5_woocommerce_db.py: 4 passed, 79 warnings in 37.71s
+[16/18] PASS             test_m60_g7b_claims_vault_db.py: 2 passed, 14 warnings in 23.99s
+[17/18] PASS             test_m60_integration_migrations_db.py: 2 passed in 2.11s
+[18/18] PASS             test_m60_integration_platform_db.py: 17 passed, 6 warnings in 20.27s
+TOTAL files=18 FAIL=1 PASS=17
+report: coordination\milestones\M60\evidence\n_audit_20261217\n011_n019\db_results\db_results_20261217_161736.md
+exit 1
+SHA end b536d62f54fe477fd305f71bd1f335a15b6544cb tree_dirty=[ M backend/app/models/m60_brand_vault.py
+ M backend/app/models/utility_management.py
+ M backend/app/services/brand_vault_service.py
+ M backend/app/services/edge_ingest.py
+ M backend/app/services/integration_console_service.py
+ M backend/app/services/integration_usage_service.py
+ M backend/app/services/utility_reading_service.py
+ M backend/app/services/woocommerce_service.py
+?? backend/alembic/versions/20270128_0350_vault_slot_requests_mismatch_keys.py
+?? backend/alembic/versions/20270129_0360_utility_reading_unique_time.py]
+SHA b536d62f54fe477fd305f71bd1f335a15b6544cb tree_dirty=[ M backend/app/models/m60_brand_vault.py
+ M backend/app/models/utility_management.py
+ M backend/app/services/brand_vault_service.py
+ M backend/app/services/edge_ingest.py
+ M backend/app/services/integration_console_service.py
+ M backend/app/services/integration_usage_service.py
+ M backend/app/services/utility_reading_service.py
+ M backend/app/services/woocommerce_service.py
+?? backend/alembic/versions/20270128_0350_vault_slot_requests_mismatch_keys.py
+?? backend/alembic/versions/20270129_0360_utility_reading_unique_time.py]
+code: b536d62f54fe477fd305f71bd1f335a15b6544cb tree_dirty=True
+[1/1] PASS             test_m17_s02_t005_mqtt_db.py: 1 passed, 27 warnings in 5.71s
+TOTAL files=1 PASS=1
+report: coordination\milestones\M60\evidence\n_audit_20261217\n011_n019\db_results_mqtt\db_results_20261217_161753.md
+exit 0
+SHA end b536d62f54fe477fd305f71bd1f335a15b6544cb tree_dirty=[ M backend/app/models/m60_brand_vault.py
+ M backend/app/models/utility_management.py
+ M backend/app/services/brand_vault_service.py
+ M backend/app/services/edge_ingest.py
+ M backend/app/services/integration_console_service.py
+ M backend/app/services/integration_usage_service.py
+ M backend/app/services/utility_reading_service.py
+ M backend/app/services/woocommerce_service.py
+?? backend/alembic/versions/20270128_0350_vault_slot_requests_mismatch_keys.py
+?? backend/alembic/versions/20270129_0360_utility_reading_unique_time.py]

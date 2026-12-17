@@ -94,7 +94,30 @@ async def _forward_meter_readings(db: AsyncSession, device: IoTDevice, readings:
             await _forward_to_utility(db, device, r, key)
 
 
-async def process_message(db: AsyncSession, raw: Dict[str, Any]) -> Dict[str, str]:
+def _bound_collector(device: Optional[IoTDevice]) -> Optional[str]:
+    """INT-N016: the collector that polls a configured device (its binding, or the default collector, as GET /edge/config hands it
+    out); None for a device without an edge configuration (staff-registered device, unknown device: no binding to check)."""
+    from app.core.config import settings
+    edge = ((device.metadata_json or {}).get("edge") if device is not None else None) or None
+    if not edge:
+        return None
+    return edge.get("collector_id") or getattr(settings, "EDGE_DEFAULT_COLLECTOR_ID", "edge-1") or "edge-1"
+
+
+async def _accepted_hash(db: AsyncSession, key: str) -> Optional[str]:
+    return (await db.execute(select(IoTIngestMessage.raw_payload_hash).where(
+        IoTIngestMessage.source == SOURCE, IoTIngestMessage.message_id == key,
+        IoTIngestMessage.status == IoTIngestStatus.ACCEPTED).limit(1))).scalar()
+
+
+def _seen(mid: str, stored: str, digest: str) -> Dict[str, str]:
+    # INT-N016: the same message id with another body is not a resend: the collector reused an id or changed a reading
+    if stored == digest:
+        return {"message_id": mid, "status": "duplicate"}
+    return {"message_id": mid, "status": "conflict", "error": "this message id was stored with another body; nothing was changed"}
+
+
+async def process_message(db: AsyncSession, raw: Dict[str, Any], collector_id: Optional[str] = None) -> Dict[str, str]:
     digest = hashlib.sha256(json.dumps(raw, sort_keys=True, default=str).encode()).hexdigest()
     mid = str(raw.get("message_id") or "")
     try:
@@ -108,11 +131,14 @@ async def process_message(db: AsyncSession, raw: Dict[str, Any]) -> Dict[str, st
         await _audit(db, IoTIngestStatus.REJECTED, f"?|{mid}"[:255], digest, f"invalid: {exc}"[:500])
         return {"message_id": mid, "status": "rejected", "error": str(exc)[:200]}
     key = f"{msg.device_code}|{msg.message_id}"[:255]
-    if (await db.execute(select(IoTIngestMessage.id).where(
-            IoTIngestMessage.source == SOURCE, IoTIngestMessage.message_id == key,
-            IoTIngestMessage.status == IoTIngestStatus.ACCEPTED).limit(1))).first():
-        return {"message_id": mid, "status": "duplicate"}
+    if (stored := await _accepted_hash(db, key)) is not None:
+        return _seen(mid, stored, digest)
     device = (await db.execute(select(IoTDevice).where(IoTDevice.device_code == msg.device_code))).scalar_one_or_none()
+    bound = _bound_collector(device)
+    if collector_id is not None and bound is not None and bound != collector_id:
+        err = f"device {msg.device_code} is read by collector {bound}, not {collector_id}"
+        await _audit(db, IoTIngestStatus.REJECTED, f"?|{key}"[:255], digest, err, device_id=device.id)
+        return {"message_id": mid, "status": "rejected", "error": err}
     try:
         async with db.begin_nested():
             audit = await _audit(db, IoTIngestStatus.ACCEPTED, key, digest, count=len(readings) + len(msg.events),
@@ -123,17 +149,24 @@ async def process_message(db: AsyncSession, raw: Dict[str, Any]) -> Dict[str, st
                 db.add(IoTEdgeEvent(device_id=device.id if device else None, device_code=msg.device_code, message_id=key,
                                     event_type=e.event_type, occurred_at=parse_recorded_at(e.occurred_at), data=e.data,
                                     review_status="PENDING_REVIEW" if e.event_type in REVIEW_EVENTS else "RECORDED"))
-    except IntegrityError:  # another request stored the same message a moment ago
-        return {"message_id": mid, "status": "duplicate"}
+    except IntegrityError as exc:
+        # INT-N016: a duplicate only when this message is stored now (another request a moment ago); any other database error is an
+        # error the collector keeps the message for and sends again
+        if (stored := await _accepted_hash(db, key)) is not None:
+            return _seen(mid, stored, digest)
+        logger.warning("edge message %s not stored: %s", key, exc)
+        return {"message_id": mid, "status": "error", "error": "not stored; send it again"}
     if device is not None:
         device.last_seen_at = datetime.now(timezone.utc)
         device.last_message_id = msg.message_id
-        if device.utility_device_id and msg.template in METER_TEMPLATES and readings:
+        # INT-N016: the device's own (server-side) template decides whether it is a meter, not what the message claims
+        template = ((device.metadata_json or {}).get("edge") or {}).get("template")
+        if device.utility_device_id and template in METER_TEMPLATES and readings:
             await _forward_meter_readings(db, device, readings, key)
     return {"message_id": mid, "status": "accepted"}
 
 
 async def process_batch(db: AsyncSession, batch: EdgeBatchIn) -> List[Dict[str, str]]:
-    results = [await process_message(db, raw) for raw in batch.items]
+    results = [await process_message(db, raw, batch.collector_id) for raw in batch.items]
     await db.commit()
     return results

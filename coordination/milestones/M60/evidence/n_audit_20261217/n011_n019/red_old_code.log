@@ -1,0 +1,1174 @@
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_ test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older _
+
+world = {'s': '3ea17c', 'A': UUID('c6fcf1c3-7cd1-45ce-9c15-0b5ba7be11b2'), 'root': UUID('96d5b007-3641-4504-ba4d-2aae4e6d8d11'), 'viewer': UUID('f06809f5-b1ee-4e3a-b1c0-734430be455c'), ...}
+vault = <tests.test_m60_brand_vault_db.Vault object at 0x0000015F43976F60>
+
+    @DB
+    async def test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older(world, vault):
+        """INT-N011: each approval locked only its own version row, so two revisions of one slot approved at the same time both became
+        active (neither saw the other's uncommitted activation), and an older revision approved after the newer one replaced it for good
+        (the Vault's later 'superseded' retire of the older one is not applied to an active version). Approvals of one slot now take
+        turns, an older revision is refused once a newer one is approved in the Vault, and one active version per slot is a DB rule."""
+        from fastapi import HTTPException
+        from sqlalchemy.exc import IntegrityError
+    
+        from app.core.tenant_context import company_context
+        from app.db.session import AsyncSessionLocal
+        from app.services import brand_vault_service as S
+        w, s = world, world["s"]
+        keys = await _connect(w, vault)
+        sku = f"POVU-DSC-5L-{s}"
+        await _push(w, vault)
+        v1 = await _vault_publish(vault, keys, sku, slot="n011", body=PNG + b"n011-rev1")
+        v2 = await _vault_publish(vault, keys, sku, slot="n011", body=PNG + b"n011-rev2")
+        assert v1["asset_id"] == v2["asset_id"] and v2["revision"] > v1["revision"]
+        r1, r2 = await _ingested(w, v1, v2)                     # the Vault's retire of revision 1 has not arrived yet
+        with company_context(w["A"]):
+            async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+                assert (await S.approve_version(a, r2, "POVU Manager")).erp_status == "active"
+                race = asyncio.create_task(S.approve_version(b, r1, "POVU Manager 2"))
+>               await _wait_for_a_blocked_lock(race)
+
+tests\test_m60_brand_vault_db.py:789: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+race = <Task finished name='Task-14' coro=<approve_version() done, defined at <home>\Desktop\fmcg-erp-system\backend\app\services\brand_vault_service.py:378> result=<app.models.m...0015F056F8230>>
+timeout = 15.0
+
+    async def _wait_for_a_blocked_lock(race, timeout=15.0):
+        for _ in range(int(timeout / 0.1)):
+            if race.done():
+>               raise AssertionError(f"the second intake did not wait for the first: {race.result()!r}")
+E               AssertionError: the second intake did not wait for the first: <app.models.m60_brand_vault.VaultAssetVersion object at 0x0000015F056F8230>
+
+tests\test_m60_brand_vault_db.py:614: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  app.main:main.py:244 Slow request
+_ test_n012_a_retire_before_its_publish_and_a_stale_request_echo_change_nothing _
+
+world = {'s': '3ea17c', 'A': UUID('c6fcf1c3-7cd1-45ce-9c15-0b5ba7be11b2'), 'root': UUID('96d5b007-3641-4504-ba4d-2aae4e6d8d11'), 'viewer': UUID('f06809f5-b1ee-4e3a-b1c0-734430be455c'), ...}
+vault = <tests.test_m60_brand_vault_db.Vault object at 0x0000015F43976F60>
+
+    @DB
+    async def test_n012_a_retire_before_its_publish_and_a_stale_request_echo_change_nothing(world, vault):
+        """INT-N012: a retire of a version the ERP had not seen yet was dropped (unknown_version), so the late publish of that version then
+        created a version waiting for approval although the Vault had already retired it. A request update carried no order: an older
+        echo re-opened a request the Vault had rejected. An echo of the ERP's own accept/reject (sent before a crash lost the local
+        commit) is now adopted."""
+        from app.core.tenant_context import company_context
+        from app.db.session import AsyncSessionLocal
+        from app.models.m60_brand_vault import VaultRequest
+        from app.services import brand_vault_service as S
+        w, s = world, world["s"]
+        keys = await _connect(w, vault)
+        sku = f"POVU-DSC-5L-{s}"
+        await _push(w, vault)
+        v = await _vault_publish(vault, keys, sku, slot="n012", body=PNG + b"n012")
+        base = 10_000_000
+        with company_context(w["A"]):
+            async with AsyncSessionLocal() as db:
+                retired = {**v, "status": "retired", "retired_reason": "withdrawn by POVU brand team"}
+>               assert await S.ingest_event(db, {"seq": base + 2, "event": "asset_version.retired", "data": retired}) == "retired"
+E               AssertionError: assert 'unknown_version' == 'retired'
+E                 
+E                 - retired
+E                 + unknown_version
+
+tests\test_m60_brand_vault_db.py:820: AssertionError
+_ test_n013_feed_polls_take_turns_malformed_events_stop_the_feed_openly_and_a_resolved_difference_can_recur _
+
+world = {'s': '3ea17c', 'A': UUID('c6fcf1c3-7cd1-45ce-9c15-0b5ba7be11b2'), 'root': UUID('96d5b007-3641-4504-ba4d-2aae4e6d8d11'), 'viewer': UUID('f06809f5-b1ee-4e3a-b1c0-734430be455c'), ...}
+vault = <tests.test_m60_brand_vault_db.Vault object at 0x0000015F43976F60>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F055FCE00>
+
+    @DB
+    async def test_n013_feed_polls_take_turns_malformed_events_stop_the_feed_openly_and_a_resolved_difference_can_recur(world, vault, monkeypatch):
+        """INT-N013: two polls moved the stored cursor without a lock; an event without a sequence crashed the whole cycle (outside the
+        try); a difference once resolved was never raised again; two first runs of a company raced on its state row."""
+        from sqlalchemy import select
+    
+        from app.core.tenant_context import company_context
+        from app.db.session import AsyncSessionLocal
+        from app.models.m60_brand_vault import VaultMismatch
+        from app.services import brand_vault_service as S
+        w, s = world, world["s"]
+        await _connect(w, vault)
+        base = (await _sql("SELECT feed_cursor FROM vault_sync_state WHERE company_id = :c", c=w["A"]))[0][0]
+        feed = {"body": None, "upto": base + 3}
+    
+        async def fake(method, path, params=None, **kw):
+            b = feed["body"]
+            if b is None:                                       # events after the cursor asked for, up to "upto"
+                b = {"events": [{"seq": k, "event": "povu.noop", "data": {}} for k in range(params["cursor"] + 1, feed["upto"] + 1)]}
+            return httpx.Response(200, content=b) if isinstance(b, bytes) else httpx.Response(200, json=b)
+        monkeypatch.setattr(S, "_call", fake)
+        with company_context(w["A"]):
+            async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+                assert (await S.poll_feed(a))["cursor"] == base + 3
+                feed["upto"] = base + 1                         # a second poll that starts from the old cursor must not move it back
+                race = asyncio.create_task(S.poll_feed(b))
+                await _wait_for_a_blocked_lock(race)
+                await a.commit()
+                await race
+                await b.commit()
+            async with AsyncSessionLocal() as db:
+                cur = (await S.state(db)).feed_cursor
+>               assert cur == base + 3
+E               assert 18 == (17 + 3)
+
+tests\test_m60_brand_vault_db.py:877: AssertionError
+_ test_n014_the_shop_listing_an_unmapped_product_and_a_stock_level_other_than_the_erps_are_raised _
+
+world = {'s': '3ea17c', 'A': UUID('c6fcf1c3-7cd1-45ce-9c15-0b5ba7be11b2'), 'root': UUID('96d5b007-3641-4504-ba4d-2aae4e6d8d11'), 'viewer': UUID('f06809f5-b1ee-4e3a-b1c0-734430be455c'), ...}
+vault = <tests.test_m60_brand_vault_db.Vault object at 0x0000015F43976F60>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015F024C8BF0>
+
+    @DB
+    async def test_n014_the_shop_listing_an_unmapped_product_and_a_stock_level_other_than_the_erps_are_raised(world, vault, monkeypatch):
+        """INT-N014: the WooCommerce read-back compared only which SKUs are listed. An active ERP product the shop lists although it is not
+        mapped to this channel passed unseen, and the stock the shop shows was never compared with what the ERP offers for sale."""
+        from app.core import provider_http
+        from app.core.config import settings
+        from app.core.tenant_context import company_context
+        from app.db.session import AsyncSessionLocal
+        from app.services import brand_vault_service as S
+        from tests.provider_sim import woocommerce_app
+        w, s = world, world["s"]
+        await _connect(w, vault)
+        mapped, extra = f"POVU-N14-M-{s}", f"POVU-N14-X-{s}"
+        for sku in (mapped, extra):
+            await _sql("INSERT INTO products (id, sku, name, category, uom, units_per_carton, reorder_point, is_active, selling_price, created_at, "
+                       "updated_at) VALUES (gen_random_uuid(), :s, 'POVU Read-back', 'HOUSEHOLD', 'PCS', 1, 0, true, 100, now(), now())", s=sku)
+        await _sql("INSERT INTO ecommerce_product_mappings (id, source_platform, external_product_id, external_sku, product_id, sync_status, "
+                   "created_at, updated_at) SELECT gen_random_uuid(), 'WOOCOMMERCE', CAST(:s AS varchar), CAST(:s AS varchar), id, 'SYNCED', now(), "
+                   "now() FROM products WHERE sku = :s", s=mapped)
+>       wh = (await _sql("SELECT id FROM warehouses LIMIT 1"))[0][0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests\test_m60_brand_vault_db.py:926: IndexError
+============================== warnings summary ===============================
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:63: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineOut(MachineCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:87: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class OperatorProfileOut(OperatorProfileCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamOut(TeamCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:120: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamMemberOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:147: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillCertOut(SkillCertCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:177: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineSkillRequirementOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:225: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(AssignmentCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:237: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentHistoryOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:265: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RuntimeLogOut(RuntimeLogCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:308: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class LaborTimeOut(LaborTimeCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:322: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PerformanceSnapshotOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:553: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DowntimeIntelOut(DowntimeIntelCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:576: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SupervisorReviewOut(SupervisorReviewCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:587: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MOAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:31: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowStageOut(FlowStageCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowLineOut(FlowLineCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:95: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowTransactionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:224: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationLineOut(ReservationLineCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:247: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:301: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ConsumptionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:351: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreparedLotOut(PreparedLotCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:391: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TankOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:443: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:474: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MFAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:23: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_id: str = Field(min_length=1, max_length=50, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:24: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:25: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: str = Field(min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:54: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: Optional[str] = Field(default=None, min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:55: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: Optional[str] = Field(default=None, min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:126: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    calibration_authority: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:127: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    certificate_ref: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:133: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    entity_type: str = Query("material", regex="^(material|product)$"),
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:402: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    review_type: str = Query(..., regex="^(label|qc)$"),
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:38: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalPeriodOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:69: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalTemplateOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:107: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KPILineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:142: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CompetencyLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:176: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DevelopmentPlanOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:234: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalRecordOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:285: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class APAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:65: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class EmployeeSkillOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TrainingProgramOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:154: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SessionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:192: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:236: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CertificationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:270: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FeedbackOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:307: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TRAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:45: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ApprovalLogOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:130: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:183: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TSAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ColumnOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CommentOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:72: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ActivityOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:121: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:166: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class BoardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KBAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFieldOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:54: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFilterOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CalcFieldOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class WidgetOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DashboardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RBAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRecordRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRequestRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+tests/test_m60_brand_vault_db.py::test_n012_a_retire_before_its_publish_and_a_stale_request_echo_change_nothing
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+tests/test_m60_brand_vault_db.py::test_n012_a_retire_before_its_publish_and_a_stale_request_echo_change_nothing
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\services\notifications_service.py:596: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+FAILED tests/test_m60_brand_vault_db.py::test_n012_a_retire_before_its_publish_and_a_stale_request_echo_change_nothing
+FAILED tests/test_m60_brand_vault_db.py::test_n013_feed_polls_take_turns_malformed_events_stop_the_feed_openly_and_a_resolved_difference_can_recur
+FAILED tests/test_m60_brand_vault_db.py::test_n014_the_shop_listing_an_unmapped_product_and_a_stock_level_other_than_the_erps_are_raised
+4 failed, 12 deselected, 86 warnings in 23.80s
+RUN 1 exit 1
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+..FF                                                                     [100%]
+================================== FAILURES ===================================
+_ test_n015_formulab_health_follows_what_each_client_applied_not_what_it_read _
+
+    async def test_n015_formulab_health_follows_what_each_client_applied_not_what_it_read():
+        """INT-N015: the console called FormuLab/PackLab healthy when a service account had read the feed recently, although a client
+        that reads but never applies (acknowledges) the changes falls further behind. Health now follows each client's acknowledgement:
+        a client with changes not applied for longer than the SLA makes the connector fail by name, even while another client is fine."""
+        import uuid
+        from datetime import datetime, timedelta, timezone
+    
+        from sqlalchemy import text
+        from app.db.session import AsyncSessionLocal
+        from app.models.ecosystem_identity import ServiceAccount
+        from app.services import integration_console_service as console
+    
+        async def row(db):
+            return {r["provider"]: r for r in (await console.overview(db))["connectors"]}["FORMULAB"]
+        now = datetime.now(timezone.utc)
+        async with AsyncSessionLocal() as db:
+            try:
+                await db.execute(text("UPDATE service_accounts SET is_active = false WHERE app IN ('formulab', 'packlab')"))
+                cid = (await db.execute(text("SELECT app_default_company_id()"))).scalar()
+                head = int((await db.execute(text("SELECT COALESCE(max(sequence), 0) FROM sync_change_events"))).scalar()) + 1
+                await db.execute(text("INSERT INTO sync_change_events (entity, record_id, op, sequence, company_id) "
+                                      "VALUES ('product', :r, 'upsert', :q, :c)"), {"r": uuid.uuid4(), "q": head, "c": cid})
+                fine = ServiceAccount(name="POVU FormuLab Nairobi", client_id=f"formulab-n015a-{uuid.uuid4().hex[:6]}", app="formulab",
+                                      company_id=cid, scopes=["feed.read"], is_active=True, last_feed_at=now, last_feed_sequence=head,
+                                      acked_sequence=head, acked_at=now - timedelta(minutes=1))
+                stuck = ServiceAccount(name="POVU FormuLab Mombasa", client_id=f"formulab-n015b-{uuid.uuid4().hex[:6]}", app="formulab",
+                                       company_id=cid, scopes=["feed.read"], is_active=True, last_feed_at=now, last_feed_sequence=head,
+                                       acked_sequence=head - 1, acked_at=now - timedelta(hours=3))
+                db.add_all([fine, stuck])
+                await db.flush()
+                r = await row(db)
+>               assert r["health"] == "FAILING" and "POVU FormuLab Mombasa" in (r["last_error"] or ""), r
+E               AssertionError: {'provider': 'FORMULAB', 'label': 'FormuLab (formulas, SDS, stability)', 'capability': 'LIVE_READY', 'health': 'HEALTHY', ...}
+E               assert ('HEALTHY' == 'FAILING'
+E                 
+E                 - FAILING
+E                 + HEALTHY)
+
+tests\test_m60_integration_platform_db.py:711: AssertionError
+_ test_n019_actual_replaces_estimate_totals_split_by_basis_and_switched_on_connectors_count_as_unmetered _
+
+    @pytest.mark.connector_gate
+    async def test_n019_actual_replaces_estimate_totals_split_by_basis_and_switched_on_connectors_count_as_unmetered():
+        """INT-N019: an estimate recorded first kept the provider's actual bill for the same send out (on conflict do nothing); the total
+        added provider bills and the ERP's own estimates without saying so; a connector an administrator switched on (default disabled)
+        was missing from the not-metered list; and the detached ledger entry reported success for a bill already recorded."""
+        import uuid
+        from decimal import Decimal
+        from sqlalchemy import select, text
+        from app.core import integration_capabilities as caps
+        from app.db.session import AsyncSessionLocal
+        from app.models.integrations import IntegrationCostEntry
+        from app.services import integration_usage_service as usage
+        tag = "n019-" + uuid.uuid4().hex[:8]
+        try:
+            async with AsyncSessionLocal() as db:
+                assert await usage.record_cost(db, "AI_PROVIDERS", "image", "0.04", "USD", tag, basis="estimated") is True
+>               assert await usage.record_cost(db, "AI_PROVIDERS", "image", "0.05", "USD", tag, basis="actual") is True    # the real bill
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               assert False is True
+
+tests\test_m60_integration_platform_db.py:736: AssertionError
+============================== warnings summary ===============================
+tests/test_m60_integration_platform_db.py::test_r018_costs_are_billed_once_marked_actual_or_estimated_scoped_and_unmetered_connectors_listed
+  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m60_integration_platform_db.py::test_n015_formulab_health_follows_what_each_client_applied_not_what_it_read
+FAILED tests/test_m60_integration_platform_db.py::test_n019_actual_replaces_estimate_totals_split_by_basis_and_switched_on_connectors_count_as_unmetered
+2 failed, 2 passed, 13 deselected, 1 warning in 7.21s
+RUN 1 exit 1
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading _
+
+    @pytest.mark.asyncio
+    async def test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading():
+        """INT-N016: the batch's collector id was never compared with the device binding, so any collector could write any device's
+        readings; meter forwarding followed the template the message claimed (a meter message without it reached no meter, a
+        non-meter message with it could); the same message id with another body was answered duplicate (the changed reading was lost
+        without a trace); and any database error was reported as a duplicate, so the collector dropped readings never stored."""
+        from datetime import datetime, timezone
+        from sqlalchemy import func, select
+        from app.api.v1.endpoints import iot as ep
+        from app.db.session import AsyncSessionLocal
+        from app.models.iot import SensorDataPoint
+        from app.models.utility_management import UtilityReading
+        from app.services import edge_ingest
+        from app.services.edge_ingest import EdgeBatchIn
+        s = uuid.uuid4().hex[:6]
+        code = f"POVU-EM-{s}"
+        ts = datetime(2026, 12, 17, 6, 0, tzinfo=timezone.utc).isoformat()
+    
+        def msg(i, value, template=None):
+            m = {"message_id": f"n016-{i}-{s}", "device_code": code,
+                 "readings": [{"machine_id": f"INC-{s}", "metric_name": "energy_kwh", "value": value, "unit": "kWh", "recorded_at": ts}]}
+            return {**m, "template": template} if template else m
+        async with AsyncSessionLocal() as db:
+            meter = await _meter(db, ep, s, collector_id=f"edge-gate-{s}")
+            await db.commit()
+            # another collector cannot write this device
+            r = (await ep.edge_ingest(EdgeBatchIn(collector_id="edge-1", items=[msg(1, 100)]), db=db, _=None))["results"][0]
+>           assert r["status"] == "rejected" and "collector" in r["error"], r
+E           AssertionError: {'message_id': 'n016-1-1ccb9b', 'status': 'accepted'}
+E           assert ('accepted' == 'rejected'
+E             
+E             - rejected
+E             + accepted)
+
+tests\test_m60_edge_ingest_db.py:246: AssertionError
+_ test_n017_readings_of_one_meter_take_turns_and_an_inserted_reading_rechecks_the_next_jump _
+
+    @pytest.mark.asyncio
+    async def test_n017_readings_of_one_meter_take_turns_and_an_inserted_reading_rechecks_the_next_jump():
+        """INT-N017: two readings of one cumulative meter stored at the same time both took the same previous reading (both intervals
+        counted the same consumption) and nothing kept one reading per meter and time; a reading inserted before an existing one
+        recomputed that reading's interval but not its jump check, so an approved reading kept an implausible interval."""
+        import asyncio
+        from datetime import datetime, timedelta, timezone
+        from decimal import Decimal
+        from sqlalchemy import select, text
+        from sqlalchemy.exc import IntegrityError
+        from app.api.v1.endpoints import iot as ep
+        from app.db.session import AsyncSessionLocal
+        from app.models.utility_management import UtilityReading, ValidatedStatus
+        from app.schemas.utility_management import UtilityReadingCreate
+        from app.services import utility_reading_service as urs
+        s = uuid.uuid4().hex[:6]
+        t0 = datetime(2026, 12, 17, 8, 0, tzinfo=timezone.utc)
+    
+        def rd(meter, h, v):
+            return UtilityReadingCreate(device_id=meter.id, reading_datetime=t0 + timedelta(hours=h), raw_value=Decimal(v), unit_of_measure="kWh")
+        async with AsyncSessionLocal() as db:
+            meter = await _meter(db, ep, s)
+            await urs.ingest_reading(db, rd(meter, 0, 1000))
+            await db.commit()
+        # two readings at once: the second waits for the first and takes it as its previous reading
+        async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+            await urs.ingest_reading(a, rd(meter, 2, 1100))
+            race = asyncio.create_task(urs.ingest_reading(b, rd(meter, 4, 1200)))
+            for _ in range(100):
+                await asyncio.sleep(0.05)
+                async with AsyncSessionLocal() as w:
+                    if (await w.execute(text("SELECT count(*) FROM pg_stat_activity WHERE wait_event_type = 'Lock' "
+                                             "AND datname = current_database()"))).scalar():
+                        break
+>           assert not race.done()
+E           AssertionError: assert not True
+E            +  where True = <built-in method done of _asyncio.Task object at 0x0000020C3161C280>()
+E            +    where <built-in method done of _asyncio.Task object at 0x0000020C3161C280> = <Task finished name='Task-10' coro=<ingest_reading() done, defined at <home>\Desktop\fmcg-erp-system\backend\app\services\utility_reading_service.py:112> result=UtilityReadin...timezone.utc))>.done
+
+tests\test_m60_edge_ingest_db.py:309: AssertionError
+============================== warnings summary ===============================
+tests/test_m60_edge_ingest_db.py::test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading
+  <home>\Desktop\fmcg-erp-system\backend\tests\test_m60_edge_ingest_db.py:210: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+    meter = UtilityDevice(device_code=f"UM-{s}", name=f"POVU incomer {s}", device_type=DeviceType.METER,
+
+tests/test_m60_edge_ingest_db.py::test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading
+tests/test_m60_edge_ingest_db.py::test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading
+tests/test_m60_edge_ingest_db.py::test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading
+tests/test_m60_edge_ingest_db.py::test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading
+tests/test_m60_edge_ingest_db.py::test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading
+tests/test_m60_edge_ingest_db.py::test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading
+tests/test_m60_edge_ingest_db.py::test_n017_readings_of_one_meter_take_turns_and_an_inserted_reading_rechecks_the_next_jump
+tests/test_m60_edge_ingest_db.py::test_n017_readings_of_one_meter_take_turns_and_an_inserted_reading_rechecks_the_next_jump
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m60_edge_ingest_db.py::test_n016_a_device_answers_only_through_its_collector_and_the_server_template_decides_the_meter_reading
+FAILED tests/test_m60_edge_ingest_db.py::test_n017_readings_of_one_meter_take_turns_and_an_inserted_reading_rechecks_the_next_jump
+2 failed, 4 deselected, 9 warnings in 16.05s
+RUN 1 exit 1
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_n014_the_shop_listing_an_unmapped_product_and_a_stock_level_other_than_the_erps_are_raised _
+
+world = {'s': 'b474bb', 'A': UUID('c6fcf1c3-7cd1-45ce-9c15-0b5ba7be11b2'), 'root': UUID('9c60cc1c-0d6e-44df-b064-9e38b813cc08'), 'viewer': UUID('3be38518-80f1-443c-97e8-c68dee49bafa'), ...}
+vault = <tests.test_m60_brand_vault_db.Vault object at 0x0000023D78D985C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023D087DFD10>
+
+    @DB
+    async def test_n014_the_shop_listing_an_unmapped_product_and_a_stock_level_other_than_the_erps_are_raised(world, vault, monkeypatch):
+        """INT-N014: the WooCommerce read-back compared only which SKUs are listed. An active ERP product the shop lists although it is not
+        mapped to this channel passed unseen, and the stock the shop shows was never compared with what the ERP offers for sale."""
+        from app.core import provider_http
+        from app.core.config import settings
+        from app.core.tenant_context import company_context
+        from app.db.session import AsyncSessionLocal
+        from app.services import brand_vault_service as S
+        from tests.provider_sim import woocommerce_app
+        w, s = world, world["s"]
+        await _connect(w, vault)
+        mapped, extra = f"POVU-N14-M-{s}", f"POVU-N14-X-{s}"
+        for sku in (mapped, extra):
+            await _sql("INSERT INTO products (id, sku, name, category, uom, units_per_carton, reorder_point, is_active, selling_price, created_at, "
+                       "updated_at) VALUES (gen_random_uuid(), :s, 'POVU Read-back', 'HOUSEHOLD', 'PCS', 1, 0, true, 100, now(), now())", s=sku)
+        await _sql("INSERT INTO ecommerce_product_mappings (id, source_platform, external_product_id, external_sku, product_id, sync_status, "
+                   "created_at, updated_at) SELECT gen_random_uuid(), 'WOOCOMMERCE', CAST(:s AS varchar), CAST(:s AS varchar), id, 'SYNCED', now(), "
+                   "now() FROM products WHERE sku = :s", s=mapped)
+        wh = uuid.uuid4()
+        await _sql("INSERT INTO warehouses (id, code, name, warehouse_type, is_active, company_id, created_at, updated_at) VALUES "
+                   "(:i, :c, 'POVU web warehouse', 'FINISHED_GOODS', true, :co, now(), now())", i=wh, c=f"WEB-N14-{s}", co=w["A"])
+        woo = woocommerce_app.create_woocommerce_app()
+    
+        class _Both(httpx.AsyncBaseTransport):
+            async def handle_async_request(self, request):
+                if request.url.host == "woo-sim.test":
+                    return await httpx.ASGITransport(app=woo).handle_async_request(request)
+                return await _via(vault, request)
+        provider_http.set_test_transport(_Both())
+        for k, v in {"WOOCOMMERCE_SITE_URL": woocommerce_app.BASE, "WOOCOMMERCE_CONSUMER_KEY": woocommerce_app.SIM_KEY,
+                     "WOOCOMMERCE_CONSUMER_SECRET": woocommerce_app.SIM_SECRET, "WOOCOMMERCE_WAREHOUSE_ID": str(wh)}.items():
+            monkeypatch.setattr(settings, k, v)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=woo), base_url=woocommerce_app.BASE) as c:
+            await c.post("/_sim/products", json={"id": 41, "sku": mapped, "manage_stock": True, "stock_quantity": 7})   # ERP offers 0
+            await c.post("/_sim/products", json={"id": 42, "sku": extra, "manage_stock": True, "stock_quantity": 0})
+        with company_context(w["A"]):
+            async with AsyncSessionLocal() as db:
+                out = await S.reconcile_published(db, sources=("woocommerce",))
+                await db.commit()
+        assert out["woocommerce"]["read_back"] == "live", out
+        kinds = {(r[0], r[1]) for r in await _sql("SELECT kind, sku FROM vault_mismatches WHERE source = 'woocommerce' AND sku LIKE :p",
+                                                  p=f"POVU-N14-%{s}")}
+>       assert kinds == {("card_unexpected_listing", extra), ("card_stock_mismatch", mapped)}, kinds
+E       AssertionError: set()
+E       assert set() == {('card_stock...14-X-b474bb')}
+E         
+E         Extra items in the right set:
+E         ('card_stock_mismatch', 'POVU-N14-M-b474bb')
+E         ('card_unexpected_listing', 'POVU-N14-X-b474bb')
+E         Use -v to get more diff
+
+tests\test_m60_brand_vault_db.py:950: AssertionError
+============================== warnings summary ===============================
+tests/test_m60_brand_vault_db.py::test_n014_the_shop_listing_an_unmapped_product_and_a_stock_level_other_than_the_erps_are_raised
+  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m60_brand_vault_db.py::test_n014_the_shop_listing_an_unmapped_product_and_a_stock_level_other_than_the_erps_are_raised
+1 failed, 15 deselected, 1 warning in 10.40s
+RUN 1 exit 1
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older _
+
+world = {'s': '050c83', 'A': UUID('c6fcf1c3-7cd1-45ce-9c15-0b5ba7be11b2'), 'root': UUID('a084c54a-20ac-42fd-8b70-a935103b9671'), 'viewer': UUID('2870cb61-c206-4c0d-8133-528dc92a42e5'), ...}
+vault = <tests.test_m60_brand_vault_db.Vault object at 0x0000017DA1A908F0>
+
+    @DB
+    async def test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older(world, vault):
+        """INT-N011: each approval locked only its own version row, so two revisions of one slot approved at the same time both became
+        active (neither saw the other's uncommitted activation), and an older revision approved after the newer one replaced it for good
+        (the Vault's later 'superseded' retire of the older one is not applied to an active version). Approvals of one slot now take
+        turns, an older revision is refused once a newer one is approved in the Vault, and one active version per slot is a DB rule."""
+        from fastapi import HTTPException
+        from sqlalchemy.exc import IntegrityError
+    
+        from app.core.tenant_context import company_context
+        from app.db.session import AsyncSessionLocal
+        from app.services import brand_vault_service as S
+        w, s = world, world["s"]
+        keys = await _connect(w, vault)
+        sku = f"POVU-DSC-5L-{s}"
+        await _push(w, vault)
+        v1 = await _vault_publish(vault, keys, sku, slot="n011", body=PNG + b"n011-rev1")
+        v2 = await _vault_publish(vault, keys, sku, slot="n011", body=PNG + b"n011-rev2")
+        assert v1["asset_id"] == v2["asset_id"] and v2["revision"] > v1["revision"]
+        r1, r2 = await _ingested(w, v1, v2)                     # the Vault's retire of revision 1 has not arrived yet
+        with company_context(w["A"]):
+            async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+                assert (await S.approve_version(a, r2, "POVU Manager")).erp_status == "active"
+                race = asyncio.create_task(S.approve_version(b, r1, "POVU Manager 2"))
+>               await _wait_for_a_blocked_lock(race)
+
+tests\test_m60_brand_vault_db.py:791: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+race = <Task finished name='Task-14' coro=<approve_version() done, defined at <home>\Desktop\fmcg-erp-system\backend\app\services\brand_vault_service.py:378> result=<app.models.m...0017DE1C48560>>
+timeout = 15.0
+
+    async def _wait_for_a_blocked_lock(race, timeout=15.0):
+        for _ in range(int(timeout / 0.1)):
+            if race.done():
+>               raise AssertionError(f"the second intake did not wait for the first: {race.result()!r}")
+E               AssertionError: the second intake did not wait for the first: <app.models.m60_brand_vault.VaultAssetVersion object at 0x0000017DE1C48560>
+
+tests\test_m60_brand_vault_db.py:614: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  app.main:main.py:244 Slow request
+_ test_n013_feed_polls_take_turns_malformed_events_stop_the_feed_openly_and_a_resolved_difference_can_recur _
+
+world = {'s': '050c83', 'A': UUID('c6fcf1c3-7cd1-45ce-9c15-0b5ba7be11b2'), 'root': UUID('a084c54a-20ac-42fd-8b70-a935103b9671'), 'viewer': UUID('2870cb61-c206-4c0d-8133-528dc92a42e5'), ...}
+vault = <tests.test_m60_brand_vault_db.Vault object at 0x0000017DA1A908F0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000017DE1B11220>
+
+    @DB
+    async def test_n013_feed_polls_take_turns_malformed_events_stop_the_feed_openly_and_a_resolved_difference_can_recur(world, vault, monkeypatch):
+        """INT-N013: two polls moved the stored cursor without a lock; an event without a sequence crashed the whole cycle (outside the
+        try); a difference once resolved was never raised again; two first runs of a company raced on its state row."""
+        from sqlalchemy import select
+    
+        from app.core.tenant_context import company_context
+        from app.db.session import AsyncSessionLocal
+        from app.models.m60_brand_vault import VaultMismatch
+        from app.services import brand_vault_service as S
+        w, s = world, world["s"]
+        await _connect(w, vault)
+        base = ((await _sql("SELECT feed_cursor FROM vault_sync_state WHERE company_id = :c", c=w["A"])) or [(0,)])[0][0]
+        feed = {"body": None, "upto": base + 3}
+    
+        async def fake(method, path, params=None, **kw):
+            b = feed["body"]
+            if b is None:                                       # events after the cursor asked for, up to "upto"
+                b = {"events": [{"seq": k, "event": "povu.noop", "data": {}} for k in range(params["cursor"] + 1, feed["upto"] + 1)]}
+            return httpx.Response(200, content=b) if isinstance(b, bytes) else httpx.Response(200, json=b)
+        monkeypatch.setattr(S, "_call", fake)
+        with company_context(w["A"]):
+            async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+                assert (await S.poll_feed(a))["cursor"] == base + 3
+                feed["upto"] = base + 1                         # a second poll that starts from the old cursor must not move it back
+                race = asyncio.create_task(S.poll_feed(b))
+                await _wait_for_a_blocked_lock(race)
+                await a.commit()
+                await race
+                await b.commit()
+            async with AsyncSessionLocal() as db:
+                cur = (await S.state(db)).feed_cursor
+>               assert cur == base + 3
+E               assert 7 == (6 + 3)
+
+tests\test_m60_brand_vault_db.py:879: AssertionError
+============================== warnings summary ===============================
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:63: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineOut(MachineCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:87: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class OperatorProfileOut(OperatorProfileCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamOut(TeamCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:120: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamMemberOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:147: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillCertOut(SkillCertCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:177: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineSkillRequirementOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:225: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(AssignmentCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:237: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentHistoryOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:265: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RuntimeLogOut(RuntimeLogCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:308: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class LaborTimeOut(LaborTimeCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:322: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PerformanceSnapshotOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:553: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DowntimeIntelOut(DowntimeIntelCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:576: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SupervisorReviewOut(SupervisorReviewCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:587: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MOAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:31: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowStageOut(FlowStageCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowLineOut(FlowLineCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:95: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowTransactionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:224: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationLineOut(ReservationLineCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:247: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:301: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ConsumptionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:351: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreparedLotOut(PreparedLotCreate):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:391: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TankOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:443: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:474: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MFAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:23: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_id: str = Field(min_length=1, max_length=50, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:24: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:25: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: str = Field(min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:54: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: Optional[str] = Field(default=None, min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:55: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: Optional[str] = Field(default=None, min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:126: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    calibration_authority: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:127: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    certificate_ref: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:133: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    entity_type: str = Query("material", regex="^(material|product)$"),
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:402: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    review_type: str = Query(..., regex="^(label|qc)$"),
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:38: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalPeriodOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:69: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalTemplateOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:107: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KPILineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:142: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CompetencyLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:176: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DevelopmentPlanOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:234: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalRecordOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:285: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class APAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:65: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class EmployeeSkillOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TrainingProgramOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:154: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SessionOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:192: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:236: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CertificationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:270: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FeedbackOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:307: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TRAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:45: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetLineOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ApprovalLogOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:130: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:183: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TSAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ColumnOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CommentOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:72: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ActivityOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:121: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:166: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class BoardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KBAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFieldOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:54: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFilterOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CalcFieldOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class WidgetOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DashboardOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RBAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRecordRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRequestRead(BaseModel):
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\Desktop\fmcg-erp-system\backend\app\services\notifications_service.py:596: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m60_brand_vault_db.py::test_n011_two_revisions_of_one_slot_approved_at_once_leave_one_active_and_never_the_older
+FAILED tests/test_m60_brand_vault_db.py::test_n013_feed_polls_take_turns_malformed_events_stop_the_feed_openly_and_a_resolved_difference_can_recur
+2 failed, 14 deselected, 84 warnings in 47.98s
+RUN 1 exit 1
