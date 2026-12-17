@@ -230,6 +230,29 @@ async def rollback(rid: uuid.UUID, db: AsyncSession = Depends(get_db), current_u
     return out
 
 
+class QuarantineResolveIn(BaseModel):
+    delivered: bool
+    note: str = Field(..., min_length=3, max_length=500)
+
+
+@router.post("/runs/{rid}/resolve", dependencies=[Depends(_bust_overview)])
+async def resolve(rid: uuid.UUID, body: QuarantineResolveIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """INT-N001: close a quarantined outbound run after checking the destination (see dss.resolve_quarantine)."""
+    r = await db.get(SyncRun, rid)
+    if r is None:
+        raise HTTPException(404, "Run not found")
+    _admin(current_user)                      # a decision about what the destination holds: CRM administrators only
+    s = await db.get(SyncDefinition, r.sync_id)
+    _may_run(current_user, s)
+    try:
+        await dss.resolve_quarantine(db, r, delivered=body.delivered)
+    except dss.SyncError as e:
+        raise HTTPException(e.status, str(e))
+    pats.audit(db, current_user, "DATA_SYNC_QUARANTINE_RESOLVED", "ds_run", str(rid), {"delivered": body.delivered, "note": body.note})
+    await db.commit()
+    return _run(r)
+
+
 async def _replay(rid: uuid.UUID, db, current_user, *, current_mapping: bool):
     r = await db.get(SyncRun, rid)
     if r is None or (not r.input and not r.input_rows and not r.input_truncated):
@@ -239,7 +262,9 @@ async def _replay(rid: uuid.UUID, db, current_user, *, current_mapping: bool):
         if s.direction == "OUT":                       # an OUT run is replayed as an OUT delivery of its stored payload
             if current_mapping:
                 raise dss.SyncError(409, "An outbound run's payload is built from ERP data; run the sync again to use the current mapping.")
-            _may_run(current_user, SimpleNamespace(target=s.target, direction="OUT", mapping=s.mapping))
+            # INT-N002: the rights needed are those of the mapping that built the payload, not the sync's current one
+            _may_run(current_user, SimpleNamespace(target=s.target, direction="OUT",
+                                                   mapping=(r.mapping_snapshot or {}).get("mapping", s.mapping)))
             nr = await dss.replay_out(db, s, r, user=current_user.username)
         else:
             snap = None if current_mapping else dss.snapshot_for_replay(s, r)      # original mapping version unless asked otherwise

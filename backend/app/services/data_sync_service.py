@@ -107,13 +107,14 @@ def store_input(run: SyncRun, rows: list[dict]) -> None:
 async def purge_old_inputs(db: AsyncSession, days: Optional[int] = None) -> int:
     """M60 INT-R023: a run's stored input holds the source rows (customer phones, e-mails ...) for replay. It is kept
     SYNC_INPUT_RETENTION_DAYS (default 90) after the run finished, then dropped; the count and checksum stay, and a replay after that
-    is refused honestly (load_input: "not stored"). Runs still going or waiting to resume keep their input. -> runs purged."""
+    is refused honestly (load_input: "not stored"). Runs still going, waiting to resume or quarantined (INT-N005) keep their input.
+    -> runs purged."""
     from sqlalchemy import or_, update
     keep = int(days if days is not None else settings.SYNC_INPUT_RETENTION_DAYS)
     if keep < 1:
         raise ValueError("retention days must be at least 1")
     res = await db.execute(update(SyncRun).where(
-        SyncRun.finished_at < _now() - timedelta(days=keep), SyncRun.status.notin_(("RUNNING", "RETRY_PENDING")),
+        SyncRun.finished_at < _now() - timedelta(days=keep), SyncRun.status.notin_(("RUNNING", "RETRY_PENDING", "QUARANTINED")),
         or_(SyncRun.input.isnot(None), SyncRun.input_blob.isnot(None))).values(input=None, input_blob=None)
         .execution_options(synchronize_session=False))
     return res.rowcount or 0
@@ -619,7 +620,8 @@ async def _run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, d
                 except ValueError:
                     obj = None
                 if obj is not None and ad.deactivate(obj):
-                    before.append({"id": ad.ident(obj), "action": "update", "values": {"is_active": True}})
+                    before.append({"id": ad.ident(obj), "action": "update", "values": {"is_active": True},
+                                   "after": {"is_active": False}, "deact": True})
             if not dry_run:
                 await db.delete(states[key])
     run.counts, run.diff, run.errors, run.before, run.warnings = counts, diff[:200], errors[:200], before, warnings
@@ -630,11 +632,21 @@ async def _run_in(db: AsyncSession, sync: SyncDefinition, rows: list[dict], *, d
 
 async def rollback(db: AsyncSession, run: SyncRun, user: str, actor=None) -> dict:
     """Undo a run: restore updated values, delete created rows (or deactivate them when other records use them)."""
-    from sqlalchemy.exc import IntegrityError
-    from app.services import m50_sync as m50
     if run.dry_run or run.status not in ROLLBACKABLE:
         raise SyncError(409, "Only a finished, real run can be rolled back.")
     sync = await db.get(SyncDefinition, run.sync_id)
+    if sync.direction == "OUT":         # INT-N004: what was sent cannot be taken back from the destination by the ERP
+        raise SyncError(409, "An outbound run sent data to the destination; the ERP cannot undo that. Correct it at the destination.")
+    async with _leased(db, sync, None):  # INT-N004: never beside a run of the same sync
+        return await _rollback(db, sync, run, actor)
+
+
+async def _rollback(db: AsyncSession, sync, run: SyncRun, actor) -> dict:
+    from sqlalchemy.exc import IntegrityError
+    from app.services import m50_sync as m50
+    await db.refresh(run)
+    if run.status not in ROLLBACKABLE:
+        raise SyncError(409, "Only a finished, real run can be rolled back.")
     spec = await m50.spec_for(db, sync.target, await m50.options(db, sync))
     if spec.get("mode") == "propose":
         raise SyncError(409, "A staged run changed nothing in the ERP; reject its proposals instead. Documents already created "
@@ -654,6 +666,10 @@ async def rollback(db: AsyncSession, run: SyncRun, user: str, actor=None) -> dic
             now_vals = b.get("after") or {}
             if any(_jsonable(ad.get(obj, k)) != v for k, v in now_vals.items()):
                 skipped.append({"id": b["id"], "reason": "changed again after this run; the newer value was left"})
+                continue
+            upd = getattr(obj, "updated_at", None)
+            if b.get("deact") and fin is not None and upd is not None and upd > fin:      # INT-N004: edited (e.g. reactivated) since
+                skipped.append({"id": b["id"], "reason": "edited after this run; left as it is"})
                 continue
             await ad.restore(obj, b["values"])
             restored += 1
@@ -744,17 +760,18 @@ def _ack_count(resp, rows: int) -> int:
     for k in ("acknowledged", "ack", "accepted"):
         if k in body:
             v = body[k]
-            if isinstance(v, bool):
-                return rows if v else 0
+            if isinstance(v, bool):               # INT-N006: "accepted": true on a 202 is a receipt, not applied rows
+                return 0 if implicit == 0 else (rows if v else 0)
             if isinstance(v, (int, float)):
                 return max(0, min(rows, int(v)))
+            return 0                              # INT-N006: an acknowledgement we cannot read confirms nothing (fail closed)
     return implicit
 
 
 async def _post_chunk(url: str, headers: dict, rows: list[dict], attempts: int, budget: dict) -> dict:
     """POST one chunk with the same Idempotency-Key on every try. Returns {"ok", "ack", "attempts", "error", "transient"}."""
     from app.core.provider_http import provider_client
-    err, transient, n = None, True, 0
+    err, transient, n, uncertain = None, True, 0, False
     for n in range(1, attempts + 1):
         retry_after = None
         try:
@@ -767,6 +784,7 @@ async def _post_chunk(url: str, headers: dict, rows: list[dict], attempts: int, 
             retry_after = retry_after_seconds(r.headers.get("Retry-After"))
         except Exception as e:                   # network failure or a dropped response: the target may have processed it
             err, transient = f"{type(e).__name__}: {e}", True
+            uncertain = True                     # INT-N001: from now on the destination may hold this chunk
         if not transient or n == attempts:
             break
         wait = backoff_delay(n, retry_after)
@@ -775,7 +793,7 @@ async def _post_chunk(url: str, headers: dict, rows: list[dict], attempts: int, 
             break
         budget["waited"] += wait
         await _sleep(wait)
-    return {"ok": False, "ack": 0, "attempts": n, "error": err, "transient": transient}
+    return {"ok": False, "ack": 0, "attempts": n, "error": err, "transient": transient, "uncertain": uncertain}
 
 
 async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user: str, attempts: int = 3, actor=None,
@@ -796,9 +814,8 @@ async def run_out(db: AsyncSession, sync: SyncDefinition, *, dry_run: bool, user
 async def _run_out(db, sync, *, dry_run, user, attempts, actor, trigger, lease) -> SyncRun:
     from app.services import m50_sync as m50
     await db.refresh(sync)
-    if not dry_run and await _pending_out_run(db, sync.id):
-        raise SyncError(409, "An earlier outbound run of this sync still has undelivered chunks; it is resumed under its own batch id. "
-                             "A new run now would send those rows twice. Wait for it to finish.")
+    if not dry_run:
+        await _refuse_if_pending(db, sync.id)
     opts = await m50.options(db, sync)
     spec = await m50.spec_for(db, sync.target, opts)
     since = m50.Cursor(sync.watermark, sync.watermark_id) if sync.watermark else None     # watermark_id None: legacy timestamp-only
@@ -808,6 +825,8 @@ async def _run_out(db, sync, *, dry_run, user, attempts, actor, trigger, lease) 
     run = await _make_out_run(db, sync, payload, dry_run=dry_run, user=user, trigger=trigger)
     if rows:
         run.end_cursor = _cursor_json(rows[-1][0])
+        run.mapping_snapshot = {**run.mapping_snapshot, "chunk_size": OUT_CHUNK, "chunk_ends": [
+            _cursor_json(rows[min(i + OUT_CHUNK, len(rows)) - 1][0]) for i in range(0, len(rows), OUT_CHUNK)]}
     rows_acked = 0
     if payload and not dry_run:
         run.next_retry_at = _now() + LEASE_TTL          # RUNNING marker: a run whose checkpoints stop is resumed after this
@@ -824,11 +843,49 @@ async def _run_out(db, sync, *, dry_run, user, attempts, actor, trigger, lease) 
     return run
 
 
-async def _pending_out_run(db, sync_id) -> bool:
-    """An OUT run of this sync that is RUNNING with a checkpoint marker or RETRY_PENDING: its chunks are still to be delivered."""
-    return (await db.execute(select(SyncRun.id).where(SyncRun.sync_id == sync_id, SyncRun.dry_run.is_(False),
-                                                      SyncRun.status.in_(("RUNNING", "RETRY_PENDING")),
-                                                      SyncRun.next_retry_at.is_not(None)).limit(1))).first() is not None
+def _open_out_runs(sync_id):
+    """OUT runs whose rows may not be settled at the destination: RUNNING with a checkpoint marker or RETRY_PENDING (chunks still to
+    deliver, resumed under their own keys), or QUARANTINED (partly confirmed or unanswered; a person resolves it, INT-N001)."""
+    from sqlalchemy import and_, or_
+    return select(SyncRun.status).where(SyncRun.sync_id == sync_id, SyncRun.dry_run.is_(False), or_(
+        and_(SyncRun.status.in_(("RUNNING", "RETRY_PENDING")), SyncRun.next_retry_at.is_not(None)), SyncRun.status == "QUARANTINED"))
+
+
+async def _pending_out_run(db, sync_id) -> Optional[str]:
+    return (await db.execute(_open_out_runs(sync_id).limit(1))).scalar_one_or_none()
+
+
+async def _refuse_if_pending(db, sync_id) -> None:
+    st = await _pending_out_run(db, sync_id)
+    if st == "QUARANTINED":
+        raise SyncError(409, "An earlier outbound run of this sync is quarantined: the destination confirmed only part of a chunk or "
+                             "did not answer. A new run would send those rows again under a new batch. Resolve that run first.")
+    if st:
+        raise SyncError(409, "An earlier outbound run of this sync still has undelivered chunks; it is resumed under its own batch id. "
+                             "A new run now would send those rows twice. Wait for it to finish.")
+
+
+def _settled_chunks(run: SyncRun, *, include_unconfirmed: bool = False) -> int:
+    """Number of leading chunks the destination holds: fully acknowledged ones, and with include_unconfirmed (a person confirmed
+    it) also a partly acknowledged or unanswered last one."""
+    k = 0
+    for c in sorted(run.chunks or [], key=lambda c: c["n"]):
+        full = c["ok"] and c.get("ack", c["rows"]) >= c["rows"]
+        if c["n"] != k + 1 or not (full or (include_unconfirmed and (c["ok"] or c.get("uncertain")))):
+            break
+        k += 1
+        if not full:
+            break
+    return k
+
+
+def _advance_to_settled(sync, run: SyncRun, *, include_unconfirmed: bool = False) -> None:
+    """INT-N001: move the cursor past the chunks the destination holds, so a later run does not send them again under a new batch."""
+    from datetime import datetime as _dt
+    ends = (run.mapping_snapshot or {}).get("chunk_ends")
+    k = _settled_chunks(run, include_unconfirmed=include_unconfirmed)
+    if ends and k and run.trigger != "REPLAY":
+        _advance_watermark(sync, (_dt.fromisoformat(ends[k - 1][0]), ends[k - 1][1]))
 
 
 def _advance_watermark(sync, cursor) -> None:
@@ -848,6 +905,8 @@ async def _make_out_run(db, sync, payload, *, dry_run, user, trigger) -> SyncRun
                   counts={"sent": 0, "attempted": 0, "delivered": 0, "acknowledged": 0}, diff=payload[:200],
                   mapping_snapshot={**snapshot_of(sync), "target_fp": _target_fp(sync)})
     store_input(run, payload)
+    if run.input_truncated and not dry_run:       # INT-N005: a crash could not be resumed from a payload we did not keep
+        raise SyncError(409, f"This outbound run ({len(payload)} rows) is too large to keep for a safe resume; narrow the export.")
     db.add(run)
     return run
 
@@ -884,7 +943,7 @@ async def _deliver(db, sync, run: SyncRun, payload: list[dict], attempts: int, *
                                 part, attempts, budget)
         run.attempts = max(run.attempts or 1, res["attempts"])
         chunks.append({"n": n, "rows": len(part), "ok": res["ok"], "attempts": res["attempts"], "error": res["error"],
-                       "ack": res["ack"], "transient": res["transient"]})
+                       "ack": res["ack"], "transient": res["transient"], "uncertain": bool(res.get("uncertain"))})
         if not res["ok"]:
             failed = res
         elif res["ack"] < len(part):
@@ -914,6 +973,12 @@ async def _finish_failed(db, run: SyncRun, failed: dict, delivered_rows: int) ->
     elif failed.get("transient") and (run.retries or 0) < RETRY_MAX:     # target down / throttled: keep the run, resume it later
         run.status, run.finished_at = "RETRY_PENDING", None
         run.next_retry_at = _now() + retry_delay(run.retries or 0)
+    elif failed.get("uncertain"):        # INT-N001: the last try got no answer, so the destination may hold this chunk; a new
+        #                                  batch would send it again under another key. A person checks and resolves the run.
+        run.status, run.finished_at, run.next_retry_at = "QUARANTINED", _now(), None
+        run.errors = [{"error": f"{failed['error']}: no answer from the destination after the last try, so chunk "
+                                f"{run.chunks[-1]['n']} may have been applied. Check the destination, then resolve this run.",
+                       "chunk": run.chunks[-1]["n"]}]
     else:
         run.status, run.finished_at, run.next_retry_at = ("PARTIAL_SUCCESS" if delivered_rows else "FAILED"), _now(), None
     await db.flush()
@@ -950,6 +1015,7 @@ async def resume_out(db: AsyncSession, run: SyncRun, *, attempts: int = 3, lease
     delivered, failed = await _deliver(db, sync, run, payload, attempts, lease=lease, start_chunk=first, size=size)
     run.retries = (run.retries or 0) + 1
     if failed:
+        _advance_to_settled(sync, run)
         return await _finish_failed(db, run, failed, delivered)
     run.status, run.finished_at, run.next_retry_at, run.errors = "SUCCESS", _now(), None, []
     if run.end_cursor:
@@ -992,10 +1058,11 @@ async def resume_pending(db: AsyncSession, limit: int = 5) -> int:
                              .order_by(SyncRun.next_retry_at).limit(limit).with_for_update(skip_locked=True))).scalars().all()
     for r in runs:
         r.next_retry_at = now + LEASE_TTL                  # claimed: nobody else resumes it while this worker works
+    claimed = [(r.id, r.sync_id) for r in runs]        # ids first: a rollback in one iteration expires the other rows
     await db.commit()
     n = 0
-    for r in runs:
-        rid, sid = r.id, r.sync_id
+    for rid, sid in claimed:
+        r = await db.get(SyncRun, rid)
         try:
             tok = await acquire_sync_lease(sid)
         except SyncError:                                  # the sync is running elsewhere: try again shortly
@@ -1026,9 +1093,15 @@ async def resume_pending(db: AsyncSession, limit: int = 5) -> int:
                 else:
                     r.status, r.finished_at, r.next_retry_at = "FAILED", _now(), None
                 r.errors = [{"error": msg}]
+                if r.status == "FAILED" and (sd := await db.get(SyncDefinition, r.sync_id)) is not None and sd.direction == "OUT":
+                    _advance_to_settled(sd, r)               # INT-N001: chunks confirmed before the failure are not sent again
                 if msg.startswith("owner lacks permission"):
                     await _notify_admins(db, await db.get(SyncDefinition, r.sync_id), msg)
-            await release_sync_lease(db, sid, tok)
+            try:
+                await release_sync_lease(db, sid, tok)
+            except LeaseLost:                              # INT-N003: another worker took the sync over; nothing here is kept
+                await db.rollback()
+                continue
             await db.commit()
         finally:
             stop.set()
@@ -1042,9 +1115,20 @@ async def replay_out(db: AsyncSession, sync: SyncDefinition, source: SyncRun, *,
     """Send an earlier OUT run's complete payload again as a new run (new batch id; the watermark is not touched)."""
     async with _leased(db, sync, lease) as tok:
         await db.refresh(sync)
+        await db.refresh(source)
+        # INT-N002: a run still being delivered or awaiting review is resumed or resolved, not replayed; nor is it replayed while
+        # another run of this sync has rows open at the destination; nor sent to a destination other than the one it was made for
+        if source.status in ("RUNNING", "RETRY_PENDING", "QUARANTINED"):
+            raise SyncError(409, f"This run is {source.status}; it is resumed or resolved, not replayed.")
+        await _refuse_if_pending(db, sync.id)
+        fp = (source.mapping_snapshot or {}).get("target_fp")
+        if fp and fp != _target_fp(sync):
+            raise SyncError(409, "The destination address or token changed since this run; replaying it would send its rows to a "
+                                 "different destination. Run the sync again instead.")
         payload = await load_input(db, source)
         run = await _make_out_run(db, sync, payload, dry_run=False, user=user, trigger="REPLAY")
-        run.mapping_snapshot = {**(source.mapping_snapshot or run.mapping_snapshot), "target_fp": _target_fp(sync)}
+        run.mapping_snapshot = {**{k: v for k, v in (source.mapping_snapshot or run.mapping_snapshot).items()
+                                   if k not in ("chunk_ends", "chunk_size")}, "target_fp": _target_fp(sync)}
         run.version = source.version
         if payload:
             run.next_retry_at = _now() + LEASE_TTL
@@ -1057,12 +1141,34 @@ async def replay_out(db: AsyncSession, sync: SyncDefinition, source: SyncRun, *,
         return run
 
 
+
+async def resolve_quarantine(db: AsyncSession, run: SyncRun, *, delivered: bool) -> SyncRun:
+    """INT-N001: a person closes a QUARANTINED OUT run after checking the destination. delivered=True: the destination holds the
+    rows of the partly confirmed or unanswered chunk, so the cursor moves past it (a new run starts after it). delivered=False:
+    it does not hold them, so the cursor stays and the next run sends them again under a new batch. Further rows were never sent."""
+    sync = await db.get(SyncDefinition, run.sync_id)
+    async with _leased(db, sync, None):
+        await db.refresh(run)
+        if run.dry_run or run.status != "QUARANTINED" or sync.direction != "OUT":
+            raise SyncError(409, "Only a quarantined outbound run can be resolved.")
+        if delivered and run.trigger != "REPLAY" and not (run.mapping_snapshot or {}).get("chunk_ends"):
+            raise SyncError(409, "This run was made before chunk positions were kept; resolve it as not delivered (the rows are "
+                                 "sent again) or correct the destination by hand.")
+        _advance_to_settled(sync, run, include_unconfirmed=delivered)
+        run.status = "CANCELLED"
+        run.warnings = [*(run.warnings or []), "resolved: the destination holds the unconfirmed chunk; the cursor moved past it"
+                        if delivered else "resolved: the destination does not hold the unconfirmed chunk; the next run sends it again"]
+        await db.flush()
+    return run
+
 # ── M60 INT-R003/R004: one execution per sync (lease on ds_syncs) ─────────────────────────────────────────────────
 
 class LeaseLost(SyncError):
     pass
 
 
+_LOST = ("This run lost the sync's lease (it was idle longer than the lease) and stopped, so it does not run beside the worker "
+         "that took over; nothing of it was kept.")
 _BUSY = "This sync is already running (a manual, scheduled, webhook, replayed or resumed run). Try again when it has finished."
 
 
@@ -1107,8 +1213,11 @@ async def _acquire_here(db: AsyncSession, sync_id) -> str:
 async def release_sync_lease(db: AsyncSession, sync_id, token: str) -> None:
     """Release in the caller's transaction, so the lease ends together with the run's results."""
     from sqlalchemy import update
-    await db.execute(update(SyncDefinition).where(SyncDefinition.id == sync_id, SyncDefinition.lease_token == token)
-                     .values(lease_token=None, lease_expires_at=None, lease_heartbeat_at=None, lease_slot=None))
+    got = (await db.execute(update(SyncDefinition).where(SyncDefinition.id == sync_id, SyncDefinition.lease_token == token)
+                            .values(lease_token=None, lease_expires_at=None, lease_heartbeat_at=None, lease_slot=None)
+                            .returning(SyncDefinition.id))).first()
+    if got is None:          # INT-N003: the lease expired and another worker took over; this run's writes must not be committed
+        raise LeaseLost(409, _LOST)
 
 
 async def _release_detached(sync_id, token: str) -> None:
@@ -1135,8 +1244,7 @@ async def _checkpoint(db: AsyncSession, sync_id, token: Optional[str]) -> None:
                             .values(lease_expires_at=now + LEASE_TTL, lease_heartbeat_at=now)
                             .returning(SyncDefinition.id))).first()
     if got is None:
-        raise LeaseLost(409, "This run lost the sync's lease (it was idle longer than the lease) and stopped, so it does not run "
-                             "beside the worker that took over.")
+        raise LeaseLost(409, _LOST)
     await db.commit()
 
 
@@ -1322,9 +1430,7 @@ async def claim_due(db: AsyncSession, limit: int = 5) -> list[tuple[SyncDefiniti
                                                          SyncDefinition.source_kind == "HTTP_JSON",
                                                          (SyncDefinition.next_run_at.is_(None)) | (SyncDefinition.next_run_at <= now),
                                                          (SyncDefinition.lease_expires_at.is_(None)) | (SyncDefinition.lease_expires_at <= now),
-                                                         ~select(SyncRun.id).where(SyncRun.sync_id == SyncDefinition.id,
-                                                                                   SyncRun.status.in_(("RETRY_PENDING", "RUNNING")),
-                                                                                   SyncRun.next_retry_at.is_not(None)).exists())
+                                                         ~_open_out_runs(SyncDefinition.id).exists())
                               .order_by(SyncDefinition.next_run_at.asc().nullsfirst()).limit(limit)
                               .with_for_update(skip_locked=True, of=SyncDefinition))).scalars().all()
     out = []
@@ -1370,16 +1476,19 @@ async def complete_lease(db: AsyncSession, sync_id, token: str) -> None:
     """The slot is done: only now does next_run_at move forward, and the lease is released."""
     from sqlalchemy import update
     s = await db.get(SyncDefinition, sync_id)
-    await db.execute(update(SyncDefinition).where(SyncDefinition.id == sync_id, SyncDefinition.lease_token == token)
-                     .values(next_run_at=_now() + timedelta(minutes=(s.every_minutes if s else None) or 15), lease_token=None,
-                             lease_expires_at=None, lease_heartbeat_at=None, lease_slot=None))
+    got = (await db.execute(update(SyncDefinition).where(SyncDefinition.id == sync_id, SyncDefinition.lease_token == token)
+                            .values(next_run_at=_now() + timedelta(minutes=(s.every_minutes if s else None) or 15), lease_token=None,
+                                    lease_expires_at=None, lease_heartbeat_at=None, lease_slot=None)
+                            .returning(SyncDefinition.id))).first()
+    if got is None:                                       # INT-N003: a stale worker; its results are rolled back by the caller
+        raise LeaseLost(409, _LOST)
 
 
 async def tick(db: AsyncSession) -> int:
     import asyncio
     n = await resume_pending(db)
-    for s, token, _recovered in await claim_due(db):
-        sid, stop = s.id, asyncio.Event()
+    for sid, token in [(s.id, t) for s, t, _recovered in await claim_due(db)]:   # ids: a rollback below expires the rows
+        s, stop = await db.get(SyncDefinition, sid), asyncio.Event()
         hb = asyncio.create_task(_heartbeat(sid, token, stop))
         try:
             try:
@@ -1401,7 +1510,11 @@ async def tick(db: AsyncSession) -> int:
                 else:
                     db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULED", status="FAILED", errors=[{"error": msg}],
                                    run_by=s.created_by or "scheduler", finished_at=_now()))
-            await complete_lease(db, sid, token)
+            try:
+                await complete_lease(db, sid, token)
+            except LeaseLost:                             # INT-N003: lost the slot meanwhile; the new holder runs it
+                await db.rollback()
+                continue
             await db.commit()
         finally:
             stop.set()

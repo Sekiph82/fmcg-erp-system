@@ -1,0 +1,342 @@
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FFFFFFFFFF                                                               [100%]
+================================== FAILURES ===================================
+___ test_int149_crashed_worker_lease_expires_and_the_slot_is_recovered_once ___
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_int149_crashed_worker_lease_expires_and_the_slot_is_recovered_once():
+        from datetime import datetime, timedelta, timezone
+        from sqlalchemy import select, update
+        from app.db.session import AsyncSessionLocal
+        from app.models.data_sync import SyncDefinition, SyncRun
+        s = uuid.uuid4().hex[:4].upper()
+        async with AsyncSessionLocal() as db:
+            sync = SyncDefinition(name=f"G3 lease {s}", direction="OUT", source_kind="HTTP_JSON", source_url="http://target.test/inbox", target="products",
+                                  key_field="sku", mapping=[], every_minutes=15, next_run_at=datetime.now(timezone.utc) - timedelta(minutes=1),
+                                  created_by="nobody", history=[])
+            db.add(sync)
+            await db.commit()
+            sid = sync.id
+        # worker A claims the slot and "crashes" (never completes); worker B (own session) finds nothing while the lease is live
+        async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+            got = [x for x in await dss.claim_due(a) if x[0].id == sid]
+            assert len(got) == 1 and got[0][2] is False
+            assert not [x for x in await dss.claim_due(b) if x[0].id == sid]
+            first_token = got[0][1]
+            # next_run_at has NOT been advanced by the claim
+            row = (await b.execute(select(SyncDefinition).where(SyncDefinition.id == sid))).scalar_one()
+            await b.refresh(row)
+            assert row.next_run_at <= datetime.now(timezone.utc) and row.lease_token == first_token
+            # the lease expires without a heartbeat: the slot is recovered, once, and the abandoned attempt is on record
+            await b.execute(update(SyncDefinition).where(SyncDefinition.id == sid).values(lease_expires_at=datetime.now(timezone.utc) - timedelta(seconds=5)))
+            await b.commit()
+            again = [x for x in await dss.claim_due(b) if x[0].id == sid]
+            assert len(again) == 1 and again[0][2] is True and again[0][1] != first_token
+            assert not [x for x in await dss.claim_due(a) if x[0].id == sid]
+            runs = (await b.execute(select(SyncRun).where(SyncRun.sync_id == sid))).scalars().all()
+            assert len(runs) == 1 and runs[0].status == "FAILED" and "did not finish" in runs[0].errors[0]["error"] and runs[0].trigger == "SCHEDULED"
+            # completion advances next_run_at and releases the lease; a stale token cannot complete someone else's slot (INT-N003:
+            # it is told so, and its caller rolls its results back)
+>           with pytest.raises(dss.LeaseLost):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE LeaseLost
+
+tests\test_m60_g3_sync_engine_db.py:770: Failed
+__ test_n006_a_202_receipt_or_an_unreadable_acknowledgement_confirms_nothing __
+
+    def test_n006_a_202_receipt_or_an_unreadable_acknowledgement_confirms_nothing():
+        class R:
+            def __init__(self, b, code=200): self._b, self.status_code = b, code
+            def json(self): return self._b
+>       assert dss._ack_count(R({"accepted": True}, 202), 5) == 0          # a receipt for later processing, not applied rows
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 5 == 0
+E        +  where 5 = <function _ack_count at 0x00000261D8C39D00>(<tests.test_m60_g3_sync_engine_db.test_n006_a_202_receipt_or_an_unreadable_acknowledgement_confirms_nothing.<locals>.R object at 0x00000261D8C61A00>, 5)
+E        +    where <function _ack_count at 0x00000261D8C39D00> = dss._ack_count
+E        +    and   <tests.test_m60_g3_sync_engine_db.test_n006_a_202_receipt_or_an_unreadable_acknowledgement_confirms_nothing.<locals>.R object at 0x00000261D8C61A00> = <class 'tests.test_m60_g3_sync_engine_db.test_n006_a_202_receipt_or_an_unreadable_acknowledgement_confirms_nothing.<locals>.R'>({'accepted': True}, 202)
+
+tests\test_m60_g3_sync_engine_db.py:1382: AssertionError
+_ test_n001_a_quarantined_run_blocks_new_manual_scheduled_and_replayed_runs_until_resolved _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000261E02F47A0>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n001_a_quarantined_run_blocks_new_manual_scheduled_and_replayed_runs_until_resolved(monkeypatch):
+        from types import SimpleNamespace as NS
+        from sqlalchemy import select
+        from app.api.v1.endpoints import data_sync as api
+        from app.core import provider_http
+        from app.db.session import AsyncSessionLocal
+        from app.models.audit_log import AuditLog
+        from app.models.data_sync import SyncRun
+        s = uuid.uuid4().hex[:4].upper()
+        async with AsyncSessionLocal() as db:
+            admin = await _su(db)
+            _uid, uname, _ = await _real_user(db, "g3n1", ("sales.view_all",))
+            app, sync, _w = await _out_sync(db, s, "accepted_202", monkeypatch, n_rows=3, chunk=5)
+            sync.created_by, sync.active, sync.every_minutes, sync.next_run_at = uname, True, 5, None
+            sid = sync.id
+            await db.commit()
+            try:
+                run = await dss.run_out(db, sync, dry_run=False, user="t")
+                await db.commit()
+                rid = run.id
+                assert run.status == "QUARANTINED" and len(app.state.st["calls"]) == 1
+>               with pytest.raises(dss.SyncError) as e:                              # manual run
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               Failed: DID NOT RAISE SyncError
+
+tests\test_m60_g3_sync_engine_db.py:1419: Failed
+_ test_n001_resolved_as_not_delivered_the_next_run_starts_at_the_unconfirmed_chunk _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000261E029ECC0>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n001_resolved_as_not_delivered_the_next_run_starts_at_the_unconfirmed_chunk(monkeypatch):
+        from app.core import provider_http
+        from app.db.session import AsyncSessionLocal
+        s = uuid.uuid4().hex[:4].upper()
+        async with AsyncSessionLocal() as db:
+            app, sync, _w = await _out_sync(db, s, "partial_ack", monkeypatch, n_rows=5, chunk=2)
+            try:
+                run = await dss.run_out(db, sync, dry_run=False, user="t")
+                await db.commit()
+                payload = await dss.load_input(db, run)
+                assert run.status == "QUARANTINED"
+>               await dss.resolve_quarantine(db, run, delivered=False)
+                      ^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: module 'app.services.data_sync_service' has no attribute 'resolve_quarantine'
+
+tests\test_m60_g3_sync_engine_db.py:1463: AttributeError
+_ test_n001_a_chunk_left_unanswered_after_the_last_try_is_quarantined_not_resent_under_a_new_batch _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000261E09C7DD0>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n001_a_chunk_left_unanswered_after_the_last_try_is_quarantined_not_resent_under_a_new_batch(monkeypatch):
+        from app.core import provider_http
+        from app.db.session import AsyncSessionLocal
+        s = uuid.uuid4().hex[:4].upper()
+        monkeypatch.setattr(dss, "RETRY_MAX", 0)                                     # retries used up
+        async with AsyncSessionLocal() as db:
+            app, sync, _w = await _out_sync(db, s, "drop_2", monkeypatch, n_rows=5, chunk=2)
+            sid = sync.id
+            try:
+                run = await dss.run_out(db, sync, dry_run=False, user="t")
+                await db.commit()
+>               assert run.status == "QUARANTINED" and "may have been applied" in run.errors[0]["error"], (run.status, run.errors)
+E               AssertionError: ('PARTIAL_SUCCESS', [{'error': 'RuntimeError: connection reset after processing chunk 2', 'chunk': 2}])
+E               assert ('PARTIAL_SUCCESS' == 'QUARANTINED'
+E                 
+E                 - QUARANTINED
+E                 + PARTIAL_SUCCESS)
+
+tests\test_m60_g3_sync_engine_db.py:1490: AssertionError
+_ test_n001_a_resume_that_ends_failed_keeps_the_cursor_past_the_chunks_it_delivered _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000261E09E54C0>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n001_a_resume_that_ends_failed_keeps_the_cursor_past_the_chunks_it_delivered(monkeypatch):
+        from datetime import datetime, timedelta, timezone
+        from sqlalchemy import update
+        from app.core import provider_http
+        from app.db.session import AsyncSessionLocal
+        from app.models.data_sync import SyncRun
+        s = uuid.uuid4().hex[:4].upper()
+        async with AsyncSessionLocal() as db:
+            _uid, uname, _ = await _real_user(db, "g3n1r", ("sales.view_all",))
+            app, sync, _w = await _out_sync(db, s, "toggle", monkeypatch, n_rows=6, chunk=2)
+            sync.created_by, sync.active = uname, True
+            sid = sync.id
+            await db.commit()
+            try:
+                app.state.st["down_n"] = 2
+                run = await dss.run_out(db, sync, dry_run=False, user=uname)
+                await db.commit()
+                rid = run.id
+                assert run.status == "RETRY_PENDING"
+                app.state.st["down_n"] = 3                                            # chunk 2 now goes through, chunk 3 fails for good
+                monkeypatch.setattr(dss, "RETRY_MAX", 1)
+                await db.execute(update(SyncRun).where(SyncRun.id == rid).values(next_retry_at=datetime.now(timezone.utc) - timedelta(seconds=1)))
+                await db.commit()
+                assert await dss.resume_pending(db) == 1
+                r = await db.get(SyncRun, rid)
+                await db.refresh(r)
+                assert r.status == "PARTIAL_SUCCESS", r.status
+                payload = await dss.load_input(db, r)
+                nxt = await dss.run_out(db, await db.get(type(sync), sid), dry_run=True, user=uname)
+                # chunks 1 and 2 are held by the target: the next run starts at chunk 3, it does not send chunk 2 again
+>               assert [x["id"] for x in await dss.load_input(db, nxt)] == [x["id"] for x in payload[4:]]
+E               AssertionError: assert ['G3O9F74-1',..., 'G3O9F74-0'] == ['G3O9F74-2', 'G3O9F74-0']
+E                 
+E                 At index 0 diff: 'G3O9F74-1' != 'G3O9F74-2'
+E                 Left contains 2 more items, first extra item: 'G3O9F74-2'
+E                 Use -v to get more diff
+
+tests\test_m60_g3_sync_engine_db.py:1535: AssertionError
+_ test_n002_replay_refuses_open_runs_and_a_changed_destination_and_checks_the_payload_mapping _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000261E0A79760>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n002_replay_refuses_open_runs_and_a_changed_destination_and_checks_the_payload_mapping(monkeypatch):
+        from types import SimpleNamespace as NS
+        from sqlalchemy import update
+        from app.api.v1.endpoints import data_sync as api
+        from app.core import provider_http
+        from app.db.session import AsyncSessionLocal
+        from app.models.data_sync import SyncDefinition, SyncRun
+        from app.models.sales import Customer
+        s = uuid.uuid4().hex[:4].upper()
+        async with AsyncSessionLocal() as db:
+            app, sync, _w = await _out_sync(db, s, "toggle", monkeypatch, n_rows=2, chunk=5)
+            sid = sync.id
+            try:
+                done = await dss.run_out(db, sync, dry_run=False, user="t")
+                await db.commit()
+                assert done.status == "SUCCESS"
+                # the destination changed since: the old payload is not sent to the new one
+                await db.execute(update(SyncDefinition).where(SyncDefinition.id == sid).values(source_url="http://other.test/inbox"))
+                await db.commit()
+>               with pytest.raises(dss.SyncError) as e:
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               Failed: DID NOT RAISE SyncError
+
+tests\test_m60_g3_sync_engine_db.py:1562: Failed
+______ test_n003_a_worker_that_lost_its_lease_keeps_none_of_its_results _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000261E10E60C0>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n003_a_worker_that_lost_its_lease_keeps_none_of_its_results(monkeypatch):
+        from sqlalchemy import select, update
+        from app.db.session import AsyncSessionLocal
+        from app.models.data_sync import SyncDefinition, SyncRun
+        s = uuid.uuid4().hex[:4].upper()
+        thief = str(uuid.uuid4())
+        async with AsyncSessionLocal() as db:
+            _uid, uname, _ = await _real_user(db, "g3n3", ("sales.view_all",))
+            sync = SyncDefinition(name=f"G3 n3 {s}", direction="OUT", source_kind="HTTP_JSON", source_url="http://target.test/inbox",
+                                  target="customers", key_field="code", history=[], created_by=uname, active=True, every_minutes=5,
+                                  mapping=[{"target": "code", "source": "id"}])
+            db.add(sync)
+            await db.commit()
+            sid = sync.id
+            tok = await dss.acquire_sync_lease(sid)
+            await db.execute(update(SyncDefinition).where(SyncDefinition.id == sid).values(lease_token=thief))
+            await db.commit()
+>           with pytest.raises(dss.LeaseLost):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE LeaseLost
+
+tests\test_m60_g3_sync_engine_db.py:1616: Failed
+_ test_n004_rollback_holds_the_lease_refuses_outbound_runs_and_leaves_edited_deactivations _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000261E10E4320>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n004_rollback_holds_the_lease_refuses_outbound_runs_and_leaves_edited_deactivations(monkeypatch):
+        from sqlalchemy import select
+        from app.core import provider_http
+        from app.db.session import AsyncSessionLocal
+        from app.models.data_sync import SyncDefinition
+        from app.models.sales import Customer
+        s = uuid.uuid4().hex[:4].upper()
+        hdr = "Code,Name,Limit\n"
+        async with AsyncSessionLocal() as db:
+            sync = SyncDefinition(name=f"G3 n4 {s}", source_kind="UPLOAD", target="customers", key_field="code", mapping=MAP,
+                                  conflict_rule="source_wins", delete_mode="deactivate", history=[])
+            db.add(sync)
+            await db.commit()
+            sid = sync.id
+            await dss.run_in(db, sync, dss.parse_upload(hdr + f"G3N{s}-1,Outlet One,100\nG3N{s}-2,Outlet Two,200\n", "csv"),
+                             dry_run=False, user="t")
+            await db.commit()
+            r2 = await dss.run_in(db, sync, dss.parse_upload(hdr + f"G3N{s}-1,Outlet One,100\n", "csv"), dry_run=False, user="t")
+            await db.commit()
+            gone = (await db.execute(select(Customer).where(Customer.code == f"G3N{s}-2"))).scalar_one()
+            assert r2.counts["delete"] == 1 and gone.is_active is False
+            # a run of the same sync is in progress: the rollback waits for it instead of running beside it
+            tok = await dss.acquire_sync_lease(sid)
+>           with pytest.raises(dss.SyncError) as e:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE SyncError
+
+tests\test_m60_g3_sync_engine_db.py:1662: Failed
+_ test_n005_an_outbound_payload_too_large_to_keep_is_not_sent_and_quarantined_runs_keep_their_input _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000261E10E51F0>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n005_an_outbound_payload_too_large_to_keep_is_not_sent_and_quarantined_runs_keep_their_input(monkeypatch):
+        from datetime import datetime, timedelta, timezone
+        from sqlalchemy import update
+        from app.core import provider_http
+        from app.db.session import AsyncSessionLocal
+        from app.models.data_sync import SyncRun
+        s = uuid.uuid4().hex[:4].upper()
+        async with AsyncSessionLocal() as db:
+            app, sync, _w = await _out_sync(db, s, "accepted_202", monkeypatch, n_rows=3, chunk=5)
+            try:
+                q = await dss.run_out(db, sync, dry_run=False, user="t")
+                await db.commit()
+                assert q.status == "QUARANTINED"
+                await db.execute(update(SyncRun).where(SyncRun.id == q.id).values(finished_at=datetime.now(timezone.utc) - timedelta(days=400)))
+                await db.commit()
+                await dss.purge_old_inputs(db, days=1)
+                await db.commit()
+                await db.refresh(q)
+>               assert len(await dss.load_input(db, q)) == 3                          # still there for the person resolving it
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_m60_g3_sync_engine_db.py:1710: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x00000261E09E63F0>
+run = <app.models.data_sync.SyncRun object at 0x00000261E119DFA0>
+
+    async def load_input(db: AsyncSession, run: SyncRun) -> list[dict]:
+        """The complete input of a run for replay, verified against its sha256; refuses (never replays partially)."""
+        import gzip
+        if run.input_truncated:
+            raise SyncError(409, f"This run's input ({run.input_rows} rows) was too large to keep, so it cannot be replayed. "
+                                 "Run the sync from its source again.")
+        if run.input_rows is not None and run.input_rows > len(run.input or []):
+            blob = (await db.execute(select(SyncRun.input_blob).where(SyncRun.id == run.id))).scalar_one_or_none()
+            if not blob:
+>               raise SyncError(409, f"The full input ({run.input_rows} rows) of this run is not stored, so it cannot be replayed.")
+E               app.services.data_sync_service.SyncError: The full input (3 rows) of this run is not stored, so it cannot be replayed.
+
+app\services\data_sync_service.py:131: SyncError
+============================== warnings summary ===============================
+tests/test_m60_g3_sync_engine_db.py::test_int149_crashed_worker_lease_expires_and_the_slot_is_recovered_once
+  <home>\Desktop\fmcg-erp-system\backend\tests\test_m60_g3_sync_engine_db.py:744: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+    sync = SyncDefinition(name=f"G3 lease {s}", direction="OUT", source_kind="HTTP_JSON", source_url="http://target.test/inbox", target="products",
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m60_g3_sync_engine_db.py::test_int149_crashed_worker_lease_expires_and_the_slot_is_recovered_once
+FAILED tests/test_m60_g3_sync_engine_db.py::test_n006_a_202_receipt_or_an_unreadable_acknowledgement_confirms_nothing
+FAILED tests/test_m60_g3_sync_engine_db.py::test_n001_a_quarantined_run_blocks_new_manual_scheduled_and_replayed_runs_until_resolved
+FAILED tests/test_m60_g3_sync_engine_db.py::test_n001_resolved_as_not_delivered_the_next_run_starts_at_the_unconfirmed_chunk
+FAILED tests/test_m60_g3_sync_engine_db.py::test_n001_a_chunk_left_unanswered_after_the_last_try_is_quarantined_not_resent_under_a_new_batch
+FAILED tests/test_m60_g3_sync_engine_db.py::test_n001_a_resume_that_ends_failed_keeps_the_cursor_past_the_chunks_it_delivered
+FAILED tests/test_m60_g3_sync_engine_db.py::test_n002_replay_refuses_open_runs_and_a_changed_destination_and_checks_the_payload_mapping
+FAILED tests/test_m60_g3_sync_engine_db.py::test_n003_a_worker_that_lost_its_lease_keeps_none_of_its_results
+FAILED tests/test_m60_g3_sync_engine_db.py::test_n004_rollback_holds_the_lease_refuses_outbound_runs_and_leaves_edited_deactivations
+FAILED tests/test_m60_g3_sync_engine_db.py::test_n005_an_outbound_payload_too_large_to_keep_is_not_sent_and_quarantined_runs_keep_their_input
+10 failed, 36 deselected, 1 warning in 6.14s
+RUN 1 exit 1

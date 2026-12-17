@@ -1,0 +1,21 @@
+SHA d53afc860014407337ec3d7cdfd6854c5d6822c2 tree_dirty=[ M backend/app/api/v1/endpoints/data_sync.py
+ M backend/app/services/data_sync_service.py]
+code: d53afc860014407337ec3d7cdfd6854c5d6822c2 tree_dirty=True
+[1/13] PASS             test_m45_s01_t011_data_sync.py: 4 passed, 76 warnings in 14.87s
+[2/13] PASS             test_m45_s01_t013_sales_docs.py: 1 passed, 79 warnings in 14.92s
+[3/13] PASS             test_m50_s01_t009_common_data_sync.py: 11 passed, 2 warnings in 6.84s
+[4/13] PASS             test_m50_s01_t010_parquet_ocr.py: 7 passed, 1 warning in 7.75s
+[5/13] PASS             test_m50_s01_t013_review_fixes.py: 19 passed, 12 warnings in 12.10s
+[6/13] PASS             test_m52_s01_t003_job_claims.py: 6 passed, 1 warning in 5.15s
+[7/13] PASS             test_m52_s01_t006_authz_db.py: 9 passed, 86 warnings in 17.03s
+[8/13] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.44s
+[9/13] PASS             test_m60_g3_sync_engine_db.py: 46 passed, 87 warnings in 21.43s
+[10/13] PASS             test_m60_g3_sync_scale_db.py: 1 passed, 1 warning in 448.00s (0:07:27)
+[11/13] PASS             test_m60_g4_channels_db.py: 7 passed, 93 warnings in 17.64s
+[12/13] PASS             test_m60_g4_sync_targets_db.py: 8 passed, 1 warning in 6.40s
+[13/13] PASS             test_m60_integration_platform_db.py: 15 passed, 6 warnings in 8.35s
+TOTAL files=13 PASS=13
+report: coordination\milestones\M60\evidence\n_audit_20261217\n001_n006\db_results\db_results_20261217_153310.md
+exit 0
+SHA end d53afc860014407337ec3d7cdfd6854c5d6822c2 tree_dirty=[ M backend/app/api/v1/endpoints/data_sync.py
+ M backend/app/services/data_sync_service.py]
