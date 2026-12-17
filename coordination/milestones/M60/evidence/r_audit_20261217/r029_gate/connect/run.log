@@ -1,0 +1,41 @@
+tsc exit 0
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 834 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32mindex.html                                           [39m[1m[2m    0.68 kB[22m[1m[22m[2m │ gzip:     0.39 kB[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-vietnamese-400-normal-DMkecbls.woff2    [39m[1m[2m    4.97 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-vietnamese-600-normal-Cc8MFFhd.woff2    [39m[1m[2m    5.10 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-greek-ext-400-normal-DGGRlc-M.woff2     [39m[1m[2m    5.26 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-greek-ext-600-normal-DRtmH8MT.woff2     [39m[1m[2m    5.43 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-vietnamese-400-normal-Bbgyi5SW.woff     [39m[1m[2m    6.50 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-vietnamese-600-normal-BuLX-rYi.woff     [39m[1m[2m    6.64 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-greek-ext-400-normal-KugGGMne.woff      [39m[1m[2m    7.06 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-greek-ext-600-normal-B8X0CLgF.woff      [39m[1m[2m    7.21 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-cyrillic-400-normal-obahsSVq.woff2      [39m[1m[2m    7.71 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-greek-400-normal-B4URO6DV.woff2         [39m[1m[2m    7.78 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-greek-600-normal-plRanbMR.woff2         [39m[1m[2m    7.94 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-cyrillic-600-normal-CWCymEST.woff2      [39m[1m[2m    7.97 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-cyrillic-400-normal-HOLc17fK.woff       [39m[1m[2m    9.78 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-greek-400-normal-q2sYcFCs.woff          [39m[1m[2m    9.92 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-cyrillic-600-normal-4D_pXhcN.woff       [39m[1m[2m    9.94 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-greek-600-normal-BZpKdvQh.woff          [39m[1m[2m   10.03 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-cyrillic-ext-400-normal-BQZuk6qB.woff2  [39m[1m[2m   10.23 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-cyrillic-ext-600-normal-Dfes3d0z.woff2  [39m[1m[2m   10.48 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-cyrillic-ext-400-normal-DQukG94-.woff   [39m[1m[2m   13.34 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-cyrillic-ext-600-normal-Bcila6Z-.woff   [39m[1m[2m   13.46 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-latin-400-normal-C38fXH4l.woff2         [39m[1m[2m   23.66 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-latin-600-normal-LgqL8muc.woff2         [39m[1m[2m   24.45 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-latin-400-normal-CyCys3Eg.woff          [39m[1m[2m   30.70 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-latin-600-normal-CiBQ2DWP.woff          [39m[1m[2m   31.26 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-latin-ext-400-normal-C1nco2VV.woff2     [39m[1m[2m   35.00 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-latin-ext-600-normal-D2bJ5OIk.woff2     [39m[1m[2m   36.26 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-latin-ext-400-normal-77YHD8bZ.woff      [39m[1m[2m   47.56 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/inter-latin-ext-600-normal-CIVaiw4L.woff      [39m[1m[2m   48.67 kB[22m[1m[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[32massets/matrix_sdk_crypto_wasm_bg-DiOjpNZc.wasm       [39m[1m[2m7,791.00 kB[22m[1m[22m[2m │ gzip: 2,104.84 kB[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[35massets/index-D2LmagbG.css                            [39m[1m[2m  224.17 kB[22m[1m[22m[2m │ gzip:    32.22 kB[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[36massets/rust-crypto-B56nOt3b.js                       [39m[1m[2m  228.22 kB[22m[1m[22m[2m │ gzip:    46.29 kB[22m
+[2m../../../../AppData/Local/Temp/claude/f1dd17e88af255b2/01ec6d4a-cc22-4238-9fe1-48b09d22e914/scratchpad/connect_dist/[22m[36massets/index-BNFIeuPf.js                             [39m[1m[2m1,696.52 kB[22m[1m[22m[2m │ gzip:   497.92 kB[22m
+[32m✓ built in 5.68s[39m
+build exit 0

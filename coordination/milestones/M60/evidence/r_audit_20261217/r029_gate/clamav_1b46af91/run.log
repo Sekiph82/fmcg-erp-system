@@ -1,0 +1,11 @@
+SHA 1b46af91f4af2d9ab7297f2f08eaf2ffb170dde0 tree_dirty=[ M frontend/src/components/ArtifactViewer.tsx
+ M frontend/src/lib/artifact_view.ts
+ M frontend/src/lib/i18n/messages/staff_ui.json]
+code: 1b46af91f4af2d9ab7297f2f08eaf2ffb170dde0 tree_dirty=False
+[1/1] PASS             test_m38_clamav_scan_db.py: 2 passed, 78 warnings in 14.91s
+TOTAL files=1 PASS=1
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M60\evidence\r_audit_20261217\r029_gate\db_results\db_results_20261217_072938.md
+exit 0
+SHA end 1b46af91f4af2d9ab7297f2f08eaf2ffb170dde0 tree_dirty=[ M frontend/src/components/ArtifactViewer.tsx
+ M frontend/src/lib/artifact_view.ts
+ M frontend/src/lib/i18n/messages/staff_ui.json]

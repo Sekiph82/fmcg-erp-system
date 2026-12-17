@@ -13,6 +13,7 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 - Current Task: M52 closure gate (owner go 2026-12-16): one frozen SHA, full backend/DB/frontend run, full forced persona matrix (desktop/mobile, en/sw/tr), walk actions/a11y, public flows, social/ads matrix, then an independent Opus re-score 26. M60 code complete (contract 1.8.0 pinned by FormuLab and PackLab); M58.S01.T002 [v] awaits owner acceptance
 - Current Task Status: M52 re-score 25 at 0f92f4c9 (2026-12-14, independent read-only Opus, `coordination/milestones/M52/gate/25_rescore_0f92f4c9.json`): 29 of 29 categories at or above 9.0, average 9.25. Still open: owner-only items (Kenya server perf run and pilot, live Twilio phone, PDL key, native Kiswahili/Turkish review, real phones) and the re-score 25 discrepancies listed under 'Re-score 25'. (History: M52 NOT DONE 2026-11-28, remediation M52.S01.T019.)
 - Next Task/Action: Claude autonomously executes all 60 audit recommendations plus mandatory full persona/mobile acceptance, fixes any newly verified software defect and closes M48–M52 only through consolidated milestone gates. No real company accounts or factory needed. After M52 acceptance and synchronization, continue autonomously with M53–M55 POVU CONNECT.
+- Last Completed: M60.S04.T010 (2026-12-17). Integrator remediation INT-R001–R030 is closed in code (26 fixed and verified, 4 partly fixed pending live accounts or hardware). The final gate on backend dfb1084a passed 413/413 DB files, ClamAV and the no-DB suite with 0 failures. Summary: `docs/audits/POVU_INTEGRATOR_FINAL_ACCEPTANCE_TR.md`. No connector is live-accepted yet (M60.S02 commissioning).
 - Required Actor: CLAUDE (sole active autonomous task runner and tracker writer)
 - Tracking Repository: Sekiph82/fmcg-erp-system
 - Tracking Branch: main
@@ -71,6 +72,28 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 - `[-]` SUPERSEDED
 - `[P]` PARTIAL / existing capability with bounded remaining scope
 - `[D]` DEFERRED
+
+For integration work (M60) `[x]` means: code done and tested against simulators/fixtures on disposable databases. It never means live
+acceptance with a real provider account, server or device; that is tracked separately in M60.S02 and
+`docs/audits/POVU_INTEGRATOR_REMAINING_COMMISSIONING_TR.md` (the registry shows it as `live_verified=false`).
+
+## Current Open Work (authoritative list, 2026-12-17, INT-R030)
+
+This list is the single current status. "Open" notes inside older task blocks are historical; where they sit next to later notes, the
+M60.S01 ones carry a dated status (closed / still open) since INT-R030.
+
+- **Software gates still open (not closed by the integrator audit):**
+  - M52 closure gate: M52.S01.T014 `[~]`, M52.S01.T019 `[ ]`, M52.S02.T047 `[~]`, M52.S03.T001 `[~]`, M52.S03.T002 `[ ]`. Last
+    independent re-score 25 (0f92f4c9): 29 of 29 categories at or above 9.0. The frozen-SHA full persona gate and re-score 26 are not run.
+  - M53–M55 POVU CONNECT gates (`[P]` tasks, M53.S02.T001, M54.S02.T001, M55.S02.T001): need real phones, network and push.
+  - M57.S04 three-app gate (T001, T002): needs the real FormuLab, PackLab and Brand Vault servers.
+  - M58.S01.T002 `[v]`: browser re-run of the void list / reader retry, physical reader on site; GitHub issue #3 left for owner acceptance.
+- **Code done and tested, waiting for live commissioning (owner):** M60.S02.T001 owner checklist (accounts, credentials, hardware,
+  KRA, real specialist servers); list in `docs/audits/POVU_INTEGRATOR_REMAINING_COMMISSIONING_TR.md`.
+- **Owner decisions pending:** bank API choice, KRA eTIMS route, accountant's format, dealer software (same document, section 1);
+  production map tile provider (M59).
+- **Deferred by owner:** M60.S03.T001 (INT-044/047/048/049/050/058/059).
+- **Integrator audit INT-R001..R030:** M60.S04; result in `docs/audits/POVU_INTEGRATOR_FINAL_ACCEPTANCE_TR.md`.
 
 ## Mandatory Execution Rules
 
@@ -4735,13 +4758,13 @@ Execution model:
     - Encrypted credentials for ads/social/eTIMS/MQTT/commerce; real probes for 13 connectors.
     - Console for every connector; retry, circuit breaker and SLA; usage/cost/reconciliation API; config versions with rollback.
   - **Tests on main (G1+G2+G3+G4 merged, template m65_tmpl at 20270110_0154):** DB 88 files: 84 PASS first run; 2 fixed (G4 channel tests follow G3 statuses, CRM enum downgrade) and re-run PASS; MQTT and load-optimizer files PASS with a temporary broker/optimizer. No-DB 2702 passed / 0 failed; ERP + CONNECT tsc clean, eslint 0 errors. Evidence: coordination/milestones/M60/evidence/merge_g1_g2_g3_g4/.
-  - **Open — G1b running (owner OK 2026-12-16):**
-    - Probes for the remaining connectors.
-    - Move the remaining credentials to the central store; bank API configuration in the UI.
-    - Cost/usage UI.
-    - Console sync for data sync, warehouse and calendar.
-    - Admin enable of DISABLED connectors with a reason.
-    - Regenerate the authz inventory and OpenAPI.
+  - **Open — G1b running (owner OK 2026-12-16):** *(historical; status per item below, checked 2026-12-17 for INT-R030)*
+    - Probes for the remaining connectors. — *2026-12-17 (INT-R030): closed by G1b 28d886bd (test_m60_g1b_probes.py).*
+    - Move the remaining credentials to the central store; bank API configuration in the UI. — *2026-12-17 (INT-R030): closed: G1b central store; bank API entries on Integrations > Provider keys (`bank_api`). Card/DocuSign/SSO/sync secrets stay in their own encrypted tables by decision.*
+    - Cost/usage UI. — *2026-12-17 (INT-R030): closed: Integrations > Costs (G1b; R018 basis column).*
+    - Console sync for data sync, warehouse and calendar. — *2026-12-17 (INT-R030): closed: Integrations > Sync (G1b, test_m60_g1b_db.py).*
+    - Admin enable of DISABLED connectors with a reason. — *2026-12-17 (INT-R030): closed: admin enable with reason, enforced at runtime (G1b; R015).*
+    - Regenerate the authz inventory and OpenAPI. — *2026-12-17 (INT-R030): closed: G1b 28d886bd; no-DB guards pass.*
   - Earlier plan line (kept):
   - Recursive secret masking and log retention: INT-001/036/037/038/155.
   - Per-company connector lock: INT-039/153.
@@ -4765,10 +4788,10 @@ Execution model:
     - Real DRAFT BOMs (INT-018), plus the INT-125 PackLab spec link (3c577b08).
     - Price normalisation; feed ack, retention and restore epoch. Contract 1.7.0.
   - **Tests on main (G1+G2+G3+G4 merged, template m65_tmpl at 20270110_0154):** DB 88 files: 84 PASS first run; 2 fixed (G4 channel tests follow G3 statuses, CRM enum downgrade) and re-run PASS; MQTT and load-optimizer files PASS with a temporary broker/optimizer. No-DB 2702 passed / 0 failed; ERP + CONNECT tsc clean, eslint 0 errors. Evidence: coordination/milestones/M60/evidence/merge_g1_g2_g3_g4/.
-  - **Open:**
-    - Handheld screens not yet run in a browser or phone viewport.
-    - Restore epoch bump belongs in the restore runbook.
-    - FormuLab/PackLab must adopt contract 1.7.0.
+  - **Open:** *(historical; checked 2026-12-17 for INT-R030)*
+    - Handheld screens not yet run in a browser or phone viewport. — *2026-12-17 (INT-R030): closed: desktop and phone viewport check in UIx (0b94d261, evidence uix_gaps/browser). Not a physical phone.*
+    - Restore epoch bump belongs in the restore runbook. — *2026-12-17 (INT-R030): closed: docs/DISASTER_RECOVERY.md (0b94d261); R008 clears positions on an epoch bump.*
+    - FormuLab/PackLab must adopt contract 1.7.0. — *2026-12-17 (INT-R030): closed: both specialists pinned at contract 1.8.0 (recorded in M60.S01 G9 notes; their repos not re-checked here).*
   - Earlier plan line (kept):
   - Version check and atomic idempotency: INT-013/014/021/144/150, YENİ-1.
   - Unit, location and lot: INT-015/016/157/158.
@@ -4809,9 +4832,9 @@ Execution model:
     - 20 warehouse datasets to own MinIO.
     - Adapted to the G3 cursor and statuses at merge.
   - **Tests on main (G1+G2+G3+G4 merged, template m65_tmpl at 20270110_0154):** DB 88 files: 84 PASS first run; 2 fixed (G4 channel tests follow G3 statuses, CRM enum downgrade) and re-run PASS; MQTT and load-optimizer files PASS with a temporary broker/optimizer. No-DB 2702 passed / 0 failed; ERP + CONNECT tsc clean, eslint 0 errors. Evidence: coordination/milestones/M60/evidence/merge_g1_g2_g3_g4/.
-  - **Open:**
-    - Real SFTP transport needs `paramiko` (connector logic tested in memory; returns 501 until installed).
-    - Accountant column mapping waits for the owner's accountant.
+  - **Open:** *(historical; checked 2026-12-17 for INT-R030)*
+    - Real SFTP transport needs `paramiko` (connector logic tested in memory; returns 501 until installed). — *2026-12-17 (INT-R030): closed: paramiko in requirements.txt, tested against a real SFTP container (b8ac49cc).*
+    - Accountant column mapping waits for the owner's accountant. — *2026-12-17 (INT-R030): still OPEN — owner (accountant's confirmation; Kenya column sets and per-company renames are built).*
   - Earlier plan line (kept):
   - Targets INT-061..073 and 075 with the owner modes.
   - Channels: Excel/CSV, Google Sheets, SFTP (INT-060) and generic HTTP for dealer software.
@@ -4827,10 +4850,10 @@ Execution model:
     - Stripe beside Pesapal with routing KES→Pesapal / USD→Stripe, per company/link override.
     - ECOMMERCE_SYNC dispatches to all three stores, several active at once.
   - **Tests on main:** DB 13/13 files PASS (G5 5 files, card payments 10, flutterwave 9, shopify, integration console, job heartbeats, artifact upload, tenancy 46/46, fk indexes). No-DB 2544 passed / 0 failed; tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g5/.
-  - **Open:**
-    - Stripe config/routing UI not built (backend endpoints exist).
-    - `charge.refunded` resolves its company only on a single-company server.
-    - Live credentials are owner items (checklist C).
+  - **Open:** *(historical; checked 2026-12-17 for INT-R030)*
+    - Stripe config/routing UI not built (backend endpoints exist). — *2026-12-17 (INT-R030): closed: Integrations > Card payments page (UIx 204146b5).*
+    - `charge.refunded` resolves its company only on a single-company server. — *2026-12-17 (INT-R030): closed by INT-R019 (company resolved from the confirmation code; unresolved event 503) and own audit A03.*
+    - Live credentials are owner items (checklist C). — *2026-12-17 (INT-R030): still OPEN — owner (M60.S02.T001).*
 - [x] M60.S01.G6 — Brand Vault. **Merged 2026-12-16 (b8e4f2f5).**
   - **Closed (UIx, INT-163):** the ERP reconciles the product cards it publishes (CONNECT dealer catalogue with RRP, Shopify/WooCommerce/Jumia listings) with the Brand Vault every 3 hours and on demand; dealer tier price never compared.
   - **Final run on main (aa0127bc, template m67_tmpl at 20270121_0260):** DB 206 files PASS (ClamAV, MQTT, load optimizer started temporarily); no-DB 2768 passed / 0 failed; frontend unit 37/37 (i18n codemod idempotent again); ERP + CONNECT tsc clean; production builds OK. Evidence: coordination/milestones/M60/evidence/merge_final/
@@ -4838,10 +4861,10 @@ Execution model:
     - Vault server in POVU-Brand-Vault `server/`: registry, feed, signed webhooks, requests inbox. Committed locally; no remote until our servers exist.
     - ERP connector: SKU push, ERP approval, full history, sha256, mismatch to manager, ERP→Vault requests (INT-131..137, G-09).
   - **Tests on main (merged G6+G9+G10, template m64_tmpl at 20270119_0240):** DB 29 files, 28 PASS first run; test_m41_s01_db failed because G9 put the KEBS override param before db in confirm_order, fixed (9f92c70a), rerun 4/4 PASS plus m47/m52 integrated flows 2/2 PASS. Tenancy 46/46, document templates 6/6. No-DB 2601 passed / 0 failed; ERP + CONNECT tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g6_g9_g10/.
-  - **Open:**
-    - INT-163: CONNECT/Shop do not call the card reconciliation endpoint yet.
-    - PackLab/FormuLab triggers tested with fake data only.
-    - Server install values are owner items.
+  - **Open:** *(historical; checked 2026-12-17 for INT-R030)*
+    - INT-163: CONNECT/Shop do not call the card reconciliation endpoint yet. — *2026-12-17 (INT-R030): closed differently: the ERP reconciles published cards itself (every 3 h and on demand, R012/R013); no CONNECT/Shop call needed.*
+    - PackLab/FormuLab triggers tested with fake data only. — *2026-12-17 (INT-R030): still OPEN — owner (real FormuLab/PackLab servers, M57.S04).*
+    - Server install values are owner items. — *2026-12-17 (INT-R030): still OPEN — owner (M60.S02.T001).*
   - Earlier plan line (kept):
   - Vault server/API, new code under POVU-Brand-Vault `server/`. Assets are never modified.
   - ERP connector: SKU master push, history, ERP approval, ERP→Vault requests, checksum, card reconciliation report.
@@ -4854,7 +4877,7 @@ Execution model:
   - Contract 1.7.0 now carries the G2 stock-command and the G7 FormuLab-chain additions (sha aae24087..., release.py --check OK).
   - **Tests on main (m66_tmpl, head 20270116_0215):** DB 113 files: 112 PASS; test_m60_g7_chain_feed_db fixed (test passed a user id to _apply) and re-run PASS. No-DB 2710 passed / 0 failed; ERP tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g7/.
   - Owner 2026-12-16: pilot waiver rule OK; reconciliation thresholds OK; pilot batch maximum 250 kg or 2000 pcs (G7b implementing).
-  - Open (G7b running): pilot limit, finished-product release specs feed, Brand Vault label-text link, staff screens.
+  - Open (G7b running): pilot limit, finished-product release specs feed, Brand Vault label-text link, staff screens. — *2026-12-17 (INT-R030): closed by G7b fb2928fb (pilot limit, release specs feed, label-text request, staff screens checked desktop/phone).*
   - Earlier plan line (kept):
   - CoA retest → auto quarantine + QC task; lot retest/QC status in the feed.
   - SDS PDF documents (products and materials).
@@ -4872,7 +4895,7 @@ Execution model:
     - Viewer PNG/JPEG/SVG/PDF, rest download-only: INT-127 partly, G-08.
     - Tenant resolver fix for the signed upload routes.
   - **Tests on main:** DB 5/5 files PASS (tenancy 46/46, m60_artifact_upload 5/5, m57 artifact/packaging), no-DB 2527 passed + catalogue fix (6 keys EN/SW/TR), tsc/eslint clean, artifact-view unit 2/2. Evidence: coordination/milestones/M60/evidence/merge_g8/.
-  - **Open:** GLB/STL 3D viewer needs npm `@google/model-viewer@4.x` (coordinator installs with the map dependency); INT-125 DRAFT-BOM test after the G2 merge.
+  - **Open:** GLB/STL 3D viewer needs npm `@google/model-viewer@4.x` (coordinator installs with the map dependency); INT-125 DRAFT-BOM test after the G2 merge. — *2026-12-17 (INT-R030): GLB viewer closed (@google/model-viewer 4.4.0 bundled); STL/OBJ preview added in T010 (INT-R024, own parser -> GLB); STEP/DXF stay download-only by design; INT-125 closed (3c577b08, test_m60_g2_proposals_db.py).*
   - Earlier plan line (kept): PackLab technical files
   - Atomic upload claim: INT-040/156.
   - Resumable upload: INT-126.
@@ -4888,11 +4911,11 @@ Execution model:
     - KEBS permit tracking with 90/60/30 alerts and audited override.
     - API key module scopes.
   - **Tests on main (merged G6+G9+G10, template m64_tmpl at 20270119_0240):** DB 29 files, 28 PASS first run; test_m41_s01_db failed because G9 put the KEBS override param before db in confirm_order, fixed (9f92c70a), rerun 4/4 PASS plus m47/m52 integrated flows 2/2 PASS. Tenancy 46/46, document templates 6/6. No-DB 2601 passed / 0 failed; ERP + CONNECT tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g6_g9_g10/.
-  - **Open:**
-    - OPC-UA, Modbus RTU and serial need asyncua, pymodbus and pyserial.
-    - eTIMS credit note.
-    - KEBS requirements UI.
-    - Owner hardware and KRA data.
+  - **Open:** *(historical; checked 2026-12-17 for INT-R030)*
+    - OPC-UA, Modbus RTU and serial need asyncua, pymodbus and pyserial. — *2026-12-17 (INT-R030): closed: asyncua/pymodbus/pyserial in requirements.txt, drivers tested against in-process simulators (5339f386).*
+    - eTIMS credit note. — *2026-12-17 (INT-R030): still OPEN — owner/KRA (credit-note path answers CREDIT_NOTE_REQUIRED until commissioning; INT-R020).*
+    - KEBS requirements UI. — *2026-12-17 (INT-R030): closed: Quality > KEBS requirements screen (UIx).*
+    - Owner hardware and KRA data. — *2026-12-17 (INT-R030): still OPEN — owner (edge PC, meters, KRA data; commissioning list section 4).*
   - Earlier plan line (kept):
   - Edge collector (OPC-UA, Modbus, serial scales, store-and-forward): INT-094, 101..115.
   - eTIMS live connector with selectable provider: INT-077, G-10.
@@ -4925,9 +4948,9 @@ Execution model:
     - CONNECT dealer tab and ERP Dealer network screen.
     - Dealer stock and dealer sales are kept outside company stock and ledger (Claude decision).
   - **Tests on main (merged G6+G9+G10, template m64_tmpl at 20270119_0240):** DB 29 files, 28 PASS first run; test_m41_s01_db failed because G9 put the KEBS override param before db in confirm_order, fixed (9f92c70a), rerun 4/4 PASS plus m47/m52 integrated flows 2/2 PASS. Tenancy 46/46, document templates 6/6. No-DB 2601 passed / 0 failed; ERP + CONNECT tsc clean. Evidence: coordination/milestones/M60/evidence/merge_g6_g9_g10/.
-  - **Open:**
-    - Browser/phone run of the CONNECT dealer screens.
-    - Dealer M-Pesa till: asked the owner; cash on delivery until then.
+  - **Open:** *(historical; checked 2026-12-17 for INT-R030)*
+    - Browser/phone run of the CONNECT dealer screens. — *2026-12-17 (INT-R030): closed for the viewport check (4618cc7e, g10b_dealer/browser); a physical-phone run belongs to the CONNECT gates (M53–M55).*
+    - Dealer M-Pesa till: asked the owner; cash on delivery until then. — *2026-12-17 (INT-R030): closed: dealer's own till/paybill with STK + C2B (G10b); live Daraja keys are owner items.*
 
 ## M60.S04 — Post-remediation audit INT-R001..R030 (2026-12-17, audit of 64fade6f)
 
@@ -5047,7 +5070,23 @@ Audit text: `docs/audits/POVU_M60_POST_REMEDIATION_AUDIT_20261217_TR.md`. Each f
   - Migration 20270127_0340 (A03, A06, A07): up/down/up on a copy of the m72 lineage (`mk_m73.log`); fresh vs lineage parity 0 differences (`t009_parity.json`, `t009_parity_summary.txt`).
   - Red: `t009red` (followups, crosswalks, feed, Stripe x2 failed; the edge file had a test-file NameError, rerun in `t009red_edge`: 1 failed); unit `t009_unit_red.txt` (A04 template, A09 failed).
   - Green: `t009g` 22 DB files and `t009g2` 17 DB files on fresh m73 databases, all PASS (payments, M-Pesa, POS, tenancy, populated downgrade, feed, commands, proposals, crosswalks, edge ingest, data sync, sync targets, warehouse datasets, Brand Vault, adjustments, invoicing). Unit `t009_unit_green.txt` 60 passed. No-DB suite 2808 passed, 0 failed (`nodb_after_t009.log`).
-- [ ] M60.S04.T010 — Deliverables (second deep audit, INT-001..165 closure matrix, R001..R030 CSV, final acceptance, remaining commissioning), INT-R029 full gate on the final SHA, INT-R030 TASKS cleanup
+- [x] M60.S04.T010 — Deliverables (second deep audit, INT-001..165 closure matrix, R001..R030 CSV, final acceptance, remaining commissioning), INT-R029 full gate on the final SHA, INT-R030 TASKS cleanup (2026-12-17)
+  - Deliverables: `docs/audits/POVU_INTEGRATOR_FINAL_ACCEPTANCE_TR.md`, `docs/audits/POVU_INTEGRATOR_REMEDIATION_R001_R030.csv` (26 FIXED_AND_VERIFIED, 4 PARTIALLY_FIXED: R012, R020, R024, R025), `docs/audits/POVU_INTEGRATOR_INT_001_165_CLOSURE_MATRIX.csv` (FIXED 120, LIVE_COMMISSIONING 53, DEFERRED 9, PARTIAL 2, INVALID 1), `docs/audits/POVU_INTEGRATOR_REMAINING_COMMISSIONING_TR.md`; the second deep audit stays unchanged as historical evidence.
+  - INT-R029 final gate on the frozen backend SHA dfb1084a (run 5): DB 413/413 PASS, 0 skips (`coordination/milestones/M60/evidence/r_audit_20261217/r029_gate/run5_dfb1084a`, `db_results/db_results_20261217_140837.json`); ClamAV 1/1 (`clamav_dfb1084a`); no-DB 2808 passed, 1325 skipped, 0 failed (`nodb_dfb1084a`); service-gated files (S3 SigV4, 2 Redis, real SFTP container) 25/25, 0 skips (`service_skips/run_dfb1084a.log`); frontend checks at c6f8c11b and CONNECT build green; no migration since T009.
+  - The gate ran five times and each failure was fixed before rerunning:
+    - Run 1 (44589e95, 409/411): command-id primary key clash gave a 500 under 100 concurrent identical commands (fixed 1b46af91).
+    - Run 2 (1b46af91, 411/411): exposed 2 DB files the runner never discovered (fixed 98b727ce).
+    - Run 3 (98b727ce): 413/413.
+    - Run 4 (150fc64c, 412/413): a 900 s hang. A task cancelled inside a query handed its asyncpg connection back to the pool inside an open transaction; the next session only released a SAVEPOINT, committed nothing and held its locks. The pool now discards such a connection at checkout (dfb1084a). Red on the old code 2/2 plus a stress run stuck at iteration 25; green 3/3 and stress 300/300 (`r029_gate/pool_guard`).
+  - Independent read-only Opus re-score of the R001–R030 closure: 9.1/10, scored before these fixes. Its defects were fixed with red-then-green tests (`coordination/milestones/M60/evidence/r_audit_20261217/rescore_fix`):
+    - R001: a crash right after a partly acknowledged chunk's checkpoint could resume past that chunk (98b727ce).
+    - R007: a record with no feed history was not locked (98b727ce).
+    - R010 P3: a Vault retire and an ERP approval of one version could interleave (150fc64c).
+    - Also fixed: the fake `is_blocked` load test (98b727ce).
+  - Skips and warnings are classified in the acceptance doc §4. Every no-DB skip is DB- or service-gated and was run; none waits on a real account.
+  - Remaining P3 items found in the warnings (open, not fixed in this task): journal entry totals are int 0 for an entry without lines (`finance.py:1338`); two FastAPI routes share an OpenAPI operation id.
+  - Re-score test caveats stay documented: R003 red was an AttributeError and its green is sequential; most concurrency tests pre-stage the race; no R009 scale/EXPLAIN evidence; R012 read-back covers listed SKUs only.
+  - INT-R030: TASKS legend, the 'Current Open Work' authoritative list, 32 dated M60.S01 'Open' notes.
 
 ## M60.S02 — Owner / commissioning (built to activate on data entry, then waiting)
 

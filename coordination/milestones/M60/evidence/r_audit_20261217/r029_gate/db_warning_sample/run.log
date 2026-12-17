@@ -1,0 +1,37 @@
+SHA 1b46af91f4af2d9ab7297f2f08eaf2ffb170dde0 tree_dirty=[ M frontend/src/components/ArtifactViewer.tsx
+ M frontend/src/lib/artifact_view.ts
+ M frontend/src/lib/i18n/messages/staff_ui.json]
+code: 1b46af91f4af2d9ab7297f2f08eaf2ffb170dde0 tree_dirty=False
+[1/27] PASS             test_m37_s04_barcode_material_flow_db.py: 3 passed, 15 warnings in 5.98s
+[2/27] PASS             test_m38_s01_distributor_portal_db.py: 6 passed, 128 warnings in 30.31s
+[3/27] PASS             test_m38_s04_ess_self_db.py: 1 passed, 105 warnings in 19.35s
+[4/27] PASS             test_m47_s01_t002_integrated_flow.py: 5 passed, 107 warnings in 29.62s
+[5/27] PASS             test_m49_s01_t005_transcription.py: 11 passed, 15 warnings in 15.49s
+[6/27] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 233.24s (0:03:53)
+[7/27] PASS             test_m54_ops_alerts_db.py: 1 passed, 15 warnings in 5.74s
+[8/27] PASS             test_m56_textback_db.py: 6 passed, 104 warnings in 20.41s
+[9/27] PASS             test_m57_recipe_bom_link.py: 1 passed, 76 warnings in 15.57s
+[10/27] PASS             test_m57_review_fixes.py: 2 passed, 76 warnings in 14.63s
+[11/27] PASS             test_m57_sync_health.py: 1 passed, 76 warnings in 14.48s
+[12/27] PASS             test_m58_attendance_gate_db.py: 5 passed, 112 warnings in 21.98s
+[13/27] PASS             test_m60_artifact_upload_db.py: 6 passed, 76 warnings in 17.06s
+[14/27] PASS             test_m60_brand_vault_db.py: 10 passed, 137 warnings in 25.34s
+[15/27] PASS             test_m60_g10_dealer_routing_db.py: 2 passed, 113 warnings in 28.73s
+[16/27] PASS             test_m60_g10b_dealer_mpesa_db.py: 7 passed, 171 warnings in 64.68s (0:01:04)
+[17/27] PASS             test_m60_g2_adjustments_db.py: 4 passed, 122 warnings in 16.75s
+[18/27] PASS             test_m60_g2_commands_db.py: 8 passed, 76 warnings in 18.92s
+[19/27] PASS             test_m60_g2_feed_db.py: 8 passed, 76 warnings in 16.97s
+[20/27] PASS             test_m60_g2_proposals_db.py: 4 passed, 76 warnings in 15.63s
+[21/27] PASS             test_m60_g5_dispatch_db.py: 2 passed, 1 warning in 5.83s
+[22/27] PASS             test_m60_g5_stripe.py: 13 passed, 76 warnings in 18.95s
+[23/27] PASS             test_m60_g7_chain_feed_db.py: 4 passed, 99 warnings in 21.10s
+[24/27] PASS             test_m60_g7_retest_coa_db.py: 5 passed, 105 warnings in 22.17s
+[25/27] PASS             test_r23_social_posts_page_db.py: 1 passed, 1 warning in 5.72s
+[26/27] PASS             test_r24_mpesa_analytics_failed_db.py: 1 passed, 1 warning in 4.63s
+[27/27] PASS             test_r24_quote_search_db.py: 1 passed, 1 warning in 4.77s
+TOTAL files=27 PASS=27
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r29_warn_out\db_results_20261217_074500.md
+exit 0
+SHA end c6f8c11beeea4c31ba8577ba7b7f64cc13836e0b tree_dirty=[ M backend/app/services/data_sync_service.py
+ M backend/app/services/ecosystem_commands.py
+ M backend/app/services/ecosystem_feed.py]
