@@ -1,0 +1,13 @@
+progress 0
+progress 25
+progress 50
+progress 75
+progress 100
+progress 125
+progress 150
+progress 175
+progress 200
+progress 225
+progress 250
+progress 275
+OK: 300 iterations, no hang

@@ -1,0 +1,24 @@
+progress 0
+STUCK at iteration 25 step reserve
+Stack for <Task pending name='Task-2' coro=<watchdog() running at <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\hb_stress.py:22>> (most recent call last):
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\hb_stress.py", line 49, in <module>
+    sys.exit(asyncio.run(main(int(sys.argv[1]))))
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 645, in run_forever
+    self._run_once()
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1999, in _run_once
+    handle._run()
+  File "<home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\hb_stress.py", line 22, in watchdog
+    t.print_stack(limit=12, file=sys.stdout)
+Stack for <Task pending name='Task-1' coro=<main() running at <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\hb_stress.py:35> wait_for=<Future pending cb=[BaseProtocol._on_waiter_completed(), Task.task_wakeup()]> cb=[_run_until_complete_cb() at <home>\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181]> (most recent call last):
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\hb_stress.py", line 35, in main
+    r = await bud.reserve(agent_id=uuid.uuid4(), user_id=uuid.uuid4(), est_cost=Decimal("0.01"), est_tokens=1, caps=caps,

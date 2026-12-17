@@ -1,3 +1,4 @@
+from sqlalchemy import event, exc
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from app.core.config import settings
 
@@ -18,6 +19,22 @@ if not _is_sqlite:
     )
 
 engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+
+
+def install_pool_guard(eng) -> None:
+    """M60 INT-R029 gate: a task cancelled inside a query (a request timeout, a cancelled background task) can hand its asyncpg
+    connection back to the pool with the server transaction still open. The next session on it then only opens and releases a
+    SAVEPOINT: nothing it writes is committed and its row locks are held until the process dies. Such a connection is
+    discarded at checkout (the pool closes it and hands out another)."""
+    @event.listens_for(eng.sync_engine, "checkout")
+    def _no_open_transaction(dbapi_conn, record, proxy):
+        raw = getattr(dbapi_conn, "driver_connection", None)
+        if raw is not None and hasattr(raw, "is_in_transaction") and raw.is_in_transaction():
+            raise exc.DisconnectionError()   # internal: the pool discards the connection and retries; never shown to a user
+
+
+if not _is_sqlite:
+    install_pool_guard(engine)
 
 # M52.S01.T017: every transaction starts with the active company (row level security). See app/core/tenant_context.py.
 from app.core import tenant_context as _tenant_context   # noqa: E402

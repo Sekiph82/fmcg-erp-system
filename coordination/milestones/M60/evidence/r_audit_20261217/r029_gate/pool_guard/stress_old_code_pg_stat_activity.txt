@@ -1,0 +1,2 @@
+163077|idle in transaction|Client|ClientRead|00:01:19|RELEASE SAVEPOINT __asyncpg_savepoint_dc__;
+163080|active|Lock|transactionid|00:01:19|INSERT INTO ai_budget_counters (scope_type, scope_id, day, cap_cost, reserved_cost, spent_cost, rese

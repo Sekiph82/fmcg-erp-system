@@ -1,0 +1,290 @@
+{
+ "sessions": 412,
+ "warnings_total": 14474,
+ "skips_total": 0,
+ "warnings": [
+  {
+   "category": "PydanticDeprecatedSince20",
+   "origin": "app:schemas",
+   "message": "Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pyda",
+   "count": 10713
+  },
+  {
+   "category": "PydanticDeprecatedSince20",
+   "origin": "app:schemas",
+   "message": "Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_sche",
+   "count": 1134
+  },
+  {
+   "category": "InsecureKeyLengthWarning",
+   "origin": "lib:jwt",
+   "message": "The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes fo",
+   "count": 592
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "lib:sqlalchemy",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 505
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "app:services",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 445
+  },
+  {
+   "category": "FastAPIDeprecationWarning",
+   "origin": "app:api",
+   "message": "`regex` has been deprecated, please use `pattern` instead",
+   "count": 316
+  },
+  {
+   "category": "SADeprecationWarning",
+   "origin": "tests",
+   "message": "The ``noload`` loader strategy is deprecated and will be removed in a future release.  Thi",
+   "count": 241
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "app:api",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 98
+  },
+  {
+   "category": "SADeprecationWarning",
+   "origin": "app:crud",
+   "message": "The ``noload`` loader strategy is deprecated and will be removed in a future release.  Thi",
+   "count": 85
+  },
+  {
+   "category": "SADeprecationWarning",
+   "origin": "other",
+   "message": "The ``noload`` loader strategy is deprecated and will be removed in a future release.  Thi",
+   "count": 69
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "tests",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 68
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "lib:onelogin",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 53
+  },
+  {
+   "category": "StarletteDeprecationWarning",
+   "origin": "lib:starlette",
+   "message": "'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instea",
+   "count": 30
+  },
+  {
+   "category": "SADeprecationWarning",
+   "origin": "app:services",
+   "message": "The ARRAY.Comparator.any() and ARRAY.Comparator.all() methods for arrays are deprecated fo",
+   "count": 20
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "lib:httpx",
+   "message": "Setting per-request cookies=<...> is being deprecated, because the expected behaviour on c",
+   "count": 18
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "lib:onelogin",
+   "message": "datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future v",
+   "count": 18
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "lib:onelogin",
+   "message": "The server_port key in request data is deprecated. The http_host key should include a port",
+   "count": 13
+  },
+  {
+   "category": "SADeprecationWarning",
+   "origin": "app:api",
+   "message": "The ``noload`` loader strategy is deprecated and will be removed in a future release.  Thi",
+   "count": 8
+  },
+  {
+   "category": "StarletteDeprecationWarning",
+   "origin": "app:services",
+   "message": "'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instea",
+   "count": 6
+  },
+  {
+   "category": "SADeprecationWarning",
+   "origin": "app:services",
+   "message": "Passing expression to ``distinct`` to generate a DISTINCT ON clause is deprecated. Use ins",
+   "count": 6
+  },
+  {
+   "category": "SADeprecationWarning",
+   "origin": "app:services",
+   "message": "The ``noload`` loader strategy is deprecated and will be removed in a future release.  Thi",
+   "count": 4
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m47_s01_t010_platform_depth.py",
+   "count": 4
+  },
+  {
+   "category": "SADeprecationWarning",
+   "origin": "app:api",
+   "message": "The noload() option is deprecated and will be removed in a future release.  This option pr",
+   "count": 2
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m48_s01_t009_esign_providers.py",
+   "count": 2
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m47_s01_t005_review_fixes.py",
+   "count": 2
+  },
+  {
+   "category": "UserWarning",
+   "origin": "lib:pydantic",
+   "message": "Pydantic serializer warnings: @ tests/test_m52_s01_t017_tenancy_db.py",
+   "count": 1
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "lib:alembic",
+   "message": "No path_separator found in configuration; falling back to legacy splitting on spaces, comm",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m51_s01_t011_review_fixes.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m51_s01_t002_library.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m51_s01_t001_layout_editor.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m50_s01_t006_support_qa.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m49_s01_t013_review_fixes.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m49_s01_t012_marketing_studio.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m49_s01_t011_audience_lifecycle.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m49_s01_t006_ads_lifecycle.py",
+   "count": 1
+  },
+  {
+   "category": "StarletteDeprecationWarning",
+   "origin": "app:api",
+   "message": "'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instea",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m48_s01_t004_tiktok_ads.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m48_s01_t003_linkedin_ads.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m48_s01_t002_google_ads.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m48_s01_t001_meta_ads.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m47_s01_t011_datasets.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m47_s01_t009_sales_depth.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m47_s01_t007_content_hub_depth.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m47_s01_t006_carryovers.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m47_s01_t003_audit_fixes.py",
+   "count": 1
+  },
+  {
+   "category": "SAWarning",
+   "origin": "other",
+   "message": "Object of type <Role> not in session, add operation along 'Permission.roles' won't proceed @ tests/test_m46_s01_content_hub.py",
+   "count": 1
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "app:models",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 1
+  }
+ ],
+ "skips": []
+}

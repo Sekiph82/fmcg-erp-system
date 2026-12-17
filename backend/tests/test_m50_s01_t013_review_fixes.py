@@ -540,6 +540,40 @@ async def test_i2_heartbeat_keeps_a_live_workers_lease_and_only_the_owner_may_re
     assert not await bud.settle(r.id) and not await bud.heartbeat(r.id)
 
 
+
+@DB
+@pytest.mark.asyncio
+async def test_i2_a_task_cancelled_inside_a_query_never_hands_an_open_transaction_to_the_next_session():
+    """M60 INT-R029 gate (this file hung for 900 s once): execute_job cancels the budget heartbeat. A cancel that lands inside the
+    heartbeat's query handed the pooled connection back with its transaction open; the next settle/reserve on it only released a
+    SAVEPOINT, committed nothing and held the counter row lock forever. The pool now discards such a connection at checkout.
+    Cancel a heartbeat loop at random moments and settle the same reservation each time: every settle must really commit and
+    no connection may be left inside a transaction."""
+    import random
+
+    from sqlalchemy import text
+    from app.db.session import AsyncSessionLocal
+    from app.services import agent_budget as bud
+    await _clean()
+    caps = {"company": 10 ** 6, "user": 10 ** 6, "agent": 10 ** 6}
+
+    async def beat_forever(rid):
+        while True:
+            await bud.heartbeat(rid)
+    for i in range(100):
+        r = await asyncio.wait_for(bud.reserve(agent_id=uuid.uuid4(), user_id=uuid.uuid4(), est_cost=Decimal("0.01"), est_tokens=1,
+                                               caps=caps, key=f"i2-cancel-{i}"), 20)
+        beat = asyncio.create_task(beat_forever(r.id))
+        await asyncio.sleep(random.uniform(0, 0.02))
+        beat.cancel()
+        assert await asyncio.wait_for(bud.settle(r.id, "SETTLED", "i2 cancel"), 20)
+    async with AsyncSessionLocal() as s:
+        left = (await s.execute(text("SELECT count(*) FROM ai_budget_reservations WHERE idempotency_key LIKE 'i2-cancel-%' "
+                                     "AND status = 'RESERVED'"))).scalar_one()
+        stuck = (await s.execute(text("SELECT count(*) FROM pg_stat_activity WHERE datname = current_database() "
+                                      "AND state LIKE 'idle in transaction%'"))).scalar_one()
+    assert left == 0 and stuck == 0, (left, stuck)
+
 # ── C1: concurrent enrichment apply ──────────────────────────────────────────
 
 @DB

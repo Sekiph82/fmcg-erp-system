@@ -1,0 +1,196 @@
+SHA 150fc64c + pool guard (message-less DisconnectionError) + new test, timeout 300 s per run
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Scripts\python.exe
+rootdir: <home>\Desktop\fmcg-erp-system\backend
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, timeout-2.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 19 items
+
+tests/test_m50_s01_t013_review_fixes.py::test_s1_resolve_once_validate_all_connect_to_the_validated_ip PASSED [  5%]
+tests/test_m50_s01_t013_review_fixes.py::test_s1_live_client_refuses_a_rebound_name_and_keeps_the_host_header PASSED [ 10%]
+tests/test_m50_s01_t013_review_fixes.py::test_s1_local_mode_and_test_transport_are_not_pinned PASSED [ 15%]
+tests/test_m50_s01_t013_review_fixes.py::test_s4_role_mapping_cannot_hand_out_a_privileged_role_through_sso PASSED [ 21%]
+tests/test_m50_s01_t013_review_fixes.py::test_s2_automation_proposals_are_owned_by_the_sync_owner_who_cannot_approve PASSED [ 26%]
+tests/test_m50_s01_t013_review_fixes.py::test_s3_a_changed_pending_payload_cannot_be_approved_with_the_old_view PASSED [ 31%]
+tests/test_m50_s01_t013_review_fixes.py::test_s5_parallel_refresh_with_the_just_rotated_token_is_a_race_not_theft PASSED [ 36%]
+tests/test_m50_s01_t013_review_fixes.py::test_s9_a_grant_dies_after_its_absolute_lifetime_however_often_it_is_used PASSED [ 42%]
+tests/test_m50_s01_t013_review_fixes.py::test_s5_s8_clients_are_single_flight_and_the_gmail_card_shows_the_check_code PASSED [ 47%]
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit PASSED [ 52%]
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally PASSED [ 57%]
+tests/test_m50_s01_t013_review_fixes.py::test_i1_worst_case_is_reserved_before_each_call_and_the_counter_never_passes_the_cap PASSED [ 63%]
+tests/test_m50_s01_t013_review_fixes.py::test_i1_a_call_that_cannot_be_reserved_is_never_made PASSED [ 68%]
+tests/test_m50_s01_t013_review_fixes.py::test_i2_heartbeat_keeps_a_live_workers_lease_and_only_the_owner_may_renew PASSED [ 73%]
+tests/test_m50_s01_t013_review_fixes.py::test_i2_a_task_cancelled_inside_a_query_never_hands_an_open_transaction_to_the_next_session PASSED [ 78%]
+tests/test_m50_s01_t013_review_fixes.py::test_c1_two_people_applying_the_same_enrichment_proposal_apply_it_once PASSED [ 84%]
+tests/test_m50_s01_t013_review_fixes.py::test_c2_parquet_total_uncompressed_size_is_capped_from_the_footer PASSED [ 89%]
+tests/test_m50_s01_t013_review_fixes.py::test_m1_migration_archives_sa_actions_on_downgrade PASSED [ 94%]
+tests/test_m50_s01_t013_review_fixes.py::test_n2_pinned_transport_really_installs_the_pinned_backend PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_m50_s01_t013_review_fixes.py::test_s4_role_mapping_cannot_hand_out_a_privileged_role_through_sso
+  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\httpx\_client.py:1559: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+    warnings.warn(message, DeprecationWarning)
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\crm_addin.py:120: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    activity_datetime=datetime.utcnow(), due_datetime=due.replace(tzinfo=None) if due else None,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 19 passed, 12 warnings in 12.02s =======================
+RUN 1 exit 0
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Scripts\python.exe
+rootdir: <home>\Desktop\fmcg-erp-system\backend
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, timeout-2.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 19 items
+
+tests/test_m50_s01_t013_review_fixes.py::test_s1_resolve_once_validate_all_connect_to_the_validated_ip PASSED [  5%]
+tests/test_m50_s01_t013_review_fixes.py::test_s1_live_client_refuses_a_rebound_name_and_keeps_the_host_header PASSED [ 10%]
+tests/test_m50_s01_t013_review_fixes.py::test_s1_local_mode_and_test_transport_are_not_pinned PASSED [ 15%]
+tests/test_m50_s01_t013_review_fixes.py::test_s4_role_mapping_cannot_hand_out_a_privileged_role_through_sso PASSED [ 21%]
+tests/test_m50_s01_t013_review_fixes.py::test_s2_automation_proposals_are_owned_by_the_sync_owner_who_cannot_approve PASSED [ 26%]
+tests/test_m50_s01_t013_review_fixes.py::test_s3_a_changed_pending_payload_cannot_be_approved_with_the_old_view PASSED [ 31%]
+tests/test_m50_s01_t013_review_fixes.py::test_s5_parallel_refresh_with_the_just_rotated_token_is_a_race_not_theft PASSED [ 36%]
+tests/test_m50_s01_t013_review_fixes.py::test_s9_a_grant_dies_after_its_absolute_lifetime_however_often_it_is_used PASSED [ 42%]
+tests/test_m50_s01_t013_review_fixes.py::test_s5_s8_clients_are_single_flight_and_the_gmail_card_shows_the_check_code PASSED [ 47%]
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit PASSED [ 52%]
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally PASSED [ 57%]
+tests/test_m50_s01_t013_review_fixes.py::test_i1_worst_case_is_reserved_before_each_call_and_the_counter_never_passes_the_cap PASSED [ 63%]
+tests/test_m50_s01_t013_review_fixes.py::test_i1_a_call_that_cannot_be_reserved_is_never_made PASSED [ 68%]
+tests/test_m50_s01_t013_review_fixes.py::test_i2_heartbeat_keeps_a_live_workers_lease_and_only_the_owner_may_renew PASSED [ 73%]
+tests/test_m50_s01_t013_review_fixes.py::test_i2_a_task_cancelled_inside_a_query_never_hands_an_open_transaction_to_the_next_session PASSED [ 78%]
+tests/test_m50_s01_t013_review_fixes.py::test_c1_two_people_applying_the_same_enrichment_proposal_apply_it_once PASSED [ 84%]
+tests/test_m50_s01_t013_review_fixes.py::test_c2_parquet_total_uncompressed_size_is_capped_from_the_footer PASSED [ 89%]
+tests/test_m50_s01_t013_review_fixes.py::test_m1_migration_archives_sa_actions_on_downgrade PASSED [ 94%]
+tests/test_m50_s01_t013_review_fixes.py::test_n2_pinned_transport_really_installs_the_pinned_backend PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_m50_s01_t013_review_fixes.py::test_s4_role_mapping_cannot_hand_out_a_privileged_role_through_sso
+  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\httpx\_client.py:1559: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+    warnings.warn(message, DeprecationWarning)
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\crm_addin.py:120: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    activity_datetime=datetime.utcnow(), due_datetime=due.replace(tzinfo=None) if due else None,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 19 passed, 12 warnings in 12.03s =======================
+RUN 2 exit 0
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Scripts\python.exe
+rootdir: <home>\Desktop\fmcg-erp-system\backend
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, timeout-2.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 19 items
+
+tests/test_m50_s01_t013_review_fixes.py::test_s1_resolve_once_validate_all_connect_to_the_validated_ip PASSED [  5%]
+tests/test_m50_s01_t013_review_fixes.py::test_s1_live_client_refuses_a_rebound_name_and_keeps_the_host_header PASSED [ 10%]
+tests/test_m50_s01_t013_review_fixes.py::test_s1_local_mode_and_test_transport_are_not_pinned PASSED [ 15%]
+tests/test_m50_s01_t013_review_fixes.py::test_s4_role_mapping_cannot_hand_out_a_privileged_role_through_sso PASSED [ 21%]
+tests/test_m50_s01_t013_review_fixes.py::test_s2_automation_proposals_are_owned_by_the_sync_owner_who_cannot_approve PASSED [ 26%]
+tests/test_m50_s01_t013_review_fixes.py::test_s3_a_changed_pending_payload_cannot_be_approved_with_the_old_view PASSED [ 31%]
+tests/test_m50_s01_t013_review_fixes.py::test_s5_parallel_refresh_with_the_just_rotated_token_is_a_race_not_theft PASSED [ 36%]
+tests/test_m50_s01_t013_review_fixes.py::test_s9_a_grant_dies_after_its_absolute_lifetime_however_often_it_is_used PASSED [ 42%]
+tests/test_m50_s01_t013_review_fixes.py::test_s5_s8_clients_are_single_flight_and_the_gmail_card_shows_the_check_code PASSED [ 47%]
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit PASSED [ 52%]
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally PASSED [ 57%]
+tests/test_m50_s01_t013_review_fixes.py::test_i1_worst_case_is_reserved_before_each_call_and_the_counter_never_passes_the_cap PASSED [ 63%]
+tests/test_m50_s01_t013_review_fixes.py::test_i1_a_call_that_cannot_be_reserved_is_never_made PASSED [ 68%]
+tests/test_m50_s01_t013_review_fixes.py::test_i2_heartbeat_keeps_a_live_workers_lease_and_only_the_owner_may_renew PASSED [ 73%]
+tests/test_m50_s01_t013_review_fixes.py::test_i2_a_task_cancelled_inside_a_query_never_hands_an_open_transaction_to_the_next_session PASSED [ 78%]
+tests/test_m50_s01_t013_review_fixes.py::test_c1_two_people_applying_the_same_enrichment_proposal_apply_it_once PASSED [ 84%]
+tests/test_m50_s01_t013_review_fixes.py::test_c2_parquet_total_uncompressed_size_is_capped_from_the_footer PASSED [ 89%]
+tests/test_m50_s01_t013_review_fixes.py::test_m1_migration_archives_sa_actions_on_downgrade PASSED [ 94%]
+tests/test_m50_s01_t013_review_fixes.py::test_n2_pinned_transport_really_installs_the_pinned_backend PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_m50_s01_t013_review_fixes.py::test_s4_role_mapping_cannot_hand_out_a_privileged_role_through_sso
+  sys:1: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+tests/test_m50_s01_t013_review_fixes.py::test_s6_one_safety_escalation_per_chat_and_a_per_connection_limit
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\httpx\_client.py:1559: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+    warnings.warn(message, DeprecationWarning)
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+tests/test_m50_s01_t013_review_fixes.py::test_s7_thread_lookup_treats_percent_and_underscore_literally
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\crm_addin.py:120: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    activity_datetime=datetime.utcnow(), due_datetime=due.replace(tzinfo=None) if due else None,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 19 passed, 12 warnings in 11.99s =======================
+RUN 3 exit 0
