@@ -243,7 +243,9 @@ async def ingest_event(db: AsyncSession, ev: dict) -> str:
     seq, name, data = int(ev.get("seq") or 0), ev.get("event"), ev.get("data") or {}
     if name in ("asset_version.published", "asset_version.retired"):
         vid = int(data["id"])
-        v = (await db.execute(select(VaultAssetVersion).where(VaultAssetVersion.vault_version_id == vid))).scalar_one_or_none()
+        # M60 INT-R010: lock the row, so a retire/re-publish and an ERP approve/reject of the same version run one after the other
+        v = (await db.execute(select(VaultAssetVersion).where(VaultAssetVersion.vault_version_id == vid)
+                              .with_for_update())).scalar_one_or_none()
         if v is not None and seq and seq <= v.last_event_seq:
             return "duplicate"
         if name == "asset_version.published":
@@ -365,15 +367,16 @@ async def retry_downloads(db: AsyncSession) -> int:
 
 
 # ── ERP approval ─────────────────────────────────────────────────────────────────────────────────────
-async def get_version(db: AsyncSession, vid: uuid.UUID) -> VaultAssetVersion:
-    v = (await db.execute(select(VaultAssetVersion).where(VaultAssetVersion.id == vid))).scalar_one_or_none()
+async def get_version(db: AsyncSession, vid: uuid.UUID, lock: bool = False) -> VaultAssetVersion:
+    q = select(VaultAssetVersion).where(VaultAssetVersion.id == vid)
+    v = (await db.execute(q.with_for_update() if lock else q)).scalar_one_or_none()
     if v is None:
         raise HTTPException(404, "Version not found")
     return v
 
 
 async def approve_version(db: AsyncSession, vid: uuid.UUID, who: str, note: str = "") -> VaultAssetVersion:
-    v = await get_version(db, vid)
+    v = await get_version(db, vid, lock=True)   # INT-R010: serialised with Vault intake
     if v.erp_status != "pending_approval":
         raise HTTPException(409, f"Only a version waiting for approval can be approved (now: {v.erp_status}).")
     if v.vault_status != "approved":
@@ -396,7 +399,7 @@ async def approve_version(db: AsyncSession, vid: uuid.UUID, who: str, note: str 
 
 
 async def reject_version(db: AsyncSession, vid: uuid.UUID, who: str, note: str) -> VaultAssetVersion:
-    v = await get_version(db, vid)
+    v = await get_version(db, vid, lock=True)
     if v.erp_status not in ("pending_approval", "checksum_failed"):
         raise HTTPException(409, f"Only a version waiting for approval can be rejected (now: {v.erp_status}).")
     if not note.strip():

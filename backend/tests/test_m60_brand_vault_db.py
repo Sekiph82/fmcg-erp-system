@@ -659,6 +659,50 @@ async def test_r010_webhook_and_poller_taking_one_event_at_once_and_a_malformed_
 
 
 @DB
+@pytest.mark.parametrize("case", ["approve_first", "retire_first"])
+async def test_r010_a_vault_retire_and_an_erp_approval_of_one_version_are_serialised(world, vault, case):
+    """M60 INT-R010 (re-score gap, after the other DSC tests: each case publishes one more DSC version). Intake and the ERP decision lock
+    the version row. A Vault retire that arrives while the manager approves waits for the approval and then retires the version it
+    finds active (the manager is told). An approval that arrives while a retire is being applied waits and then refuses (409): the
+    ERP never ends with an active version the Vault retired."""
+    from fastapi import HTTPException
+
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import brand_vault_service as S
+    w, s = world, world["s"]
+    keys = await _connect(w, vault)
+    sku = f"POVU-DSC-5L-{s}"
+    await _push(w, vault)
+    ver = await _vault_publish(vault, keys, sku, slot=f"r010-{case}", body=PNG + case.encode())
+    retire = {"seq": 0, "event": "asset_version.retired", "data": {"id": ver["id"], "retired_reason": "withdrawn by POVU brand team"}}
+    with company_context(w["A"]):
+        async with AsyncSessionLocal() as db:
+            assert await S.ingest_event(db, {"seq": 0, "event": "asset_version.published", "data": ver}) == "created"
+            await db.commit()
+        rid = (await _sql("SELECT id FROM vault_asset_versions WHERE vault_version_id = :v", v=ver["id"]))[0][0]
+        async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+            if case == "approve_first":
+                assert (await S.approve_version(a, rid, "POVU Manager")).erp_status == "active"
+                race = asyncio.create_task(S.ingest_event(b, retire))
+                await _wait_for_a_blocked_lock(race)
+                await a.commit()
+                assert await race == "retired"
+                await b.commit()
+            else:
+                assert await S.ingest_event(b, retire) == "retired"
+                race = asyncio.create_task(S.approve_version(a, rid, "POVU Manager"))
+                await _wait_for_a_blocked_lock(race)
+                await b.commit()
+                with pytest.raises(HTTPException) as e:
+                    await race
+                assert e.value.status_code == 409
+                await a.rollback()
+    row = (await _sql("SELECT erp_status, vault_status FROM vault_asset_versions WHERE id = :i", i=rid))[0]
+    assert tuple(row) == ("retired", "retired"), (case, row)
+
+
+@DB
 async def test_r012_r013_shop_cards_are_read_back_duplicates_and_missing_listings_are_raised(world, vault, monkeypatch):
     """M60 INT-R012/R013: WooCommerce (and Shopify) are compared with what the shop really lists, not with what the ERP sent:
     a mapped product the shop does not list is card_missing, a SKU listed twice is card_duplicate_sku, a SKU the ERP does not know is
