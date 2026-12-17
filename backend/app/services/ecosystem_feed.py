@@ -26,6 +26,7 @@ import math
 import re
 import uuid
 from datetime import datetime, timedelta, timezone
+from typing import Optional
 
 from fastapi import HTTPException
 from sqlalchemy import text
@@ -167,13 +168,16 @@ async def _source_tables(db: AsyncSession) -> dict[str, tuple[str, ...]]:
     return _SOURCE_TABLES
 
 
-async def lock_target(db: AsyncSession, company_id, record_id) -> None:
+async def lock_target(db: AsyncSession, company_id, record_id, entity: Optional[str] = None) -> None:
     """M60 INT-R007: row-lock the record a command or proposal is about to check and change, BEFORE its version is read. A writer
     that changed the row but has not committed yet is waited for; its change is then sequenced and seen by the version check, and
-    nobody can change the row between the check and the apply (the lock lasts until this transaction ends)."""
+    nobody can change the row between the check and the apply (the lock lasts until this transaction ends).
+    A record with no change event yet (it existed before the feed triggers) is found through the given entity, or, when none is
+    known, in every source table (ids are UUIDs; sorted, so two lockers never wait on each other in opposite order)."""
     ent = (await db.execute(text("SELECT entity FROM sync_change_events WHERE company_id = :c AND record_id = :r "
-                                 "ORDER BY id DESC LIMIT 1"), {"c": company_id, "r": record_id})).scalar()
-    for table in (await _source_tables(db)).get(ent, ()) if ent else ():
+                                 "ORDER BY id DESC LIMIT 1"), {"c": company_id, "r": record_id})).scalar() or entity
+    tables = await _source_tables(db)
+    for table in tables[ent] if ent in tables else sorted({t for ts in tables.values() for t in ts}):
         await db.execute(text(f'SELECT 1 FROM "{table}" WHERE id = :r FOR UPDATE'), {"r": record_id})
 
 

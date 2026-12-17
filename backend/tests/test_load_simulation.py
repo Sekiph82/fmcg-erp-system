@@ -285,12 +285,16 @@ class TestPerformanceBenchmarks:
 
     def test_blocklist_lookup_fast(self):
         """Token blocklist lookup should be <0.1ms."""
+        import asyncio
+
         from app.core.token_blocklist import is_blocked
 
-        start = time.monotonic()
-        for _ in range(10000):
-            is_blocked("some-non-existent-token-xyz")
-        elapsed = (time.monotonic() - start) * 1000
-        per_call = elapsed / 10000
+        async def lookups() -> float:   # await each call: calling without await only built coroutines (INT-R029)
+            start = time.monotonic()
+            for _ in range(10000):
+                assert await is_blocked("some-non-existent-token-xyz") is False
+            return (time.monotonic() - start) * 1000
+
+        per_call = asyncio.run(lookups()) / 10000
 
         assert per_call < 0.5, f"Blocklist lookup too slow: {per_call:.4f}ms per call"

@@ -1,0 +1,4 @@
+# old test file (calls is_blocked without await): pytest tests/test_load_simulation.py -k blocklist
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 11 deselected, 10000 warnings in 2.37s

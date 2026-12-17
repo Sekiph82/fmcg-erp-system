@@ -1200,6 +1200,52 @@ async def test_r002_worker_crash_mid_run_leaves_a_committed_run_that_resumes_und
 
 @DB
 @pytest.mark.asyncio
+async def test_r001_crash_after_a_partly_acknowledged_chunk_never_resumes_past_it(monkeypatch):
+    """Re-score of the R001 fix: the worker dies after the partly acknowledged chunk 2 was checkpointed but before the run was
+    finished. The committed run must already be QUARANTINED; a resume (also of a run saved RUNNING by older code) must not skip
+    chunk 2, send chunk 3 and move the cursor to the end (the unconfirmed row would be lost)."""
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import select, update
+    from app.core import provider_http
+    from app.db.session import AsyncSessionLocal
+    from app.models.data_sync import SyncRun
+    s = uuid.uuid4().hex[:4].upper()
+
+    async def killed(*a, **k):
+        raise RuntimeError("worker killed after the checkpoint of chunk 2")
+    async with AsyncSessionLocal() as db:
+        _uid, uname, _ = await _real_user(db, "g3r1c", ("sales.view_all",))
+        app, sync, _w = await _out_sync(db, s, "partial_ack", monkeypatch, n_rows=5, chunk=2)
+        sync.created_by, sync.active = uname, True
+        sid = sync.id
+        await db.commit()
+        monkeypatch.setattr(dss, "_finish_failed", killed)
+        try:
+            with pytest.raises(RuntimeError):
+                await dss.run_out(db, sync, dry_run=False, user=uname)
+            await db.rollback()
+            async with AsyncSessionLocal() as other:
+                run = (await other.execute(select(SyncRun).where(SyncRun.sync_id == sid))).scalar_one()
+                assert (run.status, run.next_retry_at) == ("QUARANTINED", None), (run.status, run.next_retry_at)
+                assert [(c["n"], c["ok"], c["ack"]) for c in run.chunks] == [(1, True, 2), (2, True, 1)]
+                rid, batch, end = run.id, run.batch_id, run.end_cursor
+            assert await dss.resume_pending(db) == 0
+            # a run committed RUNNING with that chunk (older code) is quarantined on resume, never continued
+            await db.execute(update(SyncRun).where(SyncRun.id == rid).values(
+                status="RUNNING", finished_at=None, next_retry_at=datetime.now(timezone.utc) - timedelta(seconds=1)))
+            await db.commit()
+            await dss.resume_pending(db)
+            r = await db.get(SyncRun, rid)
+            await db.refresh(r)
+            assert r.status == "QUARANTINED" and r.next_retry_at is None and "1 of 2 rows of chunk 2" in r.errors[0]["error"]
+            assert [k for k, _b in app.state.st["calls"]] == [f"{batch}:1", f"{batch}:2"]     # chunk 3 never sent
+            assert (await _wm_of(db, sid))[1] != end[1]                                        # cursor not moved to the end
+        finally:
+            provider_http.set_test_transport(None)
+
+
+@DB
+@pytest.mark.asyncio
 async def test_r003_a_second_run_of_the_same_sync_is_refused_while_one_holds_the_lease(monkeypatch):
     from app.core import provider_http
     from app.db.session import AsyncSessionLocal

@@ -892,8 +892,14 @@ async def _deliver(db, sync, run: SyncRun, payload: list[dict], attempts: int, *
             failed = {"error": f"The destination confirmed {res['ack']} of {len(part)} rows of chunk {n}{how}; the run stopped for "
                                "review and the cursor stays before this chunk.", "transient": False, "quarantine": True}
         _tally(run, chunks)
-        if lease is not None:
+        if failed and failed.get("quarantine"):
+            # committed by the checkpoint below as QUARANTINED: a crash before the caller finishes must not leave a RUNNING run
+            # whose resume would skip this partly acknowledged chunk and send the rest (rows lost)
+            run.status, run.finished_at, run.next_retry_at = "QUARANTINED", _now(), None
+            run.errors = [{"error": failed["error"], "chunk": n}]
+        elif lease is not None:
             run.next_retry_at = _now() + LEASE_TTL
+        if lease is not None:
             await _checkpoint(db, sync.id, lease)
         if failed:
             break
@@ -929,6 +935,13 @@ async def resume_out(db: AsyncSession, run: SyncRun, *, attempts: int = 3, lease
         run.status, run.finished_at, run.next_retry_at = "QUARANTINED", _now(), None
         run.errors = [{"error": "The destination address or token changed after this run started; its undelivered chunks were not "
                                 "sent to the new destination. Check the destination, then run the sync again."}]
+        await db.flush()
+        return run
+    part = next((c for c in run.chunks or [] if c["ok"] and c.get("ack", c["rows"]) < c["rows"]), None)
+    if part is not None:                                # a partly acknowledged chunk (run saved before it was quarantined)
+        run.status, run.finished_at, run.next_retry_at = "QUARANTINED", _now(), None
+        run.errors = [{"error": f"The destination confirmed {part['ack']} of {part['rows']} rows of chunk {part['n']}; the run "
+                                "stopped for review and nothing after it was sent.", "chunk": part["n"]}]
         await db.flush()
         return run
     payload = await load_input(db, run)

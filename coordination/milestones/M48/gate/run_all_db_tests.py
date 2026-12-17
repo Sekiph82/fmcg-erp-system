@@ -52,6 +52,7 @@ REGEX_LIT_RE = re.compile(r"r?([\"'])(\^?fmcg_[^\"'\n]*?)\1")
 STARTSWITH_RE = re.compile(r"startswith\(\s*[\"'](fmcg_[a-z0-9_]+)[\"']")
 URL_GATE_RE = re.compile(r"[\"']postgresql[\"'] not in str\(settings\.DATABASE_URL\)")
 HELPER_IMPORT_RE =re.compile(r"^\s*(?:from|import)\s+(?:tests\.)?(\w+)", re.M)
+TEST_DB_IMPORT_RE = re.compile(r"^from\s+tests\.(test_\w+)\s+import\s+\(?\s*(?:[\w ,]*,\s*)?DB\b", re.M)
 REGEX_META = set("[]{}()\\+*?|")
 
 # env var -> service it needs. A gated file referencing one is SERVICE_REQUIRED unless the var is set here.
@@ -193,6 +194,10 @@ def discover() -> list[dict]:
         for mod in HELPER_IMPORT_RE.findall(text):
             for f in helpers.get(mod, ()):
                 (legacy if f.endswith("_DISPOSABLE_TEST_DATABASE") else new).add(f)
+        for mod in TEST_DB_IMPORT_RE.findall(text):   # DB marker borrowed from another test file (INT-R029)
+            other = (TESTS / f"{mod}.py").read_text(encoding="utf-8", errors="replace")
+            new |= set(NEW_FLAG_RE.findall(other))
+            legacy |= set(LEGACY_FLAG_RE.findall(other))
         url_gated = bool(URL_GATE_RE.search(text))  # skips unless DATABASE_URL is PostgreSQL (M20 files)
         if not (legacy or new or url_gated):
             continue

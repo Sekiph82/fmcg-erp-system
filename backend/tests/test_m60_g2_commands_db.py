@@ -242,6 +242,83 @@ async def test_r007_command_version_check_waits_for_an_uncommitted_writer_of_the
         assert r.status_code == 409 and r.json()["code"] == "version_conflict" and r.json()["current_version"] == 2, r.text
 
 
+async def _price_without_feed_history(env, tag):
+    """A supplier price whose change events are gone: a record that existed before the feed triggers (version 0)."""
+    from sqlalchemy import text
+
+    from app.db.session import AsyncSessionLocal
+    from app.models.master import Material, MaterialType, Supplier, UnitOfMeasure
+    from app.models.procurement_suggestion import SupplierItemPrice
+    s = env["s"]
+    async with AsyncSessionLocal() as db:
+        sup = Supplier(code=f"SUP{tag}-{s}", name=f"POVU supplier {s}")
+        mat = Material(code=f"RM{tag}-{s}", name=f"POVU raw {s}", material_type=MaterialType.RAW, uom=UnitOfMeasure.KG)
+        db.add_all([sup, mat])
+        await db.flush()
+        price = SupplierItemPrice(supplier_id=sup.id, material_id=mat.id, unit_price=180, currency="KES")
+        db.add(price)
+        await db.commit()
+        await db.execute(text("DELETE FROM sync_change_events WHERE record_id = :r"), {"r": price.id})
+        await db.commit()
+        return price.id
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r007_record_with_no_feed_history_is_still_locked_before_the_version_check():
+    """Re-score of R007: for a record with no change event yet the target row was not locked, so an uncommitted ERP change was not
+    waited for and a command against version 0 was accepted. The command's target entity now names the table to lock."""
+    from sqlalchemy import select, text
+
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.procurement_suggestion import SupplierItemPrice
+    env = await seed()
+    pid = await _price_without_feed_history(env, "N7")
+    prop = {"price": {"amount": "190.00", "currency": "KES"}, "per": {"value": "1", "unit": "kg"}, "effective_from": "2027-01-01"}
+    target = {"entity": "supplier_price", "id": str(pid)}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+        async with AsyncSessionLocal() as ui:
+            row = (await ui.execute(select(SupplierItemPrice).where(SupplierItemPrice.id == pid))).scalar_one()
+            row.unit_price = 185
+            await ui.flush()
+            sent = asyncio.create_task(c.post(URL, json=env["cmd"]("supplier_price.propose", prop, target=target, expected_version=0),
+                                              headers=env["hdr"]))
+            loop = asyncio.get_running_loop()
+            end, blocked = loop.time() + 15, False
+            while loop.time() < end and not blocked:
+                async with AsyncSessionLocal() as probe:
+                    blocked = bool((await probe.execute(text("SELECT count(*) FROM pg_locks WHERE NOT granted"))).scalar())
+                if not blocked:
+                    if sent.done():
+                        break
+                    await asyncio.sleep(0.05)
+            await ui.commit()
+        r = await sent
+        assert r.status_code == 409 and r.json()["code"] == "version_conflict" and r.json()["current_version"] == 1, r.text
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r007_lock_target_without_an_entity_locks_a_record_with_no_feed_history():
+    """The proposal approval knows only the record id: with no change event the row is found in the feed's source tables."""
+    from sqlalchemy import select, text
+    from sqlalchemy.exc import DBAPIError
+
+    from app.db.session import AsyncSessionLocal
+    from app.models.company import Company
+    from app.services.ecosystem_feed import lock_target
+    env = await seed()
+    pid = await _price_without_feed_history(env, "L7")
+    async with AsyncSessionLocal() as db, AsyncSessionLocal() as other:
+        co = (await db.execute(select(Company).limit(1))).scalar_one()
+        await lock_target(db, co.id, pid)
+        with pytest.raises(DBAPIError, match="could not obtain lock"):
+            await other.execute(text("SELECT 1 FROM supplier_item_prices WHERE id = :r FOR UPDATE NOWAIT"), {"r": pid})
+        await other.rollback()
+        await db.rollback()
+
+
 @DB
 @pytest.mark.asyncio
 async def test_100_concurrent_http_requests_of_one_command_apply_it_once_and_100_distinct_commands_lose_nothing():
