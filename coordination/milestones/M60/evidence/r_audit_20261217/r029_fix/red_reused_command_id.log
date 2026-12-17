@@ -1,0 +1,463 @@
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+F                                                                        [100%]
+================================== FAILURES ===================================
+__ test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029 __
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029():
+        """R029 gate (sync_commands_pkey): the claim used ON CONFLICT (company_id, idempotency_key), so a clash on the command id
+        primary key (a concurrent duplicate racing the arbiter check, or a client reusing a command id under a new key) raised an
+        unhandled unique violation (500). Now any clash is a claim miss: a reused id under a new key answers 409 idempotency_conflict
+        and nothing is applied twice."""
+        from app.main import app
+        env = await seed()
+        doc = env["cmd"]("stock.movement", env["move"]("in", 5))
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+            first = await c.post(URL, json=doc, headers=env["hdr"])
+            assert first.status_code == 200 and first.json()["status"] == "applied", first.text
+            again = dict(doc, idempotency_key=f"packlab-{uuid4().hex}")
+            r = await c.post(URL, json=again, headers=env["hdr"])
+>           assert r.status_code == 409 and r.json()["code"] == "idempotency_conflict", r.text
+E           AssertionError: {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sync/commands","correlation_id":"bcd048bb-a282-4298-bf27-e2d5418ff392"}
+E           assert (500 == 409)
+E            +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests\test_m60_g2_commands_db.py:283: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  app.main:main.py:244 Slow request
+ERROR    app.core.exception_handlers:exception_handlers.py:74 Unhandled exception on POST /api/v1/sync/commands
+Traceback (most recent call last):
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 620, in _prepare_and_execute
+    self._rows = deque(await prepared_stmt.fetch(*parameters))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\asyncpg\prepared_stmt.py", line 177, in fetch
+    data = await self.__bind_execute(args, 0, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\asyncpg\prepared_stmt.py", line 268, in __bind_execute
+    data, status, _ = await self.__do_execute(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\asyncpg\prepared_stmt.py", line 257, in __do_execute
+    return await executor(protocol)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 197, in bind_execute
+asyncpg.exceptions.UniqueViolationError: duplicate key value violates unique constraint "sync_commands_pkey"
+DETAIL:  Key (id)=(0da38c46-76ca-4181-b267-675b3de5f7e7) already exists.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 671, in execute
+    await_(self._prepare_and_execute(operation, parameters))
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 633, in _prepare_and_execute
+    self._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 583, in _handle_exception
+    self._adapt_connection._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 862, in _handle_exception
+    super()._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.UniqueViolationError: duplicate key value violates unique constraint "sync_commands_pkey"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\fastapi\routing.py", line 388, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\ecosystem_sync.py", line 47, in submit_command
+    result, replayed = await handle(db, doc, p.service)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\fmcg-erp-system\backend\app\services\ecosystem_commands.py", line 288, in handle
+    claimed = await _claim(db, doc, digest, service)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\fmcg-erp-system\backend\app\services\ecosystem_commands.py", line 266, in _claim
+    got = await db.execute(text(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 652, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 214, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\orm\session.py", line 2555, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\orm\session.py", line 2455, in _execute_internal
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\base.py", line 1494, in execute
+    return meth(
+           ^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 671, in execute
+    await_(self._prepare_and_execute(operation, parameters))
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 633, in _prepare_and_execute
+    self._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 583, in _handle_exception
+    self._adapt_connection._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 862, in _handle_exception
+    super()._handle_exception(error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\connectors\asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+  File "<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 855, in _handle_exception_no_connection
+    raise translated_error from error
+sqlalchemy.exc.IntegrityError: (sqlalchemy.dialects.postgresql.asyncpg.UniqueViolationError) duplicate key value violates unique constraint "sync_commands_pkey"
+[SQL: INSERT INTO sync_commands (id, company_id, idempotency_key, payload_sha256, type, status, service_account_id, issued_by_subject, payload, result, expected_version, payload_digest) VALUES ($1, $2, $3, $4, $5, 'processing', $6, $7, CAST($8 AS jsonb), '{}'::jsonb, $9, $10) ON CONFLICT (company_id, idempotency_key) DO NOTHING RETURNING id]
+[parameters: ('0da38c46-76ca-4181-b267-675b3de5f7e7', UUID('c6fcf1c3-7cd1-45ce-9c15-0b5ba7be11b2'), 'packlab-31062c4955504087853b56032875f4e2', 'c2f21fa1f8c300b1f1a646f8f4090a76d4f70a0d09925b90f1c4e8e6105d60ac', 'stock.movement', UUID('12cb3f17-8785-451d-aa53-e235c7943b44'), '19d50e08-46ab-44db-b1d8-2533c97de0ce', '{"item": {"id": "dbe06006-2d28-4636-a948-e21562d3a41e", "code": "POVU-DW-500-b3522998"}, "warehouse": {"id": "59a317a4-696e-4f3c-a184-8e037f442c77", "code": "WH-FG-b3522998"}, "quantity": {"value": "5", "unit": "pcs"}, "direction": "in", "reason": "Pilot pallet (synthetic)"}', None, '88b6d74a92253849f0e3af65f9529c469f6ab677e23220de07b0f1f1b9123e60')]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+============================== warnings summary ===============================
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\crud\chemical_treatment.py:151: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+    selectinload(TreatmentChemicalRecord.asset),
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:63: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineOut(MachineCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:87: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class OperatorProfileOut(OperatorProfileCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamOut(TeamCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:120: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamMemberOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:147: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillCertOut(SkillCertCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:177: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineSkillRequirementOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:225: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(AssignmentCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:237: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentHistoryOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:265: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RuntimeLogOut(RuntimeLogCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:308: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class LaborTimeOut(LaborTimeCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:322: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PerformanceSnapshotOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:553: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DowntimeIntelOut(DowntimeIntelCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:576: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SupervisorReviewOut(SupervisorReviewCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:587: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MOAIRecOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:31: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowStageOut(FlowStageCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowLineOut(FlowLineCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:95: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowTransactionOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:224: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationLineOut(ReservationLineCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:247: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:301: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ConsumptionOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:351: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreparedLotOut(PreparedLotCreate):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:391: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TankOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationLineOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:443: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:474: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MFAIRecOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:23: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_id: str = Field(min_length=1, max_length=50, strip_whitespace=True)
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:24: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:25: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: str = Field(min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:54: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: Optional[str] = Field(default=None, min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:55: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: Optional[str] = Field(default=None, min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:126: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    calibration_authority: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:127: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    certificate_ref: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:133: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    entity_type: str = Query("material", regex="^(material|product)$"),
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:402: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    review_type: str = Query(..., regex="^(label|qc)$"),
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:38: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalPeriodOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:69: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalTemplateOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:107: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KPILineOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:142: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CompetencyLineOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:176: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DevelopmentPlanOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:234: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalRecordOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:285: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class APAIRecOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:65: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class EmployeeSkillOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TrainingProgramOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:154: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SessionOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:192: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:236: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CertificationOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:270: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FeedbackOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:307: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TRAIRecOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:45: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetLineOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ApprovalLogOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:130: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:183: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TSAIRecOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ColumnOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CommentOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:72: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ActivityOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:121: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CardOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:166: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class BoardOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KBAIRecOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFieldOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:54: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFilterOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CalcFieldOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class WidgetOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DashboardOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RBAIRecOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRecordRead(BaseModel):
+
+tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRequestRead(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m60_g2_commands_db.py::test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029
+1 failed, 7 deselected, 76 warnings in 13.93s
+RUN 1 exit 1

@@ -1,0 +1,292 @@
+{
+  "sha": "44589e954a93083ac47587ca6f3100f22bba832c",
+  "code_state_start": {
+    "sha": "44589e954a93083ac47587ca6f3100f22bba832c",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/services/ecosystem_commands.py",
+      " M backend/tests/test_m60_g2_commands_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "44589e954a93083ac47587ca6f3100f22bba832c",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/services/ecosystem_commands.py",
+      " M backend/tests/test_m60_g2_commands_db.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "GATE_S3_SERVICE",
+    "LOAD_OPTIMIZER_TEST_URL",
+    "M51_S3_TEST_ENDPOINT",
+    "M51_S3_TEST_KEY",
+    "M51_S3_TEST_SECRET",
+    "MQTT_TEST_BROKER_URL",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SMTP_TEST_SERVER",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m73_tmpl",
+  "s3_service": "moto_server SigV4-enforcing 127.0.0.1:9011",
+  "totals": {
+    "PASS": 11
+  },
+  "results": [
+    {
+      "file": "test_m17_s02_t005_mqtt_db.py",
+      "flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M17_S02_T005_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m17_s02_t005_a5c56865fda3653ac025d201",
+      "needs_db2": false,
+      "prep": false,
+      "services": [
+        "MQTT_TEST_BROKER_URL"
+      ],
+      "class": "SERVICE_REQUIRED",
+      "note": "MQTT_TEST_BROKER_URL: MQTT broker (Mosquitto), e.g. mqtt://127.0.0.1:51883",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m17_s02_t005_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 27 warnings in 5.32s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m57_commands.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_7263a9565215cce58a27",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 77 warnings in 14.33s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g10_dealer_model_db.py",
+      "flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "m48r_b7dd961c8133ddf5cdbe",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [],
+        "startswith": []
+      },
+      "summary": "4 passed, 1 warning in 13.79s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g10_dealer_routing_db.py",
+      "flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "m48r_79f7bba7a12d122de798",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [],
+        "startswith": []
+      },
+      "summary": "2 passed, 113 warnings in 27.32s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g10b_dealer_mpesa_db.py",
+      "flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M60_G10_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "m48r_609027546951c651af09",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [],
+        "startswith": []
+      },
+      "summary": "7 passed, 171 warnings in 59.09s",
+      "counts": {
+        "passed": 7
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g1b_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_662b595ab19ac6e0293e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 1 warning in 8.29s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_adjustments_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_8f85b9975aec1711bbe5",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 122 warnings in 16.53s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_commands_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_2593401131c0875f33d6",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "8 passed, 76 warnings in 18.97s",
+      "counts": {
+        "passed": 8
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_feed_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_3cb2dd968d9c1b445864",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "8 passed, 76 warnings in 16.91s",
+      "counts": {
+        "passed": 8
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g2_proposals_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_6c9e081a38d1a2a8f91a",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 76 warnings in 15.19s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m60_g3_sync_engine_db.py",
+      "flags": [
+        "M60_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_5d7e57f61371e7f110ec",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "36 passed, 87 warnings in 19.14s",
+      "counts": {
+        "passed": 36
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

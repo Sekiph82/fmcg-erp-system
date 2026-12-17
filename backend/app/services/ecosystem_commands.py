@@ -267,7 +267,9 @@ async def _claim(db: AsyncSession, doc: dict, digest: str, service) -> bool:
         "INSERT INTO sync_commands (id, company_id, idempotency_key, payload_sha256, type, status, service_account_id, "
         "issued_by_subject, payload, result, expected_version, payload_digest) VALUES (:i, :c, :k, :h, :t, 'processing', :sa, :by, "
         "CAST(:p AS jsonb), '{}'::jsonb, :ev, :pd) "
-        "ON CONFLICT (company_id, idempotency_key) DO NOTHING RETURNING id"),
+        # R029: no conflict target, so a clash on the command id primary key (a concurrent duplicate racing the arbiter check,
+        # or a reused command id) is a claim miss too, not an unhandled unique violation
+        "ON CONFLICT DO NOTHING RETURNING id"),
         {"i": doc["command_id"], "c": service.company_id, "k": doc["idempotency_key"], "h": digest, "t": doc["type"],
          "sa": service.id, "by": doc["issued_by"]["user_id"], "p": json.dumps(doc["payload"]), "ev": doc.get("expected_version"),
          "pd": canonical_sha256(doc["payload"])})
@@ -285,14 +287,20 @@ async def handle(db: AsyncSession, doc: dict, service) -> tuple[dict, bool]:
     if uuid.UUID(doc["company_id"]) != service.company_id:
         raise CommandError(403, "forbidden", "The command names another company than this service account.")
     digest = canonical_sha256({k: v for k, v in doc.items() if k != "issued_at"})
-    claimed = await _claim(db, doc, digest, service)
-    if not claimed:
+    for _ in range(3):
+        if await _claim(db, doc, digest, service):
+            break
         prior = (await db.execute(select(SyncCommand).where(SyncCommand.idempotency_key == doc["idempotency_key"],
                                                             text("company_id = :c").bindparams(c=service.company_id)))
-                 ).scalar_one()
+                 ).scalar_one_or_none()
+        if prior is None:
+            # the holder released its claim (retryable failure) - claim again - or the command id is taken under another key
+            continue
         if prior.payload_sha256 != digest:
             raise CommandError(409, "idempotency_conflict", "This idempotency key was already used with a different command.")
         return prior.result, True
+    else:
+        raise CommandError(409, "idempotency_conflict", "This command id was already used with a different idempotency key.")
     target = doc.get("target") or {}
     if target.get("id"):
         # INT-013: number every committed change first (same mechanism and advisory lock as the feed read), so a change the

@@ -1,0 +1,6 @@
+2026-12-17 02:04:45.660 UTC [134023] ERROR:  duplicate key value violates unique constraint "sync_commands_pkey"
+2026-12-17 02:04:45.660 UTC [134023] DETAIL:  Key (id)=(11d3820b-7751-4584-a8e8-298c201ffe1d) already exists.
+2026-12-17 02:04:45.660 UTC [134023] STATEMENT:  INSERT INTO sync_commands (id, company_id, idempotency_key, payload_sha256, type, status, service_account_id, issued_by_subject, payload, result, expected_version, payload_digest) VALUES ($1, $2, $3, $4, $5, 'processing', $6, $7, CAST($8 AS jsonb), '{}'::jsonb, $9, $10) ON CONFLICT (company_id, idempotency_key) DO NOTHING RETURNING id
+2026-12-17 02:04:45.660 UTC [134015] ERROR:  duplicate key value violates unique constraint "sync_commands_pkey"
+2026-12-17 02:04:45.660 UTC [134015] DETAIL:  Key (id)=(11d3820b-7751-4584-a8e8-298c201ffe1d) already exists.
+2026-12-17 02:04:45.660 UTC [134015] STATEMENT:  INSERT INTO sync_commands (id, company_id, idempotency_key, payload_sha256, type, status, service_account_id, issued_by_subject, payload, result, expected_version, payload_digest) VALUES ($1, $2, $3, $4, $5, 'processing', $6, $7, CAST($8 AS jsonb), '{}'::jsonb, $9, $10) ON CONFLICT (company_id, idempotency_key) DO NOTHING RETURNING id

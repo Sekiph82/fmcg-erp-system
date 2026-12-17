@@ -1,0 +1,75 @@
+(node:24748) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/api.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authenticated 2FA settings refresh after an expired access token (202.0276ms)
+✔ 2FA login challenge failures do not attempt refresh or redirect (3.6249ms)
+✔ a wrong step-up code or a missing step-up keeps the session (no refresh, no sign-out) (3.8741ms)
+(node:103368) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/artifact_view.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ view modes by media type (1.8705ms)
+✔ passive SVG is accepted, active SVG refused (0.9669ms)
+✔ GLB view mode (0.2387ms)
+✔ a plain GLB is accepted (1.7539ms)
+✔ compressed, external and malformed GLBs are refused (0.7236ms)
+✔ INT-R024: files too large to open in the page are download-only (the browser would hold them whole in memory) (0.552ms)
+(node:13152) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/crm_bulk.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only the fields that were set are sent (1.4678ms)
+✔ a refusal names how many records blocked it, and never reads as a partial save (0.2917ms)
+✔ row selection: toggle one, select all, clear all (0.2354ms)
+(node:24036) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/csv.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ quotes commas, quotes and line breaks; keeps numbers (1.6616ms)
+✔ formula-like text gets a leading apostrophe (0.297ms)
+✔ no rows gives an empty string (0.2ms)
+(node:51296) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/field_outbox.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ queue is per user and the same ref is not queued twice (2.9593ms)
+✔ sends in the order made; no network stops and keeps the rest (1.239ms)
+✔ a refusal is recorded with the server's message and the next item still goes; server down is retried (0.9268ms)
+✔ two flushes at once send each item once (26.8921ms)
+✔ missing-key report is empty for customer screens (2020.1116ms)
+✔ number, money and date formats follow the locale (18.0087ms)
+✔ no <option> without value carries tx() text, and no data attribute is translated (1334.5036ms)
+✔ the option scanner flags the unsafe patterns (1.2955ms)
+✔ the codemod is idempotent and leaves option text alone (1423.8991ms)
+✔ logistics arrivals: the create testid is only on the control gated by logistics.create (3.0519ms)
+(node:17976) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/pwa_install.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Android/Chromium: the browser event becomes our Install button, used once (1.479ms)
+✔ a declined dialog leaves the app not installed and the button gone until the browser offers again (0.3536ms)
+✔ appinstalled (installed from the browser menu) hides the offer; stop listening removes the handlers (0.8686ms)
+✔ iOS: Safari gets the manual steps (iPadOS too); other iOS browsers and desktop Safari get nothing (0.2823ms)
+✔ 'Not now' hides the hint for 14 days, and blocked storage never throws (0.4884ms)
+✔ ignores non-GET, cross-origin API and unlisted same-origin requests (3.7869ms)
+✔ navigation is network-only and never stored (2.2337ms)
+✔ navigation falls back to the static offline page when the network fails (1.4596ms)
+✔ hashed build assets are cached (6.0315ms)
+✔ the field app shell is kept, and opens from the copy without network (5.2211ms)
+(node:87324) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<home>/Desktop/fmcg-erp-system/frontend/src/lib/van_outbox.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <home>\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ two users on one device and one van keep separate queues (2.9474ms)
+✔ one user's vans are separate, and syncing one queue leaves the others (0.5996ms)
+✔ signed out falls back to a shared 'anon' queue and damaged storage reads as empty (0.6705ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5202.4369
+exit 0

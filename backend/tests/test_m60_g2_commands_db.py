@@ -263,3 +263,22 @@ async def test_100_concurrent_http_requests_of_one_command_apply_it_once_and_100
         assert {r.status_code for r in rs} == {200} and all(r.json()["status"] == "applied" for r in rs), \
             [r.text for r in rs if r.status_code != 200 or r.json()["status"] != "applied"][:2]
         assert await stock_qty(env["ids"]) == Decimal("150")
+
+
+@DB
+@pytest.mark.asyncio
+async def test_reused_command_id_with_a_new_idempotency_key_is_a_409_not_a_500_r029():
+    """R029 gate (sync_commands_pkey): the claim used ON CONFLICT (company_id, idempotency_key), so a clash on the command id
+    primary key (a concurrent duplicate racing the arbiter check, or a client reusing a command id under a new key) raised an
+    unhandled unique violation (500). Now any clash is a claim miss: a reused id under a new key answers 409 idempotency_conflict
+    and nothing is applied twice."""
+    from app.main import app
+    env = await seed()
+    doc = env["cmd"]("stock.movement", env["move"]("in", 5))
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=60) as c:
+        first = await c.post(URL, json=doc, headers=env["hdr"])
+        assert first.status_code == 200 and first.json()["status"] == "applied", first.text
+        again = dict(doc, idempotency_key=f"packlab-{uuid4().hex}")
+        r = await c.post(URL, json=again, headers=env["hdr"])
+        assert r.status_code == 409 and r.json()["code"] == "idempotency_conflict", r.text
+    assert await stock_qty(env["ids"]) == Decimal("5")

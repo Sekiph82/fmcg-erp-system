@@ -1,0 +1,17 @@
+SHA 44589e954a93083ac47587ca6f3100f22bba832c tree_dirty=[ M backend/app/services/ecosystem_commands.py]
+code: 44589e954a93083ac47587ca6f3100f22bba832c tree_dirty=True
+[1/11] PASS             test_m17_s02_t005_mqtt_db.py: 1 passed, 27 warnings in 5.32s
+[2/11] PASS             test_m57_commands.py: 1 passed, 77 warnings in 14.33s
+[3/11] PASS             test_m60_g10_dealer_model_db.py: 4 passed, 1 warning in 13.79s
+[4/11] PASS             test_m60_g10_dealer_routing_db.py: 2 passed, 113 warnings in 27.32s
+[5/11] PASS             test_m60_g10b_dealer_mpesa_db.py: 7 passed, 171 warnings in 59.09s
+[6/11] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.29s
+[7/11] PASS             test_m60_g2_adjustments_db.py: 4 passed, 122 warnings in 16.53s
+[8/11] PASS             test_m60_g2_commands_db.py: 8 passed, 76 warnings in 18.97s
+[9/11] PASS             test_m60_g2_feed_db.py: 8 passed, 76 warnings in 16.91s
+[10/11] PASS             test_m60_g2_proposals_db.py: 4 passed, 76 warnings in 15.19s
+[11/11] PASS             test_m60_g3_sync_engine_db.py: 36 passed, 87 warnings in 19.14s
+TOTAL files=11 PASS=11
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\r29fix\db_results_20261217_053005.md
+exit 0
+SHA end 44589e954a93083ac47587ca6f3100f22bba832c tree_dirty=[ M backend/app/services/ecosystem_commands.py]
