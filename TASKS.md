@@ -5084,7 +5084,7 @@ Audit text: `docs/audits/POVU_M60_POST_REMEDIATION_AUDIT_20261217_TR.md`. Each f
     - R010 P3: a Vault retire and an ERP approval of one version could interleave (150fc64c).
     - Also fixed: the fake `is_blocked` load test (98b727ce).
   - Skips and warnings are classified in the acceptance doc §4. Every no-DB skip is DB- or service-gated and was run; none waits on a real account.
-  - Remaining P3 items found in the warnings (open, not fixed in this task): journal entry totals are int 0 for an entry without lines (`finance.py:1338`); two FastAPI routes share an OpenAPI operation id.
+  - The two P3 items found in the gate warnings were fixed after the gate in b4303eb9: journal entry totals are now Decimal for an entry without lines, and the two multi-method routes are split so every OpenAPI operation id is unique. Both new tests failed on the old code. Covering checks: the 8 DB files touching those endpoints 8/8, no-DB 2810 passed / 0 failed, service files 18/18 (`coordination/milestones/M60/evidence/r_audit_20261217/r029_gate/p3_warnings_fix`). The full gate was not rerun for this change.
   - Re-score test caveats stay documented: R003 red was an AttributeError and its green is sequential; most concurrency tests pre-stage the race; no R009 scale/EXPLAIN evidence; R012 read-back covers listed SKUs only.
   - INT-R030: TASKS legend, the 'Current Open Work' authoritative list, 32 dated M60.S01 'Open' notes.
 

@@ -30,7 +30,8 @@ Kanıt klasörü: `coordination/milestones/M60/evidence/r_audit_20261217/`. `*re
 | 98b727ce | Bağımsız yeniden puanlamanın bulduğu 2 kusur (R001 kısmi ack sonrası çökme, R007 feed geçmişi olmayan kaydın kilitlenmemesi); runner keşif düzeltmesi; sahte `is_blocked` testi |
 | 150fc64c | Yeniden puanlamanın P3 notu (R010): Vault retire ile ERP onayı aynı sürüm satırını kilitleyerek sırayla çalışır |
 | dfb1084a | Gate run 4'ün bulduğu takılma: sorgu ortasında iptal edilen görevin bağlantısı havuza açık transaction'la dönüyordu; havuz artık böyle bağlantıyı atıyor |
-| T010 commit'i | Bu belge, matrisler, R029 kanıtları, TASKS.md temizliği (R030) |
+| b4303eb9 | Gate uyarılarından iki P3: satırsız fişte journal toplamları Decimal; çok metotlu iki route metot başına ayrıldı (OpenAPI kimlikleri tekil) |
+| 8b198abc | Bu belge, matrisler, R029 kanıtları, TASKS.md temizliği (R030) |
 
 ## 3. Bulgu bulgu durum
 
@@ -69,7 +70,7 @@ Kanıt klasörü: `coordination/milestones/M60/evidence/r_audit_20261217/`. `*re
 
 ## 4. Son gate (INT-R029)
 
-Donmuş backend SHA: **dfb1084a**. Bu SHA'dan sonra backend ve migration değişmedi; sonraki commit yalnız belge, kanıt ve TASKS.md. Frontend en son c6f8c11b'de değişti; frontend kontrolleri o SHA'da koşuldu.
+Donmuş backend SHA: **dfb1084a**. Tam gate bu SHA'da koşuldu. Sonra yalnız b4303eb9 backend'e dokundu: gate uyarılarındaki iki P3'ü kapatan üç endpoint dosyası. Bu değişiklik tam gate ile değil, kapsadığı testlerle doğrulandı: o endpoint'lere dokunan 8 DB dosyası 8/8, no-DB suite 2810 passed / 0 failed, servis dosyaları 18/18 (`p3_warnings_fix/`). Migration değişmedi. Frontend en son c6f8c11b'de değişti; frontend kontrolleri o SHA'da koşuldu.
 
 | Kontrol | Sonuç | Kanıt (`r029_gate/` altında) |
 |---|---|---|
@@ -123,12 +124,12 @@ Donmuş backend SHA: **dfb1084a**. Bu SHA'dan sonra backend ve migration değiş
 | Diğer kütüphane deprecation (Starlette, Alembic, onelogin, pytest-asyncio) | 7 | 88 | Kütüphane sürüm uyarısı. |
 | SAWarning: Role oturumda değil | 0 | 26 | Eski test fixture'ları. |
 | Bekletilmemiş coroutine | 7 | 0 | Aşağıya bak. |
-| FastAPI duplicate operation ID | 2 | 0 | Açık P3, aşağıya bak. |
-| Pydantic serializer | 0 | 1 | Açık P3, aşağıya bak. |
+| FastAPI duplicate operation ID | 2 | 0 | b4303eb9'da kapandı, aşağıya bak. |
+| Pydantic serializer | 0 | 1 | b4303eb9'da kapandı, aşağıya bak. |
 
 İncelenen nadir uyarılar:
-- **Pydantic serializer (1, DB):** `GET` journal entries cevabında `total_debit` ve `total_credit`, satırı olmayan fişte `int 0` dönüyor (`finance.py:1338`, `sum()` başlangıç değeri). Uyarıyı yalnız tenancy testinin sentetik satırsız fişi tetikliyor; API satırsız fiş oluşturmaya izin vermiyor. Açık P3.
-- **FastAPI duplicate operation ID (2, no-DB):** tek fonksiyon birden çok HTTP metoduna bağlı (`/webhooks/inbound/...` ve public media HEAD). Yalnız OpenAPI belgesini etkiliyor; yönlendirme doğru. Açık P3.
+- **Pydantic serializer (1, DB):** satırı olmayan fişte journal entry cevabının `total_debit` ve `total_credit` alanları `int 0` dönüyordu (`sum()` başlangıç değeri). JSON'da diğer fişlerde decimal string, bunda sayı çıkıyordu. b4303eb9'da kapandı: toplamlar Decimal. Test eski kodda düştü.
+- **FastAPI duplicate operation ID (2, no-DB):** tek fonksiyon birden çok HTTP metoduna bağlıydı (`/webhooks/inbound/...` ve public media). Bu yüzden OpenAPI'de iki metot aynı kimliği taşıyordu. b4303eb9'da kapandı: her metot ayrı route. Test eski kodda düştü. no-DB uyarı sayısı 20160'tan 20158'e indi.
 - **Bekletilmemiş coroutine (7):** 5'i `test_task017_2_idempotency` içinde AsyncMock ile taklit edilen `db.add`. 2'si test sonunda kapanan bağlantıda asyncpg `Connection._cancel`. Üretim kodu değil.
 - **SAWarning "Role not in session" (DB):** eski test fixture'ları rolü oturuma eklemeden izne bağlıyor. Test kodu.
 
@@ -178,8 +179,7 @@ Yeniden puanlamanın test notları:
 4. R025: Edge PC'de 24/72 saat kesinti, elektrik kesintisi ve dolu disk denenmedi.
 5. `datetime.utcnow()` uyarıları: davranış doğru, ama Python'un ileri sürümlerinden önce temizlenmeli.
 6. M52 persona gate'i, M53–M55 CONNECT gate'leri ve M57.S04 hâlâ açık.
-7. P3, gate uyarılarından: journal entry toplamları satırsız fişte `int 0` dönüyor (`finance.py:1338`). FastAPI duplicate operation ID: OpenAPI'de iki uç aynı kimliği taşıyor.
-8. Havuz koruması açık transaction'la dönen bağlantıyı atıyor. Ama iptal edilen görevin kendi yazdığı (ör. o anki heartbeat güncellemesi) kaybolur; bu, iptalin zaten istediği sonuç. Gerçek sunucuda yük altında ölçülmedi.
+7. Havuz koruması açık transaction'la dönen bağlantıyı atıyor. Ama iptal edilen görevin kendi yazdığı (ör. o anki heartbeat güncellemesi) kaybolur; bu, iptalin zaten istediği sonuç. Gerçek sunucuda yük altında ölçülmedi.
 
 ## 9. Sahip işleri
 
