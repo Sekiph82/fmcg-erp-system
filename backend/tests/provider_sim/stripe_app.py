@@ -5,7 +5,8 @@
            "payment_status": "unpaid", "amount_total": minor, "currency": "kes"}; the same Idempotency-Key returns the same session
   GET  /v1/checkout/sessions/{id} (expand[]=payment_intent.latest_charge) -> session with payment_intent{id, status, latest_charge{refunded,
        amount_refunded, payment_method_details{type}}}
-  POST /v1/refunds (payment_intent, amount) -> {"id": "re_...", "status": "succeeded"}; over-refund -> 400 charge_already_refunded
+  POST /v1/refunds (payment_intent, amount) -> {"id": "re_...", "status": "succeeded"}; over-refund -> 400 charge_already_refunded;
+       the same Idempotency-Key returns the first refund again (no second refund)
 Controls (not Stripe): POST /_sim/pay {session, outcome: paid|expired|async_pending} ; GET /_sim/event/{session}?type= returns a signed webhook
 (header Stripe-Signature, body) using SIM_WHSEC.
 """
@@ -86,9 +87,11 @@ def create_stripe_app() -> FastAPI:
         return _view(s, "payment_intent.latest_charge" in request.query_params.getlist("expand[]") or "payment_intent" in request.query_params.getlist("expand[]"))
 
     @app.post("/v1/refunds")
-    async def refund(request: Request, authorization: Optional[str] = Header(None)):
+    async def refund(request: Request, authorization: Optional[str] = Header(None), idempotency_key: Optional[str] = Header(None)):
         if (bad := _bad(authorization)):
             return bad
+        if idempotency_key and ("refund", idempotency_key) in st["idem"]:      # Stripe replays the first answer for a reused key
+            return st["idem"][("refund", idempotency_key)]
         f = dict(parse_qsl((await request.body()).decode()))
         s = next((x for x in st["sessions"].values() if x["_pi"] == f.get("payment_intent")), None)
         amt = int(f.get("amount") or 0)
@@ -99,7 +102,10 @@ def create_stripe_app() -> FastAPI:
                                            "message": "Refund amount is greater than unrefunded amount on charge"}}, status_code=400)
         s["_refunded"] += amt
         st["refunds"].append(amt)
-        return {"id": "re_" + secrets.token_hex(6), "object": "refund", "status": "succeeded", "amount": amt}
+        out = {"id": "re_" + secrets.token_hex(6), "object": "refund", "status": "succeeded", "amount": amt}
+        if idempotency_key:
+            st["idem"][("refund", idempotency_key)] = out
+        return out
 
     @app.post("/_sim/pay")
     async def pay(request: Request):

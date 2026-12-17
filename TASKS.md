@@ -10,7 +10,7 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 
 - Current Milestone: M55 local acceptance done 2026-12-05 (M48, M49, M50 ACCEPTED 2026-11-26; M51 ACCEPTED 2026-11-27)
 - Current Sprint: M52.S03 (closure gate)
-- Current Task: M52 closure gate (owner go 2026-12-16): one frozen SHA, full backend/DB/frontend run, full forced persona matrix (desktop/mobile, en/sw/tr), walk actions/a11y, public flows, social/ads matrix, then an independent Opus re-score 26. M60 code complete (contract 1.8.0 pinned by FormuLab and PackLab); M58.S01.T002 [v] awaits owner acceptance
+- Current Task: M60.S05 third integrator audit INT-N001..N020 (owner 2026-12-17: before the M52 closure gate). Then the M52 closure gate (owner go 2026-12-16): one frozen SHA, full backend/DB/frontend run, full forced persona matrix (desktop/mobile, en/sw/tr), walk actions/a11y, public flows, social/ads matrix, then an independent Opus re-score 26. M60 code complete (contract 1.8.0 pinned by FormuLab and PackLab); M58.S01.T002 [v] awaits owner acceptance
 - Current Task Status: M52 re-score 25 at 0f92f4c9 (2026-12-14, independent read-only Opus, `coordination/milestones/M52/gate/25_rescore_0f92f4c9.json`): 29 of 29 categories at or above 9.0, average 9.25. Still open: owner-only items (Kenya server perf run and pilot, live Twilio phone, PDL key, native Kiswahili/Turkish review, real phones) and the re-score 25 discrepancies listed under 'Re-score 25'. (History: M52 NOT DONE 2026-11-28, remediation M52.S01.T019.)
 - Next Task/Action: Claude autonomously executes all 60 audit recommendations plus mandatory full persona/mobile acceptance, fixes any newly verified software defect and closes M48–M52 only through consolidated milestone gates. No real company accounts or factory needed. After M52 acceptance and synchronization, continue autonomously with M53–M55 POVU CONNECT.
 - Last Completed: M60.S04.T010 (2026-12-17). Integrator remediation INT-R001–R030 is closed in code (26 fixed and verified, 4 partly fixed pending live accounts or hardware). The final gate on backend dfb1084a passed 413/413 DB files, ClamAV and the no-DB suite with 0 failures. Summary: `docs/audits/POVU_INTEGRATOR_FINAL_ACCEPTANCE_TR.md`. No connector is live-accepted yet (M60.S02 commissioning).
@@ -94,6 +94,7 @@ M60.S01 ones carry a dated status (closed / still open) since INT-R030.
   production map tile provider (M59).
 - **Deferred by owner:** M60.S03.T001 (INT-044/047/048/049/050/058/059).
 - **Integrator audit INT-R001..R030:** M60.S04; result in `docs/audits/POVU_INTEGRATOR_FINAL_ACCEPTANCE_TR.md`.
+- **Third integrator audit INT-N001..N020 (2026-12-17):** M60.S05, in progress; the M52 closure gate waits for it.
 
 ## Mandatory Execution Rules
 
@@ -5087,6 +5088,19 @@ Audit text: `docs/audits/POVU_M60_POST_REMEDIATION_AUDIT_20261217_TR.md`. Each f
   - The two P3 items found in the gate warnings were fixed after the gate in b4303eb9: journal entry totals are now Decimal for an entry without lines, and the two multi-method routes are split so every OpenAPI operation id is unique. Both new tests failed on the old code. Covering checks: the 8 DB files touching those endpoints 8/8, no-DB 2810 passed / 0 failed, service files 18/18 (`coordination/milestones/M60/evidence/r_audit_20261217/r029_gate/p3_warnings_fix`). The full gate was not rerun for this change.
   - Re-score test caveats stay documented: R003 red was an AttributeError and its green is sequential; most concurrency tests pre-stage the race; no R009 scale/EXPLAIN evidence; R012 read-back covers listed SKUs only.
   - INT-R030: TASKS legend, the 'Current Open Work' authoritative list, 32 dated M60.S01 'Open' notes.
+
+## M60.S05 — Third integrator audit INT-N001..N020 (2026-12-17, audit of 91672c81)
+
+Source: `docs/audits/POVU_INTEGRATOR_THIRD_DEEP_AUDIT_20261217_TR.md` (external, kept unchanged as historical evidence). Each item is verified against the code first and gets a verdict (CONFIRMED_BUG / CONFIRMED_RISK / PARTIAL_SCOPE / TEST_GAP / INVALID_FINDING / OWNER_OR_LIVE_REQUIRED). Every fix comes with a test that fails on the old code and passes on the new. The M52 closure gate waits until this section is closed (owner 2026-12-17).
+
+- [x] M60.S05.T001 — Verify N001..N019 against the code (three independent read-only verifiers, then my own check of each verdict) (2026-12-17)
+  - Verdicts per sub-claim go into `docs/audits/POVU_INTEGRATOR_REMEDIATION_N001_N020.csv` (T006). Confirmed bugs/risks: N001, N002, N003 (inbound/final release), N004, N006 (202 boolean and malformed ack), N007, N008, N009, N011 (stale older revision, parallel approval), N012 (unknown-version retire, stale request echo), N013 (malformed event, cursor, state race), N015, N016 (hash conflict, collector binding, IntegrityError), N017 (parallel readings, recompute without anomaly check), N018 (head-of-line), N019 (unmetered list, totals). Partly valid or invalid: N003 per-chunk OUT fencing (already fenced), N005 truncation (export limit 1000 < 5000 kept; guard added only), N010 (only health lag; a mandatory cursor would change the FormuLab/PackLab contract), N011 packaging code (Vault identity is sku/kind/slot), N012 decide race (Vault refuses the loser), N014 (alias), N017 posted-cost (no caller). Owner/live: N006 2xx business-error body, N010 mandatory cursor, N016 collector credentials, N018 KRA duplicate codes, N014 Jumia.
+- [~] M60.S05.T002 — Phase 1, P0: N007/N008 refund ledger, lock order, durable refund intent; N001/N002 quarantine and replay; N003 stale-worker fencing
+  - [x] N007/N008 card refunds (2026-12-17): each reversal of a payment gets its own posting key (the first keeps the payment id); a provider that reports the refunded amount (Stripe) is believed over our own open refund, which completes only once covered; the refund POST carries a stable idempotency key per request; a ledger refusal after the provider refunded keeps the refund SUBMITTED for the status check; decide_refund locks payment then refund and re-checks the payment; a REJECTED/FAILED refund no longer blocks the payment (the one row is reused, audit keeps history). Tests `test_m60_g5_stripe.py::test_n007_*`, `test_n008_*` (6): red on the old code 6/6 (one journal for two refunds, money refunded twice in both failure modes, 1000 booked for a 300 refund, deadlock detected, refund blocked), green 19/19 file and 3x the 6; card payment DB files 6/6 PASS; no-DB 2810 passed, 0 failed. Evidence `coordination/milestones/M60/evidence/n_audit_20261217/n007_n008/`. Pesapal/Flutterwave do not take an idempotency key: provider-side dedupe stays commissioning.
+- [ ] M60.S05.T003 — Phase 2: N004..N006, N009, N010, N018 sync/feed/eTIMS reliability
+- [ ] M60.S05.T004 — Phase 3: N011..N015 Brand Vault and specialist reconciliation
+- [ ] M60.S05.T005 — Phase 4: N016, N017, N019 edge, utility, cost metering
+- [ ] M60.S05.T006 — N020: deliverables `POVU_INTEGRATOR_REMEDIATION_N001_N020.csv`, `POVU_INTEGRATOR_THIRD_ACCEPTANCE_TR.md`, full gate on one frozen SHA
 
 ## M60.S02 — Owner / commissioning (built to activate on data entry, then waiting)
 

@@ -534,3 +534,217 @@ async def test_a10_two_workers_never_resend_the_same_etims_invoice():
     async with AsyncSessionLocal() as db:
         s = await db.get(ETimsSubmission, sid)
         assert s.status == ETimsStatus.ACCEPTED and s.control_unit_invoice_no == "SIM-A10-1" and s.attempt_count == 2
+
+
+# ── INT-N007 / INT-N008 (third integrator audit): refund ledger, idempotency, lock order ─────────────────────────────────
+
+async def _confirmed_stripe_payment(sim):
+    """A Stripe card payment whose collection finance has confirmed (booked: AR 0, card clearing 5000)."""
+    from app.api.v1.endpoints import collections as collections_api
+    from app.db.session import AsyncSessionLocal
+    from app.models.m48_payments import CardPayment
+    from tests.test_m48_s01_t010_card_payments import _as, _world
+    w = await _world()
+    async with AsyncSessionLocal() as db:
+        await _enable(db, w)
+    pid, sid = await _checkout(w)
+    pi = (await _pay(sim, sid, "paid"))["payment_intent"]
+    assert await _refresh(pid) == ("COMPLETED", "COLLECTION")
+    async with AsyncSessionLocal() as db:
+        col = (await db.get(CardPayment, pid)).collection_id
+        assert (await collections_api.confirm(col, db, await _as(db, w.fin2)))["status"] == "CONFIRMED"
+    return w, pid, pi
+
+
+async def _dashboard_refund(sim, pi, minor):
+    async with _ctl(sim) as s:
+        r = await s.post("/v1/refunds", data={"payment_intent": pi, "amount": str(minor)}, headers={"Authorization": f"Bearer {SIM_SK}"})
+        assert r.status_code == 200, r.text
+
+
+async def _request(w, pid, amount):
+    from app.db.session import AsyncSessionLocal
+    from app.services import card_payment_service as cards
+    from tests.test_m48_s01_t010_card_payments import _as
+    async with AsyncSessionLocal() as db:
+        r = await cards.request_refund(db, await _as(db, w.fin1), pid, Decimal(amount), "Damaged POVU AllClean 1 L")
+        await db.commit()
+        return r.id
+
+
+async def _approve(w, rid):
+    """fin2 approves; commits on success, rolls back on any error and returns it (the API's get_db does the same)."""
+    from app.db.session import AsyncSessionLocal
+    from app.services import card_payment_service as cards
+    from tests.test_m48_s01_t010_card_payments import _as
+    async with AsyncSessionLocal() as db:
+        try:
+            r = await cards.decide_refund(db, await _as(db, w.fin2), rid, True)
+            await db.commit()
+            return r.status
+        except Exception as e:                                    # noqa: BLE001 - the test inspects what was raised
+            await db.rollback()
+            return e
+
+
+@DB
+@pytest.mark.asyncio
+async def test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal(sim):
+    """INT-N007: every reversal of one payment used the posting key sales:CUSTOMER_CARD_REFUND:<payment id>, so the second partial
+    refund found the first refund's journal and booked nothing while the invoice's paid amount still dropped: the ledger and the
+    invoice disagreed by the second refund. Each reversal now has its own key (a replay still finds its own entry)."""
+    from sqlalchemy import func, select
+    from app.db.session import AsyncSessionLocal
+    from app.main import app as erp
+    from app.models.finance import JournalEntry
+    from app.models.m48_payments import CardPayment
+    from app.models.sales import Invoice
+    from tests.test_m48_s01_t010_card_payments import _balance
+    w, pid, pi = await _confirmed_stripe_payment(sim)
+    url = "/api/v1/public/card-ipn/stripe"
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=erp), base_url="http://erp.test") as c:
+        for minor, total in ((120000, 120000), (130000, 250000)):            # 1200.00, then 1300.00 more, in the Stripe dashboard
+            await _dashboard_refund(sim, pi, minor)
+            body, headers = _refund_event(pi, total, False)
+            for _ in range(2):                                                 # each event delivered twice: books once
+                r = await c.post(url, content=body, headers=headers)
+                assert r.status_code == 200, r.text
+                await _refresh(pid)
+    async with AsyncSessionLocal() as db:
+        n = (await db.execute(select(func.count()).select_from(JournalEntry).where(
+            JournalEntry.source_event == "CUSTOMER_CARD_REFUND", JournalEntry.source_ref == pi))).scalar_one()
+        assert n == 2, n
+        assert await _balance(db, w.ar) == Decimal("2500") and await _balance(db, w.bank) == Decimal("2500")
+        assert (await db.get(Invoice, w.inv)).paid_amount == Decimal("2500")
+        assert Decimal((await db.get(CardPayment, pid)).reversed_amount) == Decimal("2500")
+
+
+@DB
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure", ["ledger_refused", "crash_after_provider"])
+async def test_n008_an_approval_retried_after_the_provider_refunded_never_refunds_twice(sim, failure):
+    """INT-N008: the refund POST had no idempotency key. When Stripe had refunded but the ERP did not commit (the refund journal was
+    refused, e.g. a closed period, or the process died), the refund stayed REQUESTED and a second approval refunded the money again.
+    Now the request has a stable key, and a ledger refusal keeps the refund SUBMITTED so the status check books it later."""
+    from fastapi import HTTPException
+    from app.db.session import AsyncSessionLocal
+    from app.models.m48_payments import CardRefund
+    from app.models.sales import Invoice
+    from app.services import sales_service
+    from app.services.stripe_adapter import Stripe
+    from tests.test_m48_s01_t010_card_payments import _balance
+    w, pid, _pi = await _confirmed_stripe_payment(sim)
+    rid = await _request(w, pid, "1000.00")
+    with pytest.MonkeyPatch.context() as mp:
+        if failure == "ledger_refused":
+            async def refused(*a, **k):
+                raise HTTPException(422, "Accounting period is closed (synthetic).")
+            mp.setattr(sales_service, "_post_sales_journal", refused)
+        else:
+            real = Stripe.refund
+
+            async def dies(self, **kw):
+                await real(self, **kw)
+                raise RuntimeError("process killed after the provider refunded (synthetic)")
+            mp.setattr(Stripe, "refund", dies)
+        first = await _approve(w, rid)
+    second = await _approve(w, rid)                    # the other approver, or the same one again, retries
+    assert sim.state.sim["refunds"] == [100000], (first, second, sim.state.sim["refunds"])
+    await _refresh(pid, force=True)                    # the status check books what the provider did
+    async with AsyncSessionLocal() as db:
+        assert (await db.get(CardRefund, rid)).status == "COMPLETED"
+        assert await _balance(db, w.ar) == Decimal("1000") and (await db.get(Invoice, w.inv)).paid_amount == Decimal("4000")
+
+
+@DB
+@pytest.mark.asyncio
+async def test_n008_an_unknown_refund_of_ours_is_not_completed_by_a_smaller_dashboard_refund(sim):
+    """INT-N008: our 1000.00 refund ended UNKNOWN (no answer) and never happened; a 300.00 refund made in the Stripe dashboard then
+    reversed the payment. The ERP booked our 1000.00 and marked our refund COMPLETED. It now books what Stripe reports (300.00)
+    and keeps our refund open until the provider's total covers it."""
+    from app.db.session import AsyncSessionLocal
+    from app.main import app as erp
+    from app.models.m48_payments import CardPayment, CardRefund
+    from app.services import card_payment_service as cards
+    from app.services.stripe_adapter import Stripe
+    w, pid, pi = await _confirmed_stripe_payment(sim)
+    rid = await _request(w, pid, "1000.00")
+
+    async def lost(self, **kw):
+        raise cards.ProviderUnknown("Stripe did not answer (synthetic timeout).")
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(Stripe, "refund", lost)
+        assert await _approve(w, rid) == "UNKNOWN"
+    await _dashboard_refund(sim, pi, 30000)
+    body, headers = _refund_event(pi, 30000, False)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=erp), base_url="http://erp.test") as c:
+        assert (await c.post("/api/v1/public/card-ipn/stripe", content=body, headers=headers)).status_code == 200
+    async with AsyncSessionLocal() as db:
+        assert Decimal((await db.get(CardPayment, pid)).reversed_amount) == Decimal("300.00")
+        assert (await db.get(CardRefund, rid)).status == "UNKNOWN"
+
+
+@DB
+@pytest.mark.asyncio
+async def test_n008_approval_and_status_check_lock_in_one_order_and_a_reversed_payment_is_not_refunded_again(sim, monkeypatch):
+    """INT-N008: decide_refund locked the refund then the payment; the status check locks the payment then the refund. An approval
+    running while a dashboard reversal was being applied deadlocked (PostgreSQL killed one side). Both now lock the payment first;
+    the approval then sees the payment was reversed meanwhile and refuses instead of refunding it at the provider again."""
+    from sqlalchemy.exc import DBAPIError
+    from app.db.session import AsyncSessionLocal
+    from app.models.m48_payments import CardRefund
+    from app.services import card_payment_service as cards
+    from app.services.stripe_adapter import Stripe
+    w, pid, pi = await _confirmed_stripe_payment(sim)
+    rid = await _request(w, pid, "1000.00")
+    await _dashboard_refund(sim, pi, 30000)                       # the ERP learns of it in the status check below
+    inside, go = asyncio.Event(), asyncio.Event()
+    real = Stripe.status
+
+    async def slow(self, tracking_id):
+        inside.set()
+        await go.wait()
+        return await real(self, tracking_id)
+    monkeypatch.setattr(Stripe, "status", slow)
+
+    async def check():
+        async with AsyncSessionLocal() as db:
+            p = await cards.refresh(db, pid, force=True)          # holds the payment row while it asks Stripe
+            await db.commit()
+            return p.status
+
+    b = asyncio.create_task(check())
+    await inside.wait()
+    a = asyncio.create_task(_approve(w, rid))
+    await asyncio.sleep(0.5)                                      # the approval is waiting for its lock now
+    go.set()
+    got_b, got_a = await asyncio.gather(b, a, return_exceptions=True)
+    assert not isinstance(got_a, DBAPIError) and not isinstance(got_b, DBAPIError), (got_a, got_b)
+    assert got_b == "REVERSED"
+    assert isinstance(got_a, cards.CardError) and got_a.status == 409, got_a
+    assert sim.state.sim["refunds"] == [30000]
+    async with AsyncSessionLocal() as db:
+        assert (await db.get(CardRefund, rid)).status == "REQUESTED"
+
+
+@DB
+@pytest.mark.asyncio
+async def test_n008_a_rejected_refund_does_not_block_the_payment_for_good(sim):
+    """Found while verifying INT-N008: one refund row per payment (unique), so a REJECTED or FAILED refund blocked every later refund
+    of that payment. The row is now reused for a new request; the audit log keeps the earlier decision."""
+    from app.db.session import AsyncSessionLocal
+    from app.models.m48_payments import CardRefund
+    from app.services import card_payment_service as cards
+    from tests.test_m48_s01_t010_card_payments import _as
+    w, pid, _pi = await _confirmed_stripe_payment(sim)
+    rid = await _request(w, pid, "1000.00")
+    async with AsyncSessionLocal() as db:
+        assert (await cards.decide_refund(db, await _as(db, w.fin2), rid, False)).status == "REJECTED"
+        await db.commit()
+    again = await _request(w, pid, "500.00")
+    assert again == rid
+    assert await _approve(w, again) == "COMPLETED"
+    async with AsyncSessionLocal() as db:
+        r = await db.get(CardRefund, rid)
+        assert (r.status, r.amount) == ("COMPLETED", Decimal("500.00"))
+    assert sim.state.sim["refunds"] == [50000]

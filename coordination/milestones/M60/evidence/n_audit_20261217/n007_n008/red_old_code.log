@@ -1,0 +1,579 @@
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+___ test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal ____
+
+sim = <fastapi.applications.FastAPI object at 0x0000015C3717F920>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal(sim):
+        """INT-N007: every reversal of one payment used the posting key sales:CUSTOMER_CARD_REFUND:<payment id>, so the second partial
+        refund found the first refund's journal and booked nothing while the invoice's paid amount still dropped: the ledger and the
+        invoice disagreed by the second refund. Each reversal now has its own key (a replay still finds its own entry)."""
+        from sqlalchemy import func, select
+        from app.db.session import AsyncSessionLocal
+        from app.main import app as erp
+        from app.models.finance import JournalEntry
+        from app.models.m48_payments import CardPayment
+        from app.models.sales import Invoice
+        from tests.test_m48_s01_t010_card_payments import _balance
+        w, pid, pi = await _confirmed_stripe_payment(sim)
+        url = "/api/v1/public/card-ipn/stripe"
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=erp), base_url="http://erp.test") as c:
+            for minor, total in ((120000, 120000), (130000, 250000)):            # 1200.00, then 1300.00 more, in the Stripe dashboard
+                await _dashboard_refund(sim, pi, minor)
+                body, headers = _refund_event(pi, total, False)
+                for _ in range(2):                                                 # each event delivered twice: books once
+                    r = await c.post(url, content=body, headers=headers)
+                    assert r.status_code == 200, r.text
+                    await _refresh(pid)
+        async with AsyncSessionLocal() as db:
+            n = (await db.execute(select(func.count()).select_from(JournalEntry).where(
+                JournalEntry.source_event == "CUSTOMER_CARD_REFUND", JournalEntry.source_ref == pi))).scalar_one()
+>           assert n == 2, n
+E           AssertionError: 1
+E           assert 1 == 2
+
+tests\test_m60_g5_stripe.py:616: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  app.main:main.py:244 Slow request
+_ test_n008_an_approval_retried_after_the_provider_refunded_never_refunds_twice[ledger_refused] _
+
+sim = <fastapi.applications.FastAPI object at 0x0000015C7457CA40>
+failure = 'ledger_refused'
+
+    @DB
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("failure", ["ledger_refused", "crash_after_provider"])
+    async def test_n008_an_approval_retried_after_the_provider_refunded_never_refunds_twice(sim, failure):
+        """INT-N008: the refund POST had no idempotency key. When Stripe had refunded but the ERP did not commit (the refund journal was
+        refused, e.g. a closed period, or the process died), the refund stayed REQUESTED and a second approval refunded the money again.
+        Now the request has a stable key, and a ledger refusal keeps the refund SUBMITTED so the status check books it later."""
+        from fastapi import HTTPException
+        from app.db.session import AsyncSessionLocal
+        from app.models.m48_payments import CardRefund
+        from app.models.sales import Invoice
+        from app.services import sales_service
+        from app.services.stripe_adapter import Stripe
+        from tests.test_m48_s01_t010_card_payments import _balance
+        w, pid, _pi = await _confirmed_stripe_payment(sim)
+        rid = await _request(w, pid, "1000.00")
+        with pytest.MonkeyPatch.context() as mp:
+            if failure == "ledger_refused":
+                async def refused(*a, **k):
+                    raise HTTPException(422, "Accounting period is closed (synthetic).")
+                mp.setattr(sales_service, "_post_sales_journal", refused)
+            else:
+                real = Stripe.refund
+    
+                async def dies(self, **kw):
+                    await real(self, **kw)
+                    raise RuntimeError("process killed after the provider refunded (synthetic)")
+                mp.setattr(Stripe, "refund", dies)
+            first = await _approve(w, rid)
+        second = await _approve(w, rid)                    # the other approver, or the same one again, retries
+>       assert sim.state.sim["refunds"] == [100000], (first, second, sim.state.sim["refunds"])
+E       AssertionError: (HTTPException(status_code=422, detail='Accounting period is closed (synthetic).'), 'COMPLETED', [100000, 100000])
+E       assert [100000, 100000] == [100000]
+E         
+E         Left contains one more item: 100000
+E         Use -v to get more diff
+
+tests\test_m60_g5_stripe.py:652: AssertionError
+_ test_n008_an_approval_retried_after_the_provider_refunded_never_refunds_twice[crash_after_provider] _
+
+sim = <fastapi.applications.FastAPI object at 0x0000015C77396030>
+failure = 'crash_after_provider'
+
+    @DB
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("failure", ["ledger_refused", "crash_after_provider"])
+    async def test_n008_an_approval_retried_after_the_provider_refunded_never_refunds_twice(sim, failure):
+        """INT-N008: the refund POST had no idempotency key. When Stripe had refunded but the ERP did not commit (the refund journal was
+        refused, e.g. a closed period, or the process died), the refund stayed REQUESTED and a second approval refunded the money again.
+        Now the request has a stable key, and a ledger refusal keeps the refund SUBMITTED so the status check books it later."""
+        from fastapi import HTTPException
+        from app.db.session import AsyncSessionLocal
+        from app.models.m48_payments import CardRefund
+        from app.models.sales import Invoice
+        from app.services import sales_service
+        from app.services.stripe_adapter import Stripe
+        from tests.test_m48_s01_t010_card_payments import _balance
+        w, pid, _pi = await _confirmed_stripe_payment(sim)
+        rid = await _request(w, pid, "1000.00")
+        with pytest.MonkeyPatch.context() as mp:
+            if failure == "ledger_refused":
+                async def refused(*a, **k):
+                    raise HTTPException(422, "Accounting period is closed (synthetic).")
+                mp.setattr(sales_service, "_post_sales_journal", refused)
+            else:
+                real = Stripe.refund
+    
+                async def dies(self, **kw):
+                    await real(self, **kw)
+                    raise RuntimeError("process killed after the provider refunded (synthetic)")
+                mp.setattr(Stripe, "refund", dies)
+            first = await _approve(w, rid)
+        second = await _approve(w, rid)                    # the other approver, or the same one again, retries
+>       assert sim.state.sim["refunds"] == [100000], (first, second, sim.state.sim["refunds"])
+E       AssertionError: (RuntimeError('process killed after the provider refunded (synthetic)'), 'COMPLETED', [100000, 100000])
+E       assert [100000, 100000] == [100000]
+E         
+E         Left contains one more item: 100000
+E         Use -v to get more diff
+
+tests\test_m60_g5_stripe.py:652: AssertionError
+_ test_n008_an_unknown_refund_of_ours_is_not_completed_by_a_smaller_dashboard_refund _
+
+sim = <fastapi.applications.FastAPI object at 0x0000015C7457FF80>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n008_an_unknown_refund_of_ours_is_not_completed_by_a_smaller_dashboard_refund(sim):
+        """INT-N008: our 1000.00 refund ended UNKNOWN (no answer) and never happened; a 300.00 refund made in the Stripe dashboard then
+        reversed the payment. The ERP booked our 1000.00 and marked our refund COMPLETED. It now books what Stripe reports (300.00)
+        and keeps our refund open until the provider's total covers it."""
+        from app.db.session import AsyncSessionLocal
+        from app.main import app as erp
+        from app.models.m48_payments import CardPayment, CardRefund
+        from app.services import card_payment_service as cards
+        from app.services.stripe_adapter import Stripe
+        w, pid, pi = await _confirmed_stripe_payment(sim)
+        rid = await _request(w, pid, "1000.00")
+    
+        async def lost(self, **kw):
+            raise cards.ProviderUnknown("Stripe did not answer (synthetic timeout).")
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setattr(Stripe, "refund", lost)
+            assert await _approve(w, rid) == "UNKNOWN"
+        await _dashboard_refund(sim, pi, 30000)
+        body, headers = _refund_event(pi, 30000, False)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=erp), base_url="http://erp.test") as c:
+            assert (await c.post("/api/v1/public/card-ipn/stripe", content=body, headers=headers)).status_code == 200
+        async with AsyncSessionLocal() as db:
+>           assert Decimal((await db.get(CardPayment, pid)).reversed_amount) == Decimal("300.00")
+E           AssertionError: assert Decimal('1000.00') == Decimal('300.00')
+E            +  where Decimal('1000.00') = Decimal(Decimal('1000.00'))
+E            +    where Decimal('1000.00') = <app.models.m48_payments.CardPayment object at 0x0000015C775699D0>.reversed_amount
+E            +  and   Decimal('300.00') = Decimal('300.00')
+
+tests\test_m60_g5_stripe.py:683: AssertionError
+_ test_n008_approval_and_status_check_lock_in_one_order_and_a_reversed_payment_is_not_refunded_again _
+
+sim = <fastapi.applications.FastAPI object at 0x0000015C733D6D80>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015C77124620>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n008_approval_and_status_check_lock_in_one_order_and_a_reversed_payment_is_not_refunded_again(sim, monkeypatch):
+        """INT-N008: decide_refund locked the refund then the payment; the status check locks the payment then the refund. An approval
+        running while a dashboard reversal was being applied deadlocked (PostgreSQL killed one side). Both now lock the payment first;
+        the approval then sees the payment was reversed meanwhile and refuses instead of refunding it at the provider again."""
+        from sqlalchemy.exc import DBAPIError
+        from app.db.session import AsyncSessionLocal
+        from app.models.m48_payments import CardRefund
+        from app.services import card_payment_service as cards
+        from app.services.stripe_adapter import Stripe
+        w, pid, pi = await _confirmed_stripe_payment(sim)
+        rid = await _request(w, pid, "1000.00")
+        await _dashboard_refund(sim, pi, 30000)                       # the ERP learns of it in the status check below
+        inside, go = asyncio.Event(), asyncio.Event()
+        real = Stripe.status
+    
+        async def slow(self, tracking_id):
+            inside.set()
+            await go.wait()
+            return await real(self, tracking_id)
+        monkeypatch.setattr(Stripe, "status", slow)
+    
+        async def check():
+            async with AsyncSessionLocal() as db:
+                p = await cards.refresh(db, pid, force=True)          # holds the payment row while it asks Stripe
+                await db.commit()
+                return p.status
+    
+        b = asyncio.create_task(check())
+        await inside.wait()
+        a = asyncio.create_task(_approve(w, rid))
+        await asyncio.sleep(0.5)                                      # the approval is waiting for its lock now
+        go.set()
+        got_b, got_a = await asyncio.gather(b, a, return_exceptions=True)
+>       assert not isinstance(got_a, DBAPIError) and not isinstance(got_b, DBAPIError), (got_a, got_b)
+E       AssertionError: (OperationalError('(sqlalchemy.dialects.postgresql.asyncpg.OperationalError) deadlock detected'), 'REVERSED')
+E       assert (not True)
+E        +  where True = isinstance(OperationalError('(sqlalchemy.dialects.postgresql.asyncpg.OperationalError) deadlock detected'), <class 'sqlalchemy.exc.DBAPIError'>)
+
+tests\test_m60_g5_stripe.py:722: AssertionError
+_______ test_n008_a_rejected_refund_does_not_block_the_payment_for_good _______
+
+sim = <fastapi.applications.FastAPI object at 0x0000015C77519E80>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_n008_a_rejected_refund_does_not_block_the_payment_for_good(sim):
+        """Found while verifying INT-N008: one refund row per payment (unique), so a REJECTED or FAILED refund blocked every later refund
+        of that payment. The row is now reused for a new request; the audit log keeps the earlier decision."""
+        from app.db.session import AsyncSessionLocal
+        from app.models.m48_payments import CardRefund
+        from app.services import card_payment_service as cards
+        from tests.test_m48_s01_t010_card_payments import _as
+        w, pid, _pi = await _confirmed_stripe_payment(sim)
+        rid = await _request(w, pid, "1000.00")
+        async with AsyncSessionLocal() as db:
+            assert (await cards.decide_refund(db, await _as(db, w.fin2), rid, False)).status == "REJECTED"
+            await db.commit()
+>       again = await _request(w, pid, "500.00")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_m60_g5_stripe.py:744: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+w = namespace(s='7f492029', rep=UUID('9b308552-b420-4773-93a9-47d7e377f2cb'), fin1=UUID('4f379c55-431f-42cb-a03b-1c548175e...27e23c9975cd'), link=UUID('c7d8a38e-0185-49f2-bcce-5c4066d4442a'), token='NcZUfP2n6nc7OrmdiySWKsWRtkWhasznzelgjxv-ijo')
+pid = UUID('68f8dd3c-2b1b-4cc2-b711-c07878165dd0'), amount = '500.00'
+
+    async def _request(w, pid, amount):
+        from app.db.session import AsyncSessionLocal
+        from app.services import card_payment_service as cards
+        from tests.test_m48_s01_t010_card_payments import _as
+        async with AsyncSessionLocal() as db:
+>           r = await cards.request_refund(db, await _as(db, w.fin1), pid, Decimal(amount), "Damaged POVU AllClean 1 L")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_m60_g5_stripe.py:570: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x0000015C76CCAF00>
+user = namespace(id=UUID('4f379c55-431f-42cb-a03b-1c548175edb3'), username='m48ce16e3d3de68b495aaeb487ac90366248', email='m48...tive=True), namespace(code='finance.approve', module='finance', action='approve', is_active=True)], access_scopes=[])])
+payment_id = UUID('68f8dd3c-2b1b-4cc2-b711-c07878165dd0')
+amount = Decimal('500.00'), reason = 'Damaged POVU AllClean 1 L'
+
+    async def request_refund(db: AsyncSession, user, payment_id, amount: Decimal, reason: str) -> CardRefund:
+        p = await _lock(db, CardPayment, payment_id)
+        if p is None:
+            raise CardError(404, "Card payment not found.")
+        if p.status != "COMPLETED" or not p.confirmation_code:
+            raise CardError(409, "Only a completed card payment with a provider confirmation code can be refunded.")
+        if (await db.execute(select(CardRefund.id).where(CardRefund.card_payment_id == p.id))).first():
+>           raise CardError(409, "Pesapal allows one refund per payment, and this payment already has one.")
+E           app.services.card_payment_service.CardError: Pesapal allows one refund per payment, and this payment already has one.
+
+app\services\card_payment_service.py:722: CardError
+============================== warnings summary ===============================
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\crud\chemical_treatment.py:151: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+    selectinload(TreatmentChemicalRecord.asset),
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:63: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineOut(MachineCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:87: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class OperatorProfileOut(OperatorProfileCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamOut(TeamCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:120: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamMemberOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:147: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillCertOut(SkillCertCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:177: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineSkillRequirementOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:225: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(AssignmentCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:237: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentHistoryOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:265: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RuntimeLogOut(RuntimeLogCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:308: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class LaborTimeOut(LaborTimeCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:322: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PerformanceSnapshotOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:553: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DowntimeIntelOut(DowntimeIntelCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:576: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SupervisorReviewOut(SupervisorReviewCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:587: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MOAIRecOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:31: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowStageOut(FlowStageCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowLineOut(FlowLineCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:95: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowTransactionOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:224: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationLineOut(ReservationLineCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:247: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:301: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ConsumptionOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:351: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreparedLotOut(PreparedLotCreate):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:391: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TankOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationLineOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:443: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:474: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MFAIRecOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:23: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_id: str = Field(min_length=1, max_length=50, strip_whitespace=True)
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:24: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:25: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: str = Field(min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:54: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: Optional[str] = Field(default=None, min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:55: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: Optional[str] = Field(default=None, min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:126: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    calibration_authority: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:127: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    certificate_ref: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:133: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    entity_type: str = Query("material", regex="^(material|product)$"),
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:402: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    review_type: str = Query(..., regex="^(label|qc)$"),
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:38: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalPeriodOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:69: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalTemplateOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:107: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KPILineOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:142: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CompetencyLineOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:176: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DevelopmentPlanOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:234: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalRecordOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:285: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class APAIRecOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:65: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class EmployeeSkillOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TrainingProgramOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:154: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SessionOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:192: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:236: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CertificationOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:270: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FeedbackOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\training.py:307: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TRAIRecOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:45: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetLineOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ApprovalLogOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:130: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:183: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TSAIRecOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ColumnOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CommentOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:72: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ActivityOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:121: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CardOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:166: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class BoardOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KBAIRecOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFieldOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:54: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFilterOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CalcFieldOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class WidgetOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DashboardOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RBAIRecOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRecordRead(BaseModel):
+
+tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+  <home>\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRequestRead(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m60_g5_stripe.py::test_n007_each_partial_refund_of_a_booked_payment_gets_its_own_journal
+FAILED tests/test_m60_g5_stripe.py::test_n008_an_approval_retried_after_the_provider_refunded_never_refunds_twice[ledger_refused]
+FAILED tests/test_m60_g5_stripe.py::test_n008_an_approval_retried_after_the_provider_refunded_never_refunds_twice[crash_after_provider]
+FAILED tests/test_m60_g5_stripe.py::test_n008_an_unknown_refund_of_ours_is_not_completed_by_a_smaller_dashboard_refund
+FAILED tests/test_m60_g5_stripe.py::test_n008_approval_and_status_check_lock_in_one_order_and_a_reversed_payment_is_not_refunded_again
+FAILED tests/test_m60_g5_stripe.py::test_n008_a_rejected_refund_does_not_block_the_payment_for_good
+6 failed, 13 deselected, 76 warnings in 17.56s
+RUN 1 exit 1

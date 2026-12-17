@@ -1,0 +1,16 @@
+SHA 53c09b5f0624f02fff77624d505bbc0370d8604e tree_dirty=[ M backend/app/services/card_payment_service.py
+ M backend/app/services/flutterwave_adapter.py
+ M backend/app/services/stripe_adapter.py]
+code: 53c09b5f0624f02fff77624d505bbc0370d8604e tree_dirty=True
+[1/6] PASS             test_m48_s01_t010_card_payments.py: 10 passed, 81 warnings in 20.00s
+[2/6] PASS             test_m52_re22_flutterwave.py: 9 passed, 1 warning in 7.23s
+[3/6] PASS             test_m52_s01_t016_review_fixes_db.py: 14 passed, 1 warning in 13.39s
+[4/6] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.32s
+[5/6] PASS             test_m60_g5_stripe.py: 19 passed, 76 warnings in 21.39s
+[6/6] PASS             test_m60_integration_platform_db.py: 15 passed, 6 warnings in 8.52s
+TOTAL files=6 PASS=6
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M60\evidence\n_audit_20261217\n007_n008\db_results\db_results_20261217_150926.md
+exit 0
+SHA end 53c09b5f0624f02fff77624d505bbc0370d8604e tree_dirty=[ M backend/app/services/card_payment_service.py
+ M backend/app/services/flutterwave_adapter.py
+ M backend/app/services/stripe_adapter.py]

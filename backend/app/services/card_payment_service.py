@@ -31,11 +31,13 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import secrets
+import uuid
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Optional, Protocol
 
 import httpx
+from fastapi import HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -80,7 +82,8 @@ class PaymentProvider(Protocol):
     async def create_order(self, *, reference: str, amount: Decimal, currency: str, description: str,
                            callback_url: str, email: Optional[str], phone: Optional[str], name: str) -> dict: ...
     async def status(self, tracking_id: str) -> dict: ...
-    async def refund(self, *, confirmation_code: str, amount: Decimal, username: str, remarks: str) -> tuple[bool, str]: ...
+    async def refund(self, *, confirmation_code: str, amount: Decimal, username: str, remarks: str,
+                     idempotency_key: Optional[str] = None) -> tuple[bool, str]: ...
 
 
 _tokens: dict[tuple[str, str, str], tuple[str, datetime]] = {}
@@ -183,7 +186,7 @@ class Pesapal:
                 "currency": str(data.get("currency") or "").upper(),
                 "merchant_reference": data.get("merchant_reference")}
 
-    async def refund(self, *, confirmation_code, amount, username, remarks) -> tuple[bool, str]:
+    async def refund(self, *, confirmation_code, amount, username, remarks, idempotency_key=None) -> tuple[bool, str]:
         data = await self._call("POST", "/api/Transactions/RefundRequest", retry=False, json={
             "confirmation_code": confirmation_code, "amount": f"{Decimal(amount):.2f}", "username": username[:100],
             "remarks": remarks[:255]})
@@ -621,9 +624,16 @@ async def _reverse(db: AsyncSession, p: CardPayment, reported: Optional[Decimal]
     from app.models.sales import Invoice, InvoiceStatus
     refund = (await db.execute(select(CardRefund).where(CardRefund.card_payment_id == p.id).with_for_update())).scalar_one_or_none()
     ours = refund is not None and refund.status in ("SUBMITTED", "UNKNOWN")
-    left = Decimal(p.amount) - Decimal(p.reversed_amount or 0)
-    amount = Decimal(refund.amount) if ours else min(Decimal(reported), left) if reported else left
-    p.reversed_amount = Decimal(p.reversed_amount or 0) + amount
+    before = Decimal(p.reversed_amount or 0)
+    left = Decimal(p.amount) - before
+    # INT-N008: a provider that reports the refunded amount (Stripe) is believed over our own open refund. An UNKNOWN refund of
+    # ours that never happened must not turn a smaller dashboard refund into our full amount; ours completes once covered.
+    if reported is not None:
+        amount = min(Decimal(reported), left)
+    else:
+        amount = min(Decimal(refund.amount), left) if ours else left
+    covered = ours and amount >= Decimal(refund.amount)
+    p.reversed_amount = before + amount
     done = Decimal(p.reversed_amount)
     link = await _lock(db, PaymentLink, p.link_id)
     if p.settlement in ("TEST_SETTLED", "COLLECTION"):
@@ -642,18 +652,21 @@ async def _reverse(db: AsyncSession, p: CardPayment, reported: Optional[Decimal]
             inv = await db.get(Invoice, p.invoice_id, with_for_update=True, populate_existing=True)
             rule = await ss._active_posting_rule(db, "CUSTOMER_PAYMENT_RECEIVED_BANK")
             if rule is not None:
+                # INT-N007: one journal per reversal. The first keeps the payment id (existing postings stay valid); each later one
+                # is keyed by the cumulative total it reaches, so a replay finds its own entry and a new partial refund gets a new one.
+                key = p.id if before == 0 else uuid.uuid5(p.id, f"card-reversal:{done}")
                 je = await ss._post_sales_journal(
-                    db, source_event="CUSTOMER_CARD_REFUND", source_id=p.id, source_ref=p.confirmation_code or str(p.id),
+                    db, source_event="CUSTOMER_CARD_REFUND", source_id=key, source_ref=p.confirmation_code or str(p.id),
                     entry_date=date.today(), description=f"Card refund for invoice {inv.invoice_no}", amount=amount,
-                    currency=inv.currency, user_id=refund.approved_by_id if refund else None,
+                    currency=inv.currency, user_id=refund.approved_by_id if ours else None,
                     debit_lines=[(rule.credit_account_id, amount, f"Receivable reopened by card refund {p.confirmation_code}")],
                     credit_lines=[(rule.clearing_account_id, amount, f"Card refund {p.confirmation_code}")])
-                if refund is not None:
+                if covered:
                     refund.journal_entry_id = je.id
             inv.paid_amount = max(Decimal("0"), Decimal(inv.paid_amount) - amount)
             inv.status = (InvoiceStatus.PARTIALLY_PAID if inv.paid_amount > 0 else
                           InvoiceStatus.OVERDUE if inv.due_date < date.today() else InvoiceStatus.ISSUED)
-    if refund is not None and refund.status in ("SUBMITTED", "UNKNOWN"):
+    if covered:
         refund.status, refund.decided_at = "COMPLETED", refund.decided_at or _now()
         if done >= Decimal(p.amount):
             p.settlement = "REFUNDED"
@@ -718,19 +731,33 @@ async def request_refund(db: AsyncSession, user, payment_id, amount: Decimal, re
         raise CardError(404, "Card payment not found.")
     if p.status != "COMPLETED" or not p.confirmation_code:
         raise CardError(409, "Only a completed card payment with a provider confirmation code can be refunded.")
-    if (await db.execute(select(CardRefund.id).where(CardRefund.card_payment_id == p.id))).first():
-        raise CardError(409, "Pesapal allows one refund per payment, and this payment already has one.")
+    old = (await db.execute(select(CardRefund).where(CardRefund.card_payment_id == p.id).with_for_update())).scalar_one_or_none()
+    if old is not None and old.status not in ("REJECTED", "FAILED"):
+        raise CardError(409, f"This payment already has a refund ({old.status}); one refund per payment.")
     amount = Decimal(amount)
     if amount <= 0 or amount > Decimal(p.amount) or amount != amount.quantize(Decimal("0.01")):
         raise CardError(422, f"Refund between 0.01 and {p.amount}.")
-    r = CardRefund(card_payment_id=p.id, amount=amount, reason=reason.strip()[:255], requested_by_id=user.id)
-    db.add(r)
+    detail = {"amount": str(amount)}
+    if old is None:
+        r = CardRefund(card_payment_id=p.id, amount=amount, reason=reason.strip()[:255], requested_by_id=user.id)
+        db.add(r)
+    else:      # INT-N008 follow-up: the one row per payment is reused after a rejected/failed refund (audit keeps the history)
+        detail["previous"] = f"{old.status}: {old.provider_message or ''}"[:200]
+        r = old
+        r.amount, r.reason, r.requested_by_id, r.status = amount, reason.strip()[:255], user.id, "REQUESTED"
+        r.approved_by_id = r.decided_at = r.provider_message = r.journal_entry_id = None
+        r.created_at = _now()
     await db.flush()
-    _audit(db, user, "CARD_REFUND_REQUESTED", "card_payment", str(p.id), {"refund": str(r.id), "amount": str(amount)})
+    detail["refund"] = str(r.id)
+    _audit(db, user, "CARD_REFUND_REQUESTED", "card_payment", str(p.id), detail)
     return r
 
 
 async def decide_refund(db: AsyncSession, user, refund_id, approve: bool) -> CardRefund:
+    pid = (await db.execute(select(CardRefund.card_payment_id).where(CardRefund.id == refund_id))).scalar_one_or_none()
+    if pid is None:
+        raise CardError(404, "Refund not found.")
+    p = await _lock(db, CardPayment, pid)          # INT-N008: payment before refund, the order refresh/_reverse use
     r = await _lock(db, CardRefund, refund_id)
     if r is None:
         raise CardError(404, "Refund not found.")
@@ -743,17 +770,28 @@ async def decide_refund(db: AsyncSession, user, refund_id, approve: bool) -> Car
         r.status = "REJECTED"
         _audit(db, user, "CARD_REFUND_REJECTED", "card_refund", str(r.id), {})
         return r
-    p = await _lock(db, CardPayment, r.card_payment_id)
+    if p.status != "COMPLETED" or Decimal(r.amount) > Decimal(p.amount) - Decimal(p.reversed_amount or 0):
+        raise CardError(409, "The payment changed since the refund was requested (reversed at the provider meanwhile); "
+                             "check it and request again.")
     cfg = await config(db, provider=p.provider)
     if cfg is None:
         raise CardError(503, "Card payments are not set up.")
+    # INT-N008: one key per refund request, so a retry after a lost answer or a crash cannot refund twice (Stripe honours it)
+    idem = f"povu-refund-{r.id}-{int(r.created_at.timestamp())}"
     try:
         ok, msg = await provider(cfg).refund(confirmation_code=p.confirmation_code, amount=r.amount,
-                                             username=user.email or str(user.id), remarks=r.reason)
+                                             username=user.email or str(user.id), remarks=r.reason, idempotency_key=idem)
         r.status, r.provider_message = ("SUBMITTED" if ok else "FAILED"), msg
         if ok and ((p.provider == "FLUTTERWAVE" and msg.startswith("completed")) or (p.provider == "STRIPE" and msg.startswith("succeeded"))):   # these answer the refund synchronously
-            p.status = "REVERSED"
-            await _reverse(db, p)
+            await db.flush()
+            try:
+                async with db.begin_nested():
+                    p.status = "REVERSED"
+                    await _reverse(db, p)
+            except HTTPException as e:       # e.g. closed period: the money moved, so keep SUBMITTED; the status check books it later
+                await db.refresh(p)
+                await db.refresh(r)
+                r.provider_message = f"{msg} | not booked yet: {e.detail}"[:255]
     except ProviderUnknown as e:
         r.status, r.provider_message = "UNKNOWN", f"{e} Refresh the payment status to see whether it was reversed."
     _audit(db, user, "CARD_REFUND_APPROVED", "card_refund", str(r.id), {"status": r.status})

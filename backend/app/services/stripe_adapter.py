@@ -128,9 +128,9 @@ class Stripe:
                 "currency": str(d.get("currency") or "").upper(), "merchant_reference": d.get("client_reference_id"),
                 "refunded_amount": refunded.quantize(Decimal("0.01")) if state == "REVERSED" else None}
 
-    async def refund(self, *, confirmation_code, amount, username, remarks) -> tuple[bool, str]:
+    async def refund(self, *, confirmation_code, amount, username, remarks, idempotency_key=None) -> tuple[bool, str]:
         try:
-            d = await self._call("POST", "/v1/refunds", retry=False, data={
+            d = await self._call("POST", "/v1/refunds", retry=False, idem=idempotency_key, data={
                 "payment_intent": confirmation_code, "amount": str(minor(amount)), "reason": "requested_by_customer",
                 "metadata[remarks]": remarks[:200]})
         except CardError as e:

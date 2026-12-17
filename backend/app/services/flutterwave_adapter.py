@@ -95,7 +95,7 @@ class Flutterwave:
                 "amount": Decimal(str(t.get("amount") or 0)).quantize(Decimal("0.01")),
                 "currency": str(t.get("currency") or "").upper(), "merchant_reference": t.get("tx_ref")}
 
-    async def refund(self, *, confirmation_code, amount, username, remarks) -> tuple[bool, str]:
+    async def refund(self, *, confirmation_code, amount, username, remarks, idempotency_key=None) -> tuple[bool, str]:
         d = await self._call("POST", f"/transactions/{confirmation_code}/refund", retry=False,
                              json={"amount": float(Decimal(amount))})
         data = d.get("data") or {}
