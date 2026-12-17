@@ -748,3 +748,66 @@ async def test_n008_a_rejected_refund_does_not_block_the_payment_for_good(sim):
         r = await db.get(CardRefund, rid)
         assert (r.status, r.amount) == ("COMPLETED", Decimal("500.00"))
     assert sim.state.sim["refunds"] == [50000]
+
+
+# ── INT-N018 (third integrator audit): eTIMS retry queue head-of-line ─────────────────────────────────────────────────────
+
+@DB
+@pytest.mark.asyncio
+async def test_n018_a_due_resend_is_not_starved_by_waiting_rows_and_one_bad_row_does_not_stop_the_queue():
+    """Rows still in back-off filled the batch (oldest first) and the due one behind them was never examined; a row without a payload
+    was never due and never given up; one exception from the connector ended the whole pass."""
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import select
+    from app.db.session import AsyncSessionLocal
+    from app.models.sales import Invoice
+    from app.models.tax_regulatory import ETimsStatus, ETimsSubmission
+    from app.services.etims_connector import ETimsConnectorResponse
+    from app.services.etims_retry_queue import run_retry_queue
+    from tests.test_m48_s01_t010_card_payments import _world
+    w = await _world()
+    now = datetime.now(timezone.utc)
+
+    async def sub(db, tag, **kw):
+        base = await db.get(Invoice, w.inv)
+        inv = Invoice(invoice_no=f"INV-N18-{w.s}-{tag}", so_id=base.so_id, customer_id=base.customer_id, currency=base.currency,
+                      invoice_date=base.invoice_date, due_date=base.due_date, status=base.status, subtotal=base.subtotal,
+                      total_amount=base.total_amount)
+        db.add(inv)
+        await db.flush()
+        row = ETimsSubmission(invoice_id=inv.id, status=ETimsStatus.RETRY_PENDING, retry_count=1, **kw)
+        db.add(row)
+        return row
+    async with AsyncSessionLocal() as db:
+        waiting = [await sub(db, f"W{i}", attempt_count=1, last_attempt_at=now, request_payload={"invcNo": f"POVU-N18-W{i}-{w.s}"})
+                   for i in range(6)]                                                  # oldest, all in back-off
+        await db.commit()
+        wids = [x.id for x in waiting]
+    async with AsyncSessionLocal() as db:
+        boom = await sub(db, "B", attempt_count=1, last_attempt_at=now - timedelta(hours=2),
+                         request_payload={"invcNo": f"POVU-N18-BOOM-{w.s}"})
+        empty = await sub(db, "E", attempt_count=1, last_attempt_at=now - timedelta(hours=2), request_payload=None)
+        due = await sub(db, "D", attempt_count=1, last_attempt_at=now - timedelta(hours=2),
+                        request_payload={"invcNo": f"POVU-N18-DUE-{w.s}"})
+        await db.commit()
+        bid, eid, did = boom.id, empty.id, due.id
+    calls = []
+
+    class Kra:
+        async def submit_invoice(self, payload):
+            calls.append(payload["invcNo"])
+            if "BOOM" in payload["invcNo"]:
+                raise RuntimeError("connector bug")
+            return ETimsConnectorResponse(success=True, status="ACCEPTED", provider_name="sim", environment="sandbox",
+                                          control_unit_invoice_no=f"SIM-N18-{len(calls)}")
+    async with AsyncSessionLocal() as db:
+        out = await run_retry_queue(db, Kra(), limit=5)
+    assert f"POVU-N18-DUE-{w.s}" in calls and not [c for c in calls if "-W" in c], (out, calls)
+    async with AsyncSessionLocal() as db:
+        got = {r.id: r for r in (await db.execute(select(ETimsSubmission).where(
+            ETimsSubmission.id.in_([*wids, bid, eid, did])))).scalars()}
+        assert got[did].status == ETimsStatus.ACCEPTED
+        assert got[eid].status == ETimsStatus.ERROR and got[eid].error_code == "NO_PAYLOAD"           # given up for a person
+        b = got[bid]
+        assert b.status == ETimsStatus.RETRY_PENDING and b.attempt_count == 2 and b.last_attempt_at > now   # backs off, not hot-looped
+        assert all(got[i].status == ETimsStatus.RETRY_PENDING and got[i].attempt_count == 1 for i in wids)

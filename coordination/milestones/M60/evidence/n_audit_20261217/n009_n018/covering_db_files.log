@@ -1,0 +1,31 @@
+SHA 1e696d5a4580d89211896fd994ec2be86d7a6cdd tree_dirty=[ M backend/app/services/ecosystem_feed.py
+ M backend/app/services/etims_retry_queue.py]
+code: 1e696d5a4580d89211896fd994ec2be86d7a6cdd tree_dirty=True
+[1/23] PASS             test_m41_s01_db.py: 5 passed, 17 warnings in 7.32s
+[2/23] PASS             test_m46_s01_t008_carryovers.py: 4 passed, 10 warnings in 4.90s
+[3/23] PASS             test_m48_s01_t010_card_payments.py: 10 passed, 81 warnings in 20.08s
+[4/23] PASS             test_m52_field_screen_timings_db.py: 1 passed, 77 warnings in 15.56s
+[5/23] PASS             test_m52_rf_sv5_sla_escalation_once.py: 1 passed, 3 warnings in 4.73s
+[6/23] PASS             test_m56_document_ocr_db.py: 6 passed, 94 warnings in 34.44s
+[7/23] PASS             test_m56_document_templates_db.py: 6 passed, 88 warnings in 30.55s
+[8/23] PASS             test_m56_job_heartbeats_db.py: 3 passed, 76 warnings in 15.73s
+[9/23] PASS             test_m56_pos_cashup_db.py: 5 passed, 87 warnings in 24.02s
+[10/23] PASS             test_m56_pos_completion_db.py: 7 passed, 93 warnings in 19.79s
+[11/23] PASS             test_m56_voice_ai_db.py: 8 passed, 78 warnings in 17.10s
+[12/23] PASS             test_m56_voice_campaign_db.py: 8 passed, 93 warnings in 25.01s
+[13/23] PASS             test_m57_change_feed.py: 4 passed, 76 warnings in 15.26s
+[14/23] PASS             test_m57_commands.py: 1 passed, 77 warnings in 15.72s
+[15/23] PASS             test_m57_crosswalks.py: 2 passed, 76 warnings in 15.25s
+[16/23] PASS             test_m60_g2_commands_db.py: 10 passed, 76 warnings in 21.15s
+[17/23] PASS             test_m60_g2_feed_db.py: 9 passed, 76 warnings in 18.98s
+[18/23] PASS             test_m60_g2_proposals_db.py: 4 passed, 76 warnings in 15.49s
+[19/23] PASS             test_m60_g4_accountant_db.py: 3 passed, 83 warnings in 17.10s
+[20/23] PASS             test_m60_g5_stripe.py: 20 passed, 76 warnings in 22.39s
+[21/23] PASS             test_m60_g7_chain_feed_db.py: 4 passed, 99 warnings in 21.22s
+[22/23] PASS             test_m60_g7b_release_spec_db.py: 2 passed, 85 warnings in 21.20s
+[23/23] PASS             test_m60_integration_platform_db.py: 15 passed, 6 warnings in 8.49s
+TOTAL files=23 PASS=23
+report: coordination\milestones\M60\evidence\n_audit_20261217\n009_n018\db_results\db_results_20261217_154842.md
+exit 0
+SHA end 1e696d5a4580d89211896fd994ec2be86d7a6cdd tree_dirty=[ M backend/app/services/ecosystem_feed.py
+ M backend/app/services/etims_retry_queue.py]

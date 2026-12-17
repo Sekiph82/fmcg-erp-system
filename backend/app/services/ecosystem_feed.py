@@ -262,7 +262,9 @@ async def pruned_through(db: AsyncSession, company_id) -> int:
 
 async def maintain(db: AsyncSession, company_id) -> tuple[int, int]:
     """One background pass for a company: number pending events, prune, and delete snapshots that expired more than a day ago
-    (INT-R022; an expired snapshot pins nothing and only answers 410). -> (high watermark, pruned)."""
+    (INT-R022; an expired snapshot pins nothing and only answers 410). -> (high watermark, pruned).
+    INT-N009: the snapshot lock is taken before the sequencing lock, the order create_snapshot() uses (prune takes it again)."""
+    await _snapshot_lock(db, company_id)
     high = await sequence_pending(db, company_id)
     pruned = await prune(db, company_id)
     await db.execute(text("DELETE FROM sync_snapshots WHERE company_id = :c AND expires_at < now() - interval '1 day'"), {"c": company_id})

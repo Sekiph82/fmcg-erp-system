@@ -383,3 +383,35 @@ async def test_a08_rereading_an_older_page_does_not_move_the_read_position_back(
         assert r.status_code == 200
         r = await c.post(ACK, json={"sequence": head, "cursor": cursor}, headers=env["hdr"])
         assert r.status_code == 200 and r.json()["acked_sequence"] == head, r.text
+
+
+@DB
+@pytest.mark.asyncio
+async def test_n009_maintenance_and_snapshot_creation_take_their_locks_in_one_order(monkeypatch):
+    """INT-N009: maintain() took the sequencing lock and then (in prune) the snapshot lock; create_snapshot() takes them the other way
+    round. Both at once could deadlock and one of them failed. Maintenance now takes the snapshot lock first."""
+    import asyncio
+    from app.db.session import AsyncSessionLocal
+    from app.services import ecosystem_feed as ef
+    await seed()
+    co = await _company()
+    pid = await _price()
+    await _set_price(pid, 201)                                                  # events waiting to be numbered
+    real_prune, holding, go = ef.prune, asyncio.Event(), asyncio.Event()
+
+    async def slow_prune(db, company_id, retention_days=None):                 # maintenance pauses with what it holds so far
+        holding.set()
+        await go.wait()
+        return await real_prune(db, company_id, retention_days)
+    monkeypatch.setattr(ef, "prune", slow_prune)
+    async with AsyncSessionLocal() as a, AsyncSessionLocal() as b:
+        m = asyncio.ensure_future(ef.maintain(a, co))
+        await asyncio.wait_for(holding.wait(), 30)
+        s = asyncio.ensure_future(ef.create_snapshot(b, co))
+        await asyncio.sleep(1.0)                                                # the snapshot now waits for a lock maintenance holds
+        go.set()
+        high, _pruned = await asyncio.wait_for(m, 30)
+        await a.commit()
+        snap = await asyncio.wait_for(s, 30)
+        await b.commit()
+    assert snap["as_of_sequence"] >= high

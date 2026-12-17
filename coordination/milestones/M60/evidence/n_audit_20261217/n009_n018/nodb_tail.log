@@ -1,0 +1,4 @@
+SHA 1e696d5a4580d89211896fd994ec2be86d7a6cdd tree_dirty=[ M backend/app/services/ecosystem_feed.py  M backend/app/services/etims_retry_queue.py ]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2811 passed, 1347 skipped, 20158 warnings in 187.52s (0:03:07)
+exit 0
