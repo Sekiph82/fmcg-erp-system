@@ -1335,8 +1335,8 @@ def _build_journal_detail(entry: JournalEntry) -> JournalEntryDetailRead:
             lr.account_name = l.account.name
         lines.append(lr)
     r.lines = lines
-    r.total_debit = sum(l.debit for l in r.lines)
-    r.total_credit = sum(l.credit for l in r.lines)
+    r.total_debit = sum((l.debit for l in r.lines), Decimal(0))     # Decimal even for an entry without lines
+    r.total_credit = sum((l.credit for l in r.lines), Decimal(0))
     return r
 
 

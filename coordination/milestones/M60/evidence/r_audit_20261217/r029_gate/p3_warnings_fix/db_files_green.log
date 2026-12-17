@@ -1,0 +1,18 @@
+SHA 8b198abc291f4d99fbd5c0a9c889caba159981c2 tree_dirty=[ M backend/app/api/v1/endpoints/finance.py
+ M backend/app/api/v1/endpoints/m51_media_public.py
+ M backend/app/api/v1/endpoints/webhooks.py]
+code: 8b198abc291f4d99fbd5c0a9c889caba159981c2 tree_dirty=True
+[1/8] PASS             test_m13_period_close_rehearsal.py: 5 passed, 1 warning in 5.67s
+[2/8] PASS             test_m31_s02_t004_transactional_outbox_db.py: 2 passed, 76 warnings in 11.75s
+[3/8] PASS             test_m47_s01_t005_review_fixes.py: 12 passed, 82 warnings in 18.59s
+[4/8] PASS             test_m51_s01_t010_storage.py: 5 passed, 1 warning in 25.49s
+[5/8] PASS             test_m51_s01_t011_review_fixes.py: 25 passed, 79 warnings in 35.64s
+[6/8] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 130 warnings in 145.43s (0:02:25)
+[7/8] PASS             test_m56_document_ocr_db.py: 6 passed, 94 warnings in 31.02s
+[8/8] PASS             test_m56_pos_completion_db.py: 7 passed, 93 warnings in 19.63s
+TOTAL files=8 PASS=8
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\p3_out\db_results_20261217_142032.md
+exit 0
+SHA end 8b198abc291f4d99fbd5c0a9c889caba159981c2 tree_dirty=[ M backend/app/api/v1/endpoints/finance.py
+ M backend/app/api/v1/endpoints/m51_media_public.py
+ M backend/app/api/v1/endpoints/webhooks.py]

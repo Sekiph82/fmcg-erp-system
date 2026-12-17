@@ -1,0 +1,962 @@
+{
+ "warnings_total": 20158,
+ "skips_total": 1325,
+ "warnings": [
+  {
+   "category": "DeprecationWarning",
+   "origin": "app:api",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 12007
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "app:services",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 8029
+  },
+  {
+   "category": "PydanticDeprecatedSince20",
+   "origin": "app:schemas",
+   "message": "Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pyda",
+   "count": 66
+  },
+  {
+   "category": "InsecureKeyLengthWarning",
+   "origin": "lib:jwt",
+   "message": "The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes fo",
+   "count": 18
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "tests",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 10
+  },
+  {
+   "category": "PydanticDeprecatedSince20",
+   "origin": "app:schemas",
+   "message": "Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_sche",
+   "count": 7
+  },
+  {
+   "category": "RuntimeWarning",
+   "origin": "app:services",
+   "message": "coroutine 'AsyncMockMixin._execute_mock_call' was never awaited @ tests/test_task017_2_idempotency.py",
+   "count": 5
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "lib:alembic",
+   "message": "No path_separator found in configuration; falling back to legacy splitting on spaces, comm",
+   "count": 4
+  },
+  {
+   "category": "FastAPIDeprecationWarning",
+   "origin": "app:api",
+   "message": "`regex` has been deprecated, please use `pattern` instead",
+   "count": 2
+  },
+  {
+   "category": "StarletteDeprecationWarning",
+   "origin": "tests",
+   "message": "'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instea",
+   "count": 2
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "lib:sqlalchemy",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 2
+  },
+  {
+   "category": "SADeprecationWarning",
+   "origin": "app:crud",
+   "message": "The ``noload`` loader strategy is deprecated and will be removed in a future release.  Thi",
+   "count": 1
+  },
+  {
+   "category": "RuntimeWarning",
+   "origin": "other",
+   "message": "coroutine 'Connection._cancel' was never awaited @ tests/test_m48_s01_t001_meta_ads.py",
+   "count": 1
+  },
+  {
+   "category": "DeprecationWarning",
+   "origin": "lib:onelogin",
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Us",
+   "count": 1
+  },
+  {
+   "category": "StarletteDeprecationWarning",
+   "origin": "app:api",
+   "message": "'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instea",
+   "count": 1
+  },
+  {
+   "category": "RuntimeWarning",
+   "origin": "lib:_pytest",
+   "message": "coroutine 'Connection._cancel' was never awaited @ tests/test_m56_voice_ai_db.py",
+   "count": 1
+  },
+  {
+   "category": "InsecureKeyLengthWarning",
+   "origin": "lib:jwt",
+   "message": "The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes f",
+   "count": 1
+  }
+ ],
+ "skips": [
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL",
+   "count": 507,
+   "files": [
+    "tests/test_esign_user_signatures_db.py",
+    "tests/test_m17_s02_t003_bank_statement_import_db.py",
+    "tests/test_m17_s02_t004_label_dispatch_db.py",
+    "tests/test_m17_s02_t005_graphql_db.py",
+    "tests/test_m17_s02_t005_shopify_db.py",
+    "tests/test_m28_s04_t003_deep_genealogy_perf_db.py",
+    "tests/test_m35_s06_t003_receive_to_dispatch_db.py",
+    "tests/test_m36_s01_t001_mailbox_db.py",
+    "tests/test_m36_s01_t002_sequences_db.py",
+    "tests/test_m36_s01_t003_inbox_db.py",
+    "tests/test_m36_s01_t004_crm_automation_db.py",
+    "tests/test_m36_s01_t005_meetings_db.py",
+    "tests/test_m36_s02_sales_intelligence_db.py",
+    "tests/test_m36_s02_t001_lead_capture_db.py",
+    "tests/test_m36_s02_t005_bounce_db.py",
+    "tests/test_m36_s03_customer_timeline_db.py",
+    "tests/test_m36_s03_t001_document_links_db.py",
+    "tests/test_m36_s03_t003_quick_notes_db.py",
+    "tests/test_m36_s03_t004_workflow_designer_db.py",
+    "tests/test_m36_s03_t005_live_chat_db.py",
+    "tests/test_m36_s04_t001_copilot_db.py",
+    "tests/test_m36_s04_t002_telephony_db.py",
+    "tests/test_m36_s04_t004_portal_ticket_files_db.py",
+    "tests/test_m36_s04_t005_kb_db.py",
+    "tests/test_m36_s05_t001_attribution_db.py",
+    "tests/test_m36_s05_t002_landing_ab_db.py",
+    "tests/test_m36_s05_t003_integration_console_db.py",
+    "tests/test_m36_s05_t004_conversation_intel_db.py",
+    "tests/test_m36_s05_t005_abm_db.py",
+    "tests/test_m37_s03_t001_web_push_db.py",
+    "tests/test_m38_s01_distributor_portal_db.py",
+    "tests/test_m38_s02_field_app_db.py",
+    "tests/test_m38_s04_ess_self_db.py",
+    "tests/test_m38_s05_supplier_portal_db.py",
+    "tests/test_m38_s06_scan_pick_putaway_db.py",
+    "tests/test_m39_cbk_rates_db.py",
+    "tests/test_m39_invoicing_db.py",
+    "tests/test_m39_payroll_gl_db.py",
+    "tests/test_m39_screen_endpoints_db.py",
+    "tests/test_m40_review_fixes_db.py",
+    "tests/test_m40_s01_t001_feedback_loyalty_db.py",
+    "tests/test_m40_s01_t002_technician_jobs_db.py",
+    "tests/test_m40_s01_t004_shelf_check_db.py",
+    "tests/test_m40_s02_t001_approval_inbox_db.py",
+    "tests/test_m40_s02_t001_lookup_db.py",
+    "tests/test_m40_s02_t001_route_guard_db.py",
+    "tests/test_m41_s01_db.py",
+    "tests/test_m42_business_cards_db.py",
+    "tests/test_m43_s01_t006_engagement_db.py",
+    "tests/test_m43_s01_t010_playbooks_db.py",
+    "tests/test_m43_s01_t013_workspace_db.py",
+    "tests/test_m43_s01_t014_routing_db.py",
+    "tests/test_m44_s01_t002_t005_ads.py",
+    "tests/test_m44_s01_t006_t008_social.py",
+    "tests/test_m44_s01_t009_web_analytics_db.py",
+    "tests/test_m44_s01_t010_audiences_db.py",
+    "tests/test_m44_s01_t011_deliverability_db.py",
+    "tests/test_m44_s01_t012_governance_db.py",
+    "tests/test_m44_s01_t013_messaging.py",
+    "tests/test_m44_s01_t014_residuals.py",
+    "tests/test_m45_s01_t001_t003_customer_data.py",
+    "tests/test_m45_s01_t004_t006_customer_intel.py",
+    "tests/test_m45_s01_t007_service_agent.py",
+    "tests/test_m45_s01_t008_t009_agents.py",
+    "tests/test_m45_s01_t010_dedupe_merge.py",
+    "tests/test_m45_s01_t011_data_sync.py",
+    "tests/test_m45_s01_t012_t022_tokens_addin_mcp.py",
+    "tests/test_m45_s01_t013_sales_docs.py",
+    "tests/test_m45_s01_t014_cpq.py",
+    "tests/test_m45_s01_t015_custom_objects.py",
+    "tests/test_m45_s01_t016_sso.py",
+    "tests/test_m45_s01_t017_sensitive.py",
+    "tests/test_m45_s01_t019_service_desk.py",
+    "tests/test_m45_s01_t021_payment_links.py",
+    "tests/test_m45_s01_t023_impersonation.py",
+    "tests/test_m45_s01_t024_carryovers.py",
+    "tests/test_m46_s01_content_hub.py",
+    "tests/test_m46_s01_t008_carryovers.py",
+    "tests/test_m47_s01_t002_integrated_flow.py",
+    "tests/test_m47_s01_t003_audit_fixes.py",
+    "tests/test_m47_s01_t005_followups.py",
+    "tests/test_m47_s01_t005_review_fixes.py",
+    "tests/test_m47_s01_t006_carryovers.py",
+    "tests/test_m47_s01_t007_content_hub_depth.py",
+    "tests/test_m47_s01_t008_automation_data.py",
+    "tests/test_m47_s01_t009_sales_depth.py",
+    "tests/test_m47_s01_t010_platform_depth.py",
+    "tests/test_m47_s01_t011_datasets.py",
+    "tests/test_m47_s01_t011_event_tags.py",
+    "tests/test_m48_s01_t005_social_publish_state.py",
+    "tests/test_m48_s01_t006_brand_context.py",
+    "tests/test_m48_s01_t007_snowflake.py",
+    "tests/test_m48_s01_t008_bigquery.py",
+    "tests/test_m48_s01_t009_esign_providers.py",
+    "tests/test_m48_s01_t010_card_payments.py",
+    "tests/test_m48_s01_t013_mobile_admin_permissions.py",
+    "tests/test_m48_s01_t014_scan_flows.py",
+    "tests/test_m48_s01_t018_t019_transfer_replay_count_ambiguity.py",
+    "tests/test_m50_s01_t001_prospecting_agent.py",
+    "tests/test_m50_s01_t002_research.py",
+    "tests/test_m50_s01_t003_enrichment.py",
+    "tests/test_m50_s01_t004_intent_feed.py",
+    "tests/test_m50_s01_t005_service_agent.py",
+    "tests/test_m50_s01_t006_support_qa.py",
+    "tests/test_m50_s01_t007_agent_workflow.py",
+    "tests/test_m50_s01_t008_budget_concurrency.py",
+    "tests/test_m50_s01_t009_common_data_sync.py",
+    "tests/test_m50_s01_t010_parquet_ocr.py",
+    "tests/test_m50_s01_t010_saml.py",
+    "tests/test_m50_s01_t011_addin.py",
+    "tests/test_m50_s01_t012_ai_eval.py",
+    "tests/test_m50_s01_t013_review_fixes.py",
+    "tests/test_m51_s01_t001_layout_editor.py",
+    "tests/test_m51_s01_t002_library.py",
+    "tests/test_m51_s01_t003_gsc.py",
+    "tests/test_m51_s01_t004_seo_crawler.py",
+    "tests/test_m51_s01_t005_aeo.py",
+    "tests/test_m51_s01_t006_images.py",
+    "tests/test_m51_s01_t007_media.py",
+    "tests/test_m51_s01_t009_visitor_verify.py",
+    "tests/test_m51_s01_t010_storage.py",
+    "tests/test_m51_s01_t011_review_fixes.py",
+    "tests/test_m52_re22_flutterwave.py",
+    "tests/test_m52_re22_mpesa_reversal.py",
+    "tests/test_m52_rf_lg3_collection_self_confirm.py",
+    "tests/test_m52_rf_mf2_mrp_shortfall_to_pr.py",
+    "tests/test_m52_rf_se4_populated_downgrade.py",
+    "tests/test_m52_rf_sv1_portal_reply_reopens.py",
+    "tests/test_m52_rf_sv5_sla_escalation_once.py",
+    "tests/test_m52_s01_t003_closeout_db.py",
+    "tests/test_m52_s01_t003_followups_db.py",
+    "tests/test_m52_s01_t003_job_claims.py",
+    "tests/test_m52_s01_t004_dead_letter_db.py",
+    "tests/test_m52_s01_t013_integrated_regression.py",
+    "tests/test_m52_s01_t016_fifo_cogs_returns_db.py",
+    "tests/test_m52_s01_t016_mpesa_so_db.py",
+    "tests/test_m52_s01_t016_review_fixes_db.py",
+    "tests/test_m53_connect_deprovision.py",
+    "tests/test_m53_connect_phone_otp.py",
+    "tests/test_m53_sso_stepup.py",
+    "tests/test_m54_connect_approver_db.py",
+    "tests/test_m54_connect_assistant_db.py",
+    "tests/test_m54_connect_live_delivery_db.py",
+    "tests/test_m54_connect_notices_db.py",
+    "tests/test_m54_connect_offers_db.py",
+    "tests/test_m54_connect_orders_db.py",
+    "tests/test_m54_connect_push_gateway_db.py",
+    "tests/test_m54_connect_room_ai.py",
+    "tests/test_m54_connect_supplier_events_db.py",
+    "tests/test_m54_connect_van_map_db.py",
+    "tests/test_m54_ops_alerts_db.py",
+    "tests/test_m54_partner_events_db.py",
+    "tests/test_m54_web_push_delivery_db.py",
+    "tests/test_m57_allocation_journal.py",
+    "tests/test_m57_artifact_storage.py",
+    "tests/test_m57_artwork_stage_rbac.py",
+    "tests/test_m57_audit_row_seal.py",
+    "tests/test_m57_bom_governance.py",
+    "tests/test_m57_business_events.py",
+    "tests/test_m57_canonical_downtime.py",
+    "tests/test_m57_canonical_links.py",
+    "tests/test_m57_change_feed.py",
+    "tests/test_m57_commands.py",
+    "tests/test_m57_crosswalks.py",
+    "tests/test_m57_formula_release_import.py",
+    "tests/test_m57_fx_single_source.py",
+    "tests/test_m57_g30_carryover.py",
+    "tests/test_m57_identity_bearer.py",
+    "tests/test_m57_layered_stores.py",
+    "tests/test_m57_mpesa_callback_checks.py",
+    "tests/test_m57_mpesa_ledger.py",
+    "tests/test_m57_packaging_qc_evidence.py",
+    "tests/test_m57_packaging_release_import.py",
+    "tests/test_m57_recipe_bom_link.py",
+    "tests/test_m57_review_fixes.py",
+    "tests/test_m57_stock_movement_reversal.py",
+    "tests/test_m57_stock_semantics.py",
+    "tests/test_m57_supplier_price_revisions.py",
+    "tests/test_m57_sync_health.py",
+    "tests/test_m59_van_day_end_db.py",
+    "tests/test_m60_artifact_upload_db.py",
+    "tests/test_m60_g10_dealer_model_db.py",
+    "tests/test_m60_g10_dealer_routing_db.py",
+    "tests/test_m60_g10b_dealer_mpesa_db.py",
+    "tests/test_m60_g2_adjustments_db.py",
+    "tests/test_m60_g2_commands_db.py",
+    "tests/test_m60_g2_feed_db.py",
+    "tests/test_m60_g2_proposals_db.py",
+    "tests/test_m60_g3_sync_engine_db.py",
+    "tests/test_m60_g3_sync_scale_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL runner",
+   "count": 131,
+   "files": [
+    "tests/test_bom_explosion_nested_db.py",
+    "tests/test_m05_s03_t002_transaction_integrity_db.py",
+    "tests/test_m05_s03_t003_stock_concurrency_db.py",
+    "tests/test_m06_s03_t001_three_way_match_db.py",
+    "tests/test_m06_s03_t003_supplier_performance_db.py",
+    "tests/test_m07_s03_t001_order_to_cash_db.py",
+    "tests/test_m08_s03_t001_transition_guards_db.py",
+    "tests/test_m08_s03_t002_production_inventory_atomicity_db.py",
+    "tests/test_m08_s03_t003_qc_finance_closure.py",
+    "tests/test_m09_s02_t004_bom_version_effective_governance_db.py",
+    "tests/test_m10_s02_t004_lot_hold_release_transaction_db.py",
+    "tests/test_m21_s01_t002_conversion_db.py",
+    "tests/test_m21_s01_t003_package_components_db.py",
+    "tests/test_m21_s01_t004_profile_versions_db.py",
+    "tests/test_m21_s02_t001_expected_yield_db.py",
+    "tests/test_m21_s02_t002_loss_categories_db.py",
+    "tests/test_m21_s03_t002_multi_output_db.py",
+    "tests/test_m21_s03_t003_substitution_governance_db.py",
+    "tests/test_m21_s05_t002_mps_mrp_integration_db.py",
+    "tests/test_m21_s05_t003_costing_integration_db.py",
+    "tests/test_m22_s02_t001_routing_sequence_db.py",
+    "tests/test_m22_s02_t002_work_order_split_merge_db.py",
+    "tests/test_m22_s02_t003_partial_backorder_db.py",
+    "tests/test_m22_s02_t004_work_order_rework_db.py",
+    "tests/test_m22_s03_t001_subcontract_work_order_link_db.py",
+    "tests/test_m22_s03_t002_work_order_predecessors_db.py",
+    "tests/test_m22_s03_t003_material_release_gate_db.py",
+    "tests/test_m22_s03_t004_mps_schedule_linkage_db.py",
+    "tests/test_m22_s04_t001_lifecycle_state_db.py",
+    "tests/test_m22_s04_t003_cross_module_transaction_db.py",
+    "tests/test_m24_s01_t001_material_reservation_db.py",
+    "tests/test_m25_s01_t001_shipment_linkage_db.py",
+    "tests/test_m25_s01_t002_shipment_ownership_db.py",
+    "tests/test_m25_s01_t003_customs_milestones_db.py",
+    "tests/test_m25_s01_t004_receipt_closure_db.py",
+    "tests/test_m25_s02_t002_volume_migration_db.py",
+    "tests/test_m25_s02_t003_landed_cost_actuals.py",
+    "tests/test_m25_s02_t004_currency_rates.py",
+    "tests/test_m27_s01_t001_gate_definition_db.py",
+    "tests/test_m27_s02_t001_receiving_gate_db.py",
+    "tests/test_m27_s02_t002_production_gate_db.py",
+    "tests/test_m27_s02_t003_finished_goods_release_gate_db.py",
+    "tests/test_m27_s02_t004_dispatch_gate_db.py",
+    "tests/test_m27_s03_t001_hold_quarantine_db.py",
+    "tests/test_m27_s03_t002_waiver_approval_db.py",
+    "tests/test_m27_s03_t003_ncr_capa_db.py",
+    "tests/test_m27_s03_t004_gate_audit_db.py",
+    "tests/test_m27_s04_t002_cross_module_blocking_db.py",
+    "tests/test_waste_recipe_standard_loss_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL (ECO_DB=1)",
+   "count": 81,
+   "files": [
+    "tests/test_m56_document_templates_db.py",
+    "tests/test_m56_pos_cashup_db.py",
+    "tests/test_m56_pos_completion_db.py",
+    "tests/test_m58_attendance_gate_db.py",
+    "tests/test_m60_brand_vault_db.py",
+    "tests/test_m60_g4_accountant_db.py",
+    "tests/test_m60_g4_channels_db.py",
+    "tests/test_m60_g4_sync_targets_db.py",
+    "tests/test_m60_g4_warehouse_datasets.py",
+    "tests/test_m60_g7_chain_feed_db.py",
+    "tests/test_m60_g7_claims_db.py",
+    "tests/test_m60_g7_pilot_db.py",
+    "tests/test_m60_g7_reconciliation_db.py",
+    "tests/test_m60_g7_retest_coa_db.py",
+    "tests/test_m60_g7_sds_db.py",
+    "tests/test_m60_g7b_claims_vault_db.py",
+    "tests/test_m60_g7b_pilot_limit_db.py",
+    "tests/test_m60_g7b_release_spec_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL (M49_DB=1)",
+   "count": 79,
+   "files": [
+    "tests/test_m49_s01_t001_recurring_meetings.py",
+    "tests/test_m49_s01_t002_calendar_webhooks.py",
+    "tests/test_m49_s01_t003_shared_mailboxes.py",
+    "tests/test_m49_s01_t007_facebook_instagram.py",
+    "tests/test_m49_s01_t008_linkedin.py",
+    "tests/test_m49_s01_t009_youtube_x_tiktok.py",
+    "tests/test_m49_s01_t010_listening_moderation.py",
+    "tests/test_m52_social_state_machines.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the disposable PostgreSQL",
+   "count": 59,
+   "files": [
+    "tests/test_m49_s01_t004_contact_center.py",
+    "tests/test_m49_s01_t005_transcription.py",
+    "tests/test_m52_catalog_unpriced_db.py",
+    "tests/test_m52_code_races_db.py",
+    "tests/test_m52_field_catalog_pricing_db.py",
+    "tests/test_m52_field_offline_db.py",
+    "tests/test_m52_field_screen_timings_db.py",
+    "tests/test_m52_inbox_sync_batch_db.py",
+    "tests/test_m52_inbox_sync_incremental_db.py",
+    "tests/test_m52_material_search_db.py",
+    "tests/test_m52_research_newest_source_db.py",
+    "tests/test_m60_g1b_db.py",
+    "tests/test_m60_integration_migrations_db.py",
+    "tests/test_m60_integration_platform_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL (M52_T017_DB=1)",
+   "count": 44,
+   "files": [
+    "tests/test_m52_s01_t017_tenancy_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: ECO_DB not set",
+   "count": 42,
+   "files": [
+    "tests/test_m56_crates_db.py",
+    "tests/test_m56_document_ocr_db.py",
+    "tests/test_m56_job_heartbeats_db.py",
+    "tests/test_m56_social_dm_db.py",
+    "tests/test_m56_textback_db.py",
+    "tests/test_m56_voice_ai_db.py",
+    "tests/test_m56_voice_campaign_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the disposable M52 PostgreSQL",
+   "count": 32,
+   "files": [
+    "tests/test_m52_ai_token_accounting_per_provider.py",
+    "tests/test_m52_auth_snapshot.py",
+    "tests/test_m52_campaign_companies.py",
+    "tests/test_m52_chemical_kpi_scope.py",
+    "tests/test_m52_fk_indexes_after_tenancy.py",
+    "tests/test_m52_outbound_smtp_retry.py",
+    "tests/test_m52_rf_crm2_custom_fields.py",
+    "tests/test_m52_rf_crm3_merge_history.py",
+    "tests/test_m52_rf_mk1_campaign_chain.py",
+    "tests/test_m52_rf_mk2_sms_optout.py",
+    "tests/test_m52_rf_mk2_whatsapp_consent.py",
+    "tests/test_m52_rf_mk4_send_time_suppression.py",
+    "tests/test_m52_rf_sa1_sequence_bounce.py",
+    "tests/test_m52_rf_sa3_routing_unavailable.py",
+    "tests/test_m52_rf_sa5_workflow_crash_resume.py",
+    "tests/test_m52_s01_t006_authz_db.py",
+    "tests/test_m52_sales_summary_set_based.py",
+    "tests/test_m52_session_activity_write_interval.py",
+    "tests/test_m52_user_directory.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL at the M43 head",
+   "count": 29,
+   "files": [
+    "tests/test_m43_s01_t001_t002_oauth_mail_db.py",
+    "tests/test_m43_s01_t003_t004_calendar_sync_db.py",
+    "tests/test_m43_s01_t005_booking_db.py",
+    "tests/test_m43_s01_t007_quotas_db.py",
+    "tests/test_m43_s01_t008_t009_voice_db.py",
+    "tests/test_m43_s01_t011_pipelines_db.py",
+    "tests/test_m43_s01_t012_deal_score_db.py",
+    "tests/test_m43_s01_t015_contacts_db.py",
+    "tests/test_m43_s01_t016_teams_views_db.py",
+    "tests/test_m43_s01_t017_coaching_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the disposable M49 PostgreSQL (M49_DB=1)",
+   "count": 28,
+   "files": [
+    "tests/test_m49_s01_t006_ads_lifecycle.py",
+    "tests/test_m49_s01_t011_audience_lifecycle.py",
+    "tests/test_m49_s01_t012_marketing_studio.py",
+    "tests/test_m49_s01_t013_review_fixes.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the disposable M48 PostgreSQL",
+   "count": 23,
+   "files": [
+    "tests/test_m48_s01_t001_meta_ads.py",
+    "tests/test_m48_s01_t002_google_ads.py",
+    "tests/test_m48_s01_t003_linkedin_ads.py",
+    "tests/test_m48_s01_t004_tiktok_ads.py",
+    "tests/test_m48_s01_t021_discount_levels.py",
+    "tests/test_m48_s01_t022_consent_outbound.py",
+    "tests/test_m48_s01_t024_field_persona.py"
+   ]
+  },
+  {
+   "reason": "Skipped: needs a disposable PostgreSQL database (ECO_DB=1)",
+   "count": 23,
+   "files": [
+    "tests/test_m60_api_key_scopes_db.py",
+    "tests/test_m60_bank_sync_db.py",
+    "tests/test_m60_edge_ingest_db.py",
+    "tests/test_m60_kebs_permits_db.py",
+    "tests/test_r23_social_posts_page_db.py",
+    "tests/test_r24_mpesa_analytics_failed_db.py",
+    "tests/test_r24_order_stock_integrity_db.py",
+    "tests/test_r24_quote_search_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL (M60_DB=1)",
+   "count": 21,
+   "files": [
+    "tests/test_m60_g5_dispatch_db.py",
+    "tests/test_m60_g5_jumia_db.py",
+    "tests/test_m60_g5_shopify_reconcile_db.py",
+    "tests/test_m60_g5_stripe.py",
+    "tests/test_m60_g5_woocommerce_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M20_DISPOSABLE_TEST_DATABASE=1 only for a task-owned disposable PostgreSQL database.",
+   "count": 16,
+   "files": [
+    "tests/test_m20_v03_acceptance.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M02_DISPOSABLE_TEST_DATABASE=1 only for a task-owned disposable PostgreSQL database.",
+   "count": 15,
+   "files": [
+    "tests/test_m02_refresh_token_rotation.py",
+    "tests/test_m02_security_runtime.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M25_S03_T001_DISPOSABLE_TEST_DATABASE=1 only for this task's disposable PostgreSQL database.",
+   "count": 15,
+   "files": [
+    "tests/test_m25_s03_t001_inventory_valuation.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M13_S03_T001_DISPOSABLE_TEST_DATABASE=1 only for this task's disposable PostgreSQL database.",
+   "count": 11,
+   "files": [
+    "tests/test_m13_landed_cost_posting.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Run only with the task-owned disposable PostgreSQL database.",
+   "count": 10,
+   "files": [
+    "tests/test_m31_s02_t002_event_schema_governance_db.py",
+    "tests/test_m31_s02_t003_event_idempotency_db.py",
+    "tests/test_m31_s02_t004_transactional_outbox_db.py",
+    "tests/test_m31_s03_t003_dead_letter_replay_db.py",
+    "tests/test_m31_s03_t004_webhook_secret_rotation_db.py",
+    "tests/test_m31_s04_t003_failure_replay_idempotency_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the M34.S04.T004 task-owned disposable PostgreSQL database",
+   "count": 9,
+   "files": [
+    "tests/test_m34_s04_t004_purchase_invoice_posting_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M05_S03_T001_DISPOSABLE_TEST_DATABASE=1 only for this task-owned disposable PostgreSQL database.",
+   "count": 8,
+   "files": [
+    "tests/test_m05_s03_t001_reservation_integrity_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M25_S03_T002_DISPOSABLE_TEST_DATABASE=1 only for this task's disposable PostgreSQL database.",
+   "count": 7,
+   "files": [
+    "tests/test_m25_s03_t002_landed_cost_variance_posting.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires task-owned disposable PostgreSQL",
+   "count": 7,
+   "files": [
+    "tests/test_m34_s01_t002_rfq_bids.py",
+    "tests/test_m34_s01_t003_rfq_evaluation_matrix.py",
+    "tests/test_m34_s01_t004_rfq_award_approval.py",
+    "tests/test_m34_s02_t001_bpa_governance.py",
+    "tests/test_m34_s02_t002_bpa_price_breaks.py",
+    "tests/test_m34_s02_t003_bpa_release_orders.py",
+    "tests/test_m34_s02_t004_contract_consumption.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the M34.S04.T002 task-owned disposable PostgreSQL database",
+   "count": 7,
+   "files": [
+    "tests/test_m34_s04_t002_tolerance_exception_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M25_S03_T003_DISPOSABLE_TEST_DATABASE=1 only for this task's disposable PostgreSQL database.",
+   "count": 6,
+   "files": [
+    "tests/test_m25_s03_t003_landed_cost_reconciliation.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL at head <id>_0072",
+   "count": 6,
+   "files": [
+    "tests/test_m43_s00_t004_harness.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M03_DISPOSABLE_TEST_DATABASE=1 only for a task-owned disposable PostgreSQL database.",
+   "count": 5,
+   "files": [
+    "tests/test_m03_master_duplicate_detection.py",
+    "tests/test_m03_master_lifecycle.py",
+    "tests/test_m03_master_referential_integrity.py",
+    "tests/test_m03_master_stewardship.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S02_T001_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 5,
+   "files": [
+    "tests/test_m24_s02_t001_material_issue_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the M34.S04.T001 task-owned disposable PostgreSQL database",
+   "count": 5,
+   "files": [
+    "tests/test_m34_s04_t001_invoice_match_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the M34.S04.T003 task-owned disposable PostgreSQL database",
+   "count": 5,
+   "files": [
+    "tests/test_m34_s04_t003_landed_cost_linkage_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: needs M48_DB=1 and a disposable PostgreSQL DATABASE_URL",
+   "count": 5,
+   "files": [
+    "tests/test_m48_s01_t023_crm_authz_ai.py"
+   ]
+  },
+  {
+   "reason": "Skipped: needs a disposable Redis in M52_REDIS_URL",
+   "count": 5,
+   "files": [
+    "tests/test_m52_rf_se2_public_rate_limit_sweep.py",
+    "tests/test_m52_s01_t002_rate_limit.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M13_S03_T004_DISPOSABLE_TEST_DATABASE=1 only for this task's disposable PostgreSQL database.",
+   "count": 4,
+   "files": [
+    "tests/test_m13_period_close_rehearsal.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S03_T003_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 4,
+   "files": [
+    "tests/test_m24_s03_t003_finished_goods_receipt_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database",
+   "count": 4,
+   "files": [
+    "tests/test_m34_s03_t003_supplier_governance_db.py",
+    "tests/test_m34_s03_t004_supplier_capa_db.py",
+    "tests/test_m34_s05_t001_sourcing_workflow_db.py",
+    "tests/test_m34_s05_t002_supplier_scorecard_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires a disposable PostgreSQL (M52_RETURNS_DB=1)",
+   "count": 4,
+   "files": [
+    "tests/test_m52_return_lines_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S02_T002_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 3,
+   "files": [
+    "tests/test_m24_s02_t002_actual_consumption_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S02_T003_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 3,
+   "files": [
+    "tests/test_m24_s02_t003_material_return_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S02_T004_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 3,
+   "files": [
+    "tests/test_m24_s02_t004_material_scrap_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S03_T001_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 3,
+   "files": [
+    "tests/test_m24_s03_t001_wip_location_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S03_T002_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 3,
+   "files": [
+    "tests/test_m24_s03_t002_bulk_transfer_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M31_S01_T001_DISPOSABLE_TEST_DATABASE=1 only for this task's disposable PostgreSQL database.",
+   "count": 3,
+   "files": [
+    "tests/test_m31_s01_t001_api_client_registry.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL and a local test SMTP server",
+   "count": 3,
+   "files": [
+    "tests/test_m36_outbound_consent_db.py",
+    "tests/test_m36_s02_t005_campaigns_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires a disposable PostgreSQL (M52_BARCODE_DB=1)",
+   "count": 3,
+   "files": [
+    "tests/test_m52_barcode_resolver_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M23_S04_T003_DISPOSABLE_TEST_DATABASE=1 only for its task-owned disposable PostgreSQL database.",
+   "count": 2,
+   "files": [
+    "tests/test_m23_s04_t003_shop_floor_integration_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S03_T004_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 2,
+   "files": [
+    "tests/test_m24_s03_t004_packaging_genealogy_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S04_T001_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 2,
+   "files": [
+    "tests/test_m24_s04_t001_atomic_posting_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S04_T002_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 2,
+   "files": [
+    "tests/test_m24_s04_t002_genealogy_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's disposable PostgreSQL database (M24_S04_T003_DISPOSABLE_TEST_DATABASE=1)",
+   "count": 2,
+   "files": [
+    "tests/test_m24_s04_t003_reversal_guards_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL database",
+   "count": 2,
+   "files": [
+    "tests/test_m34_s01_t001_sourcing_event.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M37_S04_DISPOSABLE_TEST_DATABASE=1 only for its task-owned disposable PostgreSQL database.",
+   "count": 2,
+   "files": [
+    "tests/test_m37_s04_barcode_material_flow_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL and a local ClamAV daemon",
+   "count": 2,
+   "files": [
+    "tests/test_m38_clamav_scan_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires two task-owned disposable PostgreSQL databases",
+   "count": 2,
+   "files": [
+    "tests/test_m45_s01_t018_config_bundle.py",
+    "tests/test_m45_s01_t020_warehouse_export.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires a disposable PostgreSQL",
+   "count": 2,
+   "files": [
+    "tests/test_m52_substitute_group_create.py"
+   ]
+  },
+  {
+   "reason": "[module] Skipped: set SFTP_TEST_DOCKER=1 to run against the local atmoz/sftp container",
+   "count": 1,
+   "files": [
+    "tests/test_m60_g4b_sftp_real.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Requires an explicitly opted-in M01.S02.T005 disposable PostgreSQL database.",
+   "count": 1,
+   "files": [
+    "tests/test_document_storage_pipeline.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M03_DISPOSABLE_TEST_DATABASE=1 only for the task-owned disposable PostgreSQL database.",
+   "count": 1,
+   "files": [
+    "tests/test_m03_recipe_version_effective_dates.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the task-owned disposable PostgreSQL and a local test MQTT broker",
+   "count": 1,
+   "files": [
+    "tests/test_m17_s02_t005_mqtt_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M19_DISPOSABLE_TEST_DATABASE=1 only for a task-owned disposable PostgreSQL database.",
+   "count": 1,
+   "files": [
+    "tests/test_m19_s02_t002_company_isolation.py"
+   ]
+  },
+  {
+   "reason": "Skipped: M20 auth transaction regression requires PostgreSQL",
+   "count": 1,
+   "files": [
+    "tests/test_m20_auth_transaction_boundary.py"
+   ]
+  },
+  {
+   "reason": "Skipped: MPS material savepoint proof requires PostgreSQL",
+   "count": 1,
+   "files": [
+    "tests/test_m20_postgres_scenario_savepoint.py"
+   ]
+  },
+  {
+   "reason": "Skipped: V04 real rollback proof requires the PostgreSQL CI service",
+   "count": 1,
+   "files": [
+    "tests/test_m20_s01_t001_v03_mps_remediation.py"
+   ]
+  },
+  {
+   "reason": "Skipped: V04 concurrency proof requires the PostgreSQL CI service",
+   "count": 1,
+   "files": [
+    "tests/test_m20_s01_t001_v03_mps_remediation.py"
+   ]
+  },
+  {
+   "reason": "Skipped: M20 release-integrity proof requires PostgreSQL",
+   "count": 1,
+   "files": [
+    "tests/test_m20_strict_findings.py"
+   ]
+  },
+  {
+   "reason": "Skipped: M20 scenario status proof requires PostgreSQL",
+   "count": 1,
+   "files": [
+    "tests/test_m20_strict_findings.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the exact task-owned disposable PostgreSQL database",
+   "count": 1,
+   "files": [
+    "tests/test_m23_s03_t003_execution_idempotency.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M31_S01_T002_DISPOSABLE_TEST_DATABASE=1 only for this task's disposable PostgreSQL database.",
+   "count": 1,
+   "files": [
+    "tests/test_m31_s01_t002_credential_lifecycle.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M31_S01_T003_DISPOSABLE_TEST_DATABASE=1 only for this task's disposable PostgreSQL database.",
+   "count": 1,
+   "files": [
+    "tests/test_m31_s01_t003_scope_rate_policy.py"
+   ]
+  },
+  {
+   "reason": "Skipped: Set M31_S01_T004_DISPOSABLE_TEST_DATABASE=1 only for this task's disposable PostgreSQL database.",
+   "count": 1,
+   "files": [
+    "tests/test_m31_s01_t004_partner_audit_usage.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires this task's explicitly guarded disposable PostgreSQL database",
+   "count": 1,
+   "files": [
+    "tests/test_m34_s05_t003_three_way_finance_workflow_db.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires a local MinIO (M51_S3_TEST_ENDPOINT)",
+   "count": 1,
+   "files": [
+    "tests/test_m51_s01_t010_storage.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires a local S3 server (M51_S3_TEST_ENDPOINT)",
+   "count": 1,
+   "files": [
+    "tests/test_m51_s3_sigv4_enforcement.py"
+   ]
+  },
+  {
+   "reason": "Skipped: requires the own PostgreSQL and a running load optimizer",
+   "count": 1,
+   "files": [
+    "tests/test_m57_load_optimizer.py"
+   ]
+  }
+ ]
+}

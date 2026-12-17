@@ -1,0 +1,13 @@
+<home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+F                                                                        [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert (False)
+     +  where False = isinstance(0, Decimal)
+     +    where 0 = JournalEntryDetailRead(id=UUID('eb26e58e-c155-4b16-b19c-0ae8113e1ff2'), entry_no='JE-POVU-0001', entry_date=datetime.d...time.datetime(2026, 12, 17, 11, 12, 43, 488138, tzinfo=datetime.timezone.utc), total_debit=0, total_credit=0, lines=[]).total_debit
+<home>\Desktop\fmcg-erp-system\backend\tests\test_m60_r029_journal_totals_type.py:16: AssertionError: assert (False)
+=========================== short test summary info ===========================
+FAILED tests/test_m60_r029_journal_totals_type.py::test_journal_entry_without_lines_has_decimal_totals
+1 failed in 3.08s

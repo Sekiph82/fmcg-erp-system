@@ -28,7 +28,9 @@ HEAD_SAFE = {"X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-
              "Accept-Ranges": "bytes", "Cross-Origin-Resource-Policy": "same-site"}
 
 
-@router.api_route("/{token}", methods=["GET", "HEAD"])
+# One route per method: a multi-method route gives every method the same OpenAPI operationId (M60 INT-R029 gate).
+@router.head("/{token}")
+@router.get("/{token}")
 async def serve(token: str, request: Request, db: AsyncSession = Depends(get_db)):
     try:
         o = await st.load_for_token(db, token)

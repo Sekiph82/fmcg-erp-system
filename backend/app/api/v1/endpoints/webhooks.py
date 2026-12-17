@@ -387,7 +387,10 @@ async def rotate_inbound_endpoint_secret(
     return result
 
 
-@router.api_route("/inbound/{endpoint_path:path}", methods=["POST", "PUT", "GET"])
+# One route per method: a multi-method route gives every method the same OpenAPI operationId (M60 INT-R029 gate).
+@router.get("/inbound/{endpoint_path:path}")
+@router.put("/inbound/{endpoint_path:path}")
+@router.post("/inbound/{endpoint_path:path}")
 async def receive_inbound_webhook(
     endpoint_path: str,
     request: Request,
