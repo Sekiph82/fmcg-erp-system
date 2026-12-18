@@ -99,7 +99,7 @@ step "matrix";  $M --persona all --locale en,sw,tr --viewport desktop,mobile --w
 step "retry";   $M --persona all --locale en,sw,tr --viewport desktop,mobile --workers $W --retry --merge-matrix --no-shots 2>&1 | tail -5
 step "audit";   $M --audit --prune 2>&1 | tail -3; $M --audit 2>&1 | tail -5
 step "actions"; $M --actions --force --locale en,sw,tr --viewport desktop,mobile --workers 3 2>&1 | tail -8
-step "a11y";    $M --a11y --force --locale en --viewport desktop,mobile --workers 3 2>&1 | tail -5
+step "a11y";    $M --a11y --force --locale en,sw,tr --viewport desktop,mobile --workers 3 2>&1 | tail -5
 step "layout";  $M --layout 2>&1 | tail -5
 
 # provider-simulator domains: backend restarted per phase (the provider URL settings are shared), run serially
@@ -108,6 +108,10 @@ sa social standard social dmm
 sa ads standard ads ads-formats studio
 sa audience standard audience
 sa ads development ads-tier
+cd ../frontend   # AI-1 proves the mock notice: it needs this backend phase (no AI provider wired)
+step "actions AI-1 (ads phase)"; M52_BACKEND_PHASE=ads $M --actions --force --flow AI-1 --locale en,sw,tr --viewport desktop,mobile 2>&1 | tail -5
+step "a11y AI-1 (ads phase)";    M52_BACKEND_PHASE=ads $M --a11y --force --flow AI-1 --locale en,sw,tr --viewport desktop,mobile 2>&1 | tail -5
+cd ../backend
 PYTHONIOENCODING=utf-8 python scripts/m52_social_ads_matrix.py --merge 2>&1 | tail -3
 webbe
 cd ../frontend
