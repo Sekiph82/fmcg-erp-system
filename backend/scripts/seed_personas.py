@@ -858,6 +858,10 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         deal = await ensure(db, M["CRMRecord"], {"company_name": "M52 Conversion Buyer Ltd"}, {"contact_email": mail, "expected_revenue": Decimal("12500"), "currency": "KES"})
         deal.status, deal.contact_email, deal.updated_at = M["CRMRecord"].status.type.enum_class.WON, mail, now
 
+    async def g35_audience_sim_reset():   # the ad-platform simulators keep their audiences in memory: after a restart the M52 syncs of an earlier run point at objects that no longer exist, and the platform refuses to delete them ("not found"). Close those test syncs so each run sets its segments up again
+        await db.execute(text("UPDATE m49_audience_syncs SET status = 'DELETED', provider_status = 'deleted', approval_status = 'NONE', "
+                              "last_error = 'M52 walk: simulator restarted, remote test object gone' WHERE status <> 'DELETED' AND name LIKE 'POVU M52 %'"))
+
     async def g35_claim_flag():   # the claims screen lists open flags with Resolve (brand manager): one open flag on a POVU product, reopened on every seed
         prod = (await db.execute(select(M["Product"]).filter_by(sku="M52-DS-750"))).scalars().first()
         if prod is None:
@@ -876,7 +880,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                      ("g31_bom", g31_bom), ("g31_recipe_draft", g31_recipe_draft), ("g31_npd", g31_npd), ("g31_states", g31_states), ("g31_quality", g31_quality),
                      ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports), ("g32_esign", g32_esign), ("g33_audit_supplier", g33_audit_supplier),
                      ("g34_whatsapp", g34_whatsapp), ("g34_movement", g34_movement), ("g34_doc_template", g34_doc_template), ("g34_kb_members", g34_kb_members), ("g34_booking_manage", g34_booking_manage), ("g34_van_stock", g34_van_stock),
-                     ("g35_connectors_on", g35_connectors_on), ("g35_conversion_source", g35_conversion_source), ("g35_claim_flag", g35_claim_flag)):
+                     ("g35_connectors_on", g35_connectors_on), ("g35_conversion_source", g35_conversion_source), ("g35_claim_flag", g35_claim_flag), ("g35_audience_sim_reset", g35_audience_sim_reset)):
         await step(name, fn)
     return ids, tokens, report
 
