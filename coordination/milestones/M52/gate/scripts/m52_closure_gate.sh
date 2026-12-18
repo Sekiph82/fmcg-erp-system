@@ -98,8 +98,8 @@ step "flows";   $M --flows --locale en,sw,tr --viewport desktop,mobile 2>&1 | ta
 step "matrix";  $M --persona all --locale en,sw,tr --viewport desktop,mobile --workers $W --merge-matrix --no-shots 2>&1 | tail -5
 step "retry";   $M --persona all --locale en,sw,tr --viewport desktop,mobile --workers $W --retry --merge-matrix --no-shots 2>&1 | tail -5
 step "audit";   $M --audit --prune 2>&1 | tail -3; $M --audit 2>&1 | tail -5
-step "actions"; $M --actions --locale en,sw,tr --viewport desktop,mobile --workers 3 2>&1 | tail -8
-step "a11y";    $M --a11y --locale en --viewport desktop,mobile --workers 3 2>&1 | tail -5
+step "actions"; $M --actions --force --locale en,sw,tr --viewport desktop,mobile --workers 3 2>&1 | tail -8
+step "a11y";    $M --a11y --force --locale en --viewport desktop,mobile --workers 3 2>&1 | tail -5
 step "layout";  $M --layout 2>&1 | tail -5
 
 # provider-simulator domains: backend restarted per phase (the provider URL settings are shared), run serially
@@ -111,7 +111,7 @@ sa ads development ads-tier
 PYTHONIOENCODING=utf-8 python scripts/m52_social_ads_matrix.py --merge 2>&1 | tail -3
 webbe
 cd ../frontend
-step "actions delegated"; $M --actions --flow AD,AU,SO --viewport desktop 2>&1 | tail -5
+step "actions delegated"; $M --actions --force --flow AD,AU,SO --viewport desktop 2>&1 | tail -5
 step "done"
 fi
 echo "end tree_dirty=[$(dirty)] $(git rev-parse --short HEAD)"
