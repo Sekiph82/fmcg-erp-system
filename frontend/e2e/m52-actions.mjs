@@ -391,8 +391,8 @@ class Run {
         for (;;) { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (rx.test(t)) { this.L(`see API message "${tpl.slice(0, 80)}"`); return; } if (Date.now() - t0 > 12000) throw new Error(`API message "${tpl.slice(0, 80)}" not shown (UI: ${(await this.uiStatus()).slice(0, 140)})`); await sleep(400); }
       }
       case "expectNoText": { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (this.rx(a).test(t)) throw new Error(`text "${a}" is shown`); this.L(`no text "${a}"`); return; }
-      case "openRow": {   // open the list row (or card) that holds the marker
-        const rx = new RegExp(esc(this.x(a)), "i");
+      case "openRow": {   // open the list row (or card) that holds the marker; c.whole: the marker as a whole token (not inside a longer number such as PR-438909)
+        const rx = new RegExp(c?.whole ? `(?<![\\w-])${esc(this.x(a))}(?![\\w-])` : esc(this.x(a)), "i");
         const row = p.locator("tr, li, [role=row], article, [role=listitem], div.cursor-pointer, button[aria-expanded]").filter({ hasText: rx }).last();
         await row.waitFor({ state: "visible", timeout: 12000 }).catch(() => {});
         if (!(await row.count())) throw new Error(`no list row containing "${this.x(a)}"`);
@@ -1279,7 +1279,7 @@ flow("LG-2", "log", "Shop portal: order placed, then paid with M-Pesa (simulator
 // 4.18 HR / payroll
 flow("HR-1", "hr", "Payroll run created, then calculated", [
   ["goto", "/dashboard/payroll"], ["click", "New Payroll Run"], ["select", "Month *", "{mi}"], ["fill", "Year", "{yr}"], ["submit", "Create Run", { expect: "POST /api/v1/payroll-ke/runs" }], ["readback", { contains: "{yr}" }],
-  ["openRow", "{yr}", "Open"], ["waitUrl", "/dashboard/payroll/runs/[0-9a-f-]{36}"], ["clickTid", "m52-payroll-ke-create", { expect: "POST /api/v1/payroll-ke/runs/.*/calculate" }], ["readback", { contains: "CALCULATED" }],
+  ["openRow", "{yr}", "Open", { whole: true }], ["waitUrl", "/dashboard/payroll/runs/[0-9a-f-]{36}"], ["clickTid", "m52-payroll-ke-create", { expect: "POST /api/v1/payroll-ke/runs/.*/calculate" }], ["readback", { contains: "CALCULATED" }],
 ]);
 flow("MF-3", "mfg", "Line operator starts and ends a terminal session on the own line", [
   ["goto", "/dashboard/shop-floor/terminal"], ["fill", "Operator name", "M52 {u} operator"], ["fill", "Line / station (optional)", "M52-LINE-1"],
