@@ -111,7 +111,10 @@ if phase == "ads":
     vals.update(ads_sim_settings(f"{SIM}/ads"), LINKEDIN_ADS_ACCESS_TIER=os.environ.get("M52_LINKEDIN_TIER", "standard"))   # "development" shows the read-only tier
 elif phase == "audience":
     vals.update(ads_sim_settings(f"{SIM}/aud"), LINKEDIN_ADS_ACCESS_TIER="standard", AUDIENCE_EXPORT_ENABLED=True,
-                GOOGLE_DATA_MANAGER_API_URL=f"{SIM}/aud/datamanager", GOOGLE_CUSTOMER_MATCH_TOS_ACCEPTED=True)
+                GOOGLE_DATA_MANAGER_API_URL=f"{SIM}/aud/datamanager", GOOGLE_CUSTOMER_MATCH_TOS_ACCEPTED=True,
+                # conversion upload targets on the simulator (synthetic ids, same as test_m47_s01_t010_platform_depth.py)
+                META_PIXEL_ID="998877", GOOGLE_ADS_CONVERSION_ACTION="customers/4445556666/conversionActions/55",
+                LINKEDIN_ADS_CONVERSION_ID="7311", TIKTOK_EVENT_SOURCE_ID="TTSRC9")
     from app.services import audience_sync_adapters as ad
     ad.MINIMUMS["meta"] = (3, False, "Meta simulator minimum (documented 100)")
     ad.MINIMUMS["tiktok"] = (3, True, "TikTok simulator minimum (documented 1,000)")

@@ -610,7 +610,7 @@ const ROW_FLOW = {
   "nav:finance#exchange-rates::finance.create": "VO-FX", "nav:finance#posting-rules::finance.configure": "VO-PRP", "nav:finance#posting-rules::finance.approve": "VO-PRV",
   "nav:documents#esign::esign.request": "VO-ER", "nav:documents#esign::esign.cancel": "VO-EC", "page:/dashboard/documents/templates::document_templates.approve": "VO-DT",
   "nav:inventory::inventory.receive_all": "VO-IR", "nav:inventory::inventory.dispatch_all": "VO-II", "nav:inventory::inventory.transfer_all": "VO-IT",
-  "nav:quality#sds::quality.edit": "VO-SDS", "nav:marketing#brand-vault::marketing.edit": "VO-BV", "page:/dashboard/recipes/reconciliation::integrations.edit": "VO-RCN",
+  "nav:quality#sds::quality.edit": "VO-SDS", "nav:marketing#brand-vault::marketing.edit": "VO-BV", "page:/dashboard/recipes/reconciliation::integrations.edit": "VO-RCN", "page:/dashboard/recipes/pilot::production.view": "VO-PLV", "page:/dashboard/recipes/claims::marketing.approve": "VO-CLR",
   "page:/dashboard/recipes/pilot::production.edit": "VO-PLE", "page:/dashboard/recipes/pilot::quality.approve": "VO-PLQ",
 };
 let FLOW_CELLS = null;
@@ -1533,6 +1533,7 @@ async function runFlows(browser, locale, vpName) {
     await page.goto(BASE + u, { waitUntil: "load" }); await settle(page);
     const email = T("quote_signer_email") || `signer-${rand(6)}@example.com`;
     const named = page.locator("input[aria-label]:not([type=email]):not([inputmode=numeric])").first();
+    await named.waitFor({ timeout: 15000 }).catch(() => {});   // the first /d page of a run loads its quote late
     if (!(await named.count())) return { ok: false, note: "no signer name field on the quote page (is the quote offered for signature?)" };
     await named.fill("Wanjiku Test"); await page.locator("input[type=email]").first().fill(email);
     const send = page.locator("[inputmode=numeric]").first().locator("xpath=preceding::button[1]");

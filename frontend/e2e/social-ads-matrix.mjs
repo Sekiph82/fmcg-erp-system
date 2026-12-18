@@ -1037,6 +1037,12 @@ async function audienceProvider(browser, locale, vpName, prov, tagBase) {
     await adm.click(adm.page.getByRole("button", { name: T("Save controls"), exact: true }), "Save controls");
     const fx = await audienceFixtures(adm, m, e, prov);
     if (!fx.main?.id) { rec("create_sync_draft", "marketer", "BLOCKED", "audience fixture was not created through the audience API"); return; }
+    // a re-run on the same walk DB: a cell that stopped before its delete step left this segment's sync on the platform, and one
+    // CUSTOM sync per segment and ad account is allowed ("already set up"). Remove those earlier syncs of this cell's own segments first.
+    const own = new Set([fx.main, fx.small, fx.retry].filter((x) => x?.id).map((x) => String(x.id)));
+    for (const s0 of ((await aj(m, "/api/v1/audience-sync")).body?.syncs || []).filter((x) => own.has(String(x.audience_id)) && x.provider === prov && x.status !== "DELETED")) {
+      const d0 = await aj(m, `/api/v1/audience-sync/${s0.id}`, "DELETE"); console.log(`   earlier ${prov} sync of ${s0.name} (${s0.status}) removed: ${d0.status}`);
+    }
     // restricted user: cannot create a sync
     await r.go("/dashboard/crm/audiences/sync").catch(() => {}); await sleep(1500);
     const rb = r.page.getByRole("button", { name: T("Create sync"), exact: true });

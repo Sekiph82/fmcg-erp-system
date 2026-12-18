@@ -130,6 +130,18 @@ export function addVoFlows(flow, C = {}) {
     ["act", "Save measurements", { expect: "PUT /api/v1/recipes/pilot/[^/]+/measurements" }],
     ["api", "GET", "/api/v1/recipes/pilot/{k:pil}", { contains: "\"attribute\":\"ph\"" }],
   ], { personas: ["owner", "coo", "production_supervisor"], setup: [["fixtureKeep", ["pil", "m52_fixture_pilot_order.py", "{u}"]]] });
+  // the order detail is a read: everyone with plain production.view opens it (the section shows inline, no dialog)
+  flow("VO-PLV", "mfg", "Pilot batch: the order's measurements and result open for a production viewer (read from the API)", [
+    ["goto", "/dashboard/recipes/pilot"], ["clickRow", "M52-PIL-{u}", "Measurements and result", { expect: "GET /api/v1/recipes/pilot/[0-9a-f-]+$" }],
+    ["api", "GET", "/api/v1/recipes/pilot/{k:pil}", { contains: "\"record\":" }],
+  ], { personas: ["owner", "ceo", "coo", "cto", "data_manager", "production_supervisor", "quality_officer", "company_admin", "factory_manager", "production_manager", "planner"],
+       setup: [["fixtureKeep", ["pil", "m52_fixture_pilot_order.py", "{u}"]]] });
+
+  // ------------------------------------------------------------ FormuLab claims: the brand manager resolves an open claim-use flag (each cell gets its own flag)
+  flow("VO-CLR", "mkt", "Claims: an open withdrawn-claim flag is resolved and leaves the open list", [
+    ["goto", "/dashboard/recipes/claims"], ["clickRow", "M52 {u} synthetic", "Resolve", { expect: "POST /api/v1/recipes/claims/flags/[^/]+/resolve" }],
+    ["api", "GET", "/api/v1/recipes/claims/flags?status=resolved", { contains: "{k:flag}" }],
+  ], { personas: ["owner"], setup: [["fixtureKeep", ["flag", "m52_fixture_claim_flag.py", "{u}"]]] });
   // the company's largest pilot batch: a setting of the whole company, so one cell at a time
   flow("VO-PLQ", "mfg", "Pilot batch limits: QA saves the largest pilot batch and the limits read back", [
     ["goto", "/dashboard/recipes/pilot"], ["fill", "Maximum kg", "260"], ["fill", "Maximum pieces", "2000"],
