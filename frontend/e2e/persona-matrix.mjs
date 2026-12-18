@@ -610,7 +610,7 @@ const ROW_FLOW = {
   "nav:finance#exchange-rates::finance.create": "VO-FX", "nav:finance#posting-rules::finance.configure": "VO-PRP", "nav:finance#posting-rules::finance.approve": "VO-PRV",
   "nav:documents#esign::esign.request": "VO-ER", "nav:documents#esign::esign.cancel": "VO-EC", "page:/dashboard/documents/templates::document_templates.approve": "VO-DT",
   "nav:inventory::inventory.receive_all": "VO-IR", "nav:inventory::inventory.dispatch_all": "VO-II", "nav:inventory::inventory.transfer_all": "VO-IT",
-  "nav:quality#sds::quality.edit": "VO-SDS", "nav:marketing#brand-vault::marketing.edit": "VO-BV",
+  "nav:quality#sds::quality.edit": "VO-SDS", "nav:marketing#brand-vault::marketing.edit": "VO-BV", "page:/dashboard/recipes/reconciliation::integrations.edit": "VO-RCN",
   "page:/dashboard/recipes/pilot::production.edit": "VO-PLE", "page:/dashboard/recipes/pilot::quality.approve": "VO-PLQ",
 };
 let FLOW_CELLS = null;
@@ -636,6 +636,8 @@ const ROW_OPEN = {
   "nav:documents#esign::esign.request": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.cancel": { clicks: ["DocuSign / Adobe Sign"], fills: [["Cancel reason", "M52 synthetic reason"]] },
   "nav:documents#esign::esign.view": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.admin": { clicks: ["DocuSign / Adobe Sign"] },
   "page:/dashboard/recipes/pilot::production.edit": { clicks: ["Measurements and result"] },   // the form of the first pilot order (VO-PLE makes them)
+  "page:/dashboard/shelf-life/retest-queue::shelf_life.create": { combo: "Lot" },   // the CoA capture button shows once a lot is picked
+  "nav:marketing#brand-vault::marketing.edit": { clicks: ["Connection"] },   // "Sync now" lives on the Connection tab
   "nav:utility-management#iot::iot.ingest": { clicks: ["Ingest Data"] }, "nav:utility-management#iot::iot.configure": { clicks: ["+ Threshold"] },
   "page:/dashboard/quality/packaging-specs::quality.create": { clicks: ["M52-MAT-SLES"] }, "page:/dashboard/quality/packaging-specs::quality.approve": { clicks: ["M52-MAT-SLES"] },
   // logistics arrivals: pick the first shipment in the selector, then open the tab that holds the control; shipments: open the first row's "View POs & containers" dialog
@@ -647,7 +649,7 @@ const ROW_OPEN = {
   "nav:maintenance#predictive::maintenance.create": { select: ["REVIEWED"] }, "nav:maintenance#predictive::maintenance.review_prediction": { select: ["REVIEWED"] },
 };
 async function openRow(page, rowId, locale) {   // reads only: writes are aborted while the opening clicks run
-  const o = ROW_OPEN[rowId.replace(/^[^|]+\|/, "")]; if (!o || (!o.clicks && !o.rowClick && !o.select && !o.pickFirst)) return;
+  const o = ROW_OPEN[rowId.replace(/^[^|]+\|/, "")]; if (!o || (!o.clicks && !o.rowClick && !o.select && !o.pickFirst && !o.combo)) return;
   const guard = (route) => (["GET", "HEAD", "OPTIONS"].includes(route.request().method()) ? route.continue() : route.abort());
   await page.route(`${API}/**`, guard);
   try {
@@ -655,6 +657,10 @@ async function openRow(page, rowId, locale) {   // reads only: writes are aborte
     if (o.pickFirst) { const sel = page.locator(o.pickFirst).first(); await sel.waitFor({ timeout: 15000 }).catch(() => {}); let v = "";
       for (let i = 0; i < 30 && !v; i++) { v = await sel.evaluate((e) => [...e.options].find((x) => x.value && !x.disabled)?.value || "").catch(() => ""); if (!v) await sleep(500); }   // under load the options arrive after the select
       if (v) await sel.selectOption(v).catch(() => {}); await sleep(900); }
+    if (o.combo) {   // an EntityPicker: focus it, then take its first real option
+      const cb = page.getByRole("combobox", { name: tr(locale, o.combo), exact: true }).first(); await cb.click({ timeout: 5000 }).catch(() => {});
+      const opt = page.locator('[role=listbox] [role=option]:not([aria-disabled="true"])').first(); await opt.waitFor({ timeout: 15000 }).catch(() => {});
+      await opt.click({ timeout: 5000 }).catch(() => {}); await sleep(1200); }
     if (o.rowClick) {
       // a list that shows only its newest rows: find an older record through the page's own search box
       const box = page.locator('main input[type="search"]').first();

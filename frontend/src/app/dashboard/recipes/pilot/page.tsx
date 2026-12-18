@@ -21,6 +21,7 @@ const verdictLabel = (v: string) => (v === "passed" ? tx("Passed") : v === "fail
 function Pilot() {
   const { hasExactPermission } = useAuth();   // the pilot API checks plain rights (require_permission): an _own_scope grant would get 403
   const seesReleases = hasExactPermission("recipe.view");   // GET /recipes/formula-releases needs recipe.view; production viewers without it see the orders only
+  const seesPilot = hasExactPermission("production.view");   // GET /pilot/limits and /pilot/{id} need plain production.view: an own-scope viewer sees the order list only
   const [limits, setLimits] = useState<PilotLimits | null>(null);
   const [limForm, setLimForm] = useState({ max_mass_kg: "", max_count_pcs: "" });
   const [rels, setRels] = useState<Rel[]>([]);
@@ -44,7 +45,7 @@ function Pilot() {
   const ok = (m: string) => { setErr(null); setMsg(m); };
 
   const load = useCallback(() => {
-    chainApi.limits().then((l) => { setLimits(l); setLimForm({ max_mass_kg: l.max_mass_kg, max_count_pcs: l.max_count_pcs }); }).catch(fail);
+    if (seesPilot) chainApi.limits().then((l) => { setLimits(l); setLimForm({ max_mass_kg: l.max_mass_kg, max_count_pcs: l.max_count_pcs }); }).catch(fail);
     if (seesReleases) apiClient.get("/api/v1/recipes/formula-releases").then(async (r) => {
       const list: Rel[] = r.data;
       setRels(list);
@@ -53,7 +54,7 @@ function Pilot() {
       setGates(g);
     }).catch(fail);
     apiClient.get("/api/v1/production/orders/", { params: { limit: 200 } }).then((r) => setOrders((r.data as Order[]).filter((o) => o.order_type === "PILOT"))).catch(fail);
-  }, [seesReleases]);
+  }, [seesReleases, seesPilot]);
   useEffect(() => { load(); }, [load]);
 
   const createOrder = async () => {
@@ -161,7 +162,7 @@ function Pilot() {
             {orders.map((o) => (
               <tr key={o.id}><td className="px-3 py-2 font-mono text-xs">{o.order_no}</td><td className="px-3 py-2">{o.product_sku}</td>
                 <td className="px-3 py-2">{o.planned_quantity} {o.uom}</td><td className="px-3 py-2">{o.actual_quantity ?? "—"}</td><td className="px-3 py-2">{o.status}</td>
-                <td className="px-3 py-2"><button onClick={() => openOrder(o)} className="text-indigo-700 underline">{tx("Measurements and result")}</button></td></tr>
+                <td className="px-3 py-2">{seesPilot && <button onClick={() => openOrder(o)} data-testid="m52-production-view" className="text-indigo-700 underline">{tx("Measurements and result")}</button>}</td></tr>
             ))}
           </tbody></table></div>
       </section>

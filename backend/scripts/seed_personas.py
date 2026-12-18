@@ -851,6 +851,21 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
             cfg = await ensure(db, M["SystemConfig"], {"key": f"connector_enabled.{provider}"}, {"category": ConfigCategory.SYSTEM, "is_editable": False})
             cfg.value = json.dumps({"enabled": True, "reason": "M52 walk: synthetic test stack", "by": admin.username if admin else None, "at": datetime.now(timezone.utc).isoformat()})
 
+    async def g35_conversion_source():   # conversion upload sends won deals and paid invoices of the last days whose e-mail has marketing consent: one such deal, touched on every seed
+        mail = "m52-conversion-buyer@example.com"
+        cons = await ensure(db, M["CRMContactConsent"], {"email": mail}, {"status": "SUBSCRIBED", "source": "manual:m52-seed", "updated_at": now})
+        cons.status, cons.updated_at = "SUBSCRIBED", now
+        deal = await ensure(db, M["CRMRecord"], {"company_name": "M52 Conversion Buyer Ltd"}, {"contact_email": mail, "expected_revenue": Decimal("12500"), "currency": "KES"})
+        deal.status, deal.contact_email, deal.updated_at = M["CRMRecord"].status.type.enum_class.WON, mail, now
+
+    async def g35_claim_flag():   # the claims screen lists open flags with Resolve (brand manager): one open flag on a POVU product, reopened on every seed
+        prod = (await db.execute(select(M["Product"]).filter_by(sku="M52-DS-750"))).scalars().first()
+        if prod is None:
+            return
+        flag = await ensure(db, M["ClaimUseFlag"], {"product_id": prod.id, "claim_key": "kills 99% of germs", "kind": "withdrawn_use", "surface": "label"},
+                            {"detail": "M52 walk: synthetic label still shows a withdrawn claim", "status": "open"})
+        flag.status, flag.resolved_at, flag.resolved_by_id = "open", None, None
+
     tokens["company:a"], tokens["company:b"] = str(fx["company"].id), str(fx["company_b"].id)
     for name, fn in (("povu_products", povu_products), ("trip_stops", trip_stops), ("partner_orders", partner_orders), ("video_message", video_message), ("esign_ready_quote", esign_ready_quote),
                      ("quote_link", quote_link), ("deal_plan", deal_plan), ("landing_page", landing_page), ("business_card", business_card),
@@ -861,7 +876,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                      ("g31_bom", g31_bom), ("g31_recipe_draft", g31_recipe_draft), ("g31_npd", g31_npd), ("g31_states", g31_states), ("g31_quality", g31_quality),
                      ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports), ("g32_esign", g32_esign), ("g33_audit_supplier", g33_audit_supplier),
                      ("g34_whatsapp", g34_whatsapp), ("g34_movement", g34_movement), ("g34_doc_template", g34_doc_template), ("g34_kb_members", g34_kb_members), ("g34_booking_manage", g34_booking_manage), ("g34_van_stock", g34_van_stock),
-                     ("g35_connectors_on", g35_connectors_on)):
+                     ("g35_connectors_on", g35_connectors_on), ("g35_conversion_source", g35_conversion_source), ("g35_claim_flag", g35_claim_flag)):
         await step(name, fn)
     return ids, tokens, report
 

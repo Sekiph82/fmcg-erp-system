@@ -111,10 +111,17 @@ export function addVoFlows(flow, C = {}) {
 
   // ------------------------------------------------------------ marketing: Brand Vault sync (local Brand Vault server, see run_stack.md)
   flow("VO-BV", "mkt", "Brand Vault: Sync now runs one cycle against the local Brand Vault server and pushes the ERP's SKUs", [
-    ["goto", "/dashboard/marketing/brand-vault"], ["act", "Sync now", { expect: "POST /api/v1/brand-vault/sync" }],
+    ["goto", "/dashboard/marketing/brand-vault"], ["click", "Connection"], ["act", "Sync now", { expect: "POST /api/v1/brand-vault/sync" }],
     ["expectLast", "\"configured\":true"], ["expectLast", "\"sku_push\""],
     ["api", "GET", "/api/v1/brand-vault/status", { absent: "\"last_sku_push_at\":null" }],
   ], { personas: ["owner", "cmo", "marketing_manager", "brand_manager", "trade_marketing_manager", "digital_marketing_manager"], lock: "brand-vault" });
+
+  // ------------------------------------------------------------ FormuLab reconciliation: the check reads ERP records only and stores findings (no business data changes)
+  flow("VO-RCN", "data", "FormuLab reconciliation: Run check now stores the findings and reports open, new and cleared counts", [
+    ["goto", "/dashboard/recipes/reconciliation"], ["act", "Run check now", { expect: "POST /api/v1/recipes/reconciliation/run" }],
+    ["expectLast", "\"new_alarms\":"],
+    ["api", "GET", "/api/v1/recipes/reconciliation?status=open", { status: 200 }],
+  ], { personas: ["owner", "cto", "cmo"], lock: "reconciliation" });
 
   // ------------------------------------------------------------ FormuLab pilot batches (each cell gets its own running PILOT order)
   flow("VO-PLE", "mfg", "Pilot batch: measurements with units and limits are saved on a running pilot order and read back", [
