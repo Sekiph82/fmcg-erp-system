@@ -4,7 +4,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { EntityPicker } from "@/components/EntityPicker";
-import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
+import { RequirePermission } from "@/components/PermissionGuard";
+import { useAuth } from "@/context/AuthContext";
 import { ChainNav } from "@/components/formulab/ChainNav";
 import { chainApi, errText, SdsCompare, SdsRow } from "@/lib/formulabChain";
 import { tx } from "@/lib/i18n/core";
@@ -12,6 +13,7 @@ import { tx } from "@/lib/i18n/core";
 const SOURCES = ["formulab", "supplier", "internal"];
 
 function Library() {
+  const canEdit = useAuth().hasExactPermission("quality.edit");   // the SDS API takes the plain quality.edit (require_permission): a quality.edit_own_scope grant would get 403
   const [subject, setSubject] = useState<"product" | "material">("product");
   const [id, setId] = useState("");
   const [history, setHistory] = useState(false);
@@ -59,7 +61,7 @@ function Library() {
           <h1 className="text-2xl font-bold text-gray-900">{tx("Safety data sheets")}</h1>
           <p className="text-gray-500 mt-1">{tx("The final SDS PDF of each finished product and raw material. A new revision replaces the current one; older revisions stay in the history. A review is due 3 years after the revision date.")}</p>
         </div>
-        <PermissionGuard permission="quality.edit"><button onClick={sweep} className="border border-indigo-700 text-indigo-700 rounded px-3 py-1.5">{tx("Send review reminders")}</button></PermissionGuard>
+        {canEdit && <button onClick={sweep} data-testid="m52-quality-edit" className="border border-indigo-700 text-indigo-700 rounded px-3 py-1.5">{tx("Send review reminders")}</button>}
       </div>
       {msg && <p role="status" className="text-indigo-700">{msg}</p>}
       {err && <p role="alert" className="text-red-700">{err}</p>}
@@ -96,7 +98,7 @@ function Library() {
           </table>
         </div>
       )}
-      {id && <PermissionGuard permission="quality.edit"><button onClick={() => { setErr(null); setOpen(true); }} className="bg-indigo-700 text-white rounded-lg px-4 py-2">{tx("Add a revision")}</button></PermissionGuard>}
+      {id && canEdit && <button onClick={() => { setErr(null); setOpen(true); }} className="bg-indigo-700 text-white rounded-lg px-4 py-2">{tx("Add a revision")}</button>}
       {cmp && (
         <section className="bg-white rounded-xl border p-4 space-y-2" aria-labelledby="sds-cmp" data-testid="sds-compare">
           <h2 id="sds-cmp" className="font-semibold text-gray-800">{tx("Supplier SDS compared with our record")}</h2>

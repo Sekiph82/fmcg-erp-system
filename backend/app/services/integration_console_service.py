@@ -349,6 +349,20 @@ def _may(user, *perms: str) -> bool:
     return bool(getattr(user, "is_superuser", False) or has_any_permission(user, perms))
 
 
+# who may see and run the items of a targeted connector (one list for the console rows, the item list and the run)
+TARGET_PERMS = {"DATA_SYNC": ("crm.view_all", "crm.edit_all"), "WAREHOUSE_EXPORT": ("reports.admin",)}
+TARGET_REFUSAL = {"DATA_SYNC": "Only CRM administrators see data syncs.", "WAREHOUSE_EXPORT": "Only report administrators run warehouse exports."}
+
+
+def for_user(view: dict, user) -> dict:
+    """The console as this person sees it: a connector that runs a chosen item is offered only to people who may run its items."""
+    for row in view["connectors"]:
+        perms = TARGET_PERMS.get(row["provider"])
+        if perms and not _may(user, *perms):
+            row["can_sync"] = False
+    return view
+
+
 async def _op_data_sync(db, user, target=None):
     """Run one chosen data sync now (the same service calls as POST /data-sync/{id}/run, dry_run off). Needs the target's own right."""
     import uuid as _uuid
@@ -385,8 +399,8 @@ async def _op_warehouse(db, user, target=None):
     import uuid as _uuid
     from app.models.warehouse_export import ExportJob, ExportTarget
     from app.services import pat_service as pats, warehouse_export_service as wes
-    if not _may(user, "reports.admin"):
-        raise SyncRefused(403, "Only report administrators run warehouse exports.")
+    if not _may(user, *TARGET_PERMS["WAREHOUSE_EXPORT"]):
+        raise SyncRefused(403, TARGET_REFUSAL["WAREHOUSE_EXPORT"])
     try:
         jid = _uuid.UUID(str(target))
     except ValueError:
@@ -436,13 +450,13 @@ async def sync_targets(db: AsyncSession, key: str, user) -> list[dict]:
     from app.services import warehouse_export_service as wes
     key = key.upper()
     if key == "DATA_SYNC":
-        if not _may(user, "crm.view_all", "crm.edit_all"):
-            raise SyncRefused(403, "Only CRM administrators see data syncs.")
+        if not _may(user, *TARGET_PERMS["DATA_SYNC"]):
+            raise SyncRefused(403, TARGET_REFUSAL["DATA_SYNC"])
         return [{"id": str(s.id), "label": f"{s.name} ({s.direction} {s.target})"}
                 for s in (await db.execute(select(SyncDefinition).where(SyncDefinition.active.is_(True)).order_by(SyncDefinition.name))).scalars()]
     if key == "WAREHOUSE_EXPORT":
-        if not _may(user, "reports.admin"):
-            raise SyncRefused(403, "Only report administrators run warehouse exports.")
+        if not _may(user, *TARGET_PERMS["WAREHOUSE_EXPORT"]):
+            raise SyncRefused(403, TARGET_REFUSAL["WAREHOUSE_EXPORT"])
         out = []
         for j, t in (await db.execute(select(ExportJob, ExportTarget).join(ExportTarget, ExportTarget.id == ExportJob.target_id)
                                       .order_by(ExportTarget.name, ExportJob.dataset))).all():

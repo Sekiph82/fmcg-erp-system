@@ -1135,10 +1135,10 @@ async def save_provider_credentials(provider: str, payload: dict, db: AsyncSessi
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @router.get("/console", dependencies=[Depends(require_permission("integrations", "view"))])
-async def integration_console(db: AsyncSession = Depends(get_db)):
+async def integration_console(db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     """Evidence-based health per connector, credential status (set / not set), mapping health, retry times."""
     from app.services import integration_console_service as console
-    return await console.overview(db)
+    return console.for_user(await console.overview(db), current_user)
 
 
 @router.get("/usage", dependencies=[Depends(require_permission("integrations", "view"))])

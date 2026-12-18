@@ -1,0 +1,3 @@
+✓ Compiled successfully in 90s
+Route (app)
+next build exit 0

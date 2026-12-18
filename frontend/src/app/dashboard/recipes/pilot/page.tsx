@@ -7,6 +7,7 @@ import { apiClient } from "@/lib/api";
 import { EntityPicker } from "@/components/EntityPicker";
 import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { ChainNav } from "@/components/formulab/ChainNav";
+import { useAuth } from "@/context/AuthContext";
 import { chainApi, errText, Measurement, PilotGate, PilotLimits, PilotRecord, PilotResult } from "@/lib/formulabChain";
 import { tx } from "@/lib/i18n/core";
 
@@ -18,6 +19,8 @@ const blankRow = { attribute: "", value: "", unit: "", spec_min: "", spec_max: "
 const verdictLabel = (v: string) => (v === "passed" ? tx("Passed") : v === "failed" ? tx("Failed") : tx("Passed with deviations"));
 
 function Pilot() {
+  const { hasExactPermission } = useAuth();   // the pilot API checks plain rights (require_permission): an _own_scope grant would get 403
+  const seesReleases = hasExactPermission("recipe.view");   // GET /recipes/formula-releases needs recipe.view; production viewers without it see the orders only
   const [limits, setLimits] = useState<PilotLimits | null>(null);
   const [limForm, setLimForm] = useState({ max_mass_kg: "", max_count_pcs: "" });
   const [rels, setRels] = useState<Rel[]>([]);
@@ -42,7 +45,7 @@ function Pilot() {
 
   const load = useCallback(() => {
     chainApi.limits().then((l) => { setLimits(l); setLimForm({ max_mass_kg: l.max_mass_kg, max_count_pcs: l.max_count_pcs }); }).catch(fail);
-    apiClient.get("/api/v1/recipes/formula-releases").then(async (r) => {
+    if (seesReleases) apiClient.get("/api/v1/recipes/formula-releases").then(async (r) => {
       const list: Rel[] = r.data;
       setRels(list);
       const g: Record<string, PilotGate> = {};
@@ -50,7 +53,7 @@ function Pilot() {
       setGates(g);
     }).catch(fail);
     apiClient.get("/api/v1/production/orders/", { params: { limit: 200 } }).then((r) => setOrders((r.data as Order[]).filter((o) => o.order_type === "PILOT"))).catch(fail);
-  }, []);
+  }, [seesReleases]);
   useEffect(() => { load(); }, [load]);
 
   const createOrder = async () => {
@@ -115,19 +118,19 @@ function Pilot() {
         <section className="bg-white rounded-xl border p-4 space-y-2" aria-labelledby="pl-lim" data-testid="pilot-limits">
           <h2 id="pl-lim" className="font-semibold text-gray-800">{tx("Largest pilot batch")}</h2>
           <p>{tx("Up to {kg} kg, or {pcs} pieces for count units.", { kg: limits.max_mass_kg, pcs: limits.max_count_pcs })} {limits.is_default && <span className="text-gray-500">{tx("(company default)")}</span>}</p>
-          <PermissionGuard permission="quality.approve">
+          {hasExactPermission("quality.approve") && (
             <div className="flex flex-wrap items-end gap-2">
               <div><label htmlFor="lim-kg" className="text-xs font-medium text-gray-600">{tx("Maximum kg")}</label>
                 <input id="lim-kg" inputMode="decimal" className="mt-1 block border rounded px-2 py-1 w-28" value={limForm.max_mass_kg} onChange={(e) => setLimForm({ ...limForm, max_mass_kg: e.target.value })} /></div>
               <div><label htmlFor="lim-pcs" className="text-xs font-medium text-gray-600">{tx("Maximum pieces")}</label>
                 <input id="lim-pcs" inputMode="numeric" className="mt-1 block border rounded px-2 py-1 w-28" value={limForm.max_count_pcs} onChange={(e) => setLimForm({ ...limForm, max_count_pcs: e.target.value })} /></div>
-              <button onClick={saveLimits} className="border border-indigo-700 text-indigo-700 rounded px-3 py-1.5">{tx("Save limits")}</button>
+              <button onClick={saveLimits} data-testid="m52-quality-approve" className="border border-indigo-700 text-indigo-700 rounded px-3 py-1.5">{tx("Save limits")}</button>
             </div>
-          </PermissionGuard>
+          )}
         </section>
       )}
 
-      <section aria-labelledby="pl-rel" className="space-y-2">
+      {seesReleases && <section data-testid="m52-recipe-view" aria-labelledby="pl-rel" className="space-y-2">
         <h2 id="pl-rel" className="font-semibold text-gray-800">{tx("Imported releases")}</h2>
         {rels.length === 0 && <p className="text-gray-500">{tx("No formula release imported yet.")}</p>}
         {rels.map((r) => {
@@ -142,11 +145,11 @@ function Pilot() {
               <PermissionGuard permission="production.create">
                 {r.recipe_status !== "OBSOLETE" && <button onClick={() => { setErr(null); setCf({ planned_quantity: "", uom: "KG", target_warehouse_id: "", source_warehouse_id: "" }); setCreate(r); }} className="ml-auto bg-indigo-700 text-white rounded px-3 py-1.5">{tx("New pilot order")}</button>}
               </PermissionGuard>
-              {g && !g.satisfied && <PermissionGuard permission="quality.approve"><button onClick={() => { setErr(null); setReason(""); setWaive(r); }} className="border border-gray-400 rounded px-3 py-1.5">{tx("Waive pilot")}</button></PermissionGuard>}
+              {g && !g.satisfied && hasExactPermission("quality.approve") && <button onClick={() => { setErr(null); setReason(""); setWaive(r); }} className="border border-gray-400 rounded px-3 py-1.5">{tx("Waive pilot")}</button>}
             </div>
           );
         })}
-      </section>
+      </section>}
 
       <section aria-labelledby="pl-ord" className="space-y-2">
         <h2 id="pl-ord" className="font-semibold text-gray-800">{tx("Pilot orders")}</h2>
@@ -190,10 +193,10 @@ function Pilot() {
               <input aria-label={tx("Scrap reason")} placeholder={tx("Scrap reason")} disabled={!!res} className="border rounded px-2 py-1.5" value={scrap.reason} onChange={(e) => setScrap({ ...scrap, reason: e.target.value })} />
               <input aria-label={tx("Notes")} placeholder={tx("Notes")} disabled={!!res} className="border rounded px-2 py-1.5" value={scrap.notes} onChange={(e) => setScrap({ ...scrap, notes: e.target.value })} />
             </div>
-            {!res && <PermissionGuard permission="production.edit"><button onClick={saveMeasurements} className="bg-indigo-700 text-white rounded px-3 py-1.5">{tx("Save measurements")}</button></PermissionGuard>}
+            {!res && hasExactPermission("production.edit") && <button onClick={saveMeasurements} className="bg-indigo-700 text-white rounded px-3 py-1.5">{tx("Save measurements")}</button>}
           </div>}
-          {loaded && !res && (
-            <PermissionGuard permission="quality.approve">
+          {loaded && !res && hasExactPermission("quality.approve") && (
+            <>
               <div className="border-t pt-3 flex flex-wrap items-end gap-2">
                 <div><label htmlFor="pl-verdict" className="text-xs font-medium text-gray-600">{tx("QA verdict")}</label>
                   <select id="pl-verdict" className="mt-1 block border rounded px-2 py-1.5" value={verdict} onChange={(e) => setVerdict(e.target.value)}>
@@ -202,7 +205,7 @@ function Pilot() {
                   <input id="pl-vnotes" className="mt-1 block w-full border rounded px-2 py-1.5" value={vnotes} onChange={(e) => setVnotes(e.target.value)} /></div>
                 <button onClick={approve} className="bg-emerald-700 text-white rounded px-3 py-1.5">{tx("Record QA verdict")}</button>
               </div>
-            </PermissionGuard>
+            </>
           )}
         </section>
       )}

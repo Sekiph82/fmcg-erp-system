@@ -239,6 +239,11 @@ async def test_console_manual_sync_for_data_sync_warehouse_export_and_calendar(m
             assert (await p.get("/api/v1/integrations/console/WAREHOUSE_EXPORT/sync-targets")).status_code == 403
             rows = {r["provider"]: r for r in (await a.get("/api/v1/integrations/console")).json()["connectors"]}
             assert rows["DATA_SYNC"]["needs_target"] and rows["WAREHOUSE_EXPORT"]["needs_target"] and not rows["CALENDAR_SYNC"]["needs_target"]
+            # the console does not offer a targeted connector to someone whose item list would be refused (no 403 from the screen)
+            assert rows["DATA_SYNC"]["can_sync"] and rows["WAREHOUSE_EXPORT"]["can_sync"]
+            prow = {r["provider"]: r for r in (await p.get("/api/v1/integrations/console")).json()["connectors"]}
+            assert not prow["DATA_SYNC"]["can_sync"] and not prow["WAREHOUSE_EXPORT"]["can_sync"]
+            assert prow["CALENDAR_SYNC"]["can_sync"] == rows["CALENDAR_SYNC"]["can_sync"]
 
             # data sync: a target is required; a person without the target's right is refused; the run is audited
             assert (await a.post("/api/v1/integrations/console/DATA_SYNC/sync")).status_code == 422

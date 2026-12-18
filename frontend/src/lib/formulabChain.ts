@@ -66,5 +66,6 @@ export const errText = (e: unknown): string => {
   const d = (e as { response?: { data?: { detail?: unknown } } }).response?.data?.detail;
   if (typeof d === "string") return d;
   if (d && typeof d === "object" && "message" in d) return String((d as { message: unknown }).message);
+  if (d && typeof d === "object" && typeof (d as { detail?: unknown }).detail === "string") return (d as { detail: string }).detail;   // {error, detail} of a 403
   return "Something went wrong.";
 };

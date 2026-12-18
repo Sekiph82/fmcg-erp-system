@@ -3,8 +3,9 @@
 // the brand manager resolves (active use of a withdrawn claim, label text update).
 import { useCallback, useEffect, useState } from "react";
 import { EntityPicker } from "@/components/EntityPicker";
-import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
+import { RequirePermission } from "@/components/PermissionGuard";
 import { ChainNav } from "@/components/formulab/ChainNav";
+import { useAuth } from "@/context/AuthContext";
 import { StabilityList } from "@/components/formulab/StabilityList";
 import { chainApi, errText, Claim, ClaimFlag } from "@/lib/formulabChain";
 import { tx } from "@/lib/i18n/core";
@@ -12,6 +13,8 @@ import { tx } from "@/lib/i18n/core";
 const kindLabel = (k: string) => (k === "withdrawn_use" ? tx("Withdrawn claim still in use") : k === "label_text_update" ? tx("Label text update needed") : k);
 
 function Claims() {
+  const { hasExactPermission } = useAuth();
+  const seesFlags = hasExactPermission("marketing.view");   // the flags list is the brand manager's (GET /claims/flags needs marketing.view)
   const [productId, setProductId] = useState("");
   const [withdrawn, setWithdrawn] = useState(false);
   const [claims, setClaims] = useState<Claim[] | null>(null);
@@ -24,7 +27,7 @@ function Claims() {
     if (!productId) { setClaims(null); return; }
     chainApi.claims(productId, withdrawn).then(setClaims).catch((e) => setErr(errText(e)));
   }, [productId, withdrawn]);
-  const loadFlags = useCallback(() => { chainApi.flags(status).then(setFlags).catch(() => setFlags(null)); }, [status]);
+  const loadFlags = useCallback(() => { if (seesFlags) chainApi.flags(status).then(setFlags).catch(() => setFlags(null)); }, [status, seesFlags]);
   useEffect(() => { loadFlags(); }, [loadFlags]);
 
   const resolve = async (f: ClaimFlag) => {
@@ -60,7 +63,7 @@ function Claims() {
         {productId && <><h3 className="font-medium text-gray-800 pt-2">{tx("Stability studies")}</h3><StabilityList productId={productId} /></>}
       </section>
 
-      <section className="bg-white rounded-xl border p-4 space-y-3" aria-labelledby="cl-flags">
+      {seesFlags && <section data-testid="m52-marketing-view" className="bg-white rounded-xl border p-4 space-y-3" aria-labelledby="cl-flags">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="cl-flags" className="font-semibold text-gray-800">{tx("Claim use flags")}</h2>
           <div><label htmlFor="cl-status" className="sr-only">{tx("Flag status")}</label>
@@ -73,10 +76,10 @@ function Claims() {
             <li key={f.id} className="py-2 flex flex-wrap items-center gap-3">
               <span className="px-2 rounded text-xs bg-amber-100 text-amber-800">{kindLabel(f.kind)}</span>
               <span className="text-gray-600">{f.surface}</span><span className="grow min-w-[12rem]">{f.detail}</span>
-              {f.status === "open" && <PermissionGuard permission="marketing.approve"><button onClick={() => resolve(f)} className="border border-indigo-700 text-indigo-700 rounded px-3 py-1">{tx("Resolve")}</button></PermissionGuard>}
+              {f.status === "open" && hasExactPermission("marketing.approve") && <button onClick={() => resolve(f)} className="border border-indigo-700 text-indigo-700 rounded px-3 py-1">{tx("Resolve")}</button>}
             </li>))}</ul>
         )}
-      </section>
+      </section>}
     </div>
   );
 }
