@@ -611,6 +611,7 @@ const ROW_FLOW = {
   "nav:documents#esign::esign.request": "VO-ER", "nav:documents#esign::esign.cancel": "VO-EC", "page:/dashboard/documents/templates::document_templates.approve": "VO-DT",
   "nav:inventory::inventory.receive_all": "VO-IR", "nav:inventory::inventory.dispatch_all": "VO-II", "nav:inventory::inventory.transfer_all": "VO-IT",
   "nav:quality#sds::quality.edit": "VO-SDS", "nav:marketing#brand-vault::marketing.edit": "VO-BV",
+  "page:/dashboard/recipes/pilot::production.edit": "VO-PLE", "page:/dashboard/recipes/pilot::quality.approve": "VO-PLQ",
 };
 let FLOW_CELLS = null;
 function flowProof(pid, rowId, cellKey) {
@@ -634,6 +635,7 @@ const ROW_OPEN = {
   "nav:sales#quotes::esign.cancel": { rowClick: ["M52-Q-0003", "Share"], fills: [["Cancel reason", "M52 synthetic reason"]] },
   "nav:documents#esign::esign.request": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.cancel": { clicks: ["DocuSign / Adobe Sign"], fills: [["Cancel reason", "M52 synthetic reason"]] },
   "nav:documents#esign::esign.view": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.admin": { clicks: ["DocuSign / Adobe Sign"] },
+  "page:/dashboard/recipes/pilot::production.edit": { clicks: ["Measurements and result"] },   // the form of the first pilot order (VO-PLE makes them)
   "nav:utility-management#iot::iot.ingest": { clicks: ["Ingest Data"] }, "nav:utility-management#iot::iot.configure": { clicks: ["+ Threshold"] },
   "page:/dashboard/quality/packaging-specs::quality.create": { clicks: ["M52-MAT-SLES"] }, "page:/dashboard/quality/packaging-specs::quality.approve": { clicks: ["M52-MAT-SLES"] },
   // logistics arrivals: pick the first shipment in the selector, then open the tab that holds the control; shipments: open the first row's "View POs & containers" dialog

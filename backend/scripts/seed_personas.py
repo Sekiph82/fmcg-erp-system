@@ -154,6 +154,9 @@ async def fixtures(db: AsyncSession) -> dict:
     company = await get_or_create(db, Company, {"short_code": "POVU-KE"}, {"name": "POVU Demo Kenya Ltd", "country": "Kenya", "base_currency": "KES", "is_active": True})
     global _PERSONA_COMPANY
     _PERSONA_COMPANY = company.id
+    # the personas' company is the default company: with several active companies only the default one falls back to the
+    # backend's .env provider keys (M60 N3), and the walk backends point those keys at the provider simulators
+    await db.execute(text("UPDATE companies SET is_default = (id = :c)"), {"c": company.id})
     wh = await get_or_create(db, Warehouse, {"code": "M52-WH-1"}, {"name": "POVU Demo Main Warehouse", "warehouse_type": WarehouseType.FINISHED_GOODS,
                                                                     "city": "Nairobi", "country": "Kenya", "company_id": company.id})
     shops = []
@@ -841,6 +844,13 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                      "visitor_name": "M52 Test Distributor", "visitor_email": "book-m52@example.com"})
         tokens["/book/manage/[token]"] = f"/book/manage/{BOOKING_MANAGE_TOKEN}"
 
+    async def g35_connectors_on():   # Gmail and the cloud warehouse export ship switched off (M60 G1b): an integrations admin turned them on for this company, so the mail (COM-1) and warehouse (DI-1/DI-2) flows run. Google Calendar stays off: the marketplace "Turn on" control shows on it
+        import json
+        from app.models.utilities import ConfigCategory
+        for provider in ("GMAIL_SYNC", "WAREHOUSE_EXPORT_CLOUD"):
+            cfg = await ensure(db, M["SystemConfig"], {"key": f"connector_enabled.{provider}"}, {"category": ConfigCategory.SYSTEM, "is_editable": False})
+            cfg.value = json.dumps({"enabled": True, "reason": "M52 walk: synthetic test stack", "by": admin.username if admin else None, "at": datetime.now(timezone.utc).isoformat()})
+
     tokens["company:a"], tokens["company:b"] = str(fx["company"].id), str(fx["company_b"].id)
     for name, fn in (("povu_products", povu_products), ("trip_stops", trip_stops), ("partner_orders", partner_orders), ("video_message", video_message), ("esign_ready_quote", esign_ready_quote),
                      ("quote_link", quote_link), ("deal_plan", deal_plan), ("landing_page", landing_page), ("business_card", business_card),
@@ -850,7 +860,8 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                      ("lead_form", lead_form), ("leave_type", leave_type), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media),
                      ("g31_bom", g31_bom), ("g31_recipe_draft", g31_recipe_draft), ("g31_npd", g31_npd), ("g31_states", g31_states), ("g31_quality", g31_quality),
                      ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports), ("g32_esign", g32_esign), ("g33_audit_supplier", g33_audit_supplier),
-                     ("g34_whatsapp", g34_whatsapp), ("g34_movement", g34_movement), ("g34_doc_template", g34_doc_template), ("g34_kb_members", g34_kb_members), ("g34_booking_manage", g34_booking_manage), ("g34_van_stock", g34_van_stock)):
+                     ("g34_whatsapp", g34_whatsapp), ("g34_movement", g34_movement), ("g34_doc_template", g34_doc_template), ("g34_kb_members", g34_kb_members), ("g34_booking_manage", g34_booking_manage), ("g34_van_stock", g34_van_stock),
+                     ("g35_connectors_on", g35_connectors_on)):
         await step(name, fn)
     return ids, tokens, report
 

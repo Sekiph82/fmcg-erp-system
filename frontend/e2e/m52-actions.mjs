@@ -146,7 +146,12 @@ export function makeVariants(CAT) {
     const parts = new Set();
     for (const a of String(label).split("|").map((s) => s.trim()).filter(Boolean)) {
       parts.add(a);
-      if (locale !== "en") { const tr = (CAT[locale] || {})[a] ?? index(locale).get(norm(a)); if (tr) parts.add(tr.replace(/[\s*…:.]+$/g, "")); }
+      if (locale !== "en") {
+        const look = (s) => (CAT[locale] || {})[s] ?? index(locale).get(norm(s));
+        const tr = look(a); if (tr) parts.add(tr.replace(/[\s*…:.]+$/g, ""));
+        const n = !tr && a.match(/^(.*\S)\s+(\d+)$/);   // a numbered row label ("Attribute 1" = `${tx("Attribute")} ${i + 1}`): translate the word, keep the number
+        const tb = n && look(n[1]); if (tb) parts.add(`${tb.replace(/[\s*…:.]+$/g, "")} ${n[2]}`);
+      }
     }
     return new RegExp([...parts].map((s) => esc(s).replace(/\\\{\w+\\\}/g, ".+?")).join("|"), "i");   // a catalogue placeholder ({total_amount}) matches the rendered value
   };

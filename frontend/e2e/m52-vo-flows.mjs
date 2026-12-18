@@ -101,13 +101,13 @@ export function addVoFlows(flow, C = {}) {
   ], { personas: ["admin"], setup: [["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU BOM to archive" }]] });
 
   // ------------------------------------------------------------ quality: SDS review reminders (each cell makes its own SDS due today)
-  // the sweep reminds every quality.edit holder once per record, so a parallel cell may have sent this record's reminder already:
+  // the sweep reminds every holder of the plain quality.edit right once per record (quality.edit_own_scope does not open the sweep), so a parallel cell may have sent this record's reminder already:
   // the readback is the persona's own notification, which exists either way
   flow("VO-SDS", "quality", "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)", [
     ["goto", "/dashboard/quality/sds"], ["act", "Send review reminders", { expect: "POST /api/v1/shelf-life/sds/review-sweep" }],
     ["expectLast", "\"notified\":"],
     ["api", "GET", "/api/v1/notifications/me?limit=100", { contains: "M52 {u} POVU SDS.pdf" }],
-  ], { personas: ["owner", "quality_manager"], setup: [["fixtureKeep", ["sds", "m52_fixture_sds_due.py", "{u}"]]] });
+  ], { personas: ["owner"], setup: [["fixtureKeep", ["sds", "m52_fixture_sds_due.py", "{u}"]]] });
 
   // ------------------------------------------------------------ marketing: Brand Vault sync (local Brand Vault server, see run_stack.md)
   flow("VO-BV", "mkt", "Brand Vault: Sync now runs one cycle against the local Brand Vault server and pushes the ERP's SKUs", [
@@ -115,4 +115,18 @@ export function addVoFlows(flow, C = {}) {
     ["expectLast", "\"configured\":true"], ["expectLast", "\"sku_push\""],
     ["api", "GET", "/api/v1/brand-vault/status", { absent: "\"last_sku_push_at\":null" }],
   ], { personas: ["owner", "cmo", "marketing_manager", "brand_manager", "trade_marketing_manager", "digital_marketing_manager"], lock: "brand-vault" });
+
+  // ------------------------------------------------------------ FormuLab pilot batches (each cell gets its own running PILOT order)
+  flow("VO-PLE", "mfg", "Pilot batch: measurements with units and limits are saved on a running pilot order and read back", [
+    ["goto", "/dashboard/recipes/pilot"], ["clickRow", "M52-PIL-{u}", "Measurements and result", { expect: "GET /api/v1/recipes/pilot/[0-9a-f-]+$" }],
+    ["fill", "Attribute 1", "ph"], ["fill", "Value 1", "6.8"], ["fill", "Unit 1", "pH"], ["fill", "Minimum 1", "6.0"], ["fill", "Maximum 1", "7.5"],
+    ["act", "Save measurements", { expect: "PUT /api/v1/recipes/pilot/[^/]+/measurements" }],
+    ["api", "GET", "/api/v1/recipes/pilot/{k:pil}", { contains: "\"attribute\":\"ph\"" }],
+  ], { personas: ["owner", "coo", "production_supervisor"], setup: [["fixtureKeep", ["pil", "m52_fixture_pilot_order.py", "{u}"]]] });
+  // the company's largest pilot batch: a setting of the whole company, so one cell at a time
+  flow("VO-PLQ", "mfg", "Pilot batch limits: QA saves the largest pilot batch and the limits read back", [
+    ["goto", "/dashboard/recipes/pilot"], ["fill", "Maximum kg", "260"], ["fill", "Maximum pieces", "2000"],
+    ["clickTid", "m52-quality-approve", { expect: "PUT /api/v1/recipes/pilot/limits" }],
+    ["api", "GET", "/api/v1/recipes/pilot/limits", { contains: "260" }],
+  ], { personas: ["owner", "ceo", "coo", "quality_officer"], lock: "pilot-limits" });
 }
