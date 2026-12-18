@@ -391,8 +391,8 @@ class Run {
         for (;;) { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (rx.test(t)) { this.L(`see API message "${tpl.slice(0, 80)}"`); return; } if (Date.now() - t0 > 12000) throw new Error(`API message "${tpl.slice(0, 80)}" not shown (UI: ${(await this.uiStatus()).slice(0, 140)})`); await sleep(400); }
       }
       case "expectNoText": { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (this.rx(a).test(t)) throw new Error(`text "${a}" is shown`); this.L(`no text "${a}"`); return; }
-      case "openRow": {   // open the list row (or card) that holds the marker; c.whole: the marker as a whole token (not inside a longer number such as PR-438909)
-        const rx = new RegExp(c?.whole ? `(?<![\\w-])${esc(this.x(a))}(?![\\w-])` : esc(this.x(a)), "i");
+      case "openRow": {   // open the list row (or card) that holds the marker; c.whole: the marker must start a word, not sit inside a longer number such as PR-438909 (no end check: a row's cell texts run together)
+        const rx = new RegExp(c?.whole ? `(?<![\\w-])${esc(this.x(a))}` : esc(this.x(a)), "i");
         const row = p.locator("tr, li, [role=row], article, [role=listitem], div.cursor-pointer, button[aria-expanded]").filter({ hasText: rx }).last();
         await row.waitFor({ state: "visible", timeout: 12000 }).catch(() => {});
         if (!(await row.count())) throw new Error(`no list row containing "${this.x(a)}"`);
