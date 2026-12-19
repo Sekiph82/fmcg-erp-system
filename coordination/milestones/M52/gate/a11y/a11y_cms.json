@@ -1,6 +1,6 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-12-14T16:53:12.442Z",
+ "updated": "2026-12-19T00:23:26.339Z",
  "cells": {
   "CMS-1@cmo|desktop.en": {
    "status": "PASS",
@@ -16,9 +16,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8d2svvp refill guide"
+    "2. fill \"New page title\" = M52 l2rq4j4 refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VS-1@cmo|desktop.en": {
@@ -35,9 +35,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8d8pxyc refill stations"
+    "2. fill \"New page title\" = M52 l2ucehf refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "BL-1@cmo|desktop.en": {
@@ -54,10 +54,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8dewwgj refill tips",
+    "2. fill \"New page title\" = M52 l2wi4cx refill tips",
     "3. select \"Page kind\" = Blog post"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "CMS-1@cmo|desktop.sw": {
@@ -74,9 +74,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8inwmwd refill guide"
+    "2. fill \"New page title\" = M52 muznz5z refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-1@cmo|desktop.sw": {
@@ -93,9 +93,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8j0p6j0 refill stations"
+    "2. fill \"New page title\" = M52 mv66j9k refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "BL-1@cmo|desktop.sw": {
@@ -112,10 +112,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8j9ftv9 refill tips",
+    "2. fill \"New page title\" = M52 mv8t4c5 refill tips",
     "3. select \"Page kind\" = Chapisho la blogu"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-1@cmo|desktop.tr": {
@@ -132,9 +132,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8nnf6l3 refill guide"
+    "2. fill \"New page title\" = M52 myvktm7 refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-1@cmo|desktop.tr": {
@@ -151,9 +151,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8nswvv3 refill stations"
+    "2. fill \"New page title\" = M52 myxyqlu refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "BL-1@cmo|desktop.tr": {
@@ -170,10 +170,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8nz1cck refill tips",
+    "2. fill \"New page title\" = M52 mz0x1tf refill tips",
     "3. select \"Page kind\" = Blog yazısı"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-1@cmo|mobile.en": {
@@ -190,9 +190,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8s3baxq refill guide"
+    "2. fill \"New page title\" = M52 l5qqo8s refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VS-1@cmo|mobile.en": {
@@ -209,9 +209,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8s8zkhs refill stations"
+    "2. fill \"New page title\" = M52 l5tretv refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "BL-1@cmo|mobile.en": {
@@ -228,10 +228,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8sfnzge refill tips",
+    "2. fill \"New page title\" = M52 l5wu5cb refill tips",
     "3. select \"Page kind\" = Blog post"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "CMS-1@cmo|mobile.sw": {
@@ -248,9 +248,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8we79rf refill guide"
+    "2. fill \"New page title\" = M52 n1x3ktv refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-1@cmo|mobile.sw": {
@@ -267,9 +267,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8wirama refill stations"
+    "2. fill \"New page title\" = M52 n1zed35 refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "BL-1@cmo|mobile.sw": {
@@ -286,10 +286,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8wo1awx refill tips",
+    "2. fill \"New page title\" = M52 n21zwyi refill tips",
     "3. select \"Page kind\" = Chapisho la blogu"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-1@cmo|mobile.tr": {
@@ -306,9 +306,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 911lsms refill guide"
+    "2. fill \"New page title\" = M52 n5k4o36 refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-1@cmo|mobile.tr": {
@@ -325,9 +325,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 9190njt refill stations"
+    "2. fill \"New page title\" = M52 n5mb38u refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "BL-1@cmo|mobile.tr": {
@@ -344,10 +344,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 91fbm0i refill tips",
+    "2. fill \"New page title\" = M52 n5oj6tf refill tips",
     "3. select \"Page kind\" = Blog yazısı"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-2@digital_marketing_manager|desktop.en": {
@@ -366,16 +366,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 a62gfgd AEO set",
+    "4. fill \"Set name\" = M52 lior9xy AEO set",
     "5. select \"Language\" = English",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 a62gfgd)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 lior9xy)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Configured AI provider (costs money)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VS-2@digital_marketing_manager|desktop.en": {
@@ -392,9 +392,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 a65bmhm conflict page"
+    "2. fill \"New page title\" = M52 lirisf2 conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "CMS-2@digital_marketing_manager|desktop.sw": {
@@ -413,16 +413,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 a6rjape AEO set",
+    "4. fill \"Set name\" = M52 nuk1t6z AEO set",
     "5. select \"Language\" = Kiingereza",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 a6rjape)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 nuk1t6z)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Mtoa huduma wa AI aliyesanidiwa (una gharama)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-2@digital_marketing_manager|desktop.sw": {
@@ -439,9 +439,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 a6upaho conflict page"
+    "2. fill \"New page title\" = M52 nunapij conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-2@digital_marketing_manager|desktop.tr": {
@@ -460,16 +460,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 a7jwdec AEO set",
+    "4. fill \"Set name\" = M52 nvjxxqy AEO set",
     "5. select \"Language\" = İngilizce",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 a7jwdec)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 nvjxxqy)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Yapılandırılmış yapay zeka sağlayıcısı (ücretli)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-2@digital_marketing_manager|desktop.tr": {
@@ -486,9 +486,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 a7n34x7 conflict page"
+    "2. fill \"New page title\" = M52 nvmtsuk conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-2@digital_marketing_manager|mobile.en": {
@@ -507,16 +507,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 a8ajyrv AEO set",
+    "4. fill \"Set name\" = M52 ljdhb9f AEO set",
     "5. select \"Language\" = English",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 a8ajyrv)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 ljdhb9f)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Configured AI provider (costs money)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VS-2@digital_marketing_manager|mobile.en": {
@@ -533,9 +533,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 a8dhb5q conflict page"
+    "2. fill \"New page title\" = M52 ljlbnq0 conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "CMS-2@digital_marketing_manager|mobile.sw": {
@@ -554,16 +554,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 a91jcye AEO set",
+    "4. fill \"Set name\" = M52 nwqs0wj AEO set",
     "5. select \"Language\" = Kiingereza",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 a91jcye)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 nwqs0wj)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Mtoa huduma wa AI aliyesanidiwa (una gharama)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-2@digital_marketing_manager|mobile.sw": {
@@ -580,9 +580,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 a94oaex conflict page"
+    "2. fill \"New page title\" = M52 nwtyjbc conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-2@digital_marketing_manager|mobile.tr": {
@@ -601,16 +601,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 a9s39v5 AEO set",
+    "4. fill \"Set name\" = M52 nxv3hel AEO set",
     "5. select \"Language\" = İngilizce",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 a9s39v5)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 nxv3hel)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Yapılandırılmış yapay zeka sağlayıcısı (ücretli)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-2@digital_marketing_manager|mobile.tr": {
@@ -627,9 +627,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 a9uxlj8 conflict page"
+    "2. fill \"New page title\" = M52 ny2phe6 conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-1|desktop.en": {
@@ -646,9 +646,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8e0jwr7 refill stations"
+    "2. fill \"New page title\" = M52 l3rrqy4 refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VS-2|desktop.en": {
@@ -665,9 +665,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8e60lwq conflict page"
+    "2. fill \"New page title\" = M52 l3u5vhr conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "CMS-1|desktop.en": {
@@ -684,9 +684,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8eb58zi refill guide"
+    "2. fill \"New page title\" = M52 l3wjigf refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "CMS-2|desktop.en": {
@@ -705,16 +705,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 8elar3v AEO set",
+    "4. fill \"Set name\" = M52 l3ykass AEO set",
     "5. select \"Language\" = English",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 8elar3v)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 l3ykass)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Configured AI provider (costs money)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "BL-1|desktop.en": {
@@ -731,10 +731,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8epa84i refill tips",
+    "2. fill \"New page title\" = M52 l41e9ai refill tips",
     "3. select \"Page kind\" = Blog post"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VS-1|desktop.sw": {
@@ -751,9 +751,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8vwa62m refill stations"
+    "2. fill \"New page title\" = M52 mw409h1 refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-2|desktop.sw": {
@@ -770,9 +770,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8w0q1h6 conflict page"
+    "2. fill \"New page title\" = M52 mw6olla conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-1|desktop.sw": {
@@ -789,9 +789,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8w4tu4b refill guide"
+    "2. fill \"New page title\" = M52 mwdre5p refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-2|desktop.sw": {
@@ -810,16 +810,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 8w91jv3 AEO set",
+    "4. fill \"Set name\" = M52 mwg0kdz AEO set",
     "5. select \"Language\" = Kiingereza",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 8w91jv3)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 mwg0kdz)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Mtoa huduma wa AI aliyesanidiwa (una gharama)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "BL-1|desktop.sw": {
@@ -836,10 +836,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 8wc49g7 refill tips",
+    "2. fill \"New page title\" = M52 mwo5c0h refill tips",
     "3. select \"Page kind\" = Chapisho la blogu"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-1|desktop.tr": {
@@ -856,9 +856,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 9dxix21 refill stations"
+    "2. fill \"New page title\" = M52 n97x7st refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-2|desktop.tr": {
@@ -875,9 +875,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 9e9y7qd conflict page"
+    "2. fill \"New page title\" = M52 n9a31aq conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-1|desktop.tr": {
@@ -894,9 +894,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 9epleho refill guide"
+    "2. fill \"New page title\" = M52 n9gfbqg refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-2|desktop.tr": {
@@ -915,16 +915,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 9eyehme AEO set",
+    "4. fill \"Set name\" = M52 n9jhfjx AEO set",
     "5. select \"Language\" = İngilizce",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 9eyehme)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 n9jhfjx)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Yapılandırılmış yapay zeka sağlayıcısı (ücretli)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "BL-1|desktop.tr": {
@@ -941,10 +941,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 9f3l9gg refill tips",
+    "2. fill \"New page title\" = M52 n9n88qh refill tips",
     "3. select \"Page kind\" = Blog yazısı"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-1|mobile.en": {
@@ -961,9 +961,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 9ussas2 refill stations"
+    "2. fill \"New page title\" = M52 lh39mss refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VS-2|mobile.en": {
@@ -980,9 +980,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 9uxxyyz conflict page"
+    "2. fill \"New page title\" = M52 lhakdvv conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "CMS-1|mobile.en": {
@@ -999,9 +999,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 9v2jlgc refill guide"
+    "2. fill \"New page title\" = M52 lhdz3h3 refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "CMS-2|mobile.en": {
@@ -1020,16 +1020,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 9v75tj4 AEO set",
+    "4. fill \"Set name\" = M52 lhgith6 AEO set",
     "5. select \"Language\" = English",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 9v75tj4)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 lhgith6)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Configured AI provider (costs money)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "BL-1|mobile.en": {
@@ -1046,10 +1046,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 9vb2tdv refill tips",
+    "2. fill \"New page title\" = M52 lhjyd0r refill tips",
     "3. select \"Page kind\" = Blog post"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VS-1|mobile.sw": {
@@ -1066,9 +1066,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 a9qgz9i refill stations"
+    "2. fill \"New page title\" = M52 nnxhjaa refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-2|mobile.sw": {
@@ -1085,9 +1085,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 a9ty855 conflict page"
+    "2. fill \"New page title\" = M52 no01b4m conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-1|mobile.sw": {
@@ -1104,9 +1104,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 a9xg6dj refill guide"
+    "2. fill \"New page title\" = M52 no28dgw refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-2|mobile.sw": {
@@ -1125,16 +1125,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 aa0ziif AEO set",
+    "4. fill \"Set name\" = M52 no465l8 AEO set",
     "5. select \"Language\" = Kiingereza",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 aa0ziif)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 no465l8)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Mtoa huduma wa AI aliyesanidiwa (una gharama)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "BL-1|mobile.sw": {
@@ -1151,10 +1151,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 aa3yxrd refill tips",
+    "2. fill \"New page title\" = M52 no7tb4i refill tips",
     "3. select \"Page kind\" = Chapisho la blogu"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-1|mobile.tr": {
@@ -1171,9 +1171,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 akph8m7 refill stations"
+    "2. fill \"New page title\" = M52 o2x3zut refill stations"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VS-2|mobile.tr": {
@@ -1190,9 +1190,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 aksx6n5 conflict page"
+    "2. fill \"New page title\" = M52 o2zu4os conflict page"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-1|mobile.tr": {
@@ -1209,9 +1209,9 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 akwtz6u refill guide"
+    "2. fill \"New page title\" = M52 o31sxpq refill guide"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "CMS-2|mobile.tr": {
@@ -1230,16 +1230,16 @@
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/marketing/seo-pro",
     "3. click \"AEO measurement\"",
-    "4. fill \"Set name\" = M52 al02y4f AEO set",
+    "4. fill \"Set name\" = M52 o33qel8 AEO set",
     "5. select \"Language\" = İngilizce",
-    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 al02y4f)",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock? (M52 o33qel8)",
     "7. fill \"Brand terms\" = POVU",
     "8. fill \"Brand domains\" = povu-demo.test",
     "9. fill \"Competitors\" = RivalSoap",
     "10. select \"Provider\" = Yapılandırılmış yapay zeka sağlayıcısı (ücretli)",
     "11. check \"I accept the provider terms and call cost for this set\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "BL-1|mobile.tr": {
@@ -1256,10 +1256,10 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 al2ydwx refill tips",
+    "2. fill \"New page title\" = M52 o36l441 refill tips",
     "3. select \"Page kind\" = Blog yazısı"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   }
  }

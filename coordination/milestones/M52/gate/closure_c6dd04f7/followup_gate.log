@@ -1,0 +1,468 @@
+candidate 4e0c516a tree_dirty=[] 2026-12-18T14:00:44+03:00
+== matrix regen 2026-12-18T14:00:49+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-18T14:01:11+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-18T14:01:21+03:00
+fixture g35_connectors_on: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== followup prep: drop cells of the changed screens and flows so they run again on this code 2026-12-18T14:07:06+03:00
+matrix cells dropped 1374; action/a11y cells dropped 192
+== flows 2026-12-18T14:07:09+03:00
+{"flow":"en.mobile.quote_link_sign","status":"FAIL","note":"no signer name field on the quote page (is the quote offered for signature?)","ms":3105}
+{"flow":"sw.desktop.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Lugha English Kiswahili Türkçe NUKUU YA BEI M52-Q-0001-sw-d Kwa Mama Njeri Du","ms":6486}
+{"flow":"sw.mobile.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Lugha English Kiswahili Türkçe NUKUU YA BEI M52-Q-0001-sw-m Kwa Mama Njeri Du","ms":5145}
+{"flow":"tr.desktop.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Dil English Kiswahili Türkçe FİYAT TEKLİFİ M52-Q-0001-tr-d Mama Njeri Duka iç","ms":5147}
+{"flow":"tr.mobile.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Dil English Kiswahili Türkçe FİYAT TEKLİFİ M52-Q-0001-tr-m Mama Njeri Duka iç","ms":5227}
+== actions (fixed flows) 2026-12-18T14:07:42+03:00
+{"flow":"COM-1@sales_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PLQ@quality_officer|mobile.sw","status":"PASS","reason":""}
+{"flow":"COM-1@sales_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PLQ@quality_officer|mobile.tr","status":"PASS","reason":""}
+{"flow":"COM-1@sales_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"COM-1@sales_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"COM-1@sales_manager|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1296,"FAIL":36}
+== a11y (fixed flows) 2026-12-18T14:24:15+03:00
+{"a11y":"VO-PLE@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1@sales_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLQ@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1@sales_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1312}
+== matrix: missing, non-PASS and visible-only cells 2026-12-18T14:28:29+03:00
+{"pid":"M52.S02.T045.P17","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P16","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P17","locale":"en","vpName":"mobile","ran":2,"PASS":2}
+TOTAL {"PASS":1404,"ACTION_VISIBLE_ONLY":54,"BLOCKED":204,"FAIL":12}
+matrix.json updated
+== matrix: second retry 2026-12-18T15:00:36+03:00
+{"pid":"S.ecommerce_manager","locale":"sw","vpName":"mobile","ran":1,"BLOCKED":1}
+{"pid":"S.ecommerce_manager","locale":"tr","vpName":"desktop","ran":1,"BLOCKED":1}
+{"pid":"S.ecommerce_manager","locale":"tr","vpName":"mobile","ran":1,"BLOCKED":1}
+TOTAL {"ACTION_VISIBLE_ONLY":54,"BLOCKED":204,"FAIL":12}
+matrix.json updated
+== audit 2026-12-18T15:13:52+03:00
+applicable 73872; with result 73872; WITHOUT result 0; orphan result keys 0 (deleted); statuses {"PASS":73602,"ACTION_VISIBLE_ONLY":54,"BLOCKED":204,"FAIL":12}
+closure target: without_result = 0, orphan_result_keys = 0
+applicable 73872; with result 73872; WITHOUT result 0; orphan result keys 0; statuses {"PASS":73602,"ACTION_VISIBLE_ONLY":54,"BLOCKED":204,"FAIL":12}
+closure target: without_result = 0, orphan_result_keys = 0
+== social-ads social (social/standard) 2026-12-18T15:14:31+03:00
+  PASS    social.youtube.video.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.youtube.short.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 2 of 500 posts; sample: Another post on this channel at 2026-12-27T04:54:00+00:00 (within 30 minutes).
+  PASS    social.youtube.(comments).moderate_reply.marketer mobile.tr - reply flow: draft, second-person approval, send; status "Yanıt gönderildi."
+  PASS    social.youtube.(comments).moderate_hide.marketer mobile.tr - status "Ağda gizlendi."
+  PASS    social.youtube.(comments).moderate_delete.marketer mobile.tr - status "Ağda silindi."
+== social-ads dmm (social/standard) 2026-12-18T18:54:10+03:00
+dmm desktop.en: Calendar tab shown; access-denied 0
+dmm desktop.sw: Calendar tab shown; access-denied 0
+dmm desktop.tr: Calendar tab shown; access-denied 0
+dmm mobile.en: Calendar tab shown; access-denied 0
+dmm mobile.sw: Calendar tab shown; access-denied 0
+dmm mobile.tr: Calendar tab shown; access-denied 0
+== social-ads ads (ads/standard) 2026-12-18T18:55:54+03:00
+  PASS    ads.tiktok.campaign.pause.marketer mobile.tr - Duraklatıldı.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer mobile.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | kimlik 7000001269 DISABLE └ Ad group M52673xemtr POVU tiktok – Ad group (povu-b74fb5ff16) ki
+  PASS    ads.tiktok.campaign.reconcile.marketer mobile.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - after the injected fault: Needs an approved resume request. Duraklat Only a running campaign can be paused. Bütçe onayı iste No new budget v
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer mobile.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+== social-ads ads-formats (ads/standard) 2026-12-18T19:23:47+03:00
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verifie
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.tr - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.tr - review text: "Sağlayıcı bu reklamı reddetti: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.tr - shown: "The platform is rate limiting this account. Wait 20 s and try again after 8:25:38 PM."; expected 20 s
+== social-ads studio (ads/standard) 2026-12-18T20:25:19+03:00
+  PASS    studio.marketing_studio.campaign.link_assets.marketer mobile.tr - status "Bağlandı."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer mobile.tr - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer mobile.tr - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted mobile.tr - no Approve control shown
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver mobile.tr - status "be5f2a05: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer mobile.tr - the analytics card shows stored data or says nothing is estimated
+== social-ads audience (audience/standard) 2026-12-18T20:28:42+03:00
+  PASS    audience.tiktok.segment.platform_lookalike.marketer mobile.tr - status "Benzer kitle taslağı oluşturuldu; onaylayın ve eşitleyin."; draft card shows its tiktok lookalike parameters: true
+  FAIL    audience.tiktok.conversions.conversion_upload.marketer mobile.tr - status "TikTok dönüşümleri yüklendi (onaylı, hashlenmiş, kaynak başına bir kez)."; stored upload rows for tiktok: none
+  PASS    audience.tiktok.segment.consent_withdrawal_removes_member.marketer mobile.tr - status "Onay geri çekildi."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.tiktok.segment.no_raw_pii_in_provider_calls.marketer mobile.tr - provider call log: 94088 bytes, raw e-mail addresses found: 0
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer mobile.tr - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.tiktok.segment.delete_remote_audience.marketer mobile.tr - status "Hedef kitle silindi."
+== social-ads ads-tier (ads/development) 2026-12-18T20:59:18+03:00
+== linkedin tier mobile.en
+  PASS    ads.linkedin.campaign.write_below_standard_tier.marketer mobile.en - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+== linkedin tier mobile.sw
+  PASS    ads.linkedin.campaign.write_below_standard_tier.marketer mobile.sw - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+== linkedin tier mobile.tr
+  PASS    ads.linkedin.campaign.write_below_standard_tier.marketer mobile.tr - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+merged 3268 cells
+3270 cells {'PASS': 3240, 'FAIL': 27, 'BLOCKED': 1, 'PENDING': 2}
+== actions delegated 2026-12-18T21:03:22+03:00
+code: 4e0c516a501d749cdbb9f4c7186fc5764319f020 tree_dirty=false
+TOTAL {"PASS":1296,"FAIL":36}
+== followup done 2026-12-18T21:03:25+03:00
+end tree_dirty=[] 4e0c516a
+teardown done 2026-12-18T21:04:22+03:00
+candidate a9c04147 tree_dirty=[] 2026-12-18T21:15:03+03:00
+== matrix regen 2026-12-18T21:15:07+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-18T21:15:26+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-18T21:15:36+03:00
+fixture g35_claim_flag: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== followup2 prep: drop cells of the changed screens and flows so they run again on this code 2026-12-18T21:21:05+03:00
+matrix cells dropped 2256; action/a11y cells dropped 48
+== flows 2026-12-18T21:21:08+03:00
+{"flow":"en.desktop.quote_link_sign","status":"FAIL","note":"no signer name field on the quote page (is the quote offered for signature?)","ms":3840}
+{"flow":"en.mobile.quote_link_sign","status":"FAIL","note":"no signer name field on the quote page (is the quote offered for signature?)","ms":3103}
+== actions (fixed flows) 2026-12-18T21:21:19+03:00
+{"flow":"VO-BV@digital_marketing_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RCN@cto|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-BV@trade_marketing_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BV@digital_marketing_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RCN@cto|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-RCN@cto|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RCN@cto|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1350}
+== a11y (fixed flows) 2026-12-18T21:24:08+03:00
+{"a11y":"VO-BV@trade_marketing_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RCN@cto|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BV@digital_marketing_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RCN@cto|mobile.en","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1318}
+== matrix: missing, non-PASS and visible-only cells 2026-12-18T21:25:11+03:00
+{"pid":"M52.S02.T045.P17","locale":"tr","vpName":"mobile","ran":4,"PASS":4}
+{"pid":"M52.S02.T045.P17","locale":"tr","vpName":"desktop","ran":4,"PASS":4}
+{"pid":"M52.S02.T045.P17","locale":"sw","vpName":"desktop","ran":4,"PASS":4}
+TOTAL {"PASS":2294,"ACTION_VISIBLE_ONLY":40}
+matrix.json updated
+== matrix: second retry 2026-12-18T21:57:05+03:00
+{"pid":"S.production_manager","locale":"sw","vpName":"mobile","ran":1,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.production_manager","locale":"tr","vpName":"desktop","ran":1,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.production_manager","locale":"tr","vpName":"mobile","ran":1,"PASS":1}
+TOTAL {"ACTION_VISIBLE_ONLY":38,"PASS":2}
+matrix.json updated
+== audit 2026-12-18T21:58:58+03:00
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0 (deleted); statuses {"PASS":73912,"ACTION_VISIBLE_ONLY":38}
+closure target: without_result = 0, orphan_result_keys = 0
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0; statuses {"PASS":73912,"ACTION_VISIBLE_ONLY":38}
+closure target: without_result = 0, orphan_result_keys = 0
+== social-ads --domain social --network facebook --locale tr --viewport desktop (social/standard) 2026-12-18T21:59:52+03:00
+  PASS    social.facebook.story_photo.create_draft.restricted desktop.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.facebook.story_video.create_draft.restricted desktop.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 2 of 500 posts; sample: Another post on this channel at 2026-12-27T04:54:00+00:00 (within 30 minutes).
+  PASS    social.facebook.(comments).moderate_reply.marketer desktop.tr - reply flow: draft, second-person approval, send; status "Yanıt gönderildi."
+  PASS    social.facebook.(comments).moderate_hide.marketer desktop.tr - status "Ağda gizlendi."
+  PASS    social.facebook.(comments).moderate_delete.marketer desktop.tr - status "Ağda silindi."
+== social-ads --domain ads --network meta --locale sw --viewport mobile (ads/standard) 2026-12-18T22:10:39+03:00
+  PASS    ads.meta.campaign.pause.marketer mobile.sw - Imesimamishwa.
+  PASS    ads.meta.campaign.edit_budget_new_version.marketer mobile.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | eative M52d5khcmsw POVU meta – Ad creative (povu-985f955283) kitambulisho 2381003 
+  PASS    ads.meta.campaign.reconcile.marketer mobile.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer mobile.sw - after the injected fault: eeds an approved resume request. Sitisha Only a running campaign can be paused. Omba idhini ya bajeti No new budge
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer mobile.sw - fault shown: true ("Meta: Permissions error"); retry created the nodes: true
+  PASS    ads.meta.campaign.reporting_sync_shown.marketer mobile.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 2 meta campaign(s) from the sync, each shown as a Meta row
+== social-ads --domain audience --locale en,sw,tr --viewport desktop,mobile (audience/standard) 2026-12-18T22:12:48+03:00
+[2m  - waiting for locator('div.border.rounded.p-3').filter({ hasText: 'POVU M52 mobile.tr main' }).filter({ hasText: 'TikTok' }).filter({ hasNotText: /lookalike d|lookalike ratio|lookalike size|predictive audience in/i }).first().getByRole('button', { name: 'Önizleme', exact: true })[22m
+
+    at User.click (<home>\Desktop\fmcg-erp-sy
+  FAIL    audience.tiktok.segment.create_sync_draft.marketer mobile.tr - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('div.border.rounded.p-3').filter({ hasTe
+merged 3270 cells
+3270 cells {'PASS': 3238, 'FAIL': 32}
+== actions delegated 2026-12-18T22:48:24+03:00
+code: a9c041471dd12558c4ec1e26ab7da3465aa1701f tree_dirty=true
+TOTAL {"PASS":1350}
+== followup done 2026-12-18T22:48:27+03:00
+end tree_dirty=[?? backend/scripts/m52_fixture_claim_flag.py ] a9c04147
+teardown done 2026-12-18T22:49:05+03:00
+candidate 9398038c tree_dirty=[] 2026-12-18T22:51:12+03:00
+== matrix regen 2026-12-18T22:51:17+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-18T22:51:36+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-18T22:51:46+03:00
+fixture g35_claim_flag: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== flows (non-PASS only) 2026-12-18T22:57:10+03:00
+{"flow":"en.desktop.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Language English Kiswahili Türkçe QUOTATION M52-Q-0001-en-d For Mama Njeri Du","ms":11658}
+{"flow":"en.mobile.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Language English Kiswahili Türkçe QUOTATION M52-Q-0001-en-m For Mama Njeri Du","ms":5355}
+== actions (new flows) 2026-12-18T22:57:32+03:00
+{"flow":"VO-PLV@planner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PLV@production_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PLV@planner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PLV@production_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PLV@planner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PLV@production_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PLV@planner|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1422}
+== a11y (new flows) 2026-12-18T23:18:54+03:00
+{"a11y":"VO-PLV@production_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLV@planner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLV@production_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLV@planner|mobile.en","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1342}
+== matrix: non-PASS and visible-only cells 2026-12-18T23:26:24+03:00
+{"pid":"S.production_manager","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.production_manager","locale":"sw","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"S.production_manager","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+TOTAL {"PASS":38}
+matrix.json updated
+== audit 2026-12-18T23:27:54+03:00
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0 (deleted); statuses {"PASS":73950}
+closure target: without_result = 0, orphan_result_keys = 0
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0; statuses {"PASS":73950}
+closure target: without_result = 0, orphan_result_keys = 0
+== social-ads --domain audience --locale en,sw,tr --viewport desktop,mobile (audience/standard) 2026-12-18T23:28:46+03:00
+  audience exception locator.evaluate: Timeout 25000ms exceeded.
+  FAIL    audience.tiktok.segment.create_sync_draft.marketer desktop.tr - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+== audience meta mobile.en
+   earlier meta sync of POVU M52 mobile.en main lookalike 0.01 (DRAFT) removed: 200
+== audience google mobile.en
+== audience linkedin mobile.en
+   earlier linkedin sync of POVU M52 mobile.en main lookalike predictive (DRAFT) removed: 200
+   earlier linkedin sync of POVU M52 mobile.en main lookalike predictive (DRAFT) removed: 200
+== audience tiktok mobile.en
+   earlier tiktok sync of POVU M52 mobile.en main lookalike BALANCED (DRAFT) removed: 200
+   earlier tiktok sync of POVU M52 mobile.en main lookalike BALANCED (DRAFT) removed: 200
+   earlier tiktok sync of POVU M52 mobile.en small (DRAFT) removed: 200
+== audience meta mobile.sw
+   earlier meta sync of POVU M52 mobile.sw main (READY) removed: 422
+  audience exception locator.evaluate: Timeout 25000ms exceeded.
+  FAIL    audience.meta.segment.create_sync_draft.marketer mobile.sw - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+== audience google mobile.sw
+== audience linkedin mobile.sw
+   earlier linkedin sync of POVU M52 mobile.sw main (READY) removed: 502
+  audience exception locator.evaluate: Timeout 25000ms exceeded.
+  FAIL    audience.linkedin.segment.create_sync_draft.marketer mobile.sw - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+== audience tiktok mobile.sw
+   earlier tiktok sync of POVU M52 mobile.sw small (DRAFT) removed: 200
+   earlier tiktok sync of POVU M52 mobile.sw main (READY) removed: 422
+  audience exception locator.evaluate: Timeout 25000ms exceeded.
+  FAIL    audience.tiktok.segment.create_sync_draft.marketer mobile.sw - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+== audience meta mobile.tr
+   earlier meta sync of POVU M52 mobile.tr main (READY) removed: 422
+  audience exception locator.evaluate: Timeout 25000ms exceeded.
+  FAIL    audience.meta.segment.create_sync_draft.marketer mobile.tr - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+== audience google mobile.tr
+== audience linkedin mobile.tr
+   earlier linkedin sync of POVU M52 mobile.tr main (READY) removed: 502
+  audience exception locator.evaluate: Timeout 25000ms exceeded.
+  FAIL    audience.linkedin.segment.create_sync_draft.marketer mobile.tr - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+== audience tiktok mobile.tr
+   earlier tiktok sync of POVU M52 mobile.tr small (DRAFT) removed: 200
+   earlier tiktok sync of POVU M52 mobile.tr main (READY) removed: 422
+  audience exception locator.evaluate: Timeout 25000ms exceeded.
+  FAIL    audience.tiktok.segment.create_sync_draft.marketer mobile.tr - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+merged 3270 cells
+3270 cells {'PASS': 3246, 'FAIL': 24}
+== followup done 2026-12-19T00:02:29+03:00
+end tree_dirty=[] 9398038c
+teardown done 2026-12-19T00:02:44+03:00
+candidate db9c7a18 tree_dirty=[] 2026-12-19T00:03:42+03:00
+== matrix regen 2026-12-19T00:03:45+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-19T00:03:52+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-19T00:03:57+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== social-ads --domain audience --locale en,sw,tr --viewport desktop,mobile (audience/standard) 2026-12-19T00:06:42+03:00
+== audience meta desktop.en
+  PASS    audience.meta.segment.reconcile_after_failure.marketer desktop.en - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience google desktop.en
+  PASS    audience.google.segment.reconcile_after_failure.marketer desktop.en - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience linkedin desktop.en
+  PASS    audience.linkedin.segment.reconcile_after_failure.marketer desktop.en - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience tiktok desktop.en
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer desktop.en - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience meta desktop.sw
+  PASS    audience.meta.segment.reconcile_after_failure.marketer desktop.sw - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience google desktop.sw
+  PASS    audience.google.segment.reconcile_after_failure.marketer desktop.sw - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience linkedin desktop.sw
+  PASS    audience.linkedin.segment.reconcile_after_failure.marketer desktop.sw - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience tiktok desktop.sw
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer desktop.sw - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience meta desktop.tr
+  PASS    audience.meta.segment.reconcile_after_failure.marketer desktop.tr - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience google desktop.tr
+  PASS    audience.google.segment.reconcile_after_failure.marketer desktop.tr - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience linkedin desktop.tr
+  PASS    audience.linkedin.segment.reconcile_after_failure.marketer desktop.tr - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience tiktok desktop.tr
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer desktop.tr - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience meta mobile.en
+  PASS    audience.meta.segment.reconcile_after_failure.marketer mobile.en - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience google mobile.en
+  PASS    audience.google.segment.reconcile_after_failure.marketer mobile.en - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience linkedin mobile.en
+  PASS    audience.linkedin.segment.reconcile_after_failure.marketer mobile.en - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience tiktok mobile.en
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer mobile.en - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience meta mobile.sw
+  PASS    audience.meta.segment.reconcile_after_failure.marketer mobile.sw - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience google mobile.sw
+  PASS    audience.google.segment.reconcile_after_failure.marketer mobile.sw - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience linkedin mobile.sw
+  PASS    audience.linkedin.segment.reconcile_after_failure.marketer mobile.sw - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience tiktok mobile.sw
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer mobile.sw - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience meta mobile.tr
+  PASS    audience.meta.segment.reconcile_after_failure.marketer mobile.tr - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience google mobile.tr
+  PASS    audience.google.segment.reconcile_after_failure.marketer mobile.tr - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+== audience linkedin mobile.tr
+  PASS    audience.linkedin.segment.reconcile_after_failure.marketer mobile.tr - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+== audience tiktok mobile.tr
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer mobile.tr - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+merged 3270 cells
+3270 cells {'PASS': 3270}
+== followup done 2026-12-19T00:43:39+03:00
+end tree_dirty=[] db9c7a18
+teardown done 2026-12-19T00:43:57+03:00
+candidate e2886ad9 tree_dirty=[] 2026-12-19T00:44:17+03:00
+== matrix regen 2026-12-19T00:44:20+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-19T00:44:28+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-19T00:44:32+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== actions (forced, all flows) 2026-12-19T00:46:52+03:00
+{"flow":"VO-SDS@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BV@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RCN@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PLE@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PLV@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-CLR@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PLQ@owner|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1421,"FAIL":1}
+== a11y (forced, all flows) 2026-12-19T01:49:50+03:00
+{"a11y":"VO-PLE@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLV@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-CLR@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLQ@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1341,"FAIL":1}
+== layout 2026-12-19T02:10:31+03:00
+layout 325/406
+layout 350/406
+layout 375/406
+layout 400/406
+LAYOUT 406 pages, 0 offending
+== actions delegated 2026-12-19T02:25:20+03:00
+code: e2886ad9f6dc1b3e772c3f70d1db572b34284953 tree_dirty=false
+TOTAL {"PASS":1421,"FAIL":1}
+== followup done 2026-12-19T02:25:21+03:00
+end tree_dirty=[] e2886ad9
+teardown done 2026-12-19T02:25:38+03:00
+candidate eea48a38 tree_dirty=[] 2026-12-19T02:26:08+03:00
+== matrix regen 2026-12-19T02:26:11+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-19T02:26:19+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-19T02:26:24+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== actions HR-1 (forced) 2026-12-19T02:28:42+03:00
+{"flow":"HR-1|desktop.sw","status":"FAIL","reason":"no list row containing \"5955\""}
+{"flow":"HR-1|desktop.tr","status":"FAIL","reason":"no list row containing \"5937\""}
+{"flow":"HR-1|mobile.en","status":"FAIL","reason":"no list row containing \"9100\""}
+{"flow":"HR-1|mobile.sw","status":"FAIL","reason":"no list row containing \"7122\""}
+{"flow":"HR-1|mobile.tr","status":"FAIL","reason":"no list row containing \"5499\""}
+TOTAL {"PASS":1416,"FAIL":6}
+== a11y HR-1, VO-PX (forced) 2026-12-19T02:30:33+03:00
+{"a11y":"VO-PX@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|mobile.en","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1342}
+== followup done 2026-12-19T02:31:08+03:00
+end tree_dirty=[] eea48a38
+teardown done 2026-12-19T02:31:21+03:00
+candidate c9f0fdf7 tree_dirty=[] 2026-12-19T02:31:57+03:00
+== matrix regen 2026-12-19T02:32:00+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-19T02:32:07+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-19T02:32:12+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== actions HR-1 (forced) 2026-12-19T02:34:28+03:00
+{"flow":"HR-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"HR-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"HR-1|mobile.en","status":"PASS","reason":""}
+{"flow":"HR-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"HR-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1422}
+== a11y HR-1, VO-PX (forced) 2026-12-19T02:35:13+03:00
+{"a11y":"VO-PX@finance_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|mobile.en","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1342}
+== followup done 2026-12-19T02:35:46+03:00
+end tree_dirty=[] c9f0fdf7
+teardown done 2026-12-19T02:36:00+03:00
+candidate 1b652e29 tree_dirty=[] 2026-12-19T02:37:18+03:00
+== matrix regen 2026-12-19T02:37:21+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-19T02:37:30+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-19T02:37:34+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== a11y sw,tr (forced, all flows) 2026-12-19T02:39:49+03:00
+{"a11y":"VO-PLE@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLV@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-CLR@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLQ@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1458}
+== actions AI-1 (ads phase) 2026-12-19T03:22:07+03:00
+{"flow":"AI-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-1|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1422}
+== a11y AI-1 (ads phase) 2026-12-19T03:22:46+03:00
+{"a11y":"AI-1|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1458}
+== followup done 2026-12-19T03:23:26+03:00
+end tree_dirty=[] 1b652e29
+teardown done 2026-12-19T03:23:41+03:00

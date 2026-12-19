@@ -1,13 +1,13 @@
 {
  "category": "4.19 Localization / mobile",
- "updated": "2026-12-16T06:02:24.005Z",
+ "updated": "2026-12-19T00:22:46.687Z",
  "cells": {
   "LM-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 56126,
+   "ms": 31151,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -20,7 +20,7 @@
     "after": "shots/LM-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-3|desktop.en": {
@@ -28,7 +28,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
-   "ms": 13655,
+   "ms": 9577,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
     "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
@@ -36,8 +36,8 @@
     "4. signed in as m52_owner in that browser",
     "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
     "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
-    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 61ybj03\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
-    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/bf929c02-f82a-4c46-b7c0-b30afd7f38bf -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 j0fd7ik\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/b87f9626-1a22-45bf-8b8e-ad43abacf5d2 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
     "9. inventory > Stock Entry (IN): click the product picker's camera button",
     "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
     "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
@@ -52,7 +52,7 @@
     "after": "shots/LM-3/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-1|desktop.sw": {
@@ -60,7 +60,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 52435,
+   "ms": 30077,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -73,7 +73,7 @@
     "after": "shots/LM-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-3|desktop.sw": {
@@ -81,7 +81,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
-   "ms": 14031,
+   "ms": 8606,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
     "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
@@ -89,8 +89,8 @@
     "4. signed in as m52_owner in that browser",
     "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
     "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
-    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 6i8nb68\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
-    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/c8ae7172-4bfd-40c1-b954-961f5d1cdcb6 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 jcbrxya\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/c4b25575-c388-451e-ace2-50c8aef0dbad -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
     "9. inventory > Stock Entry (IN): click the product picker's camera button",
     "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
     "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
@@ -105,7 +105,7 @@
     "after": "shots/LM-3/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-1|desktop.tr": {
@@ -113,7 +113,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 46251,
+   "ms": 43882,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -126,7 +126,7 @@
     "after": "shots/LM-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-3|desktop.tr": {
@@ -134,7 +134,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
-   "ms": 16876,
+   "ms": 10716,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
     "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
@@ -142,8 +142,8 @@
     "4. signed in as m52_owner in that browser",
     "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
     "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
-    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 6yynuag\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
-    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/7618971b-6963-4a1d-a3b6-e1dea3f4acce -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 jrf1ma5\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/c9073bdd-afb2-46c2-b806-82eb2b2158fa -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
     "9. inventory > Stock Entry (IN): click the product picker's camera button",
     "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
     "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
@@ -158,7 +158,7 @@
     "after": "shots/LM-3/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-1|mobile.en": {
@@ -166,7 +166,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 37956,
+   "ms": 37933,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -179,7 +179,7 @@
     "after": "shots/LM-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-3|mobile.en": {
@@ -187,7 +187,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
-   "ms": 16205,
+   "ms": 18022,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
     "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
@@ -195,8 +195,8 @@
     "4. signed in as m52_owner in that browser",
     "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
     "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
-    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 7e1jr8z\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
-    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/2ececc6c-41a1-4d38-932d-46d0fccdac6b -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 k5pf1qo\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/b8eb73a1-7bcc-4ac2-8cb8-845d83d75678 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
     "9. inventory > Stock Entry (IN): click the product picker's camera button",
     "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
     "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
@@ -211,7 +211,7 @@
     "after": "shots/LM-3/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-1|mobile.sw": {
@@ -219,7 +219,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 33115,
+   "ms": 72244,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -232,7 +232,7 @@
     "after": "shots/LM-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-3|mobile.sw": {
@@ -240,7 +240,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
-   "ms": 15149,
+   "ms": 30552,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
     "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
@@ -248,8 +248,8 @@
     "4. signed in as m52_owner in that browser",
     "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
     "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
-    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 7sy7vbi\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
-    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/fd83ba5b-f988-4191-a1c9-97def3cace49 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 km6nmz8\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/cb290a31-63fe-4651-8e89-5bc291a26486 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
     "9. inventory > Stock Entry (IN): click the product picker's camera button",
     "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
     "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
@@ -264,7 +264,7 @@
     "after": "shots/LM-3/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-1|mobile.tr": {
@@ -272,7 +272,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 35143,
+   "ms": 29426,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -285,7 +285,7 @@
     "after": "shots/LM-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "LM-3|mobile.tr": {
@@ -293,7 +293,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
-   "ms": 13945,
+   "ms": 8570,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
     "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
@@ -301,8 +301,8 @@
     "4. signed in as m52_owner in that browser",
     "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
     "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
-    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 865da2m\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
-    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/f8e6b761-0da7-42a2-a9c7-5e19556f2506 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 kwzgbaz\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/a5789970-fa68-4dac-b6c2-5cb400206869 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
     "9. inventory > Stock Entry (IN): click the product picker's camera button",
     "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
     "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
@@ -317,7 +317,7 @@
     "after": "shots/LM-3/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   }
  }

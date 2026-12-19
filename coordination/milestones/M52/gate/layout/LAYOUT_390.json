@@ -3,9 +3,9 @@
   "width": 390,
   "height": 844
  },
- "checked": 384,
+ "checked": 406,
  "offending_pages": 0,
- "updated": "2026-11-29T12:51:13.552Z",
+ "updated": "2026-12-18T23:25:20.476Z",
  "rules": [
   "scrollWidth <= innerWidth",
   "every visible button inside the viewport (horizontal scroll containers and the closed drawer excluded)",
@@ -197,22 +197,22 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/f1f715e8-1b7b-4a32-bf46-e7ac29e0380d": {
+  "/dashboard/bom/3770f3ee-77f5-41f6-8666-8805e79e0b79": {
    "screen": "page:/dashboard/bom/[id]",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/f1f715e8-1b7b-4a32-bf46-e7ac29e0380d/compliance": {
+  "/dashboard/bom/3770f3ee-77f5-41f6-8666-8805e79e0b79/compliance": {
    "screen": "page:/dashboard/bom/[id]/compliance",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/f1f715e8-1b7b-4a32-bf46-e7ac29e0380d/costing": {
+  "/dashboard/bom/3770f3ee-77f5-41f6-8666-8805e79e0b79/costing": {
    "screen": "page:/dashboard/bom/[id]/costing",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/f1f715e8-1b7b-4a32-bf46-e7ac29e0380d/explode": {
+  "/dashboard/bom/3770f3ee-77f5-41f6-8666-8805e79e0b79/explode": {
    "screen": "page:/dashboard/bom/[id]/explode",
    "status": "PASS",
    "offenders": []
@@ -552,13 +552,18 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/documents/f6fe65ea-081c-4e84-8644-9986d775b3fa": {
+  "/dashboard/documents/c38480e2-2dae-428a-973a-520612197f1b": {
    "screen": "page:/dashboard/documents/[id]",
    "status": "PASS",
    "offenders": []
   },
   "/dashboard/documents/new": {
    "screen": "page:/dashboard/documents/new",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/documents/templates": {
+   "screen": "page:/dashboard/documents/templates",
    "status": "PASS",
    "offenders": []
   },
@@ -604,6 +609,11 @@
   },
   "/dashboard/finance": {
    "screen": "nav:finance",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/finance/mpesa/ledger": {
+   "screen": "page:/dashboard/finance/mpesa/ledger",
    "status": "PASS",
    "offenders": []
   },
@@ -702,6 +712,16 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/handheld/approvals": {
+   "screen": "page:/dashboard/handheld/approvals",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/handheld/stock": {
+   "screen": "page:/dashboard/handheld/stock",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/help": {
    "screen": "nav:help",
    "status": "PASS",
@@ -754,6 +774,16 @@
   },
   "/dashboard/hr": {
    "screen": "nav:hr",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/hr/attendance-gate": {
+   "screen": "page:/dashboard/hr/attendance-gate",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/hr/attendance-reader": {
+   "screen": "nav:gate-reader",
    "status": "PASS",
    "offenders": []
   },
@@ -832,8 +862,18 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/integrations?tab=card-payments": {
+   "screen": "nav:integrations#card-payments",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/integrations?tab=console": {
    "screen": "nav:integrations#console",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/integrations?tab=costs": {
+   "screen": "nav:integrations#costs",
    "status": "PASS",
    "offenders": []
   },
@@ -844,11 +884,6 @@
   },
   "/dashboard/integrations?tab=logs": {
    "screen": "nav:integrations#logs",
-   "status": "PASS",
-   "offenders": []
-  },
-  "/dashboard/integrations?tab=marketing-sync": {
-   "screen": "nav:integrations#marketing-sync",
    "status": "PASS",
    "offenders": []
   },
@@ -1012,7 +1047,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/ads/d9d007f3-5c22-41b1-b203-75e41e7e7fa8": {
+  "/dashboard/marketing/ads/6d56e1d2-253f-4973-826c-05cb4c70b4a0": {
    "screen": "page:/dashboard/marketing/ads/[id]",
    "status": "PASS",
    "offenders": []
@@ -1022,7 +1057,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/brand-spend/d968d2e4-9e42-4836-9377-ad0ef8c24afb": {
+  "/dashboard/marketing/brand-spend/31a0d673-45cd-44e5-b9b2-f5e18674c8f1": {
    "screen": "page:/dashboard/marketing/brand-spend/[id]",
    "status": "PASS",
    "offenders": []
@@ -1032,7 +1067,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/campaigns/8043b9cf-08df-46a6-803e-9e379560e23b": {
+  "/dashboard/marketing/campaigns/6260dd51-be62-49a1-87a3-0f4a8aa12751": {
    "screen": "page:/dashboard/marketing/campaigns/[id]",
    "status": "PASS",
    "offenders": []
@@ -1057,7 +1092,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/influencers/b947724d-3121-42d2-8b9a-77f2d9a8eccd": {
+  "/dashboard/marketing/influencers/ac0dde47-cdc4-4a61-a138-efa6a0c1693d": {
    "screen": "page:/dashboard/marketing/influencers/[id]",
    "status": "PASS",
    "offenders": []
@@ -1067,7 +1102,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/promotions/1ff224cd-a9a6-49f4-bdea-6b16d574c91d": {
+  "/dashboard/marketing/promotions/8823d4f7-2ee1-4d8a-8511-2ee8d62a746a": {
    "screen": "page:/dashboard/marketing/promotions/[id]",
    "status": "PASS",
    "offenders": []
@@ -1077,7 +1112,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/segments/c5160835-5fa3-40f2-80e5-db49759a8d8f": {
+  "/dashboard/marketing/segments/572db49b-f5cf-4392-974b-5ccc72d7f7a0": {
    "screen": "page:/dashboard/marketing/segments/[id]",
    "status": "PASS",
    "offenders": []
@@ -1087,7 +1122,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/social-media/9cf1e3f1-6934-4dfa-b0d9-0317fd8fb158": {
+  "/dashboard/marketing/social-media/23fc2cd8-5ed1-4338-817c-384c22f0a16d": {
    "screen": "page:/dashboard/marketing/social-media/[id]",
    "status": "PASS",
    "offenders": []
@@ -1107,7 +1142,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/trade-spend/5549e917-1205-40e7-94f3-9518a77a2648": {
+  "/dashboard/marketing/trade-spend/e02b14ae-762c-487f-8c47-c4b8d89c8c06": {
    "screen": "page:/dashboard/marketing/trade-spend/[id]",
    "status": "PASS",
    "offenders": []
@@ -1117,7 +1152,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/visits/6f2929c0-ba9e-4c90-8d2a-7f7b36f696f3": {
+  "/dashboard/marketing/visits/e9d2a235-13e6-435f-8b82-b625bd6e1453": {
    "screen": "page:/dashboard/marketing/visits/[id]",
    "status": "PASS",
    "offenders": []
@@ -1139,6 +1174,11 @@
   },
   "/dashboard/marketing?tab=brand-spend": {
    "screen": "nav:marketing#brand-spend",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/marketing?tab=brand-vault": {
+   "screen": "nav:marketing#brand-vault",
    "status": "PASS",
    "offenders": []
   },
@@ -1252,7 +1292,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/npd/3cbe723a-aebf-4c6b-8cc2-246bd0e7c9f5": {
+  "/dashboard/npd/ccd83b31-9339-4d5e-acc0-30c8cac98a5b": {
    "screen": "page:/dashboard/npd/[id]",
    "status": "PASS",
    "offenders": []
@@ -1267,7 +1307,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/payroll/runs/0b809442-dd70-4acc-ba03-3b868b242f14": {
+  "/dashboard/payroll/runs/a9e81a74-153e-4787-a351-229db4d95909": {
    "screen": "page:/dashboard/payroll/runs/[id]",
    "status": "PASS",
    "offenders": []
@@ -1547,6 +1587,11 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/quality/packaging-specs": {
+   "screen": "page:/dashboard/quality/packaging-specs",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/quality?tab=allergen": {
    "screen": "nav:quality#allergen",
    "status": "PASS",
@@ -1577,6 +1622,11 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/quality?tab=kebs": {
+   "screen": "nav:quality#kebs",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/quality?tab=parameters": {
    "screen": "nav:quality#parameters",
    "status": "PASS",
@@ -1597,13 +1647,38 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/quality?tab=sds": {
+   "screen": "nav:quality#sds",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/recipes": {
    "screen": "nav:recipes",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/recipes/faf37968-44f1-46e8-991d-d280e2f651d4": {
+  "/dashboard/recipes/ceee4be0-b189-4260-8913-6ae2f19c0f38": {
    "screen": "page:/dashboard/recipes/[id]",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recipes/claims": {
+   "screen": "page:/dashboard/recipes/claims",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recipes/formula-releases": {
+   "screen": "page:/dashboard/recipes/formula-releases",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recipes/pilot": {
+   "screen": "page:/dashboard/recipes/pilot",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recipes/reconciliation": {
+   "screen": "page:/dashboard/recipes/reconciliation",
    "status": "PASS",
    "offenders": []
   },
@@ -1664,6 +1739,11 @@
   },
   "/dashboard/sales?tab=customers": {
    "screen": "nav:sales#customers",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/sales?tab=dealer-network": {
+   "screen": "nav:sales#dealer-network",
    "status": "PASS",
    "offenders": []
   },
@@ -1754,6 +1834,21 @@
   },
   "/dashboard/sales?tab=van-sales": {
    "screen": "nav:sales#van-sales",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/security/ecosystem-access": {
+   "screen": "page:/dashboard/security/ecosystem-access",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/security/ecosystem-sync": {
+   "screen": "page:/dashboard/security/ecosystem-sync",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shelf-life/retest-queue": {
+   "screen": "page:/dashboard/shelf-life/retest-queue",
    "status": "PASS",
    "offenders": []
   },
@@ -1909,6 +2004,21 @@
   },
   "/dashboard/utility-management?tab=water": {
    "screen": "nav:utility-management#water",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/van-sales/pos": {
+   "screen": "page:/dashboard/van-sales/pos",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/van-sales/reconciliation": {
+   "screen": "page:/dashboard/van-sales/reconciliation",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/van-sales/stock": {
+   "screen": "page:/dashboard/van-sales/stock",
    "status": "PASS",
    "offenders": []
   },

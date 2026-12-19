@@ -1,0 +1,116 @@
+fatal: not a git repository (or any of the parent directories): .git
+candidate c6dd04f7 tree_dirty=[] 2026-12-17T18:47:07+03:00
+== matrix regen 2026-12-17T18:47:10+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+fatal: not a git repository (or any of the parent directories): .git
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-17T18:47:26+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-17T18:47:30+03:00
+fixture g34_van_stock: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== flows 2026-12-17T18:49:52+03:00
+{"flow":"tr.mobile.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2568}
+{"flow":"tr.mobile.quote_link_sign","status":"BLOCKED","note":"the signer code is neither in the local visitor outbox nor in the backend log (M52_BACKEND_LOG): it cannot be read without a mail simulator","ms":2719}
+{"flow":"tr.mobile.docs_viewer","status":"PASS","note":"view recorded 200; text POVU belgesi Dil English Kiswahili Türkçe M52 POVU product ","ms":1533}
+{"flow":"tr.mobile.pay_link_mpesa","status":"PASS","note":"M-Pesa request 200; message \"Simülasyon: gerçek para aktarılmaz (M-Pesa henüz etkin değil).\"","ms":2173}
+{"flow":"tr.mobile.video_message_view","status":"PASS","note":"metadata 200; unknown token 404; page \"POVU intro For Amina Test Available until 12/31/\"","ms":1890}
+== matrix 2026-12-17T18:52:31+03:00
+{"pid":"M52.S02.T045.P49","locale":"sw","vpName":"mobile","ran":4,"PASS":4}
+{"pid":"M52.S02.T045.P49","locale":"tr","vpName":"desktop","ran":4,"PASS":4}
+{"pid":"M52.S02.T045.P49","locale":"tr","vpName":"mobile","ran":4,"PASS":4}
+TOTAL {"PASS":73062,"ACTION_VISIBLE_ONLY":30,"BLOCKED":522,"FAIL":126}
+matrix.json updated
+== retry 2026-12-18T07:45:44+03:00
+{"pid":"M52.S02.T045.P26","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P27","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P28","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+TOTAL {"BLOCKED":420,"FAIL":126,"PASS":102}
+matrix.json updated
+== audit 2026-12-18T08:23:00+03:00
+applicable 73740; with result 73740; WITHOUT result 0; orphan result keys 0 (deleted); statuses {"PASS":73164,"ACTION_VISIBLE_ONLY":30,"BLOCKED":420,"FAIL":126}
+closure target: without_result = 0, orphan_result_keys = 0
+applicable 73740; with result 73740; WITHOUT result 0; orphan result keys 0; statuses {"PASS":73164,"ACTION_VISIBLE_ONLY":30,"BLOCKED":420,"FAIL":126}
+closure target: without_result = 0, orphan_result_keys = 0
+== actions 2026-12-18T08:23:02+03:00
+{"flow":"VO-IR@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-II@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-IT@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SDS@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BV@owner|mobile.tr","status":"FAIL","reason":"control \"Sync now\" not found or disabled ()"}
+{"flow":"VO-PLE@owner|mobile.tr","status":"FAIL","reason":"field \"Attribute 1\" not found"}
+{"flow":"VO-PLQ@owner|mobile.tr","status":"FAIL","reason":"locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('m52-quality-approve').first() to be visible\u001b[22m\n"}
+TOTAL {"PASS":1236,"FAIL":120}
+== a11y 2026-12-18T09:16:44+03:00
+{"a11y":"VO-IT@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SDS@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BV@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLE@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1304,"FAIL":16}
+== layout 2026-12-18T09:34:02+03:00
+layout 325/406
+layout 350/406
+layout 375/406
+layout 400/406
+LAYOUT 406 pages, 0 offending
+== social-ads social (social/standard) 2026-12-18T09:49:07+03:00
+  PASS    social.youtube.video.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.youtube.short.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 0 of 270 posts; sample: 
+  BLOCKED social.youtube.(comments).moderate_reply.marketer mobile.tr - no published post with a network post id to hang comments on
+  BLOCKED social.youtube.(comments).moderate_hide.marketer mobile.tr - no published post with a network post id to hang comments on
+  BLOCKED social.youtube.(comments).moderate_delete.marketer mobile.tr - no published post with a network post id to hang comments on
+== social-ads dmm (social/standard) 2026-12-18T11:17:56+03:00
+dmm desktop.en: Calendar tab shown; access-denied 0
+dmm desktop.sw: Calendar tab shown; access-denied 0
+dmm desktop.tr: Calendar tab shown; access-denied 0
+dmm mobile.en: Calendar tab shown; access-denied 0
+dmm mobile.sw: Calendar tab shown; access-denied 0
+dmm mobile.tr: Calendar tab shown; access-denied 0
+== social-ads ads (ads/standard) 2026-12-18T11:19:29+03:00
+  PASS    ads.tiktok.campaign.pause.marketer mobile.tr - Duraklatıldı.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer mobile.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | kimlik 7000001268 DISABLE └ Ad group M52pw5d8mtr POVU tiktok – Ad group (povu-5cbd494342) ki
+  PASS    ads.tiktok.campaign.reconcile.marketer mobile.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - after the injected fault: Needs an approved resume request. Duraklat Only a running campaign can be paused. Bütçe onayı iste No new budget v
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer mobile.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+== social-ads ads-formats (ads/standard) 2026-12-18T11:45:06+03:00
+    at selectAccount (<home>\Desktop\fmcg-erp-system\frontend\e2e\social-ads-matrix.mjs:591:13)
+    at submittedDraft (<home>\Desktop\fmcg-erp-system\frontend\e2e\social-ads-
+  FAIL    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.tr - driver exception: locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+[2m  - waiting for locator('#acct') to be visible[22m
+
+== social-ads studio (ads/standard) 2026-12-18T12:50:15+03:00
+  PASS    studio.marketing_studio.campaign.link_assets.marketer mobile.tr - status "Bağlandı."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer mobile.tr - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer mobile.tr - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted mobile.tr - no Approve control shown
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver mobile.tr - status "36eb0e4e: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer mobile.tr - the analytics card shows stored data or says nothing is estimated
+== social-ads audience (audience/standard) 2026-12-18T12:54:26+03:00
+  PASS    audience.tiktok.segment.platform_lookalike.marketer mobile.tr - status "Benzer kitle taslağı oluşturuldu; onaylayın ve eşitleyin."; draft card shows its tiktok lookalike parameters: true
+  FAIL    audience.tiktok.conversions.conversion_upload.marketer mobile.tr - status "TikTok dönüşümleri yüklendi (onaylı, hashlenmiş, kaynak başına bir kez)."; stored upload rows for tiktok: none
+  PASS    audience.tiktok.segment.consent_withdrawal_removes_member.marketer mobile.tr - status "Onay geri çekildi."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.tiktok.segment.no_raw_pii_in_provider_calls.marketer mobile.tr - provider call log: 92989 bytes, raw e-mail addresses found: 0
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer mobile.tr - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.tiktok.segment.delete_remote_audience.marketer mobile.tr - status "Hedef kitle silindi."
+== social-ads ads-tier (ads/development) 2026-12-18T13:26:08+03:00
+== linkedin tier mobile.sw
+  FAIL    ads.linkedin.campaign.write_below_standard_tier.marketer mobile.sw - driver exception: locator.getAttribute: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52uf0
+== linkedin tier mobile.tr
+  PASS    ads.linkedin.campaign.write_below_standard_tier.marketer mobile.tr - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+merged 2946 cells
+3270 cells {'PASS': 2568, 'BLOCKED': 342, 'PENDING': 324, 'FAIL': 36}
+== actions delegated 2026-12-18T13:34:26+03:00
+code: dc0de5498f3b4a10b56f2dd998fb3a222f8dc427 tree_dirty=true
+TOTAL {"PASS":1236,"FAIL":120}
+== done 2026-12-18T13:34:28+03:00
+fatal: not a git repository (or any of the parent directories): .git
+end tree_dirty=[] dc0de549
+teardown done 2026-12-18T13:35:08+03:00

@@ -1,6 +1,6 @@
 {
  "category": "4.18 HR / payroll",
- "updated": "2026-12-14T16:53:12.444Z",
+ "updated": "2026-12-19T00:23:26.340Z",
  "cells": {
   "HR-2|desktop.en": {
    "status": "PASS",
@@ -18,11 +18,11 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 7546-01-04",
-    "5. fill \"End Date\" = 7546-01-07",
-    "6. fill \"Reason\" = M52 8xhs15y family visit"
+    "4. fill \"Start Date\" = 5430-08-04",
+    "5. fill \"End Date\" = 5430-08-07",
+    "6. fill \"Reason\" = M52 l5jcn8m family visit"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "HR-2|desktop.sw": {
@@ -41,11 +41,11 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 9483-07-04",
-    "5. fill \"End Date\" = 9483-07-07",
-    "6. fill \"Reason\" = M52 8xm1hcf family visit"
+    "4. fill \"Start Date\" = 7663-03-04",
+    "5. fill \"End Date\" = 7663-03-07",
+    "6. fill \"Reason\" = M52 n5866pf family visit"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "HR-2|desktop.tr": {
@@ -64,11 +64,11 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 7861-12-04",
-    "5. fill \"End Date\" = 7861-12-07",
-    "6. fill \"Reason\" = M52 8xrjdxx family visit"
+    "4. fill \"Start Date\" = 2968-03-04",
+    "5. fill \"End Date\" = 2968-03-07",
+    "6. fill \"Reason\" = M52 n5comxo family visit"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "HR-2|mobile.en": {
@@ -87,11 +87,11 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 7574-08-04",
-    "5. fill \"End Date\" = 7574-08-07",
-    "6. fill \"Reason\" = M52 8xw3ac6 family visit"
+    "4. fill \"Start Date\" = 5381-04-04",
+    "5. fill \"End Date\" = 5381-04-07",
+    "6. fill \"Reason\" = M52 l5n64w5 family visit"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "HR-2|mobile.sw": {
@@ -110,11 +110,11 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 6377-08-04",
-    "5. fill \"End Date\" = 6377-08-07",
-    "6. fill \"Reason\" = M52 8y143ll family visit"
+    "4. fill \"Start Date\" = 4464-03-04",
+    "5. fill \"End Date\" = 4464-03-07",
+    "6. fill \"Reason\" = M52 n5gx278 family visit"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "HR-2|mobile.tr": {
@@ -133,11 +133,11 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 8746-10-04",
-    "5. fill \"End Date\" = 8746-10-07",
-    "6. fill \"Reason\" = M52 8y5auky family visit"
+    "4. fill \"Start Date\" = 5501-09-04",
+    "5. fill \"End Date\" = 5501-09-07",
+    "6. fill \"Reason\" = M52 n5ko7cp family visit"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@finance_manager|desktop.en": {
@@ -154,15 +154,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 8c48dfb6-5420-495d-9f43-8195e416eb3d",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/8c48dfb6-5420-495d-9f43-8195e416eb3d/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/8c48dfb6-5420-495d-9f43-8195e416eb3d/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id fe42f023-72ba-4057-94dd-0e26addae6d9",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/fe42f023-72ba-4057-94dd-0e26addae6d9/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/fe42f023-72ba-4057-94dd-0e26addae6d9/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-291010 — October 2910",
+    "6. select \"Payroll Run\" = PR-287610 — October 2876",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "c9f0fdf7f5489b22276737299ac3d524404e2c4c",
    "tree_dirty": false
   },
   "VO-PRC@finance_manager|desktop.en": {
@@ -170,7 +170,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/2d8aadd9-76ec-4a51-a223-436e1e517c56",
+   "url": "/dashboard/payroll/runs/1eee8a9a-c831-4dd5-a387-0217b27162cd",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -178,10 +178,10 @@
     "a11y": "shots/VO-PRC_finance_manager/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 2d8aadd9-76ec-4a51-a223-436e1e517c56",
-    "2. open /dashboard/payroll/runs/2d8aadd9-76ec-4a51-a223-436e1e517c56"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 1eee8a9a-c831-4dd5-a387-0217b27162cd",
+    "2. open /dashboard/payroll/runs/1eee8a9a-c831-4dd5-a387-0217b27162cd"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PRA@finance_manager|desktop.en": {
@@ -189,7 +189,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/2831f05c-2f6b-43f9-accc-72e19e820dd8",
+   "url": "/dashboard/payroll/runs/c4e6b57b-9c53-464a-ae39-4ad870ad241b",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -197,13 +197,13 @@
     "a11y": "shots/VO-PRA_finance_manager/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 2831f05c-2f6b-43f9-accc-72e19e820dd8",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/2831f05c-2f6b-43f9-accc-72e19e820dd8/calculate -> 200",
-    "3. open /dashboard/payroll/runs/2831f05c-2f6b-43f9-accc-72e19e820dd8",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id c4e6b57b-9c53-464a-ae39-4ad870ad241b",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/c4e6b57b-9c53-464a-ae39-4ad870ad241b/calculate -> 200",
+    "3. open /dashboard/payroll/runs/c4e6b57b-9c53-464a-ae39-4ad870ad241b",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/2831f05c-2f6b-43f9-accc-72e19e820dd8 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/c4e6b57b-9c53-464a-ae39-4ad870ad241b -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PX@finance_manager|desktop.sw": {
@@ -220,15 +220,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 380b0fe0-2019-4426-96f8-9603a350e85f",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/380b0fe0-2019-4426-96f8-9603a350e85f/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/380b0fe0-2019-4426-96f8-9603a350e85f/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 03ea5dcc-e85e-4fc6-8d5b-e1b7b1190c39",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/03ea5dcc-e85e-4fc6-8d5b-e1b7b1190c39/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/03ea5dcc-e85e-4fc6-8d5b-e1b7b1190c39/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-584709 — September 5847",
+    "6. select \"Payroll Run\" = PR-355312 — December 3553",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@finance_manager|desktop.sw": {
@@ -236,7 +236,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/e9d77b77-8785-49ab-a4ed-cf5754d7ff0d",
+   "url": "/dashboard/payroll/runs/ae989cb9-2bb0-4fd6-8bb6-bad060e64ced",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -244,10 +244,10 @@
     "a11y": "shots/VO-PRC_finance_manager/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id e9d77b77-8785-49ab-a4ed-cf5754d7ff0d",
-    "2. open /dashboard/payroll/runs/e9d77b77-8785-49ab-a4ed-cf5754d7ff0d"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id ae989cb9-2bb0-4fd6-8bb6-bad060e64ced",
+    "2. open /dashboard/payroll/runs/ae989cb9-2bb0-4fd6-8bb6-bad060e64ced"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@finance_manager|desktop.sw": {
@@ -255,7 +255,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/8d46deba-fb89-49e8-896d-49073c543f91",
+   "url": "/dashboard/payroll/runs/40edb303-b2c6-40da-a66c-8f20cc3d36cd",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -263,13 +263,13 @@
     "a11y": "shots/VO-PRA_finance_manager/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 8d46deba-fb89-49e8-896d-49073c543f91",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/8d46deba-fb89-49e8-896d-49073c543f91/calculate -> 200",
-    "3. open /dashboard/payroll/runs/8d46deba-fb89-49e8-896d-49073c543f91",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 40edb303-b2c6-40da-a66c-8f20cc3d36cd",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/40edb303-b2c6-40da-a66c-8f20cc3d36cd/calculate -> 200",
+    "3. open /dashboard/payroll/runs/40edb303-b2c6-40da-a66c-8f20cc3d36cd",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/8d46deba-fb89-49e8-896d-49073c543f91 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/40edb303-b2c6-40da-a66c-8f20cc3d36cd -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@finance_manager|desktop.tr": {
@@ -286,15 +286,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id d7832b24-c061-4c3e-8479-4fff09bb303d",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/d7832b24-c061-4c3e-8479-4fff09bb303d/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/d7832b24-c061-4c3e-8479-4fff09bb303d/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id f552f94d-7094-44fe-bf4d-fd18c6fbf6b1",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/f552f94d-7094-44fe-bf4d-fd18c6fbf6b1/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/f552f94d-7094-44fe-bf4d-fd18c6fbf6b1/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-340410 — October 3404",
+    "6. select \"Payroll Run\" = PR-977007 — July 9770",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@finance_manager|desktop.tr": {
@@ -302,7 +302,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/c5b7c5cc-23a4-4e18-8de1-6a08343362e3",
+   "url": "/dashboard/payroll/runs/ad35c721-c00e-4969-80d7-6d637331c363",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -310,10 +310,10 @@
     "a11y": "shots/VO-PRC_finance_manager/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id c5b7c5cc-23a4-4e18-8de1-6a08343362e3",
-    "2. open /dashboard/payroll/runs/c5b7c5cc-23a4-4e18-8de1-6a08343362e3"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id ad35c721-c00e-4969-80d7-6d637331c363",
+    "2. open /dashboard/payroll/runs/ad35c721-c00e-4969-80d7-6d637331c363"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@finance_manager|desktop.tr": {
@@ -321,7 +321,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/c1be69f1-360c-41bf-8afb-53ba0be95f72",
+   "url": "/dashboard/payroll/runs/13fb75f2-d493-4533-89e8-ed22fb0551fb",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -329,13 +329,13 @@
     "a11y": "shots/VO-PRA_finance_manager/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id c1be69f1-360c-41bf-8afb-53ba0be95f72",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/c1be69f1-360c-41bf-8afb-53ba0be95f72/calculate -> 200",
-    "3. open /dashboard/payroll/runs/c1be69f1-360c-41bf-8afb-53ba0be95f72",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 13fb75f2-d493-4533-89e8-ed22fb0551fb",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/13fb75f2-d493-4533-89e8-ed22fb0551fb/calculate -> 200",
+    "3. open /dashboard/payroll/runs/13fb75f2-d493-4533-89e8-ed22fb0551fb",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/c1be69f1-360c-41bf-8afb-53ba0be95f72 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/13fb75f2-d493-4533-89e8-ed22fb0551fb -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@finance_manager|mobile.en": {
@@ -352,15 +352,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 40fddc6a-1934-4fc8-9064-fb03a7936165",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/40fddc6a-1934-4fc8-9064-fb03a7936165/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/40fddc6a-1934-4fc8-9064-fb03a7936165/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 2aa543f9-1d83-4ce3-8fb3-7a413e7f8564",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/2aa543f9-1d83-4ce3-8fb3-7a413e7f8564/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/2aa543f9-1d83-4ce3-8fb3-7a413e7f8564/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-524408 — August 5244",
+    "6. select \"Payroll Run\" = PR-492105 — May 4921",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "c9f0fdf7f5489b22276737299ac3d524404e2c4c",
    "tree_dirty": false
   },
   "VO-PRC@finance_manager|mobile.en": {
@@ -368,7 +368,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/83c849b5-36ee-409f-ba36-769a605ef258",
+   "url": "/dashboard/payroll/runs/d70159fd-7744-44ac-9f96-50a8d6ab7155",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -376,10 +376,10 @@
     "a11y": "shots/VO-PRC_finance_manager/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 83c849b5-36ee-409f-ba36-769a605ef258",
-    "2. open /dashboard/payroll/runs/83c849b5-36ee-409f-ba36-769a605ef258"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id d70159fd-7744-44ac-9f96-50a8d6ab7155",
+    "2. open /dashboard/payroll/runs/d70159fd-7744-44ac-9f96-50a8d6ab7155"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PRA@finance_manager|mobile.en": {
@@ -387,7 +387,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/8da70b13-f215-469a-bb31-5183ea69e50d",
+   "url": "/dashboard/payroll/runs/f7767048-a330-4ea7-aa6b-7fca82ebdcf8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -395,13 +395,13 @@
     "a11y": "shots/VO-PRA_finance_manager/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 8da70b13-f215-469a-bb31-5183ea69e50d",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/8da70b13-f215-469a-bb31-5183ea69e50d/calculate -> 200",
-    "3. open /dashboard/payroll/runs/8da70b13-f215-469a-bb31-5183ea69e50d",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id f7767048-a330-4ea7-aa6b-7fca82ebdcf8",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/f7767048-a330-4ea7-aa6b-7fca82ebdcf8/calculate -> 200",
+    "3. open /dashboard/payroll/runs/f7767048-a330-4ea7-aa6b-7fca82ebdcf8",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/8da70b13-f215-469a-bb31-5183ea69e50d -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/f7767048-a330-4ea7-aa6b-7fca82ebdcf8 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PX@finance_manager|mobile.sw": {
@@ -418,15 +418,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 95dcf11c-68b1-4b00-a396-568c395b0c4f",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/95dcf11c-68b1-4b00-a396-568c395b0c4f/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/95dcf11c-68b1-4b00-a396-568c395b0c4f/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 1f25ce2e-7293-4e50-bb84-94eaed962e51",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/1f25ce2e-7293-4e50-bb84-94eaed962e51/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/1f25ce2e-7293-4e50-bb84-94eaed962e51/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-730602 — February 7306",
+    "6. select \"Payroll Run\" = PR-333710 — October 3337",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@finance_manager|mobile.sw": {
@@ -434,7 +434,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/05f76e62-8254-424c-8d9f-14c97e16b14d",
+   "url": "/dashboard/payroll/runs/e6fe110d-2305-471a-a88e-8d6933c01a48",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -442,10 +442,10 @@
     "a11y": "shots/VO-PRC_finance_manager/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 05f76e62-8254-424c-8d9f-14c97e16b14d",
-    "2. open /dashboard/payroll/runs/05f76e62-8254-424c-8d9f-14c97e16b14d"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id e6fe110d-2305-471a-a88e-8d6933c01a48",
+    "2. open /dashboard/payroll/runs/e6fe110d-2305-471a-a88e-8d6933c01a48"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@finance_manager|mobile.sw": {
@@ -453,7 +453,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/ce1b13db-5db6-4dde-9e1b-4513d98228d5",
+   "url": "/dashboard/payroll/runs/b0560edc-8c82-4d27-8c73-e038d9dc8da7",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -461,13 +461,13 @@
     "a11y": "shots/VO-PRA_finance_manager/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id ce1b13db-5db6-4dde-9e1b-4513d98228d5",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/ce1b13db-5db6-4dde-9e1b-4513d98228d5/calculate -> 200",
-    "3. open /dashboard/payroll/runs/ce1b13db-5db6-4dde-9e1b-4513d98228d5",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id b0560edc-8c82-4d27-8c73-e038d9dc8da7",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/b0560edc-8c82-4d27-8c73-e038d9dc8da7/calculate -> 200",
+    "3. open /dashboard/payroll/runs/b0560edc-8c82-4d27-8c73-e038d9dc8da7",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/ce1b13db-5db6-4dde-9e1b-4513d98228d5 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/b0560edc-8c82-4d27-8c73-e038d9dc8da7 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@finance_manager|mobile.tr": {
@@ -484,15 +484,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id e7a8132b-1e61-4828-b076-e2bfa45e3780",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/e7a8132b-1e61-4828-b076-e2bfa45e3780/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/e7a8132b-1e61-4828-b076-e2bfa45e3780/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 17aa7472-29ec-404b-ae9b-2c9c7b243067",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/17aa7472-29ec-404b-ae9b-2c9c7b243067/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/17aa7472-29ec-404b-ae9b-2c9c7b243067/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-831906 — June 8319",
+    "6. select \"Payroll Run\" = PR-876002 — February 8760",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@finance_manager|mobile.tr": {
@@ -500,7 +500,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/c5f6fb96-afc7-48f4-a3bc-c04cd01f3595",
+   "url": "/dashboard/payroll/runs/e84e111f-e599-4911-828a-6560cc07f37f",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -508,10 +508,10 @@
     "a11y": "shots/VO-PRC_finance_manager/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id c5f6fb96-afc7-48f4-a3bc-c04cd01f3595",
-    "2. open /dashboard/payroll/runs/c5f6fb96-afc7-48f4-a3bc-c04cd01f3595"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id e84e111f-e599-4911-828a-6560cc07f37f",
+    "2. open /dashboard/payroll/runs/e84e111f-e599-4911-828a-6560cc07f37f"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@finance_manager|mobile.tr": {
@@ -519,7 +519,7 @@
    "reason": "",
    "persona": "finance_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/f67dbe98-fbf0-4de6-80e2-0a6204812611",
+   "url": "/dashboard/payroll/runs/8038e227-ec27-498d-8260-9bcf7d0e86bf",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -527,13 +527,13 @@
     "a11y": "shots/VO-PRA_finance_manager/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id f67dbe98-fbf0-4de6-80e2-0a6204812611",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/f67dbe98-fbf0-4de6-80e2-0a6204812611/calculate -> 200",
-    "3. open /dashboard/payroll/runs/f67dbe98-fbf0-4de6-80e2-0a6204812611",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 8038e227-ec27-498d-8260-9bcf7d0e86bf",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/8038e227-ec27-498d-8260-9bcf7d0e86bf/calculate -> 200",
+    "3. open /dashboard/payroll/runs/8038e227-ec27-498d-8260-9bcf7d0e86bf",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/f67dbe98-fbf0-4de6-80e2-0a6204812611 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/8038e227-ec27-498d-8260-9bcf7d0e86bf -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@hr_manager|desktop.en": {
@@ -550,15 +550,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 2b51e245-813b-44f7-a973-03aa1e46d0a2",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/2b51e245-813b-44f7-a973-03aa1e46d0a2/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/2b51e245-813b-44f7-a973-03aa1e46d0a2/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id a3af3774-f99d-4842-a4b9-5e9e815445f1",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/a3af3774-f99d-4842-a4b9-5e9e815445f1/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/a3af3774-f99d-4842-a4b9-5e9e815445f1/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-358810 — October 3588",
+    "6. select \"Payroll Run\" = PR-613305 — May 6133",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "c9f0fdf7f5489b22276737299ac3d524404e2c4c",
    "tree_dirty": false
   },
   "VO-PRC@hr_manager|desktop.en": {
@@ -566,7 +566,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/a74899ab-61b2-4ebc-9ec2-462d0866d8e3",
+   "url": "/dashboard/payroll/runs/643e8f90-717b-4563-9858-cb9832ada5dd",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -574,10 +574,10 @@
     "a11y": "shots/VO-PRC_hr_manager/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id a74899ab-61b2-4ebc-9ec2-462d0866d8e3",
-    "2. open /dashboard/payroll/runs/a74899ab-61b2-4ebc-9ec2-462d0866d8e3"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 643e8f90-717b-4563-9858-cb9832ada5dd",
+    "2. open /dashboard/payroll/runs/643e8f90-717b-4563-9858-cb9832ada5dd"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PRA@hr_manager|desktop.en": {
@@ -585,7 +585,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/f836f4c4-e17f-4c3e-a794-4d5239b85fc7",
+   "url": "/dashboard/payroll/runs/7a2578eb-8d5a-49ca-ba46-8c17dbc62432",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -593,13 +593,13 @@
     "a11y": "shots/VO-PRA_hr_manager/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id f836f4c4-e17f-4c3e-a794-4d5239b85fc7",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/f836f4c4-e17f-4c3e-a794-4d5239b85fc7/calculate -> 200",
-    "3. open /dashboard/payroll/runs/f836f4c4-e17f-4c3e-a794-4d5239b85fc7",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 7a2578eb-8d5a-49ca-ba46-8c17dbc62432",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/7a2578eb-8d5a-49ca-ba46-8c17dbc62432/calculate -> 200",
+    "3. open /dashboard/payroll/runs/7a2578eb-8d5a-49ca-ba46-8c17dbc62432",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/f836f4c4-e17f-4c3e-a794-4d5239b85fc7 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/7a2578eb-8d5a-49ca-ba46-8c17dbc62432 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PX@hr_manager|desktop.sw": {
@@ -616,15 +616,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 3fb04ad4-cdfe-45e8-a81a-486a806a9aaa",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/3fb04ad4-cdfe-45e8-a81a-486a806a9aaa/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/3fb04ad4-cdfe-45e8-a81a-486a806a9aaa/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 24a5e4b4-1564-4ead-9e21-49d037f1ddf7",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/24a5e4b4-1564-4ead-9e21-49d037f1ddf7/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/24a5e4b4-1564-4ead-9e21-49d037f1ddf7/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-663709 — September 6637",
+    "6. select \"Payroll Run\" = PR-376008 — August 3760",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@hr_manager|desktop.sw": {
@@ -632,7 +632,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/7e14b0ab-7b88-48df-a1b2-13830860d9e4",
+   "url": "/dashboard/payroll/runs/18528bd1-a998-4ba7-aa6d-337d82cc707b",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -640,10 +640,10 @@
     "a11y": "shots/VO-PRC_hr_manager/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 7e14b0ab-7b88-48df-a1b2-13830860d9e4",
-    "2. open /dashboard/payroll/runs/7e14b0ab-7b88-48df-a1b2-13830860d9e4"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 18528bd1-a998-4ba7-aa6d-337d82cc707b",
+    "2. open /dashboard/payroll/runs/18528bd1-a998-4ba7-aa6d-337d82cc707b"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@hr_manager|desktop.sw": {
@@ -651,7 +651,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/9271513c-5ddc-4e22-b192-c00a4ff9aa95",
+   "url": "/dashboard/payroll/runs/3600926f-213e-4907-a549-6996dbb4b468",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -659,13 +659,13 @@
     "a11y": "shots/VO-PRA_hr_manager/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 9271513c-5ddc-4e22-b192-c00a4ff9aa95",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/9271513c-5ddc-4e22-b192-c00a4ff9aa95/calculate -> 200",
-    "3. open /dashboard/payroll/runs/9271513c-5ddc-4e22-b192-c00a4ff9aa95",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 3600926f-213e-4907-a549-6996dbb4b468",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/3600926f-213e-4907-a549-6996dbb4b468/calculate -> 200",
+    "3. open /dashboard/payroll/runs/3600926f-213e-4907-a549-6996dbb4b468",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/9271513c-5ddc-4e22-b192-c00a4ff9aa95 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/3600926f-213e-4907-a549-6996dbb4b468 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@hr_manager|desktop.tr": {
@@ -682,15 +682,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 4a0401c8-d1c9-4988-a298-f5d79b3a2fdf",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/4a0401c8-d1c9-4988-a298-f5d79b3a2fdf/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/4a0401c8-d1c9-4988-a298-f5d79b3a2fdf/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id c2466092-336a-474a-9d7b-00ab6adf3705",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/c2466092-336a-474a-9d7b-00ab6adf3705/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/c2466092-336a-474a-9d7b-00ab6adf3705/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-516806 — June 5168",
+    "6. select \"Payroll Run\" = PR-583102 — February 5831",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@hr_manager|desktop.tr": {
@@ -698,7 +698,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/590be2ee-8afe-4a40-b2a4-50c8f4b7b4c2",
+   "url": "/dashboard/payroll/runs/331cfcc4-20dd-49d1-8bcc-15c8177f9de3",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -706,10 +706,10 @@
     "a11y": "shots/VO-PRC_hr_manager/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 590be2ee-8afe-4a40-b2a4-50c8f4b7b4c2",
-    "2. open /dashboard/payroll/runs/590be2ee-8afe-4a40-b2a4-50c8f4b7b4c2"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 331cfcc4-20dd-49d1-8bcc-15c8177f9de3",
+    "2. open /dashboard/payroll/runs/331cfcc4-20dd-49d1-8bcc-15c8177f9de3"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@hr_manager|desktop.tr": {
@@ -717,7 +717,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/faea17b7-5dc2-4d20-bd27-68b8708dcd29",
+   "url": "/dashboard/payroll/runs/d108f206-073a-4e44-a2ec-0f310edf3fe5",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -725,13 +725,13 @@
     "a11y": "shots/VO-PRA_hr_manager/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id faea17b7-5dc2-4d20-bd27-68b8708dcd29",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/faea17b7-5dc2-4d20-bd27-68b8708dcd29/calculate -> 200",
-    "3. open /dashboard/payroll/runs/faea17b7-5dc2-4d20-bd27-68b8708dcd29",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id d108f206-073a-4e44-a2ec-0f310edf3fe5",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/d108f206-073a-4e44-a2ec-0f310edf3fe5/calculate -> 200",
+    "3. open /dashboard/payroll/runs/d108f206-073a-4e44-a2ec-0f310edf3fe5",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/faea17b7-5dc2-4d20-bd27-68b8708dcd29 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/d108f206-073a-4e44-a2ec-0f310edf3fe5 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@hr_manager|mobile.en": {
@@ -748,15 +748,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 9c89ebc5-4e3f-4ead-bbf5-c73d08501634",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/9c89ebc5-4e3f-4ead-bbf5-c73d08501634/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/9c89ebc5-4e3f-4ead-bbf5-c73d08501634/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 4957b9ff-92b5-4d1e-b834-2ed0afce79a3",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/4957b9ff-92b5-4d1e-b834-2ed0afce79a3/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/4957b9ff-92b5-4d1e-b834-2ed0afce79a3/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-611707 — July 6117",
+    "6. select \"Payroll Run\" = PR-904308 — August 9043",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "c9f0fdf7f5489b22276737299ac3d524404e2c4c",
    "tree_dirty": false
   },
   "VO-PRC@hr_manager|mobile.en": {
@@ -764,7 +764,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/65a53537-cb27-47f4-b061-3ee91802fb90",
+   "url": "/dashboard/payroll/runs/c962bfdf-092a-4138-879f-0e76b2429ca0",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -772,10 +772,10 @@
     "a11y": "shots/VO-PRC_hr_manager/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 65a53537-cb27-47f4-b061-3ee91802fb90",
-    "2. open /dashboard/payroll/runs/65a53537-cb27-47f4-b061-3ee91802fb90"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id c962bfdf-092a-4138-879f-0e76b2429ca0",
+    "2. open /dashboard/payroll/runs/c962bfdf-092a-4138-879f-0e76b2429ca0"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PRA@hr_manager|mobile.en": {
@@ -783,7 +783,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/1deebcee-e530-4c8b-9b98-44d1ce9a761c",
+   "url": "/dashboard/payroll/runs/ac953a2b-509e-4a4e-ac89-f5eba88b5e85",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -791,13 +791,13 @@
     "a11y": "shots/VO-PRA_hr_manager/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 1deebcee-e530-4c8b-9b98-44d1ce9a761c",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/1deebcee-e530-4c8b-9b98-44d1ce9a761c/calculate -> 200",
-    "3. open /dashboard/payroll/runs/1deebcee-e530-4c8b-9b98-44d1ce9a761c",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id ac953a2b-509e-4a4e-ac89-f5eba88b5e85",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/ac953a2b-509e-4a4e-ac89-f5eba88b5e85/calculate -> 200",
+    "3. open /dashboard/payroll/runs/ac953a2b-509e-4a4e-ac89-f5eba88b5e85",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/1deebcee-e530-4c8b-9b98-44d1ce9a761c -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/ac953a2b-509e-4a4e-ac89-f5eba88b5e85 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PX@hr_manager|mobile.sw": {
@@ -814,15 +814,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 12c4464f-c1e8-4b84-a02e-911618643be6",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/12c4464f-c1e8-4b84-a02e-911618643be6/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/12c4464f-c1e8-4b84-a02e-911618643be6/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id ce51a8bb-f82a-410c-9429-c5cd26a08d1e",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/ce51a8bb-f82a-410c-9429-c5cd26a08d1e/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/ce51a8bb-f82a-410c-9429-c5cd26a08d1e/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-935901 — January 9359",
+    "6. select \"Payroll Run\" = PR-346407 — July 3464",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@hr_manager|mobile.sw": {
@@ -830,7 +830,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/5d962797-45eb-44bf-a98c-b3f6c9546400",
+   "url": "/dashboard/payroll/runs/29e21bb0-b300-40c3-8f1f-4469892b7ad3",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -838,10 +838,10 @@
     "a11y": "shots/VO-PRC_hr_manager/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 5d962797-45eb-44bf-a98c-b3f6c9546400",
-    "2. open /dashboard/payroll/runs/5d962797-45eb-44bf-a98c-b3f6c9546400"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 29e21bb0-b300-40c3-8f1f-4469892b7ad3",
+    "2. open /dashboard/payroll/runs/29e21bb0-b300-40c3-8f1f-4469892b7ad3"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@hr_manager|mobile.sw": {
@@ -849,7 +849,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/46894353-14f6-4336-b1c4-97d8e927f9f7",
+   "url": "/dashboard/payroll/runs/3f6d4a46-9226-4809-b362-d29f913e1141",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -857,13 +857,13 @@
     "a11y": "shots/VO-PRA_hr_manager/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 46894353-14f6-4336-b1c4-97d8e927f9f7",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/46894353-14f6-4336-b1c4-97d8e927f9f7/calculate -> 200",
-    "3. open /dashboard/payroll/runs/46894353-14f6-4336-b1c4-97d8e927f9f7",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 3f6d4a46-9226-4809-b362-d29f913e1141",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/3f6d4a46-9226-4809-b362-d29f913e1141/calculate -> 200",
+    "3. open /dashboard/payroll/runs/3f6d4a46-9226-4809-b362-d29f913e1141",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/46894353-14f6-4336-b1c4-97d8e927f9f7 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/3f6d4a46-9226-4809-b362-d29f913e1141 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@hr_manager|mobile.tr": {
@@ -880,15 +880,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id bc384eab-818f-4270-b7dd-9a6fc0b98926",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/bc384eab-818f-4270-b7dd-9a6fc0b98926/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/bc384eab-818f-4270-b7dd-9a6fc0b98926/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 04dc158b-f389-4674-a427-b4ef6806c90d",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/04dc158b-f389-4674-a427-b4ef6806c90d/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/04dc158b-f389-4674-a427-b4ef6806c90d/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-984207 — July 9842",
+    "6. select \"Payroll Run\" = PR-340007 — July 3400",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@hr_manager|mobile.tr": {
@@ -896,7 +896,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/ab5096c8-1508-4277-8a5c-8248736577b4",
+   "url": "/dashboard/payroll/runs/0eb3011c-a2f0-479c-a83a-775e873ac663",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -904,10 +904,10 @@
     "a11y": "shots/VO-PRC_hr_manager/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id ab5096c8-1508-4277-8a5c-8248736577b4",
-    "2. open /dashboard/payroll/runs/ab5096c8-1508-4277-8a5c-8248736577b4"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 0eb3011c-a2f0-479c-a83a-775e873ac663",
+    "2. open /dashboard/payroll/runs/0eb3011c-a2f0-479c-a83a-775e873ac663"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@hr_manager|mobile.tr": {
@@ -915,7 +915,7 @@
    "reason": "",
    "persona": "hr_manager",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/345bd27b-052b-46a5-abcd-c2c2c6aecee3",
+   "url": "/dashboard/payroll/runs/d4ccabe5-5fbf-4a7b-afde-94c8ce870d5d",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -923,13 +923,13 @@
     "a11y": "shots/VO-PRA_hr_manager/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 345bd27b-052b-46a5-abcd-c2c2c6aecee3",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/345bd27b-052b-46a5-abcd-c2c2c6aecee3/calculate -> 200",
-    "3. open /dashboard/payroll/runs/345bd27b-052b-46a5-abcd-c2c2c6aecee3",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id d4ccabe5-5fbf-4a7b-afde-94c8ce870d5d",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/d4ccabe5-5fbf-4a7b-afde-94c8ce870d5d/calculate -> 200",
+    "3. open /dashboard/payroll/runs/d4ccabe5-5fbf-4a7b-afde-94c8ce870d5d",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/345bd27b-052b-46a5-abcd-c2c2c6aecee3 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/d4ccabe5-5fbf-4a7b-afde-94c8ce870d5d -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "HR-1|desktop.en": {
@@ -947,10 +947,10 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. select \"Month *\" = October",
-    "4. fill \"Year\" = 4413"
+    "3. select \"Month *\" = June",
+    "4. fill \"Year\" = 5535"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "c9f0fdf7f5489b22276737299ac3d524404e2c4c",
    "tree_dirty": false
   },
   "VO-PX@owner|desktop.en": {
@@ -967,15 +967,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 1c1d52a4-9d4a-4843-b6df-3e15600d9bd5",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/1c1d52a4-9d4a-4843-b6df-3e15600d9bd5/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/1c1d52a4-9d4a-4843-b6df-3e15600d9bd5/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 13825017-830a-4173-8c24-e3b0a787f189",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/13825017-830a-4173-8c24-e3b0a787f189/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/13825017-830a-4173-8c24-e3b0a787f189/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-710501 — January 7105",
+    "6. select \"Payroll Run\" = PR-420702 — February 4207",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "c9f0fdf7f5489b22276737299ac3d524404e2c4c",
    "tree_dirty": false
   },
   "VO-PRC@owner|desktop.en": {
@@ -983,7 +983,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/08793542-9f6b-483e-8fdb-16d4f03bc9b7",
+   "url": "/dashboard/payroll/runs/c7b9ddbd-c4e4-476c-9243-439cb8fd68aa",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -991,10 +991,10 @@
     "a11y": "shots/VO-PRC_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 08793542-9f6b-483e-8fdb-16d4f03bc9b7",
-    "2. open /dashboard/payroll/runs/08793542-9f6b-483e-8fdb-16d4f03bc9b7"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id c7b9ddbd-c4e4-476c-9243-439cb8fd68aa",
+    "2. open /dashboard/payroll/runs/c7b9ddbd-c4e4-476c-9243-439cb8fd68aa"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PRA@owner|desktop.en": {
@@ -1002,7 +1002,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/c0c03c90-28f8-4c56-8ac5-2f8184f23c60",
+   "url": "/dashboard/payroll/runs/a9a36bf4-6604-4d05-8ddd-4e9944a6b7c2",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1010,13 +1010,13 @@
     "a11y": "shots/VO-PRA_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id c0c03c90-28f8-4c56-8ac5-2f8184f23c60",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/c0c03c90-28f8-4c56-8ac5-2f8184f23c60/calculate -> 200",
-    "3. open /dashboard/payroll/runs/c0c03c90-28f8-4c56-8ac5-2f8184f23c60",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id a9a36bf4-6604-4d05-8ddd-4e9944a6b7c2",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/a9a36bf4-6604-4d05-8ddd-4e9944a6b7c2/calculate -> 200",
+    "3. open /dashboard/payroll/runs/a9a36bf4-6604-4d05-8ddd-4e9944a6b7c2",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/c0c03c90-28f8-4c56-8ac5-2f8184f23c60 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/a9a36bf4-6604-4d05-8ddd-4e9944a6b7c2 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "HR-1|desktop.sw": {
@@ -1034,10 +1034,10 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. select \"Month *\" = December",
-    "4. fill \"Year\" = 5701"
+    "3. select \"Month *\" = June",
+    "4. fill \"Year\" = 8402"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@owner|desktop.sw": {
@@ -1054,15 +1054,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id ecc4c17d-39fe-4fe4-b299-e5c404766178",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/ecc4c17d-39fe-4fe4-b299-e5c404766178/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/ecc4c17d-39fe-4fe4-b299-e5c404766178/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 9ecff7dd-9f64-47e0-ab88-bc94acc8b26e",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/9ecff7dd-9f64-47e0-ab88-bc94acc8b26e/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/9ecff7dd-9f64-47e0-ab88-bc94acc8b26e/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-502910 — October 5029",
+    "6. select \"Payroll Run\" = PR-784210 — October 7842",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@owner|desktop.sw": {
@@ -1070,7 +1070,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/28c7bd05-9ada-419f-802f-b22938f49a71",
+   "url": "/dashboard/payroll/runs/9396b7aa-0229-4851-a39d-85716977067b",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1078,10 +1078,10 @@
     "a11y": "shots/VO-PRC_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 28c7bd05-9ada-419f-802f-b22938f49a71",
-    "2. open /dashboard/payroll/runs/28c7bd05-9ada-419f-802f-b22938f49a71"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 9396b7aa-0229-4851-a39d-85716977067b",
+    "2. open /dashboard/payroll/runs/9396b7aa-0229-4851-a39d-85716977067b"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@owner|desktop.sw": {
@@ -1089,7 +1089,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/d0182f5e-3cc8-4aed-88d1-932eba3f84d4",
+   "url": "/dashboard/payroll/runs/3fdc0e1f-6abd-46af-aeec-e3cce6ae1a00",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1097,13 +1097,13 @@
     "a11y": "shots/VO-PRA_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id d0182f5e-3cc8-4aed-88d1-932eba3f84d4",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/d0182f5e-3cc8-4aed-88d1-932eba3f84d4/calculate -> 200",
-    "3. open /dashboard/payroll/runs/d0182f5e-3cc8-4aed-88d1-932eba3f84d4",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 3fdc0e1f-6abd-46af-aeec-e3cce6ae1a00",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/3fdc0e1f-6abd-46af-aeec-e3cce6ae1a00/calculate -> 200",
+    "3. open /dashboard/payroll/runs/3fdc0e1f-6abd-46af-aeec-e3cce6ae1a00",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/d0182f5e-3cc8-4aed-88d1-932eba3f84d4 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/3fdc0e1f-6abd-46af-aeec-e3cce6ae1a00 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "HR-1|desktop.tr": {
@@ -1121,10 +1121,10 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. select \"Month *\" = June",
-    "4. fill \"Year\" = 9937"
+    "3. select \"Month *\" = December",
+    "4. fill \"Year\" = 6789"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@owner|desktop.tr": {
@@ -1141,15 +1141,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 6fbf35ea-2c3c-484b-ace7-354627aee1dd",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/6fbf35ea-2c3c-484b-ace7-354627aee1dd/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/6fbf35ea-2c3c-484b-ace7-354627aee1dd/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 91fc269d-438c-44c7-aa95-a23f01f580c5",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/91fc269d-438c-44c7-aa95-a23f01f580c5/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/91fc269d-438c-44c7-aa95-a23f01f580c5/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-962507 — July 9625",
+    "6. select \"Payroll Run\" = PR-376510 — October 3765",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@owner|desktop.tr": {
@@ -1157,7 +1157,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/9fe4e2f2-5f73-4191-9d72-c6cf13935c73",
+   "url": "/dashboard/payroll/runs/50b219f5-5e31-4fc7-a208-981c6d673ded",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1165,10 +1165,10 @@
     "a11y": "shots/VO-PRC_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 9fe4e2f2-5f73-4191-9d72-c6cf13935c73",
-    "2. open /dashboard/payroll/runs/9fe4e2f2-5f73-4191-9d72-c6cf13935c73"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 50b219f5-5e31-4fc7-a208-981c6d673ded",
+    "2. open /dashboard/payroll/runs/50b219f5-5e31-4fc7-a208-981c6d673ded"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@owner|desktop.tr": {
@@ -1176,7 +1176,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/06502f12-dcc0-4d5f-b400-ba13f95b0037",
+   "url": "/dashboard/payroll/runs/05816c7c-0103-4125-9581-f101f2a43f32",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1184,13 +1184,13 @@
     "a11y": "shots/VO-PRA_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 06502f12-dcc0-4d5f-b400-ba13f95b0037",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/06502f12-dcc0-4d5f-b400-ba13f95b0037/calculate -> 200",
-    "3. open /dashboard/payroll/runs/06502f12-dcc0-4d5f-b400-ba13f95b0037",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 05816c7c-0103-4125-9581-f101f2a43f32",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/05816c7c-0103-4125-9581-f101f2a43f32/calculate -> 200",
+    "3. open /dashboard/payroll/runs/05816c7c-0103-4125-9581-f101f2a43f32",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/06502f12-dcc0-4d5f-b400-ba13f95b0037 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/05816c7c-0103-4125-9581-f101f2a43f32 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "HR-1|mobile.en": {
@@ -1208,10 +1208,10 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. select \"Month *\" = January",
-    "4. fill \"Year\" = 4471"
+    "3. select \"Month *\" = April",
+    "4. fill \"Year\" = 7009"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "c9f0fdf7f5489b22276737299ac3d524404e2c4c",
    "tree_dirty": false
   },
   "VO-PX@owner|mobile.en": {
@@ -1228,15 +1228,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 1822e3fe-26b4-46a7-9953-b798a3e26151",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/1822e3fe-26b4-46a7-9953-b798a3e26151/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/1822e3fe-26b4-46a7-9953-b798a3e26151/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 0199ae85-6cd4-446c-853e-d5ff54f6e604",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/0199ae85-6cd4-446c-853e-d5ff54f6e604/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/0199ae85-6cd4-446c-853e-d5ff54f6e604/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-914912 — December 9149",
+    "6. select \"Payroll Run\" = PR-984408 — August 9844",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "c9f0fdf7f5489b22276737299ac3d524404e2c4c",
    "tree_dirty": false
   },
   "VO-PRC@owner|mobile.en": {
@@ -1244,7 +1244,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/848d077d-707c-4458-b67e-d27e63de9261",
+   "url": "/dashboard/payroll/runs/e2482331-c2b7-40f1-adbd-5e2052915db4",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1252,10 +1252,10 @@
     "a11y": "shots/VO-PRC_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 848d077d-707c-4458-b67e-d27e63de9261",
-    "2. open /dashboard/payroll/runs/848d077d-707c-4458-b67e-d27e63de9261"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id e2482331-c2b7-40f1-adbd-5e2052915db4",
+    "2. open /dashboard/payroll/runs/e2482331-c2b7-40f1-adbd-5e2052915db4"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PRA@owner|mobile.en": {
@@ -1263,7 +1263,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/0e865edc-066e-40d7-a7fe-0a79b7249dac",
+   "url": "/dashboard/payroll/runs/4eee49e5-1ca1-4102-83ca-f50721078126",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1271,13 +1271,13 @@
     "a11y": "shots/VO-PRA_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 0e865edc-066e-40d7-a7fe-0a79b7249dac",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/0e865edc-066e-40d7-a7fe-0a79b7249dac/calculate -> 200",
-    "3. open /dashboard/payroll/runs/0e865edc-066e-40d7-a7fe-0a79b7249dac",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 4eee49e5-1ca1-4102-83ca-f50721078126",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/4eee49e5-1ca1-4102-83ca-f50721078126/calculate -> 200",
+    "3. open /dashboard/payroll/runs/4eee49e5-1ca1-4102-83ca-f50721078126",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/0e865edc-066e-40d7-a7fe-0a79b7249dac -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/4eee49e5-1ca1-4102-83ca-f50721078126 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "HR-1|mobile.sw": {
@@ -1295,10 +1295,10 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. select \"Month *\" = July",
-    "4. fill \"Year\" = 6761"
+    "3. select \"Month *\" = December",
+    "4. fill \"Year\" = 4163"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@owner|mobile.sw": {
@@ -1315,15 +1315,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 3c9c1d69-eef2-4400-8c93-cd3473275abe",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/3c9c1d69-eef2-4400-8c93-cd3473275abe/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/3c9c1d69-eef2-4400-8c93-cd3473275abe/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id e79b445e-15d5-468c-a409-efca9d7c2c64",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/e79b445e-15d5-468c-a409-efca9d7c2c64/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/e79b445e-15d5-468c-a409-efca9d7c2c64/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-236908 — August 2369",
+    "6. select \"Payroll Run\" = PR-848909 — September 8489",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@owner|mobile.sw": {
@@ -1331,7 +1331,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/02741ee7-e5cd-4800-a538-8aa0228a97a1",
+   "url": "/dashboard/payroll/runs/866d8b09-22cd-4558-89d9-40dc0bb21103",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1339,10 +1339,10 @@
     "a11y": "shots/VO-PRC_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 02741ee7-e5cd-4800-a538-8aa0228a97a1",
-    "2. open /dashboard/payroll/runs/02741ee7-e5cd-4800-a538-8aa0228a97a1"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 866d8b09-22cd-4558-89d9-40dc0bb21103",
+    "2. open /dashboard/payroll/runs/866d8b09-22cd-4558-89d9-40dc0bb21103"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@owner|mobile.sw": {
@@ -1350,7 +1350,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/e77448dd-7eb8-430f-9727-53b9204d9bf4",
+   "url": "/dashboard/payroll/runs/7ec3803a-bba3-4429-9508-04c0fb450fdd",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1358,13 +1358,13 @@
     "a11y": "shots/VO-PRA_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id e77448dd-7eb8-430f-9727-53b9204d9bf4",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/e77448dd-7eb8-430f-9727-53b9204d9bf4/calculate -> 200",
-    "3. open /dashboard/payroll/runs/e77448dd-7eb8-430f-9727-53b9204d9bf4",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 7ec3803a-bba3-4429-9508-04c0fb450fdd",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/7ec3803a-bba3-4429-9508-04c0fb450fdd/calculate -> 200",
+    "3. open /dashboard/payroll/runs/7ec3803a-bba3-4429-9508-04c0fb450fdd",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/e77448dd-7eb8-430f-9727-53b9204d9bf4 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/7ec3803a-bba3-4429-9508-04c0fb450fdd -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "HR-1|mobile.tr": {
@@ -1382,10 +1382,10 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. select \"Month *\" = December",
-    "4. fill \"Year\" = 3726"
+    "3. select \"Month *\" = July",
+    "4. fill \"Year\" = 3533"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@owner|mobile.tr": {
@@ -1402,15 +1402,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id a8785d08-33af-4d51-9fee-a72add1fd1a9",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/a8785d08-33af-4d51-9fee-a72add1fd1a9/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/a8785d08-33af-4d51-9fee-a72add1fd1a9/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id f8e3db40-dec5-42db-8230-49f67ba7486d",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/f8e3db40-dec5-42db-8230-49f67ba7486d/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/f8e3db40-dec5-42db-8230-49f67ba7486d/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-925311 — November 9253",
+    "6. select \"Payroll Run\" = PR-508205 — May 5082",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@owner|mobile.tr": {
@@ -1418,7 +1418,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/4aae1d96-1b01-46a0-a927-66218ee466f3",
+   "url": "/dashboard/payroll/runs/1e7149ed-453d-4e10-a5d9-4f31c2223e19",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1426,10 +1426,10 @@
     "a11y": "shots/VO-PRC_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 4aae1d96-1b01-46a0-a927-66218ee466f3",
-    "2. open /dashboard/payroll/runs/4aae1d96-1b01-46a0-a927-66218ee466f3"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 1e7149ed-453d-4e10-a5d9-4f31c2223e19",
+    "2. open /dashboard/payroll/runs/1e7149ed-453d-4e10-a5d9-4f31c2223e19"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRA@owner|mobile.tr": {
@@ -1437,7 +1437,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Calculated payroll run approved on its page after the browser confirmation",
-   "url": "/dashboard/payroll/runs/9bd52b25-78ce-48eb-bb2c-87cf5259039e",
+   "url": "/dashboard/payroll/runs/5f6b4f79-2561-4d51-8a1c-c9792e9a6657",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1445,13 +1445,13 @@
     "a11y": "shots/VO-PRA_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 9bd52b25-78ce-48eb-bb2c-87cf5259039e",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/9bd52b25-78ce-48eb-bb2c-87cf5259039e/calculate -> 200",
-    "3. open /dashboard/payroll/runs/9bd52b25-78ce-48eb-bb2c-87cf5259039e",
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 5f6b4f79-2561-4d51-8a1c-c9792e9a6657",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs/5f6b4f79-2561-4d51-8a1c-c9792e9a6657/calculate -> 200",
+    "3. open /dashboard/payroll/runs/5f6b4f79-2561-4d51-8a1c-c9792e9a6657",
     "4. click \"testid m52-payroll-ke-approve\"",
-    "5. API GET /api/v1/payroll-ke/runs/9bd52b25-78ce-48eb-bb2c-87cf5259039e -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/payroll-ke/runs/5f6b4f79-2561-4d51-8a1c-c9792e9a6657 -> 200 contains \"APPROVED\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@payroll_officer|desktop.en": {
@@ -1468,15 +1468,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 68a47c54-52ca-4066-b85c-14a10861ded0",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/68a47c54-52ca-4066-b85c-14a10861ded0/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/68a47c54-52ca-4066-b85c-14a10861ded0/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 4f3a7971-a1fa-4282-aaab-2cb27a3fffc5",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/4f3a7971-a1fa-4282-aaab-2cb27a3fffc5/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/4f3a7971-a1fa-4282-aaab-2cb27a3fffc5/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-252706 — June 2527",
+    "6. select \"Payroll Run\" = PR-386611 — November 3866",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "c9f0fdf7f5489b22276737299ac3d524404e2c4c",
    "tree_dirty": false
   },
   "VO-PRC@payroll_officer|desktop.en": {
@@ -1484,7 +1484,7 @@
    "reason": "",
    "persona": "payroll_officer",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/d979d08f-044c-42e7-9d9b-e4636a2a495f",
+   "url": "/dashboard/payroll/runs/941468fa-42e0-4a6b-b7b8-41defbaf0773",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1492,10 +1492,10 @@
     "a11y": "shots/VO-PRC_payroll_officer/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id d979d08f-044c-42e7-9d9b-e4636a2a495f",
-    "2. open /dashboard/payroll/runs/d979d08f-044c-42e7-9d9b-e4636a2a495f"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 941468fa-42e0-4a6b-b7b8-41defbaf0773",
+    "2. open /dashboard/payroll/runs/941468fa-42e0-4a6b-b7b8-41defbaf0773"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PX@payroll_officer|desktop.sw": {
@@ -1512,15 +1512,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id a9eab76b-617f-43ea-bdd7-a0d08abd16af",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/a9eab76b-617f-43ea-bdd7-a0d08abd16af/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/a9eab76b-617f-43ea-bdd7-a0d08abd16af/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id df29e358-e166-4ccd-9134-d90e1a8da7c3",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/df29e358-e166-4ccd-9134-d90e1a8da7c3/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/df29e358-e166-4ccd-9134-d90e1a8da7c3/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-223908 — August 2239",
+    "6. select \"Payroll Run\" = PR-984412 — December 9844",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@payroll_officer|desktop.sw": {
@@ -1528,7 +1528,7 @@
    "reason": "",
    "persona": "payroll_officer",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/bf18f035-2b08-4a54-9b78-16d6b324e4af",
+   "url": "/dashboard/payroll/runs/301582a3-82f2-4e59-9bf9-1c23a1c1dc6c",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1536,10 +1536,10 @@
     "a11y": "shots/VO-PRC_payroll_officer/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id bf18f035-2b08-4a54-9b78-16d6b324e4af",
-    "2. open /dashboard/payroll/runs/bf18f035-2b08-4a54-9b78-16d6b324e4af"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 301582a3-82f2-4e59-9bf9-1c23a1c1dc6c",
+    "2. open /dashboard/payroll/runs/301582a3-82f2-4e59-9bf9-1c23a1c1dc6c"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@payroll_officer|desktop.tr": {
@@ -1556,15 +1556,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 2cd6e0ac-659f-4789-bdb8-370d820fb603",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/2cd6e0ac-659f-4789-bdb8-370d820fb603/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/2cd6e0ac-659f-4789-bdb8-370d820fb603/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 3450706a-c2d9-4f58-b318-6fac80b6b3d3",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/3450706a-c2d9-4f58-b318-6fac80b6b3d3/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/3450706a-c2d9-4f58-b318-6fac80b6b3d3/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-481805 — May 4818",
+    "6. select \"Payroll Run\" = PR-416502 — February 4165",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@payroll_officer|desktop.tr": {
@@ -1572,7 +1572,7 @@
    "reason": "",
    "persona": "payroll_officer",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/16d3e37f-2216-466d-af60-d9818e7ba17d",
+   "url": "/dashboard/payroll/runs/9cd44341-dbca-4245-98c2-04c43c51ad73",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1580,10 +1580,10 @@
     "a11y": "shots/VO-PRC_payroll_officer/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 16d3e37f-2216-466d-af60-d9818e7ba17d",
-    "2. open /dashboard/payroll/runs/16d3e37f-2216-466d-af60-d9818e7ba17d"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 9cd44341-dbca-4245-98c2-04c43c51ad73",
+    "2. open /dashboard/payroll/runs/9cd44341-dbca-4245-98c2-04c43c51ad73"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@payroll_officer|mobile.en": {
@@ -1600,15 +1600,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id ff9f9257-d7cb-420b-82b6-484cee4f38d9",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/ff9f9257-d7cb-420b-82b6-484cee4f38d9/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/ff9f9257-d7cb-420b-82b6-484cee4f38d9/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 871b36f9-dafc-471c-9386-a13f6ebfdf3f",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/871b36f9-dafc-471c-9386-a13f6ebfdf3f/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/871b36f9-dafc-471c-9386-a13f6ebfdf3f/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-308912 — December 3089",
+    "6. select \"Payroll Run\" = PR-888410 — October 8884",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "c9f0fdf7f5489b22276737299ac3d524404e2c4c",
    "tree_dirty": false
   },
   "VO-PRC@payroll_officer|mobile.en": {
@@ -1616,7 +1616,7 @@
    "reason": "",
    "persona": "payroll_officer",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/a1b205ae-420c-46c0-8942-79ac294c34e7",
+   "url": "/dashboard/payroll/runs/948dccb2-ee76-478a-9ec2-b7e50f5660b9",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1624,10 +1624,10 @@
     "a11y": "shots/VO-PRC_payroll_officer/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id a1b205ae-420c-46c0-8942-79ac294c34e7",
-    "2. open /dashboard/payroll/runs/a1b205ae-420c-46c0-8942-79ac294c34e7"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 948dccb2-ee76-478a-9ec2-b7e50f5660b9",
+    "2. open /dashboard/payroll/runs/948dccb2-ee76-478a-9ec2-b7e50f5660b9"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "VO-PX@payroll_officer|mobile.sw": {
@@ -1644,15 +1644,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id e1d76ada-1f58-4842-9fa7-0a303d3c81eb",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/e1d76ada-1f58-4842-9fa7-0a303d3c81eb/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/e1d76ada-1f58-4842-9fa7-0a303d3c81eb/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id f1a4ea4d-cbfb-4ec3-86e4-fc27deb400d9",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/f1a4ea4d-cbfb-4ec3-86e4-fc27deb400d9/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/f1a4ea4d-cbfb-4ec3-86e4-fc27deb400d9/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-358805 — May 3588",
+    "6. select \"Payroll Run\" = PR-551205 — May 5512",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@payroll_officer|mobile.sw": {
@@ -1660,7 +1660,7 @@
    "reason": "",
    "persona": "payroll_officer",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/ab6890ed-815f-4ce1-9647-734c9112115f",
+   "url": "/dashboard/payroll/runs/d7926af2-0a1f-4ac0-85d7-8fd3118c7f17",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1668,10 +1668,10 @@
     "a11y": "shots/VO-PRC_payroll_officer/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id ab6890ed-815f-4ce1-9647-734c9112115f",
-    "2. open /dashboard/payroll/runs/ab6890ed-815f-4ce1-9647-734c9112115f"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id d7926af2-0a1f-4ac0-85d7-8fd3118c7f17",
+    "2. open /dashboard/payroll/runs/d7926af2-0a1f-4ac0-85d7-8fd3118c7f17"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PX@payroll_officer|mobile.tr": {
@@ -1688,15 +1688,15 @@
    },
    "click_log": [
     "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 8ba7364a-59f4-42f0-a47a-7035e858e203",
-    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/8ba7364a-59f4-42f0-a47a-7035e858e203/calculate -> 200",
-    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/8ba7364a-59f4-42f0-a47a-7035e858e203/approve -> 200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id b81d1bd4-667f-45e1-b933-972d7304d6d0",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/b81d1bd4-667f-45e1-b933-972d7304d6d0/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/b81d1bd4-667f-45e1-b933-972d7304d6d0/approve -> 200",
     "5. open /dashboard/payroll/reports",
-    "6. select \"Payroll Run\" = PR-535706 — June 5357",
+    "6. select \"Payroll Run\" = PR-367103 — March 3671",
     "7. see text \"M52 Employee\"",
     "8. download kenya-payroll-summary-report.csv: 2 line(s), 213 bytes, contains \"M52 Employee\""
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "VO-PRC@payroll_officer|mobile.tr": {
@@ -1704,7 +1704,7 @@
    "reason": "",
    "persona": "payroll_officer",
    "flow": "Payroll run calculated, then approved after the browser confirmation, on its page",
-   "url": "/dashboard/payroll/runs/1c6e7bcd-8f9f-46b7-b23b-639ad4df468f",
+   "url": "/dashboard/payroll/runs/5b7aa347-e245-4801-96f4-47972267d988",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1712,10 +1712,10 @@
     "a11y": "shots/VO-PRC_payroll_officer/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 1c6e7bcd-8f9f-46b7-b23b-639ad4df468f",
-    "2. open /dashboard/payroll/runs/1c6e7bcd-8f9f-46b7-b23b-639ad4df468f"
+    "setup (m52_owner): 1. API POST /api/v1/payroll-ke/runs -> id 5b7aa347-e245-4801-96f4-47972267d988",
+    "2. open /dashboard/payroll/runs/5b7aa347-e245-4801-96f4-47972267d988"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   }
  }

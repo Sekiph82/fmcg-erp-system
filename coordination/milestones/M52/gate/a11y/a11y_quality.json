@@ -1,6 +1,6 @@
 {
  "category": "4.15 Quality",
- "updated": "2026-12-14T16:53:12.444Z",
+ "updated": "2026-12-19T00:23:26.341Z",
  "cells": {
   "QA-1|desktop.en": {
    "status": "PASS",
@@ -19,7 +19,26 @@
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "url": "/dashboard/quality/sds",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-SDS_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 8cd34627-92ef-4014-aa17-aab7ad0e0358",
+    "2. open /dashboard/quality/sds"
+   ],
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "QA-1|desktop.sw": {
@@ -39,7 +58,26 @@
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "url": "/dashboard/quality/sds",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-SDS_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds e72f654c-9233-48be-8de4-04d20a1ad3e0",
+    "2. open /dashboard/quality/sds"
+   ],
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "QA-1|desktop.tr": {
@@ -59,7 +97,26 @@
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "url": "/dashboard/quality/sds",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-SDS_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 5257c122-4537-4d28-9c5b-347dc016d9f7",
+    "2. open /dashboard/quality/sds"
+   ],
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "QA-1|mobile.en": {
@@ -79,7 +136,26 @@
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "url": "/dashboard/quality/sds",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-SDS_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 45b0c357-c9c8-4d7b-8cd1-6c3f49699623",
+    "2. open /dashboard/quality/sds"
+   ],
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "QA-1|mobile.sw": {
@@ -99,7 +175,26 @@
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "url": "/dashboard/quality/sds",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-SDS_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds d566c2e0-d69a-4b53-9d88-3c33060183fe",
+    "2. open /dashboard/quality/sds"
+   ],
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
   "QA-1|mobile.tr": {
@@ -119,7 +214,26 @@
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "url": "/dashboard/quality/sds",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-SDS_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 4f561447-6b33-49a4-b36c-d202fe19f81a",
+    "2. open /dashboard/quality/sds"
+   ],
+   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   }
  }

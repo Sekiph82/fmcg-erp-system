@@ -1,19 +1,19 @@
 {
  "category": "4.15 Quality",
- "updated": "2026-12-16T06:02:24.004Z",
+ "updated": "2026-12-19T00:22:46.686Z",
  "cells": {
   "QA-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2938,
+   "ms": 2909,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"hr96kue\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"ixa4q6f\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -22,15 +22,42 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "hr96kue",
-    "bytes": 41786
+    "contains": "ixa4q6f",
+    "bytes": 5850
    },
    "shots": {
     "before": "shots/QA-1/desktop-en-before.jpg",
     "after": "shots/QA-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "ms": 7938,
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds ac26eb46-5ed1-4d4d-9219-ab74922aa83f",
+    "2. open /dashboard/quality/sds",
+    "3. click \"Send review reminders\"",
+    "4. last response has \"notified\":",
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 j250jip POVU SDS.pdf\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/shelf-life/sds/review-sweep"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SDS_owner/desktop-en-before.jpg",
+    "after": "shots/VO-SDS_owner/desktop-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "QA-1|desktop.sw": {
@@ -38,13 +65,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3097,
+   "ms": 2993,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"hrjledn\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"j9l3b3q\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -53,15 +80,42 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "hrjledn",
-    "bytes": 42626
+    "contains": "j9l3b3q",
+    "bytes": 6690
    },
    "shots": {
     "before": "shots/QA-1/desktop-sw-before.jpg",
     "after": "shots/QA-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "ms": 8534,
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 3627e9c1-3d01-4b85-b825-ac163d6aabff",
+    "2. open /dashboard/quality/sds",
+    "3. click \"Send review reminders\"",
+    "4. last response has \"notified\":",
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 jdk2gc9 POVU SDS.pdf\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/shelf-life/sds/review-sweep"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SDS_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-SDS_owner/desktop-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "QA-1|desktop.tr": {
@@ -69,13 +123,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2808,
+   "ms": 9755,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"hrvc1eo\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"jn8853q\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -84,15 +138,42 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "hrvc1eo",
-    "bytes": 43458
+    "contains": "jn8853q",
+    "bytes": 7522
    },
    "shots": {
     "before": "shots/QA-1/desktop-tr-before.jpg",
     "after": "shots/QA-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "ms": 9077,
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds f2718dcd-a8aa-42d9-9bdf-b1687970ea67",
+    "2. open /dashboard/quality/sds",
+    "3. click \"Send review reminders\"",
+    "4. last response has \"notified\":",
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 jsmt81y POVU SDS.pdf\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/shelf-life/sds/review-sweep"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SDS_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-SDS_owner/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "QA-1|mobile.en": {
@@ -100,13 +181,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2890,
+   "ms": 2781,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"hs5zw2x\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"k2j54k5\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -115,15 +196,42 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "hs5zw2x",
-    "bytes": 44293
+    "contains": "k2j54k5",
+    "bytes": 8357
    },
    "shots": {
     "before": "shots/QA-1/mobile-en-before.jpg",
     "after": "shots/QA-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "ms": 15005,
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 1d009f92-8bd9-45a4-9b7c-425762cd11f2",
+    "2. open /dashboard/quality/sds",
+    "3. click \"Send review reminders\"",
+    "4. last response has \"notified\":",
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 k7p3hwx POVU SDS.pdf\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/shelf-life/sds/review-sweep"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SDS_owner/mobile-en-before.jpg",
+    "after": "shots/VO-SDS_owner/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "QA-1|mobile.sw": {
@@ -131,13 +239,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2656,
+   "ms": 3262,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"hsg6ljn\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"kgsysom\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -146,15 +254,42 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "hsg6ljn",
-    "bytes": 45133
+    "contains": "kgsysom",
+    "bytes": 9197
    },
    "shots": {
     "before": "shots/QA-1/mobile-sw-before.jpg",
     "after": "shots/QA-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "ms": 8057,
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 83df1e2a-bd01-44ce-80e5-2a434ffcd3cc",
+    "2. open /dashboard/quality/sds",
+    "3. click \"Send review reminders\"",
+    "4. last response has \"notified\":",
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 kobv148 POVU SDS.pdf\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/shelf-life/sds/review-sweep"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SDS_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-SDS_owner/mobile-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
   "QA-1|mobile.tr": {
@@ -162,13 +297,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3540,
+   "ms": 2509,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"hssdyl6\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"kumhh07\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -177,15 +312,42 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "hssdyl6",
-    "bytes": 45965
+    "contains": "kumhh07",
+    "bytes": 10029
    },
    "shots": {
     "before": "shots/QA-1/mobile-tr-before.jpg",
     "after": "shots/QA-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "VO-SDS@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
+   "ms": 8254,
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 35046553-dcbf-4ac3-87f3-7d673bc9e13d",
+    "2. open /dashboard/quality/sds",
+    "3. click \"Send review reminders\"",
+    "4. last response has \"notified\":",
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 ky2xi3x POVU SDS.pdf\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/shelf-life/sds/review-sweep"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SDS_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-SDS_owner/mobile-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   }
  }
