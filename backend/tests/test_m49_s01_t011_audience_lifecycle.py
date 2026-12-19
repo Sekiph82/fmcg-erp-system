@@ -397,3 +397,35 @@ async def test_r23_12_linkedin_predictive_audience_replaces_lookalike_and_is_rea
         assert not [a for a in (await sim_aud("linkedin")).values() if a["kind"] == "LOOKALIKE"]
         # the seed segment itself is untouched
         assert (await ca.post(f"{API}/{sid}/poll")).json()["sync"]["status"] == "READY"
+
+
+@M49
+@pytest.mark.parametrize("provider", PROVIDERS)
+async def test_r26_delete_of_an_audience_already_gone_at_the_provider(provider, sim):
+    """Owner 2026-12-19: when the platform answers a delete with "not found" (the audience was removed outside the ERP), the
+    sync counts as deleted, the provider's words are kept, and the same segment can be set up again on that account."""
+    from app.models.audit_log import AuditLog
+    tag = uuid.uuid4().hex[:6]
+    async with client() as ca, client() as cb:
+        p = await setup_account(provider)
+        await login(ca, p["author"])
+        await login(cb, p["approver"])
+        aid, sid, _ = await _seed_synced(ca, cb, provider, tag, p)
+        ext = (await ca.get(f"{API}/{sid}")).json()["external_id"]
+        assert ext and len(await sim_aud(provider)) == 1
+        await control("/_control", {"gone": [ext]})
+        assert not await sim_aud(provider)
+        r = await ca.post(API, json={"audience_id": aid, "account_id": p["account"]})
+        assert r.status_code == 409 and "already set up" in r.text, r.text      # still blocks while the ERP row is open
+        r = await ca.delete(f"{API}/{sid}")
+        assert r.status_code == 200, r.text
+        s = r.json()["sync"]
+        assert s["status"] == "DELETED" and s["provider_status"] == "deleted (not found at the provider)", s
+        assert s["last_error"].startswith("Already gone at the provider when deleted:"), s
+        assert [c for c in await control("/_control/calls") if c["kind"].startswith(provider)], "the delete was sent"
+        async with AsyncSessionLocal() as db:
+            row = (await db.execute(select(AuditLog).where(AuditLog.event_type == "audience_sync.deleted",
+                                                           AuditLog.target_id == sid))).scalars().one()
+            assert row.details["provider"] == provider and row.details["not_found_at_provider"]
+        r = await ca.post(API, json={"audience_id": aid, "account_id": p["account"]})
+        assert r.status_code == 201, r.text

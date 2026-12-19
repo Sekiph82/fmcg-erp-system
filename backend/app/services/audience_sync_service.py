@@ -414,6 +414,7 @@ async def delete_sync(db: AsyncSession, sync: AudienceSync, user) -> None:
     svc.require_member(user, ctrl)
     if sync.status == "DELETED":
         return
+    gone = None
     if sync.external_id and not sync.external_id.startswith("SIM-"):
         mode, transport = await _mode(db, sync, acct, ctrl, for_removal=True)
         if transport == "offline":
@@ -421,13 +422,20 @@ async def delete_sync(db: AsyncSession, sync: AudienceSync, user) -> None:
         try:
             await ad.delete(sync.provider, acct.external_id, sync.external_id)
         except (AdsError, EgressBlocked) as e:
-            sync.last_error = str(e)[:500]
-            await db.commit()
-            raise e if isinstance(e, AdsError) else AdsError("PROVIDER", str(e))
+            if not ad.remote_gone(sync.provider, e):
+                sync.last_error = str(e)[:500]
+                await db.commit()
+                raise e if isinstance(e, AdsError) else AdsError("PROVIDER", str(e))
+            gone = str(e)[:300]     # owner 2026-12-19: the provider no longer has it, so the delete is done
     for m in (await sent_members(db, sync)).values():
         m.state = "REMOVED"
     sync.status, sync.provider_status, sync.approval_status = "DELETED", "deleted", "NONE"
-    _audit(db, user, "audience_sync.deleted", sync.id, {"provider": sync.provider})
+    detail = {"provider": sync.provider}
+    if gone:
+        sync.provider_status = "deleted (not found at the provider)"
+        sync.last_error = f"Already gone at the provider when deleted: {gone}"[:500]
+        detail["not_found_at_provider"] = gone
+    _audit(db, user, "audience_sync.deleted", sync.id, detail)
 
 
 async def lift_suppression(db: AsyncSession, email: str) -> int:

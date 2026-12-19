@@ -6,7 +6,7 @@ parent segment + POST dmpSegments/<id>/businessObjectiveBasedAudiences, GET / DE
 create / update APPEND|REMOVE|REPLACE, min size, get, delete) and TikTok lookalike (dmp/custom_audience/lookalike/create/). Every identifier must be a 64-char lower-case hex SHA-256: a raw
 e-mail or phone is rejected. Synthetic and local only; tokens are those of ads_app.TOKENS.
 
-Control: POST /_control {"faults": {"meta": ["unknown"|"lost"|"auth"]}, "ready_after": n, "tiktok_min": n,
+Control: POST /_control {"faults": {"meta": ["unknown"|"lost"|"auth"]}, "ready_after": n, "tiktok_min": n, "gone": [external ids],
 "meta_lookalike_min": n, "tiktok_lookalike_min": n, "linkedin_seed_min": n}. "unknown" = the write is applied but answered 5xx; "lost" = 5xx, nothing applied.
 GET /_control/audiences, GET /_control/calls (raw bodies, to prove no raw PII left the ERP).
 """
@@ -48,6 +48,8 @@ def create_audience_sync_app() -> FastAPI:
         for k in ("ready_after", "tiktok_min"):
             if k in b:
                 st[k] = int(b[k])
+        for ext in b.get("gone") or []:     # removed on the platform outside the ERP (an ERP external_id: id, resource name or parent:pred)
+            st["aud"][str(ext).rsplit("/", 1)[-1].split(":")[0]]["deleted"] = True
         for k, key in (("meta_lookalike_min", "meta_min"), ("tiktok_lookalike_min", "tt_look_min"), ("linkedin_seed_min", "li_seed_min")):
             if k in b:
                 st[key] = int(b[k])
@@ -198,7 +200,9 @@ def create_audience_sync_app() -> FastAPI:
                 return g_err(500, "INTERNAL", "Internal error encountered.")
             return {"results": [{"resourceName": rn}]}
         a = get_aud(str(op.get("update", {}).get("resourceName", "")).rsplit("/", 1)[-1], "google")
-        if a is None or op.get("update", {}).get("membershipStatus") != "CLOSED" or op.get("updateMask") != "membershipStatus":
+        if a is None:       # the Ads API answers a mutate of a missing list with mutateError RESOURCE_NOT_FOUND
+            return g_err(400, "INVALID_ARGUMENT", "Resource was not found. (RESOURCE_NOT_FOUND)")
+        if op.get("update", {}).get("membershipStatus") != "CLOSED" or op.get("updateMask") != "membershipStatus":
             return g_err(400, "INVALID_ARGUMENT", "unsupported update")
         a["deleted"] = True
         return {"results": [{"resourceName": op["update"]["resourceName"]}]}

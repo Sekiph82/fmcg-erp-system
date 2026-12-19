@@ -1,0 +1,5 @@
+SHA 6cc66824cd351bdff600f8e911e7248c7858099a tree_dirty=[ M app/services/audience_sync_adapters.py  M app/services/audience_sync_service.py  M tests/provider_sim/audience_sync_app.py  M tests/test_m49_s01_t011_audience_lifecycle.py ?? tests/test_r26_audience_remote_gone.py ]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2826 passed, 1353 skipped, 20156 warnings in 291.08s (0:04:51)
+exit 0

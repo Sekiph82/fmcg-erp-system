@@ -211,6 +211,24 @@ async def _tt_upload(a, acct: str, members: list[dict]) -> str:
     return path
 
 
+def remote_gone(provider: str, e: Exception) -> bool:
+    """The provider's answer to a delete says the audience no longer exists there (removed outside the ERP, or the provider
+    restarted). Owner decision 2026-12-19: such a delete counts as done. Meta's "does not exist" also covers a missing
+    permission; accepted, the audit row keeps the provider's words."""
+    if not isinstance(e, AdsError):
+        return False
+    m, http = str(e).lower(), e.http_status
+    if provider == "meta":
+        return http in (400, 404) and "does not exist" in m
+    if provider == "linkedin":
+        return http == 404
+    if provider == "google":
+        return http == 404 or "resource_not_found" in m or "resource was not found" in m
+    if provider == "tiktok":
+        return "not found" in m or "does not exist" in m
+    return False
+
+
 async def delete(provider: str, acct: str, ext: str) -> None:
     a = _adapter(provider)
     if provider == "meta":
@@ -220,8 +238,12 @@ async def delete(provider: str, acct: str, ext: str) -> None:
             {"update": {"resourceName": ext, "membershipStatus": "CLOSED"}, "updateMask": "membershipStatus"}]}), safe=False)
     elif provider == "linkedin":
         parent, _, pred = ext.partition(":")
-        if pred:        # predictive audience: delete it, then its parent segment
-            await send(a, Req("DELETE", _li(f"dmpSegments/{parent}/businessObjectiveBasedAudiences/{pred}")), safe=False)
+        if pred:        # predictive audience: delete it, then its parent segment (a predictive audience already gone is skipped)
+            try:
+                await send(a, Req("DELETE", _li(f"dmpSegments/{parent}/businessObjectiveBasedAudiences/{pred}")), safe=False)
+            except AdsError as e:
+                if not remote_gone(provider, e):
+                    raise
         await send(a, Req("DELETE", _li(f"dmpSegments/{parent}")), safe=False)
     else:
         await send(a, Req("POST", _tt("dmp/custom_audience/delete/"), json={"advertiser_id": acct, "custom_audience_ids": [ext]}),
