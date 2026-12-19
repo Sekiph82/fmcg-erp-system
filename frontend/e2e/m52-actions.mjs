@@ -429,7 +429,7 @@ class Run {
         await p.locator("input[type=file]").first().setInputFiles(fp); this.L(`upload ${a}`); return;
       }
       case "clickIn": {   // click button b inside the container a (CSS); waits for it, so a not-yet-rendered action bar is never confused with a look-alike elsewhere
-        const box = p.locator(a).last(); await box.waitFor({ state: "visible", timeout: 12000 });
+        const box = p.locator(this.x(a)).last(); await box.waitFor({ state: "visible", timeout: 12000 });
         const btn = box.getByRole("button", { name: this.rx(b) }); const t0 = Date.now(); let el = null;
         while (!el && Date.now() - t0 < 12000) { el = await this.firstVisible(btn, { enabled: true }); if (!el) await sleep(300); }
         if (!el) throw new Error(`no enabled "${this.x(b)}" button inside ${a}`);
@@ -1500,7 +1500,7 @@ flow("M60-HS", "stock", "Handheld stock: item and bin scanned, counted quantity 
   ["fillTid", "scan-item", "M52-HS-{u}", { enter: true }], ["expectText", "M52-HS-{u}"],
   ["fillTid", "scan-bin", "M52BIN-{u}", { enter: true }], ["expectText", "HSB{u}"],
   ["fillTid", "qty", "12"], ["fill", "Reason", "M52 {u} shelf count"],
-  ["act", "Send for approval", { expect: "POST /api/v1/stock-adjustments" }], ["keep", "adj"], ["expectText", "Sent for approval as"],
+  ["act", "Send for approval", { expect: "POST /api/v1/stock-adjustments" }], ["keep", "adj"], ["expectText", "Sent for approval as {number}. Nothing is booked until the manager approves."],
   ["apiRow", "/api/v1/stock-adjustments?scope=mine", "id", "{k:adj}", { reason_code: "COUNT", status: "PENDING_1" }],
 ], { personas: ["warehouse_operator"], setup: M60_STOCK_SETUP });
 
@@ -1547,10 +1547,10 @@ flow("M60-DA", "fin", "Accountant package: a manual package is saved, checked (b
 flow("M60-DC", "data", "Data-sync channels: an SFTP connection is saved (password write-only), listed with a secret flag, then deleted", [
   ["goto", "/dashboard/crm/data-sync/channels"], ["fill", "Connection name", "M52 {u} SFTP drop"], ["select", "Kind", "SFTP"],
   ["fill", "Host", "sftp.povu-demo.example.com"], ["fill", "User", "povu_m52"], ["fill", "Folder", "/inbox"], ["fill", "Host key fingerprint", "SHA256:m52{u}synthetic"], ["fill", "Password", "M52-Synthetic-Pw-9!a"],
-  ["act", "Save connection", { expect: "POST /api/v1/data-sync-io/channels" }], ["keep", "ch"], ["expectText", "Channel saved."], ["expectText", "M52 {u} SFTP drop"],
+  ["act", "Save connection", { expect: "POST /api/v1/data-sync-io/channels" }], ["keep", "ch"], ["expectText", "Channel saved. Test the connection before using it."], ["expectText", "M52 {u} SFTP drop"],
   ["apiRow", "/api/v1/data-sync-io/channels", "id", "{k:ch}", { kind: "SFTP", has_secret: "true" }],
   ["api", "GET", "/api/v1/data-sync-io/channels", { absent: "M52-Synthetic-Pw" }],
-  ["clickRow", "M52 {u} SFTP drop", "Delete", { expect: "DELETE /api/v1/data-sync-io/channels/" }],
+  ["clickIn", "li:has-text('M52 {u} SFTP drop')", "Delete", { expect: "DELETE /api/v1/data-sync-io/channels/" }],
   ["api", "GET", "/api/v1/data-sync-io/channels", { absent: "M52 {u} SFTP drop" }],
 ], { personas: ["owner"] });
 
