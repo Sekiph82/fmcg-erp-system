@@ -106,7 +106,14 @@ def _wer(said: list[str], ref: list[str]) -> float:
     return d[-1] / len(ref)
 
 
-@pytest.mark.parametrize("fixture, max_wer", [(RECORDED, 0.10), (RECORDED_TEL, 0.20)], ids=["recorded_clean", "recorded_telephone_band"])
+AUDIO = Path(__file__).parent / "fixtures" / "audio"
+# re-score 26: the telephone copies above only band-limit; these went through real narrowband codecs with ffmpeg (encode, then decode
+# to 8 kHz 16-bit): AMR-NB 12.2 kbit/s (libopencore_amrnb; GSM/3G voice, the codec of Kenyan mobile calls) and G.711 mu-law (PSTN).
+
+
+@pytest.mark.parametrize("fixture, max_wer", [(RECORDED, 0.10), (RECORDED_TEL, 0.20), (AUDIO / "recorded_en_jfk_1961_amrnb.wav", 0.20),
+                                              (AUDIO / "recorded_en_jfk_1961_g711.wav", 0.20)],
+                         ids=["recorded_clean", "recorded_telephone_band", "recorded_amr_nb_codec", "recorded_g711_codec"])
 def test_local_transcription_of_recorded_human_speech(fixture, max_wer):
     try:
         out = tp._local_run(fixture.read_bytes(), "en")
@@ -117,3 +124,17 @@ def test_local_transcription_of_recorded_human_speech(fixture, max_wer):
     print(f"{fixture.name} transcript={' '.join(said)!r} wer={wer:.3f}")
     assert wer <= max_wer, (wer, said)
     assert {"country", "americans", "ask"} <= set(said), said
+
+
+@pytest.mark.parametrize("codec", ["amrnb", "g711"])
+def test_local_transcription_of_the_call_after_a_real_phone_codec(codec):
+    fixture = AUDIO / f"call_en_order_{codec}.wav"
+    with wave.open(str(fixture), "rb") as w:
+        assert (w.getframerate(), w.getnchannels(), w.getsampwidth()) == (8000, 1, 2)
+    try:
+        out = tp._local_run(fixture.read_bytes(), "en")
+    except (OSError, ConnectionError) as e:
+        pytest.skip(f"Whisper model not available offline: {e}")
+    said = re.sub(r"[^a-z ]+", " ", " ".join(s["text"] for s in out["segments"]).lower().replace("20", "twenty")).split()
+    print(f"{codec} transcript={' '.join(said)!r}")
+    assert {"deliver", "cartons", "washing", "powder", "monday", "address"} <= set(said), said
