@@ -1,0 +1,2 @@
+08:27:56.6|9788|active|||0.8|0.8|SELECT base.id, base.qoh, base.ledger, base.n, base.dn FROM (SELECT stocks.id AS id, stocks.quantity_on_hand AS qoh, coalesce(led.q, $1::INTEGER) AS ledger, stocks.quantity_on_hand != coalesce(led.q, 
+08:28:01.9|9511|active|||0.8|0.8|SELECT base.id, base.qoh, base.ledger, base.n, base.dn FROM (SELECT stocks.id AS id, stocks.quantity_on_hand AS qoh, coalesce(led.q, $1::INTEGER) AS ledger, stocks.quantity_on_hand != coalesce(led.q, 

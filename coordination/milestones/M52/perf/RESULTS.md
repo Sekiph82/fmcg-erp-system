@@ -927,3 +927,44 @@ start). Runner `p2.sh` (scratch), files `p2_laptop_2w.*`, `p2_laptop_4w.*`.
   measured the no-think-time stress limit). Two workers already hold the full target mix with 0 errors; four workers halve the p95s.
 - Lower bound only: load generator, API, worker and database share one laptop. The Kenya server number needs the P-1 kit run on the
   real server (owner).
+
+## Runs 25 and 26 (2026-12-19, code_sha 573aeb36 / bd4af9ee, tree_dirty false): repeat at the M52 closure head (re-score 26: perf stale)
+
+Same layout as runs 23-24 (`run_25_procedure.sh`, `run_26_procedure.sh`, both in the repo): web `uvicorn --workers 2`,
+`RUN_BACKGROUND_JOBS_IN_WEB=false`, separate `app.worker` settled 5 min, restricted role `m52perf_app`, heavy endpoints included,
+45 s per phase. DB `m52_perf` migrated to 20270129_0360 (alembic head). `ram_used_pct_at_start` 81.0% / 83.2%. Run 26 adds a
+`pg_stat_activity` watcher (`pg_slow_watch.sh`: statements of m52_perf running > 1.5 s, sampled every 0.5 s).
+
+| run | 25 users: classes inside budget | recovery: classes inside budget | 25-user / recovery errors | 100 users classes inside | errors 100 / 250 users |
+|---|---|---|---|---|---|
+| 25 | 6 of 8 (list p99 1409 ms, report p99 9469 ms) | **8 of 8** | 0 / 0 | 0 of 8 | 2 / 4 |
+| 26 | **8 of 8** | 6 of 8 (report p99 10936 ms, write p99 11031 ms) | 0 / 0 | 3 of 8 | 0 / 5 |
+
+- p50 and p95 at 25 users are inside budget in both runs for every class. The misses are p99 only, and in each run they come from
+  one ~10 s pause that hit the few requests in flight at that moment across unrelated endpoints: run 25 nominal
+  (`/crm/records`, `/finance/reports/receivables`, `/sales/invoices/`, `/data-sync/reconcile/stock`, all 9.4-10.0 s) and run 26
+  recovery (`/analytics/sales`, `/finance/reports/receivables`, `POST /crm-contacts`, 10.9-11.5 s).
+- What the pause is not: the run 26 watcher saw no statement waiting on a lock and none running longer than 2.4 s
+  (`run_26_pg_slow_statements.txt`, 4 rows, all the stock reconcile SELECT); docker stats kept its ~4 s cadence through both
+  phases, so the WSL VM did not freeze.
+- Not reproduced (`diag_20261219/`): a 300 s nominal run and a second 4-phase run with server-side JSON request logging
+  (`logcfg.json`), a /health lag probe and a 0.7 s `pg_stat_activity` watcher showed no pause at 25 users (nominal 300 s:
+  all class p99 <= 1260 ms; 4-phase: nominal and recovery without a p99 above 4 s). A 240 s, 25-client GET probe (`stall_probe.py`)
+  had 0 of 9881 requests over 3 s. Cause still unknown; it is rare (2 of 6 25-user phases in runs 25-26, 0 in the 3 diagnostic
+  25-user phases) and laptop-only evidence. **Open**: measure on the production-class server (owner), where it either shows again
+  with the same JSON request log or does not.
+- 100 users: two web workers at ~200% process CPU, as runs 16-24. 250 users: 4 errors in 2478 (0.16%) / 5 in 2495 (0.20%), budget <= 5%.
+- Integrity after run 25 and run 26: 29 of 29 checks each (`integrity_after_run_25.json`, `integrity_after_run_26.json`).
+
+## P-2 repeat (2026-12-19, code_sha 573aeb36, tree_dirty false): runner in the repo, DB at alembic head
+
+Re-score 26 noted that the P-2 of 2026-12-14 ran before migrations 0147-0360 with an uncommitted runner. Repeated with the committed
+runner `p2_procedure.sh` on `m52_perf` at 20270129_0360, same profile and steps; files `p2_laptop_2w_20261219.*`, `p2_laptop_4w_20261219.*`.
+
+| web workers | max users within budget | 360 users: req/s | screens/min | errors | p95 list / search / warehouse / dashboard / report / write ms | backend CPU max | integrity |
+|---|---|---|---|---|---|---|---|
+| 2 | **360 of 360** (every step PASS) | 22.2 | 948 | 0 of 2662 | 54 / 62 / 44 / 187 / 333 / 85 | 52% | 29 of 29 |
+| 4 | **360 of 360** (every step PASS) | 22.2 | 945 | 0 of 2659 | 55 / 62 / 49 / 182 / 338 / 88 | 54% | 29 of 29 |
+
+- Same verdict as 2026-12-14 with lower p95s (2 workers: list 170 -> 54 ms, report 875 -> 333 ms). Lower bound only: driver, API,
+  worker and Postgres share one laptop. The Kenya server number needs the P-1 kit on the real server (owner).

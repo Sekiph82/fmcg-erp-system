@@ -1,0 +1,3971 @@
+{
+ "kind": "profile",
+ "base": "http://127.0.0.1:8252",
+ "started": "2026-12-19 10:35:47",
+ "code_sha": "573aeb3665f72a1e8e75463afbae3754d2b18bd6",
+ "tree_dirty": false,
+ "host": {
+  "logical_cpus": 16,
+  "ram_gb": 16.9,
+  "ram_used_pct_at_start": 87.0,
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "config": {
+  "steps": [
+   30,
+   60,
+   120,
+   240,
+   360
+  ],
+  "mix": {
+   "field": 300.0,
+   "factory": 50.0,
+   "hq": 10.0
+  },
+  "think_s": {
+   "field": [
+    20.0,
+    60.0
+   ],
+   "factory": [
+    10.0,
+    40.0
+   ],
+   "hq": [
+    15.0,
+    60.0
+   ]
+  },
+  "step_duration_s": 120,
+  "warmup_s": 30,
+  "poll_s": 60,
+  "tier_mult": 1.0,
+  "budgets": {
+   "auth": [
+    500,
+    1200,
+    2000,
+    0.001
+   ],
+   "list": [
+    150,
+    500,
+    1000,
+    0.001
+   ],
+   "crm": [
+    200,
+    600,
+    1200,
+    0.001
+   ],
+   "search": [
+    300,
+    800,
+    1500,
+    0.001
+   ],
+   "warehouse": [
+    400,
+    1200,
+    2500,
+    0.005
+   ],
+   "dashboard": [
+    500,
+    1500,
+    3000,
+    0.005
+   ],
+   "report": [
+    800,
+    2500,
+    5000,
+    0.005
+   ],
+   "sync": [
+    400,
+    1500,
+    3000,
+    0.005
+   ],
+   "write": [
+    250,
+    800,
+    1500,
+    0.001
+   ]
+  },
+  "tokens": {
+   "field": 300,
+   "factory": 50,
+   "hq": 10
+  },
+  "walk_all_first": false
+ },
+ "steps": [
+  {
+   "requests": 208,
+   "rps": 1.73,
+   "screens": 149,
+   "screens_per_min": 74.5,
+   "errors": 0,
+   "error_breakdown": {},
+   "classes": {
+    "report": {
+     "n": 6,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 38.5,
+     "p95": 342.2,
+     "p99": 342.2,
+     "budget_ms": [
+      800,
+      2500,
+      5000
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "list": {
+     "n": 154,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 36.6,
+     "p95": 59.0,
+     "p99": 140.6,
+     "budget_ms": [
+      150,
+      500,
+      1000
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "write": {
+     "n": 19,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 51.4,
+     "p95": 123.5,
+     "p99": 126.4,
+     "budget_ms": [
+      250,
+      800,
+      1500
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "search": {
+     "n": 18,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 48.8,
+     "p95": 60.0,
+     "p99": 96.6,
+     "budget_ms": [
+      300,
+      800,
+      1500
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "warehouse": {
+     "n": 4,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 28.9,
+     "p95": 62.0,
+     "p99": 62.0,
+     "budget_ms": [
+      400,
+      1200,
+      2500
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "dashboard": {
+     "n": 7,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 33.0,
+     "p95": 74.5,
+     "p99": 74.5,
+     "budget_ms": [
+      500,
+      1500,
+      3000
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    }
+   },
+   "by_user_class": {
+    "field": {
+     "requests": 163,
+     "errors": 0,
+     "p50": 38.6,
+     "p95": 65.9,
+     "p99": 126.4,
+     "screens": 120
+    },
+    "factory": {
+     "requests": 36,
+     "errors": 0,
+     "p50": 37.2,
+     "p95": 62.0,
+     "p99": 2436.9,
+     "screens": 24
+    },
+    "hq": {
+     "requests": 9,
+     "errors": 0,
+     "p50": 46.3,
+     "p95": 342.2,
+     "p99": 342.2,
+     "screens": 5
+    }
+   },
+   "screens_detail": {
+    "factory/bell_poll": {
+     "klass": "factory",
+     "screen": "bell_poll",
+     "screens": 8,
+     "screens_with_error": 0,
+     "p50": 36.8,
+     "p95": 41.6,
+     "p99": 41.6,
+     "call_statuses": {
+      "200": 8
+     }
+    },
+    "factory/inventory_overview": {
+     "klass": "factory",
+     "screen": "inventory_overview",
+     "screens": 2,
+     "screens_with_error": 0,
+     "p50": 75.0,
+     "p95": 79.5,
+     "p99": 79.5,
+     "call_statuses": {
+      "200": 6
+     }
+    },
+    "factory/production_execution": {
+     "klass": "factory",
+     "screen": "production_execution",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 59.0,
+     "p95": 59.0,
+     "p99": 59.0,
+     "call_statuses": {
+      "200": 2
+     }
+    },
+    "factory/production_plans": {
+     "klass": "factory",
+     "screen": "production_plans",
+     "screens": 2,
+     "screens_with_error": 0,
+     "p50": 43.4,
+     "p95": 57.7,
+     "p99": 57.7,
+     "call_statuses": {
+      "200": 2
+     }
+    },
+    "factory/quality_inspections": {
+     "klass": "factory",
+     "screen": "quality_inspections",
+     "screens": 6,
+     "screens_with_error": 0,
+     "p50": 41.7,
+     "p95": 2436.9,
+     "p99": 2436.9,
+     "call_statuses": {
+      "200": 6
+     }
+    },
+    "factory/shop_floor": {
+     "klass": "factory",
+     "screen": "shop_floor",
+     "screens": 3,
+     "screens_with_error": 0,
+     "p50": 67.0,
+     "p95": 99.6,
+     "p99": 99.6,
+     "call_statuses": {
+      "200": 6
+     }
+    },
+    "factory/stock_movements": {
+     "klass": "factory",
+     "screen": "stock_movements",
+     "screens": 2,
+     "screens_with_error": 0,
+     "p50": 104.2,
+     "p95": 140.3,
+     "p99": 140.3,
+     "call_statuses": {
+      "200": 6
+     }
+    },
+    "field/bell_poll": {
+     "klass": "field",
+     "screen": "bell_poll",
+     "screens": 45,
+     "screens_with_error": 0,
+     "p50": 33.4,
+     "p95": 41.7,
+     "p99": 140.6,
+     "call_statuses": {
+      "200": 45
+     }
+    },
+    "field/field_catalog_search": {
+     "klass": "field",
+     "screen": "field_catalog_search",
+     "screens": 18,
+     "screens_with_error": 0,
+     "p50": 49.0,
+     "p95": 60.1,
+     "p99": 96.6,
+     "call_statuses": {
+      "200": 18
+     }
+    },
+    "field/field_check_in": {
+     "klass": "field",
+     "screen": "field_check_in",
+     "screens": 10,
+     "screens_with_error": 0,
+     "p50": 76.1,
+     "p95": 83.0,
+     "p99": 83.0,
+     "call_statuses": {
+      "201": 10,
+      "200": 10
+     }
+    },
+    "field/field_collect_invoices": {
+     "klass": "field",
+     "screen": "field_collect_invoices",
+     "screens": 8,
+     "screens_with_error": 0,
+     "p50": 41.9,
+     "p95": 50.3,
+     "p99": 50.3,
+     "call_statuses": {
+      "200": 8
+     }
+    },
+    "field/field_open_app": {
+     "klass": "field",
+     "screen": "field_open_app",
+     "screens": 15,
+     "screens_with_error": 0,
+     "p50": 65.7,
+     "p95": 84.4,
+     "p99": 113.1,
+     "call_statuses": {
+      "200": 30
+     }
+    },
+    "field/field_order": {
+     "klass": "field",
+     "screen": "field_order",
+     "screens": 9,
+     "screens_with_error": 0,
+     "p50": 147.4,
+     "p95": 688.7,
+     "p99": 688.7,
+     "call_statuses": {
+      "200": 18,
+      "201": 9
+     }
+    },
+    "field/field_route": {
+     "klass": "field",
+     "screen": "field_route",
+     "screens": 15,
+     "screens_with_error": 0,
+     "p50": 44.4,
+     "p95": 47.7,
+     "p99": 47.9,
+     "call_statuses": {
+      "200": 15
+     }
+    },
+    "hq/bell_poll": {
+     "klass": "hq",
+     "screen": "bell_poll",
+     "screens": 2,
+     "screens_with_error": 0,
+     "p50": 41.0,
+     "p95": 46.3,
+     "p99": 46.3,
+     "call_statuses": {
+      "200": 2
+     }
+    },
+    "hq/receivables": {
+     "klass": "hq",
+     "screen": "receivables",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 250.8,
+     "p95": 250.8,
+     "p99": 250.8,
+     "call_statuses": {
+      "200": 1
+     }
+    },
+    "hq/reports": {
+     "klass": "hq",
+     "screen": "reports",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 341.0,
+     "p95": 341.0,
+     "p99": 341.0,
+     "call_statuses": {
+      "200": 3
+     }
+    },
+    "hq/sales_invoices": {
+     "klass": "hq",
+     "screen": "sales_invoices",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 442.7,
+     "p95": 442.7,
+     "p99": 442.7,
+     "call_statuses": {
+      "200": 3
+     }
+    }
+   },
+   "endpoints": {
+    "GET /analytics/inventory": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 38.5,
+     "p95": 38.5,
+     "p99": 38.5,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /analytics/payments/mpesa": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 33.5,
+     "p95": 33.5,
+     "p99": 33.5,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /analytics/sales": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 268.9,
+     "p95": 268.9,
+     "p99": 268.9,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /field/catalog": {
+     "class": "list",
+     "n": 27,
+     "errors": 0,
+     "p50": 50.6,
+     "p95": 96.6,
+     "p99": 455.8,
+     "statuses": {
+      "200": 27
+     }
+    },
+    "GET /field/customers/{id}/invoices": {
+     "class": "list",
+     "n": 8,
+     "errors": 0,
+     "p50": 41.9,
+     "p95": 50.3,
+     "p99": 50.3,
+     "statuses": {
+      "200": 8
+     }
+    },
+    "GET /field/me": {
+     "class": "list",
+     "n": 15,
+     "errors": 0,
+     "p50": 42.8,
+     "p95": 50.8,
+     "p99": 57.0,
+     "statuses": {
+      "200": 15
+     }
+    },
+    "GET /field/today": {
+     "class": "list",
+     "n": 49,
+     "errors": 0,
+     "p50": 31.4,
+     "p95": 47.9,
+     "p99": 109.2,
+     "statuses": {
+      "200": 49
+     }
+    },
+    "GET /finance/reports/receivables": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 250.8,
+     "p95": 250.8,
+     "p99": 250.8,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /inventory/movements/detail": {
+     "class": "warehouse",
+     "n": 2,
+     "errors": 0,
+     "p50": 28.9,
+     "p95": 62.0,
+     "p99": 62.0,
+     "statuses": {
+      "200": 2
+     }
+    },
+    "GET /inventory/stock/summary": {
+     "class": "warehouse",
+     "n": 2,
+     "errors": 0,
+     "p50": 19.3,
+     "p95": 24.2,
+     "p99": 24.2,
+     "statuses": {
+      "200": 2
+     }
+    },
+    "GET /notifications/me/unread-count": {
+     "class": "list",
+     "n": 55,
+     "errors": 0,
+     "p50": 34.3,
+     "p95": 41.7,
+     "p99": 52.4,
+     "statuses": {
+      "200": 55
+     }
+    },
+    "GET /production-execution": {
+     "class": "list",
+     "n": 1,
+     "errors": 0,
+     "p50": 11.9,
+     "p95": 11.9,
+     "p99": 11.9,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /production-execution/dashboard": {
+     "class": "dashboard",
+     "n": 1,
+     "errors": 0,
+     "p50": 47.1,
+     "p95": 47.1,
+     "p99": 47.1,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /production/plans/": {
+     "class": "list",
+     "n": 2,
+     "errors": 0,
+     "p50": 43.4,
+     "p95": 57.7,
+     "p99": 57.7,
+     "statuses": {
+      "200": 2
+     }
+    },
+    "GET /products/": {
+     "class": "list",
+     "n": 4,
+     "errors": 0,
+     "p50": 48.7,
+     "p95": 56.5,
+     "p99": 56.5,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "GET /quality/inspections/": {
+     "class": "list",
+     "n": 6,
+     "errors": 0,
+     "p50": 41.7,
+     "p95": 2436.9,
+     "p99": 2436.9,
+     "statuses": {
+      "200": 6
+     }
+    },
+    "GET /sales/invoices/": {
+     "class": "list",
+     "n": 1,
+     "errors": 0,
+     "p50": 67.1,
+     "p95": 67.1,
+     "p99": 67.1,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /sales/reports/outstanding": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 33.4,
+     "p95": 33.4,
+     "p99": 33.4,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /sales/reports/summary": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 342.2,
+     "p95": 342.2,
+     "p99": 342.2,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /shop-floor/alerts": {
+     "class": "dashboard",
+     "n": 3,
+     "errors": 0,
+     "p50": 16.0,
+     "p95": 25.1,
+     "p99": 25.1,
+     "statuses": {
+      "200": 3
+     }
+    },
+    "GET /shop-floor/dashboard": {
+     "class": "dashboard",
+     "n": 3,
+     "errors": 0,
+     "p50": 52.4,
+     "p95": 74.5,
+     "p99": 74.5,
+     "statuses": {
+      "200": 3
+     }
+    },
+    "GET /warehouses/": {
+     "class": "list",
+     "n": 4,
+     "errors": 0,
+     "p50": 21.8,
+     "p95": 26.6,
+     "p99": 26.6,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "POST /field/orders": {
+     "class": "write",
+     "n": 9,
+     "errors": 0,
+     "p50": 65.9,
+     "p95": 126.4,
+     "p99": 126.4,
+     "statuses": {
+      "201": 9
+     }
+    },
+    "POST /field/visits": {
+     "class": "write",
+     "n": 10,
+     "errors": 0,
+     "p50": 45.2,
+     "p95": 51.4,
+     "p99": 51.4,
+     "statuses": {
+      "201": 10
+     }
+    }
+   },
+   "users": 30,
+   "by_class_users": {
+    "field": 25,
+    "factory": 4,
+    "hq": 1
+   },
+   "tokens_reused": {},
+   "resources": {
+    "samples": 19,
+    "host_cpu_pct_avg": 3.8,
+    "host_cpu_pct_max": 6.3,
+    "host_ram_pct_max": 88.0,
+    "backend_cpu_pct_max": 51.1,
+    "backend_rss_mb_max": 1426.7,
+    "docker:m49-gate-pg": {
+     "cpu_pct_avg": 6.9,
+     "cpu_pct_max": 97.11,
+     "mem_last": "742.9MiB / 7.611GiB"
+    }
+   },
+   "pass": true,
+   "failing_classes": []
+  },
+  {
+   "requests": 413,
+   "rps": 3.44,
+   "screens": 302,
+   "screens_per_min": 151.0,
+   "errors": 0,
+   "error_breakdown": {},
+   "classes": {
+    "list": {
+     "n": 306,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 34.3,
+     "p95": 51.1,
+     "p99": 58.5,
+     "budget_ms": [
+      150,
+      500,
+      1000
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "search": {
+     "n": 31,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 53.0,
+     "p95": 56.8,
+     "p99": 59.3,
+     "budget_ms": [
+      300,
+      800,
+      1500
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "write": {
+     "n": 43,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 48.0,
+     "p95": 69.4,
+     "p99": 83.9,
+     "budget_ms": [
+      250,
+      800,
+      1500
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "warehouse": {
+     "n": 8,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 28.7,
+     "p95": 59.2,
+     "p99": 59.2,
+     "budget_ms": [
+      400,
+      1200,
+      2500
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "dashboard": {
+     "n": 16,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 50.9,
+     "p95": 200.9,
+     "p99": 214.2,
+     "budget_ms": [
+      500,
+      1500,
+      3000
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "report": {
+     "n": 9,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 12.1,
+     "p95": 264.7,
+     "p99": 264.7,
+     "budget_ms": [
+      800,
+      2500,
+      5000
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    }
+   },
+   "by_user_class": {
+    "field": {
+     "requests": 321,
+     "errors": 0,
+     "p50": 37.6,
+     "p95": 58.5,
+     "p99": 66.4,
+     "screens": 241
+    },
+    "factory": {
+     "requests": 79,
+     "errors": 0,
+     "p50": 33.1,
+     "p95": 53.3,
+     "p99": 56.5,
+     "screens": 51
+    },
+    "hq": {
+     "requests": 13,
+     "errors": 0,
+     "p50": 41.9,
+     "p95": 241.8,
+     "p99": 264.7,
+     "screens": 10
+    }
+   },
+   "screens_detail": {
+    "factory/bell_poll": {
+     "klass": "factory",
+     "screen": "bell_poll",
+     "screens": 16,
+     "screens_with_error": 0,
+     "p50": 32.5,
+     "p95": 40.3,
+     "p99": 44.3,
+     "call_statuses": {
+      "200": 16
+     }
+    },
+    "factory/inventory_overview": {
+     "klass": "factory",
+     "screen": "inventory_overview",
+     "screens": 3,
+     "screens_with_error": 0,
+     "p50": 77.4,
+     "p95": 81.0,
+     "p99": 81.0,
+     "call_statuses": {
+      "200": 9
+     }
+    },
+    "factory/production_execution": {
+     "klass": "factory",
+     "screen": "production_execution",
+     "screens": 3,
+     "screens_with_error": 0,
+     "p50": 52.7,
+     "p95": 67.6,
+     "p99": 67.6,
+     "call_statuses": {
+      "200": 6
+     }
+    },
+    "factory/production_plans": {
+     "klass": "factory",
+     "screen": "production_plans",
+     "screens": 3,
+     "screens_with_error": 0,
+     "p50": 38.9,
+     "p95": 43.5,
+     "p99": 43.5,
+     "call_statuses": {
+      "200": 3
+     }
+    },
+    "factory/quality_inspections": {
+     "klass": "factory",
+     "screen": "quality_inspections",
+     "screens": 12,
+     "screens_with_error": 0,
+     "p50": 37.0,
+     "p95": 43.3,
+     "p99": 53.5,
+     "call_statuses": {
+      "200": 12
+     }
+    },
+    "factory/quality_reports": {
+     "klass": "factory",
+     "screen": "quality_reports",
+     "screens": 5,
+     "screens_with_error": 0,
+     "p50": 50.6,
+     "p95": 57.5,
+     "p99": 57.5,
+     "call_statuses": {
+      "200": 10
+     }
+    },
+    "factory/shop_floor": {
+     "klass": "factory",
+     "screen": "shop_floor",
+     "screens": 4,
+     "screens_with_error": 0,
+     "p50": 72.4,
+     "p95": 75.4,
+     "p99": 75.4,
+     "call_statuses": {
+      "200": 8
+     }
+    },
+    "factory/stock_movements": {
+     "klass": "factory",
+     "screen": "stock_movements",
+     "screens": 5,
+     "screens_with_error": 0,
+     "p50": 84.3,
+     "p95": 119.5,
+     "p99": 119.5,
+     "call_statuses": {
+      "200": 15
+     }
+    },
+    "field/bell_poll": {
+     "klass": "field",
+     "screen": "bell_poll",
+     "screens": 98,
+     "screens_with_error": 0,
+     "p50": 32.8,
+     "p95": 42.0,
+     "p99": 43.2,
+     "call_statuses": {
+      "200": 98
+     }
+    },
+    "field/field_catalog_search": {
+     "klass": "field",
+     "screen": "field_catalog_search",
+     "screens": 31,
+     "screens_with_error": 0,
+     "p50": 53.0,
+     "p95": 56.8,
+     "p99": 59.3,
+     "call_statuses": {
+      "200": 31
+     }
+    },
+    "field/field_check_in": {
+     "klass": "field",
+     "screen": "field_check_in",
+     "screens": 23,
+     "screens_with_error": 0,
+     "p50": 74.0,
+     "p95": 82.9,
+     "p99": 84.7,
+     "call_statuses": {
+      "201": 23,
+      "200": 23
+     }
+    },
+    "field/field_collect_invoices": {
+     "klass": "field",
+     "screen": "field_collect_invoices",
+     "screens": 15,
+     "screens_with_error": 0,
+     "p50": 40.5,
+     "p95": 44.6,
+     "p99": 46.9,
+     "call_statuses": {
+      "200": 15
+     }
+    },
+    "field/field_open_app": {
+     "klass": "field",
+     "screen": "field_open_app",
+     "screens": 17,
+     "screens_with_error": 0,
+     "p50": 60.8,
+     "p95": 65.6,
+     "p99": 65.7,
+     "call_statuses": {
+      "200": 34
+     }
+    },
+    "field/field_order": {
+     "klass": "field",
+     "screen": "field_order",
+     "screens": 20,
+     "screens_with_error": 0,
+     "p50": 134.2,
+     "p95": 146.6,
+     "p99": 160.1,
+     "call_statuses": {
+      "200": 40,
+      "201": 20
+     }
+    },
+    "field/field_route": {
+     "klass": "field",
+     "screen": "field_route",
+     "screens": 37,
+     "screens_with_error": 0,
+     "p50": 43.8,
+     "p95": 51.2,
+     "p99": 54.9,
+     "call_statuses": {
+      "200": 37
+     }
+    },
+    "hq/bell_poll": {
+     "klass": "hq",
+     "screen": "bell_poll",
+     "screens": 4,
+     "screens_with_error": 0,
+     "p50": 37.8,
+     "p95": 42.0,
+     "p99": 42.0,
+     "call_statuses": {
+      "200": 4
+     }
+    },
+    "hq/home_dashboard": {
+     "klass": "hq",
+     "screen": "home_dashboard",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 255.9,
+     "p95": 255.9,
+     "p99": 255.9,
+     "call_statuses": {
+      "200": 2
+     }
+    },
+    "hq/kpi_daily": {
+     "klass": "hq",
+     "screen": "kpi_daily",
+     "screens": 3,
+     "screens_with_error": 0,
+     "p50": 186.5,
+     "p95": 200.9,
+     "p99": 200.9,
+     "call_statuses": {
+      "200": 3
+     }
+    },
+    "hq/receivables": {
+     "klass": "hq",
+     "screen": "receivables",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 241.8,
+     "p95": 241.8,
+     "p99": 241.8,
+     "call_statuses": {
+      "200": 1
+     }
+    },
+    "hq/reports": {
+     "klass": "hq",
+     "screen": "reports",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 322.5,
+     "p95": 322.5,
+     "p99": 322.5,
+     "call_statuses": {
+      "200": 3
+     }
+    }
+   },
+   "endpoints": {
+    "GET /analytics/inventory": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 37.6,
+     "p95": 37.6,
+     "p99": 37.6,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /analytics/kpi/daily": {
+     "class": "dashboard",
+     "n": 3,
+     "errors": 0,
+     "p50": 186.4,
+     "p95": 200.9,
+     "p99": 200.9,
+     "statuses": {
+      "200": 3
+     }
+    },
+    "GET /analytics/payments/mpesa": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 20.2,
+     "p95": 20.2,
+     "p99": 20.2,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /analytics/sales": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 264.7,
+     "p95": 264.7,
+     "p99": 264.7,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /dashboard/my-work": {
+     "class": "dashboard",
+     "n": 1,
+     "errors": 0,
+     "p50": 41.7,
+     "p95": 41.7,
+     "p99": 41.7,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /dashboard/summary": {
+     "class": "dashboard",
+     "n": 1,
+     "errors": 0,
+     "p50": 214.2,
+     "p95": 214.2,
+     "p99": 214.2,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /field/catalog": {
+     "class": "search",
+     "n": 51,
+     "errors": 0,
+     "p50": 52.8,
+     "p95": 58.9,
+     "p99": 59.4,
+     "statuses": {
+      "200": 51
+     }
+    },
+    "GET /field/customers/{id}/invoices": {
+     "class": "list",
+     "n": 15,
+     "errors": 0,
+     "p50": 40.5,
+     "p95": 44.5,
+     "p99": 46.9,
+     "statuses": {
+      "200": 15
+     }
+    },
+    "GET /field/me": {
+     "class": "list",
+     "n": 17,
+     "errors": 0,
+     "p50": 41.0,
+     "p95": 45.7,
+     "p99": 46.3,
+     "statuses": {
+      "200": 17
+     }
+    },
+    "GET /field/today": {
+     "class": "list",
+     "n": 97,
+     "errors": 0,
+     "p50": 31.2,
+     "p95": 49.2,
+     "p99": 51.5,
+     "statuses": {
+      "200": 97
+     }
+    },
+    "GET /finance/reports/receivables": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 241.8,
+     "p95": 241.8,
+     "p99": 241.8,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /inventory/movements/detail": {
+     "class": "warehouse",
+     "n": 5,
+     "errors": 0,
+     "p50": 30.0,
+     "p95": 59.2,
+     "p99": 59.2,
+     "statuses": {
+      "200": 5
+     }
+    },
+    "GET /inventory/stock/summary": {
+     "class": "warehouse",
+     "n": 3,
+     "errors": 0,
+     "p50": 19.7,
+     "p95": 20.6,
+     "p99": 20.6,
+     "statuses": {
+      "200": 3
+     }
+    },
+    "GET /notifications/me/unread-count": {
+     "class": "list",
+     "n": 118,
+     "errors": 0,
+     "p50": 32.8,
+     "p95": 42.0,
+     "p99": 44.1,
+     "statuses": {
+      "200": 118
+     }
+    },
+    "GET /production-execution": {
+     "class": "list",
+     "n": 3,
+     "errors": 0,
+     "p50": 12.9,
+     "p95": 14.7,
+     "p99": 14.7,
+     "statuses": {
+      "200": 3
+     }
+    },
+    "GET /production-execution/dashboard": {
+     "class": "dashboard",
+     "n": 3,
+     "errors": 0,
+     "p50": 40.8,
+     "p95": 54.7,
+     "p99": 54.7,
+     "statuses": {
+      "200": 3
+     }
+    },
+    "GET /production/plans/": {
+     "class": "list",
+     "n": 3,
+     "errors": 0,
+     "p50": 38.9,
+     "p95": 43.5,
+     "p99": 43.5,
+     "statuses": {
+      "200": 3
+     }
+    },
+    "GET /products/": {
+     "class": "list",
+     "n": 8,
+     "errors": 0,
+     "p50": 46.6,
+     "p95": 47.7,
+     "p99": 47.7,
+     "statuses": {
+      "200": 8
+     }
+    },
+    "GET /quality/inspections/": {
+     "class": "list",
+     "n": 17,
+     "errors": 0,
+     "p50": 37.2,
+     "p95": 45.3,
+     "p99": 53.5,
+     "statuses": {
+      "200": 17
+     }
+    },
+    "GET /quality/reports/rejections": {
+     "class": "report",
+     "n": 5,
+     "errors": 0,
+     "p50": 11.4,
+     "p95": 12.1,
+     "p99": 12.1,
+     "statuses": {
+      "200": 5
+     }
+    },
+    "GET /shop-floor/alerts": {
+     "class": "dashboard",
+     "n": 4,
+     "errors": 0,
+     "p50": 18.8,
+     "p95": 21.6,
+     "p99": 21.6,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "GET /shop-floor/dashboard": {
+     "class": "dashboard",
+     "n": 4,
+     "errors": 0,
+     "p50": 53.3,
+     "p95": 56.5,
+     "p99": 56.5,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "GET /warehouses/": {
+     "class": "list",
+     "n": 8,
+     "errors": 0,
+     "p50": 12.5,
+     "p95": 13.3,
+     "p99": 13.3,
+     "statuses": {
+      "200": 8
+     }
+    },
+    "POST /field/orders": {
+     "class": "write",
+     "n": 20,
+     "errors": 0,
+     "p50": 59.7,
+     "p95": 73.6,
+     "p99": 83.9,
+     "statuses": {
+      "201": 20
+     }
+    },
+    "POST /field/visits": {
+     "class": "write",
+     "n": 23,
+     "errors": 0,
+     "p50": 43.2,
+     "p95": 48.0,
+     "p99": 50.5,
+     "statuses": {
+      "201": 23
+     }
+    }
+   },
+   "users": 60,
+   "by_class_users": {
+    "field": 50,
+    "factory": 8,
+    "hq": 2
+   },
+   "tokens_reused": {},
+   "resources": {
+    "samples": 19,
+    "host_cpu_pct_avg": 4.3,
+    "host_cpu_pct_max": 6.0,
+    "host_ram_pct_max": 88.0,
+    "backend_cpu_pct_max": 11.5,
+    "backend_rss_mb_max": 1442.1,
+    "docker:m49-gate-pg": {
+     "cpu_pct_avg": 1.5,
+     "cpu_pct_max": 4.6,
+     "mem_last": "283.8MiB / 7.611GiB"
+    }
+   },
+   "pass": true,
+   "failing_classes": []
+  },
+  {
+   "requests": 853,
+   "rps": 7.11,
+   "screens": 621,
+   "screens_per_min": 310.5,
+   "errors": 0,
+   "error_breakdown": {},
+   "classes": {
+    "list": {
+     "n": 632,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 34.0,
+     "p95": 51.2,
+     "p99": 65.4,
+     "budget_ms": [
+      150,
+      500,
+      1000
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "warehouse": {
+     "n": 23,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 29.6,
+     "p95": 39.6,
+     "p99": 41.8,
+     "budget_ms": [
+      400,
+      1200,
+      2500
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "search": {
+     "n": 71,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 47.9,
+     "p95": 60.6,
+     "p99": 72.5,
+     "budget_ms": [
+      300,
+      800,
+      1500
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "dashboard": {
+     "n": 23,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 44.6,
+     "p95": 77.5,
+     "p99": 207.2,
+     "budget_ms": [
+      500,
+      1500,
+      3000
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "write": {
+     "n": 69,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 47.8,
+     "p95": 74.2,
+     "p99": 79.6,
+     "budget_ms": [
+      250,
+      800,
+      1500
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "report": {
+     "n": 35,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 21.6,
+     "p95": 375.8,
+     "p99": 804.3,
+     "budget_ms": [
+      800,
+      2500,
+      5000
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    }
+   },
+   "by_user_class": {
+    "field": {
+     "requests": 631,
+     "errors": 0,
+     "p50": 36.9,
+     "p95": 60.2,
+     "p99": 75.2,
+     "screens": 493
+    },
+    "factory": {
+     "requests": 187,
+     "errors": 0,
+     "p50": 32.5,
+     "p95": 50.2,
+     "p99": 62.8,
+     "screens": 113
+    },
+    "hq": {
+     "requests": 35,
+     "errors": 0,
+     "p50": 41.3,
+     "p95": 375.8,
+     "p99": 804.3,
+     "screens": 15
+    }
+   },
+   "screens_detail": {
+    "factory/bell_poll": {
+     "klass": "factory",
+     "screen": "bell_poll",
+     "screens": 34,
+     "screens_with_error": 0,
+     "p50": 33.9,
+     "p95": 43.3,
+     "p99": 46.1,
+     "call_statuses": {
+      "200": 34
+     }
+    },
+    "factory/inventory_overview": {
+     "klass": "factory",
+     "screen": "inventory_overview",
+     "screens": 11,
+     "screens_with_error": 0,
+     "p50": 84.1,
+     "p95": 103.1,
+     "p99": 103.1,
+     "call_statuses": {
+      "200": 33
+     }
+    },
+    "factory/production_execution": {
+     "klass": "factory",
+     "screen": "production_execution",
+     "screens": 11,
+     "screens_with_error": 0,
+     "p50": 58.7,
+     "p95": 68.8,
+     "p99": 68.8,
+     "call_statuses": {
+      "200": 22
+     }
+    },
+    "factory/production_plan_create": {
+     "klass": "factory",
+     "screen": "production_plan_create",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 113.3,
+     "p95": 113.3,
+     "p99": 113.3,
+     "call_statuses": {
+      "200": 2,
+      "201": 1
+     }
+    },
+    "factory/production_plans": {
+     "klass": "factory",
+     "screen": "production_plans",
+     "screens": 5,
+     "screens_with_error": 0,
+     "p50": 39.6,
+     "p95": 41.6,
+     "p99": 41.6,
+     "call_statuses": {
+      "200": 5
+     }
+    },
+    "factory/quality_inspections": {
+     "klass": "factory",
+     "screen": "quality_inspections",
+     "screens": 24,
+     "screens_with_error": 0,
+     "p50": 37.3,
+     "p95": 45.5,
+     "p99": 46.5,
+     "call_statuses": {
+      "200": 24
+     }
+    },
+    "factory/quality_reports": {
+     "klass": "factory",
+     "screen": "quality_reports",
+     "screens": 11,
+     "screens_with_error": 0,
+     "p50": 52.7,
+     "p95": 83.1,
+     "p99": 83.1,
+     "call_statuses": {
+      "200": 22
+     }
+    },
+    "factory/shop_floor": {
+     "klass": "factory",
+     "screen": "shop_floor",
+     "screens": 4,
+     "screens_with_error": 0,
+     "p50": 91.5,
+     "p95": 100.8,
+     "p99": 100.8,
+     "call_statuses": {
+      "200": 8
+     }
+    },
+    "factory/stock_movements": {
+     "klass": "factory",
+     "screen": "stock_movements",
+     "screens": 12,
+     "screens_with_error": 0,
+     "p50": 89.9,
+     "p95": 108.1,
+     "p99": 126.0,
+     "call_statuses": {
+      "200": 36
+     }
+    },
+    "field/bell_poll": {
+     "klass": "field",
+     "screen": "bell_poll",
+     "screens": 195,
+     "screens_with_error": 0,
+     "p50": 32.5,
+     "p95": 41.6,
+     "p99": 44.3,
+     "call_statuses": {
+      "200": 195
+     }
+    },
+    "field/field_catalog_search": {
+     "klass": "field",
+     "screen": "field_catalog_search",
+     "screens": 71,
+     "screens_with_error": 0,
+     "p50": 48.0,
+     "p95": 60.6,
+     "p99": 72.5,
+     "call_statuses": {
+      "200": 71
+     }
+    },
+    "field/field_check_in": {
+     "klass": "field",
+     "screen": "field_check_in",
+     "screens": 41,
+     "screens_with_error": 0,
+     "p50": 72.8,
+     "p95": 82.2,
+     "p99": 85.9,
+     "call_statuses": {
+      "201": 41,
+      "200": 41
+     }
+    },
+    "field/field_collect_invoices": {
+     "klass": "field",
+     "screen": "field_collect_invoices",
+     "screens": 34,
+     "screens_with_error": 0,
+     "p50": 37.1,
+     "p95": 49.5,
+     "p99": 85.6,
+     "call_statuses": {
+      "200": 34
+     }
+    },
+    "field/field_open_app": {
+     "klass": "field",
+     "screen": "field_open_app",
+     "screens": 43,
+     "screens_with_error": 0,
+     "p50": 64.4,
+     "p95": 100.0,
+     "p99": 171.5,
+     "call_statuses": {
+      "200": 86
+     }
+    },
+    "field/field_order": {
+     "klass": "field",
+     "screen": "field_order",
+     "screens": 27,
+     "screens_with_error": 0,
+     "p50": 137.3,
+     "p95": 158.8,
+     "p99": 164.4,
+     "call_statuses": {
+      "200": 54,
+      "201": 27
+     }
+    },
+    "field/field_route": {
+     "klass": "field",
+     "screen": "field_route",
+     "screens": 82,
+     "screens_with_error": 0,
+     "p50": 45.1,
+     "p95": 52.9,
+     "p99": 68.2,
+     "call_statuses": {
+      "200": 82
+     }
+    },
+    "hq/bell_poll": {
+     "klass": "hq",
+     "screen": "bell_poll",
+     "screens": 5,
+     "screens_with_error": 0,
+     "p50": 40.9,
+     "p95": 46.2,
+     "p99": 46.2,
+     "call_statuses": {
+      "200": 5
+     }
+    },
+    "hq/finance_overview": {
+     "klass": "hq",
+     "screen": "finance_overview",
+     "screens": 4,
+     "screens_with_error": 0,
+     "p50": 854.2,
+     "p95": 880.3,
+     "p99": 880.3,
+     "call_statuses": {
+      "200": 16
+     }
+    },
+    "hq/home_dashboard": {
+     "klass": "hq",
+     "screen": "home_dashboard",
+     "screens": 2,
+     "screens_with_error": 0,
+     "p50": 61.1,
+     "p95": 240.6,
+     "p99": 240.6,
+     "call_statuses": {
+      "200": 4
+     }
+    },
+    "hq/receivables": {
+     "klass": "hq",
+     "screen": "receivables",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 267.3,
+     "p95": 267.3,
+     "p99": 267.3,
+     "call_statuses": {
+      "200": 1
+     }
+    },
+    "hq/reports": {
+     "klass": "hq",
+     "screen": "reports",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 316.7,
+     "p95": 316.7,
+     "p99": 316.7,
+     "call_statuses": {
+      "200": 3
+     }
+    },
+    "hq/sales_invoices": {
+     "klass": "hq",
+     "screen": "sales_invoices",
+     "screens": 2,
+     "screens_with_error": 0,
+     "p50": 414.2,
+     "p95": 488.4,
+     "p99": 488.4,
+     "call_statuses": {
+      "200": 6
+     }
+    }
+   },
+   "endpoints": {
+    "GET /analytics/inventory": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 23.9,
+     "p95": 23.9,
+     "p99": 23.9,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /analytics/payments/mpesa": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 40.8,
+     "p95": 40.8,
+     "p99": 40.8,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /analytics/sales": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 251.9,
+     "p95": 251.9,
+     "p99": 251.9,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /dashboard/my-work": {
+     "class": "dashboard",
+     "n": 2,
+     "errors": 0,
+     "p50": 17.0,
+     "p95": 33.4,
+     "p99": 33.4,
+     "statuses": {
+      "200": 2
+     }
+    },
+    "GET /dashboard/summary": {
+     "class": "dashboard",
+     "n": 2,
+     "errors": 0,
+     "p50": 44.1,
+     "p95": 207.2,
+     "p99": 207.2,
+     "statuses": {
+      "200": 2
+     }
+    },
+    "GET /field/catalog": {
+     "class": "search",
+     "n": 98,
+     "errors": 0,
+     "p50": 49.2,
+     "p95": 60.4,
+     "p99": 72.5,
+     "statuses": {
+      "200": 98
+     }
+    },
+    "GET /field/customers/{id}/invoices": {
+     "class": "list",
+     "n": 34,
+     "errors": 0,
+     "p50": 37.1,
+     "p95": 49.4,
+     "p99": 85.6,
+     "statuses": {
+      "200": 34
+     }
+    },
+    "GET /field/me": {
+     "class": "list",
+     "n": 43,
+     "errors": 0,
+     "p50": 41.6,
+     "p95": 62.8,
+     "p99": 137.7,
+     "statuses": {
+      "200": 43
+     }
+    },
+    "GET /field/today": {
+     "class": "list",
+     "n": 193,
+     "errors": 0,
+     "p50": 32.7,
+     "p95": 50.1,
+     "p99": 65.4,
+     "statuses": {
+      "200": 193
+     }
+    },
+    "GET /finance/reports/cash-position": {
+     "class": "report",
+     "n": 4,
+     "errors": 0,
+     "p50": 42.7,
+     "p95": 44.6,
+     "p99": 44.6,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "GET /finance/reports/mpesa-summary": {
+     "class": "report",
+     "n": 4,
+     "errors": 0,
+     "p50": 20.6,
+     "p95": 21.6,
+     "p99": 21.6,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "GET /finance/reports/receivables": {
+     "class": "report",
+     "n": 5,
+     "errors": 0,
+     "p50": 267.3,
+     "p95": 804.3,
+     "p99": 804.3,
+     "statuses": {
+      "200": 5
+     }
+    },
+    "GET /finance/reports/reconciliation-exceptions": {
+     "class": "report",
+     "n": 4,
+     "errors": 0,
+     "p50": 21.2,
+     "p95": 23.0,
+     "p99": 23.0,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "GET /inventory/movements/detail": {
+     "class": "warehouse",
+     "n": 12,
+     "errors": 0,
+     "p50": 31.6,
+     "p95": 39.6,
+     "p99": 41.8,
+     "statuses": {
+      "200": 12
+     }
+    },
+    "GET /inventory/stock/summary": {
+     "class": "warehouse",
+     "n": 11,
+     "errors": 0,
+     "p50": 22.0,
+     "p95": 39.5,
+     "p99": 39.5,
+     "statuses": {
+      "200": 11
+     }
+    },
+    "GET /notifications/me/unread-count": {
+     "class": "list",
+     "n": 234,
+     "errors": 0,
+     "p50": 32.8,
+     "p95": 42.6,
+     "p99": 46.2,
+     "statuses": {
+      "200": 234
+     }
+    },
+    "GET /production-execution": {
+     "class": "list",
+     "n": 11,
+     "errors": 0,
+     "p50": 12.8,
+     "p95": 25.7,
+     "p99": 25.7,
+     "statuses": {
+      "200": 11
+     }
+    },
+    "GET /production-execution/dashboard": {
+     "class": "dashboard",
+     "n": 11,
+     "errors": 0,
+     "p50": 45.0,
+     "p95": 55.7,
+     "p99": 55.7,
+     "statuses": {
+      "200": 11
+     }
+    },
+    "GET /production/plans/": {
+     "class": "list",
+     "n": 7,
+     "errors": 0,
+     "p50": 39.6,
+     "p95": 43.8,
+     "p99": 43.8,
+     "statuses": {
+      "200": 7
+     }
+    },
+    "GET /products/": {
+     "class": "list",
+     "n": 23,
+     "errors": 0,
+     "p50": 44.2,
+     "p95": 50.2,
+     "p99": 58.8,
+     "statuses": {
+      "200": 23
+     }
+    },
+    "GET /quality/inspections/": {
+     "class": "list",
+     "n": 35,
+     "errors": 0,
+     "p50": 37.4,
+     "p95": 45.5,
+     "p99": 64.3,
+     "statuses": {
+      "200": 35
+     }
+    },
+    "GET /quality/reports/rejections": {
+     "class": "report",
+     "n": 11,
+     "errors": 0,
+     "p50": 12.0,
+     "p95": 18.8,
+     "p99": 18.8,
+     "statuses": {
+      "200": 11
+     }
+    },
+    "GET /sales/invoices/": {
+     "class": "list",
+     "n": 2,
+     "errors": 0,
+     "p50": 56.3,
+     "p95": 70.6,
+     "p99": 70.6,
+     "statuses": {
+      "200": 2
+     }
+    },
+    "GET /sales/reports/outstanding": {
+     "class": "report",
+     "n": 2,
+     "errors": 0,
+     "p50": 26.9,
+     "p95": 41.9,
+     "p99": 41.9,
+     "statuses": {
+      "200": 2
+     }
+    },
+    "GET /sales/reports/summary": {
+     "class": "report",
+     "n": 2,
+     "errors": 0,
+     "p50": 331.0,
+     "p95": 375.8,
+     "p99": 375.8,
+     "statuses": {
+      "200": 2
+     }
+    },
+    "GET /shop-floor/alerts": {
+     "class": "dashboard",
+     "n": 4,
+     "errors": 0,
+     "p50": 23.3,
+     "p95": 28.7,
+     "p99": 28.7,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "GET /shop-floor/dashboard": {
+     "class": "dashboard",
+     "n": 4,
+     "errors": 0,
+     "p50": 62.8,
+     "p95": 77.5,
+     "p99": 77.5,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "GET /warehouses/": {
+     "class": "list",
+     "n": 23,
+     "errors": 0,
+     "p50": 13.2,
+     "p95": 35.8,
+     "p99": 36.8,
+     "statuses": {
+      "200": 23
+     }
+    },
+    "POST /field/orders": {
+     "class": "write",
+     "n": 27,
+     "errors": 0,
+     "p50": 63.6,
+     "p95": 79.6,
+     "p99": 94.0,
+     "statuses": {
+      "201": 27
+     }
+    },
+    "POST /field/visits": {
+     "class": "write",
+     "n": 41,
+     "errors": 0,
+     "p50": 41.5,
+     "p95": 49.3,
+     "p99": 52.7,
+     "statuses": {
+      "201": 41
+     }
+    },
+    "POST /production/plans/": {
+     "class": "write",
+     "n": 1,
+     "errors": 0,
+     "p50": 50.4,
+     "p95": 50.4,
+     "p99": 50.4,
+     "statuses": {
+      "201": 1
+     }
+    }
+   },
+   "users": 120,
+   "by_class_users": {
+    "field": 100,
+    "factory": 17,
+    "hq": 3
+   },
+   "tokens_reused": {},
+   "resources": {
+    "samples": 18,
+    "host_cpu_pct_avg": 5.4,
+    "host_cpu_pct_max": 6.8,
+    "host_ram_pct_max": 85.5,
+    "backend_cpu_pct_max": 26.3,
+    "backend_rss_mb_max": 1449.9,
+    "docker:m49-gate-pg": {
+     "cpu_pct_avg": 3.8,
+     "cpu_pct_max": 10.9,
+     "mem_last": "403.6MiB / 7.611GiB"
+    }
+   },
+   "pass": true,
+   "failing_classes": []
+  },
+  {
+   "requests": 1700,
+   "rps": 14.16,
+   "screens": 1225,
+   "screens_per_min": 612.4,
+   "errors": 0,
+   "error_breakdown": {},
+   "classes": {
+    "list": {
+     "n": 1228,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 33.5,
+     "p95": 51.0,
+     "p99": 60.7,
+     "budget_ms": [
+      150,
+      500,
+      1000
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "search": {
+     "n": 150,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 48.0,
+     "p95": 57.0,
+     "p99": 61.9,
+     "budget_ms": [
+      300,
+      800,
+      1500
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "warehouse": {
+     "n": 56,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 30.1,
+     "p95": 44.0,
+     "p99": 50.9,
+     "budget_ms": [
+      400,
+      1200,
+      2500
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "dashboard": {
+     "n": 63,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 39.0,
+     "p95": 191.3,
+     "p99": 208.3,
+     "budget_ms": [
+      500,
+      1500,
+      3000
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "write": {
+     "n": 164,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 46.0,
+     "p95": 72.1,
+     "p99": 79.9,
+     "budget_ms": [
+      250,
+      800,
+      1500
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "report": {
+     "n": 39,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 23.0,
+     "p95": 275.1,
+     "p99": 332.1,
+     "budget_ms": [
+      800,
+      2500,
+      5000
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    }
+   },
+   "by_user_class": {
+    "field": {
+     "requests": 1257,
+     "errors": 0,
+     "p50": 36.6,
+     "p95": 59.7,
+     "p99": 71.3,
+     "screens": 965
+    },
+    "factory": {
+     "requests": 386,
+     "errors": 0,
+     "p50": 31.1,
+     "p95": 48.3,
+     "p99": 53.1,
+     "screens": 227
+    },
+    "hq": {
+     "requests": 57,
+     "errors": 0,
+     "p50": 39.0,
+     "p95": 265.0,
+     "p99": 278.6,
+     "screens": 33
+    }
+   },
+   "screens_detail": {
+    "factory/bell_poll": {
+     "klass": "factory",
+     "screen": "bell_poll",
+     "screens": 66,
+     "screens_with_error": 0,
+     "p50": 32.4,
+     "p95": 45.5,
+     "p99": 47.2,
+     "call_statuses": {
+      "200": 66
+     }
+    },
+    "factory/inventory_overview": {
+     "klass": "factory",
+     "screen": "inventory_overview",
+     "screens": 20,
+     "screens_with_error": 0,
+     "p50": 80.0,
+     "p95": 91.6,
+     "p99": 92.7,
+     "call_statuses": {
+      "200": 60
+     }
+    },
+    "factory/production_execution": {
+     "klass": "factory",
+     "screen": "production_execution",
+     "screens": 13,
+     "screens_with_error": 0,
+     "p50": 60.4,
+     "p95": 67.6,
+     "p99": 69.3,
+     "call_statuses": {
+      "200": 26
+     }
+    },
+    "factory/production_plan_create": {
+     "klass": "factory",
+     "screen": "production_plan_create",
+     "screens": 3,
+     "screens_with_error": 0,
+     "p50": 82.6,
+     "p95": 84.9,
+     "p99": 84.9,
+     "call_statuses": {
+      "200": 6,
+      "201": 3
+     }
+    },
+    "factory/production_plans": {
+     "klass": "factory",
+     "screen": "production_plans",
+     "screens": 14,
+     "screens_with_error": 0,
+     "p50": 36.6,
+     "p95": 45.6,
+     "p99": 46.1,
+     "call_statuses": {
+      "200": 14
+     }
+    },
+    "factory/quality_inspections": {
+     "klass": "factory",
+     "screen": "quality_inspections",
+     "screens": 45,
+     "screens_with_error": 0,
+     "p50": 34.6,
+     "p95": 43.1,
+     "p99": 46.8,
+     "call_statuses": {
+      "200": 45
+     }
+    },
+    "factory/quality_reports": {
+     "klass": "factory",
+     "screen": "quality_reports",
+     "screens": 16,
+     "screens_with_error": 0,
+     "p50": 51.4,
+     "p95": 63.6,
+     "p99": 77.5,
+     "call_statuses": {
+      "200": 32
+     }
+    },
+    "factory/shop_floor": {
+     "klass": "factory",
+     "screen": "shop_floor",
+     "screens": 16,
+     "screens_with_error": 0,
+     "p50": 63.2,
+     "p95": 79.8,
+     "p99": 82.3,
+     "call_statuses": {
+      "200": 32
+     }
+    },
+    "factory/stock_movements": {
+     "klass": "factory",
+     "screen": "stock_movements",
+     "screens": 34,
+     "screens_with_error": 0,
+     "p50": 90.1,
+     "p95": 104.7,
+     "p99": 618.1,
+     "call_statuses": {
+      "200": 102
+     }
+    },
+    "field/bell_poll": {
+     "klass": "field",
+     "screen": "bell_poll",
+     "screens": 380,
+     "screens_with_error": 0,
+     "p50": 31.6,
+     "p95": 42.4,
+     "p99": 46.3,
+     "call_statuses": {
+      "200": 380
+     }
+    },
+    "field/field_catalog_search": {
+     "klass": "field",
+     "screen": "field_catalog_search",
+     "screens": 150,
+     "screens_with_error": 0,
+     "p50": 48.0,
+     "p95": 57.0,
+     "p99": 62.0,
+     "call_statuses": {
+      "200": 150
+     }
+    },
+    "field/field_check_in": {
+     "klass": "field",
+     "screen": "field_check_in",
+     "screens": 99,
+     "screens_with_error": 0,
+     "p50": 74.1,
+     "p95": 84.5,
+     "p99": 95.6,
+     "call_statuses": {
+      "201": 99,
+      "200": 99
+     }
+    },
+    "field/field_collect_invoices": {
+     "klass": "field",
+     "screen": "field_collect_invoices",
+     "screens": 51,
+     "screens_with_error": 0,
+     "p50": 38.1,
+     "p95": 47.7,
+     "p99": 59.1,
+     "call_statuses": {
+      "200": 51
+     }
+    },
+    "field/field_open_app": {
+     "klass": "field",
+     "screen": "field_open_app",
+     "screens": 69,
+     "screens_with_error": 0,
+     "p50": 63.8,
+     "p95": 76.7,
+     "p99": 83.3,
+     "call_statuses": {
+      "200": 138
+     }
+    },
+    "field/field_order": {
+     "klass": "field",
+     "screen": "field_order",
+     "screens": 62,
+     "screens_with_error": 0,
+     "p50": 139.2,
+     "p95": 167.0,
+     "p99": 179.8,
+     "call_statuses": {
+      "200": 124,
+      "201": 62
+     }
+    },
+    "field/field_route": {
+     "klass": "field",
+     "screen": "field_route",
+     "screens": 154,
+     "screens_with_error": 0,
+     "p50": 41.9,
+     "p95": 52.4,
+     "p99": 58.3,
+     "call_statuses": {
+      "200": 154
+     }
+    },
+    "hq/bell_poll": {
+     "klass": "hq",
+     "screen": "bell_poll",
+     "screens": 13,
+     "screens_with_error": 0,
+     "p50": 35.2,
+     "p95": 44.8,
+     "p99": 50.1,
+     "call_statuses": {
+      "200": 13
+     }
+    },
+    "hq/home_dashboard": {
+     "klass": "hq",
+     "screen": "home_dashboard",
+     "screens": 7,
+     "screens_with_error": 0,
+     "p50": 214.8,
+     "p95": 276.1,
+     "p99": 276.1,
+     "call_statuses": {
+      "200": 14
+     }
+    },
+    "hq/inventory_valuation": {
+     "klass": "hq",
+     "screen": "inventory_valuation",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 209.1,
+     "p95": 209.1,
+     "p99": 209.1,
+     "call_statuses": {
+      "200": 2
+     }
+    },
+    "hq/kpi_daily": {
+     "klass": "hq",
+     "screen": "kpi_daily",
+     "screens": 4,
+     "screens_with_error": 0,
+     "p50": 171.2,
+     "p95": 202.7,
+     "p99": 202.7,
+     "call_statuses": {
+      "200": 4
+     }
+    },
+    "hq/receivables": {
+     "klass": "hq",
+     "screen": "receivables",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 231.4,
+     "p95": 231.4,
+     "p99": 231.4,
+     "call_statuses": {
+      "200": 1
+     }
+    },
+    "hq/reports": {
+     "klass": "hq",
+     "screen": "reports",
+     "screens": 6,
+     "screens_with_error": 0,
+     "p50": 304.9,
+     "p95": 414.6,
+     "p99": 414.6,
+     "call_statuses": {
+      "200": 20
+     }
+    },
+    "hq/sales_invoices": {
+     "klass": "hq",
+     "screen": "sales_invoices",
+     "screens": 1,
+     "screens_with_error": 0,
+     "p50": 436.8,
+     "p95": 436.8,
+     "p99": 436.8,
+     "call_statuses": {
+      "200": 3
+     }
+    }
+   },
+   "endpoints": {
+    "GET /analytics/inventory": {
+     "class": "report",
+     "n": 6,
+     "errors": 0,
+     "p50": 24.7,
+     "p95": 39.0,
+     "p99": 39.0,
+     "statuses": {
+      "200": 6
+     }
+    },
+    "GET /analytics/kpi/daily": {
+     "class": "dashboard",
+     "n": 4,
+     "errors": 0,
+     "p50": 171.2,
+     "p95": 202.7,
+     "p99": 202.7,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "GET /analytics/payments/mpesa": {
+     "class": "report",
+     "n": 6,
+     "errors": 0,
+     "p50": 19.8,
+     "p95": 50.3,
+     "p99": 50.3,
+     "statuses": {
+      "200": 6
+     }
+    },
+    "GET /analytics/production": {
+     "class": "report",
+     "n": 2,
+     "errors": 0,
+     "p50": 21.8,
+     "p95": 50.1,
+     "p99": 50.1,
+     "statuses": {
+      "200": 2
+     }
+    },
+    "GET /analytics/sales": {
+     "class": "report",
+     "n": 6,
+     "errors": 0,
+     "p50": 254.4,
+     "p95": 278.6,
+     "p99": 278.6,
+     "statuses": {
+      "200": 6
+     }
+    },
+    "GET /dashboard/my-work": {
+     "class": "dashboard",
+     "n": 7,
+     "errors": 0,
+     "p50": 23.5,
+     "p95": 41.5,
+     "p99": 41.5,
+     "statuses": {
+      "200": 7
+     }
+    },
+    "GET /dashboard/summary": {
+     "class": "dashboard",
+     "n": 7,
+     "errors": 0,
+     "p50": 190.4,
+     "p95": 257.8,
+     "p99": 257.8,
+     "statuses": {
+      "200": 7
+     }
+    },
+    "GET /field/catalog": {
+     "class": "search",
+     "n": 212,
+     "errors": 0,
+     "p50": 49.2,
+     "p95": 59.9,
+     "p99": 62.7,
+     "statuses": {
+      "200": 212
+     }
+    },
+    "GET /field/customers/{id}/invoices": {
+     "class": "list",
+     "n": 51,
+     "errors": 0,
+     "p50": 38.1,
+     "p95": 47.7,
+     "p99": 59.1,
+     "statuses": {
+      "200": 51
+     }
+    },
+    "GET /field/me": {
+     "class": "list",
+     "n": 69,
+     "errors": 0,
+     "p50": 38.5,
+     "p95": 47.9,
+     "p99": 57.3,
+     "statuses": {
+      "200": 69
+     }
+    },
+    "GET /field/today": {
+     "class": "list",
+     "n": 384,
+     "errors": 0,
+     "p50": 32.8,
+     "p95": 50.4,
+     "p99": 56.7,
+     "statuses": {
+      "200": 384
+     }
+    },
+    "GET /finance/reports/receivables": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 231.4,
+     "p95": 231.4,
+     "p99": 231.4,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /inventory/aging": {
+     "class": "warehouse",
+     "n": 1,
+     "errors": 0,
+     "p50": 29.6,
+     "p95": 29.6,
+     "p99": 29.6,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /inventory/movements/detail": {
+     "class": "warehouse",
+     "n": 34,
+     "errors": 0,
+     "p50": 31.1,
+     "p95": 44.0,
+     "p99": 50.9,
+     "statuses": {
+      "200": 34
+     }
+    },
+    "GET /inventory/stock/summary": {
+     "class": "warehouse",
+     "n": 20,
+     "errors": 0,
+     "p50": 21.5,
+     "p95": 27.4,
+     "p99": 27.6,
+     "statuses": {
+      "200": 20
+     }
+    },
+    "GET /inventory/valuation": {
+     "class": "warehouse",
+     "n": 1,
+     "errors": 0,
+     "p50": 179.5,
+     "p95": 179.5,
+     "p99": 179.5,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /notifications/me/unread-count": {
+     "class": "list",
+     "n": 459,
+     "errors": 0,
+     "p50": 31.8,
+     "p95": 42.8,
+     "p99": 47.7,
+     "statuses": {
+      "200": 459
+     }
+    },
+    "GET /production-execution": {
+     "class": "list",
+     "n": 13,
+     "errors": 0,
+     "p50": 13.3,
+     "p95": 16.7,
+     "p99": 26.4,
+     "statuses": {
+      "200": 13
+     }
+    },
+    "GET /production-execution/dashboard": {
+     "class": "dashboard",
+     "n": 13,
+     "errors": 0,
+     "p50": 48.3,
+     "p95": 53.6,
+     "p99": 55.3,
+     "statuses": {
+      "200": 13
+     }
+    },
+    "GET /production/plans/": {
+     "class": "list",
+     "n": 20,
+     "errors": 0,
+     "p50": 36.5,
+     "p95": 45.6,
+     "p99": 46.1,
+     "statuses": {
+      "200": 20
+     }
+    },
+    "GET /products/": {
+     "class": "list",
+     "n": 54,
+     "errors": 0,
+     "p50": 40.8,
+     "p95": 50.4,
+     "p99": 50.6,
+     "statuses": {
+      "200": 54
+     }
+    },
+    "GET /quality/inspections/": {
+     "class": "list",
+     "n": 61,
+     "errors": 0,
+     "p50": 34.6,
+     "p95": 45.8,
+     "p99": 46.8,
+     "statuses": {
+      "200": 61
+     }
+    },
+    "GET /quality/reports/rejections": {
+     "class": "report",
+     "n": 16,
+     "errors": 0,
+     "p50": 12.5,
+     "p95": 30.2,
+     "p99": 40.6,
+     "statuses": {
+      "200": 16
+     }
+    },
+    "GET /sales/invoices/": {
+     "class": "list",
+     "n": 1,
+     "errors": 0,
+     "p50": 76.9,
+     "p95": 76.9,
+     "p99": 76.9,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /sales/reports/outstanding": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 27.8,
+     "p95": 27.8,
+     "p99": 27.8,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /sales/reports/summary": {
+     "class": "report",
+     "n": 1,
+     "errors": 0,
+     "p50": 332.1,
+     "p95": 332.1,
+     "p99": 332.1,
+     "statuses": {
+      "200": 1
+     }
+    },
+    "GET /shop-floor/alerts": {
+     "class": "dashboard",
+     "n": 16,
+     "errors": 0,
+     "p50": 15.6,
+     "p95": 30.3,
+     "p99": 35.5,
+     "statuses": {
+      "200": 16
+     }
+    },
+    "GET /shop-floor/dashboard": {
+     "class": "dashboard",
+     "n": 16,
+     "errors": 0,
+     "p50": 46.8,
+     "p95": 53.1,
+     "p99": 63.5,
+     "statuses": {
+      "200": 16
+     }
+    },
+    "GET /warehouses/": {
+     "class": "list",
+     "n": 54,
+     "errors": 0,
+     "p50": 13.8,
+     "p95": 28.5,
+     "p99": 28.9,
+     "statuses": {
+      "200": 54
+     }
+    },
+    "POST /field/orders": {
+     "class": "write",
+     "n": 62,
+     "errors": 0,
+     "p50": 63.5,
+     "p95": 79.5,
+     "p99": 95.6,
+     "statuses": {
+      "201": 62
+     }
+    },
+    "POST /field/visits": {
+     "class": "write",
+     "n": 99,
+     "errors": 0,
+     "p50": 40.6,
+     "p95": 48.7,
+     "p99": 55.8,
+     "statuses": {
+      "201": 99
+     }
+    },
+    "POST /production/plans/": {
+     "class": "write",
+     "n": 3,
+     "errors": 0,
+     "p50": 33.2,
+     "p95": 37.9,
+     "p99": 37.9,
+     "statuses": {
+      "201": 3
+     }
+    }
+   },
+   "users": 240,
+   "by_class_users": {
+    "field": 200,
+    "factory": 33,
+    "hq": 7
+   },
+   "tokens_reused": {},
+   "resources": {
+    "samples": 18,
+    "host_cpu_pct_avg": 7.8,
+    "host_cpu_pct_max": 11.4,
+    "host_ram_pct_max": 85.4,
+    "backend_cpu_pct_max": 33.7,
+    "backend_rss_mb_max": 1484.3,
+    "docker:m49-gate-pg": {
+     "cpu_pct_avg": 7.4,
+     "cpu_pct_max": 33.69,
+     "mem_last": "428.5MiB / 7.611GiB"
+    }
+   },
+   "pass": true,
+   "failing_classes": []
+  },
+  {
+   "requests": 2662,
+   "rps": 22.19,
+   "screens": 1895,
+   "screens_per_min": 947.6,
+   "errors": 0,
+   "error_breakdown": {},
+   "classes": {
+    "list": {
+     "n": 1869,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 34.2,
+     "p95": 53.9,
+     "p99": 67.7,
+     "budget_ms": [
+      150,
+      500,
+      1000
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "search": {
+     "n": 243,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 48.4,
+     "p95": 62.3,
+     "p99": 78.2,
+     "budget_ms": [
+      300,
+      800,
+      1500
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "write": {
+     "n": 286,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 47.5,
+     "p95": 84.9,
+     "p99": 107.6,
+     "budget_ms": [
+      250,
+      800,
+      1500
+     ],
+     "budget_error_rate": 0.001,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "report": {
+     "n": 102,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 23.6,
+     "p95": 332.6,
+     "p99": 368.1,
+     "budget_ms": [
+      800,
+      2500,
+      5000
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "dashboard": {
+     "n": 88,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 41.9,
+     "p95": 187.4,
+     "p99": 216.8,
+     "budget_ms": [
+      500,
+      1500,
+      3000
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "warehouse": {
+     "n": 74,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 25.2,
+     "p95": 43.8,
+     "p99": 737.5,
+     "budget_ms": [
+      400,
+      1200,
+      2500
+     ],
+     "budget_error_rate": 0.005,
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    }
+   },
+   "by_user_class": {
+    "field": {
+     "requests": 1986,
+     "errors": 0,
+     "p50": 37.9,
+     "p95": 64.2,
+     "p99": 88.2,
+     "screens": 1504
+    },
+    "factory": {
+     "requests": 559,
+     "errors": 0,
+     "p50": 31.2,
+     "p95": 50.5,
+     "p99": 60.3,
+     "screens": 335
+    },
+    "hq": {
+     "requests": 117,
+     "errors": 0,
+     "p50": 37.4,
+     "p95": 334.5,
+     "p99": 764.8,
+     "screens": 56
+    }
+   },
+   "screens_detail": {
+    "factory/bell_poll": {
+     "klass": "factory",
+     "screen": "bell_poll",
+     "screens": 99,
+     "screens_with_error": 0,
+     "p50": 31.4,
+     "p95": 47.6,
+     "p99": 52.9,
+     "call_statuses": {
+      "200": 99
+     }
+    },
+    "factory/inventory_overview": {
+     "klass": "factory",
+     "screen": "inventory_overview",
+     "screens": 41,
+     "screens_with_error": 0,
+     "p50": 82.2,
+     "p95": 92.9,
+     "p99": 100.6,
+     "call_statuses": {
+      "200": 123
+     }
+    },
+    "factory/production_execution": {
+     "klass": "factory",
+     "screen": "production_execution",
+     "screens": 19,
+     "screens_with_error": 0,
+     "p50": 68.9,
+     "p95": 89.4,
+     "p99": 92.5,
+     "call_statuses": {
+      "200": 38
+     }
+    },
+    "factory/production_plan_create": {
+     "klass": "factory",
+     "screen": "production_plan_create",
+     "screens": 4,
+     "screens_with_error": 0,
+     "p50": 89.4,
+     "p95": 91.0,
+     "p99": 91.0,
+     "call_statuses": {
+      "200": 8,
+      "201": 4
+     }
+    },
+    "factory/production_plans": {
+     "klass": "factory",
+     "screen": "production_plans",
+     "screens": 16,
+     "screens_with_error": 0,
+     "p50": 37.6,
+     "p95": 48.7,
+     "p99": 50.1,
+     "call_statuses": {
+      "200": 16
+     }
+    },
+    "factory/quality_inspections": {
+     "klass": "factory",
+     "screen": "quality_inspections",
+     "screens": 68,
+     "screens_with_error": 0,
+     "p50": 34.5,
+     "p95": 52.1,
+     "p99": 60.3,
+     "call_statuses": {
+      "200": 68
+     }
+    },
+    "factory/quality_reports": {
+     "klass": "factory",
+     "screen": "quality_reports",
+     "screens": 35,
+     "screens_with_error": 0,
+     "p50": 48.9,
+     "p95": 74.9,
+     "p99": 82.8,
+     "call_statuses": {
+      "200": 70
+     }
+    },
+    "factory/shop_floor": {
+     "klass": "factory",
+     "screen": "shop_floor",
+     "screens": 26,
+     "screens_with_error": 0,
+     "p50": 63.5,
+     "p95": 82.8,
+     "p99": 89.3,
+     "call_statuses": {
+      "200": 52
+     }
+    },
+    "factory/stock_movements": {
+     "klass": "factory",
+     "screen": "stock_movements",
+     "screens": 27,
+     "screens_with_error": 0,
+     "p50": 99.1,
+     "p95": 115.7,
+     "p99": 119.8,
+     "call_statuses": {
+      "200": 81
+     }
+    },
+    "field/bell_poll": {
+     "klass": "field",
+     "screen": "bell_poll",
+     "screens": 590,
+     "screens_with_error": 0,
+     "p50": 31.3,
+     "p95": 43.6,
+     "p99": 57.7,
+     "call_statuses": {
+      "200": 590
+     }
+    },
+    "field/field_catalog_search": {
+     "klass": "field",
+     "screen": "field_catalog_search",
+     "screens": 243,
+     "screens_with_error": 0,
+     "p50": 48.5,
+     "p95": 62.4,
+     "p99": 78.2,
+     "call_statuses": {
+      "200": 243
+     }
+    },
+    "field/field_check_in": {
+     "klass": "field",
+     "screen": "field_check_in",
+     "screens": 166,
+     "screens_with_error": 0,
+     "p50": 76.2,
+     "p95": 103.4,
+     "p99": 231.0,
+     "call_statuses": {
+      "201": 166,
+      "200": 166
+     }
+    },
+    "field/field_collect_invoices": {
+     "klass": "field",
+     "screen": "field_collect_invoices",
+     "screens": 66,
+     "screens_with_error": 0,
+     "p50": 37.0,
+     "p95": 56.7,
+     "p99": 516.2,
+     "call_statuses": {
+      "200": 66
+     }
+    },
+    "field/field_open_app": {
+     "klass": "field",
+     "screen": "field_open_app",
+     "screens": 85,
+     "screens_with_error": 0,
+     "p50": 64.3,
+     "p95": 96.2,
+     "p99": 198.0,
+     "call_statuses": {
+      "200": 170
+     }
+    },
+    "field/field_order": {
+     "klass": "field",
+     "screen": "field_order",
+     "screens": 116,
+     "screens_with_error": 0,
+     "p50": 143.0,
+     "p95": 185.0,
+     "p99": 749.8,
+     "call_statuses": {
+      "201": 116,
+      "200": 231
+     }
+    },
+    "field/field_route": {
+     "klass": "field",
+     "screen": "field_route",
+     "screens": 238,
+     "screens_with_error": 0,
+     "p50": 42.5,
+     "p95": 57.2,
+     "p99": 69.7,
+     "call_statuses": {
+      "200": 238
+     }
+    },
+    "hq/bell_poll": {
+     "klass": "hq",
+     "screen": "bell_poll",
+     "screens": 19,
+     "screens_with_error": 0,
+     "p50": 37.3,
+     "p95": 44.7,
+     "p99": 46.6,
+     "call_statuses": {
+      "200": 19
+     }
+    },
+    "hq/finance_overview": {
+     "klass": "hq",
+     "screen": "finance_overview",
+     "screens": 6,
+     "screens_with_error": 0,
+     "p50": 290.2,
+     "p95": 904.7,
+     "p99": 904.7,
+     "call_statuses": {
+      "200": 24
+     }
+    },
+    "hq/home_dashboard": {
+     "klass": "hq",
+     "screen": "home_dashboard",
+     "screens": 6,
+     "screens_with_error": 0,
+     "p50": 223.0,
+     "p95": 263.8,
+     "p99": 263.8,
+     "call_statuses": {
+      "200": 12
+     }
+    },
+    "hq/inventory_valuation": {
+     "klass": "hq",
+     "screen": "inventory_valuation",
+     "screens": 3,
+     "screens_with_error": 0,
+     "p50": 769.8,
+     "p95": 789.1,
+     "p99": 789.1,
+     "call_statuses": {
+      "200": 6
+     }
+    },
+    "hq/kpi_daily": {
+     "klass": "hq",
+     "screen": "kpi_daily",
+     "screens": 5,
+     "screens_with_error": 0,
+     "p50": 182.1,
+     "p95": 199.3,
+     "p99": 199.3,
+     "call_statuses": {
+      "200": 5
+     }
+    },
+    "hq/receivables": {
+     "klass": "hq",
+     "screen": "receivables",
+     "screens": 2,
+     "screens_with_error": 0,
+     "p50": 236.7,
+     "p95": 278.6,
+     "p99": 278.6,
+     "call_statuses": {
+      "200": 2
+     }
+    },
+    "hq/reports": {
+     "klass": "hq",
+     "screen": "reports",
+     "screens": 7,
+     "screens_with_error": 0,
+     "p50": 313.8,
+     "p95": 328.5,
+     "p99": 328.5,
+     "call_statuses": {
+      "200": 25
+     }
+    },
+    "hq/sales_invoices": {
+     "klass": "hq",
+     "screen": "sales_invoices",
+     "screens": 8,
+     "screens_with_error": 0,
+     "p50": 408.1,
+     "p95": 468.3,
+     "p99": 468.3,
+     "call_statuses": {
+      "200": 24
+     }
+    }
+   },
+   "endpoints": {
+    "GET /analytics/inventory": {
+     "class": "report",
+     "n": 7,
+     "errors": 0,
+     "p50": 36.2,
+     "p95": 45.0,
+     "p99": 45.0,
+     "statuses": {
+      "200": 7
+     }
+    },
+    "GET /analytics/kpi/daily": {
+     "class": "dashboard",
+     "n": 5,
+     "errors": 0,
+     "p50": 182.1,
+     "p95": 199.3,
+     "p99": 199.3,
+     "statuses": {
+      "200": 5
+     }
+    },
+    "GET /analytics/payments/mpesa": {
+     "class": "report",
+     "n": 7,
+     "errors": 0,
+     "p50": 20.7,
+     "p95": 32.1,
+     "p99": 32.1,
+     "statuses": {
+      "200": 7
+     }
+    },
+    "GET /analytics/production": {
+     "class": "report",
+     "n": 4,
+     "errors": 0,
+     "p50": 30.2,
+     "p95": 52.8,
+     "p99": 52.8,
+     "statuses": {
+      "200": 4
+     }
+    },
+    "GET /analytics/sales": {
+     "class": "report",
+     "n": 7,
+     "errors": 0,
+     "p50": 248.4,
+     "p95": 255.3,
+     "p99": 255.3,
+     "statuses": {
+      "200": 7
+     }
+    },
+    "GET /dashboard/my-work": {
+     "class": "dashboard",
+     "n": 6,
+     "errors": 0,
+     "p50": 35.2,
+     "p95": 58.3,
+     "p99": 58.3,
+     "statuses": {
+      "200": 6
+     }
+    },
+    "GET /dashboard/summary": {
+     "class": "dashboard",
+     "n": 6,
+     "errors": 0,
+     "p50": 164.7,
+     "p95": 228.4,
+     "p99": 228.4,
+     "statuses": {
+      "200": 6
+     }
+    },
+    "GET /field/catalog": {
+     "class": "search",
+     "n": 358,
+     "errors": 0,
+     "p50": 49.7,
+     "p95": 63.2,
+     "p99": 84.5,
+     "statuses": {
+      "200": 358
+     }
+    },
+    "GET /field/customers/{id}/invoices": {
+     "class": "list",
+     "n": 66,
+     "errors": 0,
+     "p50": 37.0,
+     "p95": 56.7,
+     "p99": 516.2,
+     "statuses": {
+      "200": 66
+     }
+    },
+    "GET /field/me": {
+     "class": "list",
+     "n": 85,
+     "errors": 0,
+     "p50": 39.6,
+     "p95": 57.6,
+     "p99": 152.0,
+     "statuses": {
+      "200": 85
+     }
+    },
+    "GET /field/today": {
+     "class": "list",
+     "n": 605,
+     "errors": 0,
+     "p50": 34.7,
+     "p95": 52.9,
+     "p99": 65.4,
+     "statuses": {
+      "200": 605
+     }
+    },
+    "GET /finance/reports/cash-position": {
+     "class": "report",
+     "n": 6,
+     "errors": 0,
+     "p50": 32.4,
+     "p95": 43.1,
+     "p99": 43.1,
+     "statuses": {
+      "200": 6
+     }
+    },
+    "GET /finance/reports/mpesa-summary": {
+     "class": "report",
+     "n": 6,
+     "errors": 0,
+     "p50": 14.9,
+     "p95": 34.5,
+     "p99": 34.5,
+     "statuses": {
+      "200": 6
+     }
+    },
+    "GET /finance/reports/receivables": {
+     "class": "report",
+     "n": 8,
+     "errors": 0,
+     "p50": 231.5,
+     "p95": 837.1,
+     "p99": 837.1,
+     "statuses": {
+      "200": 8
+     }
+    },
+    "GET /finance/reports/reconciliation-exceptions": {
+     "class": "report",
+     "n": 6,
+     "errors": 0,
+     "p50": 14.4,
+     "p95": 38.1,
+     "p99": 38.1,
+     "statuses": {
+      "200": 6
+     }
+    },
+    "GET /inventory/aging": {
+     "class": "warehouse",
+     "n": 3,
+     "errors": 0,
+     "p50": 24.3,
+     "p95": 32.3,
+     "p99": 32.3,
+     "statuses": {
+      "200": 3
+     }
+    },
+    "GET /inventory/movements/detail": {
+     "class": "warehouse",
+     "n": 27,
+     "errors": 0,
+     "p50": 33.0,
+     "p95": 43.8,
+     "p99": 44.6,
+     "statuses": {
+      "200": 27
+     }
+    },
+    "GET /inventory/stock/summary": {
+     "class": "warehouse",
+     "n": 41,
+     "errors": 0,
+     "p50": 21.8,
+     "p95": 30.1,
+     "p99": 36.0,
+     "statuses": {
+      "200": 41
+     }
+    },
+    "GET /inventory/valuation": {
+     "class": "warehouse",
+     "n": 3,
+     "errors": 0,
+     "p50": 737.5,
+     "p95": 764.8,
+     "p99": 764.8,
+     "statuses": {
+      "200": 3
+     }
+    },
+    "GET /notifications/me/unread-count": {
+     "class": "list",
+     "n": 708,
+     "errors": 0,
+     "p50": 31.6,
+     "p95": 44.2,
+     "p99": 57.7,
+     "statuses": {
+      "200": 708
+     }
+    },
+    "GET /production-execution": {
+     "class": "list",
+     "n": 19,
+     "errors": 0,
+     "p50": 13.8,
+     "p95": 26.5,
+     "p99": 32.7,
+     "statuses": {
+      "200": 19
+     }
+    },
+    "GET /production-execution/dashboard": {
+     "class": "dashboard",
+     "n": 19,
+     "errors": 0,
+     "p50": 50.8,
+     "p95": 69.9,
+     "p99": 72.3,
+     "statuses": {
+      "200": 19
+     }
+    },
+    "GET /production/plans/": {
+     "class": "list",
+     "n": 24,
+     "errors": 0,
+     "p50": 34.2,
+     "p95": 48.7,
+     "p99": 50.1,
+     "statuses": {
+      "200": 24
+     }
+    },
+    "GET /products/": {
+     "class": "list",
+     "n": 68,
+     "errors": 0,
+     "p50": 41.4,
+     "p95": 50.5,
+     "p99": 53.6,
+     "statuses": {
+      "200": 68
+     }
+    },
+    "GET /quality/inspections/": {
+     "class": "list",
+     "n": 103,
+     "errors": 0,
+     "p50": 34.4,
+     "p95": 46.8,
+     "p99": 60.3,
+     "statuses": {
+      "200": 103
+     }
+    },
+    "GET /quality/reports/rejections": {
+     "class": "report",
+     "n": 35,
+     "errors": 0,
+     "p50": 13.6,
+     "p95": 34.9,
+     "p99": 40.3,
+     "statuses": {
+      "200": 35
+     }
+    },
+    "GET /sales/invoices/": {
+     "class": "list",
+     "n": 8,
+     "errors": 0,
+     "p50": 50.3,
+     "p95": 60.3,
+     "p99": 60.3,
+     "statuses": {
+      "200": 8
+     }
+    },
+    "GET /sales/reports/outstanding": {
+     "class": "report",
+     "n": 8,
+     "errors": 0,
+     "p50": 25.1,
+     "p95": 54.2,
+     "p99": 54.2,
+     "statuses": {
+      "200": 8
+     }
+    },
+    "GET /sales/reports/summary": {
+     "class": "report",
+     "n": 8,
+     "errors": 0,
+     "p50": 334.5,
+     "p95": 368.1,
+     "p99": 368.1,
+     "statuses": {
+      "200": 8
+     }
+    },
+    "GET /shop-floor/alerts": {
+     "class": "dashboard",
+     "n": 26,
+     "errors": 0,
+     "p50": 17.0,
+     "p95": 34.3,
+     "p99": 38.4,
+     "statuses": {
+      "200": 26
+     }
+    },
+    "GET /shop-floor/dashboard": {
+     "class": "dashboard",
+     "n": 26,
+     "errors": 0,
+     "p50": 45.8,
+     "p95": 55.3,
+     "p99": 67.4,
+     "statuses": {
+      "200": 26
+     }
+    },
+    "GET /warehouses/": {
+     "class": "list",
+     "n": 68,
+     "errors": 0,
+     "p50": 16.8,
+     "p95": 30.6,
+     "p99": 31.1,
+     "statuses": {
+      "200": 68
+     }
+    },
+    "POST /field/orders": {
+     "class": "write",
+     "n": 116,
+     "errors": 0,
+     "p50": 65.6,
+     "p95": 89.3,
+     "p99": 107.6,
+     "statuses": {
+      "201": 116
+     }
+    },
+    "POST /field/visits": {
+     "class": "write",
+     "n": 166,
+     "errors": 0,
+     "p50": 41.4,
+     "p95": 52.0,
+     "p99": 80.2,
+     "statuses": {
+      "201": 166
+     }
+    },
+    "POST /production/plans/": {
+     "class": "write",
+     "n": 4,
+     "errors": 0,
+     "p50": 35.6,
+     "p95": 40.4,
+     "p99": 40.4,
+     "statuses": {
+      "201": 4
+     }
+    }
+   },
+   "users": 360,
+   "by_class_users": {
+    "field": 300,
+    "factory": 50,
+    "hq": 10
+   },
+   "tokens_reused": {},
+   "resources": {
+    "samples": 18,
+    "host_cpu_pct_avg": 10.4,
+    "host_cpu_pct_max": 11.9,
+    "host_ram_pct_max": 85.3,
+    "backend_cpu_pct_max": 52.4,
+    "backend_rss_mb_max": 1509.7,
+    "docker:m49-gate-pg": {
+     "cpu_pct_avg": 16.7,
+     "cpu_pct_max": 62.73,
+     "mem_last": "490.7MiB / 7.611GiB"
+    }
+   },
+   "pass": true,
+   "failing_classes": []
+  }
+ ],
+ "max_users_within_budget": 360,
+ "first_failure": null,
+ "writes_ok": {
+  "POST /field/orders": 271,
+  "POST /field/visits": 395,
+  "POST /production/plans/": 8
+ },
+ "field_orders_ok": 271
+}
