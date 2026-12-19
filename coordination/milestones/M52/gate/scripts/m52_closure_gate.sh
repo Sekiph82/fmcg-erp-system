@@ -17,7 +17,7 @@ cd "$ROOT"; SHA=$(git rev-parse --short HEAD)
 EV=${GATE_EV:-$ROOT/coordination/milestones/M52/gate/closure_$SHA}; mkdir -p "$EV"
 FU=${GATE_FOLLOWUP:-}
 exec >> "$EV/${FU:+followup_}gate.log" 2>&1
-dirty() { (cd "$ROOT" && git status --short backend/app backend/alembic backend/scripts frontend/src frontend/e2e | tr '\n' ' '); }   # no path argument: MSYS_NO_PATHCONV keeps /c/.. unconverted
+dirty() { (cd "$ROOT" && git status --short backend/app backend/alembic backend/scripts frontend/src frontend/e2e frontend/scripts frontend/public/sw.js frontend/next.config.mjs | tr '\n' ' '); }   # no path argument: MSYS_NO_PATHCONV keeps /c/.. unconverted
 echo "candidate $SHA tree_dirty=[$(dirty)] $(date -Iseconds)"
 TEMPLATE=${GATE_TEMPLATE:-m52_tmpl}
 export M52_PERSONA_PASSWORD="Povu-Walk-$(date +%s)x"

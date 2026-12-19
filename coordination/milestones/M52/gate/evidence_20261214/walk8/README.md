@@ -6,7 +6,7 @@ Every gate cell is stamped `code_sha 8230a044…`, `tree_dirty false`.
 * `full8_actions.log`: **1238 PASS / 4 FAIL**.
   * MK-1s@cmo mobile.tr (segment option not listed yet), QA-1 desktop.tr (button click timeout), HR-1 desktop.tr
     (`m52-payroll-ke-create` not visible in 15 s), AI-1p@data_manager mobile.tr (ask field not found).
-    All four passed on the single re-run (`tri21_actions.log`, 31 cells, 0 FAIL): load timing under 3 parallel workers.
+    All four passed on the single re-run (`tri21_actions.log`, 30 cells + its TOTAL line, 0 FAIL): load timing under 3 parallel workers.
 * `full8_a11y.log`: **1269 PASS / 9 FAIL** (TOTAL line; the log prints 7 FAIL lines, the VO-BX and VO-IL cells below are in the gate JSON).
   * SE-1 (6 cells): SAML sign-in came back `/login?sso_error=…`. `tri20_a11y.log` repeated it alone (6/6 FAIL), so not timing.
     Audit log of the walk DB (`saml_audit_walk_db.txt`): `saml_rejected:invalid_response:Signature validation failed` from

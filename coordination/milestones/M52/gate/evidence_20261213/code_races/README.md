@@ -10,4 +10,4 @@ Fix: a transaction advisory lock, one per code prefix (`crm_pipeline_service._ne
 |---|---|
 | `db_race_test_without_fix.txt` | `backend/tests/test_m52_code_races_db.py` (6 leads at once, 3 approvals at once) with the fix reverted: 2 failed. |
 | `db_tests_race_fix.txt` | With the fix: the race test plus the CRM pipeline, routing, contacts, teams, order-to-cash, invoicing, payroll GL and close-out DB files: 10/10 PASS. |
-| `nodb_suite_full.txt` | Backend suite without DB: 2528 passed, 0 failed. |
+| `nodb_suite_full.txt` | Backend suite without DB: 2528 passed, 0 failed. One no-DB run serves both `code_races/` and `field_offline/` (the two files are byte-identical copies, md5 1c107599...; noted 2026-12-19 after re-score 25/26). |

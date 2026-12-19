@@ -33,7 +33,7 @@ What the owner asked for:
 | `browser_pass/visit_order_link.txt` | The order sent from the queue is linked to the visit made in the same run, not to the earlier server visit (second visit the same day). |
 | `browser_refused/` | The same flow after two earlier test collections were still pending: the server refused the third (350 + 700 pending > 1000 open). The phone moved it to the refused list. The visit and the order still went. The test reports FAIL because it expects 0 refusals; this run is kept as evidence of how a refusal is handled. |
 | `db_tests_touched_modules.txt`, `db_results_20261213_110218.md` | DB tests on disposable PostgreSQL from `m62_tmpl`, including `test_m52_field_offline_db.py`: refused times, capture-time dating, `visit_ref` link, receipt codes, portal list scoped to the customer. |
-| `nodb_suite_full.txt` | Backend suite without DB: 2528 passed, 0 failed (the 1127 skipped are the DB-gated files, run on disposable PostgreSQL above). |
+| `nodb_suite_full.txt` | Backend suite without DB: 2528 passed, 0 failed (the 1127 skipped are the DB-gated files, run on disposable PostgreSQL above). One no-DB run serves both `code_races/` and `field_offline/` (the two files are byte-identical copies, md5 1c107599...; noted 2026-12-19 after re-score 25/26). |
 | `frontend_unit.txt` | All frontend unit tests (32 pass), including the outbox and the service-worker field shell. |
 
 ## Limits
