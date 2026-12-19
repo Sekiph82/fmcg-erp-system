@@ -155,8 +155,8 @@ async def _check_format(db, body: PostIn) -> None:
         raise HTTPException(422, f"{ch.network} has no {body.format!r} format. Available: {', '.join(sf.FORMATS[ch.network])}.")
 
 
-async def _out(db, p: SocialPost) -> dict:
-    ch = await db.get(SocialChannel, p.channel_id)
+async def _out(db, p: SocialPost, conflicts: Optional[list] = None, ch: Optional[SocialChannel] = None) -> dict:
+    ch = ch or await db.get(SocialChannel, p.channel_id)
     return {"id": str(p.id), "channel_id": str(p.channel_id), "network": ch.network, "channel": ch.name, "text": p.text,
             "media": p.media, "link": p.link, "campaign_tag": p.campaign_tag,
             "owner_id": str(p.owner_id) if p.owner_id else None,
@@ -173,7 +173,7 @@ async def _out(db, p: SocialPost) -> dict:
             "flow_phase": (p.flow_state or {}).get("phase"),
             "problems": ss.problems(ch.network, p.text, p.media or [], p.link, ss.effective_format(ch.network, p), p.format_options, p.scheduled_at, ch.options)
             + (ss.tiktok_issues(p) if ch.network == "tiktok" and p.format in ("photo", "photo_inbox", "video_inbox") and p.publish_options else []),
-            "conflicts": await ss.conflicts(db, p)}
+            "conflicts": conflicts if conflicts is not None else await ss.conflicts(db, p)}
 
 
 def _when(body: PostIn) -> Optional[datetime]:
@@ -205,7 +205,10 @@ async def posts(start: Optional[datetime] = None, end: Optional[datetime] = None
     # the 500-row page holds the most recently created posts (a post just saved is never cut off by older ones), shown by time as before
     rows = list((await db.execute(q.order_by(SocialPost.created_at.desc()).limit(500))).scalars())
     rows.sort(key=lambda p: (p.scheduled_at is not None, p.scheduled_at.timestamp() if p.scheduled_at else 0.0))
-    return [await _out(db, p) for p in rows]
+    # one query for the page's channels and one for its conflicts (not one of each per post)
+    channels = {c.id: c for c in (await db.execute(select(SocialChannel).where(SocialChannel.id.in_({p.channel_id for p in rows})))).scalars()}
+    conf = await ss.conflicts_many(db, rows)
+    return [await _out(db, p, conf[p.id], channels[p.channel_id]) for p in rows]
 
 
 @router.post("/posts", status_code=201)

@@ -1,0 +1,10 @@
+code: 55d5f33a179ff0c131c55a84ceecc638640055a2 tree_dirty=True
+[1/6] PASS             test_m44_s01_t006_t008_social.py: 6 passed, 1 warning in 38.32s
+[2/6] PASS             test_m45_s01_t024_carryovers.py: 5 passed, 1 warning in 32.24s
+[3/6] PASS             test_m48_s01_t005_social_publish_state.py: 11 passed, 1 warning in 56.38s
+[4/6] PASS             test_m49_s01_t012_marketing_studio.py: 2 passed, 80 warnings in 117.39s (0:01:57)
+[5/6] PASS             test_m52_social_calendar_conflicts_batch.py: 1 passed, 1 warning in 86.33s (0:01:26)
+[6/6] PASS             test_m52_social_state_machines.py: 14 passed, 1 warning in 48.87s
+TOTAL files=6 PASS=6
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\dbrun_social_batch3\db_results_20261220_004249.md
+exit 0

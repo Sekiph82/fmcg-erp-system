@@ -1,0 +1,160 @@
+{
+  "sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+  "code_state_start": {
+    "sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/social.py",
+      " M backend/app/services/social_service.py",
+      "?? backend/tests/test_m52_social_calendar_conflicts_batch.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/app/api/v1/endpoints/social.py",
+      " M backend/app/services/social_service.py",
+      "?? backend/tests/test_m52_social_calendar_conflicts_batch.py"
+    ]
+  },
+  "env_var_names": [
+    "GATE_OUT_DIR",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m74_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 6
+  },
+  "results": [
+    {
+      "file": "test_m44_s01_t006_t008_social.py",
+      "flags": [
+        "M44_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c999849dabcc25a68c0e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 1 warning in 38.32s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m45_s01_t024_carryovers.py",
+      "flags": [
+        "M45_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_cfc0b17fe30af06c113e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 1 warning in 32.24s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m48_s01_t005_social_publish_state.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_da5dc4b0755d6020d9d0",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "11 passed, 1 warning in 56.38s",
+      "counts": {
+        "passed": 11
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m49_s01_t012_marketing_studio.py",
+      "flags": [
+        "M48_DB",
+        "M49_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_042280e943d781ebf68e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 80 warnings in 117.39s (0:01:57)",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_social_calendar_conflicts_batch.py",
+      "flags": [
+        "M44_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_412cae76d6f63c8b1452",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 1 warning in 86.33s (0:01:26)",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_social_state_machines.py",
+      "flags": [
+        "M49_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_167888137bb7344ec1f6",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "14 passed, 1 warning in 48.87s",
+      "counts": {
+        "passed": 14
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

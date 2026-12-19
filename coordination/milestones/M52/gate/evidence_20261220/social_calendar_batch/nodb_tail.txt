@@ -1,0 +1,4 @@
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2830 passed, 1354 skipped, 20156 warnings in 1427.47s (0:23:47)
+exit 0
+SHA 55d5f33a179ff0c131c55a84ceecc638640055a2 tree_dirty=[ M backend/app/api/v1/endpoints/social.py  M backend/app/services/social_service.py ]

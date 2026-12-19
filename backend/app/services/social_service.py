@@ -39,6 +39,7 @@ a small keyword lexicon, and every tag lists the words that caused it; it is an 
 from __future__ import annotations
 
 import asyncio
+import bisect
 import csv
 import hashlib
 import hmac
@@ -624,11 +625,38 @@ async def conflicts(db: AsyncSession, post: SocialPost) -> list[str]:
         SocialPost.channel_id == post.channel_id, SocialPost.id != post.id,
         SocialPost.status.notin_(["CANCELLED", "FAILED"]),
         SocialPost.scheduled_at.between(post.scheduled_at - w, post.scheduled_at + w)))).scalars().all()
+    return _conflict_lines(p.scheduled_at for p in rows)
+
+
+def _conflict_lines(times) -> list[str]:
     slots: dict[str, int] = {}
-    for p in rows:        # one warning per conflicting slot, not one per post (a busy slot used to repeat the same line 100 times)
-        slots[p.scheduled_at.isoformat()] = slots.get(p.scheduled_at.isoformat(), 0) + 1
+    for t in times:        # one warning per conflicting slot, not one per post (a busy slot used to repeat the same line 100 times)
+        slots[t.isoformat()] = slots.get(t.isoformat(), 0) + 1
     return [f"Another post on this channel at {t} (within {CONFLICT_MINUTES} minutes)." if n == 1
             else f"{n} other posts on this channel at {t} (within {CONFLICT_MINUTES} minutes)." for t, n in slots.items()]
+
+
+async def conflicts_many(db: AsyncSession, posts: list[SocialPost]) -> dict:
+    """conflicts() for a whole calendar page in one query (one query per post made a 500-post page exhaust the DB pool)."""
+    out = {p.id: [] for p in posts}
+    sched = [p for p in posts if p.scheduled_at]
+    if not sched:
+        return out
+    w = timedelta(minutes=CONFLICT_MINUTES)
+    rows = (await db.execute(select(SocialPost.id, SocialPost.channel_id, SocialPost.scheduled_at).where(
+        SocialPost.channel_id.in_({p.channel_id for p in sched}),
+        SocialPost.status.notin_(["CANCELLED", "FAILED"]),
+        SocialPost.scheduled_at.between(min(p.scheduled_at for p in sched) - w, max(p.scheduled_at for p in sched) + w))
+        .order_by(SocialPost.scheduled_at))).all()
+    by_ch: dict = {}
+    for r in rows:
+        by_ch.setdefault(r.channel_id, []).append(r)
+    for p in sched:
+        lst = by_ch.get(p.channel_id, [])
+        times = [r.scheduled_at for r in lst]
+        lo, hi = bisect.bisect_left(times, p.scheduled_at - w), bisect.bisect_right(times, p.scheduled_at + w)
+        out[p.id] = _conflict_lines(r.scheduled_at for r in lst[lo:hi] if r.id != p.id)
+    return out
 
 
 # ── listening ──────────────────────────────────────────────────────────
