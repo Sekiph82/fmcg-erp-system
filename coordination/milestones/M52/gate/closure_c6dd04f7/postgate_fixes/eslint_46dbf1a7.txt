@@ -1,0 +1,3 @@
+HEAD 46dbf1a7 2026-12-19T03:37:05+03:00 (frontend/src files changed since df4ea414)
+$ npx eslint src/app/dashboard/quality/sds/page.tsx src/app/dashboard/recipes/claims/page.tsx src/app/dashboard/recipes/pilot/page.tsx src/lib/formulabChain.ts 
+exit 0

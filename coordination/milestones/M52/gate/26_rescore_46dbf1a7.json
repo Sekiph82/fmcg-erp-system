@@ -1,0 +1,410 @@
+{
+ "commit": "46dbf1a7",
+ "previous_commit": "0f92f4c9",
+ "date": "2026-12-19",
+ "threshold": 9.0,
+ "method": "Independent read-only re-score, same 29 categories, 0-10 scale, threshold 9.0 and owner decisions as 25_rescore_0f92f4c9.json. Judged only from committed files: git archive of coordination/milestones/M52 and coordination/milestones/M60/evidence/n_audit_20261217 at 46dbf1a7 and of coordination/milestones/M52 at 0f92f4c9; git log/diff 0f92f4c9..46dbf1a7 (171 commits, 1241 files; 150 backend/app, 51 frontend/src, 39 backend/alembic files, mostly M60 integrator/FormuLab/dealer work). Uncommitted working-tree files ignored. Recounted by script: persona matrix.json (93 personas) joined with personas/results/*.json (93 files, _*.json skipped): 73950 applicable, 73950 with result, 0 missing, 0 orphans, 73950 PASS; code_sha per cell c6dd04f7 71340, a9c04147 2296, 4e0c516a 174, 9398038c 38, dc0de549 102 (all 102 carry tree_dirty true); cells of the 6 app files changed after c6dd04f7 (claims, pilot, SDS, integration console, reconciliation, retest queue, Brand Vault) were re-run at 4e0c516a/a9c04147/9398038c; public flows _flows.json 84 PASS. Social/ads/audience: 9 result files merged newest 'at' wins = 3270 cells, 3270 PASS (social 2094, ads 768, audience 366, studio 42), equal to SOCIAL_ADS_MATRIX.json totals; overlays ads-sw-mobile-meta (19) and social-tr-desktop-facebook (77) replace 1 FAIL, 2 FAIL and 1 BLOCKED base cells; every effective cell timestamped within follow-ups 1..4; no code_sha on social cells. gate/actions: 1422 PASS + 10 DELEGATED (e2886ad9 1410, c9f0fdf7 6, 1b652e29 6, all tree_dirty false, equals ACTIONS_SUMMARY cells_by_code_sha), 0 PASS without click_log; gate/a11y: 1458 PASS + 10 DELEGATED (e2886ad9 474, 1b652e29 974, c9f0fdf7 10, all tree_dirty false), 0 PASS cell with axe_serious_critical, axe_minor_moderate or contrast_manual entries, 0 without click_log, 1452 screenshot refs of which 1434 absent (gitignored) and 18 committed, 6 LM-1 cells without shots; 174 new action and 174 new a11y keys (VO-PLV/PLE/PLQ/CLR/RCN/SDS/BV), none removed; A11Y/ACTIONS_SUMMARY delegated social 349 x 6 = 2094. git diff e2886ad9..46dbf1a7 touches only frontend/e2e/m52-actions.mjs; app code df4ea414 == c6dd04f7; df4ea414..46dbf1a7 app delta 6 files (d9499673, a9c04147). LAYOUT_390 406 pages, 406 PASS, 0 offenders (no code stamp). gate.log and followup_gate.log read line by line (candidate/end lines, TOTAL lines, FAIL lines); gate script m52_closure_gate.sh at c6dd04f7 and 4e0c516a compared. DB: n020_gate db_results 414 files at df4ea414 tree clean = 413 PASS + 1 FAIL (test_m51_s01_t010_storage S3 key) + db_rerun_s3 10/10 PASS same SHA, 0 skips; no-DB 2811 passed 0 failed; tsc exit 0, eslint 0 errors/71 warnings, unit, next build and CONNECT build exit 0; postgate_fixes 7/7 DB files (tree_dirty true, the uncommitted d9499673 change), no-DB 2811, unit 42/42, next build. Also read evidence_20261215/db_full_suite (376/376 at 8aa9775f), evidence_20261217_gate/partA and fresh_install_fix READMEs, evidence_20261216 ai_cap_50 and persona_forced, TASKS Re-score 25 follow-ups and Current Open Work, codeState() in m52-actions.mjs.",
+ "owner_decisions_applied": [
+  "Ads, social and audience judged on simulators, English only (sw/tr cells there listed, not penalised)",
+  "Performance judged as best achievable on the development machine",
+  "Open owner items, not penalised: Kiswahili native review, owner Turkish review, real-phone testing, production-server measurement, live CPQ, live enrichment"
+ ],
+ "average": 9.28,
+ "previous_average": 9.25,
+ "count_at_or_above_9": 28,
+ "below_threshold_ascending": [
+  {"name": "Performans ve ölçeklenebilirlik", "score": 8.9}
+ ],
+ "categories": [
+  {
+   "name": "Smart CRM",
+   "previous": 9.3,
+   "score": 9.4,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/crm.json, coordination/milestones/M52/gate/a11y/a11y_crm.json (all cells e2886ad9/1b652e29, tree_dirty false, en/sw/tr forced)",
+    "coordination/milestones/M60/evidence/n_audit_20261217/n020_gate/db_results/db_results_20261217_182334.md (414 files at df4ea414, tree clean; app code equal to c6dd04f7)",
+    "coordination/milestones/M52/personas/results/*.json (73950 PASS, CRM screens at c6dd04f7)"
+   ],
+   "reasoning": "Raised: the 're-score 25' gaps 'no full DB suite at the final app SHA' and 'inbox DB runs only on a dirty tree' are closed by the full suite at df4ea414 (whose app code is the gate code) and the full forced persona run. CRM integration stubs (HubSpot/Salesforce/Zoho) removed honestly rather than left as placeholders. Still: CRM-5t owner persona only; Gmail is switched on by the walk seed (connector off by default since G1b)."
+  },
+  {
+   "name": "Satış yönetimi",
+   "previous": 9.3,
+   "score": 9.4,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/comm.json (SM-1, SM-2 at e2886ad9)",
+    "coordination/milestones/M52/personas/results (nav:sales#dealer-network 150 cells, nav:sales#quotes esign 150 x3 PASS)",
+    "coordination/milestones/M52/personas/results/_flows.json (quote_link_sign PASS via Mailpit signer code)",
+    "coordination/milestones/M60/evidence/n_audit_20261217/n020_gate/db_run.log (dealer, KEBS, Shopify/WooCommerce/Jumia DB files PASS)"
+   ],
+   "reasoning": "Raised: full DB suite at the gate code now covers price_list/portal changes noted last time; dealer network routing, KEBS override on order confirm and e-commerce reconcile are DB-tested and visible in the persona walk. Still: order reservation/backorder/ATP and the new dealer network screen are not scripted action flows with UI readback."
+  },
+  {
+   "name": "Satış otomasyonu",
+   "previous": 9.1,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/auto.json (SA-1/2/3 36 PASS at e2886ad9)",
+    "coordination/milestones/M52/gate/a11y/a11y_auto.json (36 PASS, 0 axe/contrast)"
+   ],
+   "reasoning": "Same flows re-run forced at one clean SHA; no new sales-automation evidence or personas (cmo only besides owner)."
+  },
+  {
+   "name": "E-posta ve takvim entegrasyonu",
+   "previous": 9.3,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/comm.json (COM-1/2/3 at e2886ad9)",
+    "coordination/milestones/M52/gate/closure_c6dd04f7/README.md (Gmail switched on by seed, Google Calendar left off to prove the Turn on control)"
+   ],
+   "reasoning": "Unchanged score. Connectors are now off by default with an audited enablement switch (G1b), which the walk proves for Calendar. Providers remain simulator-only (accepted)."
+  },
+  {
+   "name": "Telefon ve görüşme yönetimi",
+   "previous": 9.2,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/comm.json (PH-1 at e2886ad9)",
+    "coordination/milestones/M52/gate/evidence_20261213/stt_recorded_speech/README.md (unchanged)"
+   ],
+   "reasoning": "No new evidence. Recorded speech is still the whisper test clip and the phone band is synthetic; real phone line is an owner item."
+  },
+  {
+   "name": "Reklam yönetimi",
+   "previous": 9.5,
+   "score": 9.5,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/results/social_ads/ads-enswtr-desktopmobile.json (462: 461 PASS, 1 FAIL replaced by ads-sw-mobile-meta.json 19 PASS), ads-formats (300), ads-tier (6)",
+    "coordination/milestones/M52/personas/SOCIAL_ADS_MATRIX.json (ads 768 PASS)",
+    "coordination/milestones/M52/gate/closure_c6dd04f7/followup_gate.log (follow-up 1 candidate 4e0c516a tree clean start/end)"
+   ],
+   "reasoning": "Whole ads matrix re-run on clean candidates (follow-ups 1..2) with app code equal to the final SHA; real defect found (N3 default-company fallback made routes MANUAL for non-default companies, handled by making the walk company the default). Not raised: social/ads cells carry no code_sha, axe was not run on ads pages in this gate (social-ads-matrix.mjs called without --a11y), screenshots not committed."
+  },
+  {
+   "name": "Hedef kitle yönetimi",
+   "previous": 9.4,
+   "score": 9.4,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/results/social_ads/audience-enswtr-desktopmobile.json (366 PASS, follow-up 4 at db9c7a18)",
+    "coordination/milestones/M52/gate/closure_c6dd04f7/README.md (Audience simulator section; open owner question on 'not found' deletes)",
+    "git show 9398038c, db9c7a18 (simulator conversion ids, earlier syncs closed by the seed)"
+   ],
+   "reasoning": "Held, not raised: the gate revealed that earlier conversion-upload PASS cells came from rows left in an older database (the walk never set conversion targets), i.e. the evidence behind re-score 25's 9.4 was partly false-positive; now fixed and 366/366 PASS at a clean SHA. The remote-audience 'not found' handling is an open design question."
+  },
+  {
+   "name": "Sosyal medya otomasyonu",
+   "previous": 9.3,
+   "score": 9.4,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/results/social_ads/social-enswtr-desktopmobile.json (2092: 2089 PASS, 2 FAIL, 1 BLOCKED) + social-tr-desktop-facebook.json (77 PASS, newer) = 2094 PASS merged",
+    "coordination/milestones/M52/gate/a11y/A11Y_SUMMARY.json and actions/ACTIONS_SUMMARY.json delegated social 349 x 6 = 2094 (JSON object)"
+   ],
+   "reasoning": "Raised: the quota-reset merge of re-score 25 is replaced by a fresh run on clean candidates, and the delegated count is now correct (2094, was 2356). Still: 77-cell overlay for facebook tr desktop, no code_sha on cells, social pages not axe-scanned in this gate."
+  },
+  {
+   "name": "E-posta pazarlaması",
+   "previous": 9.3,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/mkt.json, coordination/milestones/M52/gate/a11y/a11y_mkt.json (e2886ad9/1b652e29)"
+   ],
+   "reasoning": "Same flows re-run forced in en/sw/tr; 1434 of 1452 a11y screenshots still gitignored. No new feature evidence."
+  },
+  {
+   "name": "Web analitiği",
+   "previous": 9.2,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/mkt.json (WA-1, WA-2)",
+    "coordination/milestones/M60/evidence/n_audit_20261217/n020_gate/db_rerun_s3.log (test_m51_s01_t003_gsc 7 passed)"
+   ],
+   "reasoning": "No new web-analytics evidence; GSC simulator-only (accepted)."
+  },
+  {
+   "name": "Müşteri hizmetleri",
+   "previous": 9.4,
+   "score": 9.4,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/svc.json, coordination/milestones/M52/gate/a11y/a11y_svc.json (e2886ad9/1b652e29)"
+   ],
+   "reasoning": "Unchanged; public chat sessions are still aged by walk-DB edits to stay under the cap."
+  },
+  {
+   "name": "AI Prospecting",
+   "previous": 9.1,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/crm.json (CRM-6, CRM-6n, CRM-6r at e2886ad9)"
+   ],
+   "reasoning": "No new prospecting evidence; seeded data only (live data owner item)."
+  },
+  {
+   "name": "AI müşteri araştırması",
+   "previous": 9.3,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AI-2, AI-2w at e2886ad9)"
+   ],
+   "reasoning": "No new evidence; AI-2w owner persona only."
+  },
+  {
+   "name": "Veri zenginleştirme",
+   "previous": 9.1,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/data.json (DE-1 at e2886ad9)"
+   ],
+   "reasoning": "No new enrichment evidence; live enrichment owner item."
+  },
+  {
+   "name": "AI müşteri hizmetleri",
+   "previous": 9.2,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json and a11y/a11y_ai.json (AI-1 6+6 at 1b652e29 on the ads-phase backend)",
+    "coordination/milestones/M52/gate/scripts/m52_closure_gate.sh (AI-1 steps added in 1b652e29)"
+   ],
+   "reasoning": "AI-1 is now an explicit gate step, but the closure gate again omitted it until follow-up 7 (same failure mode as re-score 25); LLM answers simulator-only."
+  },
+  {
+   "name": "AI Agent Builder",
+   "previous": 9.2,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AB-1/AB-2@cto at e2886ad9)",
+    "coordination/milestones/M52/gate/evidence_20261216/ai_cap_50/README.md"
+   ],
+   "reasoning": "Unchanged: creation/version request still API setup steps; walk ages runs by test fixture."
+  },
+  {
+   "name": "AI yönetişim ve maliyet kontrolü",
+   "previous": 9.1,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "backend/app/services/agent_service.py (user_manual_runs_per_day 50)",
+    "coordination/milestones/M52/gate/evidence_20261216/ai_cap_50/ (DB 8/8 files, no-DB 2528, walk AI flows 30/30 at b9c831d2 clean)",
+    "git show 63693f7e (SMS sends and live AI image generation write to the cost ledger), 15d14df8 (per-integration usage metering)"
+   ],
+   "reasoning": "Raised: the unrecorded 50 -> 200 cap change is reverted with evidence, and costs are now metered centrally (costs console, cost ledger for image generation). Still cto persona only for AI-5."
+  },
+  {
+   "name": "Veri yönetimi ve entegrasyon",
+   "previous": 9.4,
+   "score": 9.5,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M60/evidence/n_audit_20261217/n020_gate/ (DB 414 at df4ea414, service_skips 25/25, no-DB 2811)",
+    "coordination/milestones/M60/evidence/g3_sync_engine/int146_scale.json (100000 rows, 0 errors)",
+    "coordination/milestones/M52/gate/actions/data.json (VO-RCN@owner/cmo/cto PASS), personas results nav:integrations#console at 4e0c516a",
+    "git log 0f92f4c9..46dbf1a7 (three integrator audits INT-R001..R030, N001..N020 remediated; real SFTP container test)"
+   ],
+   "reasoning": "Raised: data-sync engine reliability (leases, replay, quarantine, composite cursors), connectors with real probes, central encrypted credentials and a real SFTP transport, each DB-tested, plus integrator audits closed and the console's per-user can_sync defect found by the gate and fixed. Still: data-sync accountant/channels subpages are not in LAYOUT_390 nor in any action flow; N010 waits for an owner decision; external targets simulator/container only."
+  },
+  {
+   "name": "Advanced CPQ",
+   "previous": 9.3,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/closure_c6dd04f7/followup_gate.log lines 200-202 (quote_link_sign en desktop/mobile PASS, decision 200)",
+    "coordination/milestones/M52/personas/results/_flows.json (84 PASS)"
+   ],
+   "reasoning": "The public signing flow now reads the signer code from local Mailpit and passes (was BLOCKED at the gate). No new CPQ functionality; live CPQ owner item."
+  },
+  {
+   "name": "CMS altyapısı",
+   "previous": 9.1,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json, coordination/milestones/M52/gate/a11y/a11y_cms.json (e2886ad9/1b652e29)",
+    "coordination/milestones/M60/evidence/n_audit_20261217/n020_gate/db_rerun_s3.log (M51 layout/library/storage files PASS)"
+   ],
+   "reasoning": "No new CMS evidence."
+  },
+  {
+   "name": "Görsel web sitesi tasarımı",
+   "previous": 9.3,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (VS-1, VS-2 at e2886ad9)"
+   ],
+   "reasoning": "No new evidence."
+  },
+  {
+   "name": "Blog ve SEO",
+   "previous": 9.1,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (BL-1), a11y/a11y_data.json (DI-4/DI-5)",
+    "coordination/milestones/M60/evidence/n_audit_20261217/n020_gate/db_rerun_s3.log (seo_crawler 7, aeo 5 passed)"
+   ],
+   "reasoning": "No new evidence; SEO pages owner persona only."
+  },
+  {
+   "name": "AI içerik üretimi",
+   "previous": 9.0,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AI-4@cmo, AI-4b@owner at e2886ad9)",
+    "git show 5ab01bd1 (approved product claims routing + AI guard)"
+   ],
+   "reasoning": "Claims guard for AI content is new but has no walk flow on generated content; held at threshold."
+  },
+  {
+   "name": "Çok dilli arayüz",
+   "previous": 9.3,
+   "score": 9.4,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/results/*.json (73950 PASS across en/sw/tr x desktop/mobile, re-run after results were deleted)",
+    "coordination/milestones/M52/gate/a11y/*.json (sw/tr 972 cells forced at 1b652e29)",
+    "coordination/milestones/M52/gate/actions/loc.json (LM-1 6 PASS at e2886ad9)",
+    "coordination/milestones/M52/gate/closure_c6dd04f7/README.md (gate found 852 sw/tr a11y cells stale and 116 never run; fixed by follow-up 7)"
+   ],
+   "reasoning": "Raised: the re-score 25 gap (persona matrix not re-run after i18n/DashboardShell changes) is closed, and the gate itself found and fixed an English-only a11y gap. New M60 screens ship EN/SW/TR catalogue entries. Native Kiswahili/Turkish review remains an owner item; Kiswahili 2G first visit still 23.2 s."
+  },
+  {
+   "name": "AEO yazılım altyapısı",
+   "previous": 9.2,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (CMS-2 at e2886ad9)"
+   ],
+   "reasoning": "No new evidence."
+  },
+  {
+   "name": "Mobil uygulama ve kullanıcı deneyimi",
+   "previous": 9.5,
+   "score": 9.5,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/layout/LAYOUT_390.json (406 pages, 406 PASS, 0 offenders; includes handheld stock/approvals, dealer network, KEBS, pilot, claims)",
+    "coordination/milestones/M52/personas/results/*.json (mobile cells re-run; 102 portal/field cells stamped dc0de549 tree_dirty true)",
+    "coordination/milestones/M52/gate/actions/COVERAGE_AUDIT.json (73950/73950)"
+   ],
+   "reasoning": "Re-score 25 gaps (persona matrix not re-run, 4-cell retry on an uncommitted harness) are closed, but not raised: the 102 dirty-tree cells are exactly mobile field/portal actions (start_trip, pay_mpesa, reorder), LAYOUT_390 has no code stamp, and handheld screens have no scripted action flow. Real phones remain an owner item."
+  },
+  {
+   "name": "Güvenlik ve veri izolasyonu",
+   "previous": 9.4,
+   "score": 9.5,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/evidence_20261217_gate/partA/README.md (from-empty migration: 1045 FORCE-RLS tables, 1053 company_id tables, 0 NULL)",
+    "coordination/milestones/M52/gate/evidence_20261217_gate/fresh_install_fix/README.md (fresh-install defects, migration 0310, parity before/after)",
+    "coordination/milestones/M60/evidence/n_audit_20261217/n020_gate/db_results (414 files incl. tenancy at df4ea414, tree clean)",
+    "backend/app/db/session.py install_pool_guard (connection returned with an open transaction discarded)",
+    "coordination/milestones/M52/gate/closure_c6dd04f7/README.md (screens offering actions the API refuses fixed in d9499673)"
+   ],
+   "reasoning": "Raised: full DB suite incl. tenancy at a clean SHA; fresh-install schema gaps (50 CHECKs, 130 defaults, trigger upserts) found and fixed; API key scopes, secret masking and connector runtime gate added; gate found UI/API permission mismatches (own_scope vs plain right) and they were fixed. Still: the 6-file fix was DB-tested only on a dirty tree before commit; gate.log tree-clean lines are not valid (see discrepancies)."
+  },
+  {
+   "name": "Performans ve ölçeklenebilirlik",
+   "previous": 9.0,
+   "score": 8.9,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "evidence_checked": [
+    "coordination/milestones/M52/perf/RESULTS.md, run_24_head_shipped_web_plus_worker.json (4308b11e, unchanged), p2_laptop_2w/4w.json (6d61fde6, unchanged)",
+    "coordination/milestones/M60/evidence/g3_sync_engine/int146_scale.json (100000-row sync, 779 rows/s create, 5639 rows/s unchanged)",
+    "git diff 0f92f4c9..46dbf1a7 backend/alembic (trg_sync_capture AFTER INSERT/UPDATE/DELETE on stocks and other tables; release-spec triggers), backend/app/db/session.py (checkout listener), backend/app/services/hub_tick.py (+84 lines, four new per-company steps), backend/app/worker.py"
+   ],
+   "reasoning": "Lowered by 0.1: no request-level perf run since 4308b11e/6d61fde6 while 150 backend/app files and 39 migrations changed, including row triggers on the hot stocks table, a pool checkout hook on every connection and new per-company tick steps; the closure gate did not include perf. The INT-146 scale run is a single-process sync benchmark, not the 25/100-user profile. P-2 runner p2.sh is still 'scratch' (not committed). Kenya server measurement stays an owner item (not penalised); the drop is for stale evidence on changed hot paths."
+  },
+  {
+   "name": "Üretim, MES, finans, depo ve diğer ERP modülleri",
+   "previous": 9.4,
+   "score": 9.5,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/{mfg,fin,stock,log,proc,quality,hr}.json (all PASS; mfg 108 new cells VO-PLV/PLE/PLQ, quality VO-SDS)",
+    "coordination/milestones/M52/gate/evidence_20261217_gate/fresh_install_fix/README.md (downtime/daily-target upserts failed on every fresh install; fixed by 0310)",
+    "coordination/milestones/M60/evidence/n_audit_20261217/n020_gate/db_run.log (FormuLab chain, pilot, SDS, KEBS, stock adjustments, accountant, eTIMS, edge files PASS)",
+    "coordination/milestones/M52/gate/closure_c6dd04f7/followup_gate.log (HR-1 marker collision found and fixed in the driver)"
+   ],
+   "reasoning": "Raised: large DB-tested functional growth (FormuLab chain, pilot limits, SDS, CoA/retest quarantine, KEBS permits, raw-material stock commands with approval, accountant Kenya column sets, eTIMS OSCU queue) plus a real fresh-install defect found by the gate and fixed, all at a clean full-suite SHA. Still: order reservation/backorder/production hand-off, KEBS permits, handheld stock and dealer screens are not scripted action flows; live hardware/KRA/bank are owner commissioning."
+  }
+ ],
+ "discrepancies": [
+  "#1 (closed list of re-score 23): still CLOSED. 1458/1458 a11y PASS cells have click_log and empty axe_serious_critical, axe_minor_moderate and contrast_manual.",
+  "#2 A11Y_SUMMARY delegated social sum 2356 / Python-repr string: CLOSED. delegated_results is a JSON object, social 349 x 6 = 2094 in both A11Y_SUMMARY and ACTIONS_SUMMARY.",
+  "#3 SOCIAL_ADS_MATRIX regenerated: CLOSED for the JSON (3270 PASS, equals my merge of the 9 result files). But SOCIAL_ADS_MATRIX.md was last committed 2026-12-13 (89e3cd49) and still describes cells as 'desktop|mobile x en|tr'.",
+  "#4 COVERAGE_AUDIT stale: CHANGED. gate/actions/COVERAGE_AUDIT.json is current (73950 applicable, 73950 PASS); personas/COVERAGE_AUDIT.md still reports 70494 PASS 'after the R23-18 forced run at b87180e5'.",
+  "#5 4-cell persona retry after an uncommitted harness change: CLOSED (results deleted and the whole matrix re-run; see the new dirty-cell item below).",
+  "#6 Social merge after quota reset; social/ads axe not re-run: CHANGED. All effective social/ads/audience cells come from follow-ups 1..4 on clean candidates (earliest effective 'at' 2026-12-18T12:14Z); overlays of 77 and 19 newer cells replace 3 FAIL + 1 BLOCKED base cells. STILL OPEN: the gate calls social-ads-matrix.mjs without --a11y, so ads/social/audience pages had no axe scan; social cells carry no code_sha.",
+  "#7 Gate cells merged across commits: CLOSED. Actions 1410 at e2886ad9, 6 at c9f0fdf7, 6 at 1b652e29; a11y 474/10/974; all tree_dirty false; e2886ad9..46dbf1a7 changes only frontend/e2e/m52-actions.mjs.",
+  "#8 a11y logs without code line: CLOSED.",
+  "#9 Screenshots gitignored: STILL OPEN. 1434 of 1452 referenced a11y screenshots absent (gitignore 'shots/'), 18 committed; 6 LM-1 a11y cells have no screenshot; persona cells have shot null.",
+  "#10 STT fixture is the whisper test clip and synthetic phone band: STILL OPEN (no change).",
+  "#11 Perf repeat/one run only: STILL OPEN and now stale (see Performance); p2.sh still 'scratch' in RESULTS.md line 919.",
+  "#12 DB runs only on dirty trees / no full suite: CHANGED. Full suites at clean SHAs: 8aa9775f 376/376 and df4ea414 414 files (app code equal to c6dd04f7). The 6-file post-gate fix (d9499673) was DB-tested only with tree_dirty true (postgate_fixes/db_tests.log lists the uncommitted files); a9c04147 has no DB run (frontend-only).",
+  "#13 TikTok lookalike field: still CLOSED.",
+  "R25-new persona matrix not re-run since b87180e5: CLOSED (73950 PASS re-run; stamps c6dd04f7 71340, a9c04147 2296, 4e0c516a 174, 9398038c 38, dc0de549 102).",
+  "R25-new walk8 README counts: CHANGED. walk8/README.md line 20 now says 78 a11y / 30 actions, but line 9 still says 'tri21_actions.log, 31 cells'.",
+  "R25-new byte-identical no-DB log cited for code_races and field_offline: STILL OPEN (same md5 1c107599..., no note in either README).",
+  "R25-new P-2 ran before migrations 0147/0148 with an uncommitted runner: STILL OPEN.",
+  "R25-new acf76aa9 AI cap 50 -> 200: CLOSED (b9c831d2; agent_service.py default 50; evidence_20261216/ai_cap_50). Walk still ages AI runs and public chats by test-fixture DB edits.",
+  "R25-new harness tree_dirty stamp scope: CHANGED. codeState() in m52-actions.mjs now covers backend/alembic, backend/scripts, frontend/scripts, sw.js and next.config.mjs; the closure gate's own dirty() covers backend/app, backend/alembic, backend/scripts, frontend/src, frontend/e2e only.",
+  "R25-new home path in evidence: CLOSED for M52 (0 files under coordination/milestones/M52 contain the local user path); 2 files added in this range elsewhere still do (M60/evidence/g1_integrator/no_db_suite.txt, M60/evidence/g5_commerce/raw_reports/db_results_20261216_130918.json).",
+  "NEW: gate.log clean-tree lines are not valid. At c6dd04f7 the script ran 'git -C \"$ROOT\" status' with MSYS_NO_PATHCONV=1, which failed: every 'candidate ... tree_dirty=[]', 'after regen tree_dirty=[]' and 'end tree_dirty=[] dc0de549' line is preceded by 'fatal: not a git repository', so the empty list proves nothing (fixed in 4e0c516a; follow-up logs have no fatal lines). The driver's own stamp contradicts the README's 'tree clean at start and end' for the gate: 'actions delegated ... code: dc0de549 tree_dirty=true' at 13:34 and 102 persona cells with tree_dirty true. The persona driver's per-process stamp shows the main matrix pass (71340 cells) started on a clean tree.",
+  "NEW: 102 final persona PASS cells (ext:portal:act:pay_mpesa 48, ext:portal:act:reorder 42, ext:field:act:start_trip 12) were written by the gate's retry on a dirty tree (uncommitted d9499673 app changes present); the README does not list them under 'Code of the last run'.",
+  "NEW: README 'Backend, DB and frontend checks' says 'DB suite 414 files PASS'; the committed report is 413 PASS + 1 FAIL (test_m51_s01_t010_storage, S3 InvalidAccessKeyId after a moto restart) with a same-SHA re-run of the M51 files 10/10 PASS (TASKS states this correctly).",
+  "NEW: README says social/ads results are from 'c6dd04f7 and follow-ups 1..4'; no effective cell comes from the c6dd04f7 run.",
+  "NEW: postgate_fixes has no tsc or eslint output although the README and the d9499673 message claim both clean; the a9c04147 pilot-page checks (tsc, eslint, unit 42/42) have no committed output either (only 'next build exit 0' lines in followup_gate.log).",
+  "NEW: TASKS.md at 46dbf1a7 is stale: 'Current Open Work' still says 'The frozen-SHA full persona gate and re-score 26 are not run' and no TASKS line records the c6dd04f7 closure gate or its 73950/1422/1458 results.",
+  "NEW: new M60 screens are covered only by persona visibility/sweep and layout, not by scripted action flows: dealer network, KEBS permits, card payments, handheld stock and approvals, integration costs/marketplace; the data-sync accountant and channels subpages are in neither LAYOUT_390 nor any action flow.",
+  "NEW: walk environment differs from a production default in two ways the gate depends on: the persona company is made the default company so provider settings fall back to .env (M60 N3), and the seed switches Gmail and the warehouse export on (connectors off by default since G1b).",
+  "NEW: the gate exposed that earlier audience conversion-upload PASS cells (re-scores up to 25) came from rows left in an older walk database; the simulator now has conversion ids and the cells pass honestly. Open owner question in the README: a remote audience deleted outside the ERP stays 'not found' and blocks re-creating the same segment.",
+  "NEW: the recipe detail page (recipes/[id]) renders StabilityList, which imports formulabChain.ts changed afterwards in d9499673 (errText only); its persona cells kept their c6dd04f7 results. Negligible, but not re-run."
+ ]
+}

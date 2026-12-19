@@ -1,11 +1,11 @@
-# M52 closure gate (persona walk) at c6dd04f7, with follow-ups 1..7 to 1b652e29 (2026-12-17..19)
+# M52 closure gate (persona walk) at c6dd04f7, with follow-ups 1..8 to 46dbf1a7 (2026-12-17..19)
 
 Script `coordination/milestones/M52/gate/scripts/m52_closure_gate.sh` (walk stack: provider simulators, TLS media, CBK stand-in,
 pdf-render sidecar, Mailpit, SAML IdP simulator, local Brand Vault, Next production build, disposable Redis, backend as the
 non-superuser `erp_app` role with RLS on). Disposable database `m52_walk` on `m49-gate-pg` (127.0.0.1:25432) only; synthetic POVU
 data; `PROVIDER_EGRESS=local`. Never the dev DB/Redis, never the `fmcg-erp-system-*` or `povu-*` containers.
 
-Logs: `gate.log` (the full gate), `followup_gate.log` (follow-ups 1..7, each starts with `candidate <sha> tree_dirty=[...]` and ends
+Logs: `gate.log` (the full gate), `followup_gate.log` (follow-ups 1..8, each starts with `candidate <sha> tree_dirty=[...]` and ends
 with `end tree_dirty=[...] <sha>`). Results live where the drivers write them: `personas/results/` (persona matrix, social/ads/
 audience), `gate/actions/`, `gate/a11y/`, `gate/layout/`, `personas/SOCIAL_ADS_MATRIX.{json,md}`.
 
@@ -13,8 +13,8 @@ audience), `gate/actions/`, `gate/a11y/`, `gate/layout/`, `personas/SOCIAL_ADS_M
 
 | Part | Result | Code of the last run of each cell |
 |---|---|---|
-| Persona matrix (screens x controls x persona x en/sw/tr x desktop/mobile) | **73950 / 73950 PASS**; without result 0, orphan keys 0 (`personas/results/_audit` output in `followup_gate.log` line 225) | c6dd04f7 (full forced run) and the follow-ups for the cells they re-ran |
-| Social / ads / audience matrix | **3270 / 3270 PASS** (`SOCIAL_ADS_MATRIX.json`) | c6dd04f7 and follow-ups 1..4 |
+| Persona matrix (screens x controls x persona x en/sw/tr x desktop/mobile) | **73950 / 73950 PASS**; without result 0, orphan keys 0 (`personas/results/_audit` output in `followup_gate.log` line 225) | c6dd04f7 (full forced run, persona results deleted first) and the follow-ups for the cells they re-ran; the 276 cells of the recipe detail page and the portal reorder / M-Pesa and field start-trip actions were re-run forced in follow-up 8 (see below) |
+| Social / ads / audience matrix | **3270 / 3270 PASS** (`SOCIAL_ADS_MATRIX.json`) | follow-ups 1..4 (every effective cell; none is left from the c6dd04f7 run) |
 | Scripted action flows (en/sw/tr x desktop/mobile) | **1422 / 1422 PASS** + 10 DELEGATED (proved by the social/ads matrix) | 1410 at e2886ad9, HR-1 (6) at c9f0fdf7, AI-1 (6) at 1b652e29; every cell `tree_dirty=false` |
 | Accessibility (axe + contrast, en/sw/tr, desktop/mobile) | **1458 / 1458 PASS** + 10 DELEGATED, en/sw/tr | en 474 at e2886ad9, HR-1/VO-PX (10) at c9f0fdf7, sw/tr and AI-1 (974) at 1b652e29; every cell `tree_dirty=false` |
 | Layout at 390 px | **406 pages, 0 offending** (`gate/layout/LAYOUT_390.json`) | e2886ad9 |
@@ -31,10 +31,19 @@ audience), `gate/actions/`, `gate/a11y/`, `gate/layout/`, `personas/SOCIAL_ADS_M
 | Follow-up 5 | e2886ad9 | every action and en a11y cell forced, layout | actions 1421 PASS + 1 FAIL (HR-1 mobile.en), a11y 1341 PASS + 1 FAIL (VO-PX), layout 0 offending |
 | Follow-up 6 | eea48a38, then c9f0fdf7 | HR-1 actions and HR-1/VO-PX a11y, forced | at eea48a38 HR-1 6 FAIL (end check of the new marker match); at c9f0fdf7 **actions 1422 PASS, a11y 1342 PASS** |
 | Follow-up 7 | 1b652e29 | a11y sw/tr forced; AI-1 actions and a11y on the ads-phase backend | **a11y 1458 PASS, actions 1422 PASS** |
+| Follow-up 8 | 46dbf1a7 | (re-score 26 findings) persona cells of `recipes/[id]` (and its subpages), portal reorder / M-Pesa, field start trip, forced; audit | **810 PASS; audit 73950 / 73950 PASS** |
 
 The gate's end line shows dc0de549: baaab99f and dc0de549 (driver and walk-seed scripts only: `frontend/e2e/*.mjs`,
 `backend/scripts/m52_*`, `persona_matrix.py`; no application code) were committed while the gate ran; the flows they add
 (quote signer code, SDS review, Brand Vault sync) PASS in the final results. Every action/a11y cell was later re-run forced (follow-ups 5..7), so none keeps a gate-time stamp.
+
+**The clean-tree lines of `gate.log` prove nothing.** At c6dd04f7 the script's `dirty()` ran git from a path MSYS did not convert and
+failed (`fatal: not a git repository` right before each `tree_dirty=[]` line); fixed in 4e0c516a, and `followup_gate.log` has no such
+line. The driver's own stamp in `gate.log` says `tree_dirty=true` at dc0de549: the d9499673 fixes were being written while the gate
+ran. The backend and the Next build were started from the c6dd04f7 tree at the gate's start, but the persona cells the gate's retry
+wrote last (portal reorder / M-Pesa, field start trip) and the recipe detail page (its `formulabChain.ts` changed in d9499673) were
+re-run forced on clean code in follow-up 8. The 7 covering DB files ran again on the clean tree at 46dbf1a7: 7/7 PASS
+(`postgate_fixes/db_clean_46dbf1a7/`, `code: 46dbf1a7... tree_dirty=False`).
 
 Follow-up 2's end line shows `?? backend/scripts/m52_fixture_claim_flag.py`: the file was written while that run was going and is
 used only from follow-up 3 on (VO-CLR); nothing in follow-up 2 loaded it.
@@ -67,11 +76,14 @@ used only from follow-up 3 on (VO-CLR); nothing in follow-up 2 loaded it.
 ## Backend, DB and frontend checks for this code
 
 The full gate on frozen df4ea414 (2026-12-17, `coordination/milestones/M60/evidence/n_audit_20261217/n020_gate/`): DB suite 414 files
-PASS on `m74_tmpl` (ClamAV included), no-DB 2811 passed / 0 failed, frontend tsc/eslint/unit/build clean, CONNECT build clean,
+on `m74_tmpl` (ClamAV included): 413 PASS + 1 FAIL (`test_m51_s01_t010_storage`, S3 InvalidAccessKeyId after a moto restart, an
+environment fault), the M51 files re-run at the same SHA 10/10 PASS, no-DB 2811 passed / 0 failed, frontend tsc/eslint/unit/build clean, CONNECT build clean,
 migration parity clean. Application code changed since df4ea414 in 6 files (54 lines): `integrations.py`,
 `integration_console_service.py`, and the claims, pilot and SDS pages plus `formulabChain.ts`. For that change
 (`postgate_fixes/`): the 7 covering DB files on `m74_tmpl` all PASS, no-DB 2811 passed / 0 failed, frontend unit 42/42, tsc clean,
-eslint clean, next build exit 0. a9c04147 (pilot page): tsc clean, eslint clean, unit 42/42, next build in follow-ups 2..5 exit 0.
+eslint clean, next build exit 0; those DB tests ran on the uncommitted change (their log lists it as dirty) before it was committed as
+d9499673. At 46dbf1a7 (clean): `postgate_fixes/tsc_46dbf1a7.txt` exit 0 and `eslint_46dbf1a7.txt` (every frontend/src file changed since
+df4ea414) exit 0. a9c04147 (pilot page): next build in follow-ups 2..8 exit 0.
 
 ## Open question for the owner (not changed)
 

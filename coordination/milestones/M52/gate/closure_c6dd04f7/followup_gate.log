@@ -466,3 +466,27 @@ TOTAL {"PASS":1458}
 == followup done 2026-12-19T03:23:26+03:00
 end tree_dirty=[] 1b652e29
 teardown done 2026-12-19T03:23:41+03:00
+candidate 46dbf1a7 tree_dirty=[] 2026-12-19T03:37:16+03:00
+== matrix regen 2026-12-19T03:37:19+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-19T03:37:26+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-19T03:37:31+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== matrix forced: recipes/[id], portal reorder/pay_mpesa, field start_trip 2026-12-19T03:39:47+03:00
+{"pid":"M52.S02.T045.P27","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P28","locale":"en","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P28","locale":"sw","vpName":"mobile","ran":2,"PASS":2}
+TOTAL {"PASS":810}
+matrix.json updated
+== audit 2026-12-19T03:51:43+03:00
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0; statuses {"PASS":73950}
+closure target: without_result = 0, orphan_result_keys = 0
+== followup done 2026-12-19T03:51:43+03:00
+end tree_dirty=[] 46dbf1a7
+teardown done 2026-12-19T03:51:57+03:00

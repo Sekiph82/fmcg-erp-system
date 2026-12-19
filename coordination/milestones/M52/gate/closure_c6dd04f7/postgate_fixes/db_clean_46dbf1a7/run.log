@@ -1,0 +1,11 @@
+code: 46dbf1a7e0d29ea66e7dd1a29299d190aaec60b2 tree_dirty=False
+[1/7] PASS             test_m36_s05_t003_integration_console_db.py: 2 passed, 1 warning in 6.63s
+[2/7] PASS             test_m60_g1b_db.py: 6 passed, 1 warning in 8.69s
+[3/7] PASS             test_m60_g5_dispatch_db.py: 2 passed, 1 warning in 5.75s
+[4/7] PASS             test_m60_g5_jumia_db.py: 2 passed, 9 warnings in 5.30s
+[5/7] PASS             test_m60_g7_pilot_db.py: 4 passed, 85 warnings in 23.07s
+[6/7] PASS             test_m60_g7b_pilot_limit_db.py: 3 passed, 82 warnings in 20.67s
+[7/7] PASS             test_m60_integration_platform_db.py: 17 passed, 6 warnings in 9.17s
+TOTAL files=7 PASS=7
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\pg46\db_results_20261219_035355.md
+exit 0
