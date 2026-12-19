@@ -195,6 +195,7 @@ class Run {
   }
   /** the open dialog (last one), else main, else body */
   async scope() {
+    if (this.within) return this.within;   // ["within", css, n, steps]: a screen with two look-alike forms (same labels, same buttons)
     // an overlay counts only when it holds controls: the Modal's backdrop is itself a .fixed.inset-0 sibling of the form panel
     const dlg = this.page.locator("[role=dialog]:visible, [aria-modal=true]:visible, .fixed.inset-0:visible").filter({ has: this.page.locator("input, select, textarea, button") }).last();
     if (await dlg.count()) return dlg;
@@ -365,6 +366,13 @@ class Run {
       case "clickTid": { const el = p.getByTestId(a).first(); await el.waitFor({ state: "visible", timeout: 15000 });
         if (b?.ui) { this.L(`click "testid ${a}" (opens UI, no write)`); await el.click({ timeout: 8000 }); await this.env.settle(p); return; }
         await this.doClick(el, "testid " + a, b || {}); return; }
+      // run the steps inside the n-th element matching a CSS selector (labels and buttons are looked up there only): ["within", "[data-testid=x] form", 1, [steps]]
+      case "within": {
+        const box = p.locator(this.x(a)).nth(b || 0); await box.waitFor({ state: "visible", timeout: 15000 });
+        this.within = box; try { for (const sub of c) await this.step(sub); } finally { this.within = null; } return;
+      }
+      // type into the input with this data-testid (scan boxes whose label also names a wrapping group): ["fillTid", "scan-item", "text", {enter: true}]
+      case "fillTid": { const el = p.getByTestId(a).first(); await el.waitFor({ state: "visible", timeout: 15000 }); await el.fill(this.x(b)); this.L(`fill testid ${a} = ${this.x(b)}`); if (c?.enter) { await el.press("Enter"); await this.env.settle(p); } return; }
       case "fill": { const el = await this.fieldWait(a); if (!el) throw new Error(`field "${a}" not found`); this.L(`fill "${a}" = ${this.x(b)}`); await this.setValue(el, b); return; }
       case "select": { const el = await this.fieldWait(a, 10000, "select"); if (!el) throw new Error(`select "${a}" not found`); const t = await this.setValue(el, b ?? "first"); this.L(`select "${a}" = ${t}`); return; }
       case "pick": {   // EntityPicker combobox a: type b and choose the option that shows it ("first" = the first offered option)
@@ -1443,6 +1451,109 @@ flow("SE-A4", "sec", "Change password page (signed in)", [["authPage", "/auth/ch
 flow("SE-A5", "sec", "Security administration tab (signed in)", [["authPage", "/dashboard/security"]]);
 flow("SV-A1", "svc", "Public website chat widget (signed out)", [["authPage", "public:/chat"]]);
 
+// ---------------------------------------------------------------- M60 screens that had persona visibility checks only (every flow is a real UI write + a backend readback; not yet run on the walk stack)
+const M60_STOCK_SETUP = [   // a product of this run and a bin with a scan barcode in the walk warehouse (the walk seed has no bins)
+  ["apiKeep", "pd", "POST /api/v1/products", { sku: "M52-HS-{u}", name: "POVU AllClean 1 L {u}", category: "HOUSEHOLD" }],
+  ["apiFind", "wh", "/api/v1/warehouses?limit=200", "M52-WH-1"],
+  ["apiKeep", "zone", "POST /api/v1/wms/zones/", { warehouse_id: "{k:wh}", code: "HSZ{u}", name: "M52 {u} handheld zone", zone_type: "FINISHED_GOODS" }],
+  ["apiKeep", "bin", "POST /api/v1/wms/locations/", { zone_id: "{k:zone}", code: "HSB{u}", name: "M52 {u} bin", barcode: "M52BIN-{u}", location_type: "BIN" }],
+];
+flow("M60-DN", "crm", "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product", [
+  ["goto", "/dashboard/sales/dealer-network"],
+  ["fill", "Tier code", "M52T{u}"], ["fill", "Tier name", "M52 {u} Silver"], ["act", "Add tier", { expect: "POST /api/v1/dealer-network/tiers" }], ["keep", "tier"],
+  ["api", "GET", "/api/v1/dealer-network/tiers", { contains: "M52 {u} Silver" }],
+  ["within", "tr:has-text('M52 {u} POVU Dealer')", 0, [["select", "Tier", "M52 {u} Silver"]]],   // the row's own Tier select sends PUT /dealers/{id}
+  ["apiWait", "/api/v1/dealer-network/dealers", { contains: "\"tier_id\":\"{k:tier}\"", seconds: 20 }],
+  ["click", "RRP and price floor"], ["fill", "Product id", "{k:pd}"], ["fill", "RRP", "300"], ["fill", "Price floor", "250"],
+  ["act", "Save", { expect: "PUT /api/v1/dealer-network/price-guides/" }],
+  ["api", "GET", "/api/v1/dealer-network/price-guides", { contains: "M52-DN-{u}" }], ["expectText", "M52-DN-{u}"],
+], { personas: ["owner", "sales_manager"], setup: [
+  ["apiKeep", "pd", "POST /api/v1/products", { sku: "M52-DN-{u}", name: "POVU AllClean 1 L {u}", category: "HOUSEHOLD" }],
+  ["apiKeep", "dist", "POST /api/v1/distributors/", { code: "M52D{u}", name: "M52 {u} POVU Dealer", region: "Nairobi" }]] });   // the walk seed has no distributor
+
+// KEBS: the permit is registered first so that the product never has a gap while it is required (a gap would warn on sales orders); the requirement is removed again at the end
+flow("M60-KB", "quality", "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed", [
+  ["goto", "/dashboard/quality/kebs"],
+  ["within", "[data-testid=kebs-page] form", 1, [["select", "Product", "M52-DS-750"], ["select", "Mark", "DM"], ["fill", "Permit number", "KEBS-M52-{u}"], ["fill", "Expires", "{soon}"],
+    ["submit", "Save permit", { expect: "POST /api/v1/regulatory-certs" }]]],
+  ["api", "GET", "/api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500", { contains: "KEBS-M52-{u}" }],
+  ["within", "[data-testid=kebs-page] form", 0, [["select", "Product", "M52-DS-750"], ["fill", "Note", "M52 {u} KEBS"],
+    ["submit", "Require permit", { expect: "PUT /api/v1/regulatory-certs/kebs/requirements/" }]]],
+  ["api", "GET", "/api/v1/regulatory-certs/kebs/requirements", { contains: "M52 {u} KEBS" }],
+  ["expectText", "M52 {u} KEBS"], ["expectText", "Expiring soon"],   // the permit expires in 3..42 days
+  ["clickIn", "[data-testid=kebs-row-M52-DS-750]", "Remove requirement", { expect: "PUT /api/v1/regulatory-certs/kebs/requirements/" }],
+  ["api", "GET", "/api/v1/regulatory-certs/kebs/requirements", { absent: "M52 {u} KEBS" }],
+], { personas: ["owner", "quality_officer"], lock: "m60-kebs" });   // one requirement note per product: one cell at a time
+
+// card payments: no card-provider simulator is needed. Stripe keys (synthetic) are saved from the dialog; the answer never holds them. Pesapal/Flutterwave are set up from an invoice (FI-2).
+flow("M60-CP", "fin", "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed", [
+  ["goto", "/dashboard/integrations/card-payments"], ["expectText", "Card routing rule"], ["expectText", "Pesapal"], ["expectText", "Flutterwave"],
+  ["api", "GET", "/api/v1/payment-links/card/routing", { contains: "by_currency" }],
+  ["click", "Enter Stripe keys|Change Stripe keys"], ["fill", "Publishable key", "pk_test_povu_sim_{u}"], ["fill", "Secret key", "sk_test_povu_sim_{u}"],
+  ["submit", "Save keys", { expect: "PUT /api/v1/payment-links/card/stripe/config" }], ["expectLast", "\"provider\":\"STRIPE\""], ["expectLast", "\"consumer_key_set\":true"],
+  ["api", "GET", "/api/v1/payment-links/card/config?provider=STRIPE", { contains: "\"consumer_key_set\":true", absent: "sk_test_povu_sim_{u}" }],
+  ["expectText", "Change Stripe keys"],
+], { personas: ["cfo"], lock: "m60-card-config" });
+
+flow("M60-HS", "stock", "Handheld stock: item and bin scanned, counted quantity and reason sent for approval; the request is listed under My requests", [
+  ["goto", "/dashboard/handheld/stock"],
+  ["fillTid", "scan-item", "M52-HS-{u}", { enter: true }], ["expectText", "M52-HS-{u}"],
+  ["fillTid", "scan-bin", "M52BIN-{u}", { enter: true }], ["expectText", "HSB{u}"],
+  ["fillTid", "qty", "12"], ["fill", "Reason", "M52 {u} shelf count"],
+  ["act", "Send for approval", { expect: "POST /api/v1/stock-adjustments" }], ["keep", "adj"], ["expectText", "Sent for approval as"],
+  ["apiRow", "/api/v1/stock-adjustments?scope=mine", "id", "{k:adj}", { reason_code: "COUNT", status: "PENDING_1" }],
+], { personas: ["warehouse_operator"], setup: M60_STOCK_SETUP });
+
+// the count is entered by the owner (setup); the warehouse manager (level 1 for COUNT) is a different person. A count at an empty bin is a "big" difference, so the plant manager must approve too: the flow ends at PENDING_2 (the second step needs a factory_manager login)
+flow("M60-HA", "stock", "Handheld approvals: the warehouse manager approves the count request of someone else; it moves to the plant manager", [
+  ["goto", "/dashboard/handheld/approvals"], ["expectText", "M52 {u} approval count"],
+  ["clickRow", "M52 {u} approval count", "Approve", { expect: "POST /api/v1/stock-adjustments/.*/decide" }], ["expectLast", "\"id\":\"{k:adj}\""],
+  ["apiRow", "/api/v1/stock-adjustments?scope=all", "id", "{k:adj}", { status: "PENDING_2", awaiting_role: "factory_manager" }],
+], { personas: ["warehouse_manager"], setup: [...M60_STOCK_SETUP,
+  ["apiKeep", "adj", "POST /api/v1/stock-adjustments", { reason_code: "COUNT", item_type: "product", item_id: "{k:pd}", warehouse_id: "{k:wh}", location_id: "{k:bin}", quantity: 12, unit: "pcs", reason: "M52 {u} approval count" }]] });
+
+flow("M60-IC", "data", "Integration costs: usage and cost reports load, the period changes, Check now stores a sent-vs-acknowledged check for each built-in connector", [
+  ["goto", "/dashboard/integrations/costs"], ["expectText", "API costs"], ["expectText", "Sent vs acknowledged"],
+  ["api", "GET", "/api/v1/integrations/usage?days=30", { contains: "\"connectors\"" }], ["api", "GET", "/api/v1/integrations/costs?days=30", { contains: "\"totals\"" }],
+  ["select", "Period", "Last 90 days"], ["api", "GET", "/api/v1/integrations/costs?days=90", { contains: "\"by_source\"" }],
+  ["act", "Check now", { expect: "POST /api/v1/integrations/reconciliation/run" }], ["expectLast", "WEBHOOKS"], ["expectLast", "ECOMMERCE_SYNC"],
+  ["expectText", "WEBHOOKS"], ["api", "GET", "/api/v1/integrations/reconciliation?days=1", { contains: "ECOMMERCE_SYNC" }],
+], { personas: ["cto"] });
+
+// Google Calendar is the one connector the walk leaves switched off (seed_personas g35_connectors_on turns Gmail and the cloud warehouse on): it is switched on, then off again
+flow("M60-MP", "data", "Integration marketplace: an off-by-default connector is switched on with a written reason, audited, and switched off again", [
+  ["goto", "/dashboard/integrations/marketplace"], ["expectText", "Off by default"], ["expectText", "Google Calendar sync"],
+  ["rowOpen", "Google Calendar sync", "Turn on"], ["fill", "Reason (at least 10 characters)", "M52 {u} walk: calendar test on"],
+  ["submit", "Confirm", { expect: "POST /api/v1/integrations/marketplace/google_calendar/enablement" }], ["expectLast", "\"enabled\":true"],
+  ["apiAt", "GET /api/v1/integrations/marketplace/enablement", "connectors.0.connector_code", "google_calendar"], ["apiAt", "GET /api/v1/integrations/marketplace/enablement", "connectors.0.enabled", "true"],
+  ["expectText", "M52 {u} walk: calendar test on"],
+  ["rowOpen", "Google Calendar sync", "Turn off"], ["fill", "Reason (at least 10 characters)", "M52 {u} walk: calendar test off"],
+  ["submit", "Confirm", { expect: "POST /api/v1/integrations/marketplace/google_calendar/enablement" }], ["expectLast", "\"enabled\":false"],
+  ["apiAt", "GET /api/v1/integrations/marketplace/enablement", "connectors.0.enabled", "false"],
+], { personas: ["cto"], lock: "m60-marketplace" });
+
+flow("M60-DA", "fin", "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted", [
+  ["goto", "/dashboard/crm/data-sync/accountant"], ["fill", "Package name", "M52 {u} accountant"], ["select", "How often", "manual"],
+  ["submit", "Save package", { expect: "POST /api/v1/accountant-export/jobs" }], ["keep", "job"], ["expectText", "Package saved."],
+  ["apiRow", "/api/v1/accountant-export/jobs", "id", "{k:job}", { name: "M52 {u} accountant", frequency: "manual", file_format: "xlsx" }],
+  ["clickRow", "M52 {u} accountant", "Check only", { expect: "POST /api/v1/accountant-export/jobs/.*/run" }], ["expectText", "DONE:"],
+  ["apiRow", "/api/v1/accountant-export/jobs", "id", "{k:job}", { last_status: "DONE" }],
+  ["download", "Download", {}],
+  ["clickRow", "M52 {u} accountant", "Delete", { expect: "DELETE /api/v1/accountant-export/jobs/" }],
+  ["api", "GET", "/api/v1/accountant-export/jobs", { absent: "M52 {u} accountant" }],
+], { personas: ["owner"] });   // crm.edit_all (the route) and finance.approve + finance.export (the package) are both held by the owner only
+
+// the connection is saved but not tested: a test would open an outside SFTP host (egress); the credential must never come back in a list
+flow("M60-DC", "data", "Data-sync channels: an SFTP connection is saved (password write-only), listed with a secret flag, then deleted", [
+  ["goto", "/dashboard/crm/data-sync/channels"], ["fill", "Connection name", "M52 {u} SFTP drop"], ["select", "Kind", "SFTP"],
+  ["fill", "Host", "sftp.povu-demo.example.com"], ["fill", "User", "povu_m52"], ["fill", "Folder", "/inbox"], ["fill", "Host key fingerprint", "SHA256:m52{u}synthetic"], ["fill", "Password", "M52-Synthetic-Pw-9!a"],
+  ["act", "Save connection", { expect: "POST /api/v1/data-sync-io/channels" }], ["keep", "ch"], ["expectText", "Channel saved."], ["expectText", "M52 {u} SFTP drop"],
+  ["apiRow", "/api/v1/data-sync-io/channels", "id", "{k:ch}", { kind: "SFTP", has_secret: "true" }],
+  ["api", "GET", "/api/v1/data-sync-io/channels", { absent: "M52-Synthetic-Pw" }],
+  ["clickRow", "M52 {u} SFTP drop", "Delete", { expect: "DELETE /api/v1/data-sync-io/channels/" }],
+  ["api", "GET", "/api/v1/data-sync-io/channels", { absent: "M52 {u} SFTP drop" }],
+], { personas: ["owner"] });
+
 addVoFlows(flow, { SIM_BASE });   // R23-18: proof flows for the ACTION_VISIBLE_ONLY controls (m52-vo-flows.mjs)
 // R23-4: flows the re-score found driven by the owner persona only also run as the business role that does the work
 const ROLE_VARIANTS = {
@@ -1910,6 +2021,13 @@ async function runLayout(browser, env) {
     let u = s.route + (s.kind === "tab" ? `?tab=${s.tab_key}` : "");
     if (u.includes("[")) { const id = env.IDS[s.route] || env.IDS[u.split("?")[0]]; if (!id) continue; u = u.replace(/\[[^/\]]+\]/, id); }
     urls.set(u, s.id);
+  }
+  // pages the matrix has no screen of: a page without a RequirePermission gate that sits under a tab screen is only a "subpage" of that tab (guarded by routeGuards.generated.ts);
+  // re-score 26 found them outside the sweep, so every subpage is visited too (a dynamic one with the id the walk seed gives its route, skipped when there is none).
+  for (const s of Object.values(m.screens)) for (const sp of s.subpages || []) {
+    let u = sp.route;
+    if (u.includes("[")) { const id = env.IDS[u]; if (!id) continue; u = u.replace(/\[[^/\]]+\]/, id); }
+    if (!urls.has(u)) urls.set(u, `${s.id}>${sp.route}`);
   }
   const only = env.opt("screen", "");
   const list = [...urls.entries()].filter(([u]) => !only || u.includes(only)).sort();

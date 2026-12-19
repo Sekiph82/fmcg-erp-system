@@ -39,7 +39,7 @@ echo "after regen tree_dirty=[$(dirty)]"
 if [ -z "$FU" ]; then
   docker exec m49-gate-pg psql -U postgres -qc "DROP DATABASE IF EXISTS m52_walk WITH (FORCE)" -c "CREATE DATABASE m52_walk TEMPLATE $TEMPLATE"
   R=coordination/milestones/M52/personas/results
-  rm -rf $R/*.json $R/shots $R/social_ads
+  rm -rf $R/*.json $R/shots $R/social_ads coordination/milestones/M52/gate/a11y/shots coordination/milestones/M52/gate/actions/shots coordination/milestones/M52/gate/a11y/social_ads
 fi
 echo "walk db head $(docker exec m49-gate-pg psql -U postgres -d m52_walk -At -c 'select version_num from alembic_version')"
 
@@ -89,14 +89,14 @@ sa() {   # sa <phase> <tier> <domain...>
   killport 8262; sleep 2
   (cd "$ROOT/backend" && DATABASE_URL="$APPDB" M52_LINKEDIN_TIER=$tier exec python scripts/m52_walk_sims.py backend $ph > "$SP/be_$ph.log" 2>&1) &
   waitport 8262 || exit 1; sleep 8
-  for d in "$@"; do step "social-ads $d ($ph/$tier)"; (cd "$ROOT/frontend" && node e2e/social-ads-matrix.mjs --domain $d --locale en,sw,tr --viewport desktop,mobile 2>&1 | tail -6); done
+  for d in "$@"; do step "social-ads $d ($ph/$tier)"; (cd "$ROOT/frontend" && node e2e/social-ads-matrix.mjs --domain $d --locale en,sw,tr --viewport desktop,mobile --a11y "$ROOT/coordination/milestones/M52/gate/a11y/social_ads/$d.json" 2>&1 | tail -6); done
 }
 M="node e2e/persona-matrix.mjs"
 W=${GATE_WORKERS:-4}
 if [ -n "$FU" ]; then source "$FU"; step "followup done"; else
 step "flows";   $M --flows --locale en,sw,tr --viewport desktop,mobile 2>&1 | tail -5
-step "matrix";  $M --persona all --locale en,sw,tr --viewport desktop,mobile --workers $W --merge-matrix --no-shots 2>&1 | tail -5
-step "retry";   $M --persona all --locale en,sw,tr --viewport desktop,mobile --workers $W --retry --merge-matrix --no-shots 2>&1 | tail -5
+step "matrix";  $M --persona all --locale en,sw,tr --viewport desktop,mobile --workers $W --merge-matrix --shot-cells en-desktop 2>&1 | tail -5
+step "retry";   $M --persona all --locale en,sw,tr --viewport desktop,mobile --workers $W --retry --merge-matrix --shot-cells en-desktop 2>&1 | tail -5
 step "audit";   $M --audit --prune 2>&1 | tail -3; $M --audit 2>&1 | tail -5
 step "actions"; $M --actions --force --locale en,sw,tr --viewport desktop,mobile --workers 3 2>&1 | tail -8
 step "a11y";    $M --a11y --force --locale en,sw,tr --viewport desktop,mobile --workers 3 2>&1 | tail -5
@@ -116,6 +116,8 @@ PYTHONIOENCODING=utf-8 python scripts/m52_social_ads_matrix.py --merge 2>&1 | ta
 webbe
 cd ../frontend
 step "actions delegated"; $M --actions --force --flow AD,AU,SO --viewport desktop 2>&1 | tail -5
+step "social/ads a11y"; python -c "import json,glob,collections;c=collections.Counter(v['status'] for f in glob.glob('$ROOT/coordination/milestones/M52/gate/a11y/social_ads/*.json') for v in json.load(open(f,encoding='utf-8'))['pages'].values());print('SOCIAL_A11Y',dict(c))"
+step "screenshot copies"; python "$ROOT/coordination/milestones/M52/gate/scripts/m52_shot_thumbs.py" 2>&1 | tail -4
 step "done"
 fi
 echo "end tree_dirty=[$(dirty)] $(git rev-parse --short HEAD)"

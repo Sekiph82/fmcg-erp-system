@@ -9,7 +9,8 @@
  * Flags: --persona <ids|role names|all>  --locale en,sw,tr  --viewport desktop,mobile  --workers N
  *        --screen <substring>  --limit N (rows per persona, for a quick proof)  --retry (redo FAIL/BLOCKED)  --force (redo all)
  *        --merge-matrix (write the statuses back into matrix.json)  --no-sweep (skip the button sweep)  --no-shots
- * Output: results/<persona>.json (per cell), results/shots/<persona>/<locale>-<viewport>/<screen>.jpg (JPEG q50, <=1280 wide).
+ * Output: results/<persona>.json (per cell), results/shots/<persona>/<locale>-<viewport>/<screen>.jpg (JPEG q50, <=1280 wide;
+ *         --shot-cells en-desktop limits them to the listed locale-viewport cells).
  *
  * What it checks (only rows of type route/denied; action rows and the other global rows stay PENDING for the manual walk):
  *  ALLOW route : opens the route (and the tab); no error boundary; no 401/403/5xx from the API; no uncaught page error;
@@ -41,6 +42,8 @@ const RESULTS = process.env.M52_RESULTS_DIR ? path.resolve(process.env.M52_RESUL
 const argv = process.argv.slice(2);
 const flag = (n) => argv.includes(`--${n}`);
 const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : d; };
+// --shot-cells en-desktop[,sw-mobile..]: screenshots only for these locale-viewport cells (one full matrix with shots everywhere is ~70k files)
+const SHOT_CELLS = (opt("shot-cells", "") || "").split(",").filter(Boolean);
 
 const BASE = (process.env.E2E_BASE_URL || "http://localhost:3252").replace(/\/$/, "");
 const API = (process.env.E2E_API_URL || "http://localhost:8252").replace(/\/$/, "");
@@ -1333,7 +1336,7 @@ async function runJob(browser, pid, locale, vpName, results) {
         }
         else if (r.expect === "ALLOW") res = await checkAllow(page, pid, r, url, cx, { sweep: true, mobile: vpName === "mobile" });
         else res = await checkDeny(page, pid, r, url, screen);
-        if (res && !flag("no-shots") && r.expect === "ALLOW" && res.status !== "BLOCKED") {
+        if (res && !flag("no-shots") && r.expect === "ALLOW" && res.status !== "BLOCKED" && (!SHOT_CELLS.length || SHOT_CELLS.includes(`${locale}-${vpName}`))) {
           const dir = path.join(RESULTS, "shots", safe(pid), `${locale}-${vpName}`); fs.mkdirSync(dir, { recursive: true });
           shot = path.join(dir, safe(r.screen) + ".jpg");
           await page.screenshot({ path: shot, type: "jpeg", quality: 50, fullPage: false }).catch(() => { shot = null; });
