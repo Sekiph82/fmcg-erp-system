@@ -1,0 +1,78 @@
+{
+ "updated": "2026-12-20T06:46:09.576Z",
+ "domain": "ads-tier",
+ "pages": {
+  "desktop.en /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}

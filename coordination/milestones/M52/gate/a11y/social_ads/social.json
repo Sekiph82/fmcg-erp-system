@@ -1,0 +1,762 @@
+{
+ "updated": "2026-12-20T03:54:42.630Z",
+ "domain": "social",
+ "pages": {
+  "desktop.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#channels-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#calendar-draft": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#calendar-pending": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#calendar-self-approval-refused": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#calendar-approved": {
+   "status": "PASS",
+   "persona": "second_editor",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#calendar-submitted": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#calendar-published": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#posts-facebook": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#calendar-failed": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#calendar-editing": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#calendar-cancelled": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#capabilities-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#automations-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#listening-inbox": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#posts-instagram": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#posts-linkedin": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#posts-tiktok": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#posts-x": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#calendar-unknown": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#posts-youtube": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#channels-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#calendar-draft": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#calendar-pending": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#calendar-self-approval-refused": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#calendar-approved": {
+   "status": "PASS",
+   "persona": "second_editor",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#calendar-submitted": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#calendar-published": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#posts-facebook": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#calendar-failed": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#calendar-editing": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#calendar-cancelled": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#capabilities-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#automations-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#listening-inbox": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#posts-instagram": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#posts-linkedin": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#posts-tiktok": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#posts-x": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#calendar-unknown": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social#posts-youtube": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#channels-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#calendar-draft": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#calendar-pending": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#calendar-self-approval-refused": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#calendar-approved": {
+   "status": "PASS",
+   "persona": "second_editor",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#calendar-submitted": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#calendar-published": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#posts-facebook": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#calendar-failed": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#calendar-editing": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#calendar-cancelled": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#capabilities-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#automations-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#listening-inbox": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#posts-instagram": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#posts-linkedin": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#posts-tiktok": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#posts-x": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#calendar-unknown": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social#posts-youtube": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#channels-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-draft": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-pending": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-self-approval-refused": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-approved": {
+   "status": "PASS",
+   "persona": "second_editor",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-submitted": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-published": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#posts-facebook": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-failed": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-editing": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-cancelled": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#capabilities-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#automations-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#listening-inbox": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#posts-instagram": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#posts-linkedin": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#posts-tiktok": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#posts-x": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-unknown": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#posts-youtube": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#channels-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#calendar-draft": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#calendar-pending": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#calendar-self-approval-refused": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#calendar-approved": {
+   "status": "PASS",
+   "persona": "second_editor",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#calendar-submitted": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#calendar-published": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#posts-facebook": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#calendar-failed": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#calendar-editing": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#calendar-cancelled": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#capabilities-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#automations-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#listening-inbox": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#posts-instagram": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#posts-linkedin": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#posts-tiktok": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#posts-x": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#calendar-unknown": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social#posts-youtube": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#channels-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#calendar-draft": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#calendar-pending": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#calendar-self-approval-refused": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#calendar-approved": {
+   "status": "PASS",
+   "persona": "second_editor",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#calendar-submitted": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#calendar-published": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#posts-facebook": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#calendar-failed": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#calendar-editing": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#calendar-cancelled": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#capabilities-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#automations-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#listening-inbox": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#posts-instagram": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#posts-linkedin": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#posts-tiktok": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#posts-x": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#calendar-unknown": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social#posts-youtube": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}

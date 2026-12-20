@@ -1,6 +1,6 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-12-19T00:23:26.337Z",
+ "updated": "2026-12-20T06:47:28.088Z",
  "cells": {
   "CRM-6|desktop.en": {
    "status": "PASS",
@@ -1427,6 +1427,28 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-DN@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 82270e35-516f-409f-b81d-64f6f7e602fa",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 54274150-f474-4c4f-9f65-04f695948c85",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6ufbcpb",
+    "5. fill \"Tier name\" = M52 6ufbcpb Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "CRM-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -1578,6 +1600,28 @@
     "4. API GET /api/v1/crm/inbox -> 200 contains \"8121ac36-fcc8-450d-9472-bd2c922bf8ad\""
    ],
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "M60-DN@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 1ccd8b5c-ab9e-4cbf-aeee-a8f95073e00a",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 17cf9fed-142b-4791-9a10-b0edaadd86b9",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6uv5bra",
+    "5. fill \"Tier name\" = M52 6uv5bra Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "CRM-1|desktop.tr": {
@@ -1733,6 +1777,28 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-DN@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 17368710-01c2-45bd-a0e8-7184efe2e022",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 8c5c793b-cd06-42e4-9634-bc325bd1600a",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6v9z8k4",
+    "5. fill \"Tier name\" = M52 6v9z8k4 Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "CRM-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -1884,6 +1950,28 @@
     "4. API GET /api/v1/crm/inbox -> 200 contains \"4a903f11-aa32-40c9-9772-92b8a828c564\""
    ],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-DN@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 066d1630-c28a-4a6b-a3b4-ca14710c2ea3",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 5c5b6d3b-23f3-4a9f-875e-8f03bd18c5a3",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6vqiayq",
+    "5. fill \"Tier name\" = M52 6vqiayq Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "CRM-1|mobile.sw": {
@@ -2039,6 +2127,28 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-DN@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 4f100b59-cd1d-4a23-a355-85db7a763235",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 3ba9e246-530a-476c-a1ac-08b9c7313884",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6w4hxic",
+    "5. fill \"Tier name\" = M52 6w4hxic Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "CRM-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -2192,6 +2302,28 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-DN@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 97078890-5a88-424d-b812-666cb370f95b",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id a011b3ac-fbed-4565-bfdb-b51ca60793bb",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6wije8s",
+    "5. fill \"Tier name\" = M52 6wije8s Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-IN@regional_sales_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -2339,6 +2471,28 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-DN@sales_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_sales_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id fb3104ca-867b-4718-bdb2-52ab6d10a67a",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id ca394c02-efa1-4db6-92ef-3dd89c23126f",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6udxbwh",
+    "5. fill \"Tier name\" = M52 6udxbwh Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-IN@sales_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -2358,6 +2512,28 @@
     "4. API GET /api/v1/crm/inbox -> 200 contains \"8121ac36-fcc8-450d-9472-bd2c922bf8ad\""
    ],
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "M60-DN@sales_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_sales_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id b7adc9a9-067e-4ff0-a90c-edd7819333d3",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 9818115e-424b-4ca7-8eea-3f85684ae56c",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6ul7tnm",
+    "5. fill \"Tier name\" = M52 6ul7tnm Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "VO-IN@sales_manager|desktop.tr": {
@@ -2381,6 +2557,28 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-DN@sales_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_sales_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 646d7085-cc49-4ab8-b5df-ee57bc617250",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id e7c6950b-7579-40dd-89f0-8f57d48aa906",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6uqskww",
+    "5. fill \"Tier name\" = M52 6uqskww Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-IN@sales_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -2400,6 +2598,28 @@
     "4. API GET /api/v1/crm/inbox -> 200 contains \"8121ac36-fcc8-450d-9472-bd2c922bf8ad\""
    ],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-DN@sales_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_sales_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 45eab0f8-f8fc-4ef0-afb3-1559e5b8cca4",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id f63864f0-3977-44be-9f7b-bef59cd82ac6",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6uwuhps",
+    "5. fill \"Tier name\" = M52 6uwuhps Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "VO-IN@sales_manager|mobile.sw": {
@@ -2423,6 +2643,28 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-DN@sales_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_sales_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 4b1ae917-f240-4fb6-9a0d-3583b22a65f0",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id caa99bfd-4e74-4f32-894b-6cb1288d6bdf",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6v31egt",
+    "5. fill \"Tier name\" = M52 6v31egt Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-IN@sales_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -2442,6 +2684,28 @@
     "4. API GET /api/v1/crm/inbox -> 200 contains \"4a903f11-aa32-40c9-9772-92b8a828c564\""
    ],
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "M60-DN@sales_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Dealer network: a tier is added and given to a dealer, then RRP and price floor are saved for a product",
+   "url": "/dashboard/sales/dealer-network",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DN_sales_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 6a4d7ef1-1b33-4b7f-bf3a-ed8f2739f5d4",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 892ad8bc-1d24-44d3-8d69-c3bce3de62ef",
+    "3. open /dashboard/sales/dealer-network",
+    "4. fill \"Tier code\" = M52T6v8jtyn",
+    "5. fill \"Tier name\" = M52 6v8jtyn Silver"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "CRM-6r|desktop.en": {

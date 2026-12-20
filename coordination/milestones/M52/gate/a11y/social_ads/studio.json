@@ -1,0 +1,78 @@
+{
+ "updated": "2026-12-20T05:56:39.669Z",
+ "domain": "studio",
+ "pages": {
+  "desktop.en /dashboard/marketing/studio": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/my-approvals": {
+   "status": "PASS",
+   "persona": "finance_approver",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/marketing/studio": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/my-approvals": {
+   "status": "PASS",
+   "persona": "finance_approver",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/marketing/studio": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/my-approvals": {
+   "status": "PASS",
+   "persona": "finance_approver",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/studio": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/my-approvals": {
+   "status": "PASS",
+   "persona": "finance_approver",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/marketing/studio": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/my-approvals": {
+   "status": "PASS",
+   "persona": "finance_approver",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/marketing/studio": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/my-approvals": {
+   "status": "PASS",
+   "persona": "finance_approver",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}

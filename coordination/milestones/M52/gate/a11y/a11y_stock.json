@@ -1,6 +1,6 @@
 {
  "category": "4.14 Stock / warehouse",
- "updated": "2026-12-19T00:23:26.339Z",
+ "updated": "2026-12-20T06:47:28.091Z",
  "cells": {
   "VO-PD@coo|desktop.en": {
    "status": "PASS",
@@ -1424,6 +1424,168 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-HA@warehouse_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_manager",
+   "flow": "Handheld approvals: the warehouse manager approves the count request of someone else; it moves to the plant manager",
+   "url": "/dashboard/handheld/approvals",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HA_warehouse_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 169ecfbc-0c8f-40e1-95af-984786578138",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id a03f414e-d41d-45c9-b88e-465bc341a513",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id 65e5d2b0-0132-478c-8e75-3778926007b0",
+    "setup (m52_owner): 5. API POST /api/v1/stock-adjustments -> id 7cda6984-9b2c-43ef-940a-833669cd2d06",
+    "6. open /dashboard/handheld/approvals",
+    "7. see text \"M52 6w51lig approval count\"",
+    "8. click \"Approve @ M52 6w51lig approval count\"",
+    "9. last response has \"id\":\"7cda6984-9b2c-43ef-940a-833669cd2d06\"",
+    "10. API GET /api/v1/stock-adjustments?scope=all row id=7cda6984-9b2c-43ef-940a-833669cd2d06: status=PENDING_2, awaiting_role=factory_manager"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-HA@warehouse_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_manager",
+   "flow": "Handheld approvals: the warehouse manager approves the count request of someone else; it moves to the plant manager",
+   "url": "/dashboard/handheld/approvals",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HA_warehouse_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 2f88660c-2cbb-4a54-bfcd-bd09308e1878",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id 9241756f-3810-41ef-97f8-21094521e7d5",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id f176eff7-6af6-4992-a810-5826ae8e59f5",
+    "setup (m52_owner): 5. API POST /api/v1/stock-adjustments -> id 7da176d0-545c-42bc-8717-ca99e47c4356",
+    "6. open /dashboard/handheld/approvals",
+    "7. see text \"M52 6wd5i2e approval count\"",
+    "8. click \"Approve @ M52 6wd5i2e approval count\"",
+    "9. last response has \"id\":\"7da176d0-545c-42bc-8717-ca99e47c4356\"",
+    "10. API GET /api/v1/stock-adjustments?scope=all row id=7da176d0-545c-42bc-8717-ca99e47c4356: status=PENDING_2, awaiting_role=factory_manager"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-HA@warehouse_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_manager",
+   "flow": "Handheld approvals: the warehouse manager approves the count request of someone else; it moves to the plant manager",
+   "url": "/dashboard/handheld/approvals",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HA_warehouse_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id a6c3ef8a-f233-4395-a09c-3695278b0ef2",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id 2c0f9fb1-ec66-4cff-9e05-5e338da6b795",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id 67605348-62fb-4ba9-8c6e-04990d2e53d2",
+    "setup (m52_owner): 5. API POST /api/v1/stock-adjustments -> id 52351033-9265-4be3-a4c4-aa431a60f5cc",
+    "6. open /dashboard/handheld/approvals",
+    "7. see text \"M52 6wjpqv1 approval count\"",
+    "8. click \"Approve @ M52 6wjpqv1 approval count\"",
+    "9. last response has \"id\":\"52351033-9265-4be3-a4c4-aa431a60f5cc\"",
+    "10. API GET /api/v1/stock-adjustments?scope=all row id=52351033-9265-4be3-a4c4-aa431a60f5cc: status=PENDING_2, awaiting_role=factory_manager"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-HA@warehouse_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_manager",
+   "flow": "Handheld approvals: the warehouse manager approves the count request of someone else; it moves to the plant manager",
+   "url": "/dashboard/handheld/approvals",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HA_warehouse_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id b9cde576-0d21-4086-b3a2-37fc53369ede",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id 836548cc-4972-45e2-955d-d6f1bf91e2c8",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id 88b48e05-807c-460e-aa0a-0cc694b09844",
+    "setup (m52_owner): 5. API POST /api/v1/stock-adjustments -> id 3a92c272-d195-4210-a236-d03d05f93a95",
+    "6. open /dashboard/handheld/approvals",
+    "7. see text \"M52 6wqz7zx approval count\"",
+    "8. click \"Approve @ M52 6wqz7zx approval count\"",
+    "9. last response has \"id\":\"3a92c272-d195-4210-a236-d03d05f93a95\"",
+    "10. API GET /api/v1/stock-adjustments?scope=all row id=3a92c272-d195-4210-a236-d03d05f93a95: status=PENDING_2, awaiting_role=factory_manager"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-HA@warehouse_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_manager",
+   "flow": "Handheld approvals: the warehouse manager approves the count request of someone else; it moves to the plant manager",
+   "url": "/dashboard/handheld/approvals",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HA_warehouse_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 9c19b964-969a-4a64-9b79-88e25570b05f",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id d331a189-2709-4d3b-9369-8d1b597fe4df",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id f339c753-111b-44a2-97a0-810f8b81a182",
+    "setup (m52_owner): 5. API POST /api/v1/stock-adjustments -> id af4e758f-d6a0-408d-a8c2-b76fbc8d7de5",
+    "6. open /dashboard/handheld/approvals",
+    "7. see text \"M52 6wxeujg approval count\"",
+    "8. click \"Approve @ M52 6wxeujg approval count\"",
+    "9. last response has \"id\":\"af4e758f-d6a0-408d-a8c2-b76fbc8d7de5\"",
+    "10. API GET /api/v1/stock-adjustments?scope=all row id=af4e758f-d6a0-408d-a8c2-b76fbc8d7de5: status=PENDING_2, awaiting_role=factory_manager"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-HA@warehouse_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_manager",
+   "flow": "Handheld approvals: the warehouse manager approves the count request of someone else; it moves to the plant manager",
+   "url": "/dashboard/handheld/approvals",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HA_warehouse_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 7dd703e5-a18a-4b75-bc5a-4b4a414ab9bb",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id 03ee0f31-952d-4b01-9043-7d8ed3dd4862",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id ea5c66ae-e96c-40b1-b8b2-8d8317c56624",
+    "setup (m52_owner): 5. API POST /api/v1/stock-adjustments -> id a7a3c2b5-7197-43eb-9f23-318b675375bb",
+    "6. open /dashboard/handheld/approvals",
+    "7. see text \"M52 6x3k78q approval count\"",
+    "8. click \"Approve @ M52 6x3k78q approval count\"",
+    "9. last response has \"id\":\"a7a3c2b5-7197-43eb-9f23-318b675375bb\"",
+    "10. API GET /api/v1/stock-adjustments?scope=all row id=a7a3c2b5-7197-43eb-9f23-318b675375bb: status=PENDING_2, awaiting_role=factory_manager"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-MV@warehouse_operator|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -1444,6 +1606,34 @@
     "5. row \"M52-MV-l610mwk\" has no \"Reverse\""
    ],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-HS@warehouse_operator|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Handheld stock: item and bin scanned, counted quantity and reason sent for approval; the request is listed under My requests",
+   "url": "/dashboard/handheld/stock",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HS_warehouse_operator/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 9fd73605-472b-40ca-b915-3e226d8209dd",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id 09ad228d-d713-4421-98fd-a5dc82de4941",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id 8b93bc19-65c7-4122-b0e4-b868d2918b97",
+    "5. open /dashboard/handheld/stock",
+    "6. fill testid scan-item = M52-HS-6vqar5w",
+    "7. see text \"M52-HS-6vqar5w\"",
+    "8. fill testid scan-bin = M52BIN-6vqar5w",
+    "9. see text \"HSB6vqar5w\"",
+    "10. fill testid qty = 12",
+    "11. fill \"Reason\" = M52 6vqar5w shelf count"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "VO-MV@warehouse_operator|desktop.sw": {
@@ -1468,6 +1658,34 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-HS@warehouse_operator|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Handheld stock: item and bin scanned, counted quantity and reason sent for approval; the request is listed under My requests",
+   "url": "/dashboard/handheld/stock",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HS_warehouse_operator/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id bae229d0-b7e7-4b11-bd28-01b58e42f4c8",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id 9efcf8b9-2700-43db-ab83-94f36bf14007",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id 8eb0a3c1-2e03-4e2c-8077-7b56f2fadeac",
+    "5. open /dashboard/handheld/stock",
+    "6. fill testid scan-item = M52-HS-6vx23rh",
+    "7. see text \"M52-HS-6vx23rh\"",
+    "8. fill testid scan-bin = M52BIN-6vx23rh",
+    "9. see text \"HSB6vx23rh\"",
+    "10. fill testid qty = 12",
+    "11. fill \"Reason\" = M52 6vx23rh shelf count"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-MV@warehouse_operator|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -1488,6 +1706,34 @@
     "5. row \"M52-MV-n5zxu6u\" has no \"Reverse\""
    ],
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "M60-HS@warehouse_operator|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Handheld stock: item and bin scanned, counted quantity and reason sent for approval; the request is listed under My requests",
+   "url": "/dashboard/handheld/stock",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HS_warehouse_operator/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id e42432d3-447b-463e-8231-1a8b54ef5fe4",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id c796340b-183d-47a3-844c-d9b3ac283451",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id 313e097d-a911-4634-bd1d-5517c097e09c",
+    "5. open /dashboard/handheld/stock",
+    "6. fill testid scan-item = M52-HS-6w3kpa8",
+    "7. see text \"M52-HS-6w3kpa8\"",
+    "8. fill testid scan-bin = M52BIN-6w3kpa8",
+    "9. see text \"HSB6w3kpa8\"",
+    "10. fill testid qty = 12",
+    "11. fill \"Reason\" = M52 6w3kpa8 shelf count"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "VO-MV@warehouse_operator|mobile.en": {
@@ -1512,6 +1758,34 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-HS@warehouse_operator|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Handheld stock: item and bin scanned, counted quantity and reason sent for approval; the request is listed under My requests",
+   "url": "/dashboard/handheld/stock",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HS_warehouse_operator/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id db924a48-78b8-4058-96da-6687c6a1cb8a",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id 6fed2db7-4bf3-42e1-a711-4cccecfb0990",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id 34d2916c-9e9e-48f0-8a5c-b51861352278",
+    "5. open /dashboard/handheld/stock",
+    "6. fill testid scan-item = M52-HS-6wamci8",
+    "7. see text \"M52-HS-6wamci8\"",
+    "8. fill testid scan-bin = M52BIN-6wamci8",
+    "9. see text \"HSB6wamci8\"",
+    "10. fill testid qty = 12",
+    "11. fill \"Reason\" = M52 6wamci8 shelf count"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-MV@warehouse_operator|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -1534,6 +1808,34 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-HS@warehouse_operator|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Handheld stock: item and bin scanned, counted quantity and reason sent for approval; the request is listed under My requests",
+   "url": "/dashboard/handheld/stock",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HS_warehouse_operator/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 15d923a0-17f7-4d96-bd47-1c07a3b0b18e",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id d7744dee-5fed-4721-9d42-919b79fd1197",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id cac8922b-00fd-4f1b-975a-e89980811b0a",
+    "5. open /dashboard/handheld/stock",
+    "6. fill testid scan-item = M52-HS-6wh2j0u",
+    "7. see text \"M52-HS-6wh2j0u\"",
+    "8. fill testid scan-bin = M52BIN-6wh2j0u",
+    "9. see text \"HSB6wh2j0u\"",
+    "10. fill testid qty = 12",
+    "11. fill \"Reason\" = M52 6wh2j0u shelf count"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-MV@warehouse_operator|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1554,6 +1856,34 @@
     "5. row \"M52-MV-n6dtew0\" has no \"Reverse\""
    ],
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "M60-HS@warehouse_operator|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Handheld stock: item and bin scanned, counted quantity and reason sent for approval; the request is listed under My requests",
+   "url": "/dashboard/handheld/stock",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-HS_warehouse_operator/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id cf386b80-38c7-4c4c-9003-bdc3041ee6b5",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/wms/zones/ -> id 12e66220-0c0e-43e1-aa86-ebe99630339d",
+    "setup (m52_owner): 4. API POST /api/v1/wms/locations/ -> id a7d2cb8e-54eb-4ecb-a825-41e72e0ea1d5",
+    "5. open /dashboard/handheld/stock",
+    "6. fill testid scan-item = M52-HS-6woc597",
+    "7. see text \"M52-HS-6woc597\"",
+    "8. fill testid scan-bin = M52BIN-6woc597",
+    "9. see text \"HSB6woc597\"",
+    "10. fill testid qty = 12",
+    "11. fill \"Reason\" = M52 6woc597 shelf count"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   }
  }

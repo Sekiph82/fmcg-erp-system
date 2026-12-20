@@ -1,0 +1,42 @@
+{
+ "updated": "2026-12-20T03:57:37.723Z",
+ "domain": "dmm",
+ "pages": {
+  "desktop.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "dmm",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "dmm",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "dmm",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "dmm",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "dmm",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "dmm",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}

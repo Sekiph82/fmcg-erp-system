@@ -1,0 +1,246 @@
+  a11y PASS mobile.en /dashboard/crm?tab=social 
+  a11y PASS mobile.en /dashboard/crm?tab=social#channels-tab 
+  PASS    social.instagram.(network).channel_add.marketer mobile.en 
+== instagram/image mobile.en
+  PASS    social.instagram.image.create_draft.marketer mobile.en 
+  PASS    social.instagram.image.schedule.marketer mobile.en - scheduled time shown on the card
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-draft 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-pending 
+  PASS    social.instagram.image.request_approval.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-self-approval-refused 
+  PASS    social.instagram.image.self_approval_refused.marketer mobile.en 
+  PASS    social.instagram.image.approve_by_second_editor.second_editor mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-approved 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-submitted 
+  PASS    social.instagram.image.submit.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-published 
+  PASS    social.instagram.image.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.instagram.(network).delete_published.marketer mobile.en - disabled with reason: "Instagram has no call that deletes published media: delete the post in the Instagram app."
+== instagram/carousel mobile.en
+  PASS    social.instagram.carousel.create_draft.marketer mobile.en 
+  PASS    social.instagram.carousel.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.instagram.carousel.request_approval.marketer mobile.en 
+  PASS    social.instagram.carousel.self_approval_refused.marketer mobile.en 
+  PASS    social.instagram.carousel.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.instagram.carousel.submit.marketer mobile.en 
+  PASS    social.instagram.carousel.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== instagram/video mobile.en
+  PASS    social.instagram.video.create_draft.marketer mobile.en 
+  PASS    social.instagram.video.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.instagram.video.request_approval.marketer mobile.en 
+  PASS    social.instagram.video.self_approval_refused.marketer mobile.en 
+  PASS    social.instagram.video.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.instagram.video.submit.marketer mobile.en 
+  PASS    social.instagram.video.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== instagram/reel mobile.en
+  PASS    social.instagram.reel.create_draft.marketer mobile.en 
+  PASS    social.instagram.reel.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.instagram.reel.request_approval.marketer mobile.en 
+  PASS    social.instagram.reel.self_approval_refused.marketer mobile.en 
+  PASS    social.instagram.reel.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.instagram.reel.submit.marketer mobile.en 
+  PASS    social.instagram.reel.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== instagram/story_image mobile.en
+  PASS    social.instagram.story_image.create_draft.marketer mobile.en 
+  PASS    social.instagram.story_image.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.instagram.story_image.request_approval.marketer mobile.en 
+  PASS    social.instagram.story_image.self_approval_refused.marketer mobile.en 
+  PASS    social.instagram.story_image.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.instagram.story_image.submit.marketer mobile.en 
+  PASS    social.instagram.story_image.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== instagram/story_video mobile.en
+  PASS    social.instagram.story_video.create_draft.marketer mobile.en 
+  PASS    social.instagram.story_video.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.instagram.story_video.request_approval.marketer mobile.en 
+  PASS    social.instagram.story_video.self_approval_refused.marketer mobile.en 
+  PASS    social.instagram.story_video.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.instagram.story_video.submit.marketer mobile.en 
+  PASS    social.instagram.story_video.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  a11y PASS mobile.en /dashboard/crm?tab=social#posts-instagram 
+== instagram network-level operations mobile.en
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-failed 
+  PASS    social.instagram.(network).failure_injection_failed.marketer mobile.en 
+  PASS    social.instagram.(network).retry_after_failure.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-editing 
+  PASS    social.instagram.(network).edit_after_approval_new_version.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-cancelled 
+  PASS    social.instagram.(network).cancel.marketer mobile.en 
+  PASS    social.instagram.(network).double_click_submit_no_duplicate.marketer mobile.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.instagram.image.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  a11y PASS mobile.en /dashboard/crm?tab=social#capabilities-tab 
+  a11y PASS mobile.en /dashboard/crm?tab=social#automations-tab 
+  PASS    social.instagram.text.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.instagram.link.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.instagram.(comments).moderate_read.marketer mobile.en - Poll now answered: "Polled."
+  PASS    social.instagram.(network).insights_refresh.marketer mobile.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.instagram.image.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.carousel.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.reel.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.story_image.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.story_video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 2 of 500 posts; sample: Another post on this channel at 2026-12-28T23:10:00+00:00 (within 30 minutes). | Another post on this channel at 2026-12-29T00:00:00+00:00 (within 30 minutes).
+  a11y PASS mobile.en /dashboard/crm?tab=social#listening-inbox 
+  PASS    social.instagram.(comments).moderate_reply.marketer mobile.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.instagram.(comments).moderate_hide.marketer mobile.en - status "Hidden on the network."
+  PASS    social.instagram.(comments).moderate_delete.marketer mobile.en - status "Deleted on the network."
+  a11y PASS mobile.sw /dashboard/crm?tab=social 
+  a11y PASS mobile.sw /dashboard/crm?tab=social#channels-tab 
+  PASS    social.instagram.(network).channel_add.marketer mobile.sw 
+== instagram/image mobile.sw
+  PASS    social.instagram.image.create_draft.marketer mobile.sw 
+  PASS    social.instagram.image.schedule.marketer mobile.sw - scheduled time shown on the card
+  a11y PASS mobile.sw /dashboard/crm?tab=social#calendar-draft 
+  a11y PASS mobile.sw /dashboard/crm?tab=social#calendar-pending 
+  PASS    social.instagram.image.request_approval.marketer mobile.sw 
+  a11y PASS mobile.sw /dashboard/crm?tab=social#calendar-self-approval-refused 
+  PASS    social.instagram.image.self_approval_refused.marketer mobile.sw 
+  PASS    social.instagram.image.approve_by_second_editor.second_editor mobile.sw 
+  a11y PASS mobile.sw /dashboard/crm?tab=social#calendar-approved 
+  a11y PASS mobile.sw /dashboard/crm?tab=social#calendar-submitted 
+  PASS    social.instagram.image.submit.marketer mobile.sw 
+  a11y PASS mobile.sw /dashboard/crm?tab=social#calendar-published 
+  PASS    social.instagram.image.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+  PASS    social.instagram.(network).delete_published.marketer mobile.sw - disabled with reason: "Instagram has no call that deletes published media: delete the post in the Instagram app."
+== instagram/carousel mobile.sw
+  PASS    social.instagram.carousel.create_draft.marketer mobile.sw 
+  PASS    social.instagram.carousel.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.instagram.carousel.request_approval.marketer mobile.sw 
+  PASS    social.instagram.carousel.self_approval_refused.marketer mobile.sw 
+  PASS    social.instagram.carousel.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.instagram.carousel.submit.marketer mobile.sw 
+  PASS    social.instagram.carousel.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== instagram/video mobile.sw
+  PASS    social.instagram.video.create_draft.marketer mobile.sw 
+  PASS    social.instagram.video.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.instagram.video.request_approval.marketer mobile.sw 
+  PASS    social.instagram.video.self_approval_refused.marketer mobile.sw 
+  PASS    social.instagram.video.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.instagram.video.submit.marketer mobile.sw 
+  PASS    social.instagram.video.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== instagram/reel mobile.sw
+  PASS    social.instagram.reel.create_draft.marketer mobile.sw 
+  PASS    social.instagram.reel.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.instagram.reel.request_approval.marketer mobile.sw 
+  PASS    social.instagram.reel.self_approval_refused.marketer mobile.sw 
+  PASS    social.instagram.reel.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.instagram.reel.submit.marketer mobile.sw 
+  PASS    social.instagram.reel.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== instagram/story_image mobile.sw
+  PASS    social.instagram.story_image.create_draft.marketer mobile.sw 
+  PASS    social.instagram.story_image.schedule.marketer mobile.sw - scheduled time shown on the card
+  FAIL    social.instagram.story_image.request_approval.marketer mobile.sw - card did not become pending
+  PASS    social.instagram.story_image.self_approval_refused.marketer mobile.sw 
+  FAIL    social.instagram.story_image.approve_by_second_editor.second_editor mobile.sw - card not approved
+== instagram/story_video mobile.sw
+  FAIL    social.instagram.story_video.create_draft.marketer mobile.sw - no card after save; status ""
+  FAIL    social.instagram.story_video.schedule.marketer mobile.sw - no card
+  a11y PASS mobile.sw /dashboard/crm?tab=social#posts-instagram 
+== instagram network-level operations mobile.sw
+  a11y PASS mobile.sw /dashboard/crm?tab=social#calendar-failed 
+  PASS    social.instagram.(network).failure_injection_failed.marketer mobile.sw 
+  PASS    social.instagram.(network).retry_after_failure.marketer mobile.sw 
+  a11y PASS mobile.sw /dashboard/crm?tab=social#calendar-editing 
+  PASS    social.instagram.(network).edit_after_approval_new_version.marketer mobile.sw 
+  a11y PASS mobile.sw /dashboard/crm?tab=social#calendar-cancelled 
+  PASS    social.instagram.(network).cancel.marketer mobile.sw 
+  PASS    social.instagram.(network).double_click_submit_no_duplicate.marketer mobile.sw - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.instagram.image.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  a11y PASS mobile.sw /dashboard/crm?tab=social#capabilities-tab 
+  a11y PASS mobile.sw /dashboard/crm?tab=social#automations-tab 
+  PASS    social.instagram.text.disabled_in_ui.marketer mobile.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.instagram.link.disabled_in_ui.marketer mobile.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.instagram.(comments).moderate_read.marketer mobile.sw - Poll now answered: "Imeulizwa."
+  PASS    social.instagram.(network).insights_refresh.marketer mobile.sw - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.instagram.image.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.instagram.carousel.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.instagram.video.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.instagram.reel.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.instagram.story_image.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.instagram.story_video.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 2 of 500 posts; sample: Another post on this channel at 2026-12-28T23:10:00+00:00 (within 30 minutes). | Another post on this channel at 2026-12-29T00:00:00+00:00 (within 30 minutes).
+  a11y PASS mobile.sw /dashboard/crm?tab=social#listening-inbox 
+  PASS    social.instagram.(comments).moderate_reply.marketer mobile.sw - reply flow: draft, second-person approval, send; status "Jibu limetumwa."
+  PASS    social.instagram.(comments).moderate_hide.marketer mobile.sw - status "Imefichwa kwenye mtandao."
+  PASS    social.instagram.(comments).moderate_delete.marketer mobile.sw - status "Imefutwa kwenye mtandao."
+  a11y PASS mobile.tr /dashboard/crm?tab=social 
+  a11y PASS mobile.tr /dashboard/crm?tab=social#channels-tab 
+  PASS    social.instagram.(network).channel_add.marketer mobile.tr 
+== instagram/image mobile.tr
+  PASS    social.instagram.image.create_draft.marketer mobile.tr 
+  PASS    social.instagram.image.schedule.marketer mobile.tr - scheduled time shown on the card
+  a11y PASS mobile.tr /dashboard/crm?tab=social#calendar-draft 
+  a11y PASS mobile.tr /dashboard/crm?tab=social#calendar-pending 
+  PASS    social.instagram.image.request_approval.marketer mobile.tr 
+  a11y PASS mobile.tr /dashboard/crm?tab=social#calendar-self-approval-refused 
+  PASS    social.instagram.image.self_approval_refused.marketer mobile.tr 
+  FAIL    social.instagram.image.approve_by_second_editor.second_editor mobile.tr - card not approved
+== instagram/carousel mobile.tr
+  FAIL    social.instagram.carousel.create_draft.marketer mobile.tr - no card after save; status ""
+  FAIL    social.instagram.carousel.schedule.marketer mobile.tr - no card
+== instagram/video mobile.tr
+  PASS    social.instagram.video.create_draft.marketer mobile.tr 
+  PASS    social.instagram.video.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.instagram.video.request_approval.marketer mobile.tr 
+  PASS    social.instagram.video.self_approval_refused.marketer mobile.tr 
+  PASS    social.instagram.video.approve_by_second_editor.second_editor mobile.tr 
+  a11y PASS mobile.tr /dashboard/crm?tab=social#calendar-approved 
+  a11y PASS mobile.tr /dashboard/crm?tab=social#calendar-submitted 
+  PASS    social.instagram.video.submit.marketer mobile.tr 
+  a11y PASS mobile.tr /dashboard/crm?tab=social#calendar-published 
+  PASS    social.instagram.video.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== instagram/reel mobile.tr
+  FAIL    social.instagram.reel.create_draft.marketer mobile.tr - no card after save; status ""
+  FAIL    social.instagram.reel.schedule.marketer mobile.tr - no card
+== instagram/story_image mobile.tr
+  PASS    social.instagram.story_image.create_draft.marketer mobile.tr 
+  PASS    social.instagram.story_image.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.instagram.story_image.request_approval.marketer mobile.tr 
+  PASS    social.instagram.story_image.self_approval_refused.marketer mobile.tr 
+  FAIL    social.instagram.story_image.approve_by_second_editor.second_editor mobile.tr - card not approved
+== instagram/story_video mobile.tr
+  PASS    social.instagram.story_video.create_draft.marketer mobile.tr 
+  PASS    social.instagram.story_video.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.instagram.story_video.request_approval.marketer mobile.tr 
+  PASS    social.instagram.story_video.self_approval_refused.marketer mobile.tr 
+  PASS    social.instagram.story_video.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.instagram.story_video.submit.marketer mobile.tr 
+  PASS    social.instagram.story_video.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+  a11y PASS mobile.tr /dashboard/crm?tab=social#posts-instagram 
+== instagram network-level operations mobile.tr
+  a11y PASS mobile.tr /dashboard/crm?tab=social#calendar-failed 
+  PASS    social.instagram.(network).failure_injection_failed.marketer mobile.tr 
+  PASS    social.instagram.(network).retry_after_failure.marketer mobile.tr 
+  network-ops exception locator.fill: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Yayın zamanı', { exact: true })[22m
+[2m    - locator resolved to <input value="" type="datetime-local" aria-label="Y
+  a11y PASS mobile.tr /dashboard/crm?tab=social#capabilities-tab 
+  a11y PASS mobile.tr /dashboard/crm?tab=social#automations-tab 
+  FAIL    social.instagram.text.disabled_in_ui.marketer mobile.tr - option disabled=null; tooltip is the official reason: false; capability table shows the reason: true
+  FAIL    social.instagram.link.disabled_in_ui.marketer mobile.tr - option disabled=null; tooltip is the official reason: false; capability table shows the reason: true
+  PASS    social.instagram.(comments).moderate_read.marketer mobile.tr - Poll now answered: "Sorgulandı."
+  PASS    social.instagram.(network).insights_refresh.marketer mobile.tr - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.instagram.image.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.instagram.carousel.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.instagram.video.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.instagram.reel.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.instagram.story_image.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.instagram.story_video.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 2 of 500 posts; sample: Another post on this channel at 2026-12-28T23:10:00+00:00 (within 30 minutes). | Another post on this channel at 2026-12-29T00:00:00+00:00 (within 30 minutes).
+  a11y PASS mobile.tr /dashboard/crm?tab=social#listening-inbox 
+  PASS    social.instagram.(comments).moderate_reply.marketer mobile.tr - reply flow: draft, second-person approval, send; status "Yanıt gönderildi."
+  PASS    social.instagram.(comments).moderate_hide.marketer mobile.tr - status "Ağda gizlendi."
+  PASS    social.instagram.(comments).moderate_delete.marketer mobile.tr - status "Ağda silindi."

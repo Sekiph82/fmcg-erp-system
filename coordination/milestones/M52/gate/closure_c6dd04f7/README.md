@@ -85,8 +85,35 @@ eslint clean, next build exit 0; those DB tests ran on the uncommitted change (t
 d9499673. At 46dbf1a7 (clean): `postgate_fixes/tsc_46dbf1a7.txt` exit 0 and `eslint_46dbf1a7.txt` (every frontend/src file changed since
 df4ea414) exit 0. a9c04147 (pilot page): next build in follow-ups 2..8 exit 0.
 
-## Open question for the owner (not changed)
+## Open question for the owner (answered 2026-12-19)
 
-A sync whose object was removed on the platform outside the ERP answers "not found" to delete and stays; the same segment cannot be
-set up again on that account. Treating "not found" as deleted is a design decision: Meta's "does not exist" also covers a missing
-permission, so the remote audience could still exist.
+A sync whose object was removed on the platform outside the ERP answered "not found" to delete and stayed. The owner decided that
+"not found" counts as deleted. This is implemented in 9e87991e and the audience domain re-ran in follow-up 9b.
+
+## Follow-ups 9a..9d (2026-12-19..20, re-score 26 gaps): same walk DB, which kept growing
+
+| Run | Candidate | What ran | Result |
+|---|---|---|---|
+| 9a | b6e76dc6, then 55d5f33a | nine M60 action flows (M60-DN, KB, CP, HS, HA, IC, MP, DA, DC) en/sw/tr x desktop/mobile | at b6e76dc6: 10 FAIL (partial catalogue keys in HS/DC, DC delete control); at 55d5f33a **actions 1488 PASS** |
+| 9b | 55d5f33a | a11y M60 forced; layout over every page and subpage; persona en-desktop forced with screenshots; every social/ads/audience domain with axe; AI-1; delegated; screenshot copies | a11y **1524 PASS**; layout **702 pages, 0 offending**; persona 73906 PASS, **32 FAIL, 12 BLOCKED**; social/ads 3138 PASS, **120 FAIL, 12 BLOCKED**; social a11y 201 PASS, **2 FAIL**; screenshot copies **did not run** |
+| 9c | 42531141 | persona en-desktop non-PASS cells (twice); every social/ads/audience domain with axe; AI-1; delegated; copies | persona **73950 / 73950 PASS**; social/ads 3247 PASS, **16 FAIL, 7 BLOCKED**; social a11y **204 PASS**; actions 1488 PASS, a11y 1524 PASS; 5179 screenshot copies (31.6 MB) |
+| 9d | 24a07e49 | social Instagram mobile, ads, ads-formats (full driver logs in `sa9d_*.log`) | social/ads 3253 PASS, **15 FAIL, 2 BLOCKED**; social a11y **247 PASS** |
+
+Causes found and fixed:
+- **9b: the social calendar list exhausted the DB pool** (42531141). Because the follow-ups reuse one walk DB, it held 814
+  social posts. `GET /social/posts` ran one conflict query and one channel lookup per post. The social backend log shows
+  `QueuePool limit of size 5 overflow 10 reached`, 38 request timeouts and 500s on unrelated endpoints. The persona and social
+  failures of 9b came from this. The fix and its tests are in `gate/evidence_20261220/social_calendar_batch/`.
+- **9b: dark-theme `bg-sky-100`** had no override (42531141). The social SUBMITTED/PROCESSING badge failed axe color-contrast.
+- **9b: gate paths** (42531141). With `MSYS_NO_PATHCONV=1` the `/c/...` arguments became `C:\c\...`. The social a11y JSON went to
+  the wrong folder and the screenshot-copy script was not found.
+- **9c: driver waits** (24a07e49). The ads "Save controls" status was read while the save was still running. The Instagram inbox
+  was opened before "Poll now" answered. Submit enablement was waited for 10 s.
+
+Still open after 9d: 17 social/ads cells.
+- 12 Instagram mobile (sw/tr) create/approve/schedule cells. These passed in 9c.
+- ads desktop.en: create_paused_draft for meta and tiktok, one submit_mutation, and pause/resume BLOCKED.
+
+The walk DB then held 1107 social posts and 110+ ad campaign trees, from about ten repeated runs. The calendar answers 500 posts
+per load and more than half of its requests took over 0.5 s. The ads campaign list made about five queries per campaign. That
+list is batched in the next commit. These results are kept as a stress record. The closure is re-run as a full gate on a fresh walk DB.

@@ -1,6 +1,6 @@
 {
  "category": "4.11 CPQ / finance",
- "updated": "2026-12-19T00:23:26.333Z",
+ "updated": "2026-12-20T06:47:28.080Z",
  "cells": {
   "VO-FX@accountant|desktop.en": {
    "status": "PASS",
@@ -370,6 +370,31 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-CP@cfo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "url": "/dashboard/integrations/card-payments",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-CP_cfo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6vg468b",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6vg468b"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-2a@cfo|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -502,6 +527,31 @@
     "1. open /dashboard/finance/exchange-rates"
    ],
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "M60-CP@cfo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "url": "/dashboard/integrations/card-payments",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-CP_cfo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6vkjl8v",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6vkjl8v"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "FI-2a@cfo|desktop.tr": {
@@ -638,6 +688,31 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-CP@cfo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "url": "/dashboard/integrations/card-payments",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-CP_cfo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6vole3h",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6vole3h"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-2a@cfo|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -770,6 +845,31 @@
     "1. open /dashboard/finance/exchange-rates"
    ],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-CP@cfo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "url": "/dashboard/integrations/card-payments",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-CP_cfo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6vsppos",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6vsppos"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "FI-2a@cfo|mobile.sw": {
@@ -906,6 +1006,31 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-CP@cfo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "url": "/dashboard/integrations/card-payments",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-CP_cfo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6vx2fkn",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6vx2fkn"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-2a@cfo|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1038,6 +1163,31 @@
     "1. open /dashboard/finance/exchange-rates"
    ],
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "M60-CP@cfo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "url": "/dashboard/integrations/card-payments",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-CP_cfo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6w1iu3z",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6w1iu3z"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "VO-PRP@finance_manager|desktop.en": {
@@ -1496,6 +1646,26 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-DA@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6uod99h accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -1596,6 +1766,26 @@
     "1. open /dashboard/finance/exchange-rates"
    ],
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6v3pylr accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "FI-1|desktop.tr": {
@@ -1700,6 +1890,26 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-DA@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6vjl1ok accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -1800,6 +2010,26 @@
     "1. open /dashboard/finance/exchange-rates"
    ],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6vxybjk accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "FI-1|mobile.sw": {
@@ -1904,6 +2134,26 @@
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
    "tree_dirty": false
   },
+  "M60-DA@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6wc23y6 accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -2004,6 +2254,26 @@
     "1. open /dashboard/finance/exchange-rates"
    ],
    "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6wpio97 accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   }
  }

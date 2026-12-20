@@ -1,6 +1,6 @@
 {
  "category": "4.11 CPQ / finance",
- "updated": "2026-12-19T00:22:46.677Z",
+ "updated": "2026-12-20T06:47:58.425Z",
  "cells": {
   "VO-FX@accountant|desktop.en": {
    "status": "PASS",
@@ -565,6 +565,41 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-CP@cfo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "ms": 2694,
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6nxuzh2",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6nxuzh2",
+    "9. click \"Save keys\"",
+    "10. last response has \"provider\":\"STRIPE\"",
+    "11. last response has \"consumer_key_set\":true",
+    "12. API GET /api/v1/payment-links/card/config?provider=STRIPE -> 200 contains \"\"consumer_key_set\":true\" lacks \"sk_test_povu_sim_6nxuzh2\"",
+    "13. see text \"Change Stripe keys\""
+   ],
+   "xhr": [
+    "200 PUT /api/v1/payment-links/card/stripe/config"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-CP_cfo/desktop-en-before.jpg",
+    "after": "shots/M60-CP_cfo/desktop-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-2a@cfo|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -784,6 +819,41 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-CP@cfo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "ms": 3529,
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6o1s43l",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6o1s43l",
+    "9. click \"Save keys\"",
+    "10. last response has \"provider\":\"STRIPE\"",
+    "11. last response has \"consumer_key_set\":true",
+    "12. API GET /api/v1/payment-links/card/config?provider=STRIPE -> 200 contains \"\"consumer_key_set\":true\" lacks \"sk_test_povu_sim_6o1s43l\"",
+    "13. see text \"Change Stripe keys\""
+   ],
+   "xhr": [
+    "200 PUT /api/v1/payment-links/card/stripe/config"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-CP_cfo/desktop-sw-before.jpg",
+    "after": "shots/M60-CP_cfo/desktop-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "FI-2a@cfo|desktop.tr": {
@@ -1007,6 +1077,41 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-CP@cfo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "ms": 3498,
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6o6gmxf",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6o6gmxf",
+    "9. click \"Save keys\"",
+    "10. last response has \"provider\":\"STRIPE\"",
+    "11. last response has \"consumer_key_set\":true",
+    "12. API GET /api/v1/payment-links/card/config?provider=STRIPE -> 200 contains \"\"consumer_key_set\":true\" lacks \"sk_test_povu_sim_6o6gmxf\"",
+    "13. see text \"Change Stripe keys\""
+   ],
+   "xhr": [
+    "200 PUT /api/v1/payment-links/card/stripe/config"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-CP_cfo/desktop-tr-before.jpg",
+    "after": "shots/M60-CP_cfo/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-2a@cfo|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -1226,6 +1331,41 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-CP@cfo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "ms": 2890,
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6obajpf",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6obajpf",
+    "9. click \"Save keys\"",
+    "10. last response has \"provider\":\"STRIPE\"",
+    "11. last response has \"consumer_key_set\":true",
+    "12. API GET /api/v1/payment-links/card/config?provider=STRIPE -> 200 contains \"\"consumer_key_set\":true\" lacks \"sk_test_povu_sim_6obajpf\"",
+    "13. see text \"Change Stripe keys\""
+   ],
+   "xhr": [
+    "200 PUT /api/v1/payment-links/card/stripe/config"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-CP_cfo/mobile-en-before.jpg",
+    "after": "shots/M60-CP_cfo/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "FI-2a@cfo|mobile.sw": {
@@ -1449,6 +1589,41 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-CP@cfo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "ms": 3512,
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6ofho1a",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6ofho1a",
+    "9. click \"Save keys\"",
+    "10. last response has \"provider\":\"STRIPE\"",
+    "11. last response has \"consumer_key_set\":true",
+    "12. API GET /api/v1/payment-links/card/config?provider=STRIPE -> 200 contains \"\"consumer_key_set\":true\" lacks \"sk_test_povu_sim_6ofho1a\"",
+    "13. see text \"Change Stripe keys\""
+   ],
+   "xhr": [
+    "200 PUT /api/v1/payment-links/card/stripe/config"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-CP_cfo/mobile-sw-before.jpg",
+    "after": "shots/M60-CP_cfo/mobile-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-2a@cfo|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1668,6 +1843,41 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-CP@cfo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Card payments: Stripe test keys saved from the dialog (stored encrypted, never shown again), routing rule listed",
+   "ms": 2416,
+   "click_log": [
+    "1. open /dashboard/integrations/card-payments",
+    "2. see text \"Card routing rule\"",
+    "3. see text \"Pesapal\"",
+    "4. see text \"Flutterwave\"",
+    "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
+    "6. click \"Enter Stripe keys|Change Stripe keys\"",
+    "7. fill \"Publishable key\" = pk_test_povu_sim_6okb3qc",
+    "8. fill \"Secret key\" = sk_test_povu_sim_6okb3qc",
+    "9. click \"Save keys\"",
+    "10. last response has \"provider\":\"STRIPE\"",
+    "11. last response has \"consumer_key_set\":true",
+    "12. API GET /api/v1/payment-links/card/config?provider=STRIPE -> 200 contains \"\"consumer_key_set\":true\" lacks \"sk_test_povu_sim_6okb3qc\"",
+    "13. see text \"Change Stripe keys\""
+   ],
+   "xhr": [
+    "200 PUT /api/v1/payment-links/card/stripe/config"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-CP_cfo/mobile-tr-before.jpg",
+    "after": "shots/M60-CP_cfo/mobile-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "VO-PRP@finance_manager|desktop.en": {
@@ -2330,6 +2540,42 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-DA@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "ms": 3755,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6n3prcb accountant",
+    "3. select \"How often\" = manual",
+    "4. click \"Save package\"",
+    "5. see text \"Package saved.\"",
+    "6. API GET /api/v1/accountant-export/jobs row id=d5f5e64c-e366-40ba-ba82-2c15e92d9388: name=M52 6n3prcb accountant, frequency=manual, file_format=xlsx",
+    "7. click \"Check only @ M52 6n3prcb accountant\"",
+    "8. see text \"DONE:\"",
+    "9. API GET /api/v1/accountant-export/jobs row id=d5f5e64c-e366-40ba-ba82-2c15e92d9388: last_status=DONE",
+    "10. download povu_accountant_2026-12-01_2026-12-19.xlsx: 35 line(s), 7947 bytes",
+    "11. click \"Delete @ M52 6n3prcb accountant\"",
+    "12. API GET /api/v1/accountant-export/jobs -> 200 lacks \"M52 6n3prcb accountant\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/accountant-export/jobs",
+    "200 POST /api/v1/accountant-export/jobs/d5f5e64c-e366-40ba-ba82-2c15e92d9388/run?deliver=false",
+    "204 DELETE /api/v1/accountant-export/jobs/d5f5e64c-e366-40ba-ba82-2c15e92d9388"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DA_owner/desktop-en-before.jpg",
+    "after": "shots/M60-DA_owner/desktop-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -2478,6 +2724,42 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "ms": 4007,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6nhuhbq accountant",
+    "3. select \"How often\" = manual",
+    "4. click \"Save package\"",
+    "5. see text \"Package saved.\"",
+    "6. API GET /api/v1/accountant-export/jobs row id=90e457cc-beed-41d5-ae7a-b6b0c84e1ec7: name=M52 6nhuhbq accountant, frequency=manual, file_format=xlsx",
+    "7. click \"Check only @ M52 6nhuhbq accountant\"",
+    "8. see text \"DONE:\"",
+    "9. API GET /api/v1/accountant-export/jobs row id=90e457cc-beed-41d5-ae7a-b6b0c84e1ec7: last_status=DONE",
+    "10. download povu_accountant_2026-12-01_2026-12-19.xlsx: 29 line(s), 7953 bytes",
+    "11. click \"Delete @ M52 6nhuhbq accountant\"",
+    "12. API GET /api/v1/accountant-export/jobs -> 200 lacks \"M52 6nhuhbq accountant\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/accountant-export/jobs",
+    "200 POST /api/v1/accountant-export/jobs/90e457cc-beed-41d5-ae7a-b6b0c84e1ec7/run?deliver=false",
+    "204 DELETE /api/v1/accountant-export/jobs/90e457cc-beed-41d5-ae7a-b6b0c84e1ec7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DA_owner/desktop-sw-before.jpg",
+    "after": "shots/M60-DA_owner/desktop-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "FI-1|desktop.tr": {
@@ -2630,6 +2912,42 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-DA@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "ms": 4091,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6o07sog accountant",
+    "3. select \"How often\" = manual",
+    "4. click \"Save package\"",
+    "5. see text \"Package saved.\"",
+    "6. API GET /api/v1/accountant-export/jobs row id=12d0e051-c04f-4607-bc5c-17460cd8599e: name=M52 6o07sog accountant, frequency=manual, file_format=xlsx",
+    "7. click \"Check only @ M52 6o07sog accountant\"",
+    "8. see text \"DONE:\"",
+    "9. API GET /api/v1/accountant-export/jobs row id=12d0e051-c04f-4607-bc5c-17460cd8599e: last_status=DONE",
+    "10. download povu_accountant_2026-12-01_2026-12-19.xlsx: 30 line(s), 7962 bytes",
+    "11. click \"Delete @ M52 6o07sog accountant\"",
+    "12. API GET /api/v1/accountant-export/jobs -> 200 lacks \"M52 6o07sog accountant\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/accountant-export/jobs",
+    "200 POST /api/v1/accountant-export/jobs/12d0e051-c04f-4607-bc5c-17460cd8599e/run?deliver=false",
+    "204 DELETE /api/v1/accountant-export/jobs/12d0e051-c04f-4607-bc5c-17460cd8599e"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DA_owner/desktop-tr-before.jpg",
+    "after": "shots/M60-DA_owner/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -2778,6 +3096,42 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "ms": 4840,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6ofr2oo accountant",
+    "3. select \"How often\" = manual",
+    "4. click \"Save package\"",
+    "5. see text \"Package saved.\"",
+    "6. API GET /api/v1/accountant-export/jobs row id=a50f7a50-517d-4b8c-a8d8-51623810755b: name=M52 6ofr2oo accountant, frequency=manual, file_format=xlsx",
+    "7. click \"Check only @ M52 6ofr2oo accountant\"",
+    "8. see text \"DONE:\"",
+    "9. API GET /api/v1/accountant-export/jobs row id=a50f7a50-517d-4b8c-a8d8-51623810755b: last_status=DONE",
+    "10. download povu_accountant_2026-12-01_2026-12-19.xlsx: 30 line(s), 7948 bytes",
+    "11. click \"Delete @ M52 6ofr2oo accountant\"",
+    "12. API GET /api/v1/accountant-export/jobs -> 200 lacks \"M52 6ofr2oo accountant\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/accountant-export/jobs",
+    "200 POST /api/v1/accountant-export/jobs/a50f7a50-517d-4b8c-a8d8-51623810755b/run?deliver=false",
+    "204 DELETE /api/v1/accountant-export/jobs/a50f7a50-517d-4b8c-a8d8-51623810755b"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DA_owner/mobile-en-before.jpg",
+    "after": "shots/M60-DA_owner/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "FI-1|mobile.sw": {
@@ -2930,6 +3284,42 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-DA@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "ms": 5224,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6ouh2fe accountant",
+    "3. select \"How often\" = manual",
+    "4. click \"Save package\"",
+    "5. see text \"Package saved.\"",
+    "6. API GET /api/v1/accountant-export/jobs row id=92d29d5e-736a-4bbe-9686-c2a5c7d36aa3: name=M52 6ouh2fe accountant, frequency=manual, file_format=xlsx",
+    "7. click \"Check only @ M52 6ouh2fe accountant\"",
+    "8. see text \"DONE:\"",
+    "9. API GET /api/v1/accountant-export/jobs row id=92d29d5e-736a-4bbe-9686-c2a5c7d36aa3: last_status=DONE",
+    "10. download povu_accountant_2026-12-01_2026-12-19.xlsx: 28 line(s), 7958 bytes",
+    "11. click \"Delete @ M52 6ouh2fe accountant\"",
+    "12. API GET /api/v1/accountant-export/jobs -> 200 lacks \"M52 6ouh2fe accountant\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/accountant-export/jobs",
+    "200 POST /api/v1/accountant-export/jobs/92d29d5e-736a-4bbe-9686-c2a5c7d36aa3/run?deliver=false",
+    "204 DELETE /api/v1/accountant-export/jobs/92d29d5e-736a-4bbe-9686-c2a5c7d36aa3"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DA_owner/mobile-sw-before.jpg",
+    "after": "shots/M60-DA_owner/mobile-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "FI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -3078,6 +3468,42 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "ms": 5484,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 6payd3y accountant",
+    "3. select \"How often\" = manual",
+    "4. click \"Save package\"",
+    "5. see text \"Package saved.\"",
+    "6. API GET /api/v1/accountant-export/jobs row id=48ef70db-c25e-42cc-94d5-ae364a79c308: name=M52 6payd3y accountant, frequency=manual, file_format=xlsx",
+    "7. click \"Check only @ M52 6payd3y accountant\"",
+    "8. see text \"DONE:\"",
+    "9. API GET /api/v1/accountant-export/jobs row id=48ef70db-c25e-42cc-94d5-ae364a79c308: last_status=DONE",
+    "10. download povu_accountant_2026-12-01_2026-12-19.xlsx: 29 line(s), 7951 bytes",
+    "11. click \"Delete @ M52 6payd3y accountant\"",
+    "12. API GET /api/v1/accountant-export/jobs -> 200 lacks \"M52 6payd3y accountant\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/accountant-export/jobs",
+    "200 POST /api/v1/accountant-export/jobs/48ef70db-c25e-42cc-94d5-ae364a79c308/run?deliver=false",
+    "204 DELETE /api/v1/accountant-export/jobs/48ef70db-c25e-42cc-94d5-ae364a79c308"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DA_owner/mobile-tr-before.jpg",
+    "after": "shots/M60-DA_owner/mobile-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   }
  }

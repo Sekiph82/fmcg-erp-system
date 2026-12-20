@@ -3,9 +3,9 @@
   "width": 390,
   "height": 844
  },
- "checked": 406,
+ "checked": 702,
  "offending_pages": 0,
- "updated": "2026-12-18T23:25:20.476Z",
+ "updated": "2026-12-19T09:29:07.720Z",
  "rules": [
   "scrollWidth <= innerWidth",
   "every visible button inside the viewport (horizontal scroll containers and the closed drawer excluded)",
@@ -142,6 +142,21 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/allergen/change-logs": {
+   "screen": "nav:quality#allergen>/dashboard/allergen/change-logs",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/allergen/material-profiles": {
+   "screen": "nav:quality#allergen>/dashboard/allergen/material-profiles",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/allergen/product-allergens": {
+   "screen": "nav:quality#allergen>/dashboard/allergen/product-allergens",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/analytics": {
    "screen": "nav:analytics",
    "status": "PASS",
@@ -192,6 +207,86 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/appraisals/ai": {
+   "screen": "nav:hr#appraisals>/dashboard/appraisals/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/appraisals/development-plans": {
+   "screen": "nav:hr#appraisals>/dashboard/appraisals/development-plans",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/appraisals/hr-review": {
+   "screen": "nav:hr#appraisals>/dashboard/appraisals/hr-review",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/appraisals/manager-queue": {
+   "screen": "nav:hr#appraisals>/dashboard/appraisals/manager-queue",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/appraisals/periods": {
+   "screen": "nav:hr#appraisals>/dashboard/appraisals/periods",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/appraisals/records": {
+   "screen": "nav:hr#appraisals>/dashboard/appraisals/records",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/appraisals/records/new": {
+   "screen": "nav:hr#appraisals>/dashboard/appraisals/records/new",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/appraisals/reports": {
+   "screen": "nav:hr#appraisals>/dashboard/appraisals/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/appraisals/self-review": {
+   "screen": "nav:hr#appraisals>/dashboard/appraisals/self-review",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/appraisals/templates": {
+   "screen": "nav:hr#appraisals>/dashboard/appraisals/templates",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/bank-reconciliation/ai": {
+   "screen": "nav:finance#bank-recon>/dashboard/bank-reconciliation/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/bank-reconciliation/balance": {
+   "screen": "nav:finance#bank-recon>/dashboard/bank-reconciliation/balance",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/bank-reconciliation/import": {
+   "screen": "nav:finance#bank-recon>/dashboard/bank-reconciliation/import",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/bank-reconciliation/open-items": {
+   "screen": "nav:finance#bank-recon>/dashboard/bank-reconciliation/open-items",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/bank-reconciliation/rules": {
+   "screen": "nav:finance#bank-recon>/dashboard/bank-reconciliation/rules",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/bank-reconciliation/statements": {
+   "screen": "nav:finance#bank-recon>/dashboard/bank-reconciliation/statements",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/bom": {
    "screen": "nav:bom",
    "status": "PASS",
@@ -234,6 +329,71 @@
   },
   "/dashboard/bom?tab=substitutes": {
    "screen": "nav:bom#substitutes",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/calendar/availability": {
+   "screen": "nav:communication#calendar>/dashboard/calendar/availability",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/calendar/events": {
+   "screen": "nav:communication#calendar>/dashboard/calendar/events",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/calendar/new-event": {
+   "screen": "nav:communication#calendar>/dashboard/calendar/new-event",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/calendar/resources": {
+   "screen": "nav:communication#calendar>/dashboard/calendar/resources",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/calendar/view": {
+   "screen": "nav:communication#calendar>/dashboard/calendar/view",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/chatter/ai": {
+   "screen": "nav:communication#chatter>/dashboard/chatter/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/chatter/feed": {
+   "screen": "nav:communication#chatter>/dashboard/chatter/feed",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/chatter/reports": {
+   "screen": "nav:communication#chatter>/dashboard/chatter/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/chatter/search": {
+   "screen": "nav:communication#chatter>/dashboard/chatter/search",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/commissions/ai": {
+   "screen": "nav:sales#commissions>/dashboard/commissions/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/commissions/payouts": {
+   "screen": "nav:sales#commissions>/dashboard/commissions/payouts",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/commissions/rules": {
+   "screen": "nav:sales#commissions>/dashboard/commissions/rules",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/commissions/transactions": {
+   "screen": "nav:sales#commissions>/dashboard/commissions/transactions",
    "status": "PASS",
    "offenders": []
   },
@@ -297,8 +457,43 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/contracts/ai": {
+   "screen": "nav:sales#contracts>/dashboard/contracts/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/contracts/expiring": {
+   "screen": "nav:sales#contracts>/dashboard/contracts/expiring",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/contracts/list": {
+   "screen": "nav:sales#contracts>/dashboard/contracts/list",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/contracts/new": {
+   "screen": "nav:sales#contracts>/dashboard/contracts/new",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/crm": {
    "screen": "nav:crm",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/crm/audiences/sync": {
+   "screen": "nav:crm#audiences>/dashboard/crm/audiences/sync",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/crm/data-sync/accountant": {
+   "screen": "nav:crm#data-sync>/dashboard/crm/data-sync/accountant",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/crm/data-sync/channels": {
+   "screen": "nav:crm#data-sync>/dashboard/crm/data-sync/channels",
    "status": "PASS",
    "offenders": []
   },
@@ -547,6 +742,121 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/custom-fields/ai": {
+   "screen": "nav:admin#custom-fields>/dashboard/custom-fields/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/custom-fields/fields": {
+   "screen": "nav:admin#custom-fields>/dashboard/custom-fields/fields",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/custom-fields/form-builder": {
+   "screen": "nav:admin#custom-fields>/dashboard/custom-fields/form-builder",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/custom-fields/new-field": {
+   "screen": "nav:admin#custom-fields>/dashboard/custom-fields/new-field",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/custom-fields/values": {
+   "screen": "nav:admin#custom-fields>/dashboard/custom-fields/values",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/custom-fields/workflow-rules": {
+   "screen": "nav:admin#custom-fields>/dashboard/custom-fields/workflow-rules",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/cycle-count/entries": {
+   "screen": "nav:inventory#cycle-count>/dashboard/cycle-count/entries",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/cycle-count/plans": {
+   "screen": "nav:inventory#cycle-count>/dashboard/cycle-count/plans",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/cycle-count/reports": {
+   "screen": "nav:inventory#cycle-count>/dashboard/cycle-count/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/cycle-count/tasks": {
+   "screen": "nav:inventory#cycle-count>/dashboard/cycle-count/tasks",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/cycle-count/variances": {
+   "screen": "nav:inventory#cycle-count>/dashboard/cycle-count/variances",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/developer/graphql": {
+   "screen": "nav:integrations#developer>/dashboard/developer/graphql",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/developer/keys": {
+   "screen": "nav:integrations#developer>/dashboard/developer/keys",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dimensions/ai": {
+   "screen": "nav:finance#dimensions>/dashboard/dimensions/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dimensions/allocation-run": {
+   "screen": "nav:finance#dimensions>/dashboard/dimensions/allocation-run",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dimensions/allocations": {
+   "screen": "nav:finance#dimensions>/dashboard/dimensions/allocations",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dimensions/completeness": {
+   "screen": "nav:finance#dimensions>/dashboard/dimensions/completeness",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dimensions/cost-centers": {
+   "screen": "nav:finance#dimensions>/dashboard/dimensions/cost-centers",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dimensions/defaults": {
+   "screen": "nav:finance#dimensions>/dashboard/dimensions/defaults",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dimensions/reclassify": {
+   "screen": "nav:finance#dimensions>/dashboard/dimensions/reclassify",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dimensions/types": {
+   "screen": "nav:finance#dimensions>/dashboard/dimensions/types",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dimensions/validation": {
+   "screen": "nav:finance#dimensions>/dashboard/dimensions/validation",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dimensions/values": {
+   "screen": "nav:finance#dimensions>/dashboard/dimensions/values",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/documents": {
    "screen": "nav:documents",
    "status": "PASS",
@@ -592,6 +902,56 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/dunning/aging": {
+   "screen": "nav:finance#dunning>/dashboard/dunning/aging",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dunning/cases": {
+   "screen": "nav:finance#dunning>/dashboard/dunning/cases",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dunning/credit-holds": {
+   "screen": "nav:finance#dunning>/dashboard/dunning/credit-holds",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dunning/policies": {
+   "screen": "nav:finance#dunning>/dashboard/dunning/policies",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/dunning/workqueue": {
+   "screen": "nav:finance#dunning>/dashboard/dunning/workqueue",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/esg/activities": {
+   "screen": "nav:utility-management#esg>/dashboard/esg/activities",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/esg/factors": {
+   "screen": "nav:utility-management#esg>/dashboard/esg/factors",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/esg/intelligence": {
+   "screen": "nav:utility-management#esg>/dashboard/esg/intelligence",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/esg/reports": {
+   "screen": "nav:utility-management#esg>/dashboard/esg/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/esg/targets": {
+   "screen": "nav:utility-management#esg>/dashboard/esg/targets",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/esign/signatures": {
    "screen": "page:/dashboard/esign/signatures",
    "status": "PASS",
@@ -602,13 +962,143 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/ess/admin": {
+   "screen": "nav:hr#ess>/dashboard/ess/admin",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/ess/ai": {
+   "screen": "nav:hr#ess>/dashboard/ess/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/ess/attendance": {
+   "screen": "nav:hr#ess>/dashboard/ess/attendance",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/ess/card": {
+   "screen": "nav:hr#ess>/dashboard/ess/card",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/ess/documents": {
+   "screen": "nav:hr#ess>/dashboard/ess/documents",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/ess/leave": {
+   "screen": "nav:hr#ess>/dashboard/ess/leave",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/ess/notifications": {
+   "screen": "nav:hr#ess>/dashboard/ess/notifications",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/ess/payslips": {
+   "screen": "nav:hr#ess>/dashboard/ess/payslips",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/ess/profile": {
+   "screen": "nav:hr#ess>/dashboard/ess/profile",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/ess/requests": {
+   "screen": "nav:hr#ess>/dashboard/ess/requests",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/expenses/advances": {
+   "screen": "nav:finance#expenses>/dashboard/expenses/advances",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/expenses/ai": {
+   "screen": "nav:finance#expenses>/dashboard/expenses/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/expenses/approval": {
+   "screen": "nav:finance#expenses>/dashboard/expenses/approval",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/expenses/categories": {
+   "screen": "nav:finance#expenses>/dashboard/expenses/categories",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/expenses/claims": {
+   "screen": "nav:finance#expenses>/dashboard/expenses/claims",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/expenses/claims/new": {
+   "screen": "nav:finance#expenses>/dashboard/expenses/claims/new",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/expenses/policies": {
+   "screen": "nav:finance#expenses>/dashboard/expenses/policies",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/expenses/receipt-ocr": {
+   "screen": "nav:finance#expenses>/dashboard/expenses/receipt-ocr",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/expenses/reimbursement": {
+   "screen": "nav:finance#expenses>/dashboard/expenses/reimbursement",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/expenses/reports": {
+   "screen": "nav:finance#expenses>/dashboard/expenses/reports",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/field": {
    "screen": "nav:field",
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/field/supervisor": {
+   "screen": "nav:field>/dashboard/field/supervisor",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/finance": {
    "screen": "nav:finance",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/finance/accounting/customers-ledger": {
+   "screen": "nav:finance#accounting>/dashboard/finance/accounting/customers-ledger",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/finance/accounting/payments": {
+   "screen": "nav:finance#accounting>/dashboard/finance/accounting/payments",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/finance/accounting/purchase-invoices": {
+   "screen": "nav:finance#accounting>/dashboard/finance/accounting/purchase-invoices",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/finance/accounting/sales-invoices": {
+   "screen": "nav:finance#accounting>/dashboard/finance/accounting/sales-invoices",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/finance/accounting/suppliers-ledger": {
+   "screen": "nav:finance#accounting>/dashboard/finance/accounting/suppliers-ledger",
    "status": "PASS",
    "offenders": []
   },
@@ -709,6 +1199,86 @@
   },
   "/dashboard/finance?tab=vat-returns": {
    "screen": "nav:finance#vat-returns",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fixed-assets/ai": {
+   "screen": "nav:finance#fixed-assets>/dashboard/fixed-assets/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fixed-assets/assets": {
+   "screen": "nav:finance#fixed-assets>/dashboard/fixed-assets/assets",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fixed-assets/assets/new": {
+   "screen": "nav:finance#fixed-assets>/dashboard/fixed-assets/assets/new",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fixed-assets/categories": {
+   "screen": "nav:finance#fixed-assets>/dashboard/fixed-assets/categories",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fixed-assets/depreciation": {
+   "screen": "nav:finance#fixed-assets>/dashboard/fixed-assets/depreciation",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fixed-assets/disposal": {
+   "screen": "nav:finance#fixed-assets>/dashboard/fixed-assets/disposal",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fixed-assets/import": {
+   "screen": "nav:finance#fixed-assets>/dashboard/fixed-assets/import",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fixed-assets/posting": {
+   "screen": "nav:finance#fixed-assets>/dashboard/fixed-assets/posting",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fixed-assets/transfer": {
+   "screen": "nav:finance#fixed-assets>/dashboard/fixed-assets/transfer",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fleet/drivers": {
+   "screen": "nav:logistics#fleet>/dashboard/fleet/drivers",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fleet/fuel": {
+   "screen": "nav:logistics#fleet>/dashboard/fleet/fuel",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fleet/incidents": {
+   "screen": "nav:logistics#fleet>/dashboard/fleet/incidents",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fleet/maintenance": {
+   "screen": "nav:logistics#fleet>/dashboard/fleet/maintenance",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fleet/reports": {
+   "screen": "nav:logistics#fleet>/dashboard/fleet/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fleet/trips": {
+   "screen": "nav:logistics#fleet>/dashboard/fleet/trips",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/fleet/vehicles": {
+   "screen": "nav:logistics#fleet>/dashboard/fleet/vehicles",
    "status": "PASS",
    "offenders": []
   },
@@ -957,8 +1527,83 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/invoice-match/ai": {
+   "screen": "nav:finance#invoice-match>/dashboard/invoice-match/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/invoice-match/blocked": {
+   "screen": "nav:finance#invoice-match>/dashboard/invoice-match/blocked",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/invoice-match/duplicates": {
+   "screen": "nav:finance#invoice-match>/dashboard/invoice-match/duplicates",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/invoice-match/matches": {
+   "screen": "nav:finance#invoice-match>/dashboard/invoice-match/matches",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/invoice-match/review-queue": {
+   "screen": "nav:finance#invoice-match>/dashboard/invoice-match/review-queue",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/kanban/ai": {
+   "screen": "nav:planning#kanban>/dashboard/kanban/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/kanban/boards": {
+   "screen": "nav:planning#kanban>/dashboard/kanban/boards",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/kanban/cards": {
+   "screen": "nav:planning#kanban>/dashboard/kanban/cards",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/kanban/reports": {
+   "screen": "nav:planning#kanban>/dashboard/kanban/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/kanban/view": {
+   "screen": "nav:planning#kanban>/dashboard/kanban/view",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/knowledge-base/articles": {
+   "screen": "nav:documents#knowledge-base>/dashboard/knowledge-base/articles",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/knowledge-base/articles/new": {
    "screen": "page:/dashboard/knowledge-base/articles/new",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/knowledge-base/categories": {
+   "screen": "nav:documents#knowledge-base>/dashboard/knowledge-base/categories",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/landed-cost/ai": {
+   "screen": "nav:procurement#landed-cost>/dashboard/landed-cost/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/landed-cost/documents": {
+   "screen": "nav:procurement#landed-cost>/dashboard/landed-cost/documents",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/landed-cost/new": {
+   "screen": "nav:procurement#landed-cost>/dashboard/landed-cost/new",
    "status": "PASS",
    "offenders": []
   },
@@ -994,6 +1639,51 @@
   },
   "/dashboard/logistics?tab=shipments": {
    "screen": "nav:logistics#shipments",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/machine-ops/assignment": {
+   "screen": "nav:production#machine-ops>/dashboard/machine-ops/assignment",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/machine-ops/certs": {
+   "screen": "nav:production#machine-ops>/dashboard/machine-ops/certs",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/machine-ops/costing": {
+   "screen": "nav:production#machine-ops>/dashboard/machine-ops/costing",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/machine-ops/downtime": {
+   "screen": "nav:production#machine-ops>/dashboard/machine-ops/downtime",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/machine-ops/machines": {
+   "screen": "nav:production#machine-ops>/dashboard/machine-ops/machines",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/machine-ops/operators": {
+   "screen": "nav:production#machine-ops>/dashboard/machine-ops/operators",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/machine-ops/performance": {
+   "screen": "nav:production#machine-ops>/dashboard/machine-ops/performance",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/machine-ops/runtime": {
+   "screen": "nav:production#machine-ops>/dashboard/machine-ops/runtime",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/machine-ops/teams": {
+   "screen": "nav:production#machine-ops>/dashboard/machine-ops/teams",
    "status": "PASS",
    "offenders": []
   },
@@ -1049,6 +1739,16 @@
   },
   "/dashboard/marketing/ads/6d56e1d2-253f-4973-826c-05cb4c70b4a0": {
    "screen": "page:/dashboard/marketing/ads/[id]",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/marketing/ads/campaigns": {
+   "screen": "nav:marketing#ads>/dashboard/marketing/ads/campaigns",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/marketing/ads/lifecycle": {
+   "screen": "nav:marketing#ads>/dashboard/marketing/ads/lifecycle",
    "status": "PASS",
    "offenders": []
   },
@@ -1272,6 +1972,51 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/material-flow/bulk-transfer": {
+   "screen": "nav:production#material-flow>/dashboard/material-flow/bulk-transfer",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/material-flow/fg-receipt": {
+   "screen": "nav:production#material-flow>/dashboard/material-flow/fg-receipt",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/material-flow/history": {
+   "screen": "nav:production#material-flow>/dashboard/material-flow/history",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/material-flow/issue": {
+   "screen": "nav:production#material-flow>/dashboard/material-flow/issue",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/material-flow/reconciliation": {
+   "screen": "nav:production#material-flow>/dashboard/material-flow/reconciliation",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/material-flow/reservations": {
+   "screen": "nav:production#material-flow>/dashboard/material-flow/reservations",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/material-flow/returns": {
+   "screen": "nav:production#material-flow>/dashboard/material-flow/returns",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/material-flow/tanks": {
+   "screen": "nav:production#material-flow>/dashboard/material-flow/tanks",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/material-flow/wip-transfer": {
+   "screen": "nav:production#material-flow>/dashboard/material-flow/wip-transfer",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/materials": {
    "screen": "nav:materials",
    "status": "PASS",
@@ -1282,8 +2027,83 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/mobile/approvals": {
+   "screen": "nav:admin#mobile>/dashboard/mobile/approvals",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/mobile/devices": {
+   "screen": "nav:admin#mobile>/dashboard/mobile/devices",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/mps/campaigns": {
+   "screen": "nav:planning#mps>/dashboard/mps/campaigns",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/mps/capacity": {
+   "screen": "nav:planning#mps>/dashboard/mps/capacity",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/mps/planning-board": {
+   "screen": "nav:planning#mps>/dashboard/mps/planning-board",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/mps/whatif": {
+   "screen": "nav:planning#mps>/dashboard/mps/whatif",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/mrp/forecast": {
+   "screen": "nav:planning#mrp>/dashboard/mrp/forecast",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/mrp/run": {
+   "screen": "nav:planning#mrp>/dashboard/mrp/run",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/mrp/suggestions": {
+   "screen": "nav:planning#mrp>/dashboard/mrp/suggestions",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/my-approvals": {
    "screen": "nav:my-approvals",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/notification-center/ai": {
+   "screen": "nav:communication#notifications>/dashboard/notification-center/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/notification-center/list": {
+   "screen": "nav:communication#notifications>/dashboard/notification-center/list",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/notification-center/preferences": {
+   "screen": "nav:communication#notifications>/dashboard/notification-center/preferences",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/notification-center/reports": {
+   "screen": "nav:communication#notifications>/dashboard/notification-center/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/notification-center/schedules": {
+   "screen": "nav:communication#notifications>/dashboard/notification-center/schedules",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/notification-center/templates": {
+   "screen": "nav:communication#notifications>/dashboard/notification-center/templates",
    "status": "PASS",
    "offenders": []
   },
@@ -1377,6 +2197,41 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/portal/accounts": {
+   "screen": "nav:sales#portal>/dashboard/portal/accounts",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/portal/activity": {
+   "screen": "nav:sales#portal>/dashboard/portal/activity",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/portal/ai": {
+   "screen": "nav:sales#portal>/dashboard/portal/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/portal/claims": {
+   "screen": "nav:sales#portal>/dashboard/portal/claims",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/portal/drafts": {
+   "screen": "nav:sales#portal>/dashboard/portal/drafts",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/portal/reports": {
+   "screen": "nav:sales#portal>/dashboard/portal/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/portal/users": {
+   "screen": "nav:sales#portal>/dashboard/portal/users",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/pos": {
    "screen": "nav:pos",
    "status": "PASS",
@@ -1397,8 +2252,33 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/price-lists/approval-queue": {
+   "screen": "nav:sales#price-lists>/dashboard/price-lists/approval-queue",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/procurement": {
    "screen": "nav:procurement",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/procurement-suggestion/ai": {
+   "screen": "nav:procurement#suggestions>/dashboard/procurement-suggestion/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/procurement-suggestion/groups": {
+   "screen": "nav:procurement#suggestions>/dashboard/procurement-suggestion/groups",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/procurement-suggestion/suggestions": {
+   "screen": "nav:procurement#suggestions>/dashboard/procurement-suggestion/suggestions",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/procurement-suggestion/supplier-prices": {
+   "screen": "nav:procurement#suggestions>/dashboard/procurement-suggestion/supplier-prices",
    "status": "PASS",
    "offenders": []
   },
@@ -1459,6 +2339,11 @@
   },
   "/dashboard/production": {
    "screen": "nav:production",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/production-execution/work-orders": {
+   "screen": "nav:production#execution>/dashboard/production-execution/work-orders",
    "status": "PASS",
    "offenders": []
   },
@@ -1577,8 +2462,58 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/qms/ai": {
+   "screen": "nav:quality#qms>/dashboard/qms/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/qms/allergen": {
+   "screen": "nav:quality#qms>/dashboard/qms/allergen",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/qms/calibration": {
    "screen": "page:/dashboard/qms/calibration",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/qms/ccp": {
+   "screen": "nav:quality#qms>/dashboard/qms/ccp",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/qms/corrective-actions": {
+   "screen": "nav:quality#qms>/dashboard/qms/corrective-actions",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/qms/deviations": {
+   "screen": "nav:quality#qms>/dashboard/qms/deviations",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/qms/haccp": {
+   "screen": "nav:quality#qms>/dashboard/qms/haccp",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/qms/inspections": {
+   "screen": "nav:quality#qms>/dashboard/qms/inspections",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/qms/quarantine": {
+   "screen": "nav:quality#qms>/dashboard/qms/quarantine",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/qms/reports": {
+   "screen": "nav:quality#qms>/dashboard/qms/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/qms/templates": {
+   "screen": "nav:quality#qms>/dashboard/qms/templates",
    "status": "PASS",
    "offenders": []
   },
@@ -1687,6 +2622,111 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/recruitment/ai": {
+   "screen": "nav:hr#recruitment>/dashboard/recruitment/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recruitment/candidates": {
+   "screen": "nav:hr#recruitment>/dashboard/recruitment/candidates",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recruitment/interviews": {
+   "screen": "nav:hr#recruitment>/dashboard/recruitment/interviews",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recruitment/offers": {
+   "screen": "nav:hr#recruitment>/dashboard/recruitment/offers",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recruitment/pipeline": {
+   "screen": "nav:hr#recruitment>/dashboard/recruitment/pipeline",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recruitment/reports": {
+   "screen": "nav:hr#recruitment>/dashboard/recruitment/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recruitment/requisitions": {
+   "screen": "nav:hr#recruitment>/dashboard/recruitment/requisitions",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recruitment/requisitions/new": {
+   "screen": "nav:hr#recruitment>/dashboard/recruitment/requisitions/new",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recruitment/stages": {
+   "screen": "nav:hr#recruitment>/dashboard/recruitment/stages",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recurring-orders/ai": {
+   "screen": "nav:sales#recurring>/dashboard/recurring-orders/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recurring-orders/reports": {
+   "screen": "nav:sales#recurring>/dashboard/recurring-orders/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recurring-orders/templates": {
+   "screen": "nav:sales#recurring>/dashboard/recurring-orders/templates",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/recurring-orders/templates/new": {
+   "screen": "nav:sales#recurring>/dashboard/recurring-orders/templates/new",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/report-builder/ai": {
+   "screen": "nav:analytics#report-builder>/dashboard/report-builder/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/report-builder/builder": {
+   "screen": "nav:analytics#report-builder>/dashboard/report-builder/builder",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/report-builder/catalog": {
+   "screen": "nav:analytics#report-builder>/dashboard/report-builder/catalog",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/report-builder/dashboards": {
+   "screen": "nav:analytics#report-builder>/dashboard/report-builder/dashboards",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/report-builder/datasets": {
+   "screen": "nav:analytics#report-builder>/dashboard/report-builder/datasets",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/report-builder/saved": {
+   "screen": "nav:analytics#report-builder>/dashboard/report-builder/saved",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/report-builder/schedules": {
+   "screen": "nav:analytics#report-builder>/dashboard/report-builder/schedules",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/report-builder/viewer": {
+   "screen": "nav:analytics#report-builder>/dashboard/report-builder/viewer",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/reports/finance": {
    "screen": "page:/dashboard/reports/finance",
    "status": "PASS",
@@ -1694,6 +2734,11 @@
   },
   "/dashboard/reports/inventory": {
    "screen": "page:/dashboard/reports/inventory",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/reports/marketing": {
+   "screen": "nav:analytics#reports>/dashboard/reports/marketing",
    "status": "PASS",
    "offenders": []
   },
@@ -1837,6 +2882,26 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/secondary-sales/analysis": {
+   "screen": "nav:sales#secondary>/dashboard/secondary-sales/analysis",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/secondary-sales/inventory": {
+   "screen": "nav:sales#secondary>/dashboard/secondary-sales/inventory",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/secondary-sales/upload": {
+   "screen": "nav:sales#secondary>/dashboard/secondary-sales/upload",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/security/config-sandbox": {
+   "screen": "nav:admin#security>/dashboard/security/config-sandbox",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/security/ecosystem-access": {
    "screen": "page:/dashboard/security/ecosystem-access",
    "status": "PASS",
@@ -1847,13 +2912,88 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/security/reliability": {
+   "screen": "nav:admin#security>/dashboard/security/reliability",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/security/sso": {
+   "screen": "nav:admin#security>/dashboard/security/sso",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/security/support-access": {
+   "screen": "nav:admin#security>/dashboard/security/support-access",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/security/warehouse-exports": {
+   "screen": "nav:admin#security>/dashboard/security/warehouse-exports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shelf-life/bulk-hold-monitor": {
+   "screen": "nav:inventory#shelf-life>/dashboard/shelf-life/bulk-hold-monitor",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shelf-life/compliance": {
+   "screen": "nav:inventory#shelf-life>/dashboard/shelf-life/compliance",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shelf-life/customer-rules": {
+   "screen": "nav:inventory#shelf-life>/dashboard/shelf-life/customer-rules",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shelf-life/disposition": {
+   "screen": "nav:inventory#shelf-life>/dashboard/shelf-life/disposition",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shelf-life/expired": {
+   "screen": "nav:inventory#shelf-life>/dashboard/shelf-life/expired",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shelf-life/fefo-config": {
+   "screen": "nav:inventory#shelf-life>/dashboard/shelf-life/fefo-config",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shelf-life/lot-aging": {
+   "screen": "nav:inventory#shelf-life>/dashboard/shelf-life/lot-aging",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shelf-life/near-expiry": {
+   "screen": "nav:inventory#shelf-life>/dashboard/shelf-life/near-expiry",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shelf-life/production-validation": {
+   "screen": "nav:inventory#shelf-life>/dashboard/shelf-life/production-validation",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/shelf-life/retest-queue": {
    "screen": "page:/dashboard/shelf-life/retest-queue",
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/shelf-life/shipment-validation": {
+   "screen": "nav:inventory#shelf-life>/dashboard/shelf-life/shipment-validation",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/shop-floor": {
    "screen": "nav:shop-floor",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/shop-floor/dispensing": {
+   "screen": "nav:shop-floor#overview>/dashboard/shop-floor/dispensing",
    "status": "PASS",
    "offenders": []
   },
@@ -1887,6 +3027,31 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/subcontracting/ai": {
+   "screen": "nav:procurement#subcontracting>/dashboard/subcontracting/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/subcontracting/locations": {
+   "screen": "nav:procurement#subcontracting>/dashboard/subcontracting/locations",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/subcontracting/orders": {
+   "screen": "nav:procurement#subcontracting>/dashboard/subcontracting/orders",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/subcontracting/stock": {
+   "screen": "nav:procurement#subcontracting>/dashboard/subcontracting/stock",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/subcontracting/yield": {
+   "screen": "nav:procurement#subcontracting>/dashboard/subcontracting/yield",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/suppliers": {
    "screen": "nav:suppliers",
    "status": "PASS",
@@ -1897,8 +3062,273 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/surveys/new": {
+   "screen": "nav:crm#surveys>/dashboard/surveys/new",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tax/regulatory": {
+   "screen": "nav:finance#tax>/dashboard/tax/regulatory",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tax/reports": {
+   "screen": "nav:finance#tax>/dashboard/tax/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tax/rules": {
+   "screen": "nav:finance#tax>/dashboard/tax/rules",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tax/transactions": {
+   "screen": "nav:finance#tax>/dashboard/tax/transactions",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/timesheets/ai": {
+   "screen": "nav:hr#timesheets>/dashboard/timesheets/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/timesheets/approval-queue": {
+   "screen": "nav:hr#timesheets>/dashboard/timesheets/approval-queue",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/timesheets/my-timesheets": {
+   "screen": "nav:hr#timesheets>/dashboard/timesheets/my-timesheets",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/timesheets/reports": {
+   "screen": "nav:hr#timesheets>/dashboard/timesheets/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/timesheets/time-entry": {
+   "screen": "nav:hr#timesheets>/dashboard/timesheets/time-entry",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/timesheets/weekly-view": {
+   "screen": "nav:hr#timesheets>/dashboard/timesheets/weekly-view",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tpm/ai": {
+   "screen": "nav:marketing#tpm>/dashboard/tpm/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tpm/budget": {
+   "screen": "nav:marketing#tpm>/dashboard/tpm/budget",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tpm/calendar": {
+   "screen": "nav:marketing#tpm>/dashboard/tpm/calendar",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tpm/claims": {
+   "screen": "nav:marketing#tpm>/dashboard/tpm/claims",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tpm/plans": {
+   "screen": "nav:marketing#tpm>/dashboard/tpm/plans",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tpm/plans/new": {
+   "screen": "nav:marketing#tpm>/dashboard/tpm/plans/new",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tpm/promotions": {
+   "screen": "nav:marketing#tpm>/dashboard/tpm/promotions",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tpm/promotions/new": {
+   "screen": "nav:marketing#tpm>/dashboard/tpm/promotions/new",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tpm/roi": {
+   "screen": "nav:marketing#tpm>/dashboard/tpm/roi",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/tpm/settlement": {
+   "screen": "nav:marketing#tpm>/dashboard/tpm/settlement",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/traceability/backward": {
+   "screen": "nav:inventory#traceability>/dashboard/traceability/backward",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/traceability/forward": {
+   "screen": "nav:inventory#traceability>/dashboard/traceability/forward",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/traceability/genealogy": {
+   "screen": "nav:inventory#traceability>/dashboard/traceability/genealogy",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/traceability/mock-recall": {
+   "screen": "nav:inventory#traceability>/dashboard/traceability/mock-recall",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/traceability/recalls": {
+   "screen": "nav:inventory#traceability>/dashboard/traceability/recalls",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/traceability/regulatory": {
+   "screen": "nav:inventory#traceability>/dashboard/traceability/regulatory",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/traceability/search": {
+   "screen": "nav:inventory#traceability>/dashboard/traceability/search",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/training/ai": {
+   "screen": "nav:hr#training>/dashboard/training/ai",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/training/assignments": {
+   "screen": "nav:hr#training>/dashboard/training/assignments",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/training/certifications": {
+   "screen": "nav:hr#training>/dashboard/training/certifications",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/training/feedback": {
+   "screen": "nav:hr#training>/dashboard/training/feedback",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/training/programs": {
+   "screen": "nav:hr#training>/dashboard/training/programs",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/training/reports": {
+   "screen": "nav:hr#training>/dashboard/training/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/training/sessions": {
+   "screen": "nav:hr#training>/dashboard/training/sessions",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/training/skill-matrix": {
+   "screen": "nav:hr#training>/dashboard/training/skill-matrix",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/utility-management": {
    "screen": "nav:utility-management",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/kpi-center/boiler": {
+   "screen": "nav:utility-management#kpi-center>/dashboard/utility-management/kpi-center/boiler",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/kpi-center/chemicals": {
+   "screen": "nav:utility-management#kpi-center>/dashboard/utility-management/kpi-center/chemicals",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/kpi-center/compressor": {
+   "screen": "nav:utility-management#kpi-center>/dashboard/utility-management/kpi-center/compressor",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/kpi-center/electricity": {
+   "screen": "nav:utility-management#kpi-center>/dashboard/utility-management/kpi-center/electricity",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/kpi-center/machine-utility": {
+   "screen": "nav:utility-management#kpi-center>/dashboard/utility-management/kpi-center/machine-utility",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/kpi-center/soft-water": {
+   "screen": "nav:utility-management#kpi-center>/dashboard/utility-management/kpi-center/soft-water",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/kpi-center/solar": {
+   "screen": "nav:utility-management#kpi-center>/dashboard/utility-management/kpi-center/solar",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/kpi-center/utility-cost": {
+   "screen": "nav:utility-management#kpi-center>/dashboard/utility-management/kpi-center/utility-cost",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/kpi-center/wastewater": {
+   "screen": "nav:utility-management#kpi-center>/dashboard/utility-management/kpi-center/wastewater",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/kpi-center/water": {
+   "screen": "nav:utility-management#kpi-center>/dashboard/utility-management/kpi-center/water",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/reports/anomalies": {
+   "screen": "nav:utility-management#reports>/dashboard/utility-management/reports/anomalies",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/reports/cost-allocation": {
+   "screen": "nav:utility-management#reports>/dashboard/utility-management/reports/cost-allocation",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/reports/daily-consumption": {
+   "screen": "nav:utility-management#reports>/dashboard/utility-management/reports/daily-consumption",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/reports/equipment-efficiency": {
+   "screen": "nav:utility-management#reports>/dashboard/utility-management/reports/equipment-efficiency",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/reports/load-analysis": {
+   "screen": "nav:utility-management#reports>/dashboard/utility-management/reports/load-analysis",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/reports/sustainability": {
+   "screen": "nav:utility-management#reports>/dashboard/utility-management/reports/sustainability",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/utility-management/reports/treatment": {
+   "screen": "nav:utility-management#reports>/dashboard/utility-management/reports/treatment",
    "status": "PASS",
    "offenders": []
   },
@@ -2007,6 +3437,11 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/van-sales/ai": {
+   "screen": "nav:sales#van-sales>/dashboard/van-sales/ai",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/van-sales/pos": {
    "screen": "page:/dashboard/van-sales/pos",
    "status": "PASS",
@@ -2017,8 +3452,23 @@
    "status": "PASS",
    "offenders": []
   },
+  "/dashboard/van-sales/route": {
+   "screen": "nav:sales#van-sales>/dashboard/van-sales/route",
+   "status": "PASS",
+   "offenders": []
+  },
   "/dashboard/van-sales/stock": {
    "screen": "page:/dashboard/van-sales/stock",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/van-sales/vans": {
+   "screen": "nav:sales#van-sales>/dashboard/van-sales/vans",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/van-sales/vans/new": {
+   "screen": "nav:sales#van-sales>/dashboard/van-sales/vans/new",
    "status": "PASS",
    "offenders": []
   },
@@ -2039,6 +3489,36 @@
   },
   "/dashboard/warehouses?tab=wms": {
    "screen": "nav:warehouses#wms",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/webhooks/dead-letter": {
+   "screen": "nav:integrations#webhooks>/dashboard/webhooks/dead-letter",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/webhooks/definitions": {
+   "screen": "nav:integrations#webhooks>/dashboard/webhooks/definitions",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/webhooks/deliveries": {
+   "screen": "nav:integrations#webhooks>/dashboard/webhooks/deliveries",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/webhooks/inbound": {
+   "screen": "nav:integrations#webhooks>/dashboard/webhooks/inbound",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/webhooks/reports": {
+   "screen": "nav:integrations#webhooks>/dashboard/webhooks/reports",
+   "status": "PASS",
+   "offenders": []
+  },
+  "/dashboard/webhooks/subscriptions": {
+   "screen": "nav:integrations#webhooks>/dashboard/webhooks/subscriptions",
    "status": "PASS",
    "offenders": []
   }

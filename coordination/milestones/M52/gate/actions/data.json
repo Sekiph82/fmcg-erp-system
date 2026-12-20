@@ -1,6 +1,6 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-12-19T00:22:46.679Z",
+ "updated": "2026-12-20T06:47:58.429Z",
  "cells": {
   "VO-ER@admin|desktop.en": {
    "status": "PASS",
@@ -1166,6 +1166,78 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-IC@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration costs: usage and cost reports load, the period changes, Check now stores a sent-vs-acknowledged check for each built-in connector",
+   "ms": 2472,
+   "click_log": [
+    "1. open /dashboard/integrations/costs",
+    "2. see text \"API costs\"",
+    "3. see text \"Sent vs acknowledged\"",
+    "4. API GET /api/v1/integrations/usage?days=30 -> 200 contains \"\"connectors\"\"",
+    "5. API GET /api/v1/integrations/costs?days=30 -> 200 contains \"\"totals\"\"",
+    "6. select \"Period\" = Last 90 days",
+    "7. API GET /api/v1/integrations/costs?days=90 -> 200 contains \"\"by_source\"\"",
+    "8. click \"Check now\"",
+    "9. last response has WEBHOOKS",
+    "10. last response has ECOMMERCE_SYNC",
+    "11. see text \"WEBHOOKS\"",
+    "12. API GET /api/v1/integrations/reconciliation?days=1 -> 200 contains \"ECOMMERCE_SYNC\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/reconciliation/run?days=1"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-IC_cto/desktop-en-before.jpg",
+    "after": "shots/M60-IC_cto/desktop-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-MP@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration marketplace: an off-by-default connector is switched on with a written reason, audited, and switched off again",
+   "ms": 3461,
+   "click_log": [
+    "1. open /dashboard/integrations/marketplace",
+    "2. see text \"Off by default\"",
+    "3. see text \"Google Calendar sync\"",
+    "4. click \"Turn on\" in the row \"Google Calendar sync\"",
+    "5. fill \"Reason (at least 10 characters)\" = M52 6p972b0 walk: calendar test on",
+    "6. click \"Confirm\"",
+    "7. last response has \"enabled\":true",
+    "8. API GET /api/v1/integrations/marketplace/enablement: connectors.0.connector_code = google_calendar",
+    "9. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = true",
+    "10. see text \"M52 6p972b0 walk: calendar test on\"",
+    "11. click \"Turn off\" in the row \"Google Calendar sync\"",
+    "12. fill \"Reason (at least 10 characters)\" = M52 6p972b0 walk: calendar test off",
+    "13. click \"Confirm\"",
+    "14. last response has \"enabled\":false",
+    "15. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = false"
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement",
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-MP_cto/desktop-en-before.jpg",
+    "after": "shots/M60-MP_cto/desktop-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-ER@cto|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -1253,6 +1325,78 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-IC@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration costs: usage and cost reports load, the period changes, Check now stores a sent-vs-acknowledged check for each built-in connector",
+   "ms": 2891,
+   "click_log": [
+    "1. open /dashboard/integrations/costs",
+    "2. see text \"API costs\"",
+    "3. see text \"Sent vs acknowledged\"",
+    "4. API GET /api/v1/integrations/usage?days=30 -> 200 contains \"\"connectors\"\"",
+    "5. API GET /api/v1/integrations/costs?days=30 -> 200 contains \"\"totals\"\"",
+    "6. select \"Period\" = Siku 90 zilizopita",
+    "7. API GET /api/v1/integrations/costs?days=90 -> 200 contains \"\"by_source\"\"",
+    "8. click \"Check now\"",
+    "9. last response has WEBHOOKS",
+    "10. last response has ECOMMERCE_SYNC",
+    "11. see text \"WEBHOOKS\"",
+    "12. API GET /api/v1/integrations/reconciliation?days=1 -> 200 contains \"ECOMMERCE_SYNC\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/reconciliation/run?days=1"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-IC_cto/desktop-sw-before.jpg",
+    "after": "shots/M60-IC_cto/desktop-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-MP@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration marketplace: an off-by-default connector is switched on with a written reason, audited, and switched off again",
+   "ms": 3971,
+   "click_log": [
+    "1. open /dashboard/integrations/marketplace",
+    "2. see text \"Off by default\"",
+    "3. see text \"Google Calendar sync\"",
+    "4. click \"Turn on\" in the row \"Google Calendar sync\"",
+    "5. fill \"Reason (at least 10 characters)\" = M52 6pg9ctm walk: calendar test on",
+    "6. click \"Confirm\"",
+    "7. last response has \"enabled\":true",
+    "8. API GET /api/v1/integrations/marketplace/enablement: connectors.0.connector_code = google_calendar",
+    "9. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = true",
+    "10. see text \"M52 6pg9ctm walk: calendar test on\"",
+    "11. click \"Turn off\" in the row \"Google Calendar sync\"",
+    "12. fill \"Reason (at least 10 characters)\" = M52 6pg9ctm walk: calendar test off",
+    "13. click \"Confirm\"",
+    "14. last response has \"enabled\":false",
+    "15. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = false"
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement",
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-MP_cto/desktop-sw-before.jpg",
+    "after": "shots/M60-MP_cto/desktop-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "VO-ER@cto|desktop.tr": {
@@ -1344,6 +1488,78 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-IC@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration costs: usage and cost reports load, the period changes, Check now stores a sent-vs-acknowledged check for each built-in connector",
+   "ms": 2337,
+   "click_log": [
+    "1. open /dashboard/integrations/costs",
+    "2. see text \"API costs\"",
+    "3. see text \"Sent vs acknowledged\"",
+    "4. API GET /api/v1/integrations/usage?days=30 -> 200 contains \"\"connectors\"\"",
+    "5. API GET /api/v1/integrations/costs?days=30 -> 200 contains \"\"totals\"\"",
+    "6. select \"Period\" = Son 90 gün",
+    "7. API GET /api/v1/integrations/costs?days=90 -> 200 contains \"\"by_source\"\"",
+    "8. click \"Check now\"",
+    "9. last response has WEBHOOKS",
+    "10. last response has ECOMMERCE_SYNC",
+    "11. see text \"WEBHOOKS\"",
+    "12. API GET /api/v1/integrations/reconciliation?days=1 -> 200 contains \"ECOMMERCE_SYNC\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/reconciliation/run?days=1"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-IC_cto/desktop-tr-before.jpg",
+    "after": "shots/M60-IC_cto/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-MP@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration marketplace: an off-by-default connector is switched on with a written reason, audited, and switched off again",
+   "ms": 3504,
+   "click_log": [
+    "1. open /dashboard/integrations/marketplace",
+    "2. see text \"Off by default\"",
+    "3. see text \"Google Calendar sync\"",
+    "4. click \"Turn on\" in the row \"Google Calendar sync\"",
+    "5. fill \"Reason (at least 10 characters)\" = M52 6pmzup5 walk: calendar test on",
+    "6. click \"Confirm\"",
+    "7. last response has \"enabled\":true",
+    "8. API GET /api/v1/integrations/marketplace/enablement: connectors.0.connector_code = google_calendar",
+    "9. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = true",
+    "10. see text \"M52 6pmzup5 walk: calendar test on\"",
+    "11. click \"Turn off\" in the row \"Google Calendar sync\"",
+    "12. fill \"Reason (at least 10 characters)\" = M52 6pmzup5 walk: calendar test off",
+    "13. click \"Confirm\"",
+    "14. last response has \"enabled\":false",
+    "15. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = false"
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement",
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-MP_cto/desktop-tr-before.jpg",
+    "after": "shots/M60-MP_cto/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-ER@cto|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -1431,6 +1647,78 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-IC@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration costs: usage and cost reports load, the period changes, Check now stores a sent-vs-acknowledged check for each built-in connector",
+   "ms": 2220,
+   "click_log": [
+    "1. open /dashboard/integrations/costs",
+    "2. see text \"API costs\"",
+    "3. see text \"Sent vs acknowledged\"",
+    "4. API GET /api/v1/integrations/usage?days=30 -> 200 contains \"\"connectors\"\"",
+    "5. API GET /api/v1/integrations/costs?days=30 -> 200 contains \"\"totals\"\"",
+    "6. select \"Period\" = Last 90 days",
+    "7. API GET /api/v1/integrations/costs?days=90 -> 200 contains \"\"by_source\"\"",
+    "8. click \"Check now\"",
+    "9. last response has WEBHOOKS",
+    "10. last response has ECOMMERCE_SYNC",
+    "11. see text \"WEBHOOKS\"",
+    "12. API GET /api/v1/integrations/reconciliation?days=1 -> 200 contains \"ECOMMERCE_SYNC\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/reconciliation/run?days=1"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-IC_cto/mobile-en-before.jpg",
+    "after": "shots/M60-IC_cto/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-MP@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration marketplace: an off-by-default connector is switched on with a written reason, audited, and switched off again",
+   "ms": 2752,
+   "click_log": [
+    "1. open /dashboard/integrations/marketplace",
+    "2. see text \"Off by default\"",
+    "3. see text \"Google Calendar sync\"",
+    "4. click \"Turn on\" in the row \"Google Calendar sync\"",
+    "5. fill \"Reason (at least 10 characters)\" = M52 6pt8m2x walk: calendar test on",
+    "6. click \"Confirm\"",
+    "7. last response has \"enabled\":true",
+    "8. API GET /api/v1/integrations/marketplace/enablement: connectors.0.connector_code = google_calendar",
+    "9. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = true",
+    "10. see text \"M52 6pt8m2x walk: calendar test on\"",
+    "11. click \"Turn off\" in the row \"Google Calendar sync\"",
+    "12. fill \"Reason (at least 10 characters)\" = M52 6pt8m2x walk: calendar test off",
+    "13. click \"Confirm\"",
+    "14. last response has \"enabled\":false",
+    "15. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = false"
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement",
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-MP_cto/mobile-en-before.jpg",
+    "after": "shots/M60-MP_cto/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "VO-ER@cto|mobile.sw": {
@@ -1522,6 +1810,78 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-IC@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration costs: usage and cost reports load, the period changes, Check now stores a sent-vs-acknowledged check for each built-in connector",
+   "ms": 2185,
+   "click_log": [
+    "1. open /dashboard/integrations/costs",
+    "2. see text \"API costs\"",
+    "3. see text \"Sent vs acknowledged\"",
+    "4. API GET /api/v1/integrations/usage?days=30 -> 200 contains \"\"connectors\"\"",
+    "5. API GET /api/v1/integrations/costs?days=30 -> 200 contains \"\"totals\"\"",
+    "6. select \"Period\" = Siku 90 zilizopita",
+    "7. API GET /api/v1/integrations/costs?days=90 -> 200 contains \"\"by_source\"\"",
+    "8. click \"Check now\"",
+    "9. last response has WEBHOOKS",
+    "10. last response has ECOMMERCE_SYNC",
+    "11. see text \"WEBHOOKS\"",
+    "12. API GET /api/v1/integrations/reconciliation?days=1 -> 200 contains \"ECOMMERCE_SYNC\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/reconciliation/run?days=1"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-IC_cto/mobile-sw-before.jpg",
+    "after": "shots/M60-IC_cto/mobile-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-MP@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration marketplace: an off-by-default connector is switched on with a written reason, audited, and switched off again",
+   "ms": 2704,
+   "click_log": [
+    "1. open /dashboard/integrations/marketplace",
+    "2. see text \"Off by default\"",
+    "3. see text \"Google Calendar sync\"",
+    "4. click \"Turn on\" in the row \"Google Calendar sync\"",
+    "5. fill \"Reason (at least 10 characters)\" = M52 6pyvpah walk: calendar test on",
+    "6. click \"Confirm\"",
+    "7. last response has \"enabled\":true",
+    "8. API GET /api/v1/integrations/marketplace/enablement: connectors.0.connector_code = google_calendar",
+    "9. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = true",
+    "10. see text \"M52 6pyvpah walk: calendar test on\"",
+    "11. click \"Turn off\" in the row \"Google Calendar sync\"",
+    "12. fill \"Reason (at least 10 characters)\" = M52 6pyvpah walk: calendar test off",
+    "13. click \"Confirm\"",
+    "14. last response has \"enabled\":false",
+    "15. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = false"
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement",
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-MP_cto/mobile-sw-before.jpg",
+    "after": "shots/M60-MP_cto/mobile-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "VO-ER@cto|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1609,6 +1969,78 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-IC@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration costs: usage and cost reports load, the period changes, Check now stores a sent-vs-acknowledged check for each built-in connector",
+   "ms": 2277,
+   "click_log": [
+    "1. open /dashboard/integrations/costs",
+    "2. see text \"API costs\"",
+    "3. see text \"Sent vs acknowledged\"",
+    "4. API GET /api/v1/integrations/usage?days=30 -> 200 contains \"\"connectors\"\"",
+    "5. API GET /api/v1/integrations/costs?days=30 -> 200 contains \"\"totals\"\"",
+    "6. select \"Period\" = Son 90 gün",
+    "7. API GET /api/v1/integrations/costs?days=90 -> 200 contains \"\"by_source\"\"",
+    "8. click \"Check now\"",
+    "9. last response has WEBHOOKS",
+    "10. last response has ECOMMERCE_SYNC",
+    "11. see text \"WEBHOOKS\"",
+    "12. API GET /api/v1/integrations/reconciliation?days=1 -> 200 contains \"ECOMMERCE_SYNC\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/reconciliation/run?days=1"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-IC_cto/mobile-tr-before.jpg",
+    "after": "shots/M60-IC_cto/mobile-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
+  "M60-MP@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Integration marketplace: an off-by-default connector is switched on with a written reason, audited, and switched off again",
+   "ms": 2755,
+   "click_log": [
+    "1. open /dashboard/integrations/marketplace",
+    "2. see text \"Off by default\"",
+    "3. see text \"Google Calendar sync\"",
+    "4. click \"Turn on\" in the row \"Google Calendar sync\"",
+    "5. fill \"Reason (at least 10 characters)\" = M52 6q4jfxs walk: calendar test on",
+    "6. click \"Confirm\"",
+    "7. last response has \"enabled\":true",
+    "8. API GET /api/v1/integrations/marketplace/enablement: connectors.0.connector_code = google_calendar",
+    "9. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = true",
+    "10. see text \"M52 6q4jfxs walk: calendar test on\"",
+    "11. click \"Turn off\" in the row \"Google Calendar sync\"",
+    "12. fill \"Reason (at least 10 characters)\" = M52 6q4jfxs walk: calendar test off",
+    "13. click \"Confirm\"",
+    "14. last response has \"enabled\":false",
+    "15. API GET /api/v1/integrations/marketplace/enablement: connectors.0.enabled = false"
+   ],
+   "xhr": [
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement",
+    "200 POST /api/v1/integrations/marketplace/google_calendar/enablement"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-MP_cto/mobile-tr-before.jpg",
+    "after": "shots/M60-MP_cto/mobile-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "DI-1|desktop.en": {
@@ -1924,6 +2356,44 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-DC@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Data-sync channels: an SFTP connection is saved (password write-only), listed with a secret flag, then deleted",
+   "ms": 3303,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/channels",
+    "2. fill \"Connection name\" = M52 6n6ndjn SFTP drop",
+    "3. select \"Kind\" = SFTP",
+    "4. fill \"Host\" = sftp.povu-demo.example.com",
+    "5. fill \"User\" = povu_m52",
+    "6. fill \"Folder\" = /inbox",
+    "7. fill \"Host key fingerprint\" = SHA256:m526n6ndjnsynthetic",
+    "8. fill \"Password\" = M52-Synthetic-Pw-9!a",
+    "9. click \"Save connection\"",
+    "10. see text \"Channel saved. Test the connection before using it.\"",
+    "11. see text \"M52 6n6ndjn SFTP drop\"",
+    "12. API GET /api/v1/data-sync-io/channels row id=90cea038-9f5d-4c80-8c7e-017295d3797a: kind=SFTP, has_secret=true",
+    "13. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52-Synthetic-Pw\"",
+    "14. click \"Delete\"",
+    "15. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52 6n6ndjn SFTP drop\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/data-sync-io/channels",
+    "204 DELETE /api/v1/data-sync-io/channels/90cea038-9f5d-4c80-8c7e-017295d3797a"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DC_owner/desktop-en-before.jpg",
+    "after": "shots/M60-DC_owner/desktop-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "DI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -2235,6 +2705,44 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-DC@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Data-sync channels: an SFTP connection is saved (password write-only), listed with a secret flag, then deleted",
+   "ms": 2805,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/channels",
+    "2. fill \"Connection name\" = M52 6nkz346 SFTP drop",
+    "3. select \"Kind\" = SFTP",
+    "4. fill \"Host\" = sftp.povu-demo.example.com",
+    "5. fill \"User\" = povu_m52",
+    "6. fill \"Folder\" = /inbox",
+    "7. fill \"Host key fingerprint\" = SHA256:m526nkz346synthetic",
+    "8. fill \"Password\" = M52-Synthetic-Pw-9!a",
+    "9. click \"Save connection\"",
+    "10. see text \"Channel saved. Test the connection before using it.\"",
+    "11. see text \"M52 6nkz346 SFTP drop\"",
+    "12. API GET /api/v1/data-sync-io/channels row id=b84f9c76-8d29-40a5-94bc-a5e96042ebd8: kind=SFTP, has_secret=true",
+    "13. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52-Synthetic-Pw\"",
+    "14. click \"Delete\"",
+    "15. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52 6nkz346 SFTP drop\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/data-sync-io/channels",
+    "204 DELETE /api/v1/data-sync-io/channels/b84f9c76-8d29-40a5-94bc-a5e96042ebd8"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DC_owner/desktop-sw-before.jpg",
+    "after": "shots/M60-DC_owner/desktop-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "DI-1|desktop.tr": {
@@ -2550,6 +3058,44 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-DC@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Data-sync channels: an SFTP connection is saved (password write-only), listed with a secret flag, then deleted",
+   "ms": 3261,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/channels",
+    "2. fill \"Connection name\" = M52 6o3fb4f SFTP drop",
+    "3. select \"Kind\" = SFTP",
+    "4. fill \"Host\" = sftp.povu-demo.example.com",
+    "5. fill \"User\" = povu_m52",
+    "6. fill \"Folder\" = /inbox",
+    "7. fill \"Host key fingerprint\" = SHA256:m526o3fb4fsynthetic",
+    "8. fill \"Password\" = M52-Synthetic-Pw-9!a",
+    "9. click \"Save connection\"",
+    "10. see text \"Channel saved. Test the connection before using it.\"",
+    "11. see text \"M52 6o3fb4f SFTP drop\"",
+    "12. API GET /api/v1/data-sync-io/channels row id=eb5652b1-75b8-406d-8c55-254f2241473c: kind=SFTP, has_secret=true",
+    "13. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52-Synthetic-Pw\"",
+    "14. click \"Delete\"",
+    "15. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52 6o3fb4f SFTP drop\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/data-sync-io/channels",
+    "204 DELETE /api/v1/data-sync-io/channels/eb5652b1-75b8-406d-8c55-254f2241473c"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DC_owner/desktop-tr-before.jpg",
+    "after": "shots/M60-DC_owner/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "DI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -2861,6 +3407,44 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-DC@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Data-sync channels: an SFTP connection is saved (password write-only), listed with a secret flag, then deleted",
+   "ms": 3386,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/channels",
+    "2. fill \"Connection name\" = M52 6ojitac SFTP drop",
+    "3. select \"Kind\" = SFTP",
+    "4. fill \"Host\" = sftp.povu-demo.example.com",
+    "5. fill \"User\" = povu_m52",
+    "6. fill \"Folder\" = /inbox",
+    "7. fill \"Host key fingerprint\" = SHA256:m526ojitacsynthetic",
+    "8. fill \"Password\" = M52-Synthetic-Pw-9!a",
+    "9. click \"Save connection\"",
+    "10. see text \"Channel saved. Test the connection before using it.\"",
+    "11. see text \"M52 6ojitac SFTP drop\"",
+    "12. API GET /api/v1/data-sync-io/channels row id=498ad08b-64a1-4dbd-b5b9-8b0df215e7d6: kind=SFTP, has_secret=true",
+    "13. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52-Synthetic-Pw\"",
+    "14. click \"Delete\"",
+    "15. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52 6ojitac SFTP drop\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/data-sync-io/channels",
+    "204 DELETE /api/v1/data-sync-io/channels/498ad08b-64a1-4dbd-b5b9-8b0df215e7d6"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DC_owner/mobile-en-before.jpg",
+    "after": "shots/M60-DC_owner/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   },
   "DI-1|mobile.sw": {
@@ -3176,6 +3760,44 @@
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
    "tree_dirty": false
   },
+  "M60-DC@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Data-sync channels: an SFTP connection is saved (password write-only), listed with a secret flag, then deleted",
+   "ms": 3143,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/channels",
+    "2. fill \"Connection name\" = M52 6oyjwgu SFTP drop",
+    "3. select \"Kind\" = SFTP",
+    "4. fill \"Host\" = sftp.povu-demo.example.com",
+    "5. fill \"User\" = povu_m52",
+    "6. fill \"Folder\" = /inbox",
+    "7. fill \"Host key fingerprint\" = SHA256:m526oyjwgusynthetic",
+    "8. fill \"Password\" = M52-Synthetic-Pw-9!a",
+    "9. click \"Save connection\"",
+    "10. see text \"Channel saved. Test the connection before using it.\"",
+    "11. see text \"M52 6oyjwgu SFTP drop\"",
+    "12. API GET /api/v1/data-sync-io/channels row id=1b256972-d951-4505-afc5-df328e76c04b: kind=SFTP, has_secret=true",
+    "13. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52-Synthetic-Pw\"",
+    "14. click \"Delete\"",
+    "15. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52 6oyjwgu SFTP drop\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/data-sync-io/channels",
+    "204 DELETE /api/v1/data-sync-io/channels/1b256972-d951-4505-afc5-df328e76c04b"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DC_owner/mobile-sw-before.jpg",
+    "after": "shots/M60-DC_owner/mobile-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "tree_dirty": false
+  },
   "DI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -3487,6 +4109,44 @@
    },
    "notes": [],
    "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "tree_dirty": false
+  },
+  "M60-DC@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Data-sync channels: an SFTP connection is saved (password write-only), listed with a secret flag, then deleted",
+   "ms": 3175,
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/channels",
+    "2. fill \"Connection name\" = M52 6pf8nau SFTP drop",
+    "3. select \"Kind\" = SFTP",
+    "4. fill \"Host\" = sftp.povu-demo.example.com",
+    "5. fill \"User\" = povu_m52",
+    "6. fill \"Folder\" = /inbox",
+    "7. fill \"Host key fingerprint\" = SHA256:m526pf8nausynthetic",
+    "8. fill \"Password\" = M52-Synthetic-Pw-9!a",
+    "9. click \"Save connection\"",
+    "10. see text \"Channel saved. Test the connection before using it.\"",
+    "11. see text \"M52 6pf8nau SFTP drop\"",
+    "12. API GET /api/v1/data-sync-io/channels row id=82a8d330-28f9-4f10-aeba-84b912bb4cd5: kind=SFTP, has_secret=true",
+    "13. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52-Synthetic-Pw\"",
+    "14. click \"Delete\"",
+    "15. API GET /api/v1/data-sync-io/channels -> 200 lacks \"M52 6pf8nau SFTP drop\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/data-sync-io/channels",
+    "204 DELETE /api/v1/data-sync-io/channels/82a8d330-28f9-4f10-aeba-84b912bb4cd5"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/M60-DC_owner/mobile-tr-before.jpg",
+    "after": "shots/M60-DC_owner/mobile-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
    "tree_dirty": false
   }
  }

@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-19T00:23:26.337Z",
+ "updated": "2026-12-20T06:47:28.087Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -1002,7 +1002,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "42531141446aa5bf7b68d7b5316e83347e8a8aa1",
    "tree_dirty": false
   },
   "AI-1p|desktop.en": {
@@ -1137,7 +1137,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "42531141446aa5bf7b68d7b5316e83347e8a8aa1",
    "tree_dirty": false
   },
   "AI-1p|desktop.sw": {
@@ -1272,7 +1272,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "42531141446aa5bf7b68d7b5316e83347e8a8aa1",
    "tree_dirty": false
   },
   "AI-1p|desktop.tr": {
@@ -1407,7 +1407,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "42531141446aa5bf7b68d7b5316e83347e8a8aa1",
    "tree_dirty": false
   },
   "AI-1p|mobile.en": {
@@ -1542,7 +1542,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "42531141446aa5bf7b68d7b5316e83347e8a8aa1",
    "tree_dirty": false
   },
   "AI-1p|mobile.sw": {
@@ -1677,7 +1677,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "42531141446aa5bf7b68d7b5316e83347e8a8aa1",
    "tree_dirty": false
   },
   "AI-1p|mobile.tr": {

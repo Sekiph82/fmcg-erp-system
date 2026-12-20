@@ -1,0 +1,78 @@
+{
+ "updated": "2026-12-20T09:16:30.877Z",
+ "domain": "ads-formats",
+ "pages": {
+  "desktop.en /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.sw /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.tr /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.sw /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.tr /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}
