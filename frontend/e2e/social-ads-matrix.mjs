@@ -442,7 +442,7 @@ async function socialCaps(browser, m, locale, vpName, net, scope) {
         const box = li.locator("input[type=checkbox]").first();
         if ((await box.count()) && !(await box.isChecked())) await m.click(box, "listen");
         await sleep(800);
-        await m.click(li.getByRole("button", { name: T("Poll now"), exact: true }), "Poll now"); await waitUntil(async () => (await m.status()).length > 0, 8000);
+        await m.click(li.getByRole("button", { name: T("Poll now"), exact: true }), "Poll now"); await waitUntil(async () => (await m.status()).length > 0, 30000);
         const st = await m.status();
         record(row.id, e, st && !/error|hata/i.test(st) ? "PASS" : "FAIL", `Poll now answered: "${st.slice(0, 120)}"`, { ui_status: st, clicks: [...m.clicks.slice(-4)], shot: await m.shot(`${row.id}-${e}`) });
       }   // reply / hide / delete are executed against provider-side comments by moderationOps (run right after this table check)
@@ -526,16 +526,17 @@ async function moderationOps(browser, m, s, locale, vpName, net, scope) {
     await m.go("/dashboard/crm?tab=social"); await m.click(m.page.getByRole("button", { name: "Channels", exact: true }), "tab Channels");
     const li = m.page.locator("li", { hasText: `POVU ${net} (M52 sim)` }).first(); const box = li.locator("input[type=checkbox]").first();
     if ((await box.count()) && !(await box.isChecked())) { await m.click(box, "listen"); await sleep(800); }
-    await m.click(li.getByRole("button", { name: T("Poll now"), exact: true }), "Poll now"); await waitUntil(async () => (await m.status()).length > 0, 8000);
+    await m.click(li.getByRole("button", { name: T("Poll now"), exact: true }), "Poll now"); await waitUntil(async () => (await m.status()).length > 0, 30000); const pollStatus = await m.status();   // leaving before the poll answers showed an inbox without the comment
     // inbox
     const inboxTab = T("Listening inbox");
     const openInbox = async (u) => { await u.go("/dashboard/crm?tab=social"); await u.click(u.page.getByRole("button", { name: inboxTab, exact: true }), "tab Listening inbox"); await axeScan(u, "listening-inbox"); };
     await openInbox(m);
     const row = (u, op) => u.page.locator("li", { hasText: names[op].text }).first();
-    await waitUntil(async () => (await row(m, want[0]).count()) > 0, 10000);
+    await waitUntil(async () => (await row(m, want[0]).count()) > 0, 20000);
+    if (!(await row(m, want[0]).count())) { await openInbox(m); await waitUntil(async () => (await row(m, want[0]).count()) > 0, 15000); }   // one fresh load of the inbox list
     for (const op of want) {
       const r0 = row(m, op);
-      if (!(await r0.count())) { record(rid(op), e, "BLOCKED", `the polled comment did not reach the inbox; poll status: "${await m.status()}"`); continue; }
+      if (!(await r0.count())) { record(rid(op), e, "BLOCKED", `the polled comment did not reach the inbox; poll status: "${pollStatus}"`); continue; }
       if (op === "reply") {
         const ta = r0.getByLabel(T("Reply draft"), { exact: true }); await ta.fill(`Thank you! POVU ${stamp}`); await ta.blur(); await sleep(900);
         await m.click(row(m, op).getByRole("button", { name: T("Request reply approval"), exact: true }), "Request reply approval"); await waitUntil(async () => /Reply sent for approval|onaya/i.test(await m.status()) || (await row(m, op).getByRole("button", { name: T("Approve reply"), exact: true }).count()) > 0, 8000);
@@ -636,6 +637,7 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
     await adm.page.getByLabel(T("Daily cap"), { exact: true }).fill("100000"); await adm.page.getByLabel(T("Monthly cap"), { exact: true }).fill("3000000");
     await adm.page.getByLabel(T("Members"), { exact: true }).fill("m52_marketing_manager, m52_cmo, m52_trade_marketing_manager");
     await adm.click(adm.page.getByRole("button", { name: T("Save controls"), exact: true }), "Save controls");
+    await sawStatus(adm, ["Controls saved."], 20000);   // the save request is still running right after the click (form busy): wait for its answer
     const cs = await adm.status(); const caps = await adm.page.locator("body").innerText();
     record(id("account_controls_and_activation", "admin"), e, /saved|kaydedildi|imehifadhiwa/i.test(cs) && !/activation:?\s*(on|active|etkin)/i.test("") ? "PASS" : "FAIL", `status "${cs}"`, { clicks: [...adm.clicks], shot: await adm.shot(`${id("account_controls_and_activation", "admin")}-${e}`) });
     // marketer: paused draft
@@ -686,7 +688,7 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
     if (!approved) return;
     // submit (double click: one mutation)
     await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, provider); c = treeCard(m, name);
-    await c.waitFor({ timeout: 15000 }).catch(() => {}); const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 10000);
+    await c.waitFor({ timeout: 15000 }).catch(() => {}); const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 20000);
     const before = (await simCalls("ads")).length;
     if (!(await sub.count()) || (await sub.isDisabled())) { record(id("submit_mutation", "marketer"), e, "BLOCKED", "Submit unavailable: " + (await textOf(c)).slice(0, 200)); return; }
     m.log("double-click Submit (paused)"); await sub.dblclick({ timeout: 15000 }); await m.settle(); await sleep(800); c = treeCard(m, name);
@@ -913,7 +915,7 @@ async function adsFormats(browser, locale, vpName, provider, tagBase) {
       await a.go("/dashboard/marketing/ads/campaigns"); await selectAccount(a, provider);
       await a.click(treeCard(a, name).getByRole("button", { name: T("Approve"), exact: true }).first(), "Approve (second person)");
       await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, provider); c = treeCard(m, name);
-      const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 10000);
+      const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 20000);
       if (await sub.isDisabled().catch(() => true)) { record(op("two_person_approval_submit"), e, "BLOCKED", "Submit unavailable: " + (await textOf(c)).slice(0, 200)); continue; }
       const nBefore = (await simCalls("ads")).length;
       await m.click(sub, "Submit (paused)"); await waitUntil(async () => hasIds(m, await textOf(treeCard(m, name))), 12000); const t = await textOf(treeCard(m, name));
@@ -946,7 +948,7 @@ async function adsReview(m, a, provider, e, T, tagBase, id) {
   const name = `${tagBase} POVU ${provider} review`; const want = provider === "meta" ? /Advertising Standards|Unsubstantiated/ : /prohibited claim/;
   await simCtl("ads", { review: { [provider]: provider === "meta" ? "DISAPPROVED" : "reject" } });
   await submittedDraft(m, a, provider, T, name);
-  let c = treeCard(m, name); const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 10000);
+  let c = treeCard(m, name); const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 20000);
   await m.click(sub, "Submit (paused)"); await waitUntil(async () => hasIds(m, await textOf(treeCard(m, name))), 12000); c = treeCard(m, name);
   const pending = await waitUntil(async () => /pending|IN_PROCESS|AUDIT/i.test(await textOf(treeCard(m, name).getByTestId("ads-review").or(treeCard(m, name)))), 6000);
   record(id("review_pending_then_final", "marketer"), e, pending ? "PASS" : "FAIL", pending ? "the card shows the review as pending after submit" : (await textOf(c)).replace(/\s+/g, " ").slice(-300), { clicks: [...m.clicks.slice(-3)] });
@@ -961,7 +963,7 @@ async function adsReview(m, a, provider, e, T, tagBase, id) {
 async function adsRateLimit(m, a, provider, e, T, tagBase, id) {
   const name = `${tagBase} POVU ${provider} ratelimit`;
   await submittedDraft(m, a, provider, T, name);
-  const c = treeCard(m, name); const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 10000);
+  const c = treeCard(m, name); const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 20000);
   await simCtl("ads", { faults: { [provider]: ["rate", "rate", "rate"] } });     // every attempt of the adapter's retry policy is refused
   await m.click(sub, "Submit (paused) while rate limited");
   const seen = await waitUntil(async () => (await m.page.getByTestId("ads-retry-after").count()) > 0, 120000);
@@ -1237,7 +1239,7 @@ async function linkedinTier(browser, locale, vpName, tagBase) {
       await a.go("/dashboard/marketing/ads/campaigns"); await selectAccount(a, "linkedin"); const ac = treeCard(a, name); await ac.waitFor({ timeout: 15000 }).catch(() => {});
       await a.click(ac.getByRole("button", { name: T("Approve"), exact: true }).first(), "Approve (second person)"); await waitUntil(async () => /APPROVED/.test(await textOf(treeCard(a, name))), 10000);
       await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, "linkedin"); const sc = treeCard(m, name); await sc.waitFor({ timeout: 15000 }).catch(() => {});
-      const sub = sc.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 10000);
+      const sub = sc.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 20000);
       const enabled = !(await sub.isDisabled().catch(() => true)); let st = "", created = false;
       if (enabled) { await m.click(sub, "Submit (paused)"); await waitUntil(async () => (await m.status()).length > 0, 10000); st = await m.status(); created = hasIds(m, await textOf(treeCard(m, name))); }
       const refused = /Development|Standard tier|not available|refused|izin|reddedildi|yok|permission/i.test(st + " " + (await textOf(treeCard(m, name)))) && !created;
