@@ -1,0 +1,4 @@
+SHA 24a07e498d6acde055ec02e896fdd8e7d0bafa93 tree_dirty=[ M backend/app/api/v1/endpoints/ads.py ]
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2830 passed, 1355 skipped, 20156 warnings in 504.45s (0:08:24)
+exit 0

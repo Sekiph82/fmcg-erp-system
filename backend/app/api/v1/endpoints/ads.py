@@ -314,13 +314,16 @@ def _actions(root, nodes, aps, muts, g, user, ctrl) -> dict:
     return a
 
 
-async def _tree_out(db: AsyncSession, root: AdCampaignNode, acct: AdAccount, user) -> dict:
-    nodes = await svc.nodes_of(db, root)
-    ctrl = await svc.control(db, acct)
+async def _tree_out(db: AsyncSession, root: AdCampaignNode, acct: AdAccount, user, pre: Optional[tuple] = None) -> dict:
+    if pre:                                   # (nodes, ctrl, approvals, mutations) loaded for a whole list by _preload
+        nodes, ctrl, aps, muts = pre
+    else:
+        nodes = await svc.nodes_of(db, root)
+        ctrl = await svc.control(db, acct)
+        aps = (await db.execute(select(AdApproval).where(AdApproval.root_id == root.id).order_by(AdApproval.created_at))).scalars().all()
+        muts = (await db.execute(select(AdMutation).where(AdMutation.node_id.in_([n.id for n in nodes]))
+                                 .order_by(AdMutation.created_at))).scalars().all()
     g = svc.gate(acct, ctrl)
-    aps = (await db.execute(select(AdApproval).where(AdApproval.root_id == root.id).order_by(AdApproval.created_at))).scalars().all()
-    muts = (await db.execute(select(AdMutation).where(AdMutation.node_id.in_([n.id for n in nodes]))
-                             .order_by(AdMutation.created_at))).scalars().all()
     any_created = any(n.provider_id for n in nodes)
     return {"id": str(root.id), "account_id": str(acct.id), "provider": acct.provider, "currency": acct.currency,
             "name": root.name, "objective": root.objective, "spec": root.spec, "daily_budget": float(root.daily_budget),
@@ -412,15 +415,37 @@ async def campaigns(account_id: Optional[uuid.UUID] = None, db: AsyncSession = D
     q = select(AdCampaignNode).where(AdCampaignNode.root_id.is_(None)).order_by(AdCampaignNode.created_at.desc()).limit(200)
     if account_id:
         q = q.where(AdCampaignNode.account_id == account_id)
+    roots = list((await db.execute(q)).scalars().all())
+    accts, pre = await _preload(db, roots)
     out = []
-    for root in (await db.execute(q)).scalars().all():
-        acct = await db.get(AdAccount, root.account_id)
+    for root in roots:
+        acct = accts[root.account_id]
         try:
-            svc.require_member(current_user, await svc.control(db, acct))   # only the accounts this user may act on
+            svc.require_member(current_user, pre[root.id][1])   # only the accounts this user may act on
         except svc.Refused:
             continue
-        out.append(await _tree_out(db, root, acct, current_user))
+        out.append(await _tree_out(db, root, acct, current_user, pre[root.id]))
     return out
+
+
+async def _preload(db: AsyncSession, roots: list[AdCampaignNode]) -> tuple[dict, dict]:
+    """Accounts, controls, child nodes, approvals and mutations of a campaign list in five queries, not five per campaign."""
+    if not roots:
+        return {}, {}
+    rids, aids = [r.id for r in roots], {r.account_id for r in roots}
+    accts = {a.id: a for a in (await db.execute(select(AdAccount).where(AdAccount.id.in_(aids)))).scalars()}
+    ctrls = {c.account_id: c for c in (await db.execute(select(AdAccountControl).where(AdAccountControl.account_id.in_(aids)))).scalars()}
+    kids: dict = {rid: [] for rid in rids}
+    for n in (await db.execute(select(AdCampaignNode).where(AdCampaignNode.root_id.in_(rids)).order_by(AdCampaignNode.position))).scalars():
+        kids[n.root_id].append(n)
+    aps: dict = {rid: [] for rid in rids}
+    for a in (await db.execute(select(AdApproval).where(AdApproval.root_id.in_(rids)).order_by(AdApproval.created_at))).scalars():
+        aps[a.root_id].append(a)
+    root_of = {r.id: r.id for r in roots} | {n.id: rid for rid, ns in kids.items() for n in ns}
+    muts: dict = {rid: [] for rid in rids}
+    for m in (await db.execute(select(AdMutation).where(AdMutation.node_id.in_(list(root_of))).order_by(AdMutation.created_at))).scalars():
+        muts[root_of[m.node_id]].append(m)
+    return accts, {r.id: ([r, *kids[r.id]], ctrls.get(r.account_id), aps[r.id], muts[r.id]) for r in roots}
 
 
 class CampaignIn(BaseModel):

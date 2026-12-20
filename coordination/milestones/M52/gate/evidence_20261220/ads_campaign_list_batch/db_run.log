@@ -1,0 +1,14 @@
+code: 24a07e498d6acde055ec02e896fdd8e7d0bafa93 tree_dirty=True
+[1/10] PASS             test_m44_s01_t002_t005_ads.py: 6 passed, 1 warning in 12.75s
+[2/10] PASS             test_m48_s01_t001_meta_ads.py: 13 passed, 91 warnings in 68.62s (0:01:08)
+[3/10] PASS             test_m48_s01_t002_google_ads.py: 7 passed, 81 warnings in 49.33s
+[4/10] PASS             test_m48_s01_t003_linkedin_ads.py: 6 passed, 81 warnings in 44.74s
+[5/10] PASS             test_m48_s01_t004_tiktok_ads.py: 7 passed, 83 warnings in 50.88s
+[6/10] PASS             test_m49_s01_t006_ads_lifecycle.py: 5 passed, 87 warnings in 84.24s (0:01:24)
+[7/10] PASS             test_m49_s01_t012_marketing_studio.py: 2 passed, 80 warnings in 47.13s
+[8/10] PASS             test_m52_ads_campaign_list_batch.py: 1 passed, 80 warnings in 38.68s
+[9/10] PASS             test_m52_ads_creative_formats.py: 56 passed in 9.83s
+[10/10] PASS             test_m52_social_calendar_conflicts_batch.py: 1 passed, 1 warning in 12.25s
+TOTAL files=10 PASS=10
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\dbrun_ads_batch2\db_results_20261220_122902.md
+exit 0
