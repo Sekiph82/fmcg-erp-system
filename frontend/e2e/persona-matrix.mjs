@@ -586,7 +586,8 @@ async function revealControl(page, scan, url) {
     for (const open of attempts) {
       if (open !== attempts[0]) { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {}); await settle(page); await decided(page).catch(() => {}); await sleep(2500); }   // every attempt starts from the untouched page (a click can open an edit form or a dialog that replaces the list)
       try { if (!(await open())) { if (process.env.M52_DEBUG) console.error("attempt false", attempts.indexOf(open)); continue; } } catch (e) { if (process.env.M52_DEBUG) console.error("attempt threw", attempts.indexOf(open), String(e.message).slice(0, 100)); continue; }
-      await sleep(700); const s = await scan(); if (s.enabled) return s;
+      // the opened panel can load its record after a slow GET under load (pilot "Measurements and result"): look again for ~4 s
+      let s = await scan(); for (let w = 0; w < 6 && !s.enabled; w++) { await sleep(700); s = await scan(); } if (s.enabled) return s;
       if (process.env.M52_DEBUG) console.error("reveal attempt", attempts.indexOf(open), JSON.stringify({ v: s.visible, e: s.enabled }), (await page.locator("main").innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 150));
       await page.keyboard.press("Escape").catch(() => {});
     }
