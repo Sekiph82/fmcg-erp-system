@@ -4035,7 +4035,9 @@
   "Quality inspections open": "Quality inspections open",
   "MRP suggestions to review": "MRP suggestions to review",
   "Leave requests to approve": "Leave requests to approve",
-  "Self check-in is closed. Attendance is recorded at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Self check-in is closed. Attendance is recorded at the gate: on My Business Card tap Verify my location, then show the card QR to the reader."
+  "Self check-in is closed. Attendance is recorded at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Self check-in is closed. Attendance is recorded at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.",
+  "Connect your phone to the site Wi-Fi, then verify your location again.": "Connect your phone to the site Wi-Fi, then verify your location again.",
+  "Not a network address: {t}": "Not a network address: {t}"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -8073,7 +8075,9 @@
   "Quality inspections open": "Ukaguzi wa ubora ulio wazi",
   "MRP suggestions to review": "Mapendekezo ya MRP ya kukagua",
   "Leave requests to approve": "Maombi ya likizo ya kuidhinisha",
-  "Self check-in is closed. Attendance is recorded at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Kujisajili mwenyewe kumefungwa. Mahudhurio hurekodiwa langoni: kwenye Kadi Yangu ya Biashara gusa Thibitisha mahali nilipo, kisha onyesha msimbo wa QR wa kadi kwa kisomaji."
+  "Self check-in is closed. Attendance is recorded at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Kujisajili mwenyewe kumefungwa. Mahudhurio hurekodiwa langoni: kwenye Kadi Yangu ya Biashara gusa Thibitisha mahali nilipo, kisha onyesha msimbo wa QR wa kadi kwa kisomaji.",
+  "Connect your phone to the site Wi-Fi, then verify your location again.": "Unganisha simu yako na Wi-Fi ya eneo, kisha thibitisha mahali ulipo tena.",
+  "Not a network address: {t}": "Si anwani ya mtandao: {t}"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -12111,6 +12115,8 @@
   "Quality inspections open": "Açık kalite kontrolleri",
   "MRP suggestions to review": "İncelenecek MRP önerileri",
   "Leave requests to approve": "Onaylanacak izin talepleri",
-  "Self check-in is closed. Attendance is recorded at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Kendi kendine giriş kapatıldı. Devam kapıda kaydedilir: Kartvizitim sayfasında Konumumu doğrula'ya dokunun, sonra kartın QR kodunu okuyucuya gösterin."
+  "Self check-in is closed. Attendance is recorded at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Kendi kendine giriş kapatıldı. Devam kapıda kaydedilir: Kartvizitim sayfasında Konumumu doğrula'ya dokunun, sonra kartın QR kodunu okuyucuya gösterin.",
+  "Connect your phone to the site Wi-Fi, then verify your location again.": "Telefonunuzu saha Wi-Fi'ına bağlayın, sonra konumunuzu yeniden doğrulayın.",
+  "Not a network address: {t}": "Ağ adresi değil: {t}"
  }
 }

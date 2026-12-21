@@ -11,9 +11,9 @@ export interface DaySummary {
   shift: string | null; flags: string[];
 }
 export interface ReportRow extends Partial<DaySummary> { employee_id: string; employee: string | null; work_date: string; status: string }
-export interface Site { id: string; name: string; lat: number; lng: number; radius_m: number; max_accuracy_m: number; timezone: string; is_active: boolean }
+export interface Site { id: string; name: string; lat: number; lng: number; radius_m: number; max_accuracy_m: number; timezone: string; is_active: boolean; trusted_networks?: string }
 export interface Terminal { id: string; site_id: string; name: string; direction: "IN" | "OUT"; is_active: boolean; last_seen_at: string | null; site?: string }
-export interface Punch { id: string; employee: string; employee_code: string; photo: string | null; direction: "IN" | "OUT"; punched_at: string; work_date: string; site: string; replay: boolean }
+export interface Punch { id: string; employee: string; employee_code: string; photo: string | null; direction: "IN" | "OUT"; punched_at: string; work_date: string; site: string; replay: boolean; gps_flags?: string[] }
 export interface GateException { id: string; kind: "ADD" | "VOID"; employee_id: string; site_id: string | null; punch_id: string | null; direction: string | null; punched_at: string | null; reason: string; status: string; requested_by: string | null; decided_by: string | null }
 
 export const gateApi = {

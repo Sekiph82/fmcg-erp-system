@@ -16877,7 +16877,10 @@
   "Inside the ERP (no outside provider)": "Inside the ERP (no outside provider)",
   "Not yet accepted on a live account": "Not yet accepted on a live account",
   "Notifications are blocked for this site.": "Notifications are blocked for this site.",
-  "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader."
+  "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.",
+  "Location looks unusual. The punch is recorded and HR will review it.": "Location looks unusual. The punch is recorded and HR will review it.",
+  "Site network (optional)": "Site network (optional)",
+  "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.": "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused."
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33757,7 +33760,10 @@
   "Inside the ERP (no outside provider)": "Ndani ya ERP (hakuna mtoa huduma wa nje)",
   "Not yet accepted on a live account": "Bado haijakubaliwa kwenye akaunti halisi",
   "Notifications are blocked for this site.": "Arifa zimezuiwa kwa tovuti hii.",
-  "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Kuingia na kutoka hufanyika langoni: kwenye Kadi Yangu ya Biashara gusa Thibitisha mahali nilipo, kisha onyesha msimbo wa QR wa kadi kwa kisomaji."
+  "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Kuingia na kutoka hufanyika langoni: kwenye Kadi Yangu ya Biashara gusa Thibitisha mahali nilipo, kisha onyesha msimbo wa QR wa kadi kwa kisomaji.",
+  "Location looks unusual. The punch is recorded and HR will review it.": "Eneo linaonekana si la kawaida. Mahudhurio yamerekodiwa na HR itayakagua.",
+  "Site network (optional)": "Mtandao wa eneo (si lazima)",
+  "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.": "Anwani ya umma au CIDR ya Wi-Fi ya eneo, mfano 203.0.113.0/24. Ikiwekwa, ukaguzi wa eneo kutoka mitandao mingine unakataliwa."
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -50637,6 +50643,9 @@
   "Inside the ERP (no outside provider)": "ERP içinde (dış sağlayıcı yok)",
   "Not yet accepted on a live account": "Henüz canlı hesapta kabul edilmedi",
   "Notifications are blocked for this site.": "Bu site için bildirimler engellendi.",
-  "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Giriş ve çıkış kapıda yapılır: Kartvizitim sayfasında Konumumu doğrula'ya dokunun, sonra kartın QR kodunu okuyucuya gösterin."
+  "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Giriş ve çıkış kapıda yapılır: Kartvizitim sayfasında Konumumu doğrula'ya dokunun, sonra kartın QR kodunu okuyucuya gösterin.",
+  "Location looks unusual. The punch is recorded and HR will review it.": "Konum olağan dışı görünüyor. Kayıt alındı, İK inceleyecek.",
+  "Site network (optional)": "Saha ağı (isteğe bağlı)",
+  "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.": "Saha Wi-Fi'ının genel adresi veya CIDR'ı, örn. 203.0.113.0/24. Girilirse başka ağlardan gelen konum kontrolleri reddedilir."
  }
 }

@@ -11,7 +11,7 @@ import uuid
 from datetime import date, datetime, timedelta
 from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -55,9 +55,11 @@ async def _me(db: AsyncSession, user):
 
 
 @router.post("/me/location")
-async def my_location(body: LocationIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+async def my_location(body: LocationIn, request: Request, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    from app.core import rate_limit as rl
+
     emp = await _me(db, user)
-    out = await svc.record_location(db, emp, body.lat, body.lng, body.accuracy_m, body.fix_at)
+    out = await svc.record_location(db, emp, body.lat, body.lng, body.accuracy_m, body.fix_at, rl.client_ip(request))
     await db.commit()
     return out
 
@@ -83,6 +85,7 @@ class SiteIn(BaseModel):
     max_accuracy_m: int = Field(100, ge=5, le=1000)
     timezone: str = Field("Africa/Nairobi", max_length=60)
     is_active: bool = True
+    trusted_networks: Optional[str] = Field(None, max_length=500)   # e.g. the site Wi-Fi's public address/CIDR
 
 
 class TerminalIn(BaseModel):
@@ -103,6 +106,8 @@ async def save_site(body: SiteIn, site_id: Optional[uuid.UUID] = None, db: Async
     for k, v in body.model_dump().items():
         setattr(s, k, v)
     svc.tz(s)
+    svc.parse_networks(s.trusted_networks)
+    s.trusted_networks = (s.trusted_networks or "").strip() or None
     db.add(s)
     await db.commit()
     return svc.site_out(s)

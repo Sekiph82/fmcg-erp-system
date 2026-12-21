@@ -21,6 +21,7 @@ class AttendanceSite(Base):
     radius_m = Column(Integer, nullable=False, default=150)
     max_accuracy_m = Column(Integer, nullable=False, default=100)
     timezone = Column(String(60), nullable=False, default="Africa/Nairobi")
+    trusted_networks = Column(String(500))   # M58.S01.T002: optional CIDR list a location check must come from
     is_active = Column(Boolean, nullable=False, default=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
@@ -53,6 +54,7 @@ class AttendanceLocationCheck(Base):
     fix_at = Column(DateTime(timezone=True), nullable=False)
     expires_at = Column(DateTime(timezone=True), nullable=False)
     consumed_at = Column(DateTime(timezone=True))
+    flags = Column(String(200))   # M58.S01.T002: signs of a faked location (svc.GPS_FLAGS), comma separated
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 
@@ -74,6 +76,7 @@ class AttendancePunch(Base):
     evidence_id = Column(UUID(as_uuid=True), ForeignKey("attendance_location_checks.id", ondelete="SET NULL"), unique=True)
     accuracy_m = Column(Numeric(8, 1))
     distance_m = Column(Numeric(8, 1))
+    gps_flags = Column(String(200))   # M58.S01.T002: flags of the location check this punch used
     request_id = Column(String(80))
     exception_id = Column(UUID(as_uuid=True))
     recorded_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"))

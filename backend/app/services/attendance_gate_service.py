@@ -9,6 +9,7 @@ person. Each punch updates the existing HR and ESS daily attendance rows; overti
 """
 from __future__ import annotations
 
+import ipaddress
 import math
 import re
 from datetime import date, datetime, timedelta, timezone
@@ -32,6 +33,13 @@ FIX_MAX_AHEAD = timedelta(seconds=30)
 RETENTION_DAYS = 30                 # raw coordinates are deleted after this; punches keep only accuracy and distance
 OVERNIGHT_TAIL = timedelta(hours=6)  # a punch this long after an overnight shift's end still belongs to that shift
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+# M58.S01.T002 (owner 2026-12-21): a browser cannot read the phone's mock-location setting, so these are the signs the server can
+# check. A flagged check still counts (GPS jumps happen); the reader and HR see the flag and HR decides.
+MAX_SPEED_MS = 70.0          # ~250 km/h between two fixes of the same employee
+MIN_JUMP_M = 1000.0          # smaller jumps are GPS noise, not travel
+MIN_PHONE_ACCURACY_M = 2.0   # phone GPS does not report better than this; mock apps often send 0-1 m
+CENTRE_EXACT_M = 0.5         # a fix exactly on the configured site centre was typed, not measured
+GPS_FLAGS = ("IMPOSSIBLE_TRAVEL", "REPEATED_POSITION", "SITE_CENTRE_EXACT", "ACCURACY_TOO_GOOD")
 NOTICE = ("Your location is read once, only when you press the button, to confirm you are at the site. "
           "It is kept for 30 days and seen only by HR.")
 
@@ -108,6 +116,8 @@ def summarize(punches: list[AttendancePunch], sh: Optional[ShiftTemplate], d: da
             open_in = None
     if open_in is not None:
         flags.append("MISSING_OUT")
+    if any(p.gps_flags for p in ps):
+        flags.append("GPS_CHECK")   # M58.S01.T002: a punch used a location with signs of faking; HR reviews
     worked = sum((b - a).total_seconds() for a, b in intervals) / 60
     breaks = sum((intervals[i + 1][0] - intervals[i][1]).total_seconds() for i in range(len(intervals) - 1)) / 60
     first_in = next((p.punched_at for p in ps if p.direction == "IN"), None)
@@ -189,7 +199,51 @@ async def reconcile_day(db: AsyncSession, employee_id, d: date, zone: ZoneInfo, 
 
 # ── employee side: one fresh fix ─────────────────────────────────────────────
 
-async def record_location(db: AsyncSession, emp, lat: float, lng: float, accuracy_m: float, fix_at: datetime) -> dict:
+def parse_networks(value: Optional[str]) -> list:
+    """A site's trusted networks: CIDRs or addresses separated by commas or spaces; 422 on anything else."""
+    nets = []
+    for tok in re.split(r"[\s,]+", (value or "").strip()):
+        if tok:
+            try:
+                nets.append(ipaddress.ip_network(tok, strict=False))
+            except ValueError:
+                t = tok[:60]
+                raise HTTPException(422, f"Not a network address: {t}")
+    return nets
+
+
+def _from_networks(ip: Optional[str], nets: list) -> bool:
+    try:
+        addr = ipaddress.ip_address(ip or "")
+    except ValueError:
+        return False
+    return any(addr.version == n.version and addr in n for n in nets)
+
+
+async def gps_flags(db: AsyncSession, emp_id, lat: float, lng: float, accuracy_m: float, fix_at: datetime,
+                    dist: float) -> list[str]:
+    flags = []
+    prev = (await db.execute(select(AttendanceLocationCheck).where(AttendanceLocationCheck.employee_id == emp_id)
+                             .order_by(AttendanceLocationCheck.fix_at.desc()).limit(1))).scalar_one_or_none()
+    if prev is not None:
+        jump = haversine_m(float(prev.lat), float(prev.lng), lat, lng)
+        secs = max((fix_at - prev.fix_at).total_seconds(), 1.0)
+        if jump >= MIN_JUMP_M and jump / secs > MAX_SPEED_MS:
+            flags.append("IMPOSSIBLE_TRAVEL")
+    same = (await db.execute(select(func.count()).select_from(AttendanceLocationCheck).where(
+        AttendanceLocationCheck.employee_id == emp_id, AttendanceLocationCheck.lat == round(lat, 7),
+        AttendanceLocationCheck.lng == round(lng, 7)))).scalar()
+    if same:
+        flags.append("REPEATED_POSITION")
+    if dist < CENTRE_EXACT_M:
+        flags.append("SITE_CENTRE_EXACT")
+    if accuracy_m < MIN_PHONE_ACCURACY_M:
+        flags.append("ACCURACY_TOO_GOOD")
+    return flags
+
+
+async def record_location(db: AsyncSession, emp, lat: float, lng: float, accuracy_m: float, fix_at: datetime,
+                          client_ip: Optional[str] = None) -> dict:
     now = datetime.now(timezone.utc)
     if fix_at.tzinfo is None:
         raise HTTPException(422, "The location time must include a time zone")
@@ -203,15 +257,20 @@ async def record_location(db: AsyncSession, emp, lat: float, lng: float, accurac
     dist, site = near[0]
     if accuracy_m > site.max_accuracy_m:
         raise HTTPException(422, "Your location is not accurate enough. Move outdoors or wait a moment, then try again.")
+    nets = parse_networks(site.trusted_networks)
+    if nets and not _from_networks(client_ip, nets):
+        raise HTTPException(422, "Connect your phone to the site Wi-Fi, then verify your location again.")
     await db.execute(text("DELETE FROM attendance_location_checks WHERE created_at < now() - make_interval(days => :d)"),
                      {"d": RETENTION_DAYS})
     last = (await db.execute(select(func.max(AttendanceLocationCheck.fix_at)).where(
         AttendanceLocationCheck.employee_id == emp.id))).scalar()
     if last is not None and fix_at <= last:
         raise HTTPException(422, "This location is not fresh. Please try again.")   # the same fix cannot mint a second check
+    flags = await gps_flags(db, emp.id, lat, lng, accuracy_m, fix_at, dist)
     await db.execute(text("DELETE FROM attendance_location_checks WHERE employee_id = :e AND consumed_at IS NULL"), {"e": emp.id})
     ev = AttendanceLocationCheck(employee_id=emp.id, site_id=site.id, lat=lat, lng=lng, accuracy_m=round(accuracy_m, 1),
-                                 distance_m=round(dist, 1), fix_at=fix_at, expires_at=func.now() + EVIDENCE_TTL)
+                                 distance_m=round(dist, 1), fix_at=fix_at, expires_at=func.now() + EVIDENCE_TTL,
+                                 flags=",".join(flags) or None)
     db.add(ev)
     await db.flush()
     await db.refresh(ev, attribute_names=["expires_at"])
@@ -225,7 +284,8 @@ def punch_out(p: AttendancePunch, emp, card, site: AttendanceSite, replay: bool)
     photo = card.photo if card is not None and card.photo and card.photo_consent_at else None
     return {"id": str(p.id), "employee": emp.full_name, "employee_code": emp.employee_code, "photo": photo,
             "direction": p.direction, "punched_at": p.punched_at.astimezone(zone).isoformat(timespec="seconds"),
-            "work_date": p.work_date.isoformat(), "site": site.name, "replay": replay}
+            "work_date": p.work_date.isoformat(), "site": site.name, "replay": replay,
+            "gps_flags": [f for f in (p.gps_flags or "").split(",") if f]}
 
 
 async def scan(db: AsyncSession, terminal_id, code: str, request_id: Optional[str], user) -> dict:
@@ -257,7 +317,7 @@ async def scan(db: AsyncSession, terminal_id, code: str, request_id: Optional[st
     ev = (await db.execute(text(
         "UPDATE attendance_location_checks SET consumed_at = now() WHERE id = ("
         " SELECT id FROM attendance_location_checks WHERE employee_id = :e AND site_id = :s AND consumed_at IS NULL"
-        " AND expires_at > now() ORDER BY created_at DESC LIMIT 1 FOR UPDATE SKIP LOCKED) RETURNING id, accuracy_m, distance_m"),
+        " AND expires_at > now() ORDER BY created_at DESC LIMIT 1 FOR UPDATE SKIP LOCKED) RETURNING id, accuracy_m, distance_m, flags"),
         {"e": emp.id, "s": site.id})).first()
     if ev is None:
         raise HTTPException(409, "No fresh location check at this site. Ask the employee to open their card for attendance "
@@ -266,14 +326,16 @@ async def scan(db: AsyncSession, terminal_id, code: str, request_id: Optional[st
     zone = tz(site)
     p = AttendancePunch(employee_id=emp.id, site_id=site.id, terminal_id=term.id, direction=term.direction, punched_at=now,
                         work_date=await work_date_for(db, emp.id, now, zone), source="READER", evidence_id=ev.id,
-                        accuracy_m=ev.accuracy_m, distance_m=ev.distance_m, request_id=request_id, recorded_by=user.id)
+                        accuracy_m=ev.accuracy_m, distance_m=ev.distance_m, gps_flags=ev.flags, request_id=request_id,
+                        recorded_by=user.id)
     db.add(p)
     term.last_seen_at = now
     await db.flush()
     await reconcile_day(db, emp.id, p.work_date, zone, user.id)
     await log_event(db, event_type="ATTENDANCE_PUNCH", actor_id=user.id, actor_email=getattr(user, "email", None), module="hr",
                     target_type="attendance_punch", target_id=str(p.id), target_name=emp.full_name,
-                    details={"direction": p.direction, "terminal": term.name, "site": site.name, "source": "READER"})
+                    details={"direction": p.direction, "terminal": term.name, "site": site.name, "source": "READER",
+                             **({"gps_flags": p.gps_flags} if p.gps_flags else {})})
     return punch_out(p, emp, card, site, False)
 
 
@@ -435,7 +497,8 @@ async def fill_timesheet(db: AsyncSession, ts, user) -> int:
 
 def site_out(s: AttendanceSite) -> dict:
     return {"id": str(s.id), "name": s.name, "lat": float(s.lat), "lng": float(s.lng), "radius_m": s.radius_m,
-            "max_accuracy_m": s.max_accuracy_m, "timezone": s.timezone, "is_active": s.is_active}
+            "max_accuracy_m": s.max_accuracy_m, "timezone": s.timezone, "is_active": s.is_active,
+            "trusted_networks": s.trusted_networks or ""}
 
 
 def terminal_out(t: AttendanceTerminal) -> dict:

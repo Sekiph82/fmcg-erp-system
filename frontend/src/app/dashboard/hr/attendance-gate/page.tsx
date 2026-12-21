@@ -124,11 +124,11 @@ function Setup() {
   const [msg, setMsg] = useState<string | null>(null);
   const sites = useQuery({ queryKey: ["gate-sites"], queryFn: gateApi.sites });
   const terms = useQuery({ queryKey: ["gate-terminals"], queryFn: gateApi.terminals });
-  const [s, setS] = useState({ name: "", lat: "", lng: "", radius_m: "150", max_accuracy_m: "100", timezone: "Africa/Nairobi" });
+  const [s, setS] = useState({ name: "", lat: "", lng: "", radius_m: "150", max_accuracy_m: "100", timezone: "Africa/Nairobi", trusted_networks: "" });
   const [t, setT] = useState({ site_id: "", name: "", direction: "IN" as "IN" | "OUT" });
   const ok = () => { setMsg(tx("Saved.")); qc.invalidateQueries({ queryKey: ["gate-sites"] }); qc.invalidateQueries({ queryKey: ["gate-terminals"] }); };
   const addSite = useMutation({ mutationFn: () => gateApi.saveSite({ name: s.name, lat: +s.lat, lng: +s.lng, radius_m: +s.radius_m,
-    max_accuracy_m: +s.max_accuracy_m, timezone: s.timezone, is_active: true }), onSuccess: ok, onError: (e) => setMsg(apiErrorMessage(e)) });
+    max_accuracy_m: +s.max_accuracy_m, timezone: s.timezone, is_active: true, trusted_networks: s.trusted_networks }), onSuccess: ok, onError: (e) => setMsg(apiErrorMessage(e)) });
   const addTerm = useMutation({ mutationFn: () => gateApi.saveTerminal({ ...t, is_active: true }), onSuccess: ok, onError: (e) => setMsg(apiErrorMessage(e)) });
   const toggle = useMutation({ mutationFn: (x: { id: string; site_id: string; name: string; direction: "IN" | "OUT"; is_active: boolean }) =>
     gateApi.saveTerminal({ site_id: x.site_id, name: x.name, direction: x.direction, is_active: !x.is_active }, x.id), onSuccess: ok,
@@ -143,9 +143,12 @@ function Setup() {
         <input aria-label={tx("Radius (m)")} type="number" value={s.radius_m} onChange={(e) => setS({ ...s, radius_m: e.target.value })} className={`${input} w-24`} />
         <input aria-label={tx("Max. GPS error (m)")} type="number" value={s.max_accuracy_m} onChange={(e) => setS({ ...s, max_accuracy_m: e.target.value })} className={`${input} w-24`} />
         <input aria-label={tx("Time zone")} value={s.timezone} onChange={(e) => setS({ ...s, timezone: e.target.value })} className={`${input} w-40`} />
+        <input aria-label={tx("Site network (optional)")} placeholder={tx("Site network (optional)")} value={s.trusted_networks}
+               title={tx("Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.")}
+               onChange={(e) => setS({ ...s, trusted_networks: e.target.value })} className={`${input} w-48`} />
         <button className="px-3 py-1.5 rounded bg-indigo-600 text-white text-sm">{tx("Add site")}</button>
       </form>
-      <ul className="text-sm">{sites.data?.map((x) => <li key={x.id}>{`${x.name} · ${x.lat}, ${x.lng} · ${x.radius_m} m · ${x.timezone}`}</li>)}</ul>
+      <ul className="text-sm">{sites.data?.map((x) => <li key={x.id}>{`${x.name} · ${x.lat}, ${x.lng} · ${x.radius_m} m · ${x.timezone}${x.trusted_networks ? ` · ${x.trusted_networks}` : ""}`}</li>)}</ul>
       <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); addTerm.mutate(); }}>
         <select aria-label={tx("Site")} value={t.site_id} onChange={(e) => setT({ ...t, site_id: e.target.value })} className={input} required>
           <option value="">{tx("Site")}</option>

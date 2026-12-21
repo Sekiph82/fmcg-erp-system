@@ -74,6 +74,9 @@ function Reader() {
                 <p className="text-lg font-semibold text-green-900">{last.employee}</p>
                 <p className="text-sm text-green-800">{last.direction === "IN" ? tx("Entry recorded") : tx("Exit recorded")} · {last.punched_at.slice(11, 16)} · {last.site}</p>
                 <p className="text-xs text-slate-500">{tx("Check the face matches the photo.")}</p>
+                {(last.gps_flags?.length ?? 0) > 0 && (
+                  <p className="text-sm text-amber-800" role="alert">{tx("Location looks unusual. The punch is recorded and HR will review it.")}</p>
+                )}
               </div>
             </div>
           )}

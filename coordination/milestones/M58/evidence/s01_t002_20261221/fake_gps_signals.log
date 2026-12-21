@@ -1,0 +1,24 @@
+M58.S01.T002 owner 2026-12-21: fake-GPS signs + optional site network. Template m58g_tmpl = template at 20270130_0370 + alembic upgrade to 20270131_0380.
+
+SHA ea09c821267a1fcab90cff4d620074e17e8b4d6c + working tree, template m58g_tmpl
+tests/test_m58_attendance_gate_db.py [fmcg_run_07c2a7ca711c75e3e02601fe] :: 6 passed, 114 warnings in 25.79s
+tests/test_m38_s04_ess_self_db.py [fmcg_m38_s04_2e648b2fb5e4aa8fa6c3cde0] :: 1 passed, 104 warnings in 20.59s
+tests/test_m42_business_cards_db.py [fmcg_m42_6deab5ba94536ad8a765a317] :: 2 passed, 1 warning in 6.49s
+tests/test_m52_s01_t006_authz_db.py [fmcg_run_2e87ad0597b2509671081e6a] :: 9 passed, 86 warnings in 22.13s
+tests/test_m52_s01_t017_tenancy_db.py [fmcg_run_48d07f5d612554fbb0f3a336] :: 46 passed, 130 warnings in 149.33s (0:02:29)
+DONE
+
+Backend message catalogue (no DB): 4 passed
+No-DB suite on this backend code before the catalogue entries: 2829 passed, 1359 skipped, 1 failed (the catalogue test, now 4 passed)
+
+Frontend:
+tsc done
+  71:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+✖ 1 problem (0 errors, 1 warning)
+
+eslint done
+build exit 0
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

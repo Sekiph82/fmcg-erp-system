@@ -8,7 +8,9 @@ cross-midnight and repeated in/out through approved exceptions; second-person ap
 absence/leave report; RBAC; timesheet fill -> approval -> payroll input.
 """
 import asyncio
+import math
 import os
+import random
 import uuid
 from datetime import date, datetime, time, timedelta, timezone
 
@@ -134,7 +136,15 @@ def _now(age=0):
     return (datetime.now(timezone.utc) - timedelta(seconds=age)).isoformat()
 
 
-async def _loc(user_id, at=SITE, acc=15.0, age=0):
+def _near(at=SITE, m=None):
+    """A point 5-40 m from `at` in a random direction, like a real phone fix (no fix lands on the site centre)."""
+    m = m if m is not None else random.uniform(5, 40)
+    a = random.uniform(0, 2 * math.pi)
+    return (round(at[0] + m * math.cos(a) / 111320, 7), round(at[1] + m * math.sin(a) / (111320 * math.cos(math.radians(at[0]))), 7))
+
+
+async def _loc(user_id, at=None, acc=15.0, age=0):
+    at = at or _near()
     async with client(user_id) as c:
         return await c.post(f"{G}/me/location", json={"lat": at[0], "lng": at[1], "accuracy_m": acc, "fix_at": _now(age)})
 
@@ -198,6 +208,7 @@ async def test_same_card_qr_public_share_and_gate_punch(world):
     assert r.status_code == 200, r.text
     p = r.json()
     assert p["direction"] == "IN" and p["employee"].startswith("POVU Alice") and not p["replay"] and p["photo"] is None
+    assert p["gps_flags"] == []                                    # an ordinary phone fix carries no fake-GPS sign
     # replay by request id returns the same punch, nothing new
     r = await _scan(w["guard"], w["t_in"], w["url"]["alice"], rid="scan-1")
     assert r.status_code == 200 and r.json()["id"] == p["id"] and r.json()["replay"]
@@ -401,3 +412,58 @@ async def test_review_fixes_void_manual_rows_fix_reuse_approver_and_timesheet(wo
         assert (await c.post(f"/api/v1/timesheets/{tid}/lines", json={"work_date": "2026-11-02", "hours_worked": "8",
                                                                      "notes": "typed by supervisor"})).status_code == 201
         assert (await c.post(f"{G}/timesheets/{tid}/fill")).json() == {"lines_added": 0}
+
+
+async def _checks(emp_id):
+    return [r[0] for r in await _sql("SELECT coalesce(flags, '') FROM attendance_location_checks WHERE employee_id = :e "
+                                     "ORDER BY fix_at", e=emp_id)]
+
+
+@DB
+async def test_fake_gps_signs_and_site_network(world):
+    """M58.S01.T002 (owner 2026-12-21): signs of a faked location are kept, shown to the reader and HR; a site may require its
+    own network. A browser cannot read the phone's mock-location setting, so these are server-side signs only."""
+    w = await _gate(world)
+    # a fix typed in from the site's own coordinates with a 1 m accuracy: two signs, the punch still counts and carries them
+    r = await _loc(w["alice"], at=SITE, acc=1.0)
+    assert r.status_code == 200, r.text
+    flags = (await _checks(w["e_alice"]))[-1]       # Alice sent this very point earlier too, so REPEATED_POSITION as well
+    assert {"SITE_CENTRE_EXACT", "ACCURACY_TOO_GOOD"} <= set(flags.split(",")), flags
+    r = await _scan(w["guard"], w["t_out"], w["url"]["alice"], rid="fake-1")
+    assert r.status_code == 200 and r.json()["gps_flags"] == flags.split(","), r.text
+    p = r.json()
+    assert (await _sql("SELECT gps_flags FROM attendance_punches WHERE id = :i", i=p["id"])) == [(flags,)]
+    audit = await _sql("SELECT details->>'gps_flags' FROM audit_logs WHERE event_type = 'ATTENDANCE_PUNCH' AND target_id = :t", t=p["id"])
+    assert audit == [(flags,)]
+    async with client(w["hr1"]) as c:
+        rep = (await c.get(f"{G}/report", params={"start": p["work_date"], "end": p["work_date"]})).json()
+    assert "GPS_CHECK" in next(x for x in rep if x["employee_id"] == str(w["e_alice"]))["flags"]
+
+    # 17 km in a few seconds: impossible travel
+    assert (await _loc(w["bob"], at=_near(SITE2))).status_code == 200
+    assert (await _loc(w["bob"])).status_code == 200
+    assert (await _checks(w["e_bob"]))[-1] == "IMPOSSIBLE_TRAVEL"
+    # the very same position again, to the centimetre: repeated
+    here = _near()
+    assert (await _loc(w["bob"], at=here)).status_code == 200
+    assert (await _loc(w["bob"], at=here)).status_code == 200
+    assert (await _checks(w["e_bob"]))[-1] == "REPEATED_POSITION"
+    # a slow, honest walk across the site carries no sign
+    assert (await _loc(w["bob"])).status_code == 200
+    assert (await _checks(w["e_bob"]))[-1] == ""
+
+    # a site that requires its own network: a check from elsewhere is refused, from the site network accepted
+    site2 = {"name": f"POVU Depot {w['s']}", "lat": SITE2[0], "lng": SITE2[1]}
+    async with client(w["hr1"]) as c:
+        assert (await c.post(f"{G}/sites", params={"site_id": w["site2"]}, json={**site2, "trusted_networks": "not-a-net"})).status_code == 422
+        r = await c.post(f"{G}/sites", params={"site_id": w["site2"]}, json={**site2, "trusted_networks": "203.0.113.0/24, 2001:db8::/32"})
+        assert r.status_code == 200 and r.json()["trusted_networks"] == "203.0.113.0/24, 2001:db8::/32", r.text
+    await asyncio.sleep(1)   # a new fix after the last one
+    r = await _loc(w["bob"], at=_near(SITE2))
+    assert r.status_code == 422 and "site Wi-Fi" in r.json()["detail"], r.text      # the test client is 127.0.0.1
+    async with client(w["hr1"]) as c:
+        assert (await c.post(f"{G}/sites", params={"site_id": w["site2"]}, json={**site2, "trusted_networks": "127.0.0.0/8"})).status_code == 200
+    assert (await _loc(w["bob"], at=_near(SITE2))).status_code == 200
+    async with client(w["hr1"]) as c:
+        r = await c.post(f"{G}/sites", params={"site_id": w["site2"]}, json={**site2, "trusted_networks": " "})
+        assert r.status_code == 200 and r.json()["trusted_networks"] == ""
