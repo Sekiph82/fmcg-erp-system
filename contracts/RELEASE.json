@@ -59,6 +59,12 @@
   ],
   "previous": [
     {
+      "version": "1.8.0",
+      "released_at": "2026-12-16",
+      "content_sha256": "b730ae4c286458564ce699a0a0c54e675483cdec0f3dc3784a6bcf10efe452a2",
+      "erp_commit": "846fba0c"
+    },
+    {
       "version": "1.7.0",
       "released_at": "2026-12-16",
       "content_sha256": "0f1767cf537d54a2148a60c2fda57f32c2aa3f19127c914cfffeb6ce91fedfef",
