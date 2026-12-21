@@ -138,3 +138,37 @@ def test_local_transcription_of_the_call_after_a_real_phone_codec(codec):
     said = re.sub(r"[^a-z ]+", " ", " ".join(s["text"] for s in out["segments"]).lower().replace("20", "twenty")).split()
     print(f"{codec} transcript={' '.join(said)!r}")
     assert {"deliver", "cartons", "washing", "powder", "monday", "address"} <= set(said), said
+
+
+# Re-score 27 item 4: a two-party call instead of one read sentence. scripts/make_dialogue_fixture.py: two synthetic voices take
+# turns at different speaking rates, one turn starts over the end of the previous one, a seeded shop background (~15 dB SNR), then
+# the real AMR-NB / G.711 codecs (ffmpeg). Synthetic voices; no real person recorded (fixtures/audio/README.md).
+DIALOGUE_SAID = ("good morning this is the povu sales desk am i speaking with the owner of baraka minimart "
+                 "yes speaking i want to order more liquid detergent for the shop "
+                 "how many cartons of the large bottles do you need this week "
+                 "send me fifteen cartons and five cartons of the dish washing soap "
+                 "fifteen cartons of liquid detergent and five cartons of dish washing soap will you pay by mobile money "
+                 "yes i will pay on delivery can the van come on thursday afternoon "
+                 "thursday afternoon is fine thank you goodbye")
+
+
+def _norm_call(text: str) -> list[str]:
+    t = text.lower().replace("p.o.v.u.", "povu").replace("dishwashing", "dish washing").replace("mini mart", "minimart")
+    t = re.sub(r"\b15\b", "fifteen", re.sub(r"\b5\b", "five", t))
+    return re.sub(r"[^a-z ]+", " ", t).split()
+
+
+@pytest.mark.parametrize("name, max_wer", [("call_en_dialogue.wav", 0.05), ("call_en_dialogue_g711.wav", 0.08), ("call_en_dialogue_amrnb.wav", 0.15)],
+                         ids=["dialogue_clean", "dialogue_g711_codec", "dialogue_amr_nb_codec"])
+def test_local_transcription_of_a_two_party_call(name, max_wer):
+    fixture = AUDIO / name
+    try:
+        out = tp._local_run(fixture.read_bytes(), "en")
+    except (OSError, ConnectionError) as e:
+        pytest.skip(f"Whisper model not available offline: {e}")
+    said = _norm_call(" ".join(s["text"] for s in out["segments"]))
+    wer = _wer(said, DIALOGUE_SAID.split())
+    print(f"{name} transcript={' '.join(said)!r} wer={wer:.3f}")
+    assert wer <= max_wer, (wer, said)
+    # the order itself must survive the phone line: quantities, products, payment and the delivery day
+    assert {"fifteen", "five", "cartons", "liquid", "detergent", "dish", "washing", "soap", "delivery", "thursday", "afternoon"} <= set(said), said
