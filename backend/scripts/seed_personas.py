@@ -154,9 +154,12 @@ async def fixtures(db: AsyncSession) -> dict:
     company = await get_or_create(db, Company, {"short_code": "POVU-KE"}, {"name": "POVU Demo Kenya Ltd", "country": "Kenya", "base_currency": "KES", "is_active": True})
     global _PERSONA_COMPANY
     _PERSONA_COMPANY = company.id
-    # the personas' company is the default company: with several active companies only the default one falls back to the
-    # backend's .env provider keys (M60 N3), and the walk backends point those keys at the provider simulators
-    await db.execute(text("UPDATE companies SET is_default = (id = :c)"), {"c": company.id})
+    # The personas' company is NOT the default company (re-score 27, item 2): the installation's first company stays the default,
+    # as in production. Seeds before 2026-12-21 made POVU-KE the default; this puts the default back once. POVU-KE is a normal
+    # company: the walk backend (m52_walk_sims.py) gives every company's key overlay the simulator keys, as if typed in Provider keys.
+    first = (await db.execute(text("SELECT id FROM companies ORDER BY created_at, id LIMIT 1"))).scalar()
+    if first is not None and first != company.id:
+        await db.execute(text("UPDATE companies SET is_default = (id = :f) WHERE is_default IS DISTINCT FROM (id = :f)"), {"f": first})
     wh = await get_or_create(db, Warehouse, {"code": "M52-WH-1"}, {"name": "POVU Demo Main Warehouse", "warehouse_type": WarehouseType.FINISHED_GOODS,
                                                                     "city": "Nairobi", "country": "Kenya", "company_id": company.id})
     shops = []
@@ -505,11 +508,14 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         from app.services import m51_storage as st
         png = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082")
         d = Path(tempfile.mkdtemp()); f = d / "povu-dish-soap.png"; f.write_bytes(png)
-        obj = await st.store_file(db, f, "povu-dish-soap.png", admin, owner_type="CMS_MEDIA", owner_id="m52")
+        # a public CMS media item: the signed_media_url flow asks POST /public/media-files/member/{id} for a fresh 5-minute URL when
+        # it runs, so its result no longer depends on running within the signing limit (900 s) of this seed
+        cm = await ensure(db, M["CmsMedia"], {"title": "M52 POVU dish soap still"}, {"kind": "VIDEO", "mime": "image/png", "size": len(png),
+                          "sha256": _hh.sha256(png).hexdigest(), "storage_path": "m52-still", "captions": {}, "public": True, "created_by": "m52_owner"})
+        obj = await st.store_file(db, f, "povu-dish-soap.png", admin, owner_type="CMS_MEDIA", owner_id=str(cm.id))
         obj.approval, obj.scan_status, obj.status = "APPROVED", "CLEAN", "READY"
         await db.flush()
-        tok, _exp = st.sign_access(obj, "member", 900, "m52")
-        tokens["media:signed"] = tok
+        tokens["media:public"] = str(cm.id)
         tokens["media:object"] = str(obj.id)
 
     import hashlib as _hh, secrets as _ss
@@ -846,12 +852,57 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                      "visitor_name": "M52 Test Distributor", "visitor_email": "book-m52@example.com"})
         tokens["/book/manage/[token]"] = f"/book/manage/{BOOKING_MANAGE_TOKEN}"
 
-    async def g35_connectors_on():   # Gmail and the cloud warehouse export ship switched off (M60 G1b): an integrations admin turned them on for this company, so the mail (COM-1) and warehouse (DI-1/DI-2) flows run. Google Calendar stays off: the marketplace "Turn on" control shows on it
+    async def g35_connectors_on():   # Gmail and the cloud warehouse export ship switched off (M60 G1b): the integrations admin (the owner
+        # persona) switches them on for POVU-KE through the Marketplace service (written reason, audit entry), so the mail (COM-1) and
+        # warehouse (DI-1/DI-2) flows run. Google Calendar stays off: the marketplace "Turn on" control shows on it.
+        # Re-score 27 item 2: no direct system_configs write any more.
         import json
-        from app.models.utilities import ConfigCategory
+        from app.core import integration_capabilities as caps
+        from app.services import connector_enablement as ce
+        await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(_PERSONA_COMPANY)})
         for provider in ("GMAIL_SYNC", "WAREHOUSE_EXPORT_CLOUD"):
-            cfg = await ensure(db, M["SystemConfig"], {"key": f"connector_enabled.{provider}"}, {"category": ConfigCategory.SYSTEM, "is_editable": False})
-            cfg.value = json.dumps({"enabled": True, "reason": "M52 walk: synthetic test stack", "by": admin.username if admin else None, "at": datetime.now(timezone.utc).isoformat()})
+            cfg = await one(db, M["SystemConfig"], key=f"{ce.KEY_PREFIX}{provider}")
+            if cfg is not None and cfg.value and json.loads(cfg.value).get("enabled"):
+                continue
+            await ce.set_enabled(db, caps.get_integration_capability(provider).connector_code, True,
+                                 "M52 walk: synthetic test stack with simulators", admin)
+
+    async def g36_matrix_records():   # re-score 27 item 3: the persona matrix rows of the pilot screen and the retest queue need a
+        # running PILOT order of an imported FormuLab release and a lot to pick; the seed makes them, so those cells no longer rely
+        # on records that action-flow fixtures (VO-PLE, stock flows) wrote earlier on the same walk database
+        import uuid as _uuid
+        from app.models.ecosystem_identity import ServiceAccount
+        from app.models.ecosystem_imports import FormulaReleaseImport
+        from app.models.inventory import Lot
+        from app.models.production import ProductionOrder, ProductionOrderStatus
+        from app.models.recipe import Recipe, RecipeStatus
+        prod = (await db.execute(select(M["Product"]).filter_by(sku="M52-DS-750"))).scalars().first()
+        if prod is None:
+            raise RuntimeError("POVU product M52-DS-750 missing (povu_products step)")
+        now = datetime.now(timezone.utc)
+        await ensure(db, Lot, {"lot_number": "M52-LOT-SEED-01"}, {"batch_number": "M52-B-SEED-01", "product_id": prod.id,
+                     "manufacture_date": today - timedelta(days=60), "expiry_date": today + timedelta(days=300),
+                     "retest_date": today + timedelta(days=7), "qc_status": "released"})
+        sa = await ensure(db, ServiceAccount, {"client_id": "m52-fl-seed"}, {"name": "FormuLab (M52 seed)", "app": "formulab", "scopes": [], "company_id": _PERSONA_COMPANY})
+        recipe = await ensure(db, Recipe, {"version": "FL-SEED", "product_id": prod.id},
+                              {"name": "M52 seed POVU pilot release", "status": RecipeStatus.DRAFT, "is_active": True})
+        await ensure(db, FormulaReleaseImport, {"formula_id": "m52-seed"}, {
+            "release_id": _uuid.uuid4(), "recipe_id": recipe.id, "product_id": prod.id, "formula_code": "F-M52-SEED", "version_id": "v1",
+            "version_number": 1, "content_sha256": "0" * 64, "approver_subject": "m52-formulab-approver",
+            "approver_user_id": admin.id if admin else None, "approved_at": now, "released_at": now, "service_account_id": sa.id})
+        wh = fx["warehouse"]
+        order = await ensure(db, ProductionOrder, {"order_no": "M52-PIL-SEED"}, {
+            "product_id": prod.id, "recipe_id": recipe.id, "planned_quantity": 10, "uom": "KG", "order_type": "PILOT",
+            "target_warehouse_id": wh.id, "source_warehouse_id": wh.id, "scheduled_start": now, "scheduled_end": now + timedelta(hours=4)})
+        order.status = ProductionOrderStatus.IN_PROGRESS   # the state in which measurements may be recorded, on every seed
+        # CRM-6: the prospecting agent ranks open leads that match the profile keyword "POVU". It used to find the leads the public
+        # lead-form flow (persona-matrix --flows) had just submitted on the same walk database; the seed holds its own now
+        from app.models.crm import CRMRecord, CRMRecordType, CRMSourceType, CRMStatus
+        lead = await ensure(db, CRMRecord, {"lead_code": "M52-LEAD-DUKA"}, {
+            "record_type": CRMRecordType.LEAD, "company_name": "POVU Demo Duka (seed)", "contact_person_name": "Amina Test",
+            "contact_email": "lead-seed@example.com", "source_type": CRMSourceType.WEBSITE, "source_detail": "form:m52-povu-newsletter",
+            "notes": "Interested in POVU dish soap for my shop.", "created_by": "web-form", "company_id": _PERSONA_COMPANY})
+        lead.status = CRMStatus.OPEN
 
     async def g35_conversion_source():   # conversion upload sends won deals and paid invoices of the last days whose e-mail has marketing consent: one such deal, touched on every seed
         mail = "m52-conversion-buyer@example.com"
@@ -882,7 +933,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                      ("g31_bom", g31_bom), ("g31_recipe_draft", g31_recipe_draft), ("g31_npd", g31_npd), ("g31_states", g31_states), ("g31_quality", g31_quality),
                      ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports), ("g32_esign", g32_esign), ("g33_audit_supplier", g33_audit_supplier),
                      ("g34_whatsapp", g34_whatsapp), ("g34_movement", g34_movement), ("g34_doc_template", g34_doc_template), ("g34_kb_members", g34_kb_members), ("g34_booking_manage", g34_booking_manage), ("g34_van_stock", g34_van_stock),
-                     ("g35_connectors_on", g35_connectors_on), ("g35_conversion_source", g35_conversion_source), ("g35_claim_flag", g35_claim_flag), ("g35_audience_sim_reset", g35_audience_sim_reset)):
+                     ("g35_connectors_on", g35_connectors_on), ("g36_matrix_records", g36_matrix_records), ("g35_conversion_source", g35_conversion_source), ("g35_claim_flag", g35_claim_flag), ("g35_audience_sim_reset", g35_audience_sim_reset)):
         await step(name, fn)
     return ids, tokens, report
 
