@@ -999,10 +999,16 @@ async function fieldRow(page, spec, r, ctx) {
         const form = page.locator("main .glow-card").filter({ has: page.getByText(tr(loc, "Apply for Leave")) });
         const sel = form.locator("select"); for (let i = 0; i < 20 && (await sel.locator("option").count()) < 2; i++) await sleep(500); if ((await sel.locator("option").count()) < 2) return { status: "BLOCKED", why: ["no leave type visible (seed)"], ms: Date.now() - t0 };
         await sel.selectOption({ index: 1 });
-        const d = new Date(Date.now() + (30 + Math.floor(Math.random() * 3000)) * 864e5); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); const iso = d.toISOString().slice(0, 10);
-        await form.locator("input[type=date]").nth(0).fill(iso); await form.locator("input[type=date]").nth(1).fill(iso); await form.locator("textarea").fill(tag);
-        const [resp] = await Promise.all([page.waitForResponse((x) => /\/ess-self\/leave$/.test(x.url()) && x.request().method() === "POST", { timeout: 20000 }).catch(() => null),
-          form.getByRole("button", { name: name("Submit Request") }).click()]);
+        const d = new Date(Date.now() + (30 + Math.floor(Math.random() * 3000)) * 864e5); let iso = ""; let resp = null;
+        // a random weekday can be a public holiday ("no working days" 422): move to the next weekday and submit again, at most 4 times
+        for (let attempt = 0; attempt < 5; attempt++) {
+          while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); iso = d.toISOString().slice(0, 10);
+          await form.locator("input[type=date]").nth(0).fill(iso); await form.locator("input[type=date]").nth(1).fill(iso); await form.locator("textarea").fill(tag);
+          [resp] = await Promise.all([page.waitForResponse((x) => /\/ess-self\/leave$/.test(x.url()) && x.request().method() === "POST", { timeout: 20000 }).catch(() => null),
+            form.getByRole("button", { name: name("Submit Request") }).click()]);
+          if (!resp || resp.status() !== 422 || !/no working days/i.test(await resp.text())) break;
+          d.setDate(d.getDate() + 1);
+        }
         if (!resp) return fail(`no POST /ess-self/leave after Submit (leave type ${await sel.inputValue()}, dates ${iso})`);
         if (resp.status() >= 400) return fail(`POST /ess-self/leave answered ${resp.status()}: ${(await resp.text()).slice(0, 300)}`);
         const ok = page.getByText(tr(loc, "Leave request submitted")); await ok.first().waitFor({ timeout: 20000 }).catch(() => null);

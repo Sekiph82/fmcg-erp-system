@@ -97,9 +97,10 @@ W=${GATE_WORKERS:-4}
 if [ -n "$FU" ]; then source "$FU"; step "followup done"; else
 step "flows";   $M --flows --locale en,sw,tr --viewport desktop,mobile 2>&1 | tail -5
 step "matrix";  $M --persona all --locale en,sw,tr --viewport desktop,mobile --workers $W --merge-matrix --shot-cells en-desktop 2>&1 | tail -5
+# the retry runs after the actions: their flow fixtures create the records some rows need (pilot order, retest queue)
+step "actions"; $M --actions --force --locale en,sw,tr --viewport desktop,mobile --workers 3 2>&1 | tail -8
 step "retry";   $M --persona all --locale en,sw,tr --viewport desktop,mobile --workers $W --retry --merge-matrix --shot-cells en-desktop 2>&1 | tail -5
 step "audit";   $M --audit --prune 2>&1 | tail -3; $M --audit 2>&1 | tail -5
-step "actions"; $M --actions --force --locale en,sw,tr --viewport desktop,mobile --workers 3 2>&1 | tail -8
 step "a11y";    $M --a11y --force --locale en,sw,tr --viewport desktop,mobile --workers 3 2>&1 | tail -5
 step "layout";  $M --layout 2>&1 | tail -5
 

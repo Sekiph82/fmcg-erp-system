@@ -565,7 +565,13 @@ class Run {
         this.L(`Flutterwave webhook for ${this.x(a)}: forged hash 401, real hash 200`); return;
       }
       // the payer picks the card provider on /pay/[token] (public.json labels are not in the staff catalogue, so match the select by its option): ["payProvider", value]
-      case "payProvider": { await p.locator("select").filter({ has: p.locator(`option[value=${a}]`) }).first().selectOption(a); this.L(`card provider ${a}`); return; }
+      // (the picker is shown only when more than one provider is usable; with one, that one is used and the later steps check which)
+      case "payProvider": {
+        await p.locator("input[type=email]").first().waitFor({ timeout: 20000 });
+        const pick = p.locator("select").filter({ has: p.locator(`option[value=${a}]`) });
+        if (!(await pick.count())) { this.L(`card provider ${a}: no picker (one usable provider)`); return; }
+        await pick.first().selectOption(a); this.L(`card provider ${a}`); return;
+      }
       // the payer's side of /pay/[token] (kept link path): e-mail, amount, "Pay by card" -> the POST /card answer (the redirect then leaves the app): ["payCard", email, amount]
       case "payCard": {
         await p.locator("input[type=email]").first().fill(this.x(a)); if (b) await p.locator("[inputmode=decimal]").first().fill(String(b));
@@ -667,7 +673,7 @@ class Run {
     const marker = o.contains === undefined ? this.u : o.contains === "$id" ? id : this.x(o.contains);   // "$id": the id the write returned
     const parts = base.split("/"); const cands = [];
     if (o.url) cands.push(this.x(o.url));
-    if (L.method === "POST" && id && !base.endsWith(String(id))) cands.push(`${base}/${id}`);
+    if (L.method === "POST" && id && !base.endsWith(String(id))) cands.push(`${base.replace(/\/+$/, "")}/${id}`);
     if (!/^[0-9a-f-]{20,}$/i.test(parts.at(-1))) cands.push(parts.slice(0, -1).join("/"));
     if (/^[0-9a-f-]{20,}$/i.test(parts.at(-1))) cands.push(parts.slice(0, -1).join("/") + "?limit=200");
     cands.push(base + (base.includes("?") ? "" : "?limit=200"), base);
@@ -1144,7 +1150,7 @@ const FI2_FLW_PAID = [
 ];
 const FI2_A11Y = [["apiFind", "inv", "/api/v1/sales/invoices/", "M52-INV-0001"], ["goto", "/dashboard/sales/invoices/{k:inv}"]];   // axe has no setup run: scan the staff invoice screen (card provider and reconciliation) of the seeded invoice
 flow("FI-2a", "fin", "Card payment link paid through the Pesapal simulator: payer page, IPN, test settlement, staff screen", [
-  ["goto", "{k:lnk}"], ["payCard", "duka-{u}@povu-demo.example.com", "500"],
+  ["goto", "{k:lnk}"], ["payProvider", "PESAPAL"], ["payCard", "duka-{u}@povu-demo.example.com", "500"],   // the invoice is USD (routed to Stripe once M60-CP saved its keys): the payer picks Pesapal
   ["apiKeepAt", "trk", FI2_REC, null, "card_payments.0.tracking_id"], ["apiAt", FI2_REC, "card_payments.0.status", "PENDING"],
   ["sim", "/pesapal/pesapalv3/_sim/pay", { order_tracking_id: "{k:trk}", outcome: "completed" }],
   ["publicCall", "GET", "/api/v1/public/card-ipn/pesapal?OrderTrackingId={k:trk}&OrderNotificationType=IPNCHANGE", null, { contains: "\"status\":200", wait: 20 }],
