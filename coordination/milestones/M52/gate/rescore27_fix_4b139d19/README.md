@@ -26,7 +26,8 @@ First run of this walk (kept out of the repo, superseded): actions 1482 PASS / 1
 Re-score 27 points:
 
 1. Perf ~10 s pause: probes `backend/perf/net_stall_probe.py` (TCP asyncpg + Redis every 100 ms) and `net_stall_inside.sh`
-   (in-container loop over the unix socket) added; repeat runs recorded in `coordination/milestones/M52/perf/RESULTS.md`.
+   (in-container loop over the unix socket) added; perf runs 27 and 28 at ab98c701 (`coordination/milestones/M52/perf/RESULTS.md`):
+   25 users and recovery 8 of 8 classes in both runs, no pause, probes 0 slow round trips (worst 16 ms), integrity 29 of 29.
 2. The seed no longer makes the persona company the default (the first company stays default; the walk backend gives every
    company the simulator keys) and switches the Gmail/warehouse connectors on through the audited `set_enabled` path.
 3. PILOT/RETEST cells: seeded records (`g36_matrix_records`) and run before any action, 204/204 PASS.

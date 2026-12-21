@@ -968,3 +968,28 @@ runner `p2_procedure.sh` on `m52_perf` at 20270129_0360, same profile and steps;
 
 - Same verdict as 2026-12-14 with lower p95s (2 workers: list 170 -> 54 ms, report 875 -> 333 ms). Lower bound only: driver, API,
   worker and Postgres share one laptop. The Kenya server number needs the P-1 kit on the real server (owner).
+
+## Runs 27 and 28 (2026-12-21, code_sha ab98c701, tree_dirty false): repeat of run 26 with network stall probes (re-score 27 point 1)
+
+Same layout as runs 25-26 (`run_27_procedure.sh`, `RUN=27` / `RUN=28`): web `uvicorn --workers 2`, separate `app.worker` settled
+5 min, restricted role `m52perf_app`, heavy endpoints included, 45 s per phase, `m52_perf` migrated to alembic head, the
+`pg_stat_activity` watcher of run 26. New beside the load, for 600 s each: `backend/perf/net_stall_probe.py` (`SELECT 1` and Redis
+`PING` every 100 ms over TCP through the Docker Desktop port forward, the path the API uses) and `backend/perf/net_stall_inside.sh`
+(`SELECT 1` every 100 ms over the unix socket inside the Postgres container). `ram_used_pct_at_start` 74.1% / 75.6%.
+
+| run | 25 users: classes inside budget | recovery: classes inside budget | 25-user / recovery errors | 100 users classes inside | errors 100 / 250 users | integrity |
+|---|---|---|---|---|---|---|
+| 27 | **8 of 8** (worst p99 write 919 ms) | **8 of 8** (worst p99 search 839 ms) | 0 / 0 | 2 of 8 | 2 / 2 | 29 of 29 |
+| 28 | **8 of 8** (worst p99 warehouse 863 ms) | **8 of 8** (worst p99 warehouse 951 ms) | 0 / 0 | 3 of 8 | 0 / 2 | 29 of 29 |
+
+- No ~10 s pause in either run (4 of 4 25-user phases inside budget, no p99 above 1 s).
+- Probes: host TCP path `pg_tcp` 5518 / 5519 samples, `redis_tcp` 5517 / 5518, **0 slow (> 500 ms), worst 16 ms** in both runs
+  (`run_2{7,8}_net_probe_tcp_summary.txt`; the `.jsonl` files hold only slow round trips, none); in-container unix socket
+  5922 / 5923 samples, **0 slow** (`run_2{7,8}_net_probe_inside.txt`).
+- Watcher (`run_2{7,8}_pg_slow_statements.txt`): apart from the inside probe's own 600 s `DO` block (expected), run 27 had 7 rows,
+  all the stock reconcile SELECT at 1.5-1.8 s; run 28 none; no lock waits.
+- Reading: the pause of runs 25-26 has now not shown in 8 consecutive 25-user phases (3 diagnostic + 4 here + run 26 nominal).
+  Since the probes were added it has not occurred, so they could not yet tell a port-forward stall from an ERP stall. They stay in
+  the procedure: if it shows again, the probe files say which side paused. The Kenya server run (owner) remains the real number.
+- 100 users: two web workers at ~200% process CPU as before; 250 users: 2 errors in 2291 (0.09%) / 2 in 2558 (0.08%), budget <= 5%.
+

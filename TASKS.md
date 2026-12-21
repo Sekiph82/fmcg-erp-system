@@ -96,7 +96,7 @@ M60.S01 ones carry a dated status (closed / still open) since INT-R030.
     bell push error, CONNECT order/invoice status words (`evidence_20261221_real_phones/i18n_fixes/`). Turkish lock-screen text
     seen on the real Android over https with the owner-approved test CA (ERP + FCM push 8/8).
   - M57.S04 three-app gate (T001, T002): needs the real FormuLab, PackLab and Brand Vault servers.
-  - M58.S01.T002 `[v]`: browser re-run of the void list / reader retry, physical reader on site; GitHub issue #3 left for owner acceptance.
+  - M58.S01.T002 `[v]`: browser re-run done 2026-12-21 (M58-GATE flow 6/6, reader a11y 6/6); GitHub issue #3 closed. Left: physical reader on site (owner/IT, `docs/ATTENDANCE_READER_IT_GUIDE.md`).
 - **Code done and tested, waiting for live commissioning (owner):** M60.S02.T001 owner checklist (accounts, credentials, hardware,
   KRA, real specialist servers); list in `docs/audits/POVU_INTEGRATOR_REMAINING_COMMISSIONING_TR.md`.
 - **Owner decisions pending:** bank API choice, KRA eTIMS route, accountant's format, dealer software (same document, section 1);
@@ -3902,6 +3902,14 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
   - Independent re-score 27 at b24beba8 (2026-12-21, `coordination/milestones/M52/gate/27_rescore_b24beba8.json`, Opus, read-only, method of 26):
     **29 of 29 categories at or above 9.0, average 9.31** (26: 9.28). Performance 9.0 (was 8.9). Open owner-only items unchanged (Kenya server perf, live Twilio,
     PDL key, native Kiswahili/Turkish review, real phones); 28 discrepancies listed in the file.
+  - Re-score 27 software points closed 2026-12-21 (owner "Yes, close them"; `coordination/milestones/M52/gate/rescore27_fix_4b139d19/README.md`):
+    (1) perf runs 27/28 at ab98c701 with TCP and in-container stall probes: 25 users and recovery 8 of 8 in both, no pause, probes 0 slow,
+    integrity 29/29 (pause still unexplained, not reproduced in 8 consecutive 25-user phases; Kenya server run stays owner);
+    (2) walk seed keeps the first company default and enables connectors through audited set_enabled; (3) seeded PILOT/RETEST records,
+    204/204 PASS before any action; (4) two-party synthetic call STT fixture, clean/G.711/AMR-NB WER 0.000/0.000/0.044 (real human call
+    stays owner); (5) `_flows.json` and `LAYOUT_390.json` carry code_sha/tree_dirty; (6) 2FA and SV-3 waits record the failure cause.
+    Targeted walk on a fresh DB: actions 1494/1494, a11y M58-GATE + LM-3 1530/1530, flows 84/84, no-DB 2833 passed / 0 failed.
+    Not done: a full frozen-SHA gate and a new independent re-score after these changes.
 
 - [x] M52.S01.T015 — Gate remediation: COGS and sales-return accounting (added 2026-11-27 from the T013 findings)
   - Gate 2026-11-28 PASS (coordination/milestones/M52/gate/GATE_REPORT.md): DB 279/279, no-DB 0 failed, frontend green, image builds, final Opus review fixed.
@@ -4759,6 +4767,7 @@ Source: issue #3 (owner's clarified scope; supersedes the earlier DEID credentia
   - **2026-12-21 owner decisions (1/3) — GPS-less self clock-in closed:** `POST /api/v1/ess-self/attendance/clock` answers 410 with the way to the gate ("on My Business Card tap Verify my location, then show the card QR to the reader", EN/SW/TR); the ESS attendance page lost its Check in/out buttons and links to My Business Card; history stays readable. Tests: m38 ESS self DB + backend message catalogue 5 passed, tsc/eslint/build green. Evidence `coordination/milestones/M58/evidence/s01_t002_20261221/close_self_clock.log`.
   - **2026-12-21 owner decisions (2/3) — fake-GPS signs:** a web page cannot read a phone's mock-location setting, so the server flags what it can check (migration 20270131_0380): IMPOSSIBLE_TRAVEL (>1 km at >70 m/s since the employee's previous fix), REPEATED_POSITION (same position to 1e-7 degrees), SITE_CENTRE_EXACT (<0.5 m from the configured centre), ACCURACY_TOO_GOOD (<2 m). A flagged check still counts; the punch keeps the flags (`gps_flags`, audit details), the reader shows "Location looks unusual", the daily report shows GPS_CHECK. Optional per-site `trusted_networks` (CIDR list; client IP via TRUSTED_PROXIES): a location check from another network is refused. Limit: a faked GPS sent from the site network with plausible movement is not detected. Tests: m58 DB 6 (new fake-GPS/network test), m38, m42, m52 authz 9, m52 tenancy 46 PASS; catalogue; tsc/eslint/build. Evidence `.../s01_t002_20261221/fake_gps_signals.log`.
   - **2026-12-21 owner decisions (3/3) — readers bound to a device:** migration 20270201_0390. HR (hr.edit) makes a one-time 8-character pairing code (15 min) per reader; the gate device signs in with a hr.attendance_scan account, types it on `/dashboard/hr/attendance-reader` and gets a device key (stored only as SHA-256; shown once, kept in the browser). A reader with no paired device records nothing (409); a paired reader refuses scans without its key (403). Re-pairing replaces the device, Unpair removes it; pairing code / paired / unpaired are audited. HR list shows Paired: <device> or Not paired. IT guide with the data to collect per reader and the pairing steps: `docs/ATTENDANCE_READER_IT_GUIDE.md`. Tests: m58 DB 7 (new device-binding test: unpaired, RBAC, wrong/used/expired/other-company code, missing/foreign key, re-pair, unpair, audit), m38, m42, m52 authz 9, m52 tenancy 46 PASS; no-DB 2830 passed; tsc/eslint/build. Evidence `.../s01_t002_20261221/reader_device_binding.log`. Still open: walk re-run of the void list / reader retry / pairing (LM-3 a11y step to pair first), physical reader on site.
+  - **2026-12-21 browser re-run and issue #3:** persona walk on a fresh DB (en/sw/tr x desktop/mobile): new flow M58-GATE 6/6 PASS (HR pairing code -> reader pairs the device -> fresh GPS fix -> scan whose first answer is dropped, retry returns the same punch -> void request waits for approval); a11y of the pairing form and LM-3 6/6 each, axe 0 (`coordination/milestones/M52/gate/rescore27_fix_4b139d19/`, `coordination/milestones/M58/gate/M58_GATE.md`). GitHub issue #3 closed on the owner's instruction. Left: physical reader and real site (owner/IT).
 
 ---
 

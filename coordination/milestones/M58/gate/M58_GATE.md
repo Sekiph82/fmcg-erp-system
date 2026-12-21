@@ -29,7 +29,17 @@ Verdict: PASS WITH FIXES. Items and outcome:
 - No-DB suite: 2469 passed, 1090 skipped.
 - Frontend: tsc clean; eslint 0 errors (1 pre-existing `<img>` warning); `test:i18n` 5/5; `next build` compiled.
 
-## Not re-run / honest limits
-- The browser walkthrough was not re-run for the two changed UI cells (void list in Exceptions, reader retry key). They are covered by the API DB test and the build only.
-- No physical reader, real site, or factory validation. GPS is supporting evidence; spoofed device location is not detected.
-- GitHub issue #3 stays open: the owner closes it after acceptance.
+## Owner decisions 2026-12-21 and browser re-run
+
+- GPS-less ESS self clock-in closed (410 with the way to the gate); server-side fake-GPS signs (impossible travel, repeated
+  position, exact site centre, too-good accuracy, optional site network); each reader bound to one paired device
+  (`docs/ATTENDANCE_READER_IT_GUIDE.md` lists what IT needs to pair a real reader). See TASKS.md M58.S01.T002 (1/3..3/3).
+- Browser re-run (persona walk, fresh DB, en/sw/tr x desktop/mobile, `coordination/milestones/M52/gate/rescore27_fix_4b139d19/`):
+  flow M58-GATE 6/6 PASS: HR makes a pairing code, the reader page pairs the device, the employee sends a fresh fix, the first scan
+  answer is dropped on purpose and the retry returns the same punch id, HR asks for a void and it waits for approval. a11y of the
+  reader pairing form and LM-3 (paired reader, barcode input): 6/6 cells each, axe 0, contrast 0.
+
+## Honest limits
+- No physical reader, real site, or factory validation: owner/IT item when a site exists (pairing steps in the IT guide).
+- GPS is supporting evidence; a web page cannot read a phone's mock-location setting, so only the server-side signs above are checked.
+- GitHub issue #3 closed 2026-12-21 after the browser re-run (owner instruction "sonra issue 3 kapat. tarayici testinden sonra").

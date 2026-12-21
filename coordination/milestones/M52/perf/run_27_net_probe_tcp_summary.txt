@@ -1,0 +1,2 @@
+{"probe": "pg_tcp", "n": 5518, "slow": 0, "worst_ms": 16.0}
+{"probe": "redis_tcp", "n": 5517, "slow": 0, "worst_ms": 16.0}
