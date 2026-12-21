@@ -66,6 +66,7 @@ async def test_push_privacy_idempotency_status_quiet_hours_and_retry():
         assert out == {"sent": 1, "failed": 1, "removed": 1, "held": 0}
         (name, payload, _), = seen
         assert name == "ok" and payload["title"] == wp.GENERIC["title"] and payload["body"] == wp.GENERIC["body"]
+        assert payload["generic"] is True   # the service worker shows this text in the phone's language
         assert "SYNTH" not in json.dumps(payload) and "Duka" not in json.dumps(payload) and payload["tag"] == tag
         rows = {d.status: d for d in (await db.execute(select(WebPushDelivery).where(WebPushDelivery.tag == tag))).scalars()}
         assert set(rows) == {"accepted", "failed", "gone"} and payload["receipt"].endswith(f"/api/v1/public/push/receipt/{rows['accepted'].id}")

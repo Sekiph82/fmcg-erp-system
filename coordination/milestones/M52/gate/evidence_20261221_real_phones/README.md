@@ -40,12 +40,19 @@ in English on the Turkish screen. It now goes through the translation catalogue:
 is renamed "POVU test SSO" (`seed_personas.seed_saml`, which reuses the old row). In production the button shows only when a
 company sets up SAML, and it carries that company's IdP name.
 
-### Gaps the phone screens showed (not fixed in this commit)
-- **Lock-screen push text:** it is English on a Turkish phone ("You have a new notification. Open POVU to read it.";
-  `GENERIC` in `web_push_service`).
-- **Untranslated dashboard and bell texts:** the dashboard "Bugünkü işlerim" items ("Orders waiting for confirmation",
-  "Payroll runs to approve", ...) and the bell's error "Notifications are blocked for this site." (thrown in `webPush.ts`).
-- **CONNECT order status:** the order status shows the ERP's code (`Durum: DRAFT`) on a Turkish screen.
+### Gaps the phone screens showed: fixed (`i18n_fixes/`)
+- **Lock-screen push text:** the server marks the push text without a preview as `generic`. The service worker
+  (`frontend/public/sw.js`) shows it in the phone's language: "Yeni bir bildiriminiz var. Okumak için POVU'yu açın." on a
+  Turkish phone, with the English text as the fallback.
+  - Checked by `frontend/e2e/sw-generic-push-check.mjs` (5/5) and the push DB tests.
+  - Not yet seen on a lock screen: the ERP on Android now needs the https test CA, which is not installed there.
+- **Dashboard "Bugünkü işlerim" items:** shown through the API-text catalogue (`txApi`, `backend_messages.json`, 11 items,
+  sw + tr). The iPhone run checks "Onay bekleyen siparişler".
+- **Bell error:** "Notifications are blocked for this site." goes through `tx()` (`staff_ui.json`, sw + tr).
+- **CONNECT order status:** the ERP codes are shown in words (`orders.st.*`, `invoice.st.*` in `connect/app/src/i18n.ts`), for
+  example "Durum: Onay bekliyor" for `DRAFT`. The Android ordering run checks it.
+- **Reruns after the fixes:** Android CONNECT ordering 5/5 (`i18n_fixes/android_connect_orders/`), iPhone 9/9
+  (`i18n_fixes/iphone/`). The tests are listed in `i18n_fixes/checks.log`.
 
 ## POVU CONNECT on Android — chat: 4/4 PASS (`android_connect/`)
 

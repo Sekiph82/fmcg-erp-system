@@ -1,0 +1,76 @@
+{
+ "device": {
+  "model": "iPhone17,3",
+  "ios": "27.2.1",
+  "driver": "Web Inspector (no Remote Automation)",
+  "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1"
+ },
+ "erp": "https://192.168.1.194:3443",
+ "connect": "https://192.168.1.194:8443",
+ "at": "2026-12-21T12:45:07.865878+00:00",
+ "results": [
+  {
+   "step": "erp_login_password_2fa",
+   "status": "PASS",
+   "detail": "signed in with password + authenticator code, app language tr",
+   "ms": 5781,
+   "shot": "01_erp_login_password_2fa.png"
+  },
+  {
+   "step": "erp_dashboard_mobile_layout",
+   "status": "PASS",
+   "detail": "viewport 393 px, no horizontal overflow, touch points 5; work item shown as 'Onay bekleyen sipari\u015fler'",
+   "ms": 278,
+   "shot": "02_erp_dashboard_mobile_layout.png"
+  },
+  {
+   "step": "erp_orders_list",
+   "status": "PASS",
+   "detail": "100 order rows shown",
+   "ms": 2275,
+   "shot": "03_erp_orders_list.png"
+  },
+  {
+   "step": "erp_order_create",
+   "status": "PASS",
+   "detail": "database row: PH-IOS-98A1C715 DRAFT Real phone iPhone17,3",
+   "ms": 1296,
+   "shot": "04_erp_order_create.png"
+  },
+  {
+   "step": "erp_order_visible_in_list",
+   "status": "PASS",
+   "detail": "PH-IOS-98A1C715 listed",
+   "ms": 2256,
+   "shot": "05_erp_order_visible_in_list.png"
+  },
+  {
+   "step": "connect_partner_phone_sign_in",
+   "status": "PASS",
+   "detail": "partner signed in by SMS code in Safari, app language tr",
+   "ms": 6897,
+   "shot": "06_connect_partner_phone_sign_in.png"
+  },
+  {
+   "step": "connect_orders_catalogue_quote_place",
+   "status": "PASS",
+   "detail": "catalogue with account prices, quote KES 8,640.00, order placed; database row: WEB-261221-2BAC84A3EF DRAFT 2 lines, value KES 8640.0000000",
+   "ms": 3205,
+   "shot": "07_connect_orders_catalogue_quote_place.png"
+  },
+  {
+   "step": "connect_order_in_my_orders",
+   "status": "PASS",
+   "detail": "WEB-261221-2BAC84A3EF listed under Sipari\u015flerim",
+   "ms": 770,
+   "shot": "08_connect_order_in_my_orders.png"
+  },
+  {
+   "step": "connect_chat_with_laptop",
+   "status": "PASS",
+   "detail": "invitation accepted; message from the iPhone reached B (text); B's reply shown on the iPhone",
+   "ms": 13240,
+   "shot": "09_connect_chat_with_laptop.png"
+  }
+ ]
+}

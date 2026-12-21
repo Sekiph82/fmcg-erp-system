@@ -1,5 +1,6 @@
 // Web Push for the installed app (M37.S03.T001): subscribe this browser with the server's VAPID key.
 import { apiClient } from "@/lib/api";
+import { tx } from "@/lib/i18n/core";
 
 const toBytes = (b64: string) => {
   const s = atob((b64 + "=".repeat((4 - (b64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
@@ -17,7 +18,7 @@ export async function pushState(): Promise<"unsupported" | "denied" | "on" | "of
 }
 
 export async function enablePush(): Promise<void> {
-  if ((await Notification.requestPermission()) !== "granted") throw new Error("Notifications are blocked for this site.");
+  if ((await Notification.requestPermission()) !== "granted") throw new Error(tx("Notifications are blocked for this site."));
   const reg = await navigator.serviceWorker.ready;
   const { public_key } = (await apiClient.get<{ public_key: string }>("/api/v1/mobile/push/public-key")).data;
   const sub = (await reg.pushManager.getSubscription())

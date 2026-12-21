@@ -1,0 +1,30 @@
+base 1de3f1cd + working tree (this commit)
+
+== test_m37_s03_t001_web_push_db.py on fmcg_m37_s03_t001_0f5d905857744ecd6d22b57a (from m74_tmpl, head 20270129_0360)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 3 warnings in 5.12s
+== test_m54_web_push_delivery_db.py on fmcg_m54_push_0f5d905857744ecd6d22b57a
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 77 warnings in 14.54s
+== test_m52_backend_message_catalog.py
+4 passed in 4.42s
+
+== frontend tsc
+exit 0
+== frontend eslint
+exit 0
+== i18n-report
+exit 0
+== frontend next build (.next-phone, NEXT_PUBLIC_API_URL=https://192.168.1.194:3443)
+next build exit 0
+== connect app: npx tsc --noEmit -> exit 0; npm run build (VITE_ERP_URL=https://192.168.1.194:3443) -> exit 0
+== node frontend/e2e/sw-generic-push-check.mjs
+PASS tr-TR,en-US generic=true -> "Yeni bir bildiriminiz var. Okumak için POVU'yu açın."
+PASS sw-KE generic=true -> "Una arifa mpya. Fungua POVU uisome."
+PASS en-GB generic=true -> "You have a new notification. Open POVU to read it."
+PASS de-DE generic=true -> "You have a new notification. Open POVU to read it."
+PASS tr-TR generic=false -> "Preview text the person turned on"
+TOTAL 5 PASS / 0 FAIL
+== backend no-DB suite
+2830 passed, 1355 skipped, 20156 warnings in 322.67s (0:05:22)
+exit 0

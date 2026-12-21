@@ -46,7 +46,7 @@ try {
   await submit.dblclick();
   await page.getByRole("heading", { name: /Order placed:/ }).waitFor();
   const placed = (await page.getByRole("heading", { name: /Order placed:/ }).textContent()).replace("Order placed:", "").trim();
-  check(`ERP order number shown (${placed}), status DRAFT until POVU confirms`, /^WEB-/.test(placed) && await page.getByText("Status: DRAFT").isVisible());
+  check(`ERP order number shown (${placed}), status DRAFT shown as "Waiting for confirmation" until POVU confirms`, /^WEB-/.test(placed) && await page.getByText("Status: Waiting for confirmation").isVisible());
   if (shots) await page.screenshot({ path: `${shots}/T002_connect_order_placed.png` });
   await page.getByRole("button", { name: "My orders" }).click();
   await page.getByText(placed).waitFor();

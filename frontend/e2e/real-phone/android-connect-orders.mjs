@@ -69,7 +69,7 @@ await step("catalogue_with_account_prices", async () => {
   await press(page.getByRole("button", { name: T("tab.orders") }).first());
   await press(page.getByRole("button", { name: T("orders.new") }).first());
   await typeIn(page.getByRole("searchbox", { name: T("orders.search") }), SFX);
-  await page.getByText("POVU Safi dish liquid 500 ml").waitFor({ timeout: 30000 });
+  await page.getByText("POVU Safi dish liquid 500 ml").first().waitFor({ timeout: 30000 });   // also listed under earlier orders
   const body = await page.locator("body").innerText();
   if (!/150[.,]00/.test(body) || !/220[.,]00/.test(body)) throw new Error("account prices KES 150 / 220 not shown");
   return "ERP catalogue shown with the account's prices (KES 150.00, KES 220.00)";
@@ -92,7 +92,9 @@ await step("order_placed_in_erp", async () => {
   placed = (await h.textContent()).replace(T("orders.placed"), "").trim();
   const row = sql(`select order_no || ' ' || status || ' ' || (select count(*) || ' lines, value KES ' || sum(l.ordered_quantity * l.unit_price) from so_lines l where l.so_id = o.id) from sales_orders o where order_no = '${placed.replace(/'/g, "")}'`);
   if (!row) throw new Error(`order ${placed} not found in the ERP database`);
-  return `ERP order ${placed}; database row: ${row}`;
+  const shown = `${T("orders.status")}: ${T("orders.st.DRAFT")}`;   // the ERP's status code in the app's language, not "DRAFT"
+  if (!(await page.locator("body").innerText()).includes(shown)) throw new Error(`status not shown as "${shown}"`);
+  return `ERP order ${placed}; shown "${shown}"; database row: ${row}`;
 });
 await step("order_in_my_orders", async () => {
   await press(page.getByRole("button", { name: T("orders.mine") }).first());

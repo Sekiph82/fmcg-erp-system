@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@vector-im/compound-web";
 import { BASE_URL, getClient } from "./matrix";
-import { t, useLang } from "./i18n";
+import { t, tCode, useLang } from "./i18n";
 import VehicleMap from "./VehicleMap";
 
 const API = `${BASE_URL}/erp-api/api/v1/portal-self`;
@@ -110,7 +110,7 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
           <ul className="order-list">{orders.map((o) => (
             <li key={o.id}><button className="card order-row" onClick={() => run(async () => { setDetail(await call<Detail>(`orders/${o.id}`)); setView("detail"); })}>
               <strong>{o.order_no}</strong>
-              <span>{t("orders.status")}: {status(o.status)} · {t("orders.delivery")}: {o.requested_delivery_date}</span>
+              <span>{t("orders.status")}: {tCode("orders.st.", status(o.status))} · {t("orders.delivery")}: {o.requested_delivery_date}</span>
               <span className="muted">{money(o.currency, o.total)}</span></button></li>))}</ul>)}
       </>)}
       {view === "new" && (<>
@@ -172,7 +172,7 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
               onClick={() => run(async () => { await call(`orders/${detail.id}/pay-mpesa`, {}); setInfo(t("orders.payPrompt")); setDetail(await call<Detail>(`orders/${detail.id}`)); })}>{t("orders.payMpesa")}</Button>}
           </>)}
           {detail.invoices.map((i) => (
-            <span key={i.id}>{t("orders.invoice")} {i.invoice_no} · {status(i.status)} {money(detail.currency, i.total_amount)}
+            <span key={i.id}>{t("orders.invoice")} {i.invoice_no} · {tCode("invoice.st.", status(i.status))} {money(detail.currency, i.total_amount)}
               {!["PAID", "CANCELLED", "DRAFT"].includes(status(i.status)) && <button className="link" disabled={busy}
                 onClick={async () => {
                   const w = window.open("", "_blank"); if (w) w.opener = null;   // opened on the tap: phones block later pop-ups
@@ -195,7 +195,7 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
       {view === "done" && placed && (
         <div className="card" role="status">
           <h2>{t("orders.placed")} {placed.order_no}</h2>
-          <span>{t("orders.status")}: {status(placed.status)}</span>
+          <span>{t("orders.status")}: {tCode("orders.st.", status(placed.status))}</span>
           {placed.total !== null && placed.currency && <span>{t("orders.total")}: {money(placed.currency, placed.total)}</span>}
           <span className="muted">{t("orders.next")}</span>
           <Button size="md" kind="primary" onClick={() => setView("list")}>{t("orders.mine")}</Button>

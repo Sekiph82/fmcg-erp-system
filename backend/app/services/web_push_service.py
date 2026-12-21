@@ -113,6 +113,7 @@ def _subject() -> str:
 
 
 GENERIC = {"title": "POVU ERP", "body": "You have a new notification. Open POVU to read it."}
+# "generic": the service worker (frontend/public/sw.js) shows this text in the phone's language; the English above is the fallback
 MAX_ATTEMPTS = 3
 
 
@@ -159,7 +160,7 @@ async def send_to_users(db: AsyncSession, user_ids: Iterable[str], message: dict
     tag = str(message.get("tag") or uuid.uuid4())[:100]
     full = {"title": str(message.get("title") or GENERIC["title"])[:120], "body": str(message.get("body") or "")[:1000]}
     rows = [{"id": uuid.uuid4(), "subscription_id": s.id, "user_id": s.user_id, "tag": tag, "critical": bool(message.get("critical")),
-             "payload": json.dumps({**(full if s.user_id in preview else GENERIC), "url": message.get("url") or "/dashboard", "tag": tag},
+             "payload": json.dumps({**(full if s.user_id in preview else {**GENERIC, "generic": True}), "url": message.get("url") or "/dashboard", "tag": tag},
                                    ensure_ascii=False)} for s in subs]
     new = (await db.execute(insert(WebPushDelivery).values(rows).on_conflict_do_nothing(constraint="uq_web_push_delivery")
                             .returning(WebPushDelivery.id))).scalars().all()

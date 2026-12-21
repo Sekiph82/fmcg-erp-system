@@ -16875,7 +16875,8 @@
   "Simulation (no provider contacted)": "Simulation (no provider contacted)",
   "Provider answered": "Provider answered",
   "Inside the ERP (no outside provider)": "Inside the ERP (no outside provider)",
-  "Not yet accepted on a live account": "Not yet accepted on a live account"
+  "Not yet accepted on a live account": "Not yet accepted on a live account",
+  "Notifications are blocked for this site.": "Notifications are blocked for this site."
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33753,7 +33754,8 @@
   "Simulation (no provider contacted)": "Uigaji (hakuna mtoa huduma aliyewasiliana)",
   "Provider answered": "Mtoa huduma alijibu",
   "Inside the ERP (no outside provider)": "Ndani ya ERP (hakuna mtoa huduma wa nje)",
-  "Not yet accepted on a live account": "Bado haijakubaliwa kwenye akaunti halisi"
+  "Not yet accepted on a live account": "Bado haijakubaliwa kwenye akaunti halisi",
+  "Notifications are blocked for this site.": "Arifa zimezuiwa kwa tovuti hii."
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -50631,6 +50633,7 @@
   "Simulation (no provider contacted)": "Simülasyon (sağlayıcıya bağlanılmadı)",
   "Provider answered": "Sağlayıcı yanıt verdi",
   "Inside the ERP (no outside provider)": "ERP içinde (dış sağlayıcı yok)",
-  "Not yet accepted on a live account": "Henüz canlı hesapta kabul edilmedi"
+  "Not yet accepted on a live account": "Henüz canlı hesapta kabul edilmedi",
+  "Notifications are blocked for this site.": "Bu site için bildirimler engellendi."
  }
 }

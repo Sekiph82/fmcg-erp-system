@@ -12,6 +12,7 @@ import { MpesaSection } from "@/components/dashboard/MpesaSection";
 import { SectionCard, StatusPill } from "@/components/dashboard/SectionCard";
 import { Sparkline } from "@/components/dashboard/Sparkline";
 import { useI18n } from "@/lib/i18n";
+import { txApi } from "@/lib/i18n/core";
 
 export default function DashboardPage() {
   const { user, getFirstAllowedRoute, hasExactPermission } = useAuth();
@@ -87,7 +88,7 @@ export default function DashboardPage() {
             {work.map((w) => (
               <li key={w.key}>
                 <Link href={w.href} className="flex items-center justify-between gap-3 rounded-lg bg-white border px-3 py-2 hover:border-indigo-400">
-                  <span className="text-sm text-gray-800">{w.label}</span>
+                  <span className="text-sm text-gray-800">{txApi(w.label)}</span>
                   <span className="min-w-8 text-center rounded-full bg-indigo-600 px-2 py-0.5 text-sm font-semibold text-white">{w.count}</span>
                 </Link>
               </li>))}

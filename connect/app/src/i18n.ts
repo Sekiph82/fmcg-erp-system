@@ -282,6 +282,23 @@ const STRINGS = {
   "orders.stage.on_the_way": { en: "On the way", sw: "Iko njiani", tr: "Yolda" },
   "orders.stage.delivered": { en: "Delivered", sw: "Imefikishwa", tr: "Teslim edildi" },
   "orders.stage.cancelled": { en: "Cancelled", sw: "Imeghairiwa", tr: "İptal edildi" },
+  "orders.st.DRAFT": { en: "Waiting for confirmation", sw: "Inasubiri uthibitisho", tr: "Onay bekliyor" },
+  "orders.st.CONFIRMED": { en: "Confirmed", sw: "Imethibitishwa", tr: "Onaylandı" },
+  "orders.st.ALLOCATED": { en: "Being prepared", sw: "Inaandaliwa", tr: "Hazırlanıyor" },
+  "orders.st.PICKING": { en: "Being prepared", sw: "Inaandaliwa", tr: "Hazırlanıyor" },
+  "orders.st.SHIPPED": { en: "On the way", sw: "Iko njiani", tr: "Yolda" },
+  "orders.st.INVOICED": { en: "Invoiced", sw: "Ankara imetolewa", tr: "Faturalandı" },
+  "orders.st.CANCELLED": { en: "Cancelled", sw: "Imeghairiwa", tr: "İptal edildi" },
+  "orders.st.PENDING": { en: "Waiting for acceptance", sw: "Inasubiri kukubaliwa", tr: "Kabul bekliyor" },
+  "orders.st.ACCEPTED": { en: "Accepted", sw: "Imekubaliwa", tr: "Kabul edildi" },
+  "orders.st.REJECTED": { en: "Declined", sw: "Imekataliwa", tr: "Reddedildi" },
+  "orders.st.DELIVERED": { en: "Delivered", sw: "Imefikishwa", tr: "Teslim edildi" },
+  "invoice.st.DRAFT": { en: "Draft", sw: "Rasimu", tr: "Taslak" },
+  "invoice.st.ISSUED": { en: "Issued", sw: "Imetolewa", tr: "Kesildi" },
+  "invoice.st.PARTIALLY_PAID": { en: "Partly paid", sw: "Imelipwa sehemu", tr: "Kısmen ödendi" },
+  "invoice.st.PAID": { en: "Paid", sw: "Imelipwa", tr: "Ödendi" },
+  "invoice.st.OVERDUE": { en: "Overdue", sw: "Imechelewa", tr: "Vadesi geçti" },
+  "invoice.st.CANCELLED": { en: "Cancelled", sw: "Imeghairiwa", tr: "İptal edildi" },
   "orders.eta": { en: "Expected", sw: "Inatarajiwa", tr: "Tahmini teslim" },
   "orders.arrives": { en: "Estimated arrival", sw: "Muda unaotarajiwa kufika", tr: "Tahmini varış" },
   "orders.stopsBefore": { en: "{n} stop(s) before yours", sw: "Vituo {n} kabla ya chako", tr: "Sizden önce {n} durak" },
@@ -328,6 +345,8 @@ let lang: Lang = pick();
 const subs = new Set<() => void>();
 
 export const t = (k: Key): string => STRINGS[k][lang] ?? STRINGS[k].en;
+/** A code from the server (an order status, say) in words: the string for prefix + code, or the code itself when there is none. */
+export const tCode = (prefix: string, code: string): string => (prefix + code) in STRINGS ? t((prefix + code) as Key) : code;
 export const getLang = () => lang;
 export const setLang = (l: Lang) => { lang = l; localStorage.setItem("povu.connect.lang", l); document.documentElement.lang = l; subs.forEach((f) => f()); };
 export const useLang = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => lang);

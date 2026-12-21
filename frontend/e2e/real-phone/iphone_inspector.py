@@ -32,6 +32,7 @@ PW, SEED = E["M52_PERSONA_PASSWORD"], E["M52_PERSONA_TOTP_SEED"]
 OUT.mkdir(parents=True, exist_ok=True)
 ROOT = Path(__file__).resolve().parents[3]
 CAT = json.loads((ROOT / "frontend/src/lib/i18n/messages/staff_ui.json").read_text(encoding="utf-8"))
+API_CAT = json.loads((ROOT / "frontend/src/lib/i18n/messages/backend_messages.json").read_text(encoding="utf-8"))
 CX = {m[0]: {"en": m[1], "sw": m[2], "tr": m[3]} for m in re.findall(
     r'"([\w.]+)": \{ en: "([^"]*)", sw: "([^"]*)", tr: "([^"]*)" \}', (ROOT / "connect/app/src/i18n.ts").read_text(encoding="utf-8"))}
 LOC = {"erp": "en", "cx": "en"}
@@ -196,7 +197,12 @@ async def main():
         if w[1] > w[0] + 1:
             raise AssertionError(f"page wider than the screen: {w[1]} > {w[0]}")
         device["user_agent"] = w[3]
-        return f"viewport {w[0]} px, no horizontal overflow, touch points {w[2]}"
+        queue = "Orders waiting for confirmation"   # a "my work today" item: an English text from the API, shown in the app's language
+        shown = API_CAT.get(LOC["erp"], {}).get(queue, queue)
+        await text_wait(shown, 30)
+        if LOC["erp"] != "en" and queue in await js("document.body.innerText"):
+            raise AssertionError(f"dashboard work item still in English: {queue!r}")
+        return f"viewport {w[0]} px, no horizontal overflow, touch points {w[2]}; work item shown as {shown!r}"
 
     async def erp_orders():
         await goto(f"{ERP}/dashboard/sales/orders")

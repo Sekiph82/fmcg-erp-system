@@ -60,9 +60,18 @@ self.addEventListener("fetch", (event) => {
 
 
 // Web Push (M37.S03.T001): show the message; a tap opens (or focuses) the app at its link.
+// The lock-screen text without a preview ("generic" from the server), in the phone's language; the server's English is the fallback.
+const GENERIC_BODY = {
+  sw: "Una arifa mpya. Fungua POVU uisome.",
+  tr: "Yeni bir bildiriminiz var. Okumak için POVU'yu açın.",
+};
+const phoneLang = () => ((self.navigator.languages || [self.navigator.language || "en"]).map((l) => String(l).slice(0, 2).toLowerCase())
+  .find((l) => l === "en" || GENERIC_BODY[l]) || "en");
+
 self.addEventListener("push", (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) { data = { title: "POVU ERP", body: event.data ? event.data.text() : "" }; }
+  if (data.generic && GENERIC_BODY[phoneLang()]) data.body = GENERIC_BODY[phoneLang()];
   event.waitUntil(self.registration.showNotification(data.title || "POVU ERP", {
     body: data.body || "", tag: data.tag || undefined, icon: "/icons/povu-icon-192.png", badge: "/icons/povu-icon-192.png",
     data: { url: data.url || "/dashboard", receipt: data.receipt },
