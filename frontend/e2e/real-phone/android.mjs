@@ -2,8 +2,8 @@
 // against the local ERP test stack on the disposable m52_walk DB. Synthetic POVU persona m52_owner only.
 // Every step is shown on the phone's real screen; the screenshot of each step is the phone's own screen (adb screencap).
 //   adb forward tcp:9222 localabstract:chrome_devtools_remote
-//   push steps also need chrome://flags/#unsafely-treat-insecure-origin-as-secure = the ERP and API origins (a service worker
-//   needs a secure origin; the LAN test address is plain http) and PUSH_SEND (see below)
+//   push steps need a secure origin for the service worker: the https test address with the test CA installed on the phone
+//   (or, on plain http, chrome://flags/#unsafely-treat-insecure-origin-as-secure = the ERP and API origins) and PUSH_SEND (see below)
 //   ERP_URL=http://<lan-ip>:3252 OUT=<dir> M52_PERSONA_PASSWORD=.. M52_PERSONA_TOTP_SEED=.. node e2e/real-phone/android.mjs
 import { chromium } from "playwright";
 import { createHmac } from "node:crypto";
@@ -26,7 +26,8 @@ let LOC = "en"; const L = (s) => (CAT[LOC] && CAT[LOC][s]) || s;
 // target into view, so the form bobs up and down and the click never sees a stable element: close the keyboard first
 const press = async (loc) => { await loc.page().evaluate(() => document.activeElement && document.activeElement.blur()); await loc.page().waitForTimeout(500); await loc.click({ timeout: 30000 }); };
 const results = []; let n = 0;
-const shot = (name) => { const f = `${String(++n).padStart(2, "0")}_${name}.png`; fs.writeFileSync(path.join(OUT, f), adb("exec-out", "screencap", "-p")); return f; };
+const screencap = () => { try { return adb("exec-out", "screencap", "-p"); } catch { return adb("exec-out", "screencap", "-p"); } };   // one retry: adb drops a capture now and then
+const shot = (name) => { const f = `${String(++n).padStart(2, "0")}_${name}.png`; fs.writeFileSync(path.join(OUT, f), screencap()); return f; };
 async function step(name, fn) {
   const t0 = Date.now();
   try { const detail = await fn(); results.push({ step: name, status: "PASS", detail: detail || "", ms: Date.now() - t0, shot: shot(name) }); }
@@ -45,12 +46,12 @@ const tag = `PH-AND-${Date.now().toString(36).toUpperCase()}`;
 await step("login_password_2fa", async () => {
   await ctx.clearCookies();
   await page.goto(`${ERP}/login`, { waitUntil: "load", timeout: 120000 }); await page.waitForTimeout(1500);
-  await page.getByTestId("login-username").click(); await page.getByTestId("login-username").pressSequentially("m52_owner", { delay: 30 });
-  await page.getByTestId("login-password").click(); await page.getByTestId("login-password").pressSequentially(PW, { delay: 20 });
+  await press(page.getByTestId("login-username")); await page.getByTestId("login-username").pressSequentially("m52_owner", { delay: 30 });
+  await press(page.getByTestId("login-password")); await page.getByTestId("login-password").pressSequentially(PW, { delay: 20 });
   await page.getByTestId("login-password").press("Enter");   // the Go key of the keyboard
   await page.waitForURL(/\/auth\/2fa|\/dashboard/, { timeout: 60000 });
   if (/\/auth\/2fa/.test(page.url())) {
-    await page.waitForTimeout(800); await page.locator("#code").click(); await page.locator("#code").pressSequentially(totp(SEED), { delay: 40 });
+    await page.waitForTimeout(800); await press(page.locator("#code")); await page.locator("#code").pressSequentially(totp(SEED), { delay: 40 });
     await page.locator("#code").press("Enter"); await page.waitForURL(/\/dashboard/, { timeout: 60000 });
   }
   await page.waitForLoadState("networkidle").catch(() => {});
@@ -141,8 +142,12 @@ if (process.env.PUSH_SEND) {
     const st = await waitStatus(["shown", "clicked"], 60000);
     const shade = adb("shell", "dumpsys", "notification", "--noredact").toString();
     if (!/pkg=com\.android\.chrome[\s\S]{0,4000}POVU ERP/.test(shade)) throw new Error("no POVU ERP notification from Chrome in the phone's notification list");
+    // preview is off: the lock-screen text is the generic one, which the service worker shows in the phone's language
+    const sw = fs.readFileSync(new URL("../../public/sw.js", import.meta.url), "utf8");
+    const generic = (sw.match(new RegExp(`\\b${LOC}: "([^"]+)"`)) || [])[1] || "You have a new notification. Open POVU to read it.";
+    if (!shade.includes(generic)) throw new Error(`the notification text is not the generic text in the phone's language: ${JSON.stringify(generic)}`);
     adb("shell", "cmd", "statusbar", "expand-notifications"); await page.waitForTimeout(1500);
-    return `sender ${out}; delivery ${st}; notification in the phone's notification list`;
+    return `sender ${out}; delivery ${st}; notification in the phone's notification list, text "${generic}"`;
   });
   await step("push_tapped_in_shade", async () => {
     await tapText(/POVU ERP/); const st = await waitStatus(["clicked"], 30000);

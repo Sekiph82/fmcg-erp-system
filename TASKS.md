@@ -93,7 +93,8 @@ M60.S01 ones carry a dated status (closed / still open) since INT-R030.
     these gates: iOS Web Push (home-screen install + a person's tap), CONNECT calls on phones, mobile-network runs. Safari Remote
     Automation is not used on the owner's iPhone (each Safari automation session disturbed other apps on the phone).
     Translation gaps the phones showed, fixed 2026-12-21: lock-screen push text in the phone's language, dashboard work items,
-    bell push error, CONNECT order/invoice status words (`evidence_20261221_real_phones/i18n_fixes/`).
+    bell push error, CONNECT order/invoice status words (`evidence_20261221_real_phones/i18n_fixes/`). Turkish lock-screen text
+    seen on the real Android over https with the owner-approved test CA (ERP + FCM push 8/8).
   - M57.S04 three-app gate (T001, T002): needs the real FormuLab, PackLab and Brand Vault servers.
   - M58.S01.T002 `[v]`: browser re-run of the void list / reader retry, physical reader on site; GitHub issue #3 left for owner acceptance.
 - **Code done and tested, waiting for live commissioning (owner):** M60.S02.T001 owner checklist (accounts, credentials, hardware,

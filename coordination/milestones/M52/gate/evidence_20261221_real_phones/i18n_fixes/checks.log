@@ -28,3 +28,4 @@ TOTAL 5 PASS / 0 FAIL
 == backend no-DB suite
 2830 passed, 1355 skipped, 20156 warnings in 322.67s (0:05:22)
 exit 0
+eslint exit 0

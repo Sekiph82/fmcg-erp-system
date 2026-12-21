@@ -45,7 +45,12 @@ company sets up SAML, and it carries that company's IdP name.
   (`frontend/public/sw.js`) shows it in the phone's language: "Yeni bir bildiriminiz var. Okumak için POVU'yu açın." on a
   Turkish phone, with the English text as the fallback.
   - Checked by `frontend/e2e/sw-generic-push-check.mjs` (5/5) and the push DB tests.
-  - Not yet seen on a lock screen: the ERP on Android now needs the https test CA, which is not installed there.
+  - Seen on the real Android phone (`i18n_fixes/android_erp_push_https/`, 8/8). The owner approved installing the test CA
+    "FMCG ERP local test CA (192.168.1.194 only)" as a user CA on the phone, so the ERP runs on `https://192.168.1.194:3443`.
+    FCM delivered the push and the notification shade shows "Yeni bir bildiriminiz var. Okumak için POVU'yu açın." (step 07).
+    The delivery receipt reached `shown`, then `clicked`.
+  - With the CA installed, "ERP'de aç" in CONNECT works on Android: the CONNECT bundle links to `https://192.168.1.194:3443`
+    (no `localhost:3000` left), and Chrome opens that address without a certificate warning (login step of the same run).
 - **Dashboard "Bugünkü işlerim" items:** shown through the API-text catalogue (`txApi`, `backend_messages.json`, 11 items,
   sw + tr). The iPhone run checks "Onay bekleyen siparişler".
 - **Bell error:** "Notifications are blocked for this site." goes through `tx()` (`staff_ui.json`, sw + tr).
