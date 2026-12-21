@@ -9,9 +9,12 @@ person. Each punch updates the existing HR and ESS daily attendance rows; overti
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import ipaddress
 import math
 import re
+import secrets
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Optional
@@ -277,6 +280,67 @@ async def record_location(db: AsyncSession, emp, lat: float, lng: float, accurac
     return {"site": site.name, "expires_at": ev.expires_at.isoformat(), "seconds": int(EVIDENCE_TTL.total_seconds())}
 
 
+# ── reader device pairing (M58.S01.T002, owner 2026-12-21) ─────────────────────
+
+PAIRING_TTL = timedelta(minutes=15)
+PAIR_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"   # no 0/O, 1/I/L: read aloud and typed at the gate
+
+
+def _sha(v: str) -> str:
+    return hashlib.sha256(v.encode()).hexdigest()
+
+
+async def start_pairing(db: AsyncSession, term: AttendanceTerminal, user) -> dict:
+    """A one-time code (15 minutes) that pairs the next device to this reader. The current device keeps working until then."""
+    code = "".join(secrets.choice(PAIR_ALPHABET) for _ in range(8))
+    term.pairing_code_hash = _sha(code)
+    term.pairing_expires_at = func.now() + PAIRING_TTL
+    await db.flush()
+    await db.refresh(term, attribute_names=["pairing_expires_at"])
+    await log_event(db, event_type="ATTENDANCE_READER_PAIRING_CODE", actor_id=user.id, actor_email=getattr(user, "email", None),
+                    module="hr", target_type="attendance_terminal", target_id=str(term.id), target_name=term.name)
+    return {"code": f"{code[:4]}-{code[4:]}", "expires_at": term.pairing_expires_at.isoformat()}
+
+
+async def pair_device(db: AsyncSession, code: str, label: str, user) -> dict:
+    """The gate device types the code: it gets the reader's device key (shown once) and any earlier device is replaced."""
+    h = _sha(re.sub(r"[\s-]", "", code).upper())
+    term = (await db.execute(select(AttendanceTerminal).where(AttendanceTerminal.pairing_code_hash == h,
+                                                              AttendanceTerminal.pairing_expires_at > func.now())
+                             .with_for_update())).scalar_one_or_none()
+    if term is None:
+        raise HTTPException(404, "The pairing code is wrong or has expired. Ask HR for a new one.")
+    key = secrets.token_urlsafe(32)
+    term.device_key_hash, term.device_label, term.device_bound_by = _sha(key), label.strip(), user.id
+    term.device_bound_at = func.now()
+    term.pairing_code_hash = term.pairing_expires_at = None
+    await db.flush()
+    await db.refresh(term)
+    site = await db.get(AttendanceSite, term.site_id)
+    await log_event(db, event_type="ATTENDANCE_READER_PAIRED", actor_id=user.id, actor_email=getattr(user, "email", None),
+                    module="hr", target_type="attendance_terminal", target_id=str(term.id), target_name=term.name,
+                    details={"device": term.device_label})
+    return {"terminal": {**terminal_out(term), "site": site.name if site else None}, "device_key": key}
+
+
+async def unpair_device(db: AsyncSession, term: AttendanceTerminal, user) -> dict:
+    old = term.device_label
+    term.device_key_hash = term.device_label = term.device_bound_at = term.device_bound_by = None
+    term.pairing_code_hash = term.pairing_expires_at = None
+    await db.flush()
+    await log_event(db, event_type="ATTENDANCE_READER_UNPAIRED", actor_id=user.id, actor_email=getattr(user, "email", None),
+                    module="hr", target_type="attendance_terminal", target_id=str(term.id), target_name=term.name,
+                    details={"device": old})
+    return terminal_out(term)
+
+
+def check_device(term: AttendanceTerminal, device_key: Optional[str]) -> None:
+    if not term.device_key_hash:
+        raise HTTPException(409, "This reader is not paired with a device yet. Ask HR for a pairing code.")
+    if not device_key or not hmac.compare_digest(_sha(device_key), term.device_key_hash):
+        raise HTTPException(403, "This device is not the registered device for this reader.")
+
+
 # ── reader side ──────────────────────────────────────────────────────────────
 
 def punch_out(p: AttendancePunch, emp, card, site: AttendanceSite, replay: bool) -> dict:
@@ -288,7 +352,7 @@ def punch_out(p: AttendancePunch, emp, card, site: AttendanceSite, replay: bool)
             "gps_flags": [f for f in (p.gps_flags or "").split(",") if f]}
 
 
-async def scan(db: AsyncSession, terminal_id, code: str, request_id: Optional[str], user) -> dict:
+async def scan(db: AsyncSession, terminal_id, code: str, request_id: Optional[str], user, device_key: Optional[str] = None) -> dict:
     from app.models.hr import Employee, EmployeeBusinessCard, EmployeeStatus
     from app.services.business_card_service import is_live
 
@@ -298,6 +362,7 @@ async def scan(db: AsyncSession, terminal_id, code: str, request_id: Optional[st
     site = await db.get(AttendanceSite, term.site_id)
     if not term.is_active or site is None or not site.is_active:
         raise HTTPException(409, "This reader is switched off")
+    check_device(term, device_key)
     if request_id:
         # two copies of the same request (double tap, retry) queue here, so the second one sees the first one's punch
         await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"gate:{term.id}:{request_id}"})
@@ -503,7 +568,10 @@ def site_out(s: AttendanceSite) -> dict:
 
 def terminal_out(t: AttendanceTerminal) -> dict:
     return {"id": str(t.id), "site_id": str(t.site_id), "name": t.name, "direction": t.direction, "is_active": t.is_active,
-            "last_seen_at": t.last_seen_at.isoformat() if t.last_seen_at else None}
+            "last_seen_at": t.last_seen_at.isoformat() if t.last_seen_at else None,
+            "device_paired": bool(t.device_key_hash), "device_label": t.device_label,
+            "device_bound_at": t.device_bound_at.isoformat() if t.device_bound_at else None,
+            "pairing_expires_at": t.pairing_expires_at.isoformat() if t.pairing_expires_at else None}
 
 
 def exception_out(x: AttendanceException) -> dict:

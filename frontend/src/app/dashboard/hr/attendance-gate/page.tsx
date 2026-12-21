@@ -130,6 +130,11 @@ function Setup() {
   const addSite = useMutation({ mutationFn: () => gateApi.saveSite({ name: s.name, lat: +s.lat, lng: +s.lng, radius_m: +s.radius_m,
     max_accuracy_m: +s.max_accuracy_m, timezone: s.timezone, is_active: true, trusted_networks: s.trusted_networks }), onSuccess: ok, onError: (e) => setMsg(apiErrorMessage(e)) });
   const addTerm = useMutation({ mutationFn: () => gateApi.saveTerminal({ ...t, is_active: true }), onSuccess: ok, onError: (e) => setMsg(apiErrorMessage(e)) });
+  const [codes, setCodes] = useState<Record<string, { code: string; expires_at: string }>>({});
+  const makeCode = useMutation({ mutationFn: (id: string) => gateApi.pairingCode(id).then((r) => ({ id, r })),
+    onSuccess: ({ id, r }) => { setCodes((c) => ({ ...c, [id]: r })); qc.invalidateQueries({ queryKey: ["gate-terminals"] }); },
+    onError: (e) => setMsg(apiErrorMessage(e)) });
+  const unpair = useMutation({ mutationFn: (id: string) => gateApi.unpair(id), onSuccess: ok, onError: (e) => setMsg(apiErrorMessage(e)) });
   const toggle = useMutation({ mutationFn: (x: { id: string; site_id: string; name: string; direction: "IN" | "OUT"; is_active: boolean }) =>
     gateApi.saveTerminal({ site_id: x.site_id, name: x.name, direction: x.direction, is_active: !x.is_active }, x.id), onSuccess: ok,
     onError: (e) => setMsg(apiErrorMessage(e)) });
@@ -160,10 +165,19 @@ function Setup() {
         </select>
         <button className="px-3 py-1.5 rounded bg-indigo-600 text-white text-sm">{tx("Add reader")}</button>
       </form>
-      <ul className="text-sm">{terms.data?.map((x) => (
-        <li key={x.id} className="flex gap-3">
+      <ul className="text-sm space-y-1">{terms.data?.map((x) => (
+        <li key={x.id} className="flex flex-wrap gap-3">
           <span>{sites.data?.find((y) => y.id === x.site_id)?.name} · {x.name} · {x.direction === "IN" ? tx("Entry") : tx("Exit")} · {x.is_active ? tx("On") : tx("Off")}</span>
+          <span className={x.device_paired ? "text-green-700" : "text-amber-700"}>
+            {x.device_paired ? `${tx("Paired: {label}", { label: x.device_label ?? "" })}${x.device_bound_at ? ` (${new Date(x.device_bound_at).toLocaleDateString()})` : ""}` : tx("Not paired")}
+          </span>
           <button className="text-indigo-600" onClick={() => toggle.mutate(x)}>{x.is_active ? tx("Switch off") : tx("Switch on")}</button>
+          <button className="text-indigo-600" onClick={() => makeCode.mutate(x.id)} disabled={makeCode.isPending}>{tx("Pairing code")}</button>
+          {x.device_paired && <button className="text-red-700" disabled={unpair.isPending}
+            onClick={() => { if (window.confirm(tx("Unpair this reader's device? The reader stops recording until a device is paired again."))) unpair.mutate(x.id); }}>{tx("Unpair")}</button>}
+          {codes[x.id] && <span className="w-full font-mono text-base" role="status">
+            {tx("Pairing code {code}, valid until {time}. Type it on the gate device.", { code: codes[x.id].code, time: new Date(codes[x.id].expires_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) })}
+          </span>}
         </li>))}
       </ul>
       {msg && <p className="text-sm text-slate-700" role="status">{msg}</p>}

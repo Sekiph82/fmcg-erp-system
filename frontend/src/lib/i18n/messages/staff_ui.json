@@ -16880,7 +16880,18 @@
   "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.",
   "Location looks unusual. The punch is recorded and HR will review it.": "Location looks unusual. The punch is recorded and HR will review it.",
   "Site network (optional)": "Site network (optional)",
-  "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.": "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused."
+  "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.": "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.",
+  "Pair this device": "Pair this device",
+  "Pairing code": "Pairing code",
+  "Device name (asset tag)": "Device name (asset tag)",
+  "Unpair": "Unpair",
+  "Paired: {label}": "Paired: {label}",
+  "Not paired": "Not paired",
+  "Pairing code {code}, valid until {time}. Type it on the gate device.": "Pairing code {code}, valid until {time}. Type it on the gate device.",
+  "This device is the reader {reader}.": "This device is the reader {reader}.",
+  "Forget the pairing on this device": "Forget the pairing on this device",
+  "This device is not paired with a reader. Ask HR for a pairing code for this gate, then type it here.": "This device is not paired with a reader. Ask HR for a pairing code for this gate, then type it here.",
+  "Unpair this reader's device? The reader stops recording until a device is paired again.": "Unpair this reader's device? The reader stops recording until a device is paired again."
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -33763,7 +33774,18 @@
   "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Kuingia na kutoka hufanyika langoni: kwenye Kadi Yangu ya Biashara gusa Thibitisha mahali nilipo, kisha onyesha msimbo wa QR wa kadi kwa kisomaji.",
   "Location looks unusual. The punch is recorded and HR will review it.": "Eneo linaonekana si la kawaida. Mahudhurio yamerekodiwa na HR itayakagua.",
   "Site network (optional)": "Mtandao wa eneo (si lazima)",
-  "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.": "Anwani ya umma au CIDR ya Wi-Fi ya eneo, mfano 203.0.113.0/24. Ikiwekwa, ukaguzi wa eneo kutoka mitandao mingine unakataliwa."
+  "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.": "Anwani ya umma au CIDR ya Wi-Fi ya eneo, mfano 203.0.113.0/24. Ikiwekwa, ukaguzi wa eneo kutoka mitandao mingine unakataliwa.",
+  "Pair this device": "Unganisha kifaa hiki",
+  "Pairing code": "Msimbo wa kuunganisha",
+  "Device name (asset tag)": "Jina la kifaa (lebo ya mali)",
+  "Unpair": "Ondoa muunganisho",
+  "Paired: {label}": "Imeunganishwa: {label}",
+  "Not paired": "Haijaunganishwa",
+  "Pairing code {code}, valid until {time}. Type it on the gate device.": "Msimbo wa kuunganisha {code}, unatumika hadi {time}. Uandike kwenye kifaa cha langoni.",
+  "This device is the reader {reader}.": "Kifaa hiki ni kisomaji {reader}.",
+  "Forget the pairing on this device": "Sahau muunganisho kwenye kifaa hiki",
+  "This device is not paired with a reader. Ask HR for a pairing code for this gate, then type it here.": "Kifaa hiki hakijaunganishwa na kisomaji. Omba HR msimbo wa kuunganisha wa lango hili, kisha uandike hapa.",
+  "Unpair this reader's device? The reader stops recording until a device is paired again.": "Ondoa kifaa cha kisomaji hiki? Kisomaji kitaacha kurekodi hadi kifaa kiunganishwe tena."
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -50646,6 +50668,17 @@
   "Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.": "Giriş ve çıkış kapıda yapılır: Kartvizitim sayfasında Konumumu doğrula'ya dokunun, sonra kartın QR kodunu okuyucuya gösterin.",
   "Location looks unusual. The punch is recorded and HR will review it.": "Konum olağan dışı görünüyor. Kayıt alındı, İK inceleyecek.",
   "Site network (optional)": "Saha ağı (isteğe bağlı)",
-  "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.": "Saha Wi-Fi'ının genel adresi veya CIDR'ı, örn. 203.0.113.0/24. Girilirse başka ağlardan gelen konum kontrolleri reddedilir."
+  "Public address or CIDR of the site Wi-Fi, e.g. 203.0.113.0/24. If set, location checks from other networks are refused.": "Saha Wi-Fi'ının genel adresi veya CIDR'ı, örn. 203.0.113.0/24. Girilirse başka ağlardan gelen konum kontrolleri reddedilir.",
+  "Pair this device": "Bu cihazı eşleştir",
+  "Pairing code": "Eşleştirme kodu",
+  "Device name (asset tag)": "Cihaz adı (demirbaş etiketi)",
+  "Unpair": "Eşleştirmeyi kaldır",
+  "Paired: {label}": "Eşleşti: {label}",
+  "Not paired": "Eşleşmedi",
+  "Pairing code {code}, valid until {time}. Type it on the gate device.": "Eşleştirme kodu {code}, {time} saatine kadar geçerli. Kapıdaki cihaza yazın.",
+  "This device is the reader {reader}.": "Bu cihaz {reader} okuyucusu.",
+  "Forget the pairing on this device": "Bu cihazdaki eşleştirmeyi unut",
+  "This device is not paired with a reader. Ask HR for a pairing code for this gate, then type it here.": "Bu cihaz bir okuyucuyla eşleşmedi. İK'dan bu kapı için eşleştirme kodu isteyin, sonra buraya yazın.",
+  "Unpair this reader's device? The reader stops recording until a device is paired again.": "Bu okuyucunun cihaz eşleştirmesi kaldırılsın mı? Yeni bir cihaz eşleşene kadar okuyucu kayıt almaz."
  }
 }

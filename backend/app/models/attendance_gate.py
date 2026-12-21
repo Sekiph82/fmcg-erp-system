@@ -38,6 +38,13 @@ class AttendanceTerminal(Base):
     is_active = Column(Boolean, nullable=False, default=True)
     last_seen_at = Column(DateTime(timezone=True))
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+    # M58.S01.T002 (owner 2026-12-21): the one device this reader accepts scans from (see migration 0390)
+    device_key_hash = Column(String(64))   # SHA-256 of the device key; the key itself is never stored
+    device_label = Column(String(120))
+    device_bound_at = Column(DateTime(timezone=True))
+    device_bound_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"))
+    pairing_code_hash = Column(String(64), index=True)   # one-time code HR hands to the device, 15 minutes
+    pairing_expires_at = Column(DateTime(timezone=True))
 
 
 class AttendanceLocationCheck(Base):

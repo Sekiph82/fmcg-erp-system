@@ -149,9 +149,27 @@ async def _loc(user_id, at=None, acc=15.0, age=0):
         return await c.post(f"{G}/me/location", json={"lat": at[0], "lng": at[1], "accuracy_m": acc, "fix_at": _now(age)})
 
 
-async def _scan(user_id, terminal, code, rid=None):
+KEYS: dict = {}   # terminal id -> device key from pairing (M58.S01.T002: every reader is bound to one device)
+_KEY = object()
+
+
+async def _scan(user_id, terminal, code, rid=None, key=_KEY):
+    key = KEYS.get(terminal) if key is _KEY else key
     async with client(user_id) as c:
-        return await c.post(f"{G}/scan", json={"terminal_id": terminal, "code": code, "request_id": rid})
+        return await c.post(f"{G}/scan", json={"terminal_id": terminal, "code": code, "request_id": rid, "device_key": key})
+
+
+async def _pair(w, terminal, label="GATE-01"):
+    """HR makes a code, the gate device (guard account) types it and keeps the key."""
+    async with client(w["hr1"]) as c:
+        r = await c.post(f"{G}/terminals/{terminal}/pairing")
+        assert r.status_code == 200, r.text
+        code = r.json()["code"]
+    async with client(w["guard"]) as c:
+        r = await c.post(f"{G}/terminals/pair", json={"code": code, "device_label": label})
+        assert r.status_code == 200, r.text
+    KEYS[terminal] = r.json()["device_key"]
+    return r.json()
 
 
 async def _gate(w):
@@ -175,6 +193,8 @@ async def _gate(w):
             urls[k] = r.json()["url"]
             urls[k + "_slug"] = r.json()["slug"]
     w.update(site=s1["id"], site2=s2["id"], t_in=t_in["id"], t_out=t_out["id"], t_dep=t_dep["id"], t_off=t_off["id"], url=urls)
+    for t in (t_in, t_out, t_dep, t_off):
+        await _pair(w, t["id"], f"GATE {t['name']}")
     return w
 
 
@@ -467,3 +487,65 @@ async def test_fake_gps_signs_and_site_network(world):
     async with client(w["hr1"]) as c:
         r = await c.post(f"{G}/sites", params={"site_id": w["site2"]}, json={**site2, "trusted_networks": " "})
         assert r.status_code == 200 and r.json()["trusted_networks"] == ""
+
+
+@DB
+async def test_reader_is_bound_to_one_device(world):
+    """M58.S01.T002 (owner 2026-12-21): a reader records only from the device paired with HR's one-time code."""
+    w = await _gate(world)
+    async with client(w["hr1"]) as c:
+        t = (await c.post(f"{G}/terminals", json={"site_id": w["site"], "name": "Side gate IN", "direction": "IN"})).json()
+    tid = t["id"]
+    assert t["device_paired"] is False and "device_key_hash" not in t and "pairing_code_hash" not in t
+    # not paired yet: nothing is recorded, whatever key is sent
+    assert (await _loc(w["alice"])).status_code == 200
+    r = await _scan(w["guard"], tid, w["url"]["alice"], key=None)
+    assert r.status_code == 409 and "not paired" in r.json()["detail"], r.text
+    # only HR makes codes; only a reader account pairs
+    async with client(w["guard"]) as c:
+        assert (await c.post(f"{G}/terminals/{tid}/pairing")).status_code == 403
+    async with client(w["hr1"]) as c:
+        code = (await c.post(f"{G}/terminals/{tid}/pairing")).json()
+    assert len(code["code"]) == 9 and code["code"][4] == "-"
+    async with client(w["alice"]) as c:
+        assert (await c.post(f"{G}/terminals/pair", json={"code": code["code"], "device_label": "x"})).status_code == 403
+    async with client(w["guard"]) as c:
+        assert (await c.post(f"{G}/terminals/pair", json={"code": "AAAA-AAAA", "device_label": "x"})).status_code == 404
+    # a reader account of another company cannot use this company's code
+    async with client(w["coastguard"]) as c:
+        assert (await c.post(f"{G}/terminals/pair", json={"code": code["code"], "device_label": "x"})).status_code == 404
+    # pairing: lower case and without the dash is accepted; the code is single use
+    async with client(w["guard"]) as c:
+        r = await c.post(f"{G}/terminals/pair", json={"code": code["code"].replace("-", "").lower(), "device_label": " SIDE-01 "})
+        assert r.status_code == 200, r.text
+        key1 = r.json()["device_key"]
+        assert r.json()["terminal"]["id"] == tid and r.json()["terminal"]["device_label"] == "SIDE-01" and len(key1) >= 40
+        assert (await c.post(f"{G}/terminals/pair", json={"code": code["code"], "device_label": "x"})).status_code == 404
+    assert (await _sql("SELECT device_key_hash <> :k FROM attendance_terminals WHERE id = :t", k=key1, t=tid)) == [(True,)]
+    # a paired reader: no key or another key is refused, its own key records
+    for bad in (None, "", "x" * 43, KEYS[w["t_in"]]):
+        r = await _scan(w["guard"], tid, w["url"]["alice"], key=bad)
+        assert r.status_code == 403 and "registered device" in r.json()["detail"], (bad, r.text)
+    r = await _scan(w["guard"], tid, w["url"]["alice"], key=key1)
+    assert r.status_code == 200, r.text
+    # an expired code does nothing
+    async with client(w["hr1"]) as c:
+        late = (await c.post(f"{G}/terminals/{tid}/pairing")).json()
+    await _sql("UPDATE attendance_terminals SET pairing_expires_at = now() - interval '1 second' WHERE id = :t", t=tid)
+    async with client(w["guard"]) as c:
+        assert (await c.post(f"{G}/terminals/pair", json={"code": late["code"], "device_label": "x"})).status_code == 404
+    # re-pairing replaces the device: the old key stops working
+    key2 = (await _pair(w, tid, "SIDE-02"))["device_key"]
+    assert (await _loc(w["bob"])).status_code == 200
+    assert (await _scan(w["guard"], tid, w["url"]["bob"], key=key1)).status_code == 403
+    assert (await _scan(w["guard"], tid, w["url"]["bob"], key=key2)).status_code == 200
+    async with client(w["hr1"]) as c:
+        row = next(x for x in (await c.get(f"{G}/terminals")).json() if x["id"] == tid)
+        assert row["device_paired"] and row["device_label"] == "SIDE-02" and row["device_bound_at"]
+        # unpair: the reader refuses again until a new device is paired
+        assert (await c.post(f"{G}/terminals/{tid}/unpair")).json()["device_paired"] is False
+    r = await _scan(w["guard"], tid, w["url"]["bob"], key=key2)
+    assert r.status_code == 409 and "not paired" in r.json()["detail"]
+    events = await _sql("SELECT event_type, count(*) FROM audit_logs WHERE target_id = :t AND event_type LIKE 'ATTENDANCE_READER%' "
+                        "GROUP BY event_type ORDER BY 1", t=tid)
+    assert events == [("ATTENDANCE_READER_PAIRED", 2), ("ATTENDANCE_READER_PAIRING_CODE", 3), ("ATTENDANCE_READER_UNPAIRED", 1)]

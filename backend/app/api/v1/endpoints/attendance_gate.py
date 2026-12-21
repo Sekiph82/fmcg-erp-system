@@ -1,7 +1,8 @@
 """M58.S01.T001 attendance gate API (mounted at /attendance-gate). See app.services.attendance_gate_service.
 
 Employee (any signed-in employee, own data only): POST /me/location, GET /me.
-Reader (hr.attendance_scan): GET /terminals/active, POST /scan.
+Reader (hr.attendance_scan): GET /terminals/active, POST /terminals/pair (the gate device types HR's code), POST /scan.
+HR: pairing code / unpair a reader's device (hr.edit), M58.S01.T002 owner 2026-12-21.
 HR: sites and terminals (hr.view / hr.edit), exceptions (hr.edit to request, hr.approve to decide, second person),
 report (hr.view), fill a draft timesheet from gate punches (hr.edit). No public route writes attendance.
 """
@@ -136,18 +137,45 @@ async def save_terminal(body: TerminalIn, terminal_id: Optional[uuid.UUID] = Non
     return svc.terminal_out(t)
 
 
+@router.post("/terminals/{terminal_id}/pairing", dependencies=[EDIT])
+async def pairing_code(terminal_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    out = await svc.start_pairing(db, await _get(db, AttendanceTerminal, terminal_id), user)
+    await db.commit()
+    return out
+
+
+@router.post("/terminals/{terminal_id}/unpair", dependencies=[EDIT])
+async def unpair(terminal_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    out = await svc.unpair_device(db, await _get(db, AttendanceTerminal, terminal_id), user)
+    await db.commit()
+    return out
+
+
 # ── the reader ───────────────────────────────────────────────────────────────
+
+class PairIn(BaseModel):
+    code: str = Field(..., min_length=8, max_length=20)
+    device_label: str = Field(..., min_length=1, max_length=120)
+
+
+@router.post("/terminals/pair")
+async def pair(body: PairIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user), _=SCAN):
+    out = await svc.pair_device(db, body.code, body.device_label, user)
+    await db.commit()
+    return out
+
 
 class ScanIn(BaseModel):
     terminal_id: uuid.UUID
     code: str = Field(..., max_length=2000)
     request_id: Optional[str] = Field(None, max_length=80)
+    device_key: Optional[str] = Field(None, max_length=100)   # from pairing; required once the reader is paired
 
 
 @router.post("/scan")
 async def scan(body: ScanIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user), _=SCAN):
     try:
-        out = await svc.scan(db, body.terminal_id, body.code, body.request_id, user)
+        out = await svc.scan(db, body.terminal_id, body.code, body.request_id, user, body.device_key)
     except HTTPException:
         await db.rollback()
         raise

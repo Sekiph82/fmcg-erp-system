@@ -1,0 +1,17 @@
+M58.S01.T002 owner 2026-12-21: each gate reader bound to one device. Template m58d_tmpl = m58g_tmpl + alembic upgrade to 20270201_0390.
+
+SHA d3d614581817b8611d5b80f4a9db468641027264 + working tree, template m58d_tmpl
+tests/test_m58_attendance_gate_db.py [fmcg_run_520d3c5fb0b2e222b3703f0c] :: 7 passed, 116 warnings in 30.78s
+tests/test_m38_s04_ess_self_db.py [fmcg_m38_s04_1318bc5b013f6e9dfa0d0921] :: 1 passed, 104 warnings in 16.79s
+tests/test_m42_business_cards_db.py [fmcg_m42_6409dc47a0fe07335d802b9b] :: 2 passed, 1 warning in 6.71s
+tests/test_m52_s01_t006_authz_db.py [fmcg_run_38c13498c278494c643d1f46] :: 9 passed, 86 warnings in 24.68s
+tests/test_m52_s01_t017_tenancy_db.py [fmcg_run_95b4a6c2de05993cb1919724] :: 46 passed, 130 warnings in 146.75s (0:02:26)
+DONE
+
+Backend message catalogue: 4 passed
+No-DB suite:
+2830 passed, 1360 skipped, 20156 warnings in 298.64s (0:04:58)
+exit 0
+
+Frontend: tsc 0 errors; eslint 0 errors (1 pre-existing <img> warning in the reader page); next build:
+build exit 0
