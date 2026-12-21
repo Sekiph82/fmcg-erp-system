@@ -1,0 +1,6 @@
+PASS partner_phone_sign_in_sms_code signed in by SMS code, app language tr
+PASS catalogue_with_account_prices ERP catalogue shown with the account's prices (KES 150.00, KES 220.00)
+PASS cart_and_server_quote cart 2 lines; ERP quote 12 x 220 + 40 x 150 = KES 8,640.00
+PASS order_placed_in_erp ERP order WEB-261221-BADB3B0ABC; database row: WEB-261221-BADB3B0ABC DRAFT 2 lines, value KES 8640.0000000
+PASS order_in_my_orders WEB-261221-BADB3B0ABC listed under Siparişlerim
+TOTAL 5 PASS / 0 FAIL (SM-A105G, Android 11, 155.0.8059.84)

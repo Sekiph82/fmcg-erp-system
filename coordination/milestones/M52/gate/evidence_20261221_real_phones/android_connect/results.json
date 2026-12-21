@@ -1,0 +1,39 @@
+{
+ "device": {
+  "model": "SM-A105G",
+  "android": "11",
+  "chrome": "155.0.8059.84"
+ },
+ "app": "http://localhost:8448",
+ "at": "2026-12-21T11:31:22.276Z",
+ "results": [
+  {
+   "step": "connect_sign_in_typed",
+   "status": "PASS",
+   "detail": "signed in as @povu-rp-a:connect.povu-demo.test, app language tr",
+   "ms": 7097,
+   "shot": "01_connect_sign_in_typed.png"
+  },
+  {
+   "step": "invite_accepted_on_phone",
+   "status": "PASS",
+   "detail": "invitation from \"povu-rp-b\" accepted on the phone; server shows 2 members",
+   "ms": 2950,
+   "shot": "02_invite_accepted_on_phone.png"
+  },
+  {
+   "step": "message_typed_on_phone_reaches_b",
+   "status": "PASS",
+   "detail": "B read \"Habari from the phone mxx722ha\" from the server (event $bu6YH5lbi…)",
+   "ms": 4926,
+   "shot": "03_message_typed_on_phone_reaches_b.png"
+  },
+  {
+   "step": "reply_from_b_shown_on_phone",
+   "status": "PASS",
+   "detail": "\"Asante, received on the laptop mxx722ha\" shown on the phone",
+   "ms": 237,
+   "shot": "04_reply_from_b_shown_on_phone.png"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+inspector attached
+PASS erp_login_password_2fa signed in with password + authenticator code, app language tr
+PASS erp_dashboard_mobile_layout viewport 393 px, no horizontal overflow, touch points 5
+PASS erp_orders_list 100 order rows shown
+PASS erp_order_create database row: PH-IOS-988663F2 DRAFT Real phone iPhone17,3
+PASS erp_order_visible_in_list PH-IOS-988663F2 listed
+PASS connect_partner_phone_sign_in partner signed in by SMS code in Safari, app language tr
+PASS connect_orders_catalogue_quote_place catalogue with account prices, quote KES 8,640.00, order placed; database row: WEB-261221-13C3135863 DRAFT 2 lines, value KES 8640.0000000
+PASS connect_order_in_my_orders WEB-261221-13C3135863 listed under Siparişlerim
+PASS connect_chat_with_laptop invitation accepted; message from the iPhone reached B (text); B's reply shown on the iPhone
+TOTAL 9 PASS / 0 FAIL (iPhone17,3, iOS 27.2.1)

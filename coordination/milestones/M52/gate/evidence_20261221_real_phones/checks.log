@@ -6,3 +6,10 @@ backend no-DB suite:
 SHA f7eca25678abf46684a11de0de729f34124af64f tree_dirty=[]
 2830 passed, 1355 skipped, 20156 warnings in 300.30s (0:05:00)
 exit 0
+
+--- 2026-12-21 CONNECT + iPhone follow-up
+frontend: npx eslint e2e/real-phone/android-connect.mjs e2e/real-phone/android-connect-orders.mjs -> exit 0
+python -m py_compile e2e/real-phone/iphone_inspector.py backend/scripts/m52_walk_sims.py -> ok
+backend no-DB suite (working tree with the m52_walk_sims.py change, base af1ee946):
+2830 passed, 1355 skipped, 20156 warnings in 299.43s (0:04:59)
+exit 0

@@ -1,0 +1,46 @@
+{
+ "device": {
+  "model": "SM-A105G",
+  "android": "11",
+  "chrome": "155.0.8059.84"
+ },
+ "app": "http://localhost:8448",
+ "at": "2026-12-21T12:00:14.132Z",
+ "results": [
+  {
+   "step": "partner_phone_sign_in_sms_code",
+   "status": "PASS",
+   "detail": "signed in by SMS code, app language tr",
+   "ms": 9717,
+   "shot": "01_partner_phone_sign_in_sms_code.png"
+  },
+  {
+   "step": "catalogue_with_account_prices",
+   "status": "PASS",
+   "detail": "ERP catalogue shown with the account's prices (KES 150.00, KES 220.00)",
+   "ms": 2958,
+   "shot": "02_catalogue_with_account_prices.png"
+  },
+  {
+   "step": "cart_and_server_quote",
+   "status": "PASS",
+   "detail": "cart 2 lines; ERP quote 12 x 220 + 40 x 150 = KES 8,640.00",
+   "ms": 3138,
+   "shot": "03_cart_and_server_quote.png"
+  },
+  {
+   "step": "order_placed_in_erp",
+   "status": "PASS",
+   "detail": "ERP order WEB-261221-BADB3B0ABC; database row: WEB-261221-BADB3B0ABC DRAFT 2 lines, value KES 8640.0000000",
+   "ms": 1340,
+   "shot": "04_order_placed_in_erp.png"
+  },
+  {
+   "step": "order_in_my_orders",
+   "status": "PASS",
+   "detail": "WEB-261221-BADB3B0ABC listed under Siparişlerim",
+   "ms": 1073,
+   "shot": "05_order_in_my_orders.png"
+  }
+ ]
+}

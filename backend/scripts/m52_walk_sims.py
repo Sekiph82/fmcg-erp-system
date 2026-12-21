@@ -7,10 +7,12 @@
       web: Google/Microsoft OAuth + Gmail/Graph/Calendar (base simulator), Search Console/CrUX (/seo), LLM HTTP (/llm, AI_PROVIDER=anthropic),
            Twilio voice + OpenAI transcription (/voice2); Snowflake/BigQuery warehouse targets point at /wh in the UI (override URLs)
 Env: DATABASE_URL (postgresql+asyncpg, disposable DB), M52_BACKEND_PORT (8262), M52_FRONTEND_ORIGIN (http://localhost:3252),
+     M52_EXTRA_ORIGINS (optional, comma-separated: more trusted browser origins, e.g. the POVU CONNECT app for partner phone sign-in),
      M52_SIM_BASE (http://127.0.0.1:8765), M52_SMTP (web phase, optional: host:port of a local Mailpit SMTP side for campaign mail).
 The provider URL settings are shared between simulators (Meta/Google/LinkedIn/TikTok ads vs. audience sync), so the backend is
 restarted per phase, exactly like the M49 gate walk. PROVIDER_EGRESS=local: nothing can reach a real provider.
 """
+import json
 import os
 import sys
 
@@ -99,7 +101,8 @@ if sys.argv[1] == "brand-vault":   # VO-BV: the real Brand Vault server code on 
     sys.exit()
 
 phase = sys.argv[2]
-os.environ.update({"BACKEND_CORS_ORIGINS": f'["{ORIGIN}"]', "PUBLIC_APP_URL": ORIGIN, "PUBLIC_API_URL": f"http://localhost:{PORT}",
+ORIGINS = [ORIGIN] + [o.strip() for o in os.environ.get("M52_EXTRA_ORIGINS", "").split(",") if o.strip()]
+os.environ.update({"BACKEND_CORS_ORIGINS": json.dumps(ORIGINS), "PUBLIC_APP_URL": ORIGIN, "PUBLIC_API_URL": f"http://localhost:{PORT}",
                    "SEED_INITIAL_ADMIN": "false", "SEED_DEMO_DATA": "false", "PROVIDER_EGRESS": "local",
                    "TRUSTED_PROXIES": "127.0.0.1/32"})
 from app.core.config import settings  # noqa: E402

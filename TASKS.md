@@ -87,6 +87,11 @@ M60.S01 ones carry a dated status (closed / still open) since INT-R030.
     full persona gate 279593b9 + follow-ups to 8820fb09: every cell PASS; DB suite f0ff474d 416/416. Independent re-score 27 (b24beba8): 29 of 29 at or above 9.0,
     average 9.31. Left: owner-only items.
   - M53–M55 POVU CONNECT gates (`[P]` tasks, M53.S02.T001, M54.S02.T001, M55.S02.T001): need real phones, network and push.
+    Real phones 2026-12-21 (`coordination/milestones/M52/gate/evidence_20261221_real_phones/`), driven over USB without the owner:
+    Android (Galaxy A10, Chrome) ERP + real FCM push 8/8, CONNECT chat 4/4, CONNECT phone sign-in + ordering 5/5; iPhone 16
+    (iOS 27.2.1, Safari over Web Inspector, https LAN test CA) ERP 5/5 + CONNECT sign-in, ordering and chat 4/4. Still open for
+    these gates: iOS Web Push (home-screen install + a person's tap), CONNECT calls on phones, mobile-network runs. Safari Remote
+    Automation is not used on the owner's iPhone (each Safari automation session disturbed other apps on the phone).
   - M57.S04 three-app gate (T001, T002): needs the real FormuLab, PackLab and Brand Vault servers.
   - M58.S01.T002 `[v]`: browser re-run of the void list / reader retry, physical reader on site; GitHub issue #3 left for owner acceptance.
 - **Code done and tested, waiting for live commissioning (owner):** M60.S02.T001 owner checklist (accounts, credentials, hardware,

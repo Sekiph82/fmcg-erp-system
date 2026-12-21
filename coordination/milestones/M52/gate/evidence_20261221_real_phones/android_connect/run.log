@@ -1,0 +1,5 @@
+PASS connect_sign_in_typed signed in as @povu-rp-a:connect.povu-demo.test, app language tr
+PASS invite_accepted_on_phone invitation from "povu-rp-b" accepted on the phone; server shows 2 members
+PASS message_typed_on_phone_reaches_b B read "Habari from the phone mxx722ha" from the server (event $bu6YH5lbi…)
+PASS reply_from_b_shown_on_phone "Asante, received on the laptop mxx722ha" shown on the phone
+TOTAL 4 PASS / 0 FAIL (SM-A105G, Android 11, 155.0.8059.84)
