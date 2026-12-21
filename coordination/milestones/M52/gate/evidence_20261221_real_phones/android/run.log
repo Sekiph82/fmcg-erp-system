@@ -1,0 +1,9 @@
+PASS login_password_2fa signed in, /dashboard, app language tr
+PASS dashboard_mobile_layout viewport 411 px, no horizontal overflow, touch points 5
+PASS orders_list 100 order rows shown
+PASS order_create_touch_keyboard database row: PH-AND-MXX3W4WP DRAFT Real phone SM-A105G
+PASS order_visible_in_list PH-AND-MXX3W4WP listed
+PASS push_subscribe_permission_prompt subscribed (notifications already allowed for the site); subscription saved, push service fcm.googleapis.com
+PASS push_real_delivery_shown sender {"counts": {"sent": 1, "failed": 0, "removed": 0, "held": 0}, "push_hosts": ["fcm.googleapis.com"]}; delivery shown; notification in the phone's notification list
+PASS push_tapped_in_shade notification tapped in the shade; delivery clicked
+TOTAL 8 PASS / 0 FAIL (SM-A105G, Android 11, 155.0.8059.84)

@@ -1,0 +1,67 @@
+{
+ "device": {
+  "model": "SM-A105G",
+  "android": "11",
+  "chrome": "155.0.8059.84"
+ },
+ "erp": "http://192.168.1.194:3252",
+ "at": "2026-12-21T10:03:36.088Z",
+ "results": [
+  {
+   "step": "login_password_2fa",
+   "status": "PASS",
+   "detail": "signed in, /dashboard, app language tr",
+   "ms": 8093,
+   "shot": "01_login_password_2fa.png"
+  },
+  {
+   "step": "dashboard_mobile_layout",
+   "status": "PASS",
+   "detail": "viewport 411 px, no horizontal overflow, touch points 5",
+   "ms": 29,
+   "shot": "02_dashboard_mobile_layout.png"
+  },
+  {
+   "step": "orders_list",
+   "status": "PASS",
+   "detail": "100 order rows shown",
+   "ms": 2698,
+   "shot": "03_orders_list.png"
+  },
+  {
+   "step": "order_create_touch_keyboard",
+   "status": "PASS",
+   "detail": "database row: PH-AND-MXX3W4WP DRAFT Real phone SM-A105G",
+   "ms": 14697,
+   "shot": "04_order_create_touch_keyboard.png"
+  },
+  {
+   "step": "order_visible_in_list",
+   "status": "PASS",
+   "detail": "PH-AND-MXX3W4WP listed",
+   "ms": 3383,
+   "shot": "05_order_visible_in_list.png"
+  },
+  {
+   "step": "push_subscribe_permission_prompt",
+   "status": "PASS",
+   "detail": "subscribed (notifications already allowed for the site); subscription saved, push service fcm.googleapis.com",
+   "ms": 15085,
+   "shot": "06_push_subscribe_permission_prompt.png"
+  },
+  {
+   "step": "push_real_delivery_shown",
+   "status": "PASS",
+   "detail": "sender {\"counts\": {\"sent\": 1, \"failed\": 0, \"removed\": 0, \"held\": 0}, \"push_hosts\": [\"fcm.googleapis.com\"]}; delivery shown; notification in the phone's notification list",
+   "ms": 9325,
+   "shot": "07_push_real_delivery_shown.png"
+  },
+  {
+   "step": "push_tapped_in_shade",
+   "status": "PASS",
+   "detail": "notification tapped in the shade; delivery clicked",
+   "ms": 5245,
+   "shot": "08_push_tapped_in_shade.png"
+  }
+ ]
+}

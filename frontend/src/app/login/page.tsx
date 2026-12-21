@@ -106,7 +106,7 @@ export default function LoginPage() {
           {sso?.oidc === "ACTIVE" && <a href={`${API_ORIGIN}/api/v1/sso/start`} className="mt-3 block w-full text-center border rounded-md py-2 text-sm font-medium" data-testid="login-sso">
             {t(sso.enforced ? "staff.login.ssoWithRequired" : "staff.login.ssoWith", { name: sso.name ?? t("staff.login.ssoDefault") })}</a>}
           {sso?.saml === "ACTIVE" && <a href={`${API_ORIGIN}/api/v1/sso/saml/start`} className="mt-3 block w-full text-center border rounded-md py-2 text-sm font-medium" data-testid="login-saml">
-            Sign in with {sso.saml_name ?? "SAML"}</a>}
+            {t("staff.login.ssoWith", { name: sso.saml_name ?? t("staff.login.ssoDefault") })}</a>}
         </div>
       </div>
     </div>

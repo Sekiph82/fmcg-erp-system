@@ -1,0 +1,8 @@
+frontend: npx tsc --noEmit -p . -> exit 0
+frontend: npx eslint e2e/real-phone/android.mjs src/app/login/page.tsx -> ok
+frontend: next build (NEXT_DIST_DIR=.next-phone) -> exit 0
+backend: seed_personas.seed_saml against the M50 simulator IdP on m52_walk -> ok, m50_saml_configs: 'POVU test SSO' (one row, the old one reused)
+backend no-DB suite:
+SHA f7eca25678abf46684a11de0de729f34124af64f tree_dirty=[]
+2830 passed, 1355 skipped, 20156 warnings in 300.30s (0:05:00)
+exit 0

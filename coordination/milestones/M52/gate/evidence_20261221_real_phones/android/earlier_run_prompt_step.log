@@ -1,0 +1,1 @@
+PASS push_subscribe_permission_prompt tapped "İzin ver" on Chrome's permission prompt; subscription saved, push service fcm.googleapis.com

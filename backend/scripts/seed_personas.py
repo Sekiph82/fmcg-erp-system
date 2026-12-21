@@ -371,11 +371,13 @@ async def seed_saml(db: AsyncSession) -> str:
         meta = _j.load(_u.urlopen(base + "/metadata", timeout=5))
     except Exception as e:
         return f"skipped (IdP not reachable at {base}: {type(e).__name__})"
-    cfg = (await db.execute(select(SamlConfig).filter_by(name="M52 simulator IdP"))).scalars().first()
+    # the name is what the login button shows ("Sign in with <name>"); a walk DB seeded before 2026-12-21 has the old name
+    cfg = (await db.execute(select(SamlConfig).where(SamlConfig.name.in_(("POVU test SSO", "M52 simulator IdP"))))).scalars().first()
     if cfg is None:
-        cfg = SamlConfig(name="M52 simulator IdP", idp_entity_id=meta["entity_id"], idp_sso_url=meta["sso_url"], idp_x509_cert=meta["x509_cert"],
+        cfg = SamlConfig(name="POVU test SSO", idp_entity_id=meta["entity_id"], idp_sso_url=meta["sso_url"], idp_x509_cert=meta["x509_cert"],
                          sp_entity_id=saml.default_sp_entity_id())
         db.add(cfg)
+    cfg.name = "POVU test SSO"
     cfg.idp_entity_id, cfg.idp_sso_url, cfg.idp_x509_cert = meta["entity_id"], meta["sso_url"], meta["x509_cert"]
     cfg.sp_entity_id, cfg.role_mapping, cfg.active = saml.default_sp_entity_id(), {"erp-crm": "crm_manager"}, True
     await db.flush()
