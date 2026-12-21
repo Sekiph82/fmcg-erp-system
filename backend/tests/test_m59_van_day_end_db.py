@@ -6,7 +6,8 @@ from __future__ import annotations
 
 import os
 import uuid
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -104,9 +105,9 @@ async def test_van_day_end_stock_cash_and_ledger(monkeypatch):
             assert seen["reference"] == f"V{s}" and seen["description"] == street["txn_no"][-13:]   # M-Pesa names the van
 
             # day end: 13 on the books, 12 counted (1 missing); cash due 580 - 200 M-Pesa = 380, 350 handed in (30 short)
-            bad = {"route_date": str(date.today()), "closing_stock": {str(uuid.uuid4()): 1}}
+            bad = {"route_date": str(datetime.now(ZoneInfo("Africa/Nairobi")).date()), "closing_stock": {str(uuid.uuid4()): 1}}
             assert (await c.post(f"{V}/vans/{ids.van}/reconciliations", json=bad)).status_code == 422
-            r = (await c.post(f"{V}/vans/{ids.van}/reconciliations", json={"route_date": str(date.today()),
+            r = (await c.post(f"{V}/vans/{ids.van}/reconciliations", json={"route_date": str(datetime.now(ZoneInfo("Africa/Nairobi")).date()),
                  "closing_stock": {str(ids.soap): 12}, "cash_counted": 350})).json()
             assert (Decimal(r["cash_due"]), Decimal(r["cash_variance"]), Decimal(r["total_credit"])) == (380, -30, 200), r
             assert r["opening_stock"][str(ids.soap)] == 20 and r["sales_qty"][str(ids.soap)] == 7 and r["discrepancy"][str(ids.soap)] == 1

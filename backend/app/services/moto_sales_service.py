@@ -17,6 +17,7 @@ from app.models.van_sales import (
     TxnType, TxnStatus, VisitStatus, PaymentStatus,
 )
 from app.services import mpesa_daraja_service as _daraja
+from app.services.van_sales_service import route_day
 
 
 def _D(v) -> Decimal:
@@ -312,7 +313,7 @@ async def compute_rider_performance(
     txn_q = await db.execute(
         select(VanSalesTxn).where(
             VanSalesTxn.driver_id == driver_id,
-            func.date(VanSalesTxn.txn_datetime) == perf_date,
+            route_day(VanSalesTxn.txn_datetime, perf_date),
             VanSalesTxn.txn_type == TxnType.SALE.value,
             VanSalesTxn.status != TxnStatus.CANCELLED.value,
         )

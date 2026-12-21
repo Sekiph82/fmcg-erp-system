@@ -3,7 +3,8 @@ from __future__ import annotations
 import secrets
 
 import uuid
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo
 from decimal import Decimal
 from typing import Any, Dict, List, Optional
 
@@ -396,7 +397,7 @@ async def list_transactions(
         selectinload(VanSalesTxn.payments),
     ).where(VanSalesTxn.van_id == van_id)
     if route_date:
-        q = q.where(func.date(VanSalesTxn.txn_datetime) == route_date)
+        q = q.where(route_day(VanSalesTxn.txn_datetime, route_date))
     result = await db.execute(q.order_by(VanSalesTxn.txn_datetime.desc()).offset(skip).limit(limit))
     return result.scalars().all()
 
@@ -412,6 +413,20 @@ async def get_transaction(db: AsyncSession, txn_id: uuid.UUID) -> Optional[VanSa
 
 
 # ── Payments ──────────────────────────────────────────────────────────────────
+
+ROUTE_TZ = ZoneInfo("Africa/Nairobi")   # a route day is a Kenyan business day; txn times are stored as naive UTC
+
+
+def route_day_start(d: date) -> datetime:
+    """Naive UTC start of the Nairobi calendar day d."""
+    return datetime.combine(d, time(0), ROUTE_TZ).astimezone(timezone.utc).replace(tzinfo=None)
+
+
+def route_day(col, d: date):
+    """col (naive UTC) falls on the Nairobi calendar day d: a sale at 01:00 Nairobi time belongs to that day, not to the UTC day before."""
+    start = route_day_start(d)
+    return and_(col >= start, col < start + timedelta(days=1))
+
 
 def _naive_utc(v: datetime) -> datetime:
     """The van tables use naive UTC DateTime columns; browsers send ISO times with "Z"."""
@@ -468,7 +483,7 @@ async def create_reconciliation(
     route_date = payload.route_date
     txns = (await db.execute(
         select(VanSalesTxn).options(selectinload(VanSalesTxn.lines), selectinload(VanSalesTxn.payments)).where(
-            VanSalesTxn.van_id == van.id, func.date(VanSalesTxn.txn_datetime) == route_date,
+            VanSalesTxn.van_id == van.id, route_day(VanSalesTxn.txn_datetime, route_date),
             VanSalesTxn.status != TxnStatus.CANCELLED.value))).scalars().all()
     cash_id = (await cash_customer(db)).id
     sales = [t for t in txns if t.txn_type == TxnType.SALE.value]
@@ -575,7 +590,7 @@ async def _post_day_end(db: AsyncSession, recon: VanReconciliation, van: Van, us
     from app.models.van_sales import VanSalesTxn as T
     from app.services.posting_rules_catalog import missing_rule
     from app.services.sales_service import _post_sales_journal
-    txns = (await db.execute(select(T).where(T.van_id == van.id, func.date(T.txn_datetime) == recon.route_date,
+    txns = (await db.execute(select(T).where(T.van_id == van.id, route_day(T.txn_datetime, recon.route_date),
                                              T.status != TxnStatus.CANCELLED.value))).scalars().all()
     sign = {TxnType.SALE.value: 1, TxnType.RETURN.value: -1}
     tax = sum((_D(t.tax_amount) * sign.get(t.txn_type, 0) for t in txns), Decimal("0"))
