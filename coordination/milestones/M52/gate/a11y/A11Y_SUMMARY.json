@@ -1,19 +1,30 @@
 {
  "mode": "a11y",
- "at": "2026-12-21T04:58:30.572Z",
+ "at": "2026-12-21T19:10:07.077Z",
  "code_state_start": {
-  "sha": "e8ae19bffdc063828032ba80673078e81a2a2957",
-  "tree_dirty": false,
-  "dirty_paths": []
+  "sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+  "tree_dirty": true,
+  "dirty_paths": [
+   "M backend/scripts/seed_personas.py",
+   " M frontend/e2e/m52-actions.mjs",
+   " M frontend/e2e/persona-matrix.mjs",
+   "?? backend/scripts/make_dialogue_fixture.py"
+  ]
  },
  "code_state_end": {
-  "sha": "e8ae19bffdc063828032ba80673078e81a2a2957",
-  "tree_dirty": false,
-  "dirty_paths": []
+  "sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+  "tree_dirty": true,
+  "dirty_paths": [
+   "M backend/scripts/seed_personas.py",
+   " M frontend/e2e/m52-actions.mjs",
+   " M frontend/e2e/persona-matrix.mjs",
+   "?? backend/scripts/make_dialogue_fixture.py"
+  ]
  },
  "cells_by_code_sha": {
-  "279593b90372d7bb5876cdc506b7a6fee264fb7c": 1488,
-  "e8ae19bffdc063828032ba80673078e81a2a2957": 36
+  "279593b90372d7bb5876cdc506b7a6fee264fb7c": 1482,
+  "e8ae19bffdc063828032ba80673078e81a2a2957": 36,
+  "4b139d199a0d45b94c5ab4d4a705c70508cb8c11+dirty": 12
  },
  "viewports": {
   "desktop": {
@@ -31,7 +42,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 1524
+  "PASS": 1530
  },
  "flows_scripted": [
   "CRM-1",
@@ -196,6 +207,7 @@
   "VO-PRA@hr_manager",
   "LM-1",
   "LM-3",
+  "M58-GATE@hr_manager",
   "SE-1",
   "SE-A1",
   "SE-A2",

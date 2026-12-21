@@ -1,0 +1,56 @@
+candidate 4b139d19 tree_dirty=[ M backend/scripts/seed_personas.py  M frontend/e2e/m52-actions.mjs  M frontend/e2e/persona-matrix.mjs ?? backend/scripts/make_dialogue_fixture.py ] 2026-12-21T20:50:42+03:00
+== matrix regen 2026-12-21T20:50:45+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[ M backend/scripts/seed_personas.py  M frontend/e2e/m52-actions.mjs  M frontend/e2e/persona-matrix.mjs ?? backend/scripts/make_dialogue_fixture.py ]
+walk db head 20270201_0390
+== services 2026-12-21T20:50:55+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-21T20:51:00+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== default company 2026-12-21T20:53:18+03:00
+POVU|t
+POVU-KE|f
+POVU-TZ|f
+== connector switches 2026-12-21T20:53:18+03:00
+CONNECTOR_ENABLED|GMAIL_SYNC|owner@povu-demo.example.com|M52 walk: synthetic test stack with simulators
+CONNECTOR_ENABLED|WAREHOUSE_EXPORT_CLOUD|owner@povu-demo.example.com|M52 walk: synthetic test stack with simulators
+== matrix pilot/retest before any action 2026-12-21T20:53:19+03:00
+{"pid":"M52.S02.T045.P17","locale":"tr","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P17","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P17","locale":"en","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P17","locale":"sw","vpName":"desktop","ran":2,"PASS":2}
+TOTAL {"PASS":1272}
+PILOT/RETEST {'PASS': 204}
+== flows 2026-12-21T21:08:19+03:00
+{"flow":"tr.mobile.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2638,"code_sha":"4b139d199a0d45b94c5ab4d4a705c70508cb8c11","tree_dirty":true}
+{"flow":"tr.mobile.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Dil English Kiswahili Türkçe FİYAT TEKLİFİ M52-Q-0001-tr-m Mama Njeri Duka iç","ms":4264,"code_sha":"4b139d199a0d45b94c5ab4d4a705c70508cb8c11","tree_dirty":true}
+{"flow":"tr.mobile.docs_viewer","status":"PASS","note":"view recorded 200; text POVU belgesi Dil English Kiswahili Türkçe M52 POVU product ","ms":1543,"code_sha":"4b139d199a0d45b94c5ab4d4a705c70508cb8c11","tree_dirty":true}
+{"flow":"tr.mobile.pay_link_mpesa","status":"PASS","note":"M-Pesa request 200; message \"Simülasyon: gerçek para aktarılmaz (M-Pesa henüz etkin değil).\"","ms":2157,"code_sha":"4b139d199a0d45b94c5ab4d4a705c70508cb8c11","tree_dirty":true}
+{"flow":"tr.mobile.video_message_view","status":"PASS","note":"metadata 200; unknown token 404; page \"POVU intro For Amina Test Available until 1/4/20\"","ms":1867,"code_sha":"4b139d199a0d45b94c5ab4d4a705c70508cb8c11","tree_dirty":true}
+== actions 2026-12-21T21:11:04+03:00
+{"flow":"VO-SDS@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BV@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RCN@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PLE@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PLV@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-CLR@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PLQ@owner|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1494}
+== a11y M58/LM-3 2026-12-21T22:09:22+03:00
+{"a11y":"M58-GATE@hr_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"M58-GATE@hr_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1530}
+== layout 2026-12-21T22:10:07+03:00
+layout 625/702
+layout 650/702
+layout 675/702
+layout 700/702
+LAYOUT 702 pages, 0 offending
+== done 2026-12-21T22:34:49+03:00
+end tree_dirty=[ M backend/scripts/seed_personas.py  M frontend/e2e/m52-actions.mjs  M frontend/e2e/persona-matrix.mjs ?? backend/scripts/make_dialogue_fixture.py ] 4b139d19
+teardown done 2026-12-21T22:35:05+03:00

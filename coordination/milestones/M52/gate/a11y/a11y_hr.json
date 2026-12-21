@@ -1,6 +1,6 @@
 {
  "category": "4.18 HR / payroll",
- "updated": "2026-12-21T04:58:30.568Z",
+ "updated": "2026-12-21T19:10:07.074Z",
  "cells": {
   "HR-2|desktop.en": {
    "status": "PASS",
@@ -602,6 +602,26 @@
    "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
+  "M58-GATE@hr_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Gate reader: pair this device with HR's code, record an entry, resend after a lost answer, ask to void it",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M58-GATE_hr_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_ess_employee): 1. API GET /api/v1/attendance-gate/me -> 200",
+    "2. open /dashboard/hr/attendance-reader",
+    "3. see text \"Pair this device\""
+   ],
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
+  },
   "VO-PX@hr_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -667,6 +687,26 @@
    ],
    "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
+  },
+  "M58-GATE@hr_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Gate reader: pair this device with HR's code, record an entry, resend after a lost answer, ask to void it",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M58-GATE_hr_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_ess_employee): 1. API GET /api/v1/attendance-gate/me -> 200",
+    "2. open /dashboard/hr/attendance-reader",
+    "3. see text \"Pair this device\""
+   ],
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
   },
   "VO-PX@hr_manager|desktop.tr": {
    "status": "PASS",
@@ -734,6 +774,26 @@
    "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
+  "M58-GATE@hr_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Gate reader: pair this device with HR's code, record an entry, resend after a lost answer, ask to void it",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M58-GATE_hr_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_ess_employee): 1. API GET /api/v1/attendance-gate/me -> 200",
+    "2. open /dashboard/hr/attendance-reader",
+    "3. see text \"Pair this device\""
+   ],
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
+  },
   "VO-PX@hr_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -799,6 +859,26 @@
    ],
    "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
+  },
+  "M58-GATE@hr_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Gate reader: pair this device with HR's code, record an entry, resend after a lost answer, ask to void it",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M58-GATE_hr_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_ess_employee): 1. API GET /api/v1/attendance-gate/me -> 200",
+    "2. open /dashboard/hr/attendance-reader",
+    "3. see text \"Pair this device\""
+   ],
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
   },
   "VO-PX@hr_manager|mobile.sw": {
    "status": "PASS",
@@ -866,6 +946,26 @@
    "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
+  "M58-GATE@hr_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Gate reader: pair this device with HR's code, record an entry, resend after a lost answer, ask to void it",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M58-GATE_hr_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_ess_employee): 1. API GET /api/v1/attendance-gate/me -> 200",
+    "2. open /dashboard/hr/attendance-reader",
+    "3. see text \"Pair this device\""
+   ],
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
+  },
   "VO-PX@hr_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -931,6 +1031,26 @@
    ],
    "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
+  },
+  "M58-GATE@hr_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Gate reader: pair this device with HR's code, record an entry, resend after a lost answer, ask to void it",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M58-GATE_hr_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_ess_employee): 1. API GET /api/v1/attendance-gate/me -> 200",
+    "2. open /dashboard/hr/attendance-reader",
+    "3. see text \"Pair this device\""
+   ],
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
   },
   "HR-1|desktop.en": {
    "status": "PASS",

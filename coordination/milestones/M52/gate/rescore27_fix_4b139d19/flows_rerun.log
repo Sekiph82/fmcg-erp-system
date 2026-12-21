@@ -1,0 +1,26 @@
+candidate 4b139d19 tree_dirty=[ M backend/scripts/seed_personas.py  M frontend/e2e/m52-actions.mjs  M frontend/e2e/persona-matrix.mjs ?? backend/scripts/make_dialogue_fixture.py ] 2026-12-21T22:37:09+03:00
+== matrix regen 2026-12-21T22:37:12+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[ M backend/scripts/seed_personas.py  M frontend/e2e/m52-actions.mjs  M frontend/e2e/persona-matrix.mjs ?? backend/scripts/make_dialogue_fixture.py ]
+walk db head 20270201_0390
+== services 2026-12-21T22:37:22+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-21T22:37:27+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== flows (fresh DB, fresh seed) 2026-12-21T22:39:54+03:00
+{"flow":"tr.mobile.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2623,"code_sha":"4b139d199a0d45b94c5ab4d4a705c70508cb8c11","tree_dirty":true}
+{"flow":"tr.mobile.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Dil English Kiswahili Türkçe FİYAT TEKLİFİ M52-Q-0001-tr-m Mama Njeri Duka iç","ms":4279,"code_sha":"4b139d199a0d45b94c5ab4d4a705c70508cb8c11","tree_dirty":true}
+{"flow":"tr.mobile.docs_viewer","status":"PASS","note":"view recorded 200; text POVU belgesi Dil English Kiswahili Türkçe M52 POVU product ","ms":1552,"code_sha":"4b139d199a0d45b94c5ab4d4a705c70508cb8c11","tree_dirty":true}
+{"flow":"tr.mobile.pay_link_mpesa","status":"PASS","note":"M-Pesa request 200; message \"Simülasyon: gerçek para aktarılmaz (M-Pesa henüz etkin değil).\"","ms":2187,"code_sha":"4b139d199a0d45b94c5ab4d4a705c70508cb8c11","tree_dirty":true}
+{"flow":"tr.mobile.video_message_view","status":"PASS","note":"metadata 200; unknown token 404; page \"POVU intro For Amina Test Available until 1/4/20\"","ms":1877,"code_sha":"4b139d199a0d45b94c5ab4d4a705c70508cb8c11","tree_dirty":true}
+FLOWS {'PASS': 84}
+en.desktop.signed_media_url signed 200 image/png; tampered 404
+en.mobile.signed_media_url signed 200 image/png; tampered 404
+sw.desktop.signed_media_url signed 200 image/png; tampered 404
+sw.mobile.signed_media_url signed 200 image/png; tampered 404
+tr.desktop.signed_media_url signed 200 image/png; tampered 404
+tr.mobile.signed_media_url signed 200 image/png; tampered 404
+== done 2026-12-21T22:42:52+03:00

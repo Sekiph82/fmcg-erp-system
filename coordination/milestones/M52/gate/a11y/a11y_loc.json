@@ -1,6 +1,6 @@
 {
  "category": "4.19 Localization / mobile",
- "updated": "2026-12-21T04:58:30.569Z",
+ "updated": "2026-12-21T19:10:07.075Z",
  "cells": {
   "LM-1|desktop.en": {
    "status": "PASS",
@@ -41,12 +41,17 @@
     "a11y": "shots/LM-3/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/hr/attendance-reader",
-    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Entry)",
-    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+    "1. found term \"M52 gate reader (entry)\" in GET /api/v1/attendance-gate/terminals",
+    "2. API POST /api/v1/attendance-gate/terminals/9ddb0c54-f72c-406e-b544-443e2a584058/pairing: kept pcode from code",
+    "3. open /dashboard/hr/attendance-reader",
+    "4. fill \"Pairing code\" = GC79-E5SF",
+    "5. fill \"Device name (asset tag)\" = M52 LM-3 nfiipy1",
+    "6. click \"Pair this device\"",
+    "7. see text \"Forget the pairing on this device\"",
+    "8. click \"testid barcode-scan-button\" (opens UI, no write)"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
-   "tree_dirty": false
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
   },
   "LM-1|desktop.sw": {
    "status": "PASS",
@@ -87,12 +92,17 @@
     "a11y": "shots/LM-3/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/hr/attendance-reader",
-    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Kuingia)",
-    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+    "1. found term \"M52 gate reader (entry)\" in GET /api/v1/attendance-gate/terminals",
+    "2. API POST /api/v1/attendance-gate/terminals/9ddb0c54-f72c-406e-b544-443e2a584058/pairing: kept pcode from code",
+    "3. open /dashboard/hr/attendance-reader",
+    "4. fill \"Pairing code\" = 24YT-X6MV",
+    "5. fill \"Device name (asset tag)\" = M52 LM-3 nfocy9p",
+    "6. click \"Pair this device\"",
+    "7. see text \"Forget the pairing on this device\"",
+    "8. click \"testid barcode-scan-button\" (opens UI, no write)"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
-   "tree_dirty": false
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
   },
   "LM-1|desktop.tr": {
    "status": "PASS",
@@ -133,12 +143,17 @@
     "a11y": "shots/LM-3/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/hr/attendance-reader",
-    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Giriş)",
-    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+    "1. found term \"M52 gate reader (entry)\" in GET /api/v1/attendance-gate/terminals",
+    "2. API POST /api/v1/attendance-gate/terminals/9ddb0c54-f72c-406e-b544-443e2a584058/pairing: kept pcode from code",
+    "3. open /dashboard/hr/attendance-reader",
+    "4. fill \"Pairing code\" = P7BR-TEV9",
+    "5. fill \"Device name (asset tag)\" = M52 LM-3 nftr3v0",
+    "6. click \"Pair this device\"",
+    "7. see text \"Forget the pairing on this device\"",
+    "8. click \"testid barcode-scan-button\" (opens UI, no write)"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
-   "tree_dirty": false
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
   },
   "LM-1|mobile.en": {
    "status": "PASS",
@@ -179,12 +194,17 @@
     "a11y": "shots/LM-3/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/hr/attendance-reader",
-    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Entry)",
-    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+    "1. found term \"M52 gate reader (entry)\" in GET /api/v1/attendance-gate/terminals",
+    "2. API POST /api/v1/attendance-gate/terminals/9ddb0c54-f72c-406e-b544-443e2a584058/pairing: kept pcode from code",
+    "3. open /dashboard/hr/attendance-reader",
+    "4. fill \"Pairing code\" = 9NYQ-6A3D",
+    "5. fill \"Device name (asset tag)\" = M52 LM-3 nfzf102",
+    "6. click \"Pair this device\"",
+    "7. see text \"Forget the pairing on this device\"",
+    "8. click \"testid barcode-scan-button\" (opens UI, no write)"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
-   "tree_dirty": false
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
   },
   "LM-1|mobile.sw": {
    "status": "PASS",
@@ -225,12 +245,17 @@
     "a11y": "shots/LM-3/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/hr/attendance-reader",
-    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Kuingia)",
-    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+    "1. found term \"M52 gate reader (entry)\" in GET /api/v1/attendance-gate/terminals",
+    "2. API POST /api/v1/attendance-gate/terminals/9ddb0c54-f72c-406e-b544-443e2a584058/pairing: kept pcode from code",
+    "3. open /dashboard/hr/attendance-reader",
+    "4. fill \"Pairing code\" = 3URP-YYF2",
+    "5. fill \"Device name (asset tag)\" = M52 LM-3 ng504r5",
+    "6. click \"Pair this device\"",
+    "7. see text \"Forget the pairing on this device\"",
+    "8. click \"testid barcode-scan-button\" (opens UI, no write)"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
-   "tree_dirty": false
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
   },
   "LM-1|mobile.tr": {
    "status": "PASS",
@@ -271,12 +296,17 @@
     "a11y": "shots/LM-3/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/hr/attendance-reader",
-    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Giriş)",
-    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+    "1. found term \"M52 gate reader (entry)\" in GET /api/v1/attendance-gate/terminals",
+    "2. API POST /api/v1/attendance-gate/terminals/9ddb0c54-f72c-406e-b544-443e2a584058/pairing: kept pcode from code",
+    "3. open /dashboard/hr/attendance-reader",
+    "4. fill \"Pairing code\" = DYX7-T46Y",
+    "5. fill \"Device name (asset tag)\" = M52 LM-3 ngaerhf",
+    "6. click \"Pair this device\"",
+    "7. see text \"Forget the pairing on this device\"",
+    "8. click \"testid barcode-scan-button\" (opens UI, no write)"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
-   "tree_dirty": false
+   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
+   "tree_dirty": true
   }
  }
 }
