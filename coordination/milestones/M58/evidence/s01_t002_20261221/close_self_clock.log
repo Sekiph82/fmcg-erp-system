@@ -1,0 +1,22 @@
+M58.S01.T002 owner 2026-12-21: GPS-less ESS self clock-in closed (410). Base 239b4985 + this commit.
+DB (fresh fmcg_m38_s04_* DB from template at 20270130_0370 on m49-gate-pg): tests/test_m38_s04_ess_self_db.py + tests/test_m52_backend_message_catalog.py
+5 passed, 104 warnings in 26.91s
+
+Frontend:
+> fmcg-erp-frontend@0.1.0 type-check
+> tsc --noEmit
+
+tsc=0
+eslint done
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+build exit 0
+
+No-DB suite (run on a tree that already had the next task's backend edits; its one failure is that task's two new messages not yet in the catalogue, fixed in the next commit):
+exit 1
+FAILED tests/test_m52_backend_message_catalog.py::test_every_backend_text_is_in_the_catalogue
+1 failed, 2829 passed, 1359 skipped, 20156 warnings in 299.84s (0:04:59)

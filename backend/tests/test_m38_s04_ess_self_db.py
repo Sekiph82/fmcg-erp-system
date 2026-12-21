@@ -101,10 +101,11 @@ async def test_ess_is_the_signed_in_employees_own():
             assert (await c.post(f"{E}/leave", json=past)).status_code == 422                        # in the past
             huge = {**again, "start_date": (start + timedelta(days=10)).isoformat(), "end_date": (start + timedelta(days=300)).isoformat()}
             assert (await c.post(f"{E}/leave", json=huge)).status_code == 422                        # too long
-            assert (await c.post(f"{E}/attendance/clock", json={"action": "out"})).status_code == 409
-            assert (await c.post(f"{E}/attendance/clock", json={"action": "in"})).status_code == 200
-            assert (await c.post(f"{E}/attendance/clock", json={"action": "in"})).status_code == 409
-            assert (await c.post(f"{E}/attendance/clock", json={"action": "out"})).status_code == 200
+            # M58.S01.T002 (owner 2026-12-21): the GPS-less self check-in is closed; attendance is the gate reader only
+            for action in ("in", "out"):
+                r = await c.post(f"{E}/attendance/clock", json={"action": action})
+                assert r.status_code == 410 and "gate" in r.json()["detail"], r.text
+            assert (await c.get(f"{E}/attendance", params={"month": date.today().month, "year": date.today().year})).status_code == 200  # history stays readable
             req = await c.post(f"{E}/requests", json={"request_type": "certificate", "subject": "Employment letter"})
             assert req.status_code == 201, req.text
             slips = (await c.get(f"{E}/payslips")).json()

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { essSelf, ESSAttendanceRecord, ATTENDANCE_STATUS_COLOR } from "@/lib/ess";
 import { tx } from "@/lib/i18n/core";
 import { MONTHS_SHORT as MONTHS } from "@/lib/enum-labels";
@@ -19,12 +20,6 @@ export default function AttendancePage() {
   };
   useEffect(() => { load().catch((e) => setMsg(e.message)); }, [month, year]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // check in / out at the server's time — employees do not type their own hours
-  const clock = async (action: "in" | "out") => {
-    try { await essSelf.clock(action); setMsg(action === "in" ? tx("Checked in.") : tx("Checked out.")); await load(); }
-    catch (e) { setMsg((e as Error).message); }
-  };
-
   return (
     <div className="p-6 space-y-5 text-slate-200">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -37,10 +32,14 @@ export default function AttendancePage() {
             {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
           </select>
           <input type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} className="bg-[#0d1829] border border-white/[0.08] rounded-lg px-2 py-1.5 text-sm text-white focus:outline-none w-20" />
-          <button onClick={() => clock("in")} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm">{tx("Check in now")}</button>
-          <button onClick={() => clock("out")} className="px-3 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 text-white text-sm">{tx("Check out now")}</button>
         </div>
       </div>
+
+      {/* M58.S01.T002 (owner 2026-12-21): no self check-in without location; attendance is the gate reader only */}
+      <p className="text-sm text-slate-300">
+        {tx("Check-in and check-out happen at the gate: on My Business Card tap Verify my location, then show the card QR to the reader.")}{" "}
+        <Link href="/dashboard/ess/card" className="text-sky-400 underline">{tx("My Business Card")}</Link>
+      </p>
 
       {summary && (
         <div className="grid grid-cols-3 md:grid-cols-5 gap-3">

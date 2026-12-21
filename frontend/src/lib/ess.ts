@@ -332,7 +332,6 @@ export const essSelf = {
   requestLeave: (d: object) => self<ESSLeaveRequest>("/leave", { method: "POST", body: JSON.stringify(d) }),
   cancelLeave: (id: string) => self<ESSLeaveRequest>(`/leave/${id}/cancel`, { method: "POST" }),
   attendance: (month: number, year: number) => self<{ records: ESSAttendanceRecord[]; summary: Record<string, unknown> }>(`/attendance?month=${month}&year=${year}`),
-  clock: (action: "in" | "out") => self<ESSAttendanceRecord>("/attendance/clock", { method: "POST", body: JSON.stringify({ action }) }),
   requests: () => self<ESSRequest[]>("/requests"),
   createRequest: (d: object) => self<ESSRequest>("/requests", { method: "POST", body: JSON.stringify(d) }),
   documents: () => self<ESSDocument[]>("/documents"),

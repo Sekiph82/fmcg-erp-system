@@ -246,46 +246,13 @@ async def payslips(db: AsyncSession = Depends(get_db), user=Depends(get_current_
     return out
 
 
-class ClockIn(BaseModel):
-    action: str = Field(pattern=r"^(in|out)$")
-
-
 @router.post("/attendance/clock")
-async def clock(body: ClockIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
-    """Check in / out for today at the server's time (employees cannot back-date or type their own hours)."""
-    from datetime import datetime
-    from zoneinfo import ZoneInfo
-
-    from app.models.ess import ESSAttendanceRecord
-    from app.schemas.ess import ESSAttendanceCreate
-
-    acc, _ = await _me(db, user)
-    # attendance is kept in factory local time (naive columns; lateness is measured against 08:30 local)
-    # ponytail: single factory time zone; take it from the employee's company if sites span time zones
-    now = datetime.now(ZoneInfo("Africa/Nairobi")).replace(tzinfo=None, microsecond=0)
-    today = now.date()
-    rec = (await db.execute(select(ESSAttendanceRecord).where(ESSAttendanceRecord.employee_id == acc.employee_id,
-                                                              ESSAttendanceRecord.attendance_date == today))).scalar_one_or_none()
-    if body.action == "in":
-        if rec is not None and rec.check_in is not None:
-            raise HTTPException(409, "You already checked in today.")
-        data = ESSAttendanceCreate(employee_id=acc.employee_id, attendance_date=today, check_in=now,
-                                   **({"status": rec.status, "notes": rec.notes} if rec is not None else {}))
-    else:
-        if rec is None or rec.check_in is None:
-            raise HTTPException(409, "Check in first.")
-        if rec.check_out is not None:
-            raise HTTPException(409, "You already checked out today.")
-        data = ESSAttendanceCreate(employee_id=acc.employee_id, attendance_date=today, check_in=rec.check_in, check_out=now,
-                                   status=rec.status, notes=rec.notes)  # keep what HR recorded for the day
-    from sqlalchemy.exc import IntegrityError
-
-    try:
-        r = await svc.upsert_attendance(db, data)
-    except IntegrityError:
-        await db.rollback()
-        raise HTTPException(409, "Already recorded; refresh.")
-    return _rows([r])[0]
+async def clock(user=Depends(get_current_user)):
+    """Closed 2026-12-21 (owner, M58.S01.T002): this check-in had no location and no reader, so anyone signed in could
+    clock in from anywhere. Attendance is the M58 gate only (fresh GPS fix + card QR at a registered reader,
+    app.api.v1.endpoints.attendance_gate); HR corrections go through gate exceptions. 410 so old clients see why."""
+    raise HTTPException(410, "Self check-in is closed. Attendance is recorded at the gate: on My Business Card tap Verify my location, "
+                             "then show the card QR to the reader.")
 
 
 @router.post("/notifications/read-all")

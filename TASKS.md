@@ -4756,6 +4756,7 @@ Source: issue #3 (owner's clarified scope; supersedes the earlier DEID credentia
 - [v] M58.S01.T002 — M58 gate: one independent review of the M58 diff, single remediation batch, retest of covering DB files and the walkthrough cells touched; then close GitHub issue #3 only if accepted.
   - **Done 2026-12-05:** review PASS WITH FIXES; one batch fixed void/manual-row data loss, timesheet double count + daily cap, fix reuse, cached GPS, reader retry key, approver = employee, ADD for leavers, per-site zone, report ABSENT rules, DB-clock expiry, request-id race, void UI, gate_reader least-privilege role. Retest: DB 5/5 files PASS, no-DB 2469 passed, tsc/eslint/i18n/build green. Record: `coordination/milestones/M58/gate/M58_GATE.md`.
   - **Not done / honest limits:** browser walkthrough not re-run for the void list and reader retry (API test + build only); readers not bound to a device; no physical reader/site validation. Issue #3 left open for owner acceptance.
+  - **2026-12-21 owner decisions (1/3) — GPS-less self clock-in closed:** `POST /api/v1/ess-self/attendance/clock` answers 410 with the way to the gate ("on My Business Card tap Verify my location, then show the card QR to the reader", EN/SW/TR); the ESS attendance page lost its Check in/out buttons and links to My Business Card; history stays readable. Tests: m38 ESS self DB + backend message catalogue 5 passed, tsc/eslint/build green. Evidence `coordination/milestones/M58/evidence/s01_t002_20261221/close_self_clock.log`.
 
 ---
 
