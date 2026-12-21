@@ -1,0 +1,5 @@
+  78:5  warning  Do not use `window.location.href` to navigate to internal Next.js pages. Use `redirect()` in the render phase, or `useRouter().push()` in Client Components' event handlers instead. See: https://nextjs.org/docs/messages/no-location-assign-relative-destination  @next/next/no-location-assign-relative-destination
+
+✖ 71 problems (0 errors, 71 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+

@@ -1,0 +1,13 @@
+SHA 60639749181572cd782ff4161c75f09897465712 tree_dirty=[]
+code: 60639749181572cd782ff4161c75f09897465712 tree_dirty=False
+[1/7] PASS             test_m17_s02_t005_mqtt_db.py: 1 passed, 27 warnings in 5.49s
+[2/7] PASS             test_m52_s01_t006_authz_db.py: 9 passed, 86 warnings in 16.93s
+[3/7] PASS             test_m52_s01_t016_mpesa_so_db.py: 7 passed, 1 warning in 5.21s
+[4/7] PASS             test_m52_s01_t016_review_fixes_db.py: 14 passed, 1 warning in 13.46s
+[5/7] PASS             test_m54_connect_van_map_db.py: 1 passed, 77 warnings in 13.61s
+[6/7] PASS             test_m59_van_day_end_db.py: 1 passed, 82 warnings in 14.38s
+[7/7] PASS             test_r24_order_stock_integrity_db.py: 10 passed, 3 warnings in 6.98s
+TOTAL files=7 PASS=7
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\dbfix_g28\db_results_20261222_013919.md
+exit 0
+SHA end 60639749181572cd782ff4161c75f09897465712 tree_dirty=[]
