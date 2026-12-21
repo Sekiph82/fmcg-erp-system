@@ -130,14 +130,25 @@ async function loginOnce(page, spec) {
       // session expire while waiting. Under load the verify call can be slow, so wait long for the redirect; retry with a fresh code
       // only when the page shows a refusal.
       let passed = false;
-      for (let attempt = 0; attempt < 3 && !passed; attempt++) {
-        if (attempt > 0) await page.waitForTimeout(2000);
-        await settle(page);
-        await page.locator("#code").fill(totp(TOTP_SEED));
-        await page.locator("form button[type=submit]").click();
-        try { await page.waitForURL(/\/dashboard/, { timeout: 60000 }); passed = true; } catch { /* refused or slow: fresh code */ }
-      }
-      if (!passed) return { ok: false, note: "2FA code refused" };
+      // re-score 27 item 6: record what the server did on each attempt, so a refusal carries its cause (wrong code, rate limit,
+      // expired session, server error, network failure or no answer at all) instead of a bare "refused"
+      const seen = [];
+      const onR = async (r) => { if (/\/auth\/2fa\/login-verify/.test(r.url())) seen.push(`${r.status()} ${(await r.text().catch(() => "")).slice(0, 90)}`); };
+      const onF = (rq) => { if (/\/auth\/2fa\/login-verify/.test(rq.url())) seen.push(`network failure ${rq.failure()?.errorText || ""}`); };
+      page.on("response", onR); page.on("requestfailed", onF);
+      const why = [];
+      try {
+        for (let attempt = 0; attempt < 3 && !passed; attempt++) {
+          if (attempt > 0) await page.waitForTimeout(2000);
+          await settle(page);
+          const n0 = seen.length, t0 = Date.now();
+          await page.locator("#code").fill(totp(TOTP_SEED));
+          await page.locator("form button[type=submit]").click();
+          try { await page.waitForURL(/\/dashboard/, { timeout: 60000 }); passed = true; } catch { /* refused or slow: fresh code */ }
+          if (!passed) why.push(`attempt ${attempt + 1}: ${seen.slice(n0).join("; ") || `no login-verify answer in ${Math.round((Date.now() - t0) / 1000)} s`}`);
+        }
+      } finally { page.off("response", onR); page.off("requestfailed", onF); }
+      if (!passed) return { ok: false, note: `2FA code refused (${why.join(" | ")})` };
       return { ok: /\/dashboard/.test(page.url()), note: page.url(), twofa: true };
     }
     return { ok: /\/dashboard/.test(page.url()), note: page.url() };
@@ -1427,7 +1438,7 @@ async function runFlows(browser, locale, vpName) {
     let status = res.status || (res.ok ? "PASS" : "FAIL");
     if (status === "PASS" && col.errs.length) { status = "FAIL"; res.note = (res.note || "") + " uncaught: " + col.errs[0]; }
     if (status === "PASS" && net.some((n) => /^5\d\d/.test(n))) { status = "FAIL"; res.note = (res.note || "") + " server error: " + net[0]; }
-    out[key] = { status, note: res.note || "", ms: Date.now() - t0 };
+    out[key] = { status, note: res.note || "", ms: Date.now() - t0, code_sha: CODE0.sha, tree_dirty: CODE0.tree_dirty };
     await c.close();
     shared.write("_flows.json", out); console.log(JSON.stringify({ flow: key, ...out[key] }));
   }
@@ -1504,7 +1515,10 @@ async function runFlows(browser, locale, vpName) {
     return { ok: [200, 201].includes(msg.status()), note: `session ${resp.status()}, message ${msg.status()}` };
   });
   await flow("signed_media_url", async (page) => {
-    const tok = T("media:signed"); if (!tok) return { status: "BLOCKED", note: "no media fixture" };
+    const mid = T("media:public"); if (!mid) return { status: "BLOCKED", note: "no media fixture" };
+    const m = await page.request.post(`${API}/api/v1/public/media-files/member/${mid}`);
+    if (m.status() !== 200) return { ok: false, note: `member url answered ${m.status()}` };
+    const tok = (await m.json()).url.split("/media-files/")[1];
     const ok = await page.request.get(`${API}/api/v1/public/media-files/${tok}`);
     const bad = await page.request.get(`${API}/api/v1/public/media-files/${tok.slice(0, -3)}xyz`);
     const ct = ok.headers()["content-type"] || "";

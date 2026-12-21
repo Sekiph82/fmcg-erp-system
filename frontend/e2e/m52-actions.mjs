@@ -62,6 +62,18 @@ export function strictCollect(page, env, { allow = [], partner = false } = {}) {
   return { net, errs, tolerated, whitelisted, stop() { page.off("response", onResp); page.off("requestfailed", onFail); page.off("pageerror", onErr); page.off("console", onCon); } };
 }
 
+// waitForResponse with a cause on timeout (re-score 27 item 6): "never sent", "network failure <text>" or "sent, no answer after N s"
+export function waitApi(page, rx, method, ms, what) {
+  let sentAt = 0, failed = "";
+  const onReq = (rq) => { if (rx.test(rq.url()) && rq.method() === method) sentAt = Date.now(); };
+  const onFail = (rq) => { if (rx.test(rq.url()) && rq.method() === method) failed = rq.failure()?.errorText || "unknown"; };
+  page.on("request", onReq); page.on("requestfailed", onFail);
+  const t0 = Date.now();
+  return page.waitForResponse((r) => rx.test(r.url()) && r.request().method() === method, { timeout: ms })
+    .catch(() => { throw new Error(`${what}: ${failed ? `network failure ${failed}` : sentAt ? `sent, no answer after ${Math.round((Date.now() - sentAt) / 1000)} s` : `request never sent in ${Math.round((Date.now() - t0) / 1000)} s`}`); })
+    .finally(() => { page.off("request", onReq); page.off("requestfailed", onFail); });
+}
+
 // ---------------------------------------------------------------- global rows: notifications, command palette, change password (closure item 1)
 export async function notificationsRow(page, env, vpName, locale) {
   const t0 = Date.now();
@@ -178,7 +190,7 @@ class Run {
     this.u = (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4)).toLowerCase();
     this.log = []; this.mut = []; this.last = null; this.kept = {}; this.notes = []; this.shots = {};
   }
-  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{soon\}/g, iso(plus(3 + (parseInt(this.u, 36) % 40)))).replace(/\{mm\}/g, String(parseInt(this.u, 36) % 60).padStart(2, "0")).replace(/\{hh\}/g, String(7 + (Math.floor(parseInt(this.u, 36) / 60) % 12)).padStart(2, "0")).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 7900))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12))).replace(/\{me\}/g, "m52_" + this.flow.persona) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused); {me}: the persona's username
+  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{soon\}/g, iso(plus(3 + (parseInt(this.u, 36) % 40)))).replace(/\{mm\}/g, String(parseInt(this.u, 36) % 60).padStart(2, "0")).replace(/\{hh\}/g, String(7 + (Math.floor(parseInt(this.u, 36) / 60) % 12)).padStart(2, "0")).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 7900))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12))).replace(/\{me\}/g, "m52_" + this.flow.persona).replace(/\{base\}/g, this.env.BASE).replace(/\{now\}/g, () => new Date().toISOString()) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused); {me}: the persona's username
   xo(v) { return typeof v === "string" ? this.x(v) : Array.isArray(v) ? v.map((x) => this.xo(x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, this.xo(x)])) : v; }
   async apiJson(method, url, body) {
     const r = await this.page.request.fetch(this.env.API + this.x(url), { method, headers: { "Content-Type": "application/json", Origin: this.env.BASE }, data: body === undefined ? undefined : JSON.stringify(this.xo(body)) });
@@ -509,6 +521,19 @@ class Run {
         this.L(`API GET ${this.x(a)} row ${b}=${this.x(c)}: ${Object.entries(d || {}).map(([f, v]) => `${f}=${this.x(String(v))}`).join(", ")}`); return;
       }
       // remove every OAuth connection of one purpose (DELETE must answer 204 for each) and read the list back without it: ["dropConn", "searchconsole"]
+      // the server handles the next matching request but its answer is lost (network drop after the write): the body's id is kept as
+      // {k:<b>}; later matching requests pass through and the latest answer's id is kept as {k:<b>Again}: ["loseAnswer", "POST /api/v1/x", "lost"]
+      case "loseAnswer": {
+        const [m, u] = a.split(" "); const rx = new RegExp(`${esc(this.x(u))}(\\?|$)`); let lost = false;
+        await p.route((url) => rx.test(url.pathname), async (route) => {
+          if (route.request().method() !== m) return route.continue();
+          const resp = await route.fetch(); const j = await resp.json().catch(() => ({}));
+          if (!lost) { lost = true; this.kept[b] = j?.id; this.L(`${m} ${u}: the server answered ${resp.status()} (id ${j?.id}), the answer was dropped before the page saw it`); return route.abort("failed"); }
+          this.kept[b + "Again"] = j?.id; return route.fulfill({ response: resp });
+        });
+        return;
+      }
+      case "keptEqual": { if (!this.kept[a] || this.kept[a] !== this.kept[b]) throw new Error(`kept ${a} (${this.kept[a]}) differs from ${b} (${this.kept[b]})`); this.L(`${a} and ${b} are the same record ${this.kept[a]}`); return; }
       case "dropConn": {   // DELETE = disconnect: the provider token is revoked and the row stays listed with status REVOKED
         const list = async () => { const j = await this.apiJson("GET", "/api/v1/integrations/oauth/connections"); return (Array.isArray(j) ? j : []).filter((x) => x.purpose === a); };
         const old = (await list()).filter((x) => x.status !== "REVOKED"); let gone = 0;
@@ -1444,7 +1469,32 @@ flow("VO-PRA", "hr", "Calculated payroll run approved on its page after the brow
 // 4.19 Localization / mobile
 flow("LM-1", "loc", "No raw translation keys on key pages in this locale", [["rawKeyScan"]], { a11y: [["a11yPages", "KEY_PAGES"]] });
 flow("LM-3", "loc", "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan", [["pwa"]],
-  { a11y: [["goto", "/dashboard/hr/attendance-reader"], ["wait", 2500], ["select", "This reader", "first"], ["clickTid", "barcode-scan-button", { ui: true }], ["wait", 1500]] });   // a11y: the camera scanner dialog
+  { a11y: [["apiFind", "term", "/api/v1/attendance-gate/terminals", "M52 gate reader (entry)"], ["apiKeepAt", "pcode", "POST /api/v1/attendance-gate/terminals/{k:term}/pairing", {}, "code"],
+           ["goto", "/dashboard/hr/attendance-reader"], ["fill", "Pairing code", "{k:pcode}"], ["fill", "Device name (asset tag)", "M52 LM-3 {u}"],
+           ["click", "Pair this device"], ["expectText", "Forget the pairing on this device"],
+           ["clickTid", "barcode-scan-button", { ui: true }], ["wait", 1500]] });   // a11y: the camera scanner dialog (M58.S01.T002: the reader is paired with this browser first)
+// M58.S01.T002 (owner 2026-12-21): the gate reader is bound to one device. HR makes a one-time pairing code, the reader device types it,
+// the employee's phone sends a fresh location (API, as on the card page), the reader scans the card URL; a lost answer is resent with
+// the same key and returns the same punch; HR asks for the punch to be voided from the Exceptions list. One cell at a time (one reader).
+flow("M58-GATE", "hr", "Gate reader: pair this device with HR's code, record an entry, resend after a lost answer, ask to void it", [
+  ["goto", "/dashboard/hr/attendance-gate"], ["apiFind", "term", "/api/v1/attendance-gate/terminals", "M52 gate reader (entry)"],
+  ["clickRow", "M52 gate reader (entry)", "Pairing code", { expect: "POST /api/v1/attendance-gate/terminals/[^/]+/pairing" }], ["expectLast", "\"code\":"],
+  ["apiKeepAt", "pcode", "POST /api/v1/attendance-gate/terminals/{k:term}/pairing", {}, "code"],   // the code on screen is replaced by this one (only the newest code works)
+  ["goto", "/dashboard/hr/attendance-reader"], ["fill", "Pairing code", "{k:pcode}"], ["fill", "Device name (asset tag)", "M52 walk {u}"],
+  ["act", "Pair this device", { expect: "POST /api/v1/attendance-gate/terminals/pair" }], ["expectText", "Forget the pairing on this device"],
+  ["api", "GET", "/api/v1/attendance-gate/terminals", { contains: "M52 walk {u}" }],
+  ["other", ["api", "POST", "/api/v1/attendance-gate/me/location", { body: { lat: -1.29215, lng: 36.82195, accuracy_m: 15, fix_at: "{now}" }, contains: "M52 POVU Nairobi depot gate" }]],
+  ["loseAnswer", "POST /api/v1/attendance-gate/scan", "lost"],
+  ["fill", "Scanned card", "{base}/kartvizit/m52-amina-mwangi"], ["press", "Enter"], ["wait", 1500],
+  ["fill", "Scanned card", "{base}/kartvizit/m52-amina-mwangi"], ["press", "Enter"], ["expectText", "Entry recorded"],
+  ["keptEqual", "lost", "lostAgain"],
+  ["goto", "/dashboard/hr/attendance-gate"], ["select", "Employee", "M52 Employee self-service (My HR, payslips, leave, business card)"], ["fill", "Reason", "M52 walk wrong punch {u}"],
+  ["act", "Void punch", { expect: "POST /api/v1/attendance-gate/exceptions" }], ["expectText", "Sent for approval."],
+  ["api", "GET", "/api/v1/attendance-gate/exceptions", { contains: "M52 walk wrong punch {u}" }],
+], { personas: ["hr_manager"], setupAs: "ess_employee", lock: "gate-reader",
+     allow: ["^FAILED POST /api/v1/attendance-gate/scan net::ERR_FAILED"],   // the answer the loseAnswer step drops on purpose
+     setup: [["api", "GET", "/api/v1/attendance-gate/me", {}]],
+     a11y: [["goto", "/dashboard/hr/attendance-reader"], ["expectText", "Pair this device"]] });   // a11y: the pairing form of an unpaired device
 
 // 4.20 Security
 flow("SE-1", "sec", "SAML sign-in against the simulator IdP (public flow)", [["flowResult", "saml_sso_login"]], { a11y: [["authPage", "saml"]] });
@@ -1941,10 +1991,10 @@ async function authA11y(browser, env, ctx, what, vpName, locale, Axe, lg, f) {
         const inputs = p2.locator("input:not([type=checkbox]):not([aria-hidden])");
         await inputs.nth(0).fill("Amina Test"); if ((await inputs.count()) > 1) await inputs.nth(1).fill(`chat-${Date.now()}@example.com`);
         const cb = p2.locator("input[type=checkbox]"); if (await cb.count()) await cb.first().check();
-        const [sr] = await Promise.all([p2.waitForResponse((r) => /\/sessions$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), p2.locator("button.bg-indigo-600, button[type=submit]").first().click()]);
+        const [sr] = await Promise.all([waitApi(p2, /\/sessions$/, "POST", 20000, "chat start"), p2.locator("button.bg-indigo-600, button[type=submit]").first().click()]);
         L(`fill name and e-mail, consent; start chat -> ${sr.status()}`); if (sr.status() >= 400) throw new Error(`chat start answered ${sr.status()}`);
         const box = p2.locator("input:not([type=checkbox]):not([aria-hidden]), textarea").last(); await box.fill("Do you sell POVU dish soap refills?");
-        const [mr] = await Promise.all([p2.waitForResponse((r) => /\/messages/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), box.press("Enter")]);
+        const [mr] = await Promise.all([waitApi(p2, /\/messages/, "POST", 20000, "chat message"), box.press("Enter")]);
         L(`send "Do you sell POVU dish soap refills?" -> ${mr.status()}`);
         await sleep(1500);
       }
@@ -2021,6 +2071,7 @@ async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
 
 // ---------------------------------------------------------------- 390 px layout sweep over every dashboard page (closure R-A5 / LM-2)
 async function runLayout(browser, env) {
+  const code0 = codeState(env.ROOT);   // HEAD and tree state at start, written into LAYOUT_390.json
   const m = env.matrix; const urls = new Map();
   for (const s of Object.values(m.screens)) {
     if (!["workspace", "link", "standalone", "tab"].includes(s.kind)) continue;
@@ -2066,7 +2117,7 @@ async function runLayout(browser, env) {
     if (i % 25 === 0) console.log(`layout ${i}/${list.length}`);
   }
   const bad = Object.entries(pages).filter(([, v]) => v.status === "FAIL");
-  const res = { viewport: vp, checked: list.length, offending_pages: bad.length, updated: new Date().toISOString(), rules: ["scrollWidth <= innerWidth", "every visible button inside the viewport (horizontal scroll containers and the closed drawer excluded)", "input/select/textarea computed font-size >= 16 px"], pages };
+  const res = { viewport: vp, checked: list.length, offending_pages: bad.length, updated: new Date().toISOString(), code_state_start: code0, code_state_end: codeState(env.ROOT), rules: ["scrollWidth <= innerWidth", "every visible button inside the viewport (horizontal scroll containers and the closed drawer excluded)", "input/select/textarea computed font-size >= 16 px"], pages };
   fs.writeFileSync(path.join(env.OUT, "LAYOUT_390.json"), JSON.stringify(res, null, 1));
   console.log(`LAYOUT ${list.length} pages, ${bad.length} offending`);
   await ctx.close();
