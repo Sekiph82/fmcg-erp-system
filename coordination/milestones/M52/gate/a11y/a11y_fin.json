@@ -1,6 +1,6 @@
 {
  "category": "4.11 CPQ / finance",
- "updated": "2026-12-20T06:47:28.080Z",
+ "updated": "2026-12-21T04:58:30.560Z",
  "cells": {
   "VO-FX@accountant|desktop.en": {
    "status": "PASS",
@@ -17,7 +17,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@accountant|desktop.sw": {
@@ -35,7 +35,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@accountant|desktop.tr": {
@@ -53,7 +53,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@accountant|mobile.en": {
@@ -71,7 +71,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@accountant|mobile.sw": {
@@ -89,7 +89,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@accountant|mobile.tr": {
@@ -107,7 +107,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@ceo|desktop.en": {
@@ -123,12 +123,12 @@
     "a11y": "shots/VO-PRV_ceo/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@ceo|desktop.sw": {
@@ -144,12 +144,12 @@
     "a11y": "shots/VO-PRV_ceo/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@ceo|desktop.tr": {
@@ -165,12 +165,12 @@
     "a11y": "shots/VO-PRV_ceo/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@ceo|mobile.en": {
@@ -186,12 +186,12 @@
     "a11y": "shots/VO-PRV_ceo/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@ceo|mobile.sw": {
@@ -207,12 +207,12 @@
     "a11y": "shots/VO-PRV_ceo/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@ceo|mobile.tr": {
@@ -228,12 +228,12 @@
     "a11y": "shots/VO-PRV_ceo/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2a@cfo|desktop.en": {
@@ -241,7 +241,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card payment link paid through the Pesapal simulator: payer page, IPN, test settlement, staff screen",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -254,9 +254,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2b@cfo|desktop.en": {
@@ -264,7 +264,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Flutterwave set up in the staff UI, picked by the payer, hosted payment confirmed by its webhook (forged hash refused), test settlement",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -277,9 +277,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2c@cfo|desktop.en": {
@@ -287,7 +287,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card refund: requested in the staff UI, approved by a second finance person, payment reversed and link reopened",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -298,76 +298,17 @@
     "setup (m52_finance_manager): 1. API PUT /api/v1/payment-links/card/flutterwave/config -> 200 contains \"\"mode\":\"SIMULATED\"\"",
     "setup (m52_finance_manager): 2. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 3. API POST /api/v1/payment-links: kept lnk from url",
-    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/XgUOGKx6xjz-422Qezz2_wU7WSuI_rfMYQSWavnk6VU/card -> 200",
-    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: kept ref from card_payments.0.tracking_id",
-    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = PENDING",
+    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/KrvLwZ-j-YG--oTVtxXJl3rDD958_jABfLN0m-SBrB8/card -> 200",
+    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: kept ref from card_payments.0.tracking_id",
+    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = PENDING",
     "setup (m52_finance_manager): 7. simulator POST /flw/_sim/pay tx_ref,outcome",
-    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-F4552FFD: forged hash 401, real hash 200",
-    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = COMPLETED",
-    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.settlement = TEST_SETTLED",
+    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-3FB307E0: forged hash 401, real hash 200",
+    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = COMPLETED",
+    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.settlement = TEST_SETTLED",
     "11. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "12. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "12. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
-   "tree_dirty": false
-  },
-  "VO-PRP@cfo|desktop.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRP_cfo/desktop-en-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
-    "3. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
-   "tree_dirty": false
-  },
-  "VO-PRV@cfo|desktop.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRV_cfo/desktop-en-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
-    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
-    "4. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
-   "tree_dirty": false
-  },
-  "VO-FX@cfo|desktop.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
-   "url": "/dashboard/finance/exchange-rates",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-FX_cfo/desktop-en-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/finance/exchange-rates"
-   ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "M60-CP@cfo|desktop.en": {
@@ -389,10 +330,69 @@
     "4. see text \"Flutterwave\"",
     "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
     "6. click \"Enter Stripe keys|Change Stripe keys\"",
-    "7. fill \"Publishable key\" = pk_test_povu_sim_6vg468b",
-    "8. fill \"Secret key\" = sk_test_povu_sim_6vg468b"
+    "7. fill \"Publishable key\" = pk_test_povu_sim_jil97wp",
+    "8. fill \"Secret key\" = sk_test_povu_sim_jil97wp"
    ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRP@cfo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRP_cfo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRV@cfo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRV_cfo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-FX@cfo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2a@cfo|desktop.sw": {
@@ -400,7 +400,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card payment link paid through the Pesapal simulator: payer page, IPN, test settlement, staff screen",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -413,9 +413,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2b@cfo|desktop.sw": {
@@ -423,7 +423,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Flutterwave set up in the staff UI, picked by the payer, hosted payment confirmed by its webhook (forged hash refused), test settlement",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -436,9 +436,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2c@cfo|desktop.sw": {
@@ -446,7 +446,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card refund: requested in the staff UI, approved by a second finance person, payment reversed and link reopened",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -457,76 +457,17 @@
     "setup (m52_finance_manager): 1. API PUT /api/v1/payment-links/card/flutterwave/config -> 200 contains \"\"mode\":\"SIMULATED\"\"",
     "setup (m52_finance_manager): 2. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 3. API POST /api/v1/payment-links: kept lnk from url",
-    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/B8ZKLtiShAbsi0gHiMnsj_1v3vwEpif-FNIz7DmleSw/card -> 200",
-    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: kept ref from card_payments.0.tracking_id",
-    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = PENDING",
+    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/E__9izYOekzXn6epu1hGWoa6mvuaJ_AghhVF3wy-Y0U/card -> 200",
+    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: kept ref from card_payments.0.tracking_id",
+    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = PENDING",
     "setup (m52_finance_manager): 7. simulator POST /flw/_sim/pay tx_ref,outcome",
-    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-A105F27D: forged hash 401, real hash 200",
-    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = COMPLETED",
-    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.settlement = TEST_SETTLED",
+    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-F5A2B93A: forged hash 401, real hash 200",
+    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = COMPLETED",
+    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.settlement = TEST_SETTLED",
     "11. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "12. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "12. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-PRP@cfo|desktop.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRP_cfo/desktop-sw-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
-    "3. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-PRV@cfo|desktop.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRV_cfo/desktop-sw-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
-    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
-    "4. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-FX@cfo|desktop.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
-   "url": "/dashboard/finance/exchange-rates",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-FX_cfo/desktop-sw-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/finance/exchange-rates"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "M60-CP@cfo|desktop.sw": {
@@ -548,10 +489,69 @@
     "4. see text \"Flutterwave\"",
     "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
     "6. click \"Enter Stripe keys|Change Stripe keys\"",
-    "7. fill \"Publishable key\" = pk_test_povu_sim_6vkjl8v",
-    "8. fill \"Secret key\" = sk_test_povu_sim_6vkjl8v"
+    "7. fill \"Publishable key\" = pk_test_povu_sim_jjp8xvm",
+    "8. fill \"Secret key\" = sk_test_povu_sim_jjp8xvm"
    ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRP@cfo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRP_cfo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRV@cfo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRV_cfo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-FX@cfo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2a@cfo|desktop.tr": {
@@ -559,7 +559,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card payment link paid through the Pesapal simulator: payer page, IPN, test settlement, staff screen",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -572,9 +572,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2b@cfo|desktop.tr": {
@@ -582,7 +582,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Flutterwave set up in the staff UI, picked by the payer, hosted payment confirmed by its webhook (forged hash refused), test settlement",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -595,9 +595,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2c@cfo|desktop.tr": {
@@ -605,7 +605,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card refund: requested in the staff UI, approved by a second finance person, payment reversed and link reopened",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -616,76 +616,17 @@
     "setup (m52_finance_manager): 1. API PUT /api/v1/payment-links/card/flutterwave/config -> 200 contains \"\"mode\":\"SIMULATED\"\"",
     "setup (m52_finance_manager): 2. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 3. API POST /api/v1/payment-links: kept lnk from url",
-    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/E4NSB7UODFHV281zGoDco-sEPSj2eVZ3qav5IutdpKA/card -> 200",
-    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: kept ref from card_payments.0.tracking_id",
-    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = PENDING",
+    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/Oe3vfUqms3qJD-W4dtDQc1IiRYUc3enFbcEIOBIySNw/card -> 200",
+    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: kept ref from card_payments.0.tracking_id",
+    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = PENDING",
     "setup (m52_finance_manager): 7. simulator POST /flw/_sim/pay tx_ref,outcome",
-    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-0F770FB4: forged hash 401, real hash 200",
-    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = COMPLETED",
-    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.settlement = TEST_SETTLED",
+    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-B28865AE: forged hash 401, real hash 200",
+    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = COMPLETED",
+    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.settlement = TEST_SETTLED",
     "11. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "12. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "12. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-PRP@cfo|desktop.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRP_cfo/desktop-tr-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
-    "3. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-PRV@cfo|desktop.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRV_cfo/desktop-tr-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
-    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
-    "4. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-FX@cfo|desktop.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
-   "url": "/dashboard/finance/exchange-rates",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-FX_cfo/desktop-tr-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/finance/exchange-rates"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "M60-CP@cfo|desktop.tr": {
@@ -707,10 +648,69 @@
     "4. see text \"Flutterwave\"",
     "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
     "6. click \"Enter Stripe keys|Change Stripe keys\"",
-    "7. fill \"Publishable key\" = pk_test_povu_sim_6vole3h",
-    "8. fill \"Secret key\" = sk_test_povu_sim_6vole3h"
+    "7. fill \"Publishable key\" = pk_test_povu_sim_jkhzzoz",
+    "8. fill \"Secret key\" = sk_test_povu_sim_jkhzzoz"
    ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRP@cfo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRP_cfo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRV@cfo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRV_cfo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-FX@cfo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2a@cfo|mobile.en": {
@@ -718,7 +718,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card payment link paid through the Pesapal simulator: payer page, IPN, test settlement, staff screen",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -731,9 +731,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2b@cfo|mobile.en": {
@@ -741,7 +741,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Flutterwave set up in the staff UI, picked by the payer, hosted payment confirmed by its webhook (forged hash refused), test settlement",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -754,9 +754,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2c@cfo|mobile.en": {
@@ -764,7 +764,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card refund: requested in the staff UI, approved by a second finance person, payment reversed and link reopened",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -775,76 +775,17 @@
     "setup (m52_finance_manager): 1. API PUT /api/v1/payment-links/card/flutterwave/config -> 200 contains \"\"mode\":\"SIMULATED\"\"",
     "setup (m52_finance_manager): 2. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 3. API POST /api/v1/payment-links: kept lnk from url",
-    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/cu703nqXynVVlK2nTsKSyPSm5pd_rJNxoKDfZgr8ZgY/card -> 200",
-    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: kept ref from card_payments.0.tracking_id",
-    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = PENDING",
+    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/Oqb1bRgwU_jCYh3kDvhJhFfFIiVMh6BWhq5-BmbG-HY/card -> 200",
+    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: kept ref from card_payments.0.tracking_id",
+    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = PENDING",
     "setup (m52_finance_manager): 7. simulator POST /flw/_sim/pay tx_ref,outcome",
-    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-4F1ABF9F: forged hash 401, real hash 200",
-    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = COMPLETED",
-    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.settlement = TEST_SETTLED",
+    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-906E0D21: forged hash 401, real hash 200",
+    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = COMPLETED",
+    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.settlement = TEST_SETTLED",
     "11. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "12. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "12. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
-   "tree_dirty": false
-  },
-  "VO-PRP@cfo|mobile.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRP_cfo/mobile-en-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
-    "3. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
-   "tree_dirty": false
-  },
-  "VO-PRV@cfo|mobile.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRV_cfo/mobile-en-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
-    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
-    "4. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
-   "tree_dirty": false
-  },
-  "VO-FX@cfo|mobile.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
-   "url": "/dashboard/finance/exchange-rates",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-FX_cfo/mobile-en-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/finance/exchange-rates"
-   ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "M60-CP@cfo|mobile.en": {
@@ -866,10 +807,69 @@
     "4. see text \"Flutterwave\"",
     "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
     "6. click \"Enter Stripe keys|Change Stripe keys\"",
-    "7. fill \"Publishable key\" = pk_test_povu_sim_6vsppos",
-    "8. fill \"Secret key\" = sk_test_povu_sim_6vsppos"
+    "7. fill \"Publishable key\" = pk_test_povu_sim_jlcftsf",
+    "8. fill \"Secret key\" = sk_test_povu_sim_jlcftsf"
    ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRP@cfo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRP_cfo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRV@cfo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRV_cfo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-FX@cfo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2a@cfo|mobile.sw": {
@@ -877,7 +877,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card payment link paid through the Pesapal simulator: payer page, IPN, test settlement, staff screen",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -890,9 +890,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2b@cfo|mobile.sw": {
@@ -900,7 +900,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Flutterwave set up in the staff UI, picked by the payer, hosted payment confirmed by its webhook (forged hash refused), test settlement",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -913,9 +913,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2c@cfo|mobile.sw": {
@@ -923,7 +923,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card refund: requested in the staff UI, approved by a second finance person, payment reversed and link reopened",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -934,76 +934,17 @@
     "setup (m52_finance_manager): 1. API PUT /api/v1/payment-links/card/flutterwave/config -> 200 contains \"\"mode\":\"SIMULATED\"\"",
     "setup (m52_finance_manager): 2. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 3. API POST /api/v1/payment-links: kept lnk from url",
-    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/vjHjdncbHccxpXlwFm1DtSpciPABYvOCG_-6poyb-mo/card -> 200",
-    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: kept ref from card_payments.0.tracking_id",
-    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = PENDING",
+    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/7Ilc5dNhNG99Tgud_WyVAtceOHfsn7pBkWyJ8k4C8eE/card -> 200",
+    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: kept ref from card_payments.0.tracking_id",
+    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = PENDING",
     "setup (m52_finance_manager): 7. simulator POST /flw/_sim/pay tx_ref,outcome",
-    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-F5FE9267: forged hash 401, real hash 200",
-    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = COMPLETED",
-    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.settlement = TEST_SETTLED",
+    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-51A629C1: forged hash 401, real hash 200",
+    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = COMPLETED",
+    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.settlement = TEST_SETTLED",
     "11. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "12. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "12. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-PRP@cfo|mobile.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRP_cfo/mobile-sw-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
-    "3. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-PRV@cfo|mobile.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRV_cfo/mobile-sw-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
-    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
-    "4. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-FX@cfo|mobile.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
-   "url": "/dashboard/finance/exchange-rates",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-FX_cfo/mobile-sw-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/finance/exchange-rates"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "M60-CP@cfo|mobile.sw": {
@@ -1025,10 +966,69 @@
     "4. see text \"Flutterwave\"",
     "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
     "6. click \"Enter Stripe keys|Change Stripe keys\"",
-    "7. fill \"Publishable key\" = pk_test_povu_sim_6vx2fkn",
-    "8. fill \"Secret key\" = sk_test_povu_sim_6vx2fkn"
+    "7. fill \"Publishable key\" = pk_test_povu_sim_jly5z3w",
+    "8. fill \"Secret key\" = sk_test_povu_sim_jly5z3w"
    ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRP@cfo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRP_cfo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRV@cfo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRV_cfo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-FX@cfo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2a@cfo|mobile.tr": {
@@ -1036,7 +1036,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card payment link paid through the Pesapal simulator: payer page, IPN, test settlement, staff screen",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1049,9 +1049,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2b@cfo|mobile.tr": {
@@ -1059,7 +1059,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Flutterwave set up in the staff UI, picked by the payer, hosted payment confirmed by its webhook (forged hash refused), test settlement",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1072,9 +1072,9 @@
     "setup (m52_finance_manager): 3. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 4. API POST /api/v1/payment-links: kept lnk from url",
     "5. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "6. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "6. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-2c@cfo|mobile.tr": {
@@ -1082,7 +1082,7 @@
    "reason": "",
    "persona": "cfo",
    "flow": "Card refund: requested in the staff UI, approved by a second finance person, payment reversed and link reopened",
-   "url": "/dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908",
+   "url": "/dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -1093,76 +1093,17 @@
     "setup (m52_finance_manager): 1. API PUT /api/v1/payment-links/card/flutterwave/config -> 200 contains \"\"mode\":\"SIMULATED\"\"",
     "setup (m52_finance_manager): 2. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
     "setup (m52_finance_manager): 3. API POST /api/v1/payment-links: kept lnk from url",
-    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/F0G_Bv8Ywb-wZR5PKWBjKIioJ2dFaFpwdK3EoG-rno8/card -> 200",
-    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: kept ref from card_payments.0.tracking_id",
-    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = PENDING",
+    "setup (m52_finance_manager): 4. public POST /api/v1/public/pay/IsUV-oFtIFoQn6pbWubt23m8POLPj6Z_LuH6SQijsUw/card -> 200",
+    "setup (m52_finance_manager): 5. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: kept ref from card_payments.0.tracking_id",
+    "setup (m52_finance_manager): 6. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = PENDING",
     "setup (m52_finance_manager): 7. simulator POST /flw/_sim/pay tx_ref,outcome",
-    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-B3B80BAA: forged hash 401, real hash 200",
-    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.status = COMPLETED",
-    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=534b155d-7589-43d4-9365-17f436826908: card_payments.0.settlement = TEST_SETTLED",
+    "setup (m52_finance_manager): 8. Flutterwave webhook for POVU-M52-INV-0001-9434399E: forged hash 401, real hash 200",
+    "setup (m52_finance_manager): 9. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.status = COMPLETED",
+    "setup (m52_finance_manager): 10. API GET /api/v1/payment-links/reconciliation?invoice_id=8aabe2e3-08ef-43d6-9c44-9aa09251b1a8: card_payments.0.settlement = TEST_SETTLED",
     "11. found inv \"M52-INV-0001\" in GET /api/v1/sales/invoices/",
-    "12. open /dashboard/sales/invoices/534b155d-7589-43d4-9365-17f436826908"
+    "12. open /dashboard/sales/invoices/8aabe2e3-08ef-43d6-9c44-9aa09251b1a8"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-PRP@cfo|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRP_cfo/mobile-tr-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
-    "3. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-PRV@cfo|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
-   "url": "/dashboard/finance/posting-rules",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-PRV_cfo/mobile-tr-a11y.jpg"
-   },
-   "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
-    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
-    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
-    "4. open /dashboard/finance/posting-rules"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "VO-FX@cfo|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cfo",
-   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
-   "url": "/dashboard/finance/exchange-rates",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/VO-FX_cfo/mobile-tr-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/finance/exchange-rates"
-   ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "M60-CP@cfo|mobile.tr": {
@@ -1184,10 +1125,69 @@
     "4. see text \"Flutterwave\"",
     "5. API GET /api/v1/payment-links/card/routing -> 200 contains \"by_currency\"",
     "6. click \"Enter Stripe keys|Change Stripe keys\"",
-    "7. fill \"Publishable key\" = pk_test_povu_sim_6w1iu3z",
-    "8. fill \"Secret key\" = sk_test_povu_sim_6w1iu3z"
+    "7. fill \"Publishable key\" = pk_test_povu_sim_jmlg13j",
+    "8. fill \"Secret key\" = sk_test_povu_sim_jmlg13j"
    ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRP@cfo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRP_cfo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-PRV@cfo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "url": "/dashboard/finance/posting-rules",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PRV_cfo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "VO-FX@cfo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@finance_manager|desktop.en": {
@@ -1203,11 +1203,11 @@
     "a11y": "shots/VO-PRP_finance_manager/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@finance_manager|desktop.en": {
@@ -1223,12 +1223,12 @@
     "a11y": "shots/VO-PRV_finance_manager/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@finance_manager|desktop.en": {
@@ -1246,7 +1246,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@finance_manager|desktop.sw": {
@@ -1262,11 +1262,11 @@
     "a11y": "shots/VO-PRP_finance_manager/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@finance_manager|desktop.sw": {
@@ -1282,12 +1282,12 @@
     "a11y": "shots/VO-PRV_finance_manager/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@finance_manager|desktop.sw": {
@@ -1305,7 +1305,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@finance_manager|desktop.tr": {
@@ -1321,11 +1321,11 @@
     "a11y": "shots/VO-PRP_finance_manager/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@finance_manager|desktop.tr": {
@@ -1341,12 +1341,12 @@
     "a11y": "shots/VO-PRV_finance_manager/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@finance_manager|desktop.tr": {
@@ -1364,7 +1364,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@finance_manager|mobile.en": {
@@ -1380,11 +1380,11 @@
     "a11y": "shots/VO-PRP_finance_manager/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@finance_manager|mobile.en": {
@@ -1400,12 +1400,12 @@
     "a11y": "shots/VO-PRV_finance_manager/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@finance_manager|mobile.en": {
@@ -1423,7 +1423,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@finance_manager|mobile.sw": {
@@ -1439,11 +1439,11 @@
     "a11y": "shots/VO-PRP_finance_manager/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@finance_manager|mobile.sw": {
@@ -1459,12 +1459,12 @@
     "a11y": "shots/VO-PRV_finance_manager/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@finance_manager|mobile.sw": {
@@ -1482,7 +1482,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@finance_manager|mobile.tr": {
@@ -1498,11 +1498,11 @@
     "a11y": "shots/VO-PRP_finance_manager/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@finance_manager|mobile.tr": {
@@ -1518,12 +1518,12 @@
     "a11y": "shots/VO-PRV_finance_manager/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@finance_manager|mobile.tr": {
@@ -1541,7 +1541,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-1|desktop.en": {
@@ -1559,12 +1559,12 @@
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-l3kyz73",
-    "4. fill \"Subject\" = Please sign M52 l3kyz73",
+    "3. fill \"Document Reference\" = M52-jadpfvy",
+    "4. fill \"Subject\" = Please sign M52 jadpfvy",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-3|desktop.en": {
@@ -1584,7 +1584,27 @@
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 jgxas8s accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@owner|desktop.en": {
@@ -1600,11 +1620,11 @@
     "a11y": "shots/VO-PRP_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@owner|desktop.en": {
@@ -1620,12 +1640,12 @@
     "a11y": "shots/VO-PRV_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@owner|desktop.en": {
@@ -1643,27 +1663,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
-   "tree_dirty": false
-  },
-  "M60-DA@owner|desktop.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
-   "url": "/dashboard/crm/data-sync/accountant",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/M60-DA_owner/desktop-en-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/crm/data-sync/accountant",
-    "2. fill \"Package name\" = M52 6uod99h accountant",
-    "3. select \"How often\" = manual"
-   ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-1|desktop.sw": {
@@ -1681,12 +1681,12 @@
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-mvxinvq",
-    "4. fill \"Subject\" = Please sign M52 mvxinvq",
+    "3. fill \"Document Reference\" = M52-jmvk20s",
+    "4. fill \"Subject\" = Please sign M52 jmvk20s",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-3|desktop.sw": {
@@ -1706,7 +1706,27 @@
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 js3zbmc accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@owner|desktop.sw": {
@@ -1722,11 +1742,11 @@
     "a11y": "shots/VO-PRP_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@owner|desktop.sw": {
@@ -1742,12 +1762,12 @@
     "a11y": "shots/VO-PRV_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@owner|desktop.sw": {
@@ -1765,27 +1785,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "M60-DA@owner|desktop.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
-   "url": "/dashboard/crm/data-sync/accountant",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/M60-DA_owner/desktop-sw-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/crm/data-sync/accountant",
-    "2. fill \"Package name\" = M52 6v3pylr accountant",
-    "3. select \"How often\" = manual"
-   ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-1|desktop.tr": {
@@ -1803,12 +1803,12 @@
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-n907igp",
-    "4. fill \"Subject\" = Please sign M52 n907igp",
+    "3. fill \"Document Reference\" = M52-jzu39nu",
+    "4. fill \"Subject\" = Please sign M52 jzu39nu",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-3|desktop.tr": {
@@ -1828,7 +1828,27 @@
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 k65v4lu accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@owner|desktop.tr": {
@@ -1844,11 +1864,11 @@
     "a11y": "shots/VO-PRP_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@owner|desktop.tr": {
@@ -1864,12 +1884,12 @@
     "a11y": "shots/VO-PRV_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@owner|desktop.tr": {
@@ -1887,27 +1907,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "M60-DA@owner|desktop.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
-   "url": "/dashboard/crm/data-sync/accountant",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/M60-DA_owner/desktop-tr-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/crm/data-sync/accountant",
-    "2. fill \"Package name\" = M52 6vjl1ok accountant",
-    "3. select \"How often\" = manual"
-   ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-1|mobile.en": {
@@ -1925,12 +1925,12 @@
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-lgvsjzi",
-    "4. fill \"Subject\" = Please sign M52 lgvsjzi",
+    "3. fill \"Document Reference\" = M52-kegko4y",
+    "4. fill \"Subject\" = Please sign M52 kegko4y",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-3|mobile.en": {
@@ -1950,7 +1950,27 @@
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 kjb1i7x accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@owner|mobile.en": {
@@ -1966,11 +1986,11 @@
     "a11y": "shots/VO-PRP_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@owner|mobile.en": {
@@ -1986,12 +2006,12 @@
     "a11y": "shots/VO-PRV_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@owner|mobile.en": {
@@ -2009,27 +2029,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
-   "tree_dirty": false
-  },
-  "M60-DA@owner|mobile.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
-   "url": "/dashboard/crm/data-sync/accountant",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/M60-DA_owner/mobile-en-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/crm/data-sync/accountant",
-    "2. fill \"Package name\" = M52 6vxybjk accountant",
-    "3. select \"How often\" = manual"
-   ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-1|mobile.sw": {
@@ -2047,12 +2047,12 @@
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-nnqtd9d",
-    "4. fill \"Subject\" = Please sign M52 nnqtd9d",
+    "3. fill \"Document Reference\" = M52-kqptpvx",
+    "4. fill \"Subject\" = Please sign M52 kqptpvx",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-3|mobile.sw": {
@@ -2072,7 +2072,27 @@
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 kwnggza accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@owner|mobile.sw": {
@@ -2088,11 +2108,11 @@
     "a11y": "shots/VO-PRP_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@owner|mobile.sw": {
@@ -2108,12 +2128,12 @@
     "a11y": "shots/VO-PRV_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@owner|mobile.sw": {
@@ -2131,27 +2151,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "M60-DA@owner|mobile.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
-   "url": "/dashboard/crm/data-sync/accountant",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/M60-DA_owner/mobile-sw-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/crm/data-sync/accountant",
-    "2. fill \"Package name\" = M52 6wc23y6 accountant",
-    "3. select \"How often\" = manual"
-   ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-1|mobile.tr": {
@@ -2169,12 +2169,12 @@
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-o2i7e34",
-    "4. fill \"Subject\" = Please sign M52 o2i7e34",
+    "3. fill \"Document Reference\" = M52-l58kqco",
+    "4. fill \"Subject\" = Please sign M52 l58kqco",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "FI-3|mobile.tr": {
@@ -2194,7 +2194,27 @@
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "tree_dirty": false
+  },
+  "M60-DA@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
+   "url": "/dashboard/crm/data-sync/accountant",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/M60-DA_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-sync/accountant",
+    "2. fill \"Package name\" = M52 l9l2q9n accountant",
+    "3. select \"How often\" = manual"
+   ],
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRP@owner|mobile.tr": {
@@ -2210,11 +2230,11 @@
     "a11y": "shots/VO-PRP_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
     "3. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-PRV@owner|mobile.tr": {
@@ -2230,12 +2250,12 @@
     "a11y": "shots/VO-PRV_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "1. fixture m52_fixture_posting_rules.py -> co 19ceb30c-5cd8-43fd-9011-0a412864ec86",
+    "1. fixture m52_fixture_posting_rules.py -> co 86140de7-cef3-41d3-a05b-ee77b35da9c4",
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VO-FX@owner|mobile.tr": {
@@ -2253,27 +2273,7 @@
    "click_log": [
     "1. open /dashboard/finance/exchange-rates"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
-   "tree_dirty": false
-  },
-  "M60-DA@owner|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Accountant package: a manual package is saved, checked (built, not sent), the file downloaded, then the package deleted",
-   "url": "/dashboard/crm/data-sync/accountant",
-   "axe_serious_critical": [],
-   "axe_minor_moderate": [],
-   "contrast_manual": [],
-   "shots": {
-    "a11y": "shots/M60-DA_owner/mobile-tr-a11y.jpg"
-   },
-   "click_log": [
-    "1. open /dashboard/crm/data-sync/accountant",
-    "2. fill \"Package name\" = M52 6wpio97 accountant",
-    "3. select \"How often\" = manual"
-   ],
-   "code_sha": "55d5f33a179ff0c131c55a84ceecc638640055a2",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   }
  }

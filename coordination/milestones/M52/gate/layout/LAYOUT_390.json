@@ -5,7 +5,7 @@
  },
  "checked": 702,
  "offending_pages": 0,
- "updated": "2026-12-19T09:29:07.720Z",
+ "updated": "2026-12-21T01:47:39.260Z",
  "rules": [
   "scrollWidth <= innerWidth",
   "every visible button inside the viewport (horizontal scroll containers and the closed drawer excluded)",
@@ -292,22 +292,22 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/3770f3ee-77f5-41f6-8666-8805e79e0b79": {
+  "/dashboard/bom/a3ed2ca5-99a1-4d20-9ce1-f134a6405006": {
    "screen": "page:/dashboard/bom/[id]",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/3770f3ee-77f5-41f6-8666-8805e79e0b79/compliance": {
+  "/dashboard/bom/a3ed2ca5-99a1-4d20-9ce1-f134a6405006/compliance": {
    "screen": "page:/dashboard/bom/[id]/compliance",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/3770f3ee-77f5-41f6-8666-8805e79e0b79/costing": {
+  "/dashboard/bom/a3ed2ca5-99a1-4d20-9ce1-f134a6405006/costing": {
    "screen": "page:/dashboard/bom/[id]/costing",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/3770f3ee-77f5-41f6-8666-8805e79e0b79/explode": {
+  "/dashboard/bom/a3ed2ca5-99a1-4d20-9ce1-f134a6405006/explode": {
    "screen": "page:/dashboard/bom/[id]/explode",
    "status": "PASS",
    "offenders": []
@@ -862,7 +862,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/documents/c38480e2-2dae-428a-973a-520612197f1b": {
+  "/dashboard/documents/dacfb878-775f-44eb-8824-26b2f523ad4a": {
    "screen": "page:/dashboard/documents/[id]",
    "status": "PASS",
    "offenders": []
@@ -1737,7 +1737,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/ads/6d56e1d2-253f-4973-826c-05cb4c70b4a0": {
+  "/dashboard/marketing/ads/4eee9680-212e-49b3-b3cd-1c753afd9709": {
    "screen": "page:/dashboard/marketing/ads/[id]",
    "status": "PASS",
    "offenders": []
@@ -1757,7 +1757,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/brand-spend/31a0d673-45cd-44e5-b9b2-f5e18674c8f1": {
+  "/dashboard/marketing/brand-spend/f47d58b8-18f0-4097-9459-ace60fb6072d": {
    "screen": "page:/dashboard/marketing/brand-spend/[id]",
    "status": "PASS",
    "offenders": []
@@ -1767,7 +1767,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/campaigns/6260dd51-be62-49a1-87a3-0f4a8aa12751": {
+  "/dashboard/marketing/campaigns/be552835-3d4a-4b20-ba6b-c2130df857a5": {
    "screen": "page:/dashboard/marketing/campaigns/[id]",
    "status": "PASS",
    "offenders": []
@@ -1792,7 +1792,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/influencers/ac0dde47-cdc4-4a61-a138-efa6a0c1693d": {
+  "/dashboard/marketing/influencers/f2afd8b2-0f22-41c4-8fff-ced0e46985cb": {
    "screen": "page:/dashboard/marketing/influencers/[id]",
    "status": "PASS",
    "offenders": []
@@ -1802,7 +1802,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/promotions/8823d4f7-2ee1-4d8a-8511-2ee8d62a746a": {
+  "/dashboard/marketing/promotions/410cd53d-5724-48bc-b4ea-0b6932b91ff6": {
    "screen": "page:/dashboard/marketing/promotions/[id]",
    "status": "PASS",
    "offenders": []
@@ -1812,7 +1812,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/segments/572db49b-f5cf-4392-974b-5ccc72d7f7a0": {
+  "/dashboard/marketing/segments/0e1e600b-cc5d-4f8d-a3b1-e0a0213a34b5": {
    "screen": "page:/dashboard/marketing/segments/[id]",
    "status": "PASS",
    "offenders": []
@@ -1822,7 +1822,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/social-media/23fc2cd8-5ed1-4338-817c-384c22f0a16d": {
+  "/dashboard/marketing/social-media/90340337-4cd9-4f57-8252-3ff9b458a5d0": {
    "screen": "page:/dashboard/marketing/social-media/[id]",
    "status": "PASS",
    "offenders": []
@@ -1842,7 +1842,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/trade-spend/e02b14ae-762c-487f-8c47-c4b8d89c8c06": {
+  "/dashboard/marketing/trade-spend/777494a4-ca1b-4f56-99ed-4cc3005ed553": {
    "screen": "page:/dashboard/marketing/trade-spend/[id]",
    "status": "PASS",
    "offenders": []
@@ -1852,7 +1852,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/visits/e9d2a235-13e6-435f-8b82-b625bd6e1453": {
+  "/dashboard/marketing/visits/c69bbb56-021b-41b5-8b36-779e1b6af9fe": {
    "screen": "page:/dashboard/marketing/visits/[id]",
    "status": "PASS",
    "offenders": []
@@ -2112,7 +2112,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/npd/ccd83b31-9339-4d5e-acc0-30c8cac98a5b": {
+  "/dashboard/npd/69299b68-cfba-4a04-ad63-c1ab2f396446": {
    "screen": "page:/dashboard/npd/[id]",
    "status": "PASS",
    "offenders": []
@@ -2127,7 +2127,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/payroll/runs/a9e81a74-153e-4787-a351-229db4d95909": {
+  "/dashboard/payroll/runs/48c0b489-2ea2-4939-913d-5e231a7999e8": {
    "screen": "page:/dashboard/payroll/runs/[id]",
    "status": "PASS",
    "offenders": []
@@ -2592,13 +2592,13 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/recipes/ceee4be0-b189-4260-8913-6ae2f19c0f38": {
-   "screen": "page:/dashboard/recipes/[id]",
+  "/dashboard/recipes/claims": {
+   "screen": "page:/dashboard/recipes/claims",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/recipes/claims": {
-   "screen": "page:/dashboard/recipes/claims",
+  "/dashboard/recipes/f4188ed9-9f58-4116-a6af-441b0bc25e3d": {
+   "screen": "page:/dashboard/recipes/[id]",
    "status": "PASS",
    "offenders": []
   },

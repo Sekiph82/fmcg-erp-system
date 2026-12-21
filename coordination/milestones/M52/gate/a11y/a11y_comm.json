@@ -1,6 +1,6 @@
 {
  "category": "4.2 Sales / communication",
- "updated": "2026-12-20T06:47:28.089Z",
+ "updated": "2026-12-21T04:58:30.565Z",
  "cells": {
   "SM-1@cmo|desktop.en": {
    "status": "PASS",
@@ -18,15 +18,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Company",
-    "4. fill \"Scope id\" = M52l2060pv",
-    "5. fill \"Label\" = M52 l2060pv quota",
-    "6. fill \"From\" = 8975-01-01",
-    "7. fill \"To\" = 8975-12-31",
+    "4. fill \"Scope id\" = M52j948azw",
+    "5. fill \"Label\" = M52 j948azw quota",
+    "6. fill \"From\" = 4432-01-01",
+    "7. fill \"To\" = 4432-12-31",
     "8. select \"Period\" = YEAR",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1@cmo|desktop.sw": {
@@ -45,15 +45,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Kampuni",
-    "4. fill \"Scope id\" = M52mui4czo",
-    "5. fill \"Label\" = M52 mui4czo quota",
-    "6. fill \"From\" = 6920-01-01",
-    "7. fill \"To\" = 6920-12-31",
+    "4. fill \"Scope id\" = M52jcdgxpz",
+    "5. fill \"Label\" = M52 jcdgxpz quota",
+    "6. fill \"From\" = 6803-01-01",
+    "7. fill \"To\" = 6803-12-31",
     "8. select \"Period\" = Mwaka",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1@cmo|desktop.tr": {
@@ -72,15 +72,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Şirket",
-    "4. fill \"Scope id\" = M52myk9nb6",
-    "5. fill \"Label\" = M52 myk9nb6 quota",
-    "6. fill \"From\" = 8710-01-01",
-    "7. fill \"To\" = 8710-12-31",
+    "4. fill \"Scope id\" = M52jfojnud",
+    "5. fill \"Label\" = M52 jfojnud quota",
+    "6. fill \"From\" = 3973-01-01",
+    "7. fill \"To\" = 3973-12-31",
     "8. select \"Period\" = Yıl",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1@cmo|mobile.en": {
@@ -99,15 +99,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Company",
-    "4. fill \"Scope id\" = M52l5gj1fm",
-    "5. fill \"Label\" = M52 l5gj1fm quota",
-    "6. fill \"From\" = 4914-01-01",
-    "7. fill \"To\" = 4914-12-31",
+    "4. fill \"Scope id\" = M52jiw4h7e",
+    "5. fill \"Label\" = M52 jiw4h7e quota",
+    "6. fill \"From\" = 4286-01-01",
+    "7. fill \"To\" = 4286-12-31",
     "8. select \"Period\" = YEAR",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1@cmo|mobile.sw": {
@@ -126,15 +126,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Kampuni",
-    "4. fill \"Scope id\" = M52n1mk3gt",
-    "5. fill \"Label\" = M52 n1mk3gt quota",
-    "6. fill \"From\" = 6869-01-01",
-    "7. fill \"To\" = 6869-12-31",
+    "4. fill \"Scope id\" = M52jlwkian",
+    "5. fill \"Label\" = M52 jlwkian quota",
+    "6. fill \"From\" = 8323-01-01",
+    "7. fill \"To\" = 8323-12-31",
     "8. select \"Period\" = Mwaka",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1@cmo|mobile.tr": {
@@ -153,15 +153,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Şirket",
-    "4. fill \"Scope id\" = M52n58pt0r",
-    "5. fill \"Label\" = M52 n58pt0r quota",
-    "6. fill \"From\" = 6647-01-01",
-    "7. fill \"To\" = 6647-12-31",
+    "4. fill \"Scope id\" = M52jod3dtr",
+    "5. fill \"Label\" = M52 jod3dtr quota",
+    "6. fill \"From\" = 9303-01-01",
+    "7. fill \"To\" = 9303-12-31",
     "8. select \"Period\" = Yıl",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1|desktop.en": {
@@ -183,11 +183,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-kzyiesa@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-j70ekfs@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2|desktop.en": {
@@ -205,10 +205,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 l02trhd meeting",
-    "4. fill \"Date & Time *\" = 5429-09-15T07:49"
+    "3. fill \"Title *\" = M52 j74q9mk meeting",
+    "4. fill \"Date & Time *\" = 5912-07-15T08:32"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3|desktop.en": {
@@ -227,11 +227,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 l05kewr call summary",
+    "4. fill \"Notes\" = M52 j77whj4 call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "PH-1|desktop.en": {
@@ -250,7 +250,7 @@
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1|desktop.en": {
@@ -269,15 +269,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Company",
-    "4. fill \"Scope id\" = M52l0bje0j",
-    "5. fill \"Label\" = M52 l0bje0j quota",
-    "6. fill \"From\" = 7159-01-01",
-    "7. fill \"To\" = 7159-12-31",
+    "4. fill \"Scope id\" = M52j7cwb7f",
+    "5. fill \"Label\" = M52 j7cwb7f quota",
+    "6. fill \"From\" = 2523-01-01",
+    "7. fill \"To\" = 2523-12-31",
     "8. select \"Period\" = YEAR",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2|desktop.en": {
@@ -294,9 +294,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 l0k37y3 forecast"
+    "2. fill \"Snapshot label\" = M52 j7g4gk4 forecast"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1|desktop.sw": {
@@ -318,11 +318,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-msaghft@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-jk7atdq@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2|desktop.sw": {
@@ -340,10 +340,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 msf86tl meeting",
-    "4. fill \"Date & Time *\" = 6049-06-15T15:09"
+    "3. fill \"Title *\" = M52 jkbgsm0 meeting",
+    "4. fill \"Date & Time *\" = 2956-09-15T10:36"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3|desktop.sw": {
@@ -362,11 +362,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 mshx92y call summary",
+    "4. fill \"Notes\" = M52 jkdvy5m call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "PH-1|desktop.sw": {
@@ -385,7 +385,7 @@
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1|desktop.sw": {
@@ -404,15 +404,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Kampuni",
-    "4. fill \"Scope id\" = M52msnasl4",
-    "5. fill \"Label\" = M52 msnasl4 quota",
-    "6. fill \"From\" = 8096-01-01",
-    "7. fill \"To\" = 8096-12-31",
+    "4. fill \"Scope id\" = M52jkit6cq",
+    "5. fill \"Label\" = M52 jkit6cq quota",
+    "6. fill \"From\" = 6050-01-01",
+    "7. fill \"To\" = 6050-12-31",
     "8. select \"Period\" = Mwaka",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2|desktop.sw": {
@@ -429,9 +429,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 msrenxz forecast"
+    "2. fill \"Snapshot label\" = M52 jkm353v forecast"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1|desktop.tr": {
@@ -453,11 +453,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-n5h2862@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-jw17nmt@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2|desktop.tr": {
@@ -475,10 +475,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 n5lang3 meeting",
-    "4. fill \"Date & Time *\" = 9991-09-15T11:51"
+    "3. fill \"Title *\" = M52 jw59w8z meeting",
+    "4. fill \"Date & Time *\" = 2595-12-15T07:35"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3|desktop.tr": {
@@ -497,11 +497,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 n5o1op9 call summary",
+    "4. fill \"Notes\" = M52 jwcypqw call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "PH-1|desktop.tr": {
@@ -520,7 +520,7 @@
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1|desktop.tr": {
@@ -539,15 +539,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Şirket",
-    "4. fill \"Scope id\" = M52n5uymrt",
-    "5. fill \"Label\" = M52 n5uymrt quota",
-    "6. fill \"From\" = 3005-01-01",
-    "7. fill \"To\" = 3005-12-31",
+    "4. fill \"Scope id\" = M52jworfte",
+    "5. fill \"Label\" = M52 jworfte quota",
+    "6. fill \"From\" = 4110-01-01",
+    "7. fill \"To\" = 4110-12-31",
     "8. select \"Period\" = Yıl",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2|desktop.tr": {
@@ -564,9 +564,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 n5yo9bk forecast"
+    "2. fill \"Snapshot label\" = M52 jws8y5t forecast"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1|mobile.en": {
@@ -588,11 +588,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-ldtauiu@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-kac8q76@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2|mobile.en": {
@@ -610,10 +610,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 ldyc54k meeting",
-    "4. fill \"Date & Time *\" = 3404-10-15T09:44"
+    "3. fill \"Title *\" = M52 kamku0v meeting",
+    "4. fill \"Date & Time *\" = 4263-02-15T14:43"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3|mobile.en": {
@@ -632,11 +632,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 le1gm1h call summary",
+    "4. fill \"Notes\" = M52 kap3oli call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "PH-1|mobile.en": {
@@ -655,7 +655,7 @@
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1|mobile.en": {
@@ -674,15 +674,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Company",
-    "4. fill \"Scope id\" = M52led5f5j",
-    "5. fill \"Label\" = M52 led5f5j quota",
-    "6. fill \"From\" = 6947-01-01",
-    "7. fill \"To\" = 6947-12-31",
+    "4. fill \"Scope id\" = M52kau2z2b",
+    "5. fill \"Label\" = M52 kau2z2b quota",
+    "6. fill \"From\" = 7415-01-01",
+    "7. fill \"To\" = 7415-12-31",
     "8. select \"Period\" = YEAR",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2|mobile.en": {
@@ -699,9 +699,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 lehbgl4 forecast"
+    "2. fill \"Snapshot label\" = M52 kaxhgcv forecast"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1|mobile.sw": {
@@ -723,11 +723,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-nkila8t@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-knep6qo@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2|mobile.sw": {
@@ -745,10 +745,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 nkq1h8s meeting",
-    "4. fill \"Date & Time *\" = 2668-04-15T07:28"
+    "3. fill \"Title *\" = M52 knnnhry meeting",
+    "4. fill \"Date & Time *\" = 9162-11-15T09:22"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3|mobile.sw": {
@@ -767,11 +767,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 nkswgke call summary",
+    "4. fill \"Notes\" = M52 knr7098 call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "PH-1|mobile.sw": {
@@ -790,7 +790,7 @@
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1|mobile.sw": {
@@ -809,15 +809,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Kampuni",
-    "4. fill \"Scope id\" = M52nkysvew",
-    "5. fill \"Label\" = M52 nkysvew quota",
-    "6. fill \"From\" = 7872-01-01",
-    "7. fill \"To\" = 7872-12-31",
+    "4. fill \"Scope id\" = M52knwt2es",
+    "5. fill \"Label\" = M52 knwt2es quota",
+    "6. fill \"From\" = 4428-01-01",
+    "7. fill \"To\" = 4428-12-31",
     "8. select \"Period\" = Mwaka",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2|mobile.sw": {
@@ -834,9 +834,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 nl27e25 forecast"
+    "2. fill \"Snapshot label\" = M52 ko570mw forecast"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1|mobile.tr": {
@@ -858,11 +858,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-nxnth2w@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-l1ca3m8@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2|mobile.tr": {
@@ -880,10 +880,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 nxtsnxx meeting",
-    "4. fill \"Date & Time *\" = 8097-07-15T12:57"
+    "3. fill \"Title *\" = M52 l1pzbo4 meeting",
+    "4. fill \"Date & Time *\" = 3916-10-15T14:16"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3|mobile.tr": {
@@ -902,11 +902,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 nxwgwog call summary",
+    "4. fill \"Notes\" = M52 l1sfmbv call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "PH-1|mobile.tr": {
@@ -925,7 +925,7 @@
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-1|mobile.tr": {
@@ -944,15 +944,15 @@
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Şirket",
-    "4. fill \"Scope id\" = M52ny81ym9",
-    "5. fill \"Label\" = M52 ny81ym9 quota",
-    "6. fill \"From\" = 3661-01-01",
-    "7. fill \"To\" = 3661-12-31",
+    "4. fill \"Scope id\" = M52l21zm1x",
+    "5. fill \"Label\" = M52 l21zm1x quota",
+    "6. fill \"From\" = 4065-01-01",
+    "7. fill \"To\" = 4065-12-31",
     "8. select \"Period\" = Yıl",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2|mobile.tr": {
@@ -969,9 +969,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 nyckptv forecast"
+    "2. fill \"Snapshot label\" = M52 l2e6ikk forecast"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2@sales_manager|desktop.en": {
@@ -988,9 +988,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 lghnu7u forecast"
+    "2. fill \"Snapshot label\" = M52 kl1xqwr forecast"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1@sales_manager|desktop.en": {
@@ -1012,11 +1012,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-lgjnxqr@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-kl525fy@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2@sales_manager|desktop.en": {
@@ -1034,10 +1034,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 lgo0e1q meeting",
-    "4. fill \"Date & Time *\" = 6062-04-15T08:02"
+    "3. fill \"Title *\" = M52 klghr0l meeting",
+    "4. fill \"Date & Time *\" = 8537-05-15T16:57"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3@sales_manager|desktop.en": {
@@ -1056,11 +1056,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 lgvoi58 call summary",
+    "4. fill \"Notes\" = M52 klsdgr7 call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2@sales_manager|desktop.sw": {
@@ -1077,9 +1077,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 npplkhz forecast"
+    "2. fill \"Snapshot label\" = M52 kmm4twt forecast"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1@sales_manager|desktop.sw": {
@@ -1101,11 +1101,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-nprth01@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-kmos8zw@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2@sales_manager|desktop.sw": {
@@ -1123,10 +1123,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 npvws5x meeting",
-    "4. fill \"Date & Time *\" = 7817-05-15T12:57"
+    "3. fill \"Title *\" = M52 kmywhx7 meeting",
+    "4. fill \"Date & Time *\" = 8655-05-15T14:55"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3@sales_manager|desktop.sw": {
@@ -1145,11 +1145,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 npydmv0 call summary",
+    "4. fill \"Notes\" = M52 kn1xc6m call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2@sales_manager|desktop.tr": {
@@ -1166,9 +1166,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 nq7hn9g forecast"
+    "2. fill \"Snapshot label\" = M52 knnh6e0 forecast"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1@sales_manager|desktop.tr": {
@@ -1190,11 +1190,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-nq9pj7e@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-knpyp0j@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2@sales_manager|desktop.tr": {
@@ -1212,10 +1212,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 nqdsxyf meeting",
-    "4. fill \"Date & Time *\" = 2287-06-15T08:27"
+    "3. fill \"Title *\" = M52 knu9dsl meeting",
+    "4. fill \"Date & Time *\" = 8629-12-15T12:09"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3@sales_manager|desktop.tr": {
@@ -1234,11 +1234,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 nql9vv4 call summary",
+    "4. fill \"Notes\" = M52 knx1mci call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2@sales_manager|mobile.en": {
@@ -1255,9 +1255,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 lhakmhv forecast"
+    "2. fill \"Snapshot label\" = M52 kokfv97 forecast"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1@sales_manager|mobile.en": {
@@ -1279,11 +1279,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-lhdro1u@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-komiuj0@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2@sales_manager|mobile.en": {
@@ -1301,10 +1301,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 lhizhbn meeting",
-    "4. fill \"Date & Time *\" = 2347-02-15T18:47"
+    "3. fill \"Title *\" = M52 koujjzr meeting",
+    "4. fill \"Date & Time *\" = 8799-10-15T11:39"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3@sales_manager|mobile.en": {
@@ -1323,11 +1323,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 lhlp5sx call summary",
+    "4. fill \"Notes\" = M52 kox8kzf call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2@sales_manager|mobile.sw": {
@@ -1344,9 +1344,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 nr09nsy forecast"
+    "2. fill \"Snapshot label\" = M52 kpgriav forecast"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1@sales_manager|mobile.sw": {
@@ -1368,11 +1368,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-nr3d8ha@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-kpiid19@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2@sales_manager|mobile.sw": {
@@ -1390,10 +1390,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 nrcqe7a meeting",
-    "4. fill \"Date & Time *\" = 4534-04-15T18:34"
+    "3. fill \"Title *\" = M52 kpnanf8 meeting",
+    "4. fill \"Date & Time *\" = 9504-03-15T13:44"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3@sales_manager|mobile.sw": {
@@ -1412,11 +1412,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 nrf34pc call summary",
+    "4. fill \"Notes\" = M52 kppm3cd call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "SM-2@sales_manager|mobile.tr": {
@@ -1433,9 +1433,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 nrz6kg9 forecast"
+    "2. fill \"Snapshot label\" = M52 kq29ncx forecast"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-1@sales_manager|mobile.tr": {
@@ -1457,11 +1457,11 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-ns224rg@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-kq40f6m@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\""
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-2@sales_manager|mobile.tr": {
@@ -1479,10 +1479,10 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 ns87l1s meeting",
-    "4. fill \"Date & Time *\" = 7856-12-15T15:16"
+    "3. fill \"Title *\" = M52 kq86k61 meeting",
+    "4. fill \"Date & Time *\" = 6697-04-15T10:37"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "COM-3@sales_manager|mobile.tr": {
@@ -1501,11 +1501,11 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 nsardgt call summary",
+    "4. fill \"Notes\" = M52 kqas5kp call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ],
-   "code_sha": "1b652e29044a1017bb5a6c0db2ef3339b8f9befe",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   }
  }

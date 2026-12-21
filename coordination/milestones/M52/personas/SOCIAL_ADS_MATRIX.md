@@ -17,27 +17,27 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 
 ## Totals
 
-3270 cells: BLOCKED 2, FAIL 15, PASS 3253
+3270 cells: PASS 3270
 
 ## Cells per platform and domain
 
-| Domain | Platform | Rows | Cells | BLOCKED | FAIL | PASS |
-|---|---|---|---|---|---|---|
-| ads | google | 34 | 204 | 0 | 0 | 204 |
-| ads | linkedin | 31 | 186 | 0 | 0 | 186 |
-| ads | meta | 32 | 192 | 0 | 2 | 190 |
-| ads | tiktok | 31 | 186 | 2 | 1 | 183 |
-| audience | google | 15 | 90 | 0 | 0 | 90 |
-| audience | linkedin | 15 | 90 | 0 | 0 | 90 |
-| audience | meta | 15 | 90 | 0 | 0 | 90 |
-| audience | tiktok | 16 | 96 | 0 | 0 | 96 |
-| social | facebook | 77 | 462 | 0 | 0 | 462 |
-| social | instagram | 63 | 378 | 0 | 12 | 366 |
-| social | linkedin | 71 | 426 | 0 | 0 | 426 |
-| social | tiktok | 51 | 306 | 0 | 0 | 306 |
-| social | x | 55 | 330 | 0 | 0 | 330 |
-| social | youtube | 32 | 192 | 0 | 0 | 192 |
-| studio | marketing_studio | 7 | 42 | 0 | 0 | 42 |
+| Domain | Platform | Rows | Cells | PASS |
+|---|---|---|---|---|
+| ads | google | 34 | 204 | 204 |
+| ads | linkedin | 31 | 186 | 186 |
+| ads | meta | 32 | 192 | 192 |
+| ads | tiktok | 31 | 186 | 186 |
+| audience | google | 15 | 90 | 90 |
+| audience | linkedin | 15 | 90 | 90 |
+| audience | meta | 15 | 90 | 90 |
+| audience | tiktok | 16 | 96 | 96 |
+| social | facebook | 77 | 462 | 462 |
+| social | instagram | 63 | 378 | 378 |
+| social | linkedin | 71 | 426 | 426 |
+| social | tiktok | 51 | 306 | 306 |
+| social | x | 55 | 330 | 330 |
+| social | youtube | 32 | 192 | 192 |
+| studio | marketing_studio | 7 | 42 | 42 |
 
 ## Platform x operation (rows; each row has 6 environment cells)
 
@@ -126,7 +126,7 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PASS PASS PASS PASS |
 | campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PASS PASS PASS PASS |
 | campaign | asset_meta_video_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PASS PASS PASS PASS PASS |
-| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | FAIL PASS PASS PASS PASS PASS |
+| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PASS PASS PASS PASS |
 | campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PASS PASS PASS PASS |
 | campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PASS PASS PASS PASS |
 | campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PASS PASS PASS PASS |
@@ -151,7 +151,7 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | review_pending_then_final | marketer | ALLOW | POST /campaigns/{rid}/review: pending, then a final state | PASS PASS PASS PASS PASS PASS |
 | campaign | review_rejection_reason_shown | marketer | ALLOW | the provider's rejection reason is shown on the ad node | PASS PASS PASS PASS PASS PASS |
 | campaign | self_approval_refused | marketer | DENY | decide needs marketing.approve and a person other than the requester | PASS PASS PASS PASS PASS PASS |
-| campaign | submit_mutation | marketer | ALLOW | POST /campaigns/{rid}/submit (claim-first ledger, SIMULATED) | PASS PASS FAIL PASS PASS PASS |
+| campaign | submit_mutation | marketer | ALLOW | POST /campaigns/{rid}/submit (claim-first ledger, SIMULATED) | PASS PASS PASS PASS PASS PASS |
 | campaign | validate | marketer | ALLOW | POST /campaigns/{rid}/validate | PASS PASS PASS PASS PASS PASS |
 
 ### ads / tiktok
@@ -165,7 +165,7 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | asset_tiktok_image_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PASS PASS PASS PASS PASS |
 | campaign | asset_tiktok_spark_auth_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PASS PASS PASS PASS PASS |
 | campaign | asset_tiktok_video_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PASS PASS PASS PASS PASS |
-| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | FAIL PASS PASS PASS PASS PASS |
+| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PASS PASS PASS PASS |
 | campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PASS PASS PASS PASS |
 | campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PASS PASS PASS PASS |
 | campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PASS PASS PASS PASS |
@@ -177,13 +177,13 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | format_spark_ads_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PASS PASS PASS PASS PASS |
 | campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PASS PASS PASS PASS |
 | campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PASS PASS PASS PASS |
-| campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | BLOCKED PASS PASS PASS PASS PASS |
+| campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PASS PASS PASS PASS |
 | campaign | rate_limit_retry_time_shown | marketer | ALLOW | 429: the wait the provider asked for is shown (seconds and clock time) | PASS PASS PASS PASS PASS PASS |
 | campaign | reconcile | marketer | ALLOW | POST /campaigns/{rid}/reconcile | PASS PASS PASS PASS PASS PASS |
 | campaign | reporting_sync_shown | marketer | ALLOW | POST /accounts/{aid}/sync, then the Performance table on /dashboard/cr | PASS PASS PASS PASS PASS PASS |
 | campaign | request_resume_approval | marketer | ALLOW | POST /approvals {RESUME} | PASS PASS PASS PASS PASS PASS |
 | campaign | request_submit_approval | marketer | ALLOW | POST /campaigns/{rid}/approvals {SUBMIT} | PASS PASS PASS PASS PASS PASS |
-| campaign | resume | marketer | ALLOW | POST /campaigns/{rid}/resume (needs its own approval) | BLOCKED PASS PASS PASS PASS PASS |
+| campaign | resume | marketer | ALLOW | POST /campaigns/{rid}/resume (needs its own approval) | PASS PASS PASS PASS PASS PASS |
 | campaign | review_pending_then_final | marketer | ALLOW | POST /campaigns/{rid}/review: pending, then a final state | PASS PASS PASS PASS PASS PASS |
 | campaign | review_rejection_reason_shown | marketer | ALLOW | the provider's rejection reason is shown on the ad node | PASS PASS PASS PASS PASS PASS |
 | campaign | self_approval_refused | marketer | DENY | decide needs marketing.approve and a person other than the requester | PASS PASS PASS PASS PASS PASS |
@@ -357,29 +357,29 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 
 | Subject | Operation | Persona | Expect | Source | Status (d.en d.tr d.sw m.en m.tr m.sw) |
 |---|---|---|---|---|---|
-| image | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS FAIL PASS |
+| image | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
 | carousel | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
 | video | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
 | reel | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
-| story_image | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS FAIL FAIL |
+| story_image | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
 | story_video | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
 | (network) | cancel | marketer | ALLOW | POST /posts/{pid}/cancel | PASS PASS PASS PASS PASS PASS |
 | (network) | channel_add | marketer | ALLOW | POST /channels | PASS PASS PASS PASS PASS PASS |
 | image | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
 | image | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
-| carousel | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS FAIL PASS |
+| carousel | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
 | carousel | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
 | video | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
 | video | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
-| reel | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS FAIL PASS |
+| reel | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
 | reel | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
 | story_image | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
 | story_image | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
-| story_video | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS FAIL |
+| story_video | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
 | story_video | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
 | (network) | delete_published | marketer | DISABLED_WITH_REASON (The Instagram Graph API has no call that deletes published media: delete the post in the I) | POST /posts/{pid}/delete (409 with the official reason) | PASS PASS PASS PASS PASS PASS |
-| text | disabled_in_ui | marketer | DISABLED_WITH_REASON (Instagram has no text-only post: every container needs an image_url or video_url (matrix: ) | GET /capabilities | PASS PASS PASS PASS FAIL PASS |
-| link | disabled_in_ui | marketer | DISABLED_WITH_REASON (Instagram has no link-post type; links in captions are not clickable.) | GET /capabilities | PASS PASS PASS PASS FAIL PASS |
+| text | disabled_in_ui | marketer | DISABLED_WITH_REASON (Instagram has no text-only post: every container needs an image_url or video_url (matrix: ) | GET /capabilities | PASS PASS PASS PASS PASS PASS |
+| link | disabled_in_ui | marketer | DISABLED_WITH_REASON (Instagram has no link-post type; links in captions are not clickable.) | GET /capabilities | PASS PASS PASS PASS PASS PASS |
 | (network) | double_click_submit_no_duplicate | marketer | ALLOW | claim-first publish: one provider call per post | PASS PASS PASS PASS PASS PASS |
 | (network) | edit_after_approval_new_version | marketer | ALLOW | PUT /posts/{pid}: text/media change needs approval again | PASS PASS PASS PASS PASS PASS |
 | (network) | failure_injection_failed | marketer | ALLOW | simulator POST /_control next_outcome/faults | PASS PASS PASS PASS PASS PASS |
@@ -399,15 +399,15 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | carousel | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS PASS |
 | video | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS PASS |
 | reel | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS PASS |
-| story_image | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS FAIL |
+| story_image | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS PASS |
 | story_video | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS PASS |
 | (network) | retry_after_failure | marketer | ALLOW | POST /posts/{pid}/retry (approved posts only) | PASS PASS PASS PASS PASS PASS |
 | image | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
-| carousel | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS FAIL PASS |
+| carousel | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
 | video | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
-| reel | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS FAIL PASS |
+| reel | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
 | story_image | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
-| story_video | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS FAIL |
+| story_video | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
 | image | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PASS PASS PASS PASS |
 | carousel | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PASS PASS PASS PASS |
 | video | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PASS PASS PASS PASS |

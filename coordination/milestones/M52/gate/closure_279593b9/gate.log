@@ -1,0 +1,129 @@
+candidate 279593b9 tree_dirty=[] 2026-12-20T12:38:15+03:00
+== matrix regen 2026-12-20T12:38:18+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-20T12:38:29+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-20T12:38:34+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== flows 2026-12-20T12:40:53+03:00
+{"flow":"tr.mobile.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2639}
+{"flow":"tr.mobile.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Dil English Kiswahili Türkçe FİYAT TEKLİFİ M52-Q-0001-tr-m Mama Njeri Duka iç","ms":4253}
+{"flow":"tr.mobile.docs_viewer","status":"PASS","note":"view recorded 200; text POVU belgesi Dil English Kiswahili Türkçe M52 POVU product ","ms":1553}
+{"flow":"tr.mobile.pay_link_mpesa","status":"PASS","note":"M-Pesa request 200; message \"Simülasyon: gerçek para aktarılmaz (M-Pesa henüz etkin değil).\"","ms":2163}
+{"flow":"tr.mobile.video_message_view","status":"PASS","note":"metadata 200; unknown token 404; page \"POVU intro For Amina Test Available until 1/3/20\"","ms":1894}
+== matrix 2026-12-20T12:43:42+03:00
+{"pid":"M52.S02.T045.P49","locale":"sw","vpName":"desktop","ran":4,"PASS":4}
+{"pid":"M52.S02.T045.P49","locale":"tr","vpName":"desktop","ran":4,"PASS":4}
+{"pid":"M52.S02.T045.P49","locale":"tr","vpName":"mobile","ran":4,"PASS":4}
+TOTAL {"PASS":73652,"BLOCKED":294,"FAIL":4}
+matrix.json updated
+== retry 2026-12-21T01:46:36+03:00
+{"pid":"S.ecommerce_manager","locale":"tr","vpName":"mobile","ran":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P09","locale":"tr","vpName":"desktop","ran":1,"FAIL":1}
+{"pid":"M52.S02.T045.P09","locale":"tr","vpName":"mobile","ran":0}
+TOTAL {"BLOCKED":294,"PASS":2,"FAIL":2}
+matrix.json updated
+== audit 2026-12-21T02:25:09+03:00
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0 (deleted); statuses {"PASS":73654,"BLOCKED":294,"FAIL":2}
+closure target: without_result = 0, orphan_result_keys = 0
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0; statuses {"PASS":73654,"BLOCKED":294,"FAIL":2}
+closure target: without_result = 0, orphan_result_keys = 0
+== actions 2026-12-21T02:25:10+03:00
+{"flow":"VO-SDS@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BV@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RCN@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PLE@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PLV@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-CLR@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PLQ@owner|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1479,"FAIL":9}
+== a11y 2026-12-21T03:22:40+03:00
+{"a11y":"VO-PLE@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLV@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-CLR@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PLQ@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1522,"FAIL":2}
+== layout 2026-12-21T04:23:02+03:00
+layout 625/702
+layout 650/702
+layout 675/702
+layout 700/702
+LAYOUT 702 pages, 0 offending
+== social-ads social (social/standard) 2026-12-21T04:48:02+03:00
+  PASS    social.youtube.video.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.youtube.short.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 0 of 270 posts; sample: 
+  PASS    social.youtube.(comments).moderate_reply.marketer mobile.tr - reply flow: draft, second-person approval, send; status "Yanıt gönderildi."
+  PASS    social.youtube.(comments).moderate_hide.marketer mobile.tr - status "Ağda gizlendi."
+  PASS    social.youtube.(comments).moderate_delete.marketer mobile.tr - status "Ağda silindi."
+== social-ads dmm (social/standard) 2026-12-21T05:58:30+03:00
+  a11y PASS mobile.en /dashboard/crm?tab=social 
+dmm mobile.en: Calendar tab shown; access-denied 0
+  a11y PASS mobile.sw /dashboard/crm?tab=social 
+dmm mobile.sw: Calendar tab shown; access-denied 0
+  a11y PASS mobile.tr /dashboard/crm?tab=social 
+dmm mobile.tr: Calendar tab shown; access-denied 0
+== social-ads ads (ads/standard) 2026-12-21T05:59:36+03:00
+  PASS    ads.tiktok.campaign.pause.marketer mobile.tr - Duraklatıldı.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer mobile.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | kimlik 7000001269 DISABLE └ Ad group M52osb8qmtr POVU tiktok – Ad group (povu-9a452e34b0) ki
+  PASS    ads.tiktok.campaign.reconcile.marketer mobile.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - after the injected fault: d campaign without a resume request. Devam et Reconcile first. Duraklat Only a running campaign can be paused. Büt
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer mobile.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+== social-ads ads-formats (ads/standard) 2026-12-21T06:20:06+03:00
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verifie
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.tr - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.tr - review text: "Sağlayıcı bu reklamı reddetti: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.tr - shown: "The platform is rate limiting this account. Wait 20 s and try again after 7:08:36 AM."; expected 20 s
+== social-ads studio (ads/standard) 2026-12-21T07:08:16+03:00
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer mobile.tr - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer mobile.tr - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted mobile.tr - Approve disabled for the restricted user
+  a11y PASS mobile.tr /dashboard/my-approvals 
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver mobile.tr - status "5c54d512: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer mobile.tr - the analytics card shows stored data or says nothing is estimated
+== social-ads audience (audience/standard) 2026-12-21T07:10:42+03:00
+  PASS    audience.tiktok.segment.platform_lookalike.marketer mobile.tr - status "Benzer kitle taslağı oluşturuldu; onaylayın ve eşitleyin."; draft card shows its tiktok lookalike parameters: true
+  PASS    audience.tiktok.conversions.conversion_upload.marketer mobile.tr - status "TikTok dönüşümleri yüklendi (onaylı, hashlenmiş, kaynak başına bir kez)."; stored upload rows for tiktok: UPLOADED 1
+  PASS    audience.tiktok.segment.consent_withdrawal_removes_member.marketer mobile.tr - status "Onay geri çekildi."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.tiktok.segment.no_raw_pii_in_provider_calls.marketer mobile.tr - provider call log: 91138 bytes, raw e-mail addresses found: 0
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer mobile.tr - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.tiktok.segment.delete_remote_audience.marketer mobile.tr - status "Hedef kitle silindi."
+== social-ads ads-tier (ads/development) 2026-12-21T07:34:37+03:00
+  a11y PASS mobile.sw /dashboard/marketing/ads/campaigns#account-selected 
+  PASS    ads.linkedin.campaign.write_below_standard_tier.marketer mobile.sw - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+== linkedin tier mobile.tr
+  a11y PASS mobile.tr /dashboard/marketing/ads/campaigns 
+  a11y PASS mobile.tr /dashboard/marketing/ads/campaigns#account-selected 
+  PASS    ads.linkedin.campaign.write_below_standard_tier.marketer mobile.tr - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+== actions AI-1 (ads phase) 2026-12-21T07:36:55+03:00
+{"flow":"AI-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-1|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1479,"FAIL":9}
+== a11y AI-1 (ads phase) 2026-12-21T07:37:31+03:00
+{"a11y":"AI-1|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1522,"FAIL":2}
+merged 3270 cells
+3270 cells {'PASS': 3270}
+== actions delegated 2026-12-21T07:38:34+03:00
+code: 279593b90372d7bb5876cdc506b7a6fee264fb7c tree_dirty=false
+TOTAL {"PASS":1479,"FAIL":9}
+== social/ads a11y 2026-12-21T07:38:35+03:00
+SOCIAL_A11Y {'PASS': 204}
+== screenshot copies 2026-12-21T07:38:35+03:00
+{'a11y': 1516, 'actions': 2982, 'persona': 403} total 4901 copies, 29.4 MB
+== done 2026-12-21T07:39:13+03:00
+end tree_dirty=[] 279593b9
+teardown done 2026-12-21T07:39:34+03:00

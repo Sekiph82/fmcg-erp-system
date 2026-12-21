@@ -1,22 +1,22 @@
 {
  "category": "4.17 Logistics / field",
- "updated": "2026-12-20T06:47:58.435Z",
+ "updated": "2026-12-21T04:48:04.116Z",
  "cells": {
   "LG-1c|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "collector",
    "flow": "Collector: record a collection against an open invoice",
-   "ms": 2951,
+   "ms": 2592,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · due 2026-12-17 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · due 2026-12-20 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Cash",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Record collection\"",
-    "8. backend readback GET /api/v1/field/collections contains \"fb1ec559-e319-488e-ad2f-6f488bffb58d\""
+    "8. backend readback GET /api/v1/field/collections contains \"93257b94-2848-4d7a-93bf-d2e14bf442ad\""
    ],
    "xhr": [
     "201 POST /api/v1/field/collections"
@@ -25,15 +25,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/collections",
-    "contains": "fb1ec559-e319-488e-ad2f-6f488bffb58d",
-    "bytes": 228
+    "contains": "93257b94-2848-4d7a-93bf-d2e14bf442ad",
+    "bytes": 1590
    },
    "shots": {
     "before": "shots/LG-1c/desktop-en-before.jpg",
     "after": "shots/LG-1c/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1c|desktop.sw": {
@@ -41,16 +41,16 @@
    "reason": "",
    "persona": "collector",
    "flow": "Collector: record a collection against an open invoice",
-   "ms": 2650,
+   "ms": 2545,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-12-17 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-12-20 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Fedha Taslimu",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Record collection\"",
-    "8. backend readback GET /api/v1/field/collections contains \"0db961b3-71e2-44dc-8d30-f58ba7f00276\""
+    "8. backend readback GET /api/v1/field/collections contains \"29180c11-7b01-4135-a499-78b90f79ba1e\""
    ],
    "xhr": [
     "201 POST /api/v1/field/collections"
@@ -59,15 +59,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/collections",
-    "contains": "0db961b3-71e2-44dc-8d30-f58ba7f00276",
-    "bytes": 455
+    "contains": "29180c11-7b01-4135-a499-78b90f79ba1e",
+    "bytes": 1817
    },
    "shots": {
     "before": "shots/LG-1c/desktop-sw-before.jpg",
     "after": "shots/LG-1c/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1c|desktop.tr": {
@@ -75,16 +75,16 @@
    "reason": "",
    "persona": "collector",
    "flow": "Collector: record a collection against an open invoice",
-   "ms": 9003,
+   "ms": 2738,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · vade 2026-12-17 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · vade 2026-12-20 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Nakit",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Record collection\"",
-    "8. backend readback GET /api/v1/field/collections contains \"60eceaae-c13c-49eb-9177-85f019cefef9\""
+    "8. backend readback GET /api/v1/field/collections contains \"10334322-f53f-4bab-8b36-697eb6a1b883\""
    ],
    "xhr": [
     "201 POST /api/v1/field/collections"
@@ -93,15 +93,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/collections",
-    "contains": "60eceaae-c13c-49eb-9177-85f019cefef9",
-    "bytes": 682
+    "contains": "10334322-f53f-4bab-8b36-697eb6a1b883",
+    "bytes": 2044
    },
    "shots": {
     "before": "shots/LG-1c/desktop-tr-before.jpg",
     "after": "shots/LG-1c/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1c|mobile.en": {
@@ -109,16 +109,16 @@
    "reason": "",
    "persona": "collector",
    "flow": "Collector: record a collection against an open invoice",
-   "ms": 3135,
+   "ms": 2582,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · due 2026-12-17 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · due 2026-12-20 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Cash",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Record collection\"",
-    "8. backend readback GET /api/v1/field/collections contains \"83e9d539-6d02-4027-904a-c26909da8c92\""
+    "8. backend readback GET /api/v1/field/collections contains \"43b5ab5d-84ba-4a5a-9025-890e1f220ce9\""
    ],
    "xhr": [
     "201 POST /api/v1/field/collections"
@@ -127,15 +127,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/collections",
-    "contains": "83e9d539-6d02-4027-904a-c26909da8c92",
-    "bytes": 909
+    "contains": "43b5ab5d-84ba-4a5a-9025-890e1f220ce9",
+    "bytes": 2271
    },
    "shots": {
     "before": "shots/LG-1c/mobile-en-before.jpg",
     "after": "shots/LG-1c/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1c|mobile.sw": {
@@ -143,16 +143,16 @@
    "reason": "",
    "persona": "collector",
    "flow": "Collector: record a collection against an open invoice",
-   "ms": 2503,
+   "ms": 2840,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-12-17 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-12-20 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Fedha Taslimu",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Record collection\"",
-    "8. backend readback GET /api/v1/field/collections contains \"2591ec25-ae44-4477-af6b-0907b98a8010\""
+    "8. backend readback GET /api/v1/field/collections contains \"1c303510-2c6e-42db-8eb2-2fd93b3132ed\""
    ],
    "xhr": [
     "201 POST /api/v1/field/collections"
@@ -161,15 +161,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/collections",
-    "contains": "2591ec25-ae44-4477-af6b-0907b98a8010",
-    "bytes": 1136
+    "contains": "1c303510-2c6e-42db-8eb2-2fd93b3132ed",
+    "bytes": 2498
    },
    "shots": {
     "before": "shots/LG-1c/mobile-sw-before.jpg",
     "after": "shots/LG-1c/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1c|mobile.tr": {
@@ -177,16 +177,16 @@
    "reason": "",
    "persona": "collector",
    "flow": "Collector: record a collection against an open invoice",
-   "ms": 2843,
+   "ms": 2330,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · vade 2026-12-17 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · vade 2026-12-20 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Nakit",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Record collection\"",
-    "8. backend readback GET /api/v1/field/collections contains \"48fd8706-d855-4bcb-81a7-1ccc25792a56\""
+    "8. backend readback GET /api/v1/field/collections contains \"741b37d3-d9fd-4a8f-bf5d-2901792a264b\""
    ],
    "xhr": [
     "201 POST /api/v1/field/collections"
@@ -195,15 +195,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/collections",
-    "contains": "48fd8706-d855-4bcb-81a7-1ccc25792a56",
-    "bytes": 1363
+    "contains": "741b37d3-d9fd-4a8f-bf5d-2901792a264b",
+    "bytes": 2725
    },
    "shots": {
     "before": "shots/LG-1c/mobile-tr-before.jpg",
     "after": "shots/LG-1c/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1b|desktop.en": {
@@ -211,20 +211,20 @@
    "reason": "",
    "persona": "delivery_driver",
    "flow": "Driver: start trip and prove delivery (signature, GPS)",
-   "ms": 4883,
+   "ms": 4667,
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field",
     "3. click \"Start trip\"",
     "4. open row \"M52-SHP-delivery_driver ·\"",
-    "5. fill \"Received by\" = Wanjiku ja65yt6",
+    "5. fill \"Received by\" = Wanjiku hn1xmqf",
     "6. draw a signature",
     "7. click \"Confirm delivery\"",
     "8. backend readback GET /api/v1/field/trips contains \"DELIVERED\""
    ],
    "xhr": [
-    "200 POST /api/v1/field/trips/91f497dc-3b76-4673-8f5e-8654eb678f6c/start",
-    "201 POST /api/v1/field/trip-orders/afd66318-e615-4a02-9bd7-0bc98eb8ca17/deliver"
+    "200 POST /api/v1/field/trips/bbb8218b-afc6-4768-90d3-24fa5bba9aa5/start",
+    "201 POST /api/v1/field/trip-orders/f4e3f643-a9b1-4215-b519-e1496200ebd6/deliver"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -238,7 +238,7 @@
     "after": "shots/LG-1b/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1b|desktop.sw": {
@@ -246,20 +246,20 @@
    "reason": "",
    "persona": "delivery_driver",
    "flow": "Driver: start trip and prove delivery (signature, GPS)",
-   "ms": 5470,
+   "ms": 10180,
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field",
     "3. click \"Start trip\"",
     "4. open row \"M52-SHP-delivery_driver ·\"",
-    "5. fill \"Received by\" = Wanjiku jab8s5z",
+    "5. fill \"Received by\" = Wanjiku hn7036w",
     "6. draw a signature",
     "7. click \"Confirm delivery\"",
     "8. backend readback GET /api/v1/field/trips contains \"DELIVERED\""
    ],
    "xhr": [
-    "200 POST /api/v1/field/trips/91f497dc-3b76-4673-8f5e-8654eb678f6c/start",
-    "201 POST /api/v1/field/trip-orders/afd66318-e615-4a02-9bd7-0bc98eb8ca17/deliver"
+    "200 POST /api/v1/field/trips/bbb8218b-afc6-4768-90d3-24fa5bba9aa5/start",
+    "201 POST /api/v1/field/trip-orders/f4e3f643-a9b1-4215-b519-e1496200ebd6/deliver"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -273,7 +273,7 @@
     "after": "shots/LG-1b/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1b|desktop.tr": {
@@ -281,20 +281,20 @@
    "reason": "",
    "persona": "delivery_driver",
    "flow": "Driver: start trip and prove delivery (signature, GPS)",
-   "ms": 3422,
+   "ms": 4640,
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field",
     "3. click \"Start trip\"",
     "4. open row \"M52-SHP-delivery_driver ·\"",
-    "5. fill \"Received by\" = Wanjiku jagsizw",
+    "5. fill \"Received by\" = Wanjiku hng4kjg",
     "6. draw a signature",
     "7. click \"Confirm delivery\"",
     "8. backend readback GET /api/v1/field/trips contains \"DELIVERED\""
    ],
    "xhr": [
-    "200 POST /api/v1/field/trips/91f497dc-3b76-4673-8f5e-8654eb678f6c/start",
-    "201 POST /api/v1/field/trip-orders/afd66318-e615-4a02-9bd7-0bc98eb8ca17/deliver"
+    "200 POST /api/v1/field/trips/bbb8218b-afc6-4768-90d3-24fa5bba9aa5/start",
+    "201 POST /api/v1/field/trip-orders/f4e3f643-a9b1-4215-b519-e1496200ebd6/deliver"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -308,7 +308,7 @@
     "after": "shots/LG-1b/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1b|mobile.en": {
@@ -316,20 +316,20 @@
    "reason": "",
    "persona": "delivery_driver",
    "flow": "Driver: start trip and prove delivery (signature, GPS)",
-   "ms": 4802,
+   "ms": 4444,
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field",
     "3. click \"Start trip\"",
     "4. open row \"M52-SHP-delivery_driver ·\"",
-    "5. fill \"Received by\" = Wanjiku jakr04g",
+    "5. fill \"Received by\" = Wanjiku hnl0y4y",
     "6. draw a signature",
     "7. click \"Confirm delivery\"",
     "8. backend readback GET /api/v1/field/trips contains \"DELIVERED\""
    ],
    "xhr": [
-    "200 POST /api/v1/field/trips/91f497dc-3b76-4673-8f5e-8654eb678f6c/start",
-    "201 POST /api/v1/field/trip-orders/afd66318-e615-4a02-9bd7-0bc98eb8ca17/deliver"
+    "200 POST /api/v1/field/trips/bbb8218b-afc6-4768-90d3-24fa5bba9aa5/start",
+    "201 POST /api/v1/field/trip-orders/f4e3f643-a9b1-4215-b519-e1496200ebd6/deliver"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -343,7 +343,7 @@
     "after": "shots/LG-1b/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1b|mobile.sw": {
@@ -351,20 +351,20 @@
    "reason": "",
    "persona": "delivery_driver",
    "flow": "Driver: start trip and prove delivery (signature, GPS)",
-   "ms": 5140,
+   "ms": 10150,
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field",
     "3. click \"Start trip\"",
     "4. open row \"M52-SHP-delivery_driver ·\"",
-    "5. fill \"Received by\" = Wanjiku japucjw",
+    "5. fill \"Received by\" = Wanjiku hnprfvg",
     "6. draw a signature",
     "7. click \"Confirm delivery\"",
     "8. backend readback GET /api/v1/field/trips contains \"DELIVERED\""
    ],
    "xhr": [
-    "200 POST /api/v1/field/trips/91f497dc-3b76-4673-8f5e-8654eb678f6c/start",
-    "201 POST /api/v1/field/trip-orders/afd66318-e615-4a02-9bd7-0bc98eb8ca17/deliver"
+    "200 POST /api/v1/field/trips/bbb8218b-afc6-4768-90d3-24fa5bba9aa5/start",
+    "201 POST /api/v1/field/trip-orders/f4e3f643-a9b1-4215-b519-e1496200ebd6/deliver"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -378,7 +378,7 @@
     "after": "shots/LG-1b/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1b|mobile.tr": {
@@ -386,20 +386,20 @@
    "reason": "",
    "persona": "delivery_driver",
    "flow": "Driver: start trip and prove delivery (signature, GPS)",
-   "ms": 5738,
+   "ms": 4508,
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field",
     "3. click \"Start trip\"",
     "4. open row \"M52-SHP-delivery_driver ·\"",
-    "5. fill \"Received by\" = Wanjiku javblsk",
+    "5. fill \"Received by\" = Wanjiku hnyvl19",
     "6. draw a signature",
     "7. click \"Confirm delivery\"",
     "8. backend readback GET /api/v1/field/trips contains \"DELIVERED\""
    ],
    "xhr": [
-    "200 POST /api/v1/field/trips/91f497dc-3b76-4673-8f5e-8654eb678f6c/start",
-    "201 POST /api/v1/field/trip-orders/afd66318-e615-4a02-9bd7-0bc98eb8ca17/deliver"
+    "200 POST /api/v1/field/trips/bbb8218b-afc6-4768-90d3-24fa5bba9aa5/start",
+    "201 POST /api/v1/field/trip-orders/f4e3f643-a9b1-4215-b519-e1496200ebd6/deliver"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -413,7 +413,7 @@
     "after": "shots/LG-1b/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1a|desktop.en": {
@@ -421,14 +421,14 @@
    "reason": "",
    "persona": "field_rep_foot",
    "flow": "Rep day: check in at a stop and save the visit (GPS)",
-   "ms": 3259,
+   "ms": 3094,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Visited, no order",
     "5. click \"Save visit\"",
-    "6. backend readback GET /api/v1/field/today contains \"a89c3e3b-5a6c-4477-ad55-9789d30cab73\""
+    "6. backend readback GET /api/v1/field/today contains \"ee55d4c5-ed50-4f7b-bbe3-bed63f40615a\""
    ],
    "xhr": [
     "201 POST /api/v1/field/visits"
@@ -437,15 +437,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/today",
-    "contains": "a89c3e3b-5a6c-4477-ad55-9789d30cab73",
-    "bytes": 919
+    "contains": "ee55d4c5-ed50-4f7b-bbe3-bed63f40615a",
+    "bytes": 922
    },
    "shots": {
     "before": "shots/LG-1a/desktop-en-before.jpg",
     "after": "shots/LG-1a/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1a|desktop.sw": {
@@ -453,14 +453,14 @@
    "reason": "",
    "persona": "field_rep_foot",
    "flow": "Rep day: check in at a stop and save the visit (GPS)",
-   "ms": 3748,
+   "ms": 2976,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Imetembelewa, hakuna agizo",
     "5. click \"Save visit\"",
-    "6. backend readback GET /api/v1/field/today contains \"d67df723-b2ed-4587-ab54-4da297c65267\""
+    "6. backend readback GET /api/v1/field/today contains \"916b240b-a527-4e11-8c94-3a3917c94dc8\""
    ],
    "xhr": [
     "201 POST /api/v1/field/visits"
@@ -469,15 +469,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/today",
-    "contains": "d67df723-b2ed-4587-ab54-4da297c65267",
-    "bytes": 919
+    "contains": "916b240b-a527-4e11-8c94-3a3917c94dc8",
+    "bytes": 922
    },
    "shots": {
     "before": "shots/LG-1a/desktop-sw-before.jpg",
     "after": "shots/LG-1a/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1a|desktop.tr": {
@@ -485,14 +485,14 @@
    "reason": "",
    "persona": "field_rep_foot",
    "flow": "Rep day: check in at a stop and save the visit (GPS)",
-   "ms": 3479,
+   "ms": 3002,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Ziyaret edildi, sipariş yok",
     "5. click \"Save visit\"",
-    "6. backend readback GET /api/v1/field/today contains \"41e60cb1-6f4d-4dd6-aee3-9e31d32c9962\""
+    "6. backend readback GET /api/v1/field/today contains \"3a409a5b-f480-4467-855f-ceecd770b323\""
    ],
    "xhr": [
     "201 POST /api/v1/field/visits"
@@ -501,15 +501,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/today",
-    "contains": "41e60cb1-6f4d-4dd6-aee3-9e31d32c9962",
-    "bytes": 919
+    "contains": "3a409a5b-f480-4467-855f-ceecd770b323",
+    "bytes": 922
    },
    "shots": {
     "before": "shots/LG-1a/desktop-tr-before.jpg",
     "after": "shots/LG-1a/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1a|mobile.en": {
@@ -517,14 +517,14 @@
    "reason": "",
    "persona": "field_rep_foot",
    "flow": "Rep day: check in at a stop and save the visit (GPS)",
-   "ms": 3641,
+   "ms": 2801,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Visited, no order",
     "5. click \"Save visit\"",
-    "6. backend readback GET /api/v1/field/today contains \"cfaaecfd-e9a3-4bda-b754-fd757e409b6e\""
+    "6. backend readback GET /api/v1/field/today contains \"7047611b-7139-4f53-a0b3-6212541f9ea6\""
    ],
    "xhr": [
     "201 POST /api/v1/field/visits"
@@ -533,15 +533,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/today",
-    "contains": "cfaaecfd-e9a3-4bda-b754-fd757e409b6e",
-    "bytes": 919
+    "contains": "7047611b-7139-4f53-a0b3-6212541f9ea6",
+    "bytes": 922
    },
    "shots": {
     "before": "shots/LG-1a/mobile-en-before.jpg",
     "after": "shots/LG-1a/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1a|mobile.sw": {
@@ -549,14 +549,14 @@
    "reason": "",
    "persona": "field_rep_foot",
    "flow": "Rep day: check in at a stop and save the visit (GPS)",
-   "ms": 3103,
+   "ms": 2852,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Imetembelewa, hakuna agizo",
     "5. click \"Save visit\"",
-    "6. backend readback GET /api/v1/field/today contains \"c54f43a0-ad8d-4231-a2d9-2e30b7376ead\""
+    "6. backend readback GET /api/v1/field/today contains \"99ae984b-38a9-4e39-a40e-0674873cbd53\""
    ],
    "xhr": [
     "201 POST /api/v1/field/visits"
@@ -565,15 +565,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/today",
-    "contains": "c54f43a0-ad8d-4231-a2d9-2e30b7376ead",
-    "bytes": 919
+    "contains": "99ae984b-38a9-4e39-a40e-0674873cbd53",
+    "bytes": 922
    },
    "shots": {
     "before": "shots/LG-1a/mobile-sw-before.jpg",
     "after": "shots/LG-1a/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-1a|mobile.tr": {
@@ -581,14 +581,14 @@
    "reason": "",
    "persona": "field_rep_foot",
    "flow": "Rep day: check in at a stop and save the visit (GPS)",
-   "ms": 3425,
+   "ms": 4249,
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Ziyaret edildi, sipariş yok",
     "5. click \"Save visit\"",
-    "6. backend readback GET /api/v1/field/today contains \"8265bf03-8f99-4f15-8a34-9999b2385d28\""
+    "6. backend readback GET /api/v1/field/today contains \"bfab935d-d8ba-4268-ad93-2de60571bd44\""
    ],
    "xhr": [
     "201 POST /api/v1/field/visits"
@@ -597,15 +597,15 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/field/today",
-    "contains": "8265bf03-8f99-4f15-8a34-9999b2385d28",
-    "bytes": 919
+    "contains": "bfab935d-d8ba-4268-ad93-2de60571bd44",
+    "bytes": 922
    },
    "shots": {
     "before": "shots/LG-1a/mobile-tr-before.jpg",
     "after": "shots/LG-1a/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VS-SALE@field_van_seller|desktop.en": {
@@ -613,7 +613,7 @@
    "reason": "",
    "persona": "field_van_seller",
    "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
-   "ms": 8106,
+   "ms": 5819,
    "click_log": [
     "1. open /dashboard/van-sales/pos",
     "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
@@ -629,12 +629,12 @@
     "12. see text \"Transaction Created:\"",
     "13. click \"Collect KES {total_amount}\"",
     "14. see text \"Payment Complete\"",
-    "15. API GET /api/v1/van-sales/transactions/689e1d83-f467-46ca-ae3a-14cc30982c26 -> 200 contains \"\"txn_type\":\"SALE\"\"",
-    "16. API GET /api/v1/van-sales/transactions/689e1d83-f467-46ca-ae3a-14cc30982c26 -> 200 contains \"580\""
+    "15. API GET /api/v1/van-sales/transactions/ab4879d2-8a03-4cc9-99ee-d5e21c3aed44 -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/ab4879d2-8a03-4cc9-99ee-d5e21c3aed44 -> 200 contains \"580\""
    ],
    "xhr": [
-    "201 POST /api/v1/van-sales/vans/58227562-7710-48bd-8960-d4765a3d460a/transactions",
-    "201 POST /api/v1/van-sales/transactions/689e1d83-f467-46ca-ae3a-14cc30982c26/payments"
+    "201 POST /api/v1/van-sales/vans/b8be74bf-dcf8-46d0-8a08-e01b8dda0600/transactions",
+    "201 POST /api/v1/van-sales/transactions/ab4879d2-8a03-4cc9-99ee-d5e21c3aed44/payments"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -644,7 +644,7 @@
     "after": "shots/VS-SALE_field_van_seller/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VS-SALE@field_van_seller|desktop.sw": {
@@ -652,7 +652,7 @@
    "reason": "",
    "persona": "field_van_seller",
    "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
-   "ms": 5240,
+   "ms": 5692,
    "click_log": [
     "1. open /dashboard/van-sales/pos",
     "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
@@ -668,12 +668,12 @@
     "12. see text \"Transaction Created:\"",
     "13. click \"Collect KES {total_amount}\"",
     "14. see text \"Payment Complete\"",
-    "15. API GET /api/v1/van-sales/transactions/b85497ea-fe9c-4961-96ae-065e5b1f31b7 -> 200 contains \"\"txn_type\":\"SALE\"\"",
-    "16. API GET /api/v1/van-sales/transactions/b85497ea-fe9c-4961-96ae-065e5b1f31b7 -> 200 contains \"580\""
+    "15. API GET /api/v1/van-sales/transactions/0dc8bfa5-309e-4566-a888-d4703e19ddee -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/0dc8bfa5-309e-4566-a888-d4703e19ddee -> 200 contains \"580\""
    ],
    "xhr": [
-    "201 POST /api/v1/van-sales/vans/58227562-7710-48bd-8960-d4765a3d460a/transactions",
-    "201 POST /api/v1/van-sales/transactions/b85497ea-fe9c-4961-96ae-065e5b1f31b7/payments"
+    "201 POST /api/v1/van-sales/vans/b8be74bf-dcf8-46d0-8a08-e01b8dda0600/transactions",
+    "201 POST /api/v1/van-sales/transactions/0dc8bfa5-309e-4566-a888-d4703e19ddee/payments"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -683,7 +683,7 @@
     "after": "shots/VS-SALE_field_van_seller/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VS-SALE@field_van_seller|desktop.tr": {
@@ -691,7 +691,7 @@
    "reason": "",
    "persona": "field_van_seller",
    "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
-   "ms": 5849,
+   "ms": 5728,
    "click_log": [
     "1. open /dashboard/van-sales/pos",
     "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
@@ -707,12 +707,12 @@
     "12. see text \"Transaction Created:\"",
     "13. click \"Collect KES {total_amount}\"",
     "14. see text \"Payment Complete\"",
-    "15. API GET /api/v1/van-sales/transactions/d516ef25-8aff-4726-9a92-8e1aa63a1f7a -> 200 contains \"\"txn_type\":\"SALE\"\"",
-    "16. API GET /api/v1/van-sales/transactions/d516ef25-8aff-4726-9a92-8e1aa63a1f7a -> 200 contains \"580\""
+    "15. API GET /api/v1/van-sales/transactions/664869ce-caaf-4b2f-aa4d-38e1d9030a30 -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/664869ce-caaf-4b2f-aa4d-38e1d9030a30 -> 200 contains \"580\""
    ],
    "xhr": [
-    "201 POST /api/v1/van-sales/vans/58227562-7710-48bd-8960-d4765a3d460a/transactions",
-    "201 POST /api/v1/van-sales/transactions/d516ef25-8aff-4726-9a92-8e1aa63a1f7a/payments"
+    "201 POST /api/v1/van-sales/vans/b8be74bf-dcf8-46d0-8a08-e01b8dda0600/transactions",
+    "201 POST /api/v1/van-sales/transactions/664869ce-caaf-4b2f-aa4d-38e1d9030a30/payments"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -722,7 +722,7 @@
     "after": "shots/VS-SALE_field_van_seller/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VS-SALE@field_van_seller|mobile.en": {
@@ -730,7 +730,7 @@
    "reason": "",
    "persona": "field_van_seller",
    "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
-   "ms": 6184,
+   "ms": 5913,
    "click_log": [
     "1. open /dashboard/van-sales/pos",
     "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
@@ -746,12 +746,12 @@
     "12. see text \"Transaction Created:\"",
     "13. click \"Collect KES {total_amount}\"",
     "14. see text \"Payment Complete\"",
-    "15. API GET /api/v1/van-sales/transactions/3a6f9d64-23cb-4383-80be-26088a920df3 -> 200 contains \"\"txn_type\":\"SALE\"\"",
-    "16. API GET /api/v1/van-sales/transactions/3a6f9d64-23cb-4383-80be-26088a920df3 -> 200 contains \"580\""
+    "15. API GET /api/v1/van-sales/transactions/3e5de288-3ba8-4659-aaa8-7acc00dfd9d4 -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/3e5de288-3ba8-4659-aaa8-7acc00dfd9d4 -> 200 contains \"580\""
    ],
    "xhr": [
-    "201 POST /api/v1/van-sales/vans/58227562-7710-48bd-8960-d4765a3d460a/transactions",
-    "201 POST /api/v1/van-sales/transactions/3a6f9d64-23cb-4383-80be-26088a920df3/payments"
+    "201 POST /api/v1/van-sales/vans/b8be74bf-dcf8-46d0-8a08-e01b8dda0600/transactions",
+    "201 POST /api/v1/van-sales/transactions/3e5de288-3ba8-4659-aaa8-7acc00dfd9d4/payments"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -761,7 +761,7 @@
     "after": "shots/VS-SALE_field_van_seller/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VS-SALE@field_van_seller|mobile.sw": {
@@ -769,7 +769,7 @@
    "reason": "",
    "persona": "field_van_seller",
    "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
-   "ms": 5955,
+   "ms": 5349,
    "click_log": [
     "1. open /dashboard/van-sales/pos",
     "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
@@ -785,12 +785,12 @@
     "12. see text \"Transaction Created:\"",
     "13. click \"Collect KES {total_amount}\"",
     "14. see text \"Payment Complete\"",
-    "15. API GET /api/v1/van-sales/transactions/4e4f74b6-97ed-425a-b826-5d4d0d049940 -> 200 contains \"\"txn_type\":\"SALE\"\"",
-    "16. API GET /api/v1/van-sales/transactions/4e4f74b6-97ed-425a-b826-5d4d0d049940 -> 200 contains \"580\""
+    "15. API GET /api/v1/van-sales/transactions/d2fd846b-fc45-42b6-bddc-88c785566a4b -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/d2fd846b-fc45-42b6-bddc-88c785566a4b -> 200 contains \"580\""
    ],
    "xhr": [
-    "201 POST /api/v1/van-sales/vans/58227562-7710-48bd-8960-d4765a3d460a/transactions",
-    "201 POST /api/v1/van-sales/transactions/4e4f74b6-97ed-425a-b826-5d4d0d049940/payments"
+    "201 POST /api/v1/van-sales/vans/b8be74bf-dcf8-46d0-8a08-e01b8dda0600/transactions",
+    "201 POST /api/v1/van-sales/transactions/d2fd846b-fc45-42b6-bddc-88c785566a4b/payments"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -800,7 +800,7 @@
     "after": "shots/VS-SALE_field_van_seller/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "VS-SALE@field_van_seller|mobile.tr": {
@@ -808,7 +808,7 @@
    "reason": "",
    "persona": "field_van_seller",
    "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
-   "ms": 5832,
+   "ms": 5551,
    "click_log": [
     "1. open /dashboard/van-sales/pos",
     "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
@@ -824,12 +824,12 @@
     "12. see text \"Transaction Created:\"",
     "13. click \"Collect KES {total_amount}\"",
     "14. see text \"Payment Complete\"",
-    "15. API GET /api/v1/van-sales/transactions/6e53a62c-ffcf-4050-82db-dc9d47128378 -> 200 contains \"\"txn_type\":\"SALE\"\"",
-    "16. API GET /api/v1/van-sales/transactions/6e53a62c-ffcf-4050-82db-dc9d47128378 -> 200 contains \"580\""
+    "15. API GET /api/v1/van-sales/transactions/82902b16-39da-4372-b989-06e76ec879fc -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/82902b16-39da-4372-b989-06e76ec879fc -> 200 contains \"580\""
    ],
    "xhr": [
-    "201 POST /api/v1/van-sales/vans/58227562-7710-48bd-8960-d4765a3d460a/transactions",
-    "201 POST /api/v1/van-sales/transactions/6e53a62c-ffcf-4050-82db-dc9d47128378/payments"
+    "201 POST /api/v1/van-sales/vans/b8be74bf-dcf8-46d0-8a08-e01b8dda0600/transactions",
+    "201 POST /api/v1/van-sales/transactions/82902b16-39da-4372-b989-06e76ec879fc/payments"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -839,7 +839,7 @@
     "after": "shots/VS-SALE_field_van_seller/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-2|desktop.en": {
@@ -847,12 +847,12 @@
    "reason": "",
    "persona": "portal_customer_buyer",
    "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
-   "ms": 2673,
+   "ms": 1920,
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2",
     "3. click \"Place order\"",
-    "4. backend readback GET /api/v1/portal-self/orders/9214e4ac-f29c-4ea1-a45d-519d8daa3f43 contains \"9214e4ac-f29c-4ea1-a45d-519d8daa3f43\""
+    "4. backend readback GET /api/v1/portal-self/orders/e8bc181b-b4aa-4f6b-b292-163932a24bef contains \"e8bc181b-b4aa-4f6b-b292-163932a24bef\""
    ],
    "xhr": [
     "201 POST /api/v1/portal-self/orders"
@@ -863,8 +863,8 @@
     "401 POST /api/v1/auth/refresh"
    ],
    "readback": {
-    "url": "/api/v1/portal-self/orders/9214e4ac-f29c-4ea1-a45d-519d8daa3f43",
-    "contains": "9214e4ac-f29c-4ea1-a45d-519d8daa3f43",
+    "url": "/api/v1/portal-self/orders/e8bc181b-b4aa-4f6b-b292-163932a24bef",
+    "contains": "e8bc181b-b4aa-4f6b-b292-163932a24bef",
     "bytes": 797
    },
    "shots": {
@@ -872,7 +872,7 @@
     "after": "shots/LG-2/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-2|desktop.sw": {
@@ -880,12 +880,12 @@
    "reason": "",
    "persona": "portal_customer_buyer",
    "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
-   "ms": 2106,
+   "ms": 2627,
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2",
     "3. click \"Place order\"",
-    "4. backend readback GET /api/v1/portal-self/orders/b9b87512-4b28-4722-8474-ab6783827612 contains \"b9b87512-4b28-4722-8474-ab6783827612\""
+    "4. backend readback GET /api/v1/portal-self/orders/ccf284e8-901c-4cd8-bd10-04fb311a5496 contains \"ccf284e8-901c-4cd8-bd10-04fb311a5496\""
    ],
    "xhr": [
     "201 POST /api/v1/portal-self/orders"
@@ -896,8 +896,8 @@
     "401 POST /api/v1/auth/refresh"
    ],
    "readback": {
-    "url": "/api/v1/portal-self/orders/b9b87512-4b28-4722-8474-ab6783827612",
-    "contains": "b9b87512-4b28-4722-8474-ab6783827612",
+    "url": "/api/v1/portal-self/orders/ccf284e8-901c-4cd8-bd10-04fb311a5496",
+    "contains": "ccf284e8-901c-4cd8-bd10-04fb311a5496",
     "bytes": 797
    },
    "shots": {
@@ -905,7 +905,7 @@
     "after": "shots/LG-2/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-2|desktop.tr": {
@@ -913,12 +913,12 @@
    "reason": "",
    "persona": "portal_customer_buyer",
    "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
-   "ms": 3368,
+   "ms": 1960,
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2",
     "3. click \"Place order\"",
-    "4. backend readback GET /api/v1/portal-self/orders/457ce082-3401-4139-a7f3-7f1a657c7197 contains \"457ce082-3401-4139-a7f3-7f1a657c7197\""
+    "4. backend readback GET /api/v1/portal-self/orders/fd544149-2567-4ca6-b472-b5a1b06a21b7 contains \"fd544149-2567-4ca6-b472-b5a1b06a21b7\""
    ],
    "xhr": [
     "201 POST /api/v1/portal-self/orders"
@@ -929,8 +929,8 @@
     "401 POST /api/v1/auth/refresh"
    ],
    "readback": {
-    "url": "/api/v1/portal-self/orders/457ce082-3401-4139-a7f3-7f1a657c7197",
-    "contains": "457ce082-3401-4139-a7f3-7f1a657c7197",
+    "url": "/api/v1/portal-self/orders/fd544149-2567-4ca6-b472-b5a1b06a21b7",
+    "contains": "fd544149-2567-4ca6-b472-b5a1b06a21b7",
     "bytes": 797
    },
    "shots": {
@@ -938,7 +938,7 @@
     "after": "shots/LG-2/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-2|mobile.en": {
@@ -946,12 +946,12 @@
    "reason": "",
    "persona": "portal_customer_buyer",
    "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
-   "ms": 1948,
+   "ms": 2566,
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2",
     "3. click \"Place order\"",
-    "4. backend readback GET /api/v1/portal-self/orders/606ca685-8c60-4033-a977-1bc06c560ded contains \"606ca685-8c60-4033-a977-1bc06c560ded\""
+    "4. backend readback GET /api/v1/portal-self/orders/f807ceb7-b8fc-4213-8ce5-1c444a942fad contains \"f807ceb7-b8fc-4213-8ce5-1c444a942fad\""
    ],
    "xhr": [
     "201 POST /api/v1/portal-self/orders"
@@ -962,8 +962,8 @@
     "401 POST /api/v1/auth/refresh"
    ],
    "readback": {
-    "url": "/api/v1/portal-self/orders/606ca685-8c60-4033-a977-1bc06c560ded",
-    "contains": "606ca685-8c60-4033-a977-1bc06c560ded",
+    "url": "/api/v1/portal-self/orders/f807ceb7-b8fc-4213-8ce5-1c444a942fad",
+    "contains": "f807ceb7-b8fc-4213-8ce5-1c444a942fad",
     "bytes": 797
    },
    "shots": {
@@ -971,7 +971,7 @@
     "after": "shots/LG-2/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-2|mobile.sw": {
@@ -979,12 +979,12 @@
    "reason": "",
    "persona": "portal_customer_buyer",
    "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
-   "ms": 1821,
+   "ms": 1940,
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2",
     "3. click \"Place order\"",
-    "4. backend readback GET /api/v1/portal-self/orders/a191483c-aac1-4e9c-87c3-3a714f3662f9 contains \"a191483c-aac1-4e9c-87c3-3a714f3662f9\""
+    "4. backend readback GET /api/v1/portal-self/orders/c5ade5cf-40de-43a7-a5bc-5a5974352791 contains \"c5ade5cf-40de-43a7-a5bc-5a5974352791\""
    ],
    "xhr": [
     "201 POST /api/v1/portal-self/orders"
@@ -995,8 +995,8 @@
     "401 POST /api/v1/auth/refresh"
    ],
    "readback": {
-    "url": "/api/v1/portal-self/orders/a191483c-aac1-4e9c-87c3-3a714f3662f9",
-    "contains": "a191483c-aac1-4e9c-87c3-3a714f3662f9",
+    "url": "/api/v1/portal-self/orders/c5ade5cf-40de-43a7-a5bc-5a5974352791",
+    "contains": "c5ade5cf-40de-43a7-a5bc-5a5974352791",
     "bytes": 797
    },
    "shots": {
@@ -1004,7 +1004,7 @@
     "after": "shots/LG-2/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   },
   "LG-2|mobile.tr": {
@@ -1012,12 +1012,12 @@
    "reason": "",
    "persona": "portal_customer_buyer",
    "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
-   "ms": 1777,
+   "ms": 1911,
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2",
     "3. click \"Place order\"",
-    "4. backend readback GET /api/v1/portal-self/orders/5c09355a-7439-471f-a79a-05fe2e917562 contains \"5c09355a-7439-471f-a79a-05fe2e917562\""
+    "4. backend readback GET /api/v1/portal-self/orders/dea58e0c-a6af-40ba-9d0c-9b04683051a3 contains \"dea58e0c-a6af-40ba-9d0c-9b04683051a3\""
    ],
    "xhr": [
     "201 POST /api/v1/portal-self/orders"
@@ -1028,8 +1028,8 @@
     "401 POST /api/v1/auth/refresh"
    ],
    "readback": {
-    "url": "/api/v1/portal-self/orders/5c09355a-7439-471f-a79a-05fe2e917562",
-    "contains": "5c09355a-7439-471f-a79a-05fe2e917562",
+    "url": "/api/v1/portal-self/orders/dea58e0c-a6af-40ba-9d0c-9b04683051a3",
+    "contains": "dea58e0c-a6af-40ba-9d0c-9b04683051a3",
     "bytes": 797
    },
    "shots": {
@@ -1037,7 +1037,7 @@
     "after": "shots/LG-2/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "e2886ad9f6dc1b3e772c3f70d1db572b34284953",
+   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
    "tree_dirty": false
   }
  }

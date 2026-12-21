@@ -1,0 +1,72 @@
+candidate e8ae19bf tree_dirty=[] 2026-12-21T07:43:45+03:00
+== matrix regen 2026-12-21T07:43:48+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-21T07:43:55+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-21T07:44:00+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== actions FI-2a,FI-3 2026-12-21T07:46:22+03:00
+{"flow":"FI-2a@cfo|mobile.en","status":"PASS","reason":""}
+{"flow":"FI-3|desktop.tr","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|mobile.sw","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|mobile.tr","status":"PASS","reason":""}
+{"flow":"FI-3|mobile.en","status":"PASS","reason":""}
+{"flow":"FI-3|mobile.sw","status":"PASS","reason":""}
+{"flow":"FI-3|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1488}
+== retry 2026-12-21T07:48:04+03:00
+{"pid":"S.ecommerce_manager","locale":"tr","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P09","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P09","locale":"tr","vpName":"mobile","ran":0}
+TOTAL {"PASS":292,"BLOCKED":4}
+matrix.json updated
+== audit 2026-12-21T07:56:04+03:00
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0 (deleted); statuses {"PASS":73946,"BLOCKED":4}
+closure target: without_result = 0, orphan_result_keys = 0
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0; statuses {"PASS":73946,"BLOCKED":4}
+closure target: without_result = 0, orphan_result_keys = 0
+== a11y VO-RA,SV-3 2026-12-21T07:56:05+03:00
+{"a11y":"VO-RA@production_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@production_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@production_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@production_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1524}
+== screenshot copies 2026-12-21T07:58:30+03:00
+{'a11y': 1518, 'actions': 2982, 'persona': 403} total 4903 copies, 29.4 MB
+== followup done 2026-12-21T07:59:08+03:00
+end tree_dirty=[] e8ae19bf
+teardown done 2026-12-21T07:59:22+03:00
+candidate 8820fb09 tree_dirty=[] 2026-12-21T08:01:03+03:00
+== matrix regen 2026-12-21T08:01:06+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270129_0360
+== services 2026-12-21T08:01:14+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-21T08:01:19+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== retry 2026-12-21T08:03:36+03:00
+{"pid":"M52.S02.T045.P49","locale":"tr","vpName":"desktop","ran":0}
+{"pid":"M52.S02.T045.P49","locale":"tr","vpName":"mobile","ran":0}
+{"pid":"S.owner","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.owner","locale":"en","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"S.owner","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+TOTAL {"PASS":4}
+== audit 2026-12-21T08:04:11+03:00
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0 (deleted); statuses {"PASS":73950}
+closure target: without_result = 0, orphan_result_keys = 0
+applicable 73950; with result 73950; WITHOUT result 0; orphan result keys 0; statuses {"PASS":73950}
+closure target: without_result = 0, orphan_result_keys = 0
+== screenshot copies 2026-12-21T08:04:12+03:00
+{'a11y': 1518, 'actions': 2982, 'persona': 403} total 4903 copies, 29.4 MB
+== followup done 2026-12-21T08:04:50+03:00
+end tree_dirty=[] 8820fb09
+teardown done 2026-12-21T08:05:03+03:00

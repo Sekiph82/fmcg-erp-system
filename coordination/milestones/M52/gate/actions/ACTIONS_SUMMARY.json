@@ -1,26 +1,28 @@
 {
  "mode": "actions",
- "at": "2026-12-20T06:47:58.442Z",
+ "at": "2026-12-21T04:48:04.122Z",
  "code_state_start": {
-  "sha": "42531141446aa5bf7b68d7b5316e83347e8a8aa1",
+  "sha": "e8ae19bffdc063828032ba80673078e81a2a2957",
   "tree_dirty": false,
   "dirty_paths": []
  },
  "code_state_end": {
-  "sha": "42531141446aa5bf7b68d7b5316e83347e8a8aa1",
+  "sha": "e8ae19bffdc063828032ba80673078e81a2a2957",
   "tree_dirty": false,
   "dirty_paths": []
  },
  "cells_by_code_sha": {
-  "e2886ad9f6dc1b3e772c3f70d1db572b34284953": 1410,
-  "55d5f33a179ff0c131c55a84ceecc638640055a2": 66,
-  "42531141446aa5bf7b68d7b5316e83347e8a8aa1": 6,
-  "c9f0fdf7f5489b22276737299ac3d524404e2c4c": 6
+  "279593b90372d7bb5876cdc506b7a6fee264fb7c": 1476,
+  "e8ae19bffdc063828032ba80673078e81a2a2957": 12
  },
  "viewports": {
   "desktop": {
    "width": 1440,
    "height": 900
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844
   }
  },
  "locales": [
@@ -305,11 +307,6 @@
  "flows_not_scripted": [],
  "delegated_results": {
   "social": {
-   "desktop.tr": {
-    "PASS": 349,
-    "FAIL": 0,
-    "BLOCKED": 0
-   },
    "desktop.en": {
     "PASS": 349,
     "FAIL": 0,
@@ -320,15 +317,20 @@
     "FAIL": 0,
     "BLOCKED": 0
    },
-   "mobile.en": {
-    "PASS": 346,
+   "desktop.tr": {
+    "PASS": 349,
     "FAIL": 0,
-    "BLOCKED": 3
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
    },
    "mobile.sw": {
-    "PASS": 346,
+    "PASS": 349,
     "FAIL": 0,
-    "BLOCKED": 3
+    "BLOCKED": 0
    },
    "mobile.tr": {
     "PASS": 349,
@@ -337,34 +339,34 @@
    }
   },
   "ads": {
-   "mobile.sw": {
-    "PASS": 126,
-    "FAIL": 2,
-    "BLOCKED": 0
-   },
    "desktop.en": {
-    "PASS": 125,
-    "FAIL": 3,
+    "PASS": 128,
+    "FAIL": 0,
     "BLOCKED": 0
    },
    "desktop.sw": {
-    "PASS": 125,
-    "FAIL": 3,
+    "PASS": 128,
+    "FAIL": 0,
     "BLOCKED": 0
    },
    "desktop.tr": {
-    "PASS": 126,
-    "FAIL": 1,
-    "BLOCKED": 1
+    "PASS": 128,
+    "FAIL": 0,
+    "BLOCKED": 0
    },
    "mobile.en": {
-    "PASS": 126,
-    "FAIL": 2,
+    "PASS": 128,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
+    "PASS": 128,
+    "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.tr": {
-    "PASS": 123,
-    "FAIL": 5,
+    "PASS": 128,
+    "FAIL": 0,
     "BLOCKED": 0
    }
   },
