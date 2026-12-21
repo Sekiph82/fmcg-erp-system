@@ -1,0 +1,9 @@
+code: f0ff474dedaa8922ca9cd490a6277d124c969d46 tree_dirty=False
+[1/5] PASS             test_m17_s02_t005_mqtt_db.py: 1 passed, 27 warnings in 5.22s
+[2/5] PASS             test_m36_outbound_consent_db.py: 1 passed, 77 warnings in 16.24s
+[3/5] PASS             test_m36_s02_t005_campaigns_db.py: 2 passed, 77 warnings in 14.53s
+[4/5] PASS             test_m38_clamav_scan_db.py: 2 passed, 78 warnings in 14.28s
+[5/5] PASS             test_m57_load_optimizer.py: 1 passed, 76 warnings in 14.16s
+TOTAL files=5 PASS=5
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\dbsvc_f0ff474d\db_results_20261221_101358.md
+exit 0

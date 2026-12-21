@@ -1,0 +1,13 @@
+# Full DB suite + no-DB suite at f0ff474d (2026-12-21)
+
+Frozen code: f0ff474d (application code as of e8ae19bf; f0ff474d adds gate evidence only). `tree_dirty=False` at the start of both DB runs.
+
+| Run | Result | Files |
+|---|---|---|
+| DB suite, every file, one disposable DB per file from `m74_tmpl` on `m49-gate-pg` (127.0.0.1:25432), disposable Redis | 416 files: **411 PASS**, 4 SERVICE_REQUIRED, 1 SKIP (the 5 files that need a local service sink) | `full/` |
+| The same 5 files with the local sinks up: Mosquitto 2 (41883), Mailpit (41025), ClamAV clamd (43310), load optimizer image `r23-load-optimizer:gate` (48090, `ECO_DB=1`) | **5 / 5 PASS** | `services/` |
+| No-DB suite (`backend/tests`, no DB set) | **2830 passed, 0 failed, exit 0**; 1355 skipped are the DB/service-gated tests, all run in the DB suite above | `nodb_suite.log` |
+
+Together: all 416 DB files PASS, nothing left SKIP or SERVICE_REQUIRED. Runner: `coordination/milestones/M48/gate/run_all_db_tests.py`
+in a clean `env -i` environment; synthetic POVU data only; never the dev DB/Redis or `fmcg-erp-system-*` containers. The service
+containers and the disposable Redis were removed afterwards (`docker rm -f -v`).
