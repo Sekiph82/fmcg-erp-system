@@ -150,6 +150,13 @@
                                                                      "count": {"type": "integer", "minimum": 0},
                                                                      "pages": {"type": "integer", "minimum": 0}}}},
                                          "resume_cursor": {"type": "string"}, "expires_at": {"$ref": "#/$defs/timestamp"}}},
+    "feed_ack_request": {"type": "object", "additionalProperties": false, "required": ["sequence"],
+                         "description": "1.9.0 (INT-N010) POST /api/v1/sync/feed/ack: the client APPLIED every change up to sequence. cursor (the next_cursor or resume_cursor it applied up to) carries the feed epoch: an ack with a cursor of an earlier epoch is 410 cursor_expired. A service account that once sent a cursor here, or confirmed a snapshot complete, is strict from then on: an ack without cursor is 422 validation_failed. Send the cursor on every ack.",
+                         "properties": {"sequence": {"type": "integer", "minimum": 0}, "cursor": {"type": "string", "maxLength": 200}}},
+    "snapshot_complete_result": {"type": "object", "additionalProperties": false, "required": ["snapshot_id", "as_of_sequence", "resume_cursor"],
+                                 "description": "1.9.0 (INT-N010) POST /api/v1/sync/snapshots/{snapshot_id}/complete (empty body, scope feed.read), after the client loaded every page: the ERP hands the account everything up to as_of_sequence (it may ack up to there) and makes the account strict. For a strict account the manifest alone hands nothing. 410 cursor_expired: the snapshot expired or a restore closed it (take a new snapshot); 404 not_found: unknown snapshot.",
+                                 "properties": {"snapshot_id": {"$ref": "#/$defs/uuid"}, "as_of_sequence": {"type": "integer", "minimum": 0},
+                                                "resume_cursor": {"type": "string"}}},
 
     "artifact": {"type": "object", "additionalProperties": false,
                  "required": ["artifact_id", "media_type", "byte_size", "content_sha256", "file_name"],

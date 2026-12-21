@@ -1,0 +1,22 @@
+INT-N010 option A (owner decision 2026-12-21), ERP side. Base d62136a9 + this commit's working tree.
+Each DB file on its own fresh PostgreSQL DB cloned from a template upgraded to 20270130_0370 (m49-gate-pg, ECO_DB=1).
+test_m57_load_optimizer.py is left out: it needs a running load optimizer service and does not touch the feed/ack code.
+
+tests/test_m60_g2_feed_db.py :: 9 passed, 76 warnings in 18.93s
+tests/test_m60_n010_strict_ack_db.py :: 3 passed, 76 warnings in 15.36s
+tests/test_m60_n010_strict_ack_db.py :: 3 passed, 76 warnings in 15.52s
+tests/test_m57_artifact_storage.py :: 1 passed, 76 warnings in 15.14s
+tests/test_m57_commands.py :: 1 passed, 77 warnings in 16.23s
+tests/test_m57_crosswalks.py :: 2 passed, 76 warnings in 17.75s
+tests/test_m57_formula_release_import.py :: 1 passed, 79 warnings in 17.68s
+tests/test_m57_packaging_qc_evidence.py :: 1 passed, 76 warnings in 15.28s
+tests/test_m57_packaging_release_import.py :: 1 passed, 79 warnings in 15.49s
+tests/test_m60_artifact_upload_db.py :: 6 passed, 76 warnings in 19.02s
+tests/test_m60_g2_commands_db.py :: 10 passed, 76 warnings in 22.34s
+tests/test_m60_g2_proposals_db.py :: 4 passed, 76 warnings in 16.55s
+tests/test_m60_g7_chain_feed_db.py :: 4 passed, 99 warnings in 22.77s
+tests/test_m60_g7_pilot_db.py :: 4 passed, 85 warnings in 23.76s
+tests/test_m60_g7_reconciliation_db.py :: 1 passed, 91 warnings in 21.19s
+tests/test_m60_g7b_release_spec_db.py :: 2 passed, 85 warnings in 23.08s
+tests/test_m60_integration_platform_db.py :: 17 passed, 6 warnings in 13.01s
+DONE

@@ -55,7 +55,7 @@ def test_release_pin_matches_the_files():
     sys.path.insert(0, str(ROOT))
     import release
     pinned = json.loads((ROOT / "RELEASE.json").read_text(encoding="utf-8"))
-    assert pinned["version"] == "1.8.0" and pinned["content_sha256"] == release.release_hash()
+    assert pinned["version"] == "1.9.0" and pinned["content_sha256"] == release.release_hash()
     previous = {p["version"]: p["content_sha256"] for p in pinned["previous"]}          # earlier pins stay referenced
     assert previous["1.0.0"] == "9ad4385e56a0bfb5c493df0d4faa6b1be1aa299f1abe89e66662ebd54942dad6"
     assert previous["1.1.0"] == "ad60eaa560a46a402b4176dcfe2f3d5f2eec3b6e26ec1769c651a189b6ef863c"

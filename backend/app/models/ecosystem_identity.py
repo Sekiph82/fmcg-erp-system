@@ -60,6 +60,9 @@ class ServiceAccount(Base):
     last_feed_at = Column(DateTime(timezone=True), nullable=True)
     acked_sequence = Column(BigInteger, nullable=True)           # M60 INT-023: the highest sequence the client confirmed it APPLIED
     acked_at = Column(DateTime(timezone=True), nullable=True)
+    # INT-N010: set once the client acknowledged with a cursor or confirmed a snapshot complete (contract 1.9.0); from then on an
+    # acknowledgement needs a cursor and a snapshot is handed only on its completion
+    ack_strict = Column(Boolean, nullable=False, default=False, server_default=text("false"))
     created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
 

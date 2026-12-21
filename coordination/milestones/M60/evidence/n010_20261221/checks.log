@@ -1,0 +1,6 @@
+== contract
+python contracts/release.py --check -> fd73d513f68b925dd533623c065f9acdcfac1b20d10278b1b204f69a4ed1871e (RELEASE.json 1.9.0)
+52 passed in 0.71s
+== backend no-DB suite
+2830 passed, 1358 skipped, 20156 warnings in 311.92s (0:05:11)
+exit 0

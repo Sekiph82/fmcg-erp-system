@@ -256,6 +256,8 @@ async def test_r008_ack_is_bound_to_what_was_read_and_to_the_restore_epoch():
         r = await c.post(ACK, json={"sequence": head}, headers=env["hdr"])
         assert r.status_code == 422                                                   # nothing read in the new epoch yet
         snap2 = (await c.post(SNAP, headers=env["hdr"])).json()
+        # INT-N010: this account acked with a cursor above, so it is strict: the snapshot is handed when it is confirmed complete
+        assert (await c.post(f"{SNAP}/{snap2['snapshot_id']}/complete", headers=env["hdr"])).status_code == 200
         r = await c.post(ACK, json={"sequence": snap2["as_of_sequence"], "cursor": snap2["resume_cursor"]}, headers=env["hdr"])
         assert r.status_code == 200
 

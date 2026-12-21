@@ -17,7 +17,7 @@ Kanıt klasörü: `coordination/milestones/M60/evidence/n_audit_20261217/`. Her 
 
 ## 1. Sonuç
 
-- 20 bulgunun 19'u yazılımda kapandı ve kabul edildi (CSV'de ACCEPTED_LOCAL). N010 sahip kararı (OWNER). Birçok bulgunun bir alt maddesi geçersiz ya da sahip işi; ayrıntı bölüm 3 ve 5'te.
+- 20 bulgunun 19'u yazılımda kapandı ve kabul edildi (CSV'de ACCEPTED_LOCAL). N010 sahip kararı (OWNER) idi; sahip 2026-12-21'de A seçeneğini seçti ve N010 de kapandı (sözleşme 1.9.0, bölüm 3). Birçok bulgunun bir alt maddesi geçersiz ya da sahip işi; ayrıntı bölüm 3 ve 5'te.
 - Son gate (INT-N020) tek, donmuş SHA üzerinde koşuldu: **df4ea414**. Bütün sonuçlar yeşil. İlk DB koşusunda 414 dosyanın 1'i ortam hatasıyla düştü; aynı SHA'da tekrar koşuldu, PASS. Ayrıntı bölüm 4'te.
 
 - **Doğrulama:** Her bulgu kodda yeniden doğrulandı. Önce üç bağımsız salt-okur doğrulayıcı baktı, sonra her kararı ben kontrol ettim (M60.S05.T001). Alt maddeler tek tek sınıflandı: gerçek hata, gerçek risk, kısmi, geçersiz ya da sahip kararı.
@@ -48,7 +48,7 @@ Kanıt klasörü: `coordination/milestones/M60/evidence/n_audit_20261217/`. Her 
 | N007 | P0 | Gerçek hata | Her iadenin kendi muhasebe anahtarı var. İkinci kısmi iade ilk fişi kullanamaz. | — |
 | N008 | P0 risk | Gerçek hata + risk | İade POST'u sabit idempotency anahtarı taşır. Kilit sırası ödeme→iade. Sağlayıcının bildirdiği tutar esas alınır. Reddedilmiş iade yeni iadeyi engellemez. | PesaPal/Flutterwave anahtar almıyor: sağlayıcı tarafında doğrulanmalı |
 | N009 | P1 | Gerçek risk | Bakım önce snapshot kilidini alır. Eski kod deadlock veriyordu (testte görüldü). | — |
-| N010 | P1 | Kısmi, sahip | Kod değişmedi; ack cursor/epoch zorunluluğu iki uygulamanın sözleşmesini değiştirir (K5). Konsol sağlığı artık ack'e bakıyor (N015). | Sahip kararı |
+| N010 | P1 | Kısmi, sahip | Sahip kararı 2026-12-21, seçenek A (sözleşme 1.9.0, geriye uyumlu). Bir kez cursor'lı ack gönderen ya da snapshot'ı "tamamlandı" diye onaylayan servis hesabı katı olur: cursor'suz ack reddedilir, snapshot yalnız `POST /sync/snapshots/{id}/complete` ile teslim sayılır. 1.8 istemcisi aynen çalışır. FormuLab ve PackLab istemcileri cursor gönderir ve snapshot'ı onaylar. Kanıt `coordination/milestones/M60/evidence/n010_20261221/`. | — |
 | N011 | P1 risk | Gerçek risk + hata | Aynı slotun onayları sırayla çalışır. Vault'un yeni revizyonu daha sonra onayladığı eski revizyon reddedilir. Vault'un bilerek yeniden etkinleştirdiği eski revizyon ise onaylanabilir. Slot başına tek etkin sürüm, DB'de unique index. | — |
 | N012 | P1 | Gerçek hata | Publish'ten önce gelen retire mezar taşı olarak saklanır. Talep yankıları feed sırasıyla uygulanır; eski yankı bir şey değiştirmez. Yerel commit düştükten sonra gelen kabul/ret yankısı benimsenir. | — |
 | N013 | P1 | Gerçek hata + risk | Şirket başına tek poll çalışır. Tamsayı `seq` taşımayan olay alımı açıkça durdurur ve kritik fark açar; cursor ilerlemez. Parmak izi başına tek açık fark (unique index). "Kaynakta düzeltilecek" denip hâlâ duran fark yeniden açılır; kabul edilenler sessiz kalır. | — |

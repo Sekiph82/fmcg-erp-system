@@ -116,6 +116,10 @@ async def ack(db: AsyncSession, company_id, service_id, sequence: int, cursor: s
     from sqlalchemy import func, select, update
 
     from app.models.ecosystem_identity import ServiceAccount
+    strict = (await db.execute(select(ServiceAccount.ack_strict).where(ServiceAccount.id == service_id))).scalar()
+    if strict and not cursor:
+        # INT-N010: this client acknowledges with cursors (contract 1.9.0); an ack without one is a delayed older message
+        raise FeedError(422, "validation_failed", "This service account acknowledges with a cursor: send the cursor it applied up to.")
     if cursor:
         at, ep = decode_cursor_epoch(company_id, cursor)
         if ep != await feed_epoch(db):
@@ -130,7 +134,8 @@ async def ack(db: AsyncSession, company_id, service_id, sequence: int, cursor: s
         raise FeedError(422, "validation_failed", "The acknowledged sequence was never read by this service account "
                                                   "(read the feed or take a snapshot first).")
     await db.execute(update(ServiceAccount).where(ServiceAccount.id == service_id).values(
-        acked_sequence=func.greatest(func.coalesce(ServiceAccount.acked_sequence, 0), sequence), acked_at=func.now()))
+        acked_sequence=func.greatest(func.coalesce(ServiceAccount.acked_sequence, 0), sequence), acked_at=func.now(),
+        ack_strict=ServiceAccount.ack_strict | bool(cursor)))
     acked = (await db.execute(select(ServiceAccount.acked_sequence).where(ServiceAccount.id == service_id))).scalar()
     return {"acked_sequence": int(acked), "high_watermark": high}
 
@@ -337,6 +342,26 @@ async def create_snapshot(db: AsyncSession, company_id) -> dict:
             "entities": [{"entity": e, "count": counts.get(e, 0), "pages": math.ceil(counts.get(e, 0) / SNAPSHOT_PAGE)}
                          for e in FEED_ENTITIES],
             "resume_cursor": encode_cursor(company_id, high, await feed_epoch(db)), "expires_at": _ts(snap.expires_at)}
+
+
+async def complete_snapshot(db: AsyncSession, company_id, service_id, snapshot_id: uuid.UUID) -> dict:
+    """INT-N010 (contract 1.9.0): the client loaded every page of the snapshot. Only now is everything up to as_of_sequence handed
+    to this account (it may acknowledge up to there), and the account becomes strict. A snapshot of an earlier epoch is closed by the
+    restore (410); an unknown one is 404."""
+    from sqlalchemy import func, update
+
+    from app.models.ecosystem_identity import ServiceAccount
+    from app.models.ecosystem_sync import SyncSnapshot
+    snap = await db.get(SyncSnapshot, snapshot_id)
+    if snap is None:
+        raise FeedError(404, "not_found", "Unknown snapshot.")
+    if snap.expires_at <= datetime.now(timezone.utc):
+        raise FeedError(410, "cursor_expired", "The snapshot has expired; take a new snapshot.")
+    await db.execute(update(ServiceAccount).where(ServiceAccount.id == service_id).values(
+        last_feed_sequence=func.greatest(func.coalesce(ServiceAccount.last_feed_sequence, 0), snap.as_of_sequence),
+        last_feed_at=func.now(), ack_strict=True))
+    return {"snapshot_id": str(snap.id), "as_of_sequence": snap.as_of_sequence,
+            "resume_cursor": encode_cursor(company_id, snap.as_of_sequence, await feed_epoch(db))}
 
 
 async def snapshot_page(db: AsyncSession, company_id, snapshot_id: uuid.UUID, entity: str, page: int) -> dict:

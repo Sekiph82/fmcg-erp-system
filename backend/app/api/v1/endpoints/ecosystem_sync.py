@@ -106,9 +106,20 @@ async def create_snapshot(db: AsyncSession = Depends(get_db), p=Depends(require_
     from app.models.ecosystem_identity import ServiceAccount
     from app.services.ecosystem_feed import create_snapshot as make
     out = await make(db, p.service.company_id)
-    # INT-R008: the snapshot hands this account everything up to as_of; it may acknowledge up to there once it applied it
-    await db.execute(update(ServiceAccount).where(ServiceAccount.id == p.service.id).values(
+    # INT-R008: the snapshot hands this account everything up to as_of; it may acknowledge up to there once it applied it.
+    # INT-N010: a strict client (contract 1.9.0) is handed the snapshot only when it confirms it complete (POST .../complete)
+    await db.execute(update(ServiceAccount).where(ServiceAccount.id == p.service.id, ServiceAccount.ack_strict.is_(False)).values(
         last_feed_sequence=func.greatest(func.coalesce(ServiceAccount.last_feed_sequence, 0), out["as_of_sequence"])))
+    await db.commit()
+    return out
+
+
+@router.post("/snapshots/{snapshot_id}/complete")
+async def complete_snapshot(snapshot_id: uuid.UUID, db: AsyncSession = Depends(get_db), p=Depends(require_service_scope("feed.read"))):
+    """INT-N010, contract 1.9.0: the client loaded every page of the snapshot. Hands it everything up to as_of_sequence (it may
+    acknowledge up to there) and makes the account strict: acknowledgements need a cursor from now on. 410 for an expired snapshot."""
+    from app.services.ecosystem_feed import complete_snapshot as done
+    out = await _feed_call(done, db, p.service.company_id, p.service.id, snapshot_id)
     await db.commit()
     return out
 

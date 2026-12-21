@@ -1,17 +1,21 @@
 {
   "contract": "povu-ecosystem",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "status": "released",
-  "released_at": "2026-12-16",
+  "released_at": "2026-12-21",
   "schema": "v1/povu-contract.schema.json",
   "schema_id": "urn:povu:contract:v1",
-  "content_sha256": "b730ae4c286458564ce699a0a0c54e675483cdec0f3dc3784a6bcf10efe452a2",
+  "content_sha256": "fd73d513f68b925dd533623c065f9acdcfac1b20d10278b1b204f69a4ed1871e",
   "consumers": {
     "formulab": "pin version + content_sha256; dependency ECO-03.001",
     "packlab": "pin version + content_sha256; dependency PL-0507"
   },
   "compatibility": "1.x adds optional fields or new $defs only; a removed/renamed field, a new required field or a narrowed enum is 2.0.0",
   "changelog": [
+    {
+      "version": "1.9.0",
+      "change": "Additive (third integrator audit INT-N010, owner decision 2026-12-21, option A): $defs feed_ack_request (POST /api/v1/sync/feed/ack, optional cursor carrying the feed epoch) and snapshot_complete_result (new POST /api/v1/sync/snapshots/{snapshot_id}/complete). A service account that sends a cursor on an ack or confirms a snapshot complete becomes strict: an ack without cursor is then refused (422 validation_failed) and a snapshot is handed only when confirmed complete, so a delayed sequence-only ack from before a restore is never taken for the new feed and a half-loaded snapshot is never counted. A 1.8.x client that does neither keeps working unchanged. Clients should send the cursor on every ack and confirm every snapshot after its last page."
+    },
     {
       "version": "1.8.0",
       "change": "Additive (PackLab and FormuLab asks after 1.7.0 acceptance): error code packaging_spec_not_approved (a packaging line of bom.propose_draft whose packaging item has no ERP-approved PackLab spec, or whose source_ref names a revision the ERP has not approved). The ERP now refuses such a proposal when it arrives (command_result rejected with this code, not retryable) and, if the spec stops being approved before an ERP approver decides, closes the proposal as rejected with this code, so a replay of the same idempotency key returns it. Other BOM proposal refusals map to validation_failed / not_found / unit_mismatch. stability_study_result_payload gains optional supersedes_study_id: a corrected study (new study_id) names the earlier study of the same release it replaces; the ERP keeps the old study, marks it superseded and shows the new one; a study can be superseded once (409 study_already_superseded), the superseded study must exist (422 unknown_study). Every 1.7.x payload stays valid."
