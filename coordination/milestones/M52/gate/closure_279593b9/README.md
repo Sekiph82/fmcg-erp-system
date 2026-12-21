@@ -15,7 +15,7 @@ Logs: `gate.log` (the full gate, ~19 h), `followup_gate.log` (follow-ups 10 and 
 | Persona matrix (screens x controls x persona x en/sw/tr x desktop/mobile) | **73950 / 73950 PASS**; without result 0, orphan keys 0 (`followup_gate.log`, follow-up 11 audit) | 279593b9; the 296 cells retried in follow-up 10 at e8ae19bf, 4 of them again in follow-up 11 at 8820fb09 |
 | Social / ads / audience matrix | **3270 / 3270 PASS** (`personas/SOCIAL_ADS_MATRIX.json`), social/ads a11y 204 PASS | 279593b9 |
 | Scripted action flows (en/sw/tr x desktop/mobile) | **1488 / 1488 PASS** | 279593b9; FI-2a and FI-3 (12 cells) at e8ae19bf |
-| Accessibility (axe + contrast) | **1524 / 1524 PASS** | 279593b9; VO-RA and SV-3 (12 cells) at e8ae19bf |
+| Accessibility (axe + contrast) | **1524 / 1524 PASS** | 279593b9; VO-RA (5 personas, 30 cells) and SV-3 (6 cells) at e8ae19bf |
 | Layout at 390 px | **702 pages, 0 offending** (`gate/layout/LAYOUT_390.json`) | 279593b9 |
 
 Every start and end line is `tree_dirty=[]`; the drivers stamp `tree_dirty=false` on every cell.
@@ -41,7 +41,7 @@ Every start and end line is `tree_dirty=[]`; the drivers stamp `tree_dirty=false
 - **4 FAIL, FI-3** ("backend state not found"): the readback built `/api/v1/sales/orders//<id>` from a POST to a trailing-slash
   route, and the list fallback no longer held the new order among 200. The slash is stripped (e8ae19bf).
 - **2 FAIL a11y** (VO-RA desktop.sw "setup login failed: 2FA code refused"; SV-3 mobile.en chat response timeout): no code
-  change, PASS when run again in follow-up 10.
+  change; both cells PASS when run again in follow-up 10. The cause was not found, so they are recorded as transient, not fixed.
 - **4 BLOCKED, owner pilot "Save measurements"**: the matrix looked for the control 0.7 s after opening the pilot row; the order's
   record arrives later under load. The reveal looks again for about 4 s (8820fb09).
 

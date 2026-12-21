@@ -1,0 +1,5 @@
+b24beba8
+== tsc --noEmit
+tsc exit 0
+== eslint (changed files since 279593b9)
+eslint exit 0

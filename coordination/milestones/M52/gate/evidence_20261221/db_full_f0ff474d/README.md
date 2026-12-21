@@ -8,6 +8,6 @@ Frozen code: f0ff474d (application code as of e8ae19bf; f0ff474d adds gate evide
 | The same 5 files with the local sinks up: Mosquitto 2 (41883), Mailpit (41025), ClamAV clamd (43310), load optimizer image `r23-load-optimizer:gate` (48090, `ECO_DB=1`) | **5 / 5 PASS** | `services/` |
 | No-DB suite (`backend/tests`, no DB set) | **2830 passed, 0 failed, exit 0**; 1355 skipped are the DB/service-gated tests, all run in the DB suite above | `nodb_suite.log` |
 
-Together: all 416 DB files PASS, nothing left SKIP or SERVICE_REQUIRED. Runner: `coordination/milestones/M48/gate/run_all_db_tests.py`
+Together: all 416 DB files PASS. One test inside a PASS file is still skipped: `test_m51_s01_t010_storage.py` "4 passed, 1 skipped", its S3 case needs a local S3 endpoint (`M51_S3_TEST_ENDPOINT`); the local moto server venv was pruned by Windows Temp cleanup and reinstalling it needs a download (owner approval). Runner: `coordination/milestones/M48/gate/run_all_db_tests.py`
 in a clean `env -i` environment; synthetic POVU data only; never the dev DB/Redis or `fmcg-erp-system-*` containers. The service
 containers and the disposable Redis were removed afterwards (`docker rm -f -v`).
