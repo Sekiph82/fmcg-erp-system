@@ -5,26 +5,16 @@
  },
  "checked": 702,
  "offending_pages": 0,
- "updated": "2026-12-21T19:34:49.752Z",
+ "updated": "2026-12-22T14:05:24.817Z",
  "code_state_start": {
-  "sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-  "tree_dirty": true,
-  "dirty_paths": [
-   "M backend/scripts/seed_personas.py",
-   " M frontend/e2e/m52-actions.mjs",
-   " M frontend/e2e/persona-matrix.mjs",
-   "?? backend/scripts/make_dialogue_fixture.py"
-  ]
+  "sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+  "tree_dirty": false,
+  "dirty_paths": []
  },
  "code_state_end": {
-  "sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-  "tree_dirty": true,
-  "dirty_paths": [
-   "M backend/scripts/seed_personas.py",
-   " M frontend/e2e/m52-actions.mjs",
-   " M frontend/e2e/persona-matrix.mjs",
-   "?? backend/scripts/make_dialogue_fixture.py"
-  ]
+  "sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+  "tree_dirty": false,
+  "dirty_paths": []
  },
  "rules": [
   "scrollWidth <= innerWidth",
@@ -312,22 +302,22 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/a0d58f70-85c9-4884-b6c2-a74330f2d2a5": {
+  "/dashboard/bom/b84f737a-5b7d-47ef-a84a-c6e2f53de11b": {
    "screen": "page:/dashboard/bom/[id]",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/a0d58f70-85c9-4884-b6c2-a74330f2d2a5/compliance": {
+  "/dashboard/bom/b84f737a-5b7d-47ef-a84a-c6e2f53de11b/compliance": {
    "screen": "page:/dashboard/bom/[id]/compliance",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/a0d58f70-85c9-4884-b6c2-a74330f2d2a5/costing": {
+  "/dashboard/bom/b84f737a-5b7d-47ef-a84a-c6e2f53de11b/costing": {
    "screen": "page:/dashboard/bom/[id]/costing",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/bom/a0d58f70-85c9-4884-b6c2-a74330f2d2a5/explode": {
+  "/dashboard/bom/b84f737a-5b7d-47ef-a84a-c6e2f53de11b/explode": {
    "screen": "page:/dashboard/bom/[id]/explode",
    "status": "PASS",
    "offenders": []
@@ -882,7 +872,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/documents/4a97f208-3be0-4912-a3ce-5770fa401d00": {
+  "/dashboard/documents/2b5b965d-d92a-49a1-af6b-0df23bb1c83a": {
    "screen": "page:/dashboard/documents/[id]",
    "status": "PASS",
    "offenders": []
@@ -1757,13 +1747,13 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/ads/campaigns": {
-   "screen": "nav:marketing#ads>/dashboard/marketing/ads/campaigns",
+  "/dashboard/marketing/ads/59398252-ec49-4f59-984d-3e968c517070": {
+   "screen": "page:/dashboard/marketing/ads/[id]",
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/ads/d9ed3896-4eab-499b-b095-c5d1c2782e1d": {
-   "screen": "page:/dashboard/marketing/ads/[id]",
+  "/dashboard/marketing/ads/campaigns": {
+   "screen": "nav:marketing#ads>/dashboard/marketing/ads/campaigns",
    "status": "PASS",
    "offenders": []
   },
@@ -1777,7 +1767,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/brand-spend/2e32117b-3268-4d9b-a8ce-01e27ad2b73a": {
+  "/dashboard/marketing/brand-spend/b79683e1-0f33-42c1-a0eb-0bb833ce58f6": {
    "screen": "page:/dashboard/marketing/brand-spend/[id]",
    "status": "PASS",
    "offenders": []
@@ -1787,7 +1777,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/campaigns/f092ebdf-2da7-48e7-98b5-8cd5659ba1c1": {
+  "/dashboard/marketing/campaigns/5b1e49c6-4293-4ed2-b1bb-746dcd2e41b8": {
    "screen": "page:/dashboard/marketing/campaigns/[id]",
    "status": "PASS",
    "offenders": []
@@ -1812,7 +1802,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/influencers/666974ed-009e-4dc5-828b-74f30ce32051": {
+  "/dashboard/marketing/influencers/9b7be2d0-1c00-4f29-92d2-448791ba8daf": {
    "screen": "page:/dashboard/marketing/influencers/[id]",
    "status": "PASS",
    "offenders": []
@@ -1822,7 +1812,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/promotions/7616b97b-dfd4-4fad-b13a-b6884e05bae3": {
+  "/dashboard/marketing/promotions/2e4695ff-174f-46ae-9a31-07dfe42ea8d1": {
    "screen": "page:/dashboard/marketing/promotions/[id]",
    "status": "PASS",
    "offenders": []
@@ -1832,7 +1822,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/segments/9c8c01ca-9398-445d-8522-ea5a37f283df": {
+  "/dashboard/marketing/segments/15a9f952-7a7a-430e-bc93-778631193cc7": {
    "screen": "page:/dashboard/marketing/segments/[id]",
    "status": "PASS",
    "offenders": []
@@ -1842,7 +1832,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/social-media/f26350d2-d3c1-4e9d-82c1-2d31fd3a6173": {
+  "/dashboard/marketing/social-media/0edf032a-917b-4beb-8226-d6dd91922510": {
    "screen": "page:/dashboard/marketing/social-media/[id]",
    "status": "PASS",
    "offenders": []
@@ -1862,7 +1852,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/trade-spend/2d105068-bee6-46d5-8ecd-5f7f4ff8b6b4": {
+  "/dashboard/marketing/trade-spend/6281e098-3cf5-4e35-92c4-9ddccc28d12e": {
    "screen": "page:/dashboard/marketing/trade-spend/[id]",
    "status": "PASS",
    "offenders": []
@@ -1872,7 +1862,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/marketing/visits/f1d42803-665e-43ca-b9ee-bd68b2cf1313": {
+  "/dashboard/marketing/visits/5eaa1480-78d6-4852-be68-b636a8e4754d": {
    "screen": "page:/dashboard/marketing/visits/[id]",
    "status": "PASS",
    "offenders": []
@@ -2132,7 +2122,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/npd/2ec81af2-0606-4e1a-8828-7e8d2404f189": {
+  "/dashboard/npd/75d04fa9-73f2-4ae3-9d64-160410b80052": {
    "screen": "page:/dashboard/npd/[id]",
    "status": "PASS",
    "offenders": []
@@ -2147,7 +2137,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/payroll/runs/0a45db79-3426-4845-86b7-3c4797b44285": {
+  "/dashboard/payroll/runs/a752f2b8-a1cf-485e-9da4-e9dcbf3a74c3": {
    "screen": "page:/dashboard/payroll/runs/[id]",
    "status": "PASS",
    "offenders": []
@@ -2612,7 +2602,7 @@
    "status": "PASS",
    "offenders": []
   },
-  "/dashboard/recipes/307e7f34-5b2d-4ae0-b3d1-167b871d3003": {
+  "/dashboard/recipes/c14be980-3cf4-428b-9905-4c8f025e8eed": {
    "screen": "page:/dashboard/recipes/[id]",
    "status": "PASS",
    "offenders": []

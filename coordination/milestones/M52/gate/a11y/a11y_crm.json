@@ -1,6 +1,6 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-12-21T19:10:07.071Z",
+ "updated": "2026-12-22T20:38:21.328Z",
  "cells": {
   "CRM-6|desktop.en": {
    "status": "PASS",
@@ -16,10 +16,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 j7nu4yd POVU duka profile",
+    "2. fill \"Name\" = M52 ozy1y57 POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6n|desktop.en": {
@@ -36,10 +36,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 j7q2thh no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzj7q2thhnomatch"
+    "2. fill \"Name\" = M52 ozzxj6l no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzozzxj6lnomatch"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@cmo|desktop.en": {
@@ -56,11 +56,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1@cmo|desktop.en": {
@@ -78,12 +78,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 j8ig1ip Duka",
-    "4. fill \"Contact Person\" = Amina j8ig1ip",
-    "5. fill \"Email\" = lead-j8ig1ip@example.com",
+    "3. fill \"Company Name\" = M52 p0ydw6n Duka",
+    "4. fill \"Contact Person\" = Amina p0ydw6n",
+    "5. fill \"Email\" = lead-p0ydw6n@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a@cmo|desktop.en": {
@@ -102,11 +102,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 j8q0dfz field",
+    "4. fill \"Field Label\" = M52 p15s2j4 field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b@cmo|desktop.en": {
@@ -124,12 +124,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52j8tguqw",
-    "4. fill \"Type label\" = M52 j8tguqw",
+    "3. fill \"Type key\" = m52p19d86i",
+    "4. fill \"Type label\" = M52 p19d86i",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3@cmo|desktop.en": {
@@ -146,10 +146,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup j907tvs",
-    "3. fill \"E-mail\" = dup-j907tvs@example.com"
+    "2. fill \"Full name\" = M52 Dup p1bf3so",
+    "3. fill \"E-mail\" = dup-p1bf3so@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5@cmo|desktop.en": {
@@ -166,10 +166,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tj92cgr5",
-    "3. fill \"Name\" = M52 Team j92cgr5"
+    "2. fill \"Code\" = M52Tp1e06r2",
+    "3. fill \"Name\" = M52 Team p1e06r2"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6|desktop.sw": {
@@ -186,10 +186,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 javptn6 POVU duka profile",
+    "2. fill \"Name\" = M52 p3ayqoy POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6n|desktop.sw": {
@@ -206,10 +206,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jaxy8n3 no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzjaxy8n3nomatch"
+    "2. fill \"Name\" = M52 p3ctqmq no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzp3ctqmqnomatch"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@cmo|desktop.sw": {
@@ -226,11 +226,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1@cmo|desktop.sw": {
@@ -248,12 +248,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 jbs3am4 Duka",
-    "4. fill \"Contact Person\" = Amina jbs3am4",
-    "5. fill \"Email\" = lead-jbs3am4@example.com",
+    "3. fill \"Company Name\" = M52 p4cor6f Duka",
+    "4. fill \"Contact Person\" = Amina p4cor6f",
+    "5. fill \"Email\" = lead-p4cor6f@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a@cmo|desktop.sw": {
@@ -272,11 +272,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 jbuz6kp field",
+    "4. fill \"Field Label\" = M52 p4fb6hb field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b@cmo|desktop.sw": {
@@ -294,12 +294,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52jc3c4cp",
-    "4. fill \"Type label\" = M52 jc3c4cp",
+    "3. fill \"Type key\" = m52p4n6f79",
+    "4. fill \"Type label\" = M52 p4n6f79",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3@cmo|desktop.sw": {
@@ -316,10 +316,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup jc5cpay",
-    "3. fill \"E-mail\" = dup-jc5cpay@example.com"
+    "2. fill \"Full name\" = M52 Dup p4pbp70",
+    "3. fill \"E-mail\" = dup-p4pbp70@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5@cmo|desktop.sw": {
@@ -336,10 +336,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tjcbi3oz",
-    "3. fill \"Name\" = M52 Team jcbi3oz"
+    "2. fill \"Code\" = M52Tp4re0qw",
+    "3. fill \"Name\" = M52 Team p4re0qw"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6|desktop.tr": {
@@ -356,10 +356,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 je2tjqu POVU duka profile",
+    "2. fill \"Name\" = M52 p6ocsrg POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6n|desktop.tr": {
@@ -376,10 +376,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 je4yxb6 no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzje4yxb6nomatch"
+    "2. fill \"Name\" = M52 p6qfyxr no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzp6qfyxrnomatch"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@cmo|desktop.tr": {
@@ -396,11 +396,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1@cmo|desktop.tr": {
@@ -418,12 +418,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 jf2r35z Duka",
-    "4. fill \"Contact Person\" = Amina jf2r35z",
-    "5. fill \"Email\" = lead-jf2r35z@example.com",
+    "3. fill \"Company Name\" = M52 p7pph7a Duka",
+    "4. fill \"Contact Person\" = Amina p7pph7a",
+    "5. fill \"Email\" = lead-p7pph7a@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a@cmo|desktop.tr": {
@@ -442,11 +442,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 jfao046 field",
+    "4. fill \"Field Label\" = M52 p7wudaj field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b@cmo|desktop.tr": {
@@ -464,12 +464,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52jfegetv",
-    "4. fill \"Type label\" = M52 jfegetv",
+    "3. fill \"Type key\" = m52p816noy",
+    "4. fill \"Type label\" = M52 p816noy",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3@cmo|desktop.tr": {
@@ -486,10 +486,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup jfgigo1",
-    "3. fill \"E-mail\" = dup-jfgigo1@example.com"
+    "2. fill \"Full name\" = M52 Dup p839xvu",
+    "3. fill \"E-mail\" = dup-p839xvu@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5@cmo|desktop.tr": {
@@ -506,10 +506,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tjfmm604",
-    "3. fill \"Name\" = M52 Team jfmm604"
+    "2. fill \"Code\" = M52Tp85bla3",
+    "3. fill \"Name\" = M52 Team p85bla3"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6|mobile.en": {
@@ -526,10 +526,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jhbbqk1 POVU duka profile",
+    "2. fill \"Name\" = M52 pa2gbfy POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6n|mobile.en": {
@@ -546,10 +546,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jhdbv30 no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzjhdbv30nomatch"
+    "2. fill \"Name\" = M52 pa4cout no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzpa4coutnomatch"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@cmo|mobile.en": {
@@ -566,11 +566,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1@cmo|mobile.en": {
@@ -588,12 +588,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 jib49ds Duka",
-    "4. fill \"Contact Person\" = Amina jib49ds",
-    "5. fill \"Email\" = lead-jib49ds@example.com",
+    "3. fill \"Company Name\" = M52 paxfkcs Duka",
+    "4. fill \"Contact Person\" = Amina paxfkcs",
+    "5. fill \"Email\" = lead-paxfkcs@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a@cmo|mobile.en": {
@@ -612,11 +612,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 jidhn8m field",
+    "4. fill \"Field Label\" = M52 pazz5a3 field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b@cmo|mobile.en": {
@@ -634,12 +634,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52jil6jir",
-    "4. fill \"Type label\" = M52 jil6jir",
+    "3. fill \"Type key\" = m52pb7yk03",
+    "4. fill \"Type label\" = M52 pb7yk03",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3@cmo|mobile.en": {
@@ -656,10 +656,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup jinis3r",
-    "3. fill \"E-mail\" = dup-jinis3r@example.com"
+    "2. fill \"Full name\" = M52 Dup pbaz3k0",
+    "3. fill \"E-mail\" = dup-pbaz3k0@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5@cmo|mobile.en": {
@@ -676,10 +676,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tjipgjfn",
-    "3. fill \"Name\" = M52 Team jipgjfn"
+    "2. fill \"Code\" = M52Tpbdbxcp",
+    "3. fill \"Name\" = M52 Team pbdbxcp"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6|mobile.sw": {
@@ -696,10 +696,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jku2u5u POVU duka profile",
+    "2. fill \"Name\" = M52 pd4s3ku POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6n|mobile.sw": {
@@ -716,10 +716,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jkws5b0 no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzjkws5b0nomatch"
+    "2. fill \"Name\" = M52 pd742y2 no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzpd742y2nomatch"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@cmo|mobile.sw": {
@@ -736,11 +736,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1@cmo|mobile.sw": {
@@ -758,12 +758,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 jlklktl Duka",
-    "4. fill \"Contact Person\" = Amina jlklktl",
-    "5. fill \"Email\" = lead-jlklktl@example.com",
+    "3. fill \"Company Name\" = M52 pdwtd2z Duka",
+    "4. fill \"Contact Person\" = Amina pdwtd2z",
+    "5. fill \"Email\" = lead-pdwtd2z@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a@cmo|mobile.sw": {
@@ -782,11 +782,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 jln8da5 field",
+    "4. fill \"Field Label\" = M52 pdzh17x field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b@cmo|mobile.sw": {
@@ -804,12 +804,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52jlqiyan",
-    "4. fill \"Type label\" = M52 jlqiyan",
+    "3. fill \"Type key\" = m52pe2tl7g",
+    "4. fill \"Type label\" = M52 pe2tl7g",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3@cmo|mobile.sw": {
@@ -826,10 +826,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup jlsky3y",
-    "3. fill \"E-mail\" = dup-jlsky3y@example.com"
+    "2. fill \"Full name\" = M52 Dup pe50o24",
+    "3. fill \"E-mail\" = dup-pe50o24@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5@cmo|mobile.sw": {
@@ -846,10 +846,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tjluku2c",
-    "3. fill \"Name\" = M52 Team jluku2c"
+    "2. fill \"Code\" = M52Tpe72mmq",
+    "3. fill \"Name\" = M52 Team pe72mmq"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6|mobile.tr": {
@@ -866,10 +866,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jnb79lv POVU duka profile",
+    "2. fill \"Name\" = M52 pfnqrcn POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6n|mobile.tr": {
@@ -886,10 +886,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jnd29ha no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzjnd29hanomatch"
+    "2. fill \"Name\" = M52 pfpnfgx no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzpfpnfgxnomatch"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@cmo|mobile.tr": {
@@ -906,11 +906,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1@cmo|mobile.tr": {
@@ -928,12 +928,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 jo15pxn Duka",
-    "4. fill \"Contact Person\" = Amina jo15pxn",
-    "5. fill \"Email\" = lead-jo15pxn@example.com",
+    "3. fill \"Company Name\" = M52 pgexkjh Duka",
+    "4. fill \"Contact Person\" = Amina pgexkjh",
+    "5. fill \"Email\" = lead-pgexkjh@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a@cmo|mobile.tr": {
@@ -952,11 +952,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 jo3si8m field",
+    "4. fill \"Field Label\" = M52 pgh8ao8 field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b@cmo|mobile.tr": {
@@ -974,12 +974,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52jo77d1j",
-    "4. fill \"Type label\" = M52 jo77d1j",
+    "3. fill \"Type key\" = m52pgkxxzx",
+    "4. fill \"Type label\" = M52 pgkxxzx",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3@cmo|mobile.tr": {
@@ -996,10 +996,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup jo9drdp",
-    "3. fill \"E-mail\" = dup-jo9drdp@example.com"
+    "2. fill \"Full name\" = M52 Dup pgn8p6y",
+    "3. fill \"E-mail\" = dup-pgn8p6y@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5@cmo|mobile.tr": {
@@ -1016,10 +1016,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tjobb2xi",
-    "3. fill \"Name\" = M52 Team jobb2xi"
+    "2. fill \"Code\" = M52Tpgpil1l",
+    "3. fill \"Name\" = M52 Team pgpil1l"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@crm_manager|desktop.en": {
@@ -1036,11 +1036,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@crm_manager|desktop.sw": {
@@ -1057,11 +1057,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@crm_manager|desktop.tr": {
@@ -1078,11 +1078,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@crm_manager|mobile.en": {
@@ -1099,11 +1099,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@crm_manager|mobile.sw": {
@@ -1120,11 +1120,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@crm_manager|mobile.tr": {
@@ -1141,11 +1141,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|desktop.en": {
@@ -1162,11 +1162,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|desktop.sw": {
@@ -1183,11 +1183,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|desktop.tr": {
@@ -1204,11 +1204,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|mobile.en": {
@@ -1225,11 +1225,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|mobile.sw": {
@@ -1246,11 +1246,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|mobile.tr": {
@@ -1267,11 +1267,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1|desktop.en": {
@@ -1289,12 +1289,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 j6klulk Duka",
-    "4. fill \"Contact Person\" = Amina j6klulk",
-    "5. fill \"Email\" = lead-j6klulk@example.com",
+    "3. fill \"Company Name\" = M52 oypj28c Duka",
+    "4. fill \"Contact Person\" = Amina oypj28c",
+    "5. fill \"Email\" = lead-oypj28c@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a|desktop.en": {
@@ -1313,11 +1313,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 j6oeh9s field",
+    "4. fill \"Field Label\" = M52 oyt899j field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b|desktop.en": {
@@ -1335,12 +1335,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52j6s2nji",
-    "4. fill \"Type label\" = M52 j6s2nji",
+    "3. fill \"Type key\" = m52oywi6jd",
+    "4. fill \"Type label\" = M52 oywi6jd",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5|desktop.en": {
@@ -1357,10 +1357,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tj6u3qcn",
-    "3. fill \"Name\" = M52 Team j6u3qcn"
+    "2. fill \"Code\" = M52Toyyl8a7",
+    "3. fill \"Name\" = M52 Team oyyl8a7"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5t|desktop.en": {
@@ -1378,12 +1378,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 j6w1642 Territory Duka",
-    "4. fill \"Contact Person\" = Baraka j6w1642",
-    "5. fill \"Email\" = terr-j6w1642@example.com",
+    "3. fill \"Company Name\" = M52 oz0ktu9 Territory Duka",
+    "4. fill \"Contact Person\" = Baraka oz0ktu9",
+    "5. fill \"Email\" = terr-oz0ktu9@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3|desktop.en": {
@@ -1400,10 +1400,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup j6yin3h",
-    "3. fill \"E-mail\" = dup-j6yin3h@example.com"
+    "2. fill \"Full name\" = M52 Dup oz3440i",
+    "3. fill \"E-mail\" = dup-oz3440i@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@owner|desktop.en": {
@@ -1420,11 +1420,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@owner|desktop.en": {
@@ -1440,13 +1440,13 @@
     "a11y": "shots/M60-DN_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 649692f1-4224-4783-8356-0895492eb7c5",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 30427dc8-ed61-4a90-8a36-fac5f1796971",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id cc61169c-af00-480f-a299-9e5d6c3165c3",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id ccdd889a-2156-4ce4-9d3e-c1eed1a6c6e9",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tjglue8z",
-    "5. fill \"Tier name\" = M52 jglue8z Silver"
+    "4. fill \"Tier code\" = M52Tp8myzzg",
+    "5. fill \"Tier name\" = M52 p8myzzg Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1|desktop.sw": {
@@ -1464,12 +1464,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 jjraoag Duka",
-    "4. fill \"Contact Person\" = Amina jjraoag",
-    "5. fill \"Email\" = lead-jjraoag@example.com",
+    "3. fill \"Company Name\" = M52 pc4hn7w Duka",
+    "4. fill \"Contact Person\" = Amina pc4hn7w",
+    "5. fill \"Email\" = lead-pc4hn7w@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a|desktop.sw": {
@@ -1488,11 +1488,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 jjupsft field",
+    "4. fill \"Field Label\" = M52 pc7g6rr field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b|desktop.sw": {
@@ -1510,12 +1510,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52jjykxug",
-    "4. fill \"Type label\" = M52 jjykxug",
+    "3. fill \"Type key\" = m52pcaz43t",
+    "4. fill \"Type label\" = M52 pcaz43t",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5|desktop.sw": {
@@ -1532,10 +1532,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tjk0sftd",
-    "3. fill \"Name\" = M52 Team jk0sftd"
+    "2. fill \"Code\" = M52Tpcdlf5h",
+    "3. fill \"Name\" = M52 Team pcdlf5h"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5t|desktop.sw": {
@@ -1553,12 +1553,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 jk2oli1 Territory Duka",
-    "4. fill \"Contact Person\" = Baraka jk2oli1",
-    "5. fill \"Email\" = terr-jk2oli1@example.com",
+    "3. fill \"Company Name\" = M52 pcfr4tf Territory Duka",
+    "4. fill \"Contact Person\" = Baraka pcfr4tf",
+    "5. fill \"Email\" = terr-pcfr4tf@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3|desktop.sw": {
@@ -1575,10 +1575,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup jk5akvb",
-    "3. fill \"E-mail\" = dup-jk5akvb@example.com"
+    "2. fill \"Full name\" = M52 Dup pcjdqfp",
+    "3. fill \"E-mail\" = dup-pcjdqfp@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@owner|desktop.sw": {
@@ -1595,11 +1595,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@owner|desktop.sw": {
@@ -1615,13 +1615,13 @@
     "a11y": "shots/M60-DN_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id d3b3ca4e-c706-4304-842d-0d9649e039d3",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id bd53147f-b78f-4ffb-98a4-4f885f8001e3",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 21b6691d-60d2-4420-9b5f-a3b7a42cfac0",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id f7f6e267-32d3-43a1-956e-d2f76bcfaec6",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tjrxdiwm",
-    "5. fill \"Tier name\" = M52 jrxdiwm Silver"
+    "4. fill \"Tier code\" = M52Tpkiconv",
+    "5. fill \"Tier name\" = M52 pkiconv Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1|desktop.tr": {
@@ -1639,12 +1639,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 jvjtsy9 Duka",
-    "4. fill \"Contact Person\" = Amina jvjtsy9",
-    "5. fill \"Email\" = lead-jvjtsy9@example.com",
+    "3. fill \"Company Name\" = M52 poi08uo Duka",
+    "4. fill \"Contact Person\" = Amina poi08uo",
+    "5. fill \"Email\" = lead-poi08uo@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a|desktop.tr": {
@@ -1663,11 +1663,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 jvmmqtt field",
+    "4. fill \"Field Label\" = M52 polcwbn field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b|desktop.tr": {
@@ -1685,12 +1685,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52jvqmpqj",
-    "4. fill \"Type label\" = M52 jvqmpqj",
+    "3. fill \"Type key\" = m52poov351",
+    "4. fill \"Type label\" = M52 poov351",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5|desktop.tr": {
@@ -1707,10 +1707,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tjvtx32o",
-    "3. fill \"Name\" = M52 Team jvtx32o"
+    "2. fill \"Code\" = M52Tpor26hy",
+    "3. fill \"Name\" = M52 Team por26hy"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5t|desktop.tr": {
@@ -1728,12 +1728,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 jvw0lqk Territory Duka",
-    "4. fill \"Contact Person\" = Baraka jvw0lqk",
-    "5. fill \"Email\" = terr-jvw0lqk@example.com",
+    "3. fill \"Company Name\" = M52 poxyoiq Territory Duka",
+    "4. fill \"Contact Person\" = Baraka poxyoiq",
+    "5. fill \"Email\" = terr-poxyoiq@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3|desktop.tr": {
@@ -1750,10 +1750,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup jvz3iua",
-    "3. fill \"E-mail\" = dup-jvz3iua@example.com"
+    "2. fill \"Full name\" = M52 Dup pp168b7",
+    "3. fill \"E-mail\" = dup-pp168b7@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@owner|desktop.tr": {
@@ -1770,11 +1770,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@owner|desktop.tr": {
@@ -1790,13 +1790,13 @@
     "a11y": "shots/M60-DN_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 7d05f13c-acd0-446f-b60a-425fccc3d6a8",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 3ec3a752-83c1-4f71-b80e-a538712e741c",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id da472d63-13a4-44e7-a0c4-81c07d761c05",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id b38f0d15-345f-4030-8ae7-df7470a00beb",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tk5zfs9q",
-    "5. fill \"Tier name\" = M52 k5zfs9q Silver"
+    "4. fill \"Tier code\" = M52Tpz5wiq8",
+    "5. fill \"Tier name\" = M52 pz5wiq8 Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1|mobile.en": {
@@ -1814,12 +1814,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 k9srv3k Duka",
-    "4. fill \"Contact Person\" = Amina k9srv3k",
-    "5. fill \"Email\" = lead-k9srv3k@example.com",
+    "3. fill \"Company Name\" = M52 q39vv2s Duka",
+    "4. fill \"Contact Person\" = Amina q39vv2s",
+    "5. fill \"Email\" = lead-q39vv2s@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a|mobile.en": {
@@ -1838,11 +1838,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 k9vcrox field",
+    "4. fill \"Field Label\" = M52 q3giudk field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b|mobile.en": {
@@ -1860,12 +1860,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52k9yqu6j",
-    "4. fill \"Type label\" = M52 k9yqu6j",
+    "3. fill \"Type key\" = m52q3kpci4",
+    "4. fill \"Type label\" = M52 q3kpci4",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5|mobile.en": {
@@ -1882,10 +1882,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tka0zpn9",
-    "3. fill \"Name\" = M52 Team ka0zpn9"
+    "2. fill \"Code\" = M52Tq3ne1f7",
+    "3. fill \"Name\" = M52 Team q3ne1f7"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5t|mobile.en": {
@@ -1903,12 +1903,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 ka73y4t Territory Duka",
-    "4. fill \"Contact Person\" = Baraka ka73y4t",
-    "5. fill \"Email\" = terr-ka73y4t@example.com",
+    "3. fill \"Company Name\" = M52 q3pv6p3 Territory Duka",
+    "4. fill \"Contact Person\" = Baraka q3pv6p3",
+    "5. fill \"Email\" = terr-q3pv6p3@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3|mobile.en": {
@@ -1925,10 +1925,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup kaa5qz8",
-    "3. fill \"E-mail\" = dup-kaa5qz8@example.com"
+    "2. fill \"Full name\" = M52 Dup q3sj7n6",
+    "3. fill \"E-mail\" = dup-q3sj7n6@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@owner|mobile.en": {
@@ -1945,11 +1945,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@owner|mobile.en": {
@@ -1965,13 +1965,13 @@
     "a11y": "shots/M60-DN_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id c1f7a48b-a3a2-4cb4-afa2-c270c28e5e4a",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id dc4fa64b-2f42-4eba-bf69-9067b4f762ab",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id f64204f6-ef44-413c-bc06-3f36d95683f9",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 185f5ff8-5932-419a-8fbf-295da2d6ed7c",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tkj4c95v",
-    "5. fill \"Tier name\" = M52 kj4c95v Silver"
+    "4. fill \"Tier code\" = M52Tqbu7im1",
+    "5. fill \"Tier name\" = M52 qbu7im1 Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1|mobile.sw": {
@@ -1989,12 +1989,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 kmojyql Duka",
-    "4. fill \"Contact Person\" = Amina kmojyql",
-    "5. fill \"Email\" = lead-kmojyql@example.com",
+    "3. fill \"Company Name\" = M52 qg3obmc Duka",
+    "4. fill \"Contact Person\" = Amina qg3obmc",
+    "5. fill \"Email\" = lead-qg3obmc@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a|mobile.sw": {
@@ -2013,11 +2013,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 kmw8a47 field",
+    "4. fill \"Field Label\" = M52 qg71oxx field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b|mobile.sw": {
@@ -2035,12 +2035,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52kn0pfrd",
-    "4. fill \"Type label\" = M52 kn0pfrd",
+    "3. fill \"Type key\" = m52qggc8lc",
+    "4. fill \"Type label\" = M52 qggc8lc",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5|mobile.sw": {
@@ -2057,10 +2057,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tkn2x5ln",
-    "3. fill \"Name\" = M52 Team kn2x5ln"
+    "2. fill \"Code\" = M52Tqgjo42b",
+    "3. fill \"Name\" = M52 Team qgjo42b"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5t|mobile.sw": {
@@ -2078,12 +2078,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 kn4zzdz Territory Duka",
-    "4. fill \"Contact Person\" = Baraka kn4zzdz",
-    "5. fill \"Email\" = terr-kn4zzdz@example.com",
+    "3. fill \"Company Name\" = M52 qglm1rz Territory Duka",
+    "4. fill \"Contact Person\" = Baraka qglm1rz",
+    "5. fill \"Email\" = terr-qglm1rz@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3|mobile.sw": {
@@ -2100,10 +2100,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup knc31gw",
-    "3. fill \"E-mail\" = dup-knc31gw@example.com"
+    "2. fill \"Full name\" = M52 Dup qgocdoh",
+    "3. fill \"E-mail\" = dup-qgocdoh@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@owner|mobile.sw": {
@@ -2120,11 +2120,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@owner|mobile.sw": {
@@ -2140,13 +2140,13 @@
     "a11y": "shots/M60-DN_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 457093e4-1922-46b2-b9c6-1628a28ecee2",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 17ef7b08-9489-45fc-890c-d35c71a1e340",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 776d6a06-f305-4b89-86a8-d01187013ee8",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id b2ae85ec-787e-4424-a71e-89edd2accc3e",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tkw7g8ju",
-    "5. fill \"Tier name\" = M52 kw7g8ju Silver"
+    "4. fill \"Tier code\" = M52Tqpoeycn",
+    "5. fill \"Tier name\" = M52 qpoeycn Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-1|mobile.tr": {
@@ -2164,12 +2164,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 l0iinyq Duka",
-    "4. fill \"Contact Person\" = Amina l0iinyq",
-    "5. fill \"Email\" = lead-l0iinyq@example.com",
+    "3. fill \"Company Name\" = M52 queokzq Duka",
+    "4. fill \"Contact Person\" = Amina queokzq",
+    "5. fill \"Email\" = lead-queokzq@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2a|mobile.tr": {
@@ -2188,11 +2188,11 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 l0qsr2x field",
+    "4. fill \"Field Label\" = M52 quljwt6 field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-2b|mobile.tr": {
@@ -2210,12 +2210,12 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52l0uis7y",
-    "4. fill \"Type label\" = M52 l0uis7y",
+    "3. fill \"Type key\" = m52qup9350",
+    "4. fill \"Type label\" = M52 qup9350",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5|mobile.tr": {
@@ -2232,10 +2232,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tl10w7uy",
-    "3. fill \"Name\" = M52 Team l10w7uy"
+    "2. fill \"Code\" = M52Tquwrg2l",
+    "3. fill \"Name\" = M52 Team quwrg2l"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-5t|mobile.tr": {
@@ -2253,12 +2253,12 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 l17tmiz Territory Duka",
-    "4. fill \"Contact Person\" = Baraka l17tmiz",
-    "5. fill \"Email\" = terr-l17tmiz@example.com",
+    "3. fill \"Company Name\" = M52 quyphsk Territory Duka",
+    "4. fill \"Contact Person\" = Baraka quyphsk",
+    "5. fill \"Email\" = terr-quyphsk@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-3|mobile.tr": {
@@ -2275,10 +2275,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup l1a8xuu",
-    "3. fill \"E-mail\" = dup-l1a8xuu@example.com"
+    "2. fill \"Full name\" = M52 Dup qv68enn",
+    "3. fill \"E-mail\" = dup-qv68enn@example.com"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@owner|mobile.tr": {
@@ -2295,11 +2295,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@owner|mobile.tr": {
@@ -2315,13 +2315,13 @@
     "a11y": "shots/M60-DN_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id f8e74f23-dd99-478e-bb4e-690dbbd59c1e",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id c2852575-3ed2-4a27-957a-ab833708fd8f",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 9819434c-672d-4709-9108-c4c0f05a8dfa",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id f6be31c1-6107-49c7-b73f-e8afeb3a52a2",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tl9ed3vj",
-    "5. fill \"Tier name\" = M52 l9ed3vj Silver"
+    "4. fill \"Tier code\" = M52Tr1rohr3",
+    "5. fill \"Tier name\" = M52 r1rohr3 Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|desktop.en": {
@@ -2338,11 +2338,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|desktop.sw": {
@@ -2359,11 +2359,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|desktop.tr": {
@@ -2380,11 +2380,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|mobile.en": {
@@ -2401,11 +2401,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|mobile.sw": {
@@ -2422,11 +2422,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|mobile.tr": {
@@ -2443,11 +2443,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sales_manager|desktop.en": {
@@ -2464,11 +2464,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@sales_manager|desktop.en": {
@@ -2484,13 +2484,13 @@
     "a11y": "shots/M60-DN_sales_manager/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id e9c54c03-f627-457e-ae2b-71b07d5d82ec",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id d534b6c5-d474-4d3a-92ab-37a7cb9bd3dc",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 7d89b6b3-4480-42af-be71-d52120180676",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 774bd308-e036-4c0d-94a3-f0c023e72321",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tkkiyylf",
-    "5. fill \"Tier name\" = M52 kkiyylf Silver"
+    "4. fill \"Tier code\" = M52Tqaum08t",
+    "5. fill \"Tier name\" = M52 qaum08t Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sales_manager|desktop.sw": {
@@ -2507,11 +2507,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@sales_manager|desktop.sw": {
@@ -2527,13 +2527,13 @@
     "a11y": "shots/M60-DN_sales_manager/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id e74a1a16-ebed-46c4-b544-0e17a69e891c",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 0f9e4968-3115-4c1f-9e3e-ca732341111d",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 65cb7a09-2e9e-4ddc-8b5a-36f088144a79",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 1252f188-4d59-4fce-a80e-39e232ea8779",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tkma4zgp",
-    "5. fill \"Tier name\" = M52 kma4zgp Silver"
+    "4. fill \"Tier code\" = M52Tqbl1de7",
+    "5. fill \"Tier name\" = M52 qbl1de7 Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sales_manager|desktop.tr": {
@@ -2550,11 +2550,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@sales_manager|desktop.tr": {
@@ -2570,13 +2570,13 @@
     "a11y": "shots/M60-DN_sales_manager/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 026e49a8-abcb-489a-ad37-8d576663b218",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 841ecae9-51cc-4ab9-bf30-86c43b256216",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id d2789f0c-2a10-4779-8c2a-a74104b08ec9",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 8c2c328c-1316-4c2e-92b2-f22d2ee6edae",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tkneix6w",
-    "5. fill \"Tier name\" = M52 kneix6w Silver"
+    "4. fill \"Tier code\" = M52Tqcn2t0l",
+    "5. fill \"Tier name\" = M52 qcn2t0l Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sales_manager|mobile.en": {
@@ -2593,11 +2593,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@sales_manager|mobile.en": {
@@ -2613,13 +2613,13 @@
     "a11y": "shots/M60-DN_sales_manager/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id fd91b23a-c04d-4269-9f54-03e913334875",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 21e7ed6f-4b74-4b24-b034-f840799508c1",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id d5bdf371-7caf-4516-9654-8b6067551f6b",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 95ffb965-40dd-4659-935f-60fa0342631d",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tkoecbxx",
-    "5. fill \"Tier name\" = M52 koecbxx Silver"
+    "4. fill \"Tier code\" = M52Tqdz89rf",
+    "5. fill \"Tier name\" = M52 qdz89rf Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sales_manager|mobile.sw": {
@@ -2636,11 +2636,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@sales_manager|mobile.sw": {
@@ -2656,13 +2656,13 @@
     "a11y": "shots/M60-DN_sales_manager/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 14d40442-b28b-40ae-afd5-c94ece904048",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 42945ade-2488-485d-bedb-45573a4b38f9",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 0073986e-9844-4a80-ae60-5df8a1e7fa0d",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 6b91c868-4f24-45d0-a8e2-54a90a716c50",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tkpb9rpg",
-    "5. fill \"Tier name\" = M52 kpb9rpg Silver"
+    "4. fill \"Tier code\" = M52Tqflqgo6",
+    "5. fill \"Tier name\" = M52 qflqgo6 Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sales_manager|mobile.tr": {
@@ -2679,11 +2679,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "M60-DN@sales_manager|mobile.tr": {
@@ -2699,13 +2699,13 @@
     "a11y": "shots/M60-DN_sales_manager/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/products -> id 57c77801-165f-414e-ad56-464e138a2133",
-    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id d90710cf-975f-4252-bae7-edde20cb8d59",
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 4a2822f0-549a-4262-ac1e-01994a480ef1",
+    "setup (m52_owner): 2. API POST /api/v1/distributors/ -> id 984a8116-2a8f-4ae9-ad09-063239f8dfbd",
     "3. open /dashboard/sales/dealer-network",
-    "4. fill \"Tier code\" = M52Tkpxjfj9",
-    "5. fill \"Tier name\" = M52 kpxjfj9 Silver"
+    "4. fill \"Tier code\" = M52Tqgkwra8",
+    "5. fill \"Tier name\" = M52 qgkwra8 Silver"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6r|desktop.en": {
@@ -2722,10 +2722,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jhazt80 denied profile",
+    "2. fill \"Name\" = M52 p9tbsqa denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6r|desktop.sw": {
@@ -2742,10 +2742,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jhehsnb denied profile",
+    "2. fill \"Name\" = M52 pa21ois denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6r|desktop.tr": {
@@ -2762,10 +2762,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jhlyj2b denied profile",
+    "2. fill \"Name\" = M52 pa5510c denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6r|mobile.en": {
@@ -2782,10 +2782,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 jhtmum1 denied profile",
+    "2. fill \"Name\" = M52 pa8lrvv denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6r|mobile.sw": {
@@ -2802,10 +2802,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 ji0w674 denied profile",
+    "2. fill \"Name\" = M52 pabrdr3 denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "CRM-6r|mobile.tr": {
@@ -2822,10 +2822,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 ji44eua denied profile",
+    "2. fill \"Name\" = M52 pajrngk denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sso_user|desktop.en": {
@@ -2842,11 +2842,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sso_user|desktop.sw": {
@@ -2863,11 +2863,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 352df302-2601-4225-b03c-2e4de72e10f2",
+    "3. last response has \"assignee_id\":\"352df302-2601-4225-b03c-2e4de72e10f2\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"352df302-2601-4225-b03c-2e4de72e10f2\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sso_user|desktop.tr": {
@@ -2884,11 +2884,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sso_user|mobile.en": {
@@ -2905,11 +2905,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sso_user|mobile.sw": {
@@ -2926,11 +2926,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 63693811-2ae5-43b0-b716-f66441efd909",
-    "3. last response has \"assignee_id\":\"63693811-2ae5-43b0-b716-f66441efd909\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"63693811-2ae5-43b0-b716-f66441efd909\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "VO-IN@sso_user|mobile.tr": {
@@ -2947,11 +2947,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = fb8f9326-fab4-4a2e-b781-8730bb89f6de",
-    "3. last response has \"assignee_id\":\"fb8f9326-fab4-4a2e-b781-8730bb89f6de\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"fb8f9326-fab4-4a2e-b781-8730bb89f6de\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 27bb9c05-b0ac-4d2e-956d-99170a06e18b",
+    "3. last response has \"assignee_id\":\"27bb9c05-b0ac-4d2e-956d-99170a06e18b\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"27bb9c05-b0ac-4d2e-956d-99170a06e18b\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   }
  }

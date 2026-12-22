@@ -1,19 +1,19 @@
 {
  "category": "4.15 Quality",
- "updated": "2026-12-21T19:09:21.994Z",
+ "updated": "2026-12-22T20:38:22.223Z",
  "cells": {
   "QA-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2465,
+   "ms": 9032,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections/2e75e838-3759-4cd0-9595-d64be25aca93 contains \"lif0a6l\""
+    "5. backend readback GET /api/v1/quality/inspections/0343e9ea-cce9-4efd-a9f4-920434f0bfd7 contains \"n0s08ld\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -21,8 +21,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/quality/inspections/2e75e838-3759-4cd0-9595-d64be25aca93",
-    "contains": "lif0a6l",
+    "url": "/api/v1/quality/inspections/0343e9ea-cce9-4efd-a9f4-920434f0bfd7",
+    "contains": "n0s08ld",
     "bytes": 852
    },
    "shots": {
@@ -30,36 +30,36 @@
     "after": "shots/QA-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@owner|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 4479,
+   "ms": 4087,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Diamond Mark (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-lm0tbmy",
-    "5. fill \"Expires\" = 2027-01-27",
+    "4. fill \"Permit number\" = KEBS-M52-n4k4tt2",
+    "5. fill \"Expires\" = 2026-12-31",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-lm0tbmy\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-n4k4tt2\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 lm0tbmy KEBS",
+    "9. fill \"Note\" = M52 n4k4tt2 KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 lm0tbmy KEBS\"",
-    "12. see text \"M52 lm0tbmy KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 n4k4tt2 KEBS\"",
+    "12. see text \"M52 n4k4tt2 KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 lm0tbmy KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 n4k4tt2 KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -69,21 +69,21 @@
     "after": "shots/M60-KB_owner/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "VO-SDS@owner|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
-   "ms": 8234,
+   "ms": 13643,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 9d6c619c-67bd-49ad-9154-566e00583210",
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds e94f2f1d-3671-4181-b70b-1fc699b900ce",
     "2. open /dashboard/quality/sds",
     "3. click \"Send review reminders\"",
     "4. last response has \"notified\":",
-    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 lncua6x POVU SDS.pdf\""
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 n66l58u POVU SDS.pdf\""
    ],
    "xhr": [
     "200 POST /api/v1/shelf-life/sds/review-sweep"
@@ -96,21 +96,21 @@
     "after": "shots/VO-SDS_owner/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "QA-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2398,
+   "ms": 2173,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections/7c12c7ce-6594-4597-9538-27df1df78491 contains \"lub0hvu\""
+    "5. backend readback GET /api/v1/quality/inspections/aa981bdd-1485-4212-97a8-3c852734c7bc contains \"ncvkel7\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -118,8 +118,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/quality/inspections/7c12c7ce-6594-4597-9538-27df1df78491",
-    "contains": "lub0hvu",
+    "url": "/api/v1/quality/inspections/aa981bdd-1485-4212-97a8-3c852734c7bc",
+    "contains": "ncvkel7",
     "bytes": 857
    },
    "shots": {
@@ -127,36 +127,36 @@
     "after": "shots/QA-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@owner|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 4079,
+   "ms": 4040,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Alama ya Almasi (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-lx6ykgy",
-    "5. fill \"Expires\" = 2027-01-27",
+    "4. fill \"Permit number\" = KEBS-M52-nfs38sp",
+    "5. fill \"Expires\" = 2027-01-19",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-lx6ykgy\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-nfs38sp\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 lx6ykgy KEBS",
+    "9. fill \"Note\" = M52 nfs38sp KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 lx6ykgy KEBS\"",
-    "12. see text \"M52 lx6ykgy KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 nfs38sp KEBS\"",
+    "12. see text \"M52 nfs38sp KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 lx6ykgy KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 nfs38sp KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -166,21 +166,21 @@
     "after": "shots/M60-KB_owner/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "VO-SDS@owner|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
-   "ms": 8453,
+   "ms": 8085,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds c72dbf2a-c43f-44e6-ac73-55b1959c229f",
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds a8e0d720-04e2-4471-8b71-3f5ea66cba22",
     "2. open /dashboard/quality/sds",
     "3. click \"Send review reminders\"",
     "4. last response has \"notified\":",
-    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 lyfantx POVU SDS.pdf\""
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 ngzq8wu POVU SDS.pdf\""
    ],
    "xhr": [
     "200 POST /api/v1/shelf-life/sds/review-sweep"
@@ -193,21 +193,21 @@
     "after": "shots/VO-SDS_owner/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "QA-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2280,
+   "ms": 8280,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections/38e12de1-3941-4f9a-ac89-36269404deeb contains \"m60qefq\""
+    "5. backend readback GET /api/v1/quality/inspections/408059cf-ccea-40ab-8b2e-661497e20505 contains \"nop9x0e\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -215,8 +215,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/quality/inspections/38e12de1-3941-4f9a-ac89-36269404deeb",
-    "contains": "m60qefq",
+    "url": "/api/v1/quality/inspections/408059cf-ccea-40ab-8b2e-661497e20505",
+    "contains": "nop9x0e",
     "bytes": 849
    },
    "shots": {
@@ -224,36 +224,36 @@
     "after": "shots/QA-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@owner|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 5595,
+   "ms": 4391,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Elmas İşareti (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-mabiwqp",
-    "5. fill \"Expires\" = 2027-01-02",
+    "4. fill \"Permit number\" = KEBS-M52-nt2mc3o",
+    "5. fill \"Expires\" = 2027-01-14",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-mabiwqp\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-nt2mc3o\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 mabiwqp KEBS",
+    "9. fill \"Note\" = M52 nt2mc3o KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 mabiwqp KEBS\"",
-    "12. see text \"M52 mabiwqp KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 nt2mc3o KEBS\"",
+    "12. see text \"M52 nt2mc3o KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 mabiwqp KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 nt2mc3o KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -263,21 +263,21 @@
     "after": "shots/M60-KB_owner/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "VO-SDS@owner|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
-   "ms": 8406,
+   "ms": 14808,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 99c1e1de-7f19-4932-8de5-60067dcde126",
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 947c305f-23d2-4591-be40-193643e84b72",
     "2. open /dashboard/quality/sds",
     "3. click \"Send review reminders\"",
     "4. last response has \"notified\":",
-    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 mbwz0vl POVU SDS.pdf\""
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 nunn8co POVU SDS.pdf\""
    ],
    "xhr": [
     "200 POST /api/v1/shelf-life/sds/review-sweep"
@@ -290,21 +290,21 @@
     "after": "shots/VO-SDS_owner/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "QA-1|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2351,
+   "ms": 2376,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections/97c49be6-56b0-438e-81fd-a7df5f44df57 contains \"mkcyu9i\""
+    "5. backend readback GET /api/v1/quality/inspections/e61eb3d8-deed-4ecf-9ccd-6acdbf7aabca contains \"o373ntg\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -312,8 +312,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/quality/inspections/97c49be6-56b0-438e-81fd-a7df5f44df57",
-    "contains": "mkcyu9i",
+    "url": "/api/v1/quality/inspections/e61eb3d8-deed-4ecf-9ccd-6acdbf7aabca",
+    "contains": "o373ntg",
     "bytes": 852
    },
    "shots": {
@@ -321,36 +321,36 @@
     "after": "shots/QA-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@owner|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 4288,
+   "ms": 4444,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Diamond Mark (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-mn8k8wa",
-    "5. fill \"Expires\" = 2027-01-11",
+    "4. fill \"Permit number\" = KEBS-M52-o63za0s",
+    "5. fill \"Expires\" = 2027-01-30",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-mn8k8wa\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-o63za0s\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 mn8k8wa KEBS",
+    "9. fill \"Note\" = M52 o63za0s KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 mn8k8wa KEBS\"",
-    "12. see text \"M52 mn8k8wa KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 o63za0s KEBS\"",
+    "12. see text \"M52 o63za0s KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 mn8k8wa KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 o63za0s KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -360,21 +360,21 @@
     "after": "shots/M60-KB_owner/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "VO-SDS@owner|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
-   "ms": 8179,
+   "ms": 7818,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 3e730805-e55e-40a3-aa80-879b873d6070",
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 61688fd7-8f6d-400c-82f3-53afd5ed52a8",
     "2. open /dashboard/quality/sds",
     "3. click \"Send review reminders\"",
     "4. last response has \"notified\":",
-    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 moronug POVU SDS.pdf\""
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 o892kf0 POVU SDS.pdf\""
    ],
    "xhr": [
     "200 POST /api/v1/shelf-life/sds/review-sweep"
@@ -387,21 +387,21 @@
     "after": "shots/VO-SDS_owner/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "QA-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 9053,
+   "ms": 9361,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections/0a335d72-76f8-4bd2-9661-378a44810d03 contains \"mwwcloz\""
+    "5. backend readback GET /api/v1/quality/inspections/aff1c5ea-856a-4ca0-bb3b-d78236574c0b contains \"oganb8w\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -409,8 +409,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/quality/inspections/0a335d72-76f8-4bd2-9661-378a44810d03",
-    "contains": "mwwcloz",
+    "url": "/api/v1/quality/inspections/aff1c5ea-856a-4ca0-bb3b-d78236574c0b",
+    "contains": "oganb8w",
     "bytes": 857
    },
    "shots": {
@@ -418,36 +418,36 @@
     "after": "shots/QA-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@owner|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 4676,
+   "ms": 10720,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Alama ya Almasi (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-n17cued",
-    "5. fill \"Expires\" = 2026-12-29",
+    "4. fill \"Permit number\" = KEBS-M52-okjeuej",
+    "5. fill \"Expires\" = 2027-01-29",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-n17cued\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-okjeuej\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 n17cued KEBS",
+    "9. fill \"Note\" = M52 okjeuej KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 n17cued KEBS\"",
-    "12. see text \"M52 n17cued KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 okjeuej KEBS\"",
+    "12. see text \"M52 okjeuej KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 n17cued KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 okjeuej KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -457,21 +457,21 @@
     "after": "shots/M60-KB_owner/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "VO-SDS@owner|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
-   "ms": 8176,
+   "ms": 14444,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds bd555ba0-1145-4201-8f44-16f96dc79b31",
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds f0def296-566a-4167-9230-b3fe93010c14",
     "2. open /dashboard/quality/sds",
     "3. click \"Send review reminders\"",
     "4. last response has \"notified\":",
-    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 n3lwvby POVU SDS.pdf\""
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 on2npg0 POVU SDS.pdf\""
    ],
    "xhr": [
     "200 POST /api/v1/shelf-life/sds/review-sweep"
@@ -484,21 +484,21 @@
     "after": "shots/VO-SDS_owner/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "QA-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2149,
+   "ms": 2123,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections/0d8c4dd0-dca0-4db4-8b9c-26127c3ee1d1 contains \"napqxfo\""
+    "5. backend readback GET /api/v1/quality/inspections/95223d6f-f3ed-4472-a83b-1ba465ba4b36 contains \"otou0lt\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -506,8 +506,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/quality/inspections/0d8c4dd0-dca0-4db4-8b9c-26127c3ee1d1",
-    "contains": "napqxfo",
+    "url": "/api/v1/quality/inspections/95223d6f-f3ed-4472-a83b-1ba465ba4b36",
+    "contains": "otou0lt",
     "bytes": 849
    },
    "shots": {
@@ -515,36 +515,36 @@
     "after": "shots/QA-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@owner|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 3921,
+   "ms": 3919,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Elmas İşareti (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-ndanmyi",
-    "5. fill \"Expires\" = 2027-01-11",
+    "4. fill \"Permit number\" = KEBS-M52-owahrp1",
+    "5. fill \"Expires\" = 2027-01-15",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-ndanmyi\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-owahrp1\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 ndanmyi KEBS",
+    "9. fill \"Note\" = M52 owahrp1 KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 ndanmyi KEBS\"",
-    "12. see text \"M52 ndanmyi KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 owahrp1 KEBS\"",
+    "12. see text \"M52 owahrp1 KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 ndanmyi KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 owahrp1 KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -554,21 +554,21 @@
     "after": "shots/M60-KB_owner/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "VO-SDS@owner|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Safety data sheets: the review check reminds quality of an SDS due today (in-app notification)",
-   "ms": 8051,
+   "ms": 8072,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 9b4280f3-32e8-4276-a1ce-d1fca530d677",
+    "setup (m52_owner): 1. fixture m52_fixture_sds_due.py -> sds 48811244-94e1-40c8-b2a5-486e5aa83723",
     "2. open /dashboard/quality/sds",
     "3. click \"Send review reminders\"",
     "4. last response has \"notified\":",
-    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 neehe2v POVU SDS.pdf\""
+    "5. API GET /api/v1/notifications/me?limit=100 -> 200 contains \"M52 oxeknp3 POVU SDS.pdf\""
    ],
    "xhr": [
     "200 POST /api/v1/shelf-life/sds/review-sweep"
@@ -581,36 +581,36 @@
     "after": "shots/VO-SDS_owner/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@quality_officer|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "quality_officer",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 5122,
+   "ms": 5009,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Diamond Mark (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-mycftmt",
-    "5. fill \"Expires\" = 2027-01-06",
+    "4. fill \"Permit number\" = KEBS-M52-ogksjdn",
+    "5. fill \"Expires\" = 2026-12-28",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-mycftmt\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-ogksjdn\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 mycftmt KEBS",
+    "9. fill \"Note\" = M52 ogksjdn KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 mycftmt KEBS\"",
-    "12. see text \"M52 mycftmt KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 ogksjdn KEBS\"",
+    "12. see text \"M52 ogksjdn KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 mycftmt KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 ogksjdn KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -620,36 +620,36 @@
     "after": "shots/M60-KB_quality_officer/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@quality_officer|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "quality_officer",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 4698,
+   "ms": 4884,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Alama ya Almasi (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-myso6pi",
-    "5. fill \"Expires\" = 2027-01-15",
+    "4. fill \"Permit number\" = KEBS-M52-oh0f7ly",
+    "5. fill \"Expires\" = 2027-02-01",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-myso6pi\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-oh0f7ly\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 myso6pi KEBS",
+    "9. fill \"Note\" = M52 oh0f7ly KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 myso6pi KEBS\"",
-    "12. see text \"M52 myso6pi KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 oh0f7ly KEBS\"",
+    "12. see text \"M52 oh0f7ly KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 myso6pi KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 oh0f7ly KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -659,36 +659,36 @@
     "after": "shots/M60-KB_quality_officer/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@quality_officer|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "quality_officer",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 11588,
+   "ms": 5633,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Elmas İşareti (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-mz81axg",
-    "5. fill \"Expires\" = 2027-01-13",
+    "4. fill \"Permit number\" = KEBS-M52-ohgd9wz",
+    "5. fill \"Expires\" = 2027-01-05",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-mz81axg\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-ohgd9wz\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 mz81axg KEBS",
+    "9. fill \"Note\" = M52 ohgd9wz KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 mz81axg KEBS\"",
-    "12. see text \"M52 mz81axg KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 ohgd9wz KEBS\"",
+    "12. see text \"M52 ohgd9wz KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 mz81axg KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 ohgd9wz KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -698,36 +698,36 @@
     "after": "shots/M60-KB_quality_officer/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@quality_officer|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "quality_officer",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 5760,
+   "ms": 4991,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Diamond Mark (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-mzsgdpc",
-    "5. fill \"Expires\" = 2027-01-09",
+    "4. fill \"Permit number\" = KEBS-M52-ohwdk7h",
+    "5. fill \"Expires\" = 2026-12-30",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-mzsgdpc\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-ohwdk7h\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 mzsgdpc KEBS",
+    "9. fill \"Note\" = M52 ohwdk7h KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 mzsgdpc KEBS\"",
-    "12. see text \"M52 mzsgdpc KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 ohwdk7h KEBS\"",
+    "12. see text \"M52 ohwdk7h KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 mzsgdpc KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 ohwdk7h KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -737,36 +737,36 @@
     "after": "shots/M60-KB_quality_officer/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@quality_officer|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "quality_officer",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 4651,
+   "ms": 4326,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Alama ya Almasi (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-n087syb",
-    "5. fill \"Expires\" = 2027-01-04",
+    "4. fill \"Permit number\" = KEBS-M52-oibwssz",
+    "5. fill \"Expires\" = 2027-01-05",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-n087syb\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-oibwssz\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 n087syb KEBS",
+    "9. fill \"Note\" = M52 oibwssz KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 n087syb KEBS\"",
-    "12. see text \"M52 n087syb KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 oibwssz KEBS\"",
+    "12. see text \"M52 oibwssz KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 n087syb KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 oibwssz KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -776,36 +776,36 @@
     "after": "shots/M60-KB_quality_officer/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   },
   "M60-KB@quality_officer|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "quality_officer",
    "flow": "KEBS permits: a permit is registered, the product is required to hold one, the row shows it, then the requirement is removed",
-   "ms": 4606,
+   "ms": 4850,
    "click_log": [
     "1. open /dashboard/quality/kebs",
     "2. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
     "3. select \"Mark\" = Elmas İşareti (DM)",
-    "4. fill \"Permit number\" = KEBS-M52-n0ndi72",
-    "5. fill \"Expires\" = 2026-12-30",
+    "4. fill \"Permit number\" = KEBS-M52-oiug4py",
+    "5. fill \"Expires\" = 2026-12-31",
     "6. click \"Save permit\"",
-    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-n0ndi72\"",
+    "7. API GET /api/v1/regulatory-certs/?authority=KEBS&entity_type=PRODUCT&active_only=false&limit=500 -> 200 contains \"KEBS-M52-oiug4py\"",
     "8. select \"Product\" = M52-DS-750 POVU lemon dish soap 750 ml",
-    "9. fill \"Note\" = M52 n0ndi72 KEBS",
+    "9. fill \"Note\" = M52 oiug4py KEBS",
     "10. click \"Require permit\"",
-    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 n0ndi72 KEBS\"",
-    "12. see text \"M52 n0ndi72 KEBS\"",
+    "11. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 contains \"M52 oiug4py KEBS\"",
+    "12. see text \"M52 oiug4py KEBS\"",
     "13. see text \"Expiring soon\"",
     "14. click \"Remove requirement\"",
-    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 n0ndi72 KEBS\""
+    "15. API GET /api/v1/regulatory-certs/kebs/requirements -> 200 lacks \"M52 oiug4py KEBS\""
    ],
    "xhr": [
     "201 POST /api/v1/regulatory-certs/",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b",
-    "200 PUT /api/v1/regulatory-certs/kebs/requirements/0d637ee3-dab8-4369-bfc3-c214c7c4010b"
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d",
+    "200 PUT /api/v1/regulatory-certs/kebs/requirements/63a5c47c-ac4f-4c6f-a33d-7ac0cae6bd6d"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -815,8 +815,8 @@
     "after": "shots/M60-KB_quality_officer/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-   "tree_dirty": true
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
+   "tree_dirty": false
   }
  }
 }

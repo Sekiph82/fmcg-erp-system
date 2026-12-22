@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-21T19:10:07.070Z",
+ "updated": "2026-12-22T20:38:21.328Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -17,10 +17,10 @@
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = New profile…",
-    "3. fill \"Profile name\" = M52 j7hve6g POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 ozrj6hs POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners."
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4|desktop.sw": {
@@ -38,10 +38,10 @@
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = Wasifu mpya…",
-    "3. fill \"Profile name\" = M52 jaqipgd POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 p35rjq2 POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners."
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4|desktop.tr": {
@@ -59,10 +59,10 @@
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = Yeni profil…",
-    "3. fill \"Profile name\" = M52 jdxj6g1 POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 p6edtqd POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners."
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4|mobile.en": {
@@ -80,10 +80,10 @@
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = New profile…",
-    "3. fill \"Profile name\" = M52 jh5putz POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 p9nfop9 POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners."
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4|mobile.sw": {
@@ -101,10 +101,10 @@
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = Wasifu mpya…",
-    "3. fill \"Profile name\" = M52 jkoq507 POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 pcyb38o POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners."
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4|mobile.tr": {
@@ -122,10 +122,10 @@
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = Yeni profil…",
-    "3. fill \"Profile name\" = M52 jn5vj34 POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 pfi4b0e POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners."
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-3|desktop.en": {
@@ -143,7 +143,7 @@
    "click_log": [
     "1. open /dashboard/ai/agents"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-1@cto|desktop.en": {
@@ -160,17 +160,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 6c53fe37-de85-4a11-b5fd-413b507817a3",
-    "3. API POST /api/v1/ai-agents/6c53fe37-de85-4a11-b5fd-413b507817a3/versions/1/request -> 200 contains \"M52 j7kr7ac approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id b7534cff-bef2-40ab-b941-bc7640770c22",
+    "3. API POST /api/v1/ai-agents/b7534cff-bef2-40ab-b941-bc7640770c22/versions/1/request -> 200 contains \"M52 oznwa75 approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 j7kr7ac approval agent\"",
+    "5. as m52_owner: 2. click \"M52 oznwa75 approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 j7kr7ac approval agent\""
+    "10. click \"M52 oznwa75 approval agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-2@cto|desktop.en": {
@@ -187,17 +187,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 5b4928c1-e1a1-4951-85ee-cc6ae22e03bc",
-    "3. API POST /api/v1/ai-agents/5b4928c1-e1a1-4951-85ee-cc6ae22e03bc/versions/1/request -> 200 contains \"M52 j7s7c4c denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id df888de7-1f67-46ab-9cdf-603e5e61bd84",
+    "3. API POST /api/v1/ai-agents/df888de7-1f67-46ab-9cdf-603e5e61bd84/versions/1/request -> 200 contains \"M52 ozvaycd denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 j7s7c4c denial agent\"",
+    "5. as m52_owner: 2. click \"M52 ozvaycd denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 j7s7c4c denial agent\""
+    "10. click \"M52 ozvaycd denial agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5|desktop.en": {
@@ -221,7 +221,7 @@
     "6. see text \"Spent\"",
     "7. fill \"company_cost_per_day\" = 7.25"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5b@cto|desktop.en": {
@@ -237,15 +237,15 @@
     "a11y": "shots/AI-5b_cto/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id d5fd4b2f-eb71-4280-b3a6-1b3330651518",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/d5fd4b2f-eb71-4280-b3a6-1b3330651518/versions/1/request -> 200 contains \"M52 j841idh budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 74c9a6d5-db50-4ffd-8a3b-31a73e882a1f",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/74c9a6d5-db50-4ffd-8a3b-31a73e882a1f/versions/1/request -> 200 contains \"M52 p031mhf budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 j841idh budget agent\"",
+    "5. click \"M52 p031mhf budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-3|desktop.sw": {
@@ -263,7 +263,7 @@
    "click_log": [
     "1. open /dashboard/ai/agents"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-1@cto|desktop.sw": {
@@ -280,17 +280,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 0ba32d94-46ae-4df4-a4b8-18754227f85a",
-    "3. API POST /api/v1/ai-agents/0ba32d94-46ae-4df4-a4b8-18754227f85a/versions/1/request -> 200 contains \"M52 j99zamu approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id 97a8f0c1-dd42-4ccb-ab36-ce94f503efc1",
+    "3. API POST /api/v1/ai-agents/97a8f0c1-dd42-4ccb-ab36-ce94f503efc1/versions/1/request -> 200 contains \"M52 p1eta03 approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 j99zamu approval agent\"",
+    "5. as m52_owner: 2. click \"M52 p1eta03 approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 j99zamu approval agent\""
+    "10. click \"M52 p1eta03 approval agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-2@cto|desktop.sw": {
@@ -307,17 +307,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id b5536fe1-f4d5-4b28-bea2-848680dfa06d",
-    "3. API POST /api/v1/ai-agents/b5536fe1-f4d5-4b28-bea2-848680dfa06d/versions/1/request -> 200 contains \"M52 j9gtufd denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id 6822af2a-51b3-4d86-94b0-47d8e8806157",
+    "3. API POST /api/v1/ai-agents/6822af2a-51b3-4d86-94b0-47d8e8806157/versions/1/request -> 200 contains \"M52 p1mksgi denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 j9gtufd denial agent\"",
+    "5. as m52_owner: 2. click \"M52 p1mksgi denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 j9gtufd denial agent\""
+    "10. click \"M52 p1mksgi denial agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5|desktop.sw": {
@@ -341,7 +341,7 @@
     "6. see text \"Spent\"",
     "7. fill \"company_cost_per_day\" = 7.25"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5b@cto|desktop.sw": {
@@ -357,15 +357,15 @@
     "a11y": "shots/AI-5b_cto/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id b50caeda-f8d8-4a9c-b123-ef28d93c4466",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/b50caeda-f8d8-4a9c-b123-ef28d93c4466/versions/1/request -> 200 contains \"M52 j9oqq2m budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 10454515-1922-493c-9167-9a07909d73f7",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/10454515-1922-493c-9167-9a07909d73f7/versions/1/request -> 200 contains \"M52 p1v7wrw budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 j9oqq2m budget agent\"",
+    "5. click \"M52 p1v7wrw budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-3|desktop.tr": {
@@ -383,7 +383,7 @@
    "click_log": [
     "1. open /dashboard/ai/agents"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-1@cto|desktop.tr": {
@@ -400,17 +400,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id e323c23d-a75f-4793-a829-420ff53a2d43",
-    "3. API POST /api/v1/ai-agents/e323c23d-a75f-4793-a829-420ff53a2d43/versions/1/request -> 200 contains \"M52 jauqahc approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id 2f52b0fb-9118-4674-b3ac-a87d1553f778",
+    "3. API POST /api/v1/ai-agents/2f52b0fb-9118-4674-b3ac-a87d1553f778/versions/1/request -> 200 contains \"M52 p32jc6t approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 jauqahc approval agent\"",
+    "5. as m52_owner: 2. click \"M52 p32jc6t approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 jauqahc approval agent\""
+    "10. click \"M52 p32jc6t approval agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-2@cto|desktop.tr": {
@@ -427,17 +427,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id d18163a2-3e4b-46ee-9cfc-223fdef7e9de",
-    "3. API POST /api/v1/ai-agents/d18163a2-3e4b-46ee-9cfc-223fdef7e9de/versions/1/request -> 200 contains \"M52 jb184or denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id 7a597fe2-2be7-485f-ab1e-0c6047124154",
+    "3. API POST /api/v1/ai-agents/7a597fe2-2be7-485f-ab1e-0c6047124154/versions/1/request -> 200 contains \"M52 p39iobl denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 jb184or denial agent\"",
+    "5. as m52_owner: 2. click \"M52 p39iobl denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 jb184or denial agent\""
+    "10. click \"M52 p39iobl denial agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5|desktop.tr": {
@@ -461,7 +461,7 @@
     "6. see text \"Spent\"",
     "7. fill \"company_cost_per_day\" = 7.25"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5b@cto|desktop.tr": {
@@ -477,15 +477,15 @@
     "a11y": "shots/AI-5b_cto/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id f023e77c-5735-40a1-bae1-a4d700862f43",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/f023e77c-5735-40a1-bae1-a4d700862f43/versions/1/request -> 200 contains \"M52 jbdl8tn budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 85e17c24-2bd1-4129-bd83-8e63df0f1815",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/85e17c24-2bd1-4129-bd83-8e63df0f1815/versions/1/request -> 200 contains \"M52 p3h2jzw budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 jbdl8tn budget agent\"",
+    "5. click \"M52 p3h2jzw budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-3|mobile.en": {
@@ -503,7 +503,7 @@
    "click_log": [
     "1. open /dashboard/ai/agents"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-1@cto|mobile.en": {
@@ -520,17 +520,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 3512e8d4-d28a-402f-89ae-f14acc61b3cd",
-    "3. API POST /api/v1/ai-agents/3512e8d4-d28a-402f-89ae-f14acc61b3cd/versions/1/request -> 200 contains \"M52 jcjzx15 approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id 951c37cf-c792-4b56-b4aa-a4ae13d8869f",
+    "3. API POST /api/v1/ai-agents/951c37cf-c792-4b56-b4aa-a4ae13d8869f/versions/1/request -> 200 contains \"M52 p4tfdba approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 jcjzx15 approval agent\"",
+    "5. as m52_owner: 2. click \"M52 p4tfdba approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 jcjzx15 approval agent\""
+    "10. click \"M52 p4tfdba approval agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-2@cto|mobile.en": {
@@ -547,17 +547,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 60c6efe0-1382-4889-becd-321bfee05d57",
-    "3. API POST /api/v1/ai-agents/60c6efe0-1382-4889-becd-321bfee05d57/versions/1/request -> 200 contains \"M52 jcq6xnu denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id bc08ac97-18d3-4fee-aa2f-eab4d9113e56",
+    "3. API POST /api/v1/ai-agents/bc08ac97-18d3-4fee-aa2f-eab4d9113e56/versions/1/request -> 200 contains \"M52 p50hhtx denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 jcq6xnu denial agent\"",
+    "5. as m52_owner: 2. click \"M52 p50hhtx denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 jcq6xnu denial agent\""
+    "10. click \"M52 p50hhtx denial agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5|mobile.en": {
@@ -581,7 +581,7 @@
     "6. see text \"Spent\"",
     "7. fill \"company_cost_per_day\" = 7.25"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5b@cto|mobile.en": {
@@ -597,15 +597,15 @@
     "a11y": "shots/AI-5b_cto/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id ea3db041-9ce2-42a1-a608-d71cca89a598",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/ea3db041-9ce2-42a1-a608-d71cca89a598/versions/1/request -> 200 contains \"M52 jcxibyn budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id b9ee405f-7391-4ce8-84c7-9f225ae95259",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/b9ee405f-7391-4ce8-84c7-9f225ae95259/versions/1/request -> 200 contains \"M52 p58py21 budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 jcxibyn budget agent\"",
+    "5. click \"M52 p58py21 budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-3|mobile.sw": {
@@ -623,7 +623,7 @@
    "click_log": [
     "1. open /dashboard/ai/agents"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-1@cto|mobile.sw": {
@@ -640,17 +640,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 948b56cb-2a87-4040-b717-7d21bf99e68e",
-    "3. API POST /api/v1/ai-agents/948b56cb-2a87-4040-b717-7d21bf99e68e/versions/1/request -> 200 contains \"M52 je2fhq9 approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id 64e7105d-9247-4d01-940a-6b1233210c45",
+    "3. API POST /api/v1/ai-agents/64e7105d-9247-4d01-940a-6b1233210c45/versions/1/request -> 200 contains \"M52 p6ea1r6 approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 je2fhq9 approval agent\"",
+    "5. as m52_owner: 2. click \"M52 p6ea1r6 approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 je2fhq9 approval agent\""
+    "10. click \"M52 p6ea1r6 approval agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-2@cto|mobile.sw": {
@@ -667,17 +667,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id cc2ec8ab-6b80-4210-a17a-1d2878110b29",
-    "3. API POST /api/v1/ai-agents/cc2ec8ab-6b80-4210-a17a-1d2878110b29/versions/1/request -> 200 contains \"M52 jedljt0 denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id 1842e74e-88b6-4ba4-8bb1-1ac0deb88c4a",
+    "3. API POST /api/v1/ai-agents/1842e74e-88b6-4ba4-8bb1-1ac0deb88c4a/versions/1/request -> 200 contains \"M52 p6pbgtd denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 jedljt0 denial agent\"",
+    "5. as m52_owner: 2. click \"M52 p6pbgtd denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 jedljt0 denial agent\""
+    "10. click \"M52 p6pbgtd denial agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5|mobile.sw": {
@@ -701,7 +701,7 @@
     "6. see text \"Spent\"",
     "7. fill \"company_cost_per_day\" = 7.25"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5b@cto|mobile.sw": {
@@ -717,15 +717,15 @@
     "a11y": "shots/AI-5b_cto/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7ff8c4b3-63ed-4166-bcf5-7fbdf04fddb2",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7ff8c4b3-63ed-4166-bcf5-7fbdf04fddb2/versions/1/request -> 200 contains \"M52 jepqzu1 budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 637f6cb7-8561-4d5e-87ff-ae4952fde6fa",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/637f6cb7-8561-4d5e-87ff-ae4952fde6fa/versions/1/request -> 200 contains \"M52 p6wnquz budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 jepqzu1 budget agent\"",
+    "5. click \"M52 p6wnquz budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-3|mobile.tr": {
@@ -743,7 +743,7 @@
    "click_log": [
     "1. open /dashboard/ai/agents"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-1@cto|mobile.tr": {
@@ -760,17 +760,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id e99f45c7-56f4-4155-92ac-f4f4788145f4",
-    "3. API POST /api/v1/ai-agents/e99f45c7-56f4-4155-92ac-f4f4788145f4/versions/1/request -> 200 contains \"M52 jfubk1j approval agent\"",
+    "2. API POST /api/v1/ai-agents -> id 10373d6d-75ab-4f2e-9991-b81ee305569d",
+    "3. API POST /api/v1/ai-agents/10373d6d-75ab-4f2e-9991-b81ee305569d/versions/1/request -> 200 contains \"M52 p872dy2 approval agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 jfubk1j approval agent\"",
+    "5. as m52_owner: 2. click \"M52 p872dy2 approval agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 jfubk1j approval agent\""
+    "10. click \"M52 p872dy2 approval agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AB-2@cto|mobile.tr": {
@@ -787,17 +787,17 @@
    },
    "click_log": [
     "1. fixture reset: m52_age_ai_runs.py",
-    "2. API POST /api/v1/ai-agents -> id 206afa9a-702a-4423-a95d-ec9c9ab1decd",
-    "3. API POST /api/v1/ai-agents/206afa9a-702a-4423-a95d-ec9c9ab1decd/versions/1/request -> 200 contains \"M52 jg1gre1 denial agent\"",
+    "2. API POST /api/v1/ai-agents -> id e2310554-7367-4326-8b3c-e2ee77d8048c",
+    "3. API POST /api/v1/ai-agents/e2310554-7367-4326-8b3c-e2ee77d8048c/versions/1/request -> 200 contains \"M52 p8dkj67 denial agent\"",
     "4. as m52_owner: 1. open /dashboard/ai/agents",
-    "5. as m52_owner: 2. click \"M52 jg1gre1 denial agent\"",
+    "5. as m52_owner: 2. click \"M52 p8dkj67 denial agent\"",
     "6. as m52_owner: 3. see text \"pending\"",
     "7. as m52_owner: 4. click \"Approve @ pending\"",
     "8. as m52_owner: 5. last response has \"current_version\":1",
     "9. open /dashboard/ai/agents",
-    "10. click \"M52 jg1gre1 denial agent\""
+    "10. click \"M52 p8dkj67 denial agent\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5|mobile.tr": {
@@ -821,7 +821,7 @@
     "6. see text \"Spent\"",
     "7. fill \"company_cost_per_day\" = 7.25"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-5b@cto|mobile.tr": {
@@ -837,15 +837,15 @@
     "a11y": "shots/AI-5b_cto/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7eeb4474-8f1d-43ec-bef8-cf68597801e5",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7eeb4474-8f1d-43ec-bef8-cf68597801e5/versions/1/request -> 200 contains \"M52 jg8z86k budget agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 5b00ef5d-1ede-40c2-948b-8b8a2624bc11",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/5b00ef5d-1ede-40c2-948b-8b8a2624bc11/versions/1/request -> 200 contains \"M52 p8l3q93 budget agent\"",
     "3. fixture reset: m52_age_ai_runs.py",
     "4. open /dashboard/ai/agents",
-    "5. click \"M52 jg8z86k budget agent\"",
+    "5. click \"M52 p8l3q93 budget agent\"",
     "6. see text \"pending\"",
     "7. click \"Approve @ pending\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p@data_manager|desktop.en": {
@@ -863,12 +863,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 kzxoej6)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 qpr1013)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 kzxoej6 provider answer\"",
-    "6. last response has M52 kzxoej6 provider answer"
+    "5. see text \"M52 qpr1013 provider answer\"",
+    "6. last response has M52 qpr1013 provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p@data_manager|desktop.sw": {
@@ -886,12 +886,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 l0jiwaj)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 qq6692l)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 l0jiwaj provider answer\"",
-    "6. last response has M52 l0jiwaj provider answer"
+    "5. see text \"M52 qq6692l provider answer\"",
+    "6. last response has M52 qq6692l provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p@data_manager|desktop.tr": {
@@ -909,12 +909,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 l17h859)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 qr0ewlz)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 l17h859 provider answer\"",
-    "6. last response has M52 l17h859 provider answer"
+    "5. see text \"M52 qr0ewlz provider answer\"",
+    "6. last response has M52 qr0ewlz provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p@data_manager|mobile.en": {
@@ -932,12 +932,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 l1qmbkn)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 qrplhkp)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 l1qmbkn provider answer\"",
-    "6. last response has M52 l1qmbkn provider answer"
+    "5. see text \"M52 qrplhkp provider answer\"",
+    "6. last response has M52 qrplhkp provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p@data_manager|mobile.sw": {
@@ -955,12 +955,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 l2eb3ks)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 qsks2u6)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 l2eb3ks provider answer\"",
-    "6. last response has M52 l2eb3ks provider answer"
+    "5. see text \"M52 qsks2u6 provider answer\"",
+    "6. last response has M52 qsks2u6 provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p@data_manager|mobile.tr": {
@@ -978,12 +978,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 l2xo6yx)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 qtlcsc6)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 l2xo6yx provider answer\"",
-    "6. last response has M52 l2xo6yx provider answer"
+    "5. see text \"M52 qtlcsc6 provider answer\"",
+    "6. last response has M52 qtlcsc6 provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1|desktop.en": {
@@ -1002,7 +1002,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p|desktop.en": {
@@ -1020,12 +1020,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 j9l9zbe)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 p1rehjn)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 j9l9zbe provider answer\"",
-    "6. last response has M52 j9l9zbe provider answer"
+    "5. see text \"M52 p1rehjn provider answer\"",
+    "6. last response has M52 p1rehjn provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2w|desktop.en": {
@@ -1045,7 +1045,7 @@
     "2. open /dashboard/crm/prospecting",
     "3. fill \"Search query\" = Duka Moja Nakuru"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2|desktop.en": {
@@ -1062,11 +1062,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 j9s7wek research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list j9s7wek, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rj9s7wek@povu-demo.example.com,\n"
+    "2. fill \"Source name\" = M52 p1y2p1i research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list p1y2p1i, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rp1y2p1i@povu-demo.example.com,\n"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4b@owner|desktop.en": {
@@ -1083,20 +1083,20 @@
    },
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text,when",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 41d70779-23ad-496a-83b4-7479cd5afad6",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id c666f782-9282-4b0b-9be5-b2a60ad067e0",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/c666f782-9282-4b0b-9be5-b2a60ad067e0/submit -> 200 contains \"IN_REVIEW\"",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 3d4da9d2-4620-4e5d-b72a-d9823b8b1a74",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id abccef9a-9d27-49a2-b815-4e49ffd2ed96",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/abccef9a-9d27-49a2-b815-4e49ffd2ed96/submit -> 200 contains \"IN_REVIEW\"",
     "5. found site \"POVU\" in GET /api/v1/cms/sites",
-    "6. API POST /api/v1/cms/pages -> id 208fbb03-3dde-4983-b309-a07f17cf3e1f",
+    "6. API POST /api/v1/cms/pages -> id 456fe994-4f1b-4bc5-b673-cd3d5b830f0c",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 j9u9dce\"",
+    "8. click \"M52 p1zzrp5\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"c666f782-9282-4b0b-9be5-b2a60ad067e0\"",
-    "13. fill \"Website page id\" = 208fbb03-3dde-4983-b309-a07f17cf3e1f"
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"abccef9a-9d27-49a2-b815-4e49ffd2ed96\"",
+    "13. fill \"Website page id\" = 456fe994-4f1b-4bc5-b673-cd3d5b830f0c"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-6|desktop.en": {
@@ -1118,7 +1118,7 @@
     "4. see text \"read from the picture\"",
     "5. see text \"Subtotal + VAT = total\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1|desktop.sw": {
@@ -1137,7 +1137,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p|desktop.sw": {
@@ -1155,12 +1155,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 jmddlyi)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 pexbmpe)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 jmddlyi provider answer\"",
-    "6. last response has M52 jmddlyi provider answer"
+    "5. see text \"M52 pexbmpe provider answer\"",
+    "6. last response has M52 pexbmpe provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2w|desktop.sw": {
@@ -1180,7 +1180,7 @@
     "2. open /dashboard/crm/prospecting",
     "3. fill \"Search query\" = Duka Moja Nakuru"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2|desktop.sw": {
@@ -1197,11 +1197,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 jmjgkz1 research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list jmjgkz1, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rjmjgkz1@povu-demo.example.com,\n"
+    "2. fill \"Source name\" = M52 pf3pl10 research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list pf3pl10, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rpf3pl10@povu-demo.example.com,\n"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4b@owner|desktop.sw": {
@@ -1218,20 +1218,20 @@
    },
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text,when",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 9fe0607b-3385-4ba2-85c0-36230dfef53a",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 142028c9-a1a9-4f72-9814-dbe55e691aaa",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/142028c9-a1a9-4f72-9814-dbe55e691aaa/submit -> 200 contains \"IN_REVIEW\"",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 950e5015-f880-4229-8c31-a1503beddb78",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id f109a4a5-f2fb-456a-994c-d078eaad1a57",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/f109a4a5-f2fb-456a-994c-d078eaad1a57/submit -> 200 contains \"IN_REVIEW\"",
     "5. found site \"POVU\" in GET /api/v1/cms/sites",
-    "6. API POST /api/v1/cms/pages -> id d331a3e7-6f82-458d-92a7-1ed7d19be186",
+    "6. API POST /api/v1/cms/pages -> id f1567210-be9c-4f39-965d-fe0019f0c5d0",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 jmlgbvu\"",
+    "8. click \"M52 pf649gp\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"142028c9-a1a9-4f72-9814-dbe55e691aaa\"",
-    "13. fill \"Website page id\" = d331a3e7-6f82-458d-92a7-1ed7d19be186"
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"f109a4a5-f2fb-456a-994c-d078eaad1a57\"",
+    "13. fill \"Website page id\" = f1567210-be9c-4f39-965d-fe0019f0c5d0"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-6|desktop.sw": {
@@ -1253,7 +1253,7 @@
     "4. see text \"read from the picture\"",
     "5. see text \"Subtotal + VAT = total\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1|desktop.tr": {
@@ -1272,7 +1272,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p|desktop.tr": {
@@ -1290,12 +1290,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 jz081wr)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 ps9xi9m)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 jz081wr provider answer\"",
-    "6. last response has M52 jz081wr provider answer"
+    "5. see text \"M52 ps9xi9m provider answer\"",
+    "6. last response has M52 ps9xi9m provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2w|desktop.tr": {
@@ -1315,7 +1315,7 @@
     "2. open /dashboard/crm/prospecting",
     "3. fill \"Search query\" = Duka Moja Nakuru"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2|desktop.tr": {
@@ -1332,11 +1332,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 jzbfz8b research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list jzbfz8b, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rjzbfz8b@povu-demo.example.com,\n"
+    "2. fill \"Source name\" = M52 psfwdo8 research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list psfwdo8, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rpsfwdo8@povu-demo.example.com,\n"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4b@owner|desktop.tr": {
@@ -1353,20 +1353,20 @@
    },
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text,when",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 095289c7-e280-4fbd-8fee-178b9b28da16",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id b7a9f5fc-a35b-49c4-b82c-defcdce03390",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/b7a9f5fc-a35b-49c4-b82c-defcdce03390/submit -> 200 contains \"IN_REVIEW\"",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 79d72bdc-51ac-4346-a250-82476ef1c867",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id cf172b87-4fdd-4e5b-adef-7b0446535271",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/cf172b87-4fdd-4e5b-adef-7b0446535271/submit -> 200 contains \"IN_REVIEW\"",
     "5. found site \"POVU\" in GET /api/v1/cms/sites",
-    "6. API POST /api/v1/cms/pages -> id fd98d9c1-6e4c-445c-b30e-4876d8be5c5b",
+    "6. API POST /api/v1/cms/pages -> id faaa4f4b-c5fc-4260-a512-25dac58dfa52",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 jzdgllg\"",
+    "8. click \"M52 psik9av\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"b7a9f5fc-a35b-49c4-b82c-defcdce03390\"",
-    "13. fill \"Website page id\" = fd98d9c1-6e4c-445c-b30e-4876d8be5c5b"
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"cf172b87-4fdd-4e5b-adef-7b0446535271\"",
+    "13. fill \"Website page id\" = faaa4f4b-c5fc-4260-a512-25dac58dfa52"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-6|desktop.tr": {
@@ -1388,7 +1388,7 @@
     "4. see text \"read from the picture\"",
     "5. see text \"Subtotal + VAT = total\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1|mobile.en": {
@@ -1407,7 +1407,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p|mobile.en": {
@@ -1425,12 +1425,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 kdpvkkp)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 q6efpj2)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 kdpvkkp provider answer\"",
-    "6. last response has M52 kdpvkkp provider answer"
+    "5. see text \"M52 q6efpj2 provider answer\"",
+    "6. last response has M52 q6efpj2 provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2w|mobile.en": {
@@ -1450,7 +1450,7 @@
     "2. open /dashboard/crm/prospecting",
     "3. fill \"Search query\" = Duka Moja Nakuru"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2|mobile.en": {
@@ -1467,11 +1467,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 ke0bchj research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list ke0bchj, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rke0bchj@povu-demo.example.com,\n"
+    "2. fill \"Source name\" = M52 q6kjmp5 research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list q6kjmp5, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rq6kjmp5@povu-demo.example.com,\n"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4b@owner|mobile.en": {
@@ -1488,20 +1488,20 @@
    },
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text,when",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 08d76ca2-7194-4f73-9bc5-e32e1960bbcd",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id f0b3cf3e-d173-4000-a970-a3c19ddf3c0e",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/f0b3cf3e-d173-4000-a970-a3c19ddf3c0e/submit -> 200 contains \"IN_REVIEW\"",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 4631354e-b16b-47a8-8646-463f95b5db97",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 46f0042a-a437-484b-a93b-73429ff3c751",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/46f0042a-a437-484b-a93b-73429ff3c751/submit -> 200 contains \"IN_REVIEW\"",
     "5. found site \"POVU\" in GET /api/v1/cms/sites",
-    "6. API POST /api/v1/cms/pages -> id ab1c1783-1aa7-4892-b9e6-d0a529a9ae90",
+    "6. API POST /api/v1/cms/pages -> id cf32829c-ec87-415f-859b-8be3b35ca238",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 ke6r212\"",
+    "8. click \"M52 q6moy5b\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"f0b3cf3e-d173-4000-a970-a3c19ddf3c0e\"",
-    "13. fill \"Website page id\" = ab1c1783-1aa7-4892-b9e6-d0a529a9ae90"
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"46f0042a-a437-484b-a93b-73429ff3c751\"",
+    "13. fill \"Website page id\" = cf32829c-ec87-415f-859b-8be3b35ca238"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-6|mobile.en": {
@@ -1523,7 +1523,7 @@
     "4. see text \"read from the picture\"",
     "5. see text \"Subtotal + VAT = total\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1|mobile.sw": {
@@ -1542,7 +1542,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p|mobile.sw": {
@@ -1560,12 +1560,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 kq8hvmr)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 qis3wwd)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 kq8hvmr provider answer\"",
-    "6. last response has M52 kq8hvmr provider answer"
+    "5. see text \"M52 qis3wwd provider answer\"",
+    "6. last response has M52 qis3wwd provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2w|mobile.sw": {
@@ -1585,7 +1585,7 @@
     "2. open /dashboard/crm/prospecting",
     "3. fill \"Search query\" = Duka Moja Nakuru"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2|mobile.sw": {
@@ -1602,11 +1602,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 kqejlwv research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list kqejlwv, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rkqejlwv@povu-demo.example.com,\n"
+    "2. fill \"Source name\" = M52 qiyi8q3 research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list qiyi8q3, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rqiyi8q3@povu-demo.example.com,\n"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4b@owner|mobile.sw": {
@@ -1623,20 +1623,20 @@
    },
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text,when",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 3465d086-508d-4802-9d50-e2ce87ba01cb",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 5e8de385-a8b6-4fe3-bd47-2c681432ff8a",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/5e8de385-a8b6-4fe3-bd47-2c681432ff8a/submit -> 200 contains \"IN_REVIEW\"",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 2bf8a39a-2376-4821-98ad-c507f8b6cfea",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id ab64a299-2a44-43af-a28f-5701c0724e7b",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/ab64a299-2a44-43af-a28f-5701c0724e7b/submit -> 200 contains \"IN_REVIEW\"",
     "5. found site \"POVU\" in GET /api/v1/cms/sites",
-    "6. API POST /api/v1/cms/pages -> id 9a2ed007-97bb-40d9-9303-733d768b4098",
+    "6. API POST /api/v1/cms/pages -> id 7f86219a-e33e-48e0-a7f3-500763bf5d43",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 kqgmr4m\"",
+    "8. click \"M52 qj0hkc0\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"5e8de385-a8b6-4fe3-bd47-2c681432ff8a\"",
-    "13. fill \"Website page id\" = 9a2ed007-97bb-40d9-9303-733d768b4098"
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"ab64a299-2a44-43af-a28f-5701c0724e7b\"",
+    "13. fill \"Website page id\" = 7f86219a-e33e-48e0-a7f3-500763bf5d43"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-6|mobile.sw": {
@@ -1658,7 +1658,7 @@
     "4. see text \"read from the picture\"",
     "5. see text \"Subtotal + VAT = total\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1|mobile.tr": {
@@ -1677,7 +1677,7 @@
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-1p|mobile.tr": {
@@ -1695,12 +1695,12 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text,when",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month? (M52 l4slu95)\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. type \"Which POVU product sold most in Nairobi last month? (M52 qx55gpu)\" in \"Ask about sales, inventory, orders, suppliers...\"",
     "4. click \"Send\"",
-    "5. see text \"M52 l4slu95 provider answer\"",
-    "6. last response has M52 l4slu95 provider answer"
+    "5. see text \"M52 qx55gpu provider answer\"",
+    "6. last response has M52 qx55gpu provider answer"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2w|mobile.tr": {
@@ -1720,7 +1720,7 @@
     "2. open /dashboard/crm/prospecting",
     "3. fill \"Search query\" = Duka Moja Nakuru"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-2|mobile.tr": {
@@ -1737,11 +1737,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 l4yp7l0 research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list l4yp7l0, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rl4yp7l0@povu-demo.example.com,\n"
+    "2. fill \"Source name\" = M52 qxaz8pz research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list qxaz8pz, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rqxaz8pz@povu-demo.example.com,\n"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-4b@owner|mobile.tr": {
@@ -1758,20 +1758,20 @@
    },
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text,when",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 4803ff97-a43a-4b75-9184-411db661b078",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 38494a25-9b57-470c-831d-e9ff8973c76a",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/38494a25-9b57-470c-831d-e9ff8973c76a/submit -> 200 contains \"IN_REVIEW\"",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id d502b2ec-c808-44a0-b269-56cff28ae4a1",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 60e06493-269c-404b-84a1-3c098c624e1d",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/60e06493-269c-404b-84a1-3c098c624e1d/submit -> 200 contains \"IN_REVIEW\"",
     "5. found site \"POVU\" in GET /api/v1/cms/sites",
-    "6. API POST /api/v1/cms/pages -> id 0834456f-556e-40c1-b8da-6a37ccba0a2e",
+    "6. API POST /api/v1/cms/pages -> id 5e945517-ea88-4e9e-91ad-0b671322b7f4",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 l50f81h\"",
+    "8. click \"M52 qxct7rd\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"38494a25-9b57-470c-831d-e9ff8973c76a\"",
-    "13. fill \"Website page id\" = 0834456f-556e-40c1-b8da-6a37ccba0a2e"
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"60e06493-269c-404b-84a1-3c098c624e1d\"",
+    "13. fill \"Website page id\" = 5e945517-ea88-4e9e-91ad-0b671322b7f4"
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   },
   "AI-6|mobile.tr": {
@@ -1793,7 +1793,7 @@
     "4. see text \"read from the picture\"",
     "5. see text \"Subtotal + VAT = total\""
    ],
-   "code_sha": "279593b90372d7bb5876cdc506b7a6fee264fb7c",
+   "code_sha": "326bd5908f716e1bf817b16019f10e13c6b9ea7d",
    "tree_dirty": false
   }
  }

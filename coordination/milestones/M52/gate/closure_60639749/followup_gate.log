@@ -1,0 +1,124 @@
+candidate f331ec58 tree_dirty=[] 2026-12-22T20:09:39+03:00
+== matrix regen 2026-12-22T20:09:42+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270201_0390
+== services 2026-12-22T20:09:49+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-22T20:09:54+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== social-ads social (social/standard) 2026-12-22T20:12:41+03:00
+    at async main (file:///<repo>/frontend/e2e/social-ads-matrix.mjs:1275:11) {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'open',
+  path: '<repo>\\coordination\\milestones\\M52\\personas\\results\\social_ads\\social-enswtr-desktopmobile.json'
+}
+== social-ads dmm (social/standard) 2026-12-22T20:13:41+03:00
+  a11y PASS mobile.en /dashboard/crm?tab=social 
+dmm mobile.en: Calendar tab shown; access-denied 0
+  a11y PASS mobile.sw /dashboard/crm?tab=social 
+dmm mobile.sw: Calendar tab shown; access-denied 0
+  a11y PASS mobile.tr /dashboard/crm?tab=social 
+dmm mobile.tr: Calendar tab shown; access-denied 0
+== social-ads ads (ads/standard) 2026-12-22T20:14:49+03:00
+  PASS    ads.tiktok.campaign.pause.marketer mobile.tr - Duraklatıldı.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer mobile.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | kimlik 7000001269 DISABLE └ Ad group M52yrzk3mtr POVU tiktok – Ad group (povu-2b73193c21) ki
+  PASS    ads.tiktok.campaign.reconcile.marketer mobile.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - after the injected fault: d campaign without a resume request. Devam et Reconcile first. Duraklat Only a running campaign can be paused. Büt
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer mobile.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+== social-ads ads-formats (ads/standard) 2026-12-22T20:35:28+03:00
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verifie
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.tr - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.tr - review text: "Sağlayıcı bu reklamı reddetti: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.tr - shown: "The platform is rate limiting this account. Wait 20 s and try again after 9:24:16 PM."; expected 20 s
+== social-ads studio (ads/standard) 2026-12-22T21:23:57+03:00
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer mobile.tr - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer mobile.tr - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted mobile.tr - Approve disabled for the restricted user
+  a11y PASS mobile.tr /dashboard/my-approvals 
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver mobile.tr - status "8266c060: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer mobile.tr - the analytics card shows stored data or says nothing is estimated
+merged 2963 cells
+3270 cells {'PASS': 2606, 'BLOCKED': 339, 'PENDING': 307, 'FAIL': 18}
+== actions COM-1 2026-12-22T21:26:22+03:00
+{"flow":"COM-1@sales_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"COM-1@sales_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"COM-1@sales_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"COM-1@sales_manager|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1493,"FAIL":1}
+== a11y COM-1 2026-12-22T21:27:39+03:00
+{"a11y":"COM-1@sales_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1@sales_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1@sales_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1@sales_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1529,"FAIL":1}
+== actions delegated 2026-12-22T21:28:49+03:00
+code: d31fef9a4e452ebba5b270ee4c95bc6a5ef943d6 tree_dirty=false
+TOTAL {"PASS":1493,"FAIL":1}
+== social/ads a11y 2026-12-22T21:28:50+03:00
+SOCIAL/ADS A11Y {'PASS': 174}
+== followup done 2026-12-22T21:28:50+03:00
+end tree_dirty=[] d31fef9a
+teardown done 2026-12-22T21:29:04+03:00
+candidate 7f00aaff tree_dirty=[] 2026-12-22T21:37:58+03:00
+== matrix regen 2026-12-22T21:38:01+03:00
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0
+after regen tree_dirty=[]
+walk db head 20270201_0390
+== services 2026-12-22T21:38:09+03:00
+role erp_app ready (owner: postgres)
+== seed 2026-12-22T21:38:14+03:00
+fixture g35_audience_sim_reset: ok
+fixture saml_config: ok
+persona seed done: {'staff': 44, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== social-ads social (social/standard) 2026-12-22T21:41:07+03:00
+  PASS    social.youtube.video.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.youtube.short.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 2 of 500 posts; sample: Another post on this channel at 2026-12-31T16:54:00+00:00 (within 30 minutes).
+  PASS    social.youtube.(comments).moderate_reply.marketer mobile.tr - reply flow: draft, second-person approval, send; status "Yanıt gönderildi."
+  PASS    social.youtube.(comments).moderate_hide.marketer mobile.tr - status "Ağda gizlendi."
+  PASS    social.youtube.(comments).moderate_delete.marketer mobile.tr - status "Ağda silindi."
+== social-ads dmm (social/standard) 2026-12-22T23:13:40+03:00
+  a11y PASS mobile.en /dashboard/crm?tab=social 
+dmm mobile.en: Calendar tab shown; access-denied 0
+  a11y PASS mobile.sw /dashboard/crm?tab=social 
+dmm mobile.sw: Calendar tab shown; access-denied 0
+  a11y PASS mobile.tr /dashboard/crm?tab=social 
+dmm mobile.tr: Calendar tab shown; access-denied 0
+== social-ads ads (ads/standard) 2026-12-22T23:14:57+03:00
+  PASS    ads.tiktok.campaign.pause.marketer mobile.tr - Duraklatıldı.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer mobile.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | kimlik 7000001269 DISABLE └ Ad group M5257n01mtr POVU tiktok – Ad group (povu-86915d5928) ki
+  PASS    ads.tiktok.campaign.reconcile.marketer mobile.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - after the injected fault: d campaign without a resume request. Devam et Reconcile first. Duraklat Only a running campaign can be paused. Büt
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer mobile.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+merged 3270 cells
+3270 cells {'PASS': 3270}
+== actions COM-1 2026-12-22T23:35:58+03:00
+{"flow":"COM-1@sales_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"COM-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"COM-1@sales_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"COM-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1494}
+== a11y COM-1 2026-12-22T23:37:14+03:00
+{"a11y":"COM-1@sales_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1@sales_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1530}
+== actions delegated 2026-12-22T23:38:21+03:00
+code: 7f00aaff904d50f64945fd659a7356fab0bb4ec1 tree_dirty=false
+TOTAL {"PASS":1494}
+== social/ads a11y 2026-12-22T23:38:22+03:00
+SOCIAL/ADS A11Y {'PASS': 204}
+== followup done 2026-12-22T23:38:22+03:00
+end tree_dirty=[] 7f00aaff
+teardown done 2026-12-22T23:38:37+03:00

@@ -1,30 +1,19 @@
 {
  "mode": "a11y",
- "at": "2026-12-21T19:10:07.077Z",
+ "at": "2026-12-22T20:38:21.335Z",
  "code_state_start": {
-  "sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-  "tree_dirty": true,
-  "dirty_paths": [
-   "M backend/scripts/seed_personas.py",
-   " M frontend/e2e/m52-actions.mjs",
-   " M frontend/e2e/persona-matrix.mjs",
-   "?? backend/scripts/make_dialogue_fixture.py"
-  ]
+  "sha": "7f00aaff904d50f64945fd659a7356fab0bb4ec1",
+  "tree_dirty": false,
+  "dirty_paths": []
  },
  "code_state_end": {
-  "sha": "4b139d199a0d45b94c5ab4d4a705c70508cb8c11",
-  "tree_dirty": true,
-  "dirty_paths": [
-   "M backend/scripts/seed_personas.py",
-   " M frontend/e2e/m52-actions.mjs",
-   " M frontend/e2e/persona-matrix.mjs",
-   "?? backend/scripts/make_dialogue_fixture.py"
-  ]
+  "sha": "7f00aaff904d50f64945fd659a7356fab0bb4ec1",
+  "tree_dirty": false,
+  "dirty_paths": []
  },
  "cells_by_code_sha": {
-  "279593b90372d7bb5876cdc506b7a6fee264fb7c": 1482,
-  "e8ae19bffdc063828032ba80673078e81a2a2957": 36,
-  "4b139d199a0d45b94c5ab4d4a705c70508cb8c11+dirty": 12
+  "326bd5908f716e1bf817b16019f10e13c6b9ea7d": 1518,
+  "7f00aaff904d50f64945fd659a7356fab0bb4ec1": 12
  },
  "viewports": {
   "desktop": {
@@ -318,34 +307,34 @@
  ],
  "flows_not_scripted": [],
  "delegated_results": {
-  "social": {
+  "audience": {
    "desktop.en": {
-    "PASS": 349,
+    "PASS": 61,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "desktop.sw": {
-    "PASS": 349,
+    "PASS": 61,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "desktop.tr": {
-    "PASS": 349,
+    "PASS": 61,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.en": {
-    "PASS": 349,
+    "PASS": 61,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.sw": {
-    "PASS": 349,
+    "PASS": 61,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.tr": {
-    "PASS": 349,
+    "PASS": 61,
     "FAIL": 0,
     "BLOCKED": 0
    }
@@ -414,34 +403,34 @@
     "BLOCKED": 0
    }
   },
-  "audience": {
+  "social": {
    "desktop.en": {
-    "PASS": 61,
+    "PASS": 349,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "desktop.sw": {
-    "PASS": 61,
+    "PASS": 349,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "desktop.tr": {
-    "PASS": 61,
+    "PASS": 349,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.en": {
-    "PASS": 61,
+    "PASS": 349,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.sw": {
-    "PASS": 61,
+    "PASS": 349,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.tr": {
-    "PASS": 61,
+    "PASS": 349,
     "FAIL": 0,
     "BLOCKED": 0
    }
