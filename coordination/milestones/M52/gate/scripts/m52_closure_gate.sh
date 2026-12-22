@@ -27,6 +27,8 @@ export APP_DB_PASSWORD="erpapp-$(python -c 'import secrets;print(secrets.token_h
 export M52_INTERNAL_TOKEN="walk-$(python -c 'import secrets;print(secrets.token_hex(16))')"
 export M52_VAULT_ADMIN_KEY="adm-$(python -c 'import secrets;print(secrets.token_hex(16))')"
 OWNER=postgresql+asyncpg://postgres@127.0.0.1:25432/m52_walk
+# ads simulator: report its insight rows for the two days before today, so the 30-day performance view shows them on any run date
+export SIM_ADS_DAY1=$(date -d "2 days ago" +%F)
 APPDB="postgresql+asyncpg://erp_app:$APP_DB_PASSWORD@127.0.0.1:25432/m52_walk"
 step() { echo "== $1 $(date -Iseconds)"; }
 killport() { for p in "$@"; do for pid in $(netstat -ano | grep ":$p .*LISTEN" | awk '{print $5}' | sort -u); do taskkill /F /T /PID $pid >/dev/null 2>&1; done; done; }

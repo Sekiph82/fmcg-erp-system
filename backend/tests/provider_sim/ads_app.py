@@ -15,12 +15,19 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import re
+from datetime import date, timedelta
 from typing import Optional
 from urllib.parse import unquote
 
 from fastapi import FastAPI, Header, Request
 from fastapi.responses import JSONResponse, Response
+
+# reporting days in the insight answers: fixed for the unit tests (D1/D2 there); the M52 walk sets SIM_ADS_DAY1 (ISO) so the
+# synced rows stay inside the app's 30-day performance window on whatever day the walk runs
+_DAY1 = date.fromisoformat(os.environ.get("SIM_ADS_DAY1") or "2026-11-21")
+DAY1, DAY2 = _DAY1.isoformat(), (_DAY1 + timedelta(days=1)).isoformat()
 
 TOKENS = {"meta": "sim-meta-token", "google": "sim-google-ads-token", "linkedin": "sim-li-token", "tiktok": "sim-tt-token"}
 DEV_TOKEN, LI_VERSION = "sim-dev-token", "202611"
@@ -113,11 +120,11 @@ def create_ads_app() -> FastAPI:
             return err
         page2 = request.query_params.get("after") == "c2"
         rows = ([{"campaign_id": "m2", "campaign_name": "POVU Hand Wash Powder Launch", "impressions": "800", "clicks": "16",
-                  "spend": "320.50", "date_start": "2026-11-21", "date_stop": "2026-11-21"}] if page2 else
+                  "spend": "320.50", "date_start": DAY1, "date_stop": DAY1}] if page2 else
                 [{"campaign_id": "m1", "campaign_name": "POVU AllClean Awareness", "impressions": "1000", "clicks": "25",
                   "spend": "512.75", "actions": [{"action_type": "purchase", "value": "3"},
                                                  {"action_type": "link_click", "value": "25"}],
-                  "date_start": "2026-11-21", "date_stop": "2026-11-21"}])
+                  "date_start": DAY1, "date_stop": DAY1}])
         paging = {} if page2 else {"cursors": {"after": "c2"},
                                    "next": str(request.url.include_query_params(after="c2").remove_query_params("time_range"))}
         return {"data": rows, "paging": paging}
@@ -306,9 +313,9 @@ def create_ads_app() -> FastAPI:
         if "FROM customer_client" in q:
             return [{"results": [{"customerClient": {"id": "4445556666", "descriptiveName": "POVU Synthetic Google",
                                                      "currencyCode": "KES", "timeZone": "Africa/Nairobi", "manager": False}}]}]
-        return [{"results": [{"campaign": {"id": "g1", "name": "POVU Search Brand"}, "segments": {"date": "2026-11-21"},
+        return [{"results": [{"campaign": {"id": "g1", "name": "POVU Search Brand"}, "segments": {"date": DAY1},
                               "metrics": {"impressions": "2000", "clicks": "80", "costMicros": "1234560000", "conversions": 4.0}}]},
-                {"results": [{"campaign": {"id": "g1", "name": "POVU Search Brand"}, "segments": {"date": "2026-11-22"},
+                {"results": [{"campaign": {"id": "g1", "name": "POVU Search Brand"}, "segments": {"date": DAY2},
                               "metrics": {"impressions": "1500", "clicks": "50", "costMicros": "990000000", "conversions": 2.5}}]}]
 
     # Google Ads (M48): <service>:mutate for campaignBudgets / campaigns / adGroups / adGroupAds (create + update with
@@ -701,7 +708,7 @@ def create_ads_app() -> FastAPI:
         if x_restli_protocol_version != "2.0.0" or "List(urn%3Ali%3AsponsoredAccount%3A" not in str(request.url):
             return JSONResponse({"status": 400, "message": "Invalid Rest.li query"}, 400)
         return {"elements": [{"pivotValues": ["urn:li:sponsoredCampaign:701"],
-                              "dateRange": {"start": {"year": 2026, "month": 11, "day": 21}, "end": {"year": 2026, "month": 11, "day": 21}},
+                              "dateRange": {"start": {"year": _DAY1.year, "month": _DAY1.month, "day": _DAY1.day}, "end": {"year": _DAY1.year, "month": _DAY1.month, "day": _DAY1.day}},
                               "impressions": 640, "clicks": 12, "costInLocalCurrency": "88.40", "externalWebsiteConversions": 1}],
                 "paging": {"start": 0, "count": 10, "total": 1}}
 
@@ -713,10 +720,10 @@ def create_ads_app() -> FastAPI:
             return {"code": 40105, "message": "Access token has expired", "request_id": "sim", "data": {}}
         if f == "rate":
             return {"code": 40100, "message": "Requests made too frequently", "request_id": "sim", "data": {}}
-        rows = {1: [{"dimensions": {"campaign_id": "t1", "stat_time_day": "2026-11-21 00:00:00"},
+        rows = {1: [{"dimensions": {"campaign_id": "t1", "stat_time_day": f"{DAY1} 00:00:00"},
                      "metrics": {"campaign_name": "POVU AllClean Challenge", "spend": "60.00", "impressions": "5000",
                                  "clicks": "90", "conversion": "6"}}],
-                2: [{"dimensions": {"campaign_id": "t1", "stat_time_day": "2026-11-22 00:00:00"},
+                2: [{"dimensions": {"campaign_id": "t1", "stat_time_day": f"{DAY2} 00:00:00"},
                      "metrics": {"campaign_name": "POVU AllClean Challenge", "spend": "55.50", "impressions": "4200",
                                  "clicks": "70", "conversion": "4"}}]}
         return {"code": 0, "message": "OK", "request_id": "sim",

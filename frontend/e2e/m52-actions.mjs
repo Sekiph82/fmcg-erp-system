@@ -815,7 +815,7 @@ flow("COM-1", "comm", "Two-way mail sync: Gmail connected by OAuth, inbound mail
   ["api", "GET", "/api/v1/email/threads", { contains: "M52 {u} inbound" }],
   ["click", "Compose"], ["fill", "To", "buyer-{u}@povu-demo.example.com"], ["fill", "Subject", "M52 {u} outbound"], ["fill", "Message", "POVU price list {u}"],
   ["submit", "Send", { expect: "POST /api/v1/email/send" }], ["simSent", "google", "M52 {u} outbound"],
-]);
+], { lock: "google-mail-sim" });   // the simulator's next mailbox address (/_control email) is global: a parallel COM-1 cell would overwrite it
 flow("COM-2", "comm", "Meeting created with time zone, saved to the calendar", [   // the modal's labels are not bound to its inputs, so fillAll cannot see the required ones: fill them by label
   ["goto", "/dashboard/meetings"], ["click", "+ Schedule Meeting"], ["fill", "Title *", "M52 {u} meeting"], ["fill", "Date & Time *", "{yr}-{mo}-15T{hh}:{mm}"],   // a day no earlier run used: every run books the same persona, so a near date collides with an old meeting (409)
   ["submit", "Schedule Meeting", { expect: "POST /api/v1/meetings" }], ["readback"],
