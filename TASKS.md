@@ -3924,8 +3924,11 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
     follow-up COM-1 thumbnails committed (4518/4518 screenshot refs have one); README run attribution of ads-formats/studio and its tree_dirty sentence corrected;
     personas/matrix.json re-merged from the results (73950 PASS) and the gate script now merges after a follow-up's regen
     (`m52_matrix_merge.py`); ads simulator test logs committed (`evidence_20261222/ads_sim_day/`). Left open from its list (35 items):
-    social/ads cells carry no code_sha (gate windows only); real-phone results without code_sha; sync snapshots not bound to a company
-    (low: complete_snapshot accepts any unexpired snapshot UUID); reader pairing step needed at production rollout (owner-decided).
+    social/ads cells carry no code_sha (gate windows only); real-phone results without code_sha; reader pairing step needed
+    at production rollout (owner-decided). Closed 2026-12-23 (owner "Evet, düzelt"): a sync snapshot belongs to the service account
+    that took it (tenancy already kept it in the company); another account of the company gets 404 on its pages and on .../complete.
+    Migration 20270202_0400, template m58e_tmpl; new DB test fails on the old code; feed 8/8, tenancy/migration 7/7 DB files PASS,
+    no-DB 2835 passed (`coordination/milestones/M52/gate/evidence_20261223/snapshot_owner/`).
 
 - [x] M52.S01.T015 — Gate remediation: COGS and sales-return accounting (added 2026-11-27 from the T013 findings)
   - Gate 2026-11-28 PASS (coordination/milestones/M52/gate/GATE_REPORT.md): DB 279/279, no-DB 0 failed, frontend green, image builds, final Opus review fixed.

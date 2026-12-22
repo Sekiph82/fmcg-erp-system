@@ -1,0 +1,11 @@
+SHA ac434d2d6477ba19eeff6cfe44290b555ea8e546 tree_dirty=[ M backend/app/models/ecosystem_sync.py
+?? backend/alembic/versions/20270202_0400_sync_snapshot_account.py
+?? backend/tests/test_m60_snapshot_owner_db.py]
+code: ac434d2d6477ba19eeff6cfe44290b555ea8e546 tree_dirty=True
+[1/1] FAIL             test_m60_snapshot_owner_db.py: 1 failed, 76 warnings in 14.64s
+TOTAL files=1 FAIL=1
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\dbsnap_old\db_results_20261223_010357.md
+exit 1
+SHA end ac434d2d6477ba19eeff6cfe44290b555ea8e546 tree_dirty=[ M backend/app/models/ecosystem_sync.py
+?? backend/alembic/versions/20270202_0400_sync_snapshot_account.py
+?? backend/tests/test_m60_snapshot_owner_db.py]

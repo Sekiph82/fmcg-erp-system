@@ -324,7 +324,7 @@ async def _snapshot_lock(db: AsyncSession, company_id) -> None:
     await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"sync-feed-snapshot:{company_id}"})
 
 
-async def create_snapshot(db: AsyncSession, company_id) -> dict:
+async def create_snapshot(db: AsyncSession, company_id, service_id=None) -> dict:
     from app.models.ecosystem_sync import SyncSnapshot
     await _snapshot_lock(db, company_id)
     high = await sequence_pending(db, company_id)
@@ -334,7 +334,7 @@ async def create_snapshot(db: AsyncSession, company_id) -> dict:
                                   ORDER BY record_id, sequence DESC) latest
     WHERE op = 'upsert' GROUP BY entity"""),
                                     {"c": company_id, "s": high})).all())
-    snap = SyncSnapshot(id=uuid.uuid4(), as_of_sequence=high,
+    snap = SyncSnapshot(id=uuid.uuid4(), as_of_sequence=high, service_account_id=service_id,
                         expires_at=datetime.now(timezone.utc) + timedelta(minutes=_cfg("SYNC_SNAPSHOT_TTL_MINUTES", 60)))
     db.add(snap)
     await db.flush()
@@ -347,16 +347,11 @@ async def create_snapshot(db: AsyncSession, company_id) -> dict:
 async def complete_snapshot(db: AsyncSession, company_id, service_id, snapshot_id: uuid.UUID) -> dict:
     """INT-N010 (contract 1.9.0): the client loaded every page of the snapshot. Only now is everything up to as_of_sequence handed
     to this account (it may acknowledge up to there), and the account becomes strict. A snapshot of an earlier epoch is closed by the
-    restore (410); an unknown one is 404."""
+    restore (410); an unknown one, or one another service account took, is 404."""
     from sqlalchemy import func, update
 
     from app.models.ecosystem_identity import ServiceAccount
-    from app.models.ecosystem_sync import SyncSnapshot
-    snap = await db.get(SyncSnapshot, snapshot_id)
-    if snap is None:
-        raise FeedError(404, "not_found", "Unknown snapshot.")
-    if snap.expires_at <= datetime.now(timezone.utc):
-        raise FeedError(410, "cursor_expired", "The snapshot has expired; take a new snapshot.")
+    snap = await _own_snapshot(db, snapshot_id, service_id)
     await db.execute(update(ServiceAccount).where(ServiceAccount.id == service_id).values(
         last_feed_sequence=func.greatest(func.coalesce(ServiceAccount.last_feed_sequence, 0), snap.as_of_sequence),
         last_feed_at=func.now(), ack_strict=True))
@@ -364,13 +359,21 @@ async def complete_snapshot(db: AsyncSession, company_id, service_id, snapshot_i
             "resume_cursor": encode_cursor(company_id, snap.as_of_sequence, await feed_epoch(db))}
 
 
-async def snapshot_page(db: AsyncSession, company_id, snapshot_id: uuid.UUID, entity: str, page: int) -> dict:
+async def _own_snapshot(db: AsyncSession, snapshot_id: uuid.UUID, service_id):
+    """The snapshot, if this service account took it (re-score 28; tenancy already limits it to the company). One taken by another
+    account answers 404 like an unknown id, so its existence is not shown; one without an account (before 20270202_0400) is open.
+    service_id None: an internal caller, no account check."""
     from app.models.ecosystem_sync import SyncSnapshot
     snap = await db.get(SyncSnapshot, snapshot_id)
-    if snap is None:
+    if snap is None or (service_id is not None and snap.service_account_id is not None and snap.service_account_id != service_id):
         raise FeedError(404, "not_found", "Unknown snapshot.")
     if snap.expires_at <= datetime.now(timezone.utc):
         raise FeedError(410, "cursor_expired", "The snapshot has expired; take a new snapshot.")
+    return snap
+
+
+async def snapshot_page(db: AsyncSession, company_id, snapshot_id: uuid.UUID, entity: str, page: int, service_id=None) -> dict:
+    snap = await _own_snapshot(db, snapshot_id, service_id)
     if entity not in FEED_ENTITIES or page < 1:
         raise FeedError(422, "validation_failed", "Unknown entity or page.")
     rows = (await db.execute(text("""

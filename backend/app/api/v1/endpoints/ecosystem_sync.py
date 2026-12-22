@@ -105,7 +105,7 @@ async def create_snapshot(db: AsyncSession = Depends(get_db), p=Depends(require_
 
     from app.models.ecosystem_identity import ServiceAccount
     from app.services.ecosystem_feed import create_snapshot as make
-    out = await make(db, p.service.company_id)
+    out = await make(db, p.service.company_id, p.service.id)
     # INT-R008: the snapshot hands this account everything up to as_of; it may acknowledge up to there once it applied it.
     # INT-N010: a strict client (contract 1.9.0) is handed the snapshot only when it confirms it complete (POST .../complete)
     await db.execute(update(ServiceAccount).where(ServiceAccount.id == p.service.id, ServiceAccount.ack_strict.is_(False)).values(
@@ -129,4 +129,4 @@ async def snapshot_page(snapshot_id: uuid.UUID, entity: str, page: int = 1, db: 
                         p=Depends(require_service_scope("feed.read"))):
     """M57.S03.T001: one page (500 records) of an entity as of the snapshot's sequence, as contract change_event upserts."""
     from app.services.ecosystem_feed import snapshot_page as read
-    return await _feed_call(read, db, p.service.company_id, snapshot_id, entity, page)
+    return await _feed_call(read, db, p.service.company_id, snapshot_id, entity, page, p.service.id)

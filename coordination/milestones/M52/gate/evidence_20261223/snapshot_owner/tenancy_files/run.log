@@ -1,0 +1,21 @@
+SHA ac434d2d6477ba19eeff6cfe44290b555ea8e546 tree_dirty=[ M backend/app/api/v1/endpoints/ecosystem_sync.py
+ M backend/app/models/ecosystem_sync.py
+ M backend/app/services/ecosystem_feed.py
+?? backend/alembic/versions/20270202_0400_sync_snapshot_account.py
+?? backend/tests/test_m60_snapshot_owner_db.py]
+code: ac434d2d6477ba19eeff6cfe44290b555ea8e546 tree_dirty=True
+[1/7] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 0.84s
+[2/7] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 130 warnings in 144.84s (0:02:24)
+[3/7] PASS             test_m57_commands.py: 1 passed, 77 warnings in 14.83s
+[4/7] PASS             test_m57_crosswalks.py: 2 passed, 76 warnings in 14.67s
+[5/7] PASS             test_m60_g2_proposals_db.py: 4 passed, 76 warnings in 15.66s
+[6/7] PASS             test_m60_g7_chain_feed_db.py: 4 passed, 99 warnings in 21.12s
+[7/7] PASS             test_m60_integration_migrations_db.py: 2 passed in 0.75s
+TOTAL files=7 PASS=7
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\dbsnap2\db_results_20261223_010335.md
+exit 0
+SHA end ac434d2d6477ba19eeff6cfe44290b555ea8e546 tree_dirty=[ M backend/app/api/v1/endpoints/ecosystem_sync.py
+ M backend/app/models/ecosystem_sync.py
+ M backend/app/services/ecosystem_feed.py
+?? backend/alembic/versions/20270202_0400_sync_snapshot_account.py
+?? backend/tests/test_m60_snapshot_owner_db.py]

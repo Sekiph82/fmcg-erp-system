@@ -1,5 +1,5 @@
 """M57.S03.T001 commit-ordered change feed (see services/ecosystem_feed.py). Both are tenant tables."""
-from sqlalchemy import BigInteger, Column, DateTime, Identity, Index, Integer, String, UniqueConstraint, text
+from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, Identity, Index, Integer, String, UniqueConstraint, text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 
 from app.db.base import Base
@@ -55,6 +55,9 @@ class SyncSnapshot(Base):
     as_of_sequence = Column(BigInteger, nullable=False)
     expires_at = Column(DateTime(timezone=True), nullable=False)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    # re-score 28: the service account that took the snapshot; only it reads its pages and confirms it complete (NULL: taken before
+    # 20270202_0400, open to the company's accounts as before)
+    service_account_id = Column(UUID(as_uuid=True), ForeignKey("service_accounts.id", ondelete="CASCADE"), nullable=True)
 
 
 class EcosystemCrosswalk(Base):
