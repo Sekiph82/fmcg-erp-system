@@ -713,10 +713,15 @@ class Run {
     throw new Error(`backend state not found: no GET among [${[...new Set(cands)].join(", ")}] returned 200 containing "${marker}" (last status ${lastStatus})`);
   }
   async apiCheck(method, url, o = {}) {
-    const u = this.x(url); const r = await this.page.request.fetch(this.env.API + u, { method, headers: { "Content-Type": "application/json", Origin: this.env.BASE }, data: o.body ? JSON.stringify(this.xo(o.body)) : undefined });
-    const ex = o.status || 200; const txt = await r.text();
+    const u = this.x(url); const fetchIt = () => this.page.request.fetch(this.env.API + u, { method, headers: { "Content-Type": "application/json", Origin: this.env.BASE }, data: o.body ? JSON.stringify(this.xo(o.body)) : undefined });
+    let r = await fetchIt(); let txt = await r.text();
+    // o.wait (ms, GET only): read again until the body has o.contains, for state another request is still writing
+    for (const until = Date.now() + (o.wait || 0); o.wait && method === "GET" && o.contains !== undefined && !txt.toLowerCase().includes(this.x(o.contains).toLowerCase()) && Date.now() < until;) {
+      await this.page.waitForTimeout(500); r = await fetchIt(); txt = await r.text();
+    }
+    const ex = o.status || 200;
     if (r.status() !== ex) throw new Error(`${method} ${u} answered ${r.status()}, expected ${ex}: ${txt.slice(0, 160)}`);
-    if (o.contains !== undefined && !txt.toLowerCase().includes(this.x(o.contains).toLowerCase())) throw new Error(`${method} ${u} body lacks "${this.x(o.contains)}"`);
+    if (o.contains !== undefined && !txt.toLowerCase().includes(this.x(o.contains).toLowerCase())) throw new Error(`${method} ${u} body lacks "${this.x(o.contains)}" (body: ${txt.replace(/\s+/g, " ").slice(0, 300)})`);
     if (o.absent !== undefined && txt.toLowerCase().includes(this.x(o.absent).toLowerCase())) throw new Error(`${method} ${u} body still has "${this.x(o.absent)}"`);
     if (o.count !== undefined) { const n = txt.toLowerCase().split(this.x(o.countOf).toLowerCase()).length - 1; if (n !== o.count) throw new Error(`${method} ${u}: "${this.x(o.countOf)}" appears ${n} time(s), expected ${o.count}`); }
     this.L(`API ${method} ${u} -> ${r.status()}${o.contains !== undefined ? ` contains "${this.x(o.contains)}"` : ""}${o.absent !== undefined ? ` lacks "${this.x(o.absent)}"` : ""}${o.count !== undefined ? ` ${o.count}x "${this.x(o.countOf)}"` : ""}`);
@@ -802,8 +807,9 @@ flow("CRM-3", "crm", "Duplicate contacts merged, merge logged and undoable", [
 const DROP_CONN = (purpose) => [["dropConn", purpose]];   // every earlier connection of this purpose is deleted (204 each) and the list read back without it
 flow("COM-1", "comm", "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail", [
   ...DROP_CONN("mail"), ["sim", "/_control", { email: { google: "m52-{u}@povu-demo.test" } }],
-  ["goto", "/dashboard/email"], ["click", "Connect"], ["click", "Allow"], ["expectText", "connected", 30000],   // consent on the simulated Google page, back to the ERP
-  ["api", "GET", "/api/v1/integrations/oauth/connections", { contains: "m52-{u}@povu-demo.test" }],
+  ["goto", "/dashboard/email"], ["click", "Connect"], ["click", "Allow"],   // consent on the simulated Google page, back to the ERP
+  // not expectText "connected": the page's own "Not connected: ..." line matches it before the OAuth callback has stored the connection
+  ["api", "GET", "/api/v1/integrations/oauth/connections", { contains: "m52-{u}@povu-demo.test", wait: 30000 }],
   ["sim", "/_control", { mail: { provider: "google", to: "m52-{u}@povu-demo.test", subject: "M52 {u} inbound" } }],
   ["click", "m52-"], ["act", "↻ Sync", { expect: "POST /api/v1/email/sync/" }], ["expectText", "M52 {u} inbound", 30000],
   ["api", "GET", "/api/v1/email/threads", { contains: "M52 {u} inbound" }],

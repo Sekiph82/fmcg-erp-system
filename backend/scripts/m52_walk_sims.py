@@ -157,7 +157,7 @@ for k, v in vals.items():
         setattr(settings, k, v)
     else:
         settings.__dict__[k] = v
-if phase in ("web", "ads", "audience"):   # several companies (persona seed): a company without stored keys would not inherit the simulator keys
+if phase in ("web", "ads", "audience", "social"):   # several companies (persona seed): a company without stored keys would not inherit the simulator keys
     # With several active companies (the persona seed adds two) a company without stored provider keys never inherits the .env keys
     # (config.py N3), so the simulator keys would be invisible to every persona: give each company's overlay the simulator values.
     from app.services import provider_credentials as _pc
