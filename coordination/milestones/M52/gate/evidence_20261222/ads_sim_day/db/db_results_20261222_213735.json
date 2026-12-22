@@ -1,0 +1,328 @@
+{
+  "sha": "d31fef9a4e452ebba5b270ee4c95bc6a5ef943d6",
+  "code_state_start": {
+    "sha": "d31fef9a4e452ebba5b270ee4c95bc6a5ef943d6",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/tests/provider_sim/ads_app.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "d31fef9a4e452ebba5b270ee4c95bc6a5ef943d6",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "M backend/tests/provider_sim/ads_app.py"
+    ]
+  },
+  "env_var_names": [
+    "CLAMAV_TEST_HOST",
+    "ECO_DB",
+    "GATE_OUT_DIR",
+    "GATE_S3_SERVICE",
+    "LOAD_OPTIMIZER_TEST_URL",
+    "M51_S3_TEST_ENDPOINT",
+    "M51_S3_TEST_KEY",
+    "M51_S3_TEST_SECRET",
+    "MQTT_TEST_BROKER_URL",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SMTP_TEST_SERVER",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m58d_tmpl",
+  "s3_service": "moto_server SigV4-enforcing 127.0.0.1:9011",
+  "totals": {
+    "PASS": 14
+  },
+  "results": [
+    {
+      "file": "test_m44_s01_t002_t005_ads.py",
+      "flags": [
+        "M44_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_32cf26f274a3dfad76d2",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 1 warning in 5.16s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m44_s01_t013_messaging.py",
+      "flags": [
+        "M44_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_93053ea278f597270270",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 76 warnings in 14.63s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m45_s01_t024_carryovers.py",
+      "flags": [
+        "M45_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_94fd5b10a4a94ef2ca27",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 1 warning in 4.97s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m47_s01_t010_platform_depth.py",
+      "flags": [
+        "M46_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_369337dedfe98caa2e87",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "11 passed, 89 warnings in 22.35s",
+      "counts": {
+        "passed": 11
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m48_s01_t001_meta_ads.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_938f3955e269f01b228c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "13 passed, 91 warnings in 30.60s",
+      "counts": {
+        "passed": 13
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m48_s01_t002_google_ads.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_30eb3bef0e6b422e2e8f",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "7 passed, 81 warnings in 21.15s",
+      "counts": {
+        "passed": 7
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m48_s01_t003_linkedin_ads.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c747bfcdb6bc90a6e83d",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 81 warnings in 19.51s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m48_s01_t004_tiktok_ads.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_8dd95e4f20f20d7e9b8a",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "7 passed, 83 warnings in 22.58s",
+      "counts": {
+        "passed": 7
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m49_s01_t006_ads_lifecycle.py",
+      "flags": [
+        "M48_DB",
+        "M49_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_d8d4cbb594fbb4eda3c0",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 87 warnings in 36.89s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m49_s01_t011_audience_lifecycle.py",
+      "flags": [
+        "M48_DB",
+        "M49_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_56a546b3a9cbab800363",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "13 passed, 103 warnings in 48.22s",
+      "counts": {
+        "passed": 13
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m49_s01_t012_marketing_studio.py",
+      "flags": [
+        "M48_DB",
+        "M49_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c76c21dff02285536515",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 80 warnings in 20.55s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m49_s01_t013_review_fixes.py",
+      "flags": [
+        "M48_DB",
+        "M49_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_0982542e50b4a4a185d2",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "26 passed, 94 warnings in 28.44s",
+      "counts": {
+        "passed": 26
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_ads_campaign_list_batch.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_1e63dc4fc9fa9bbf9449",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 80 warnings in 16.65s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_ads_creative_formats.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_ac35403eb1ce1a6b6425",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "56 passed in 4.18s",
+      "counts": {
+        "passed": 56
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

@@ -15,13 +15,14 @@ The DB suite, no-DB suite and frontend checks of this gate are in `../evidence_2
 | Part | Result | Code of the last run |
 |---|---|---|
 | Persona matrix (screens x controls x persona x en/sw/tr x desktop/mobile) | **73950 / 73950 PASS** (73948 + the 2 retried rows) | 326bd590 |
-| Social / ads / audience matrix | **3270 / 3270 PASS** (`personas/SOCIAL_ADS_MATRIX.json`), social/ads a11y **204 PASS** | social, dmm, ads at 7f00aaff; the other domains at 326bd590 |
+| Social / ads / audience matrix | **3270 / 3270 PASS** (`personas/SOCIAL_ADS_MATRIX.json`), social/ads a11y **204 PASS** | social, dmm, ads at 7f00aaff; ads-formats and studio in follow-up 12 (candidate f331ec58; HEAD moved to d31fef9a during that run, a driver-only commit, so those cells are tied to the run window, not one SHA); audience and ads-tier at 326bd590 |
 | Scripted action flows (en/sw/tr x desktop/mobile) | **1494 / 1494 PASS** | 326bd590; COM-1 (6 cells) and delegated AD/AU/SO at 7f00aaff |
 | Accessibility (axe + contrast) | **1530 / 1530 PASS** | 326bd590; COM-1 (6 cells x personas) at 7f00aaff |
 | Layout at 390 px | **702 pages, 0 offending** (`gate/layout/LAYOUT_390.json`) | 326bd590 |
 | DB suite / no-DB / frontend | 417 files: 415 PASS + 2 fixed (7/7 covering files PASS at 60639749); no-DB 2835 passed; tsc 0, eslint 0 errors | see `evidence_20261222/db_full_g28/README.md` |
 
-Every start and end line is `tree_dirty=[]`; the drivers stamp `tree_dirty=false` on every cell.
+Every start and end line is `tree_dirty=[]`. Action, a11y and `_flows.json` cells carry `tree_dirty=false`; persona and social/ads
+cells carry no tree field (persona cells carry `code_sha`), so their code state is the clean start/end lines of the run they fall in.
 
 ## Runs
 
@@ -42,7 +43,7 @@ Every start and end line is `tree_dirty=[]`; the drivers stamp `tree_dirty=false
   out of the app's 30-day performance view on 2026-12-22, so no campaign showed (Google / TikTok would have followed a day later).
   Not a product defect. The simulator keeps the fixed days for the unit tests and reads `SIM_ADS_DAY1` when set; the gate script
   sets it to two days before the run (`tests/provider_sim/ads_app.py`, `m52_closure_gate.sh`, 7f00aaff). The 14 ads DB test files
-  pass with the change (14/14 on disposable DBs from `m58d_tmpl`; no-DB 104 passed).
+  pass with the change (14/14 on disposable DBs from `m58d_tmpl`; no-DB 104 passed; logs in `../evidence_20261222/ads_sim_day/`).
 - **COM-1 a11y FAIL in the gate, COM-1 actions + a11y FAIL in follow-up 12**: first, the step waited for the text "connected",
   which "Not connected" also contains, so it went on before the connection was stored; it now re-reads the connection list until
   the cell's mailbox address is there (f331ec58). Follow-up 12 then showed the second cause: the mail simulator's next mailbox
@@ -53,3 +54,17 @@ Every start and end line is `tree_dirty=[]`; the drivers stamp `tree_dirty=false
 Changes after 60639749 are test drivers, the provider simulator, the walk helper and the gate script only (`frontend/e2e/*.mjs`,
 `backend/tests/provider_sim/ads_app.py`, `backend/scripts/m52_walk_sims.py`, `m52_closure_gate.sh`); no product code changed, so
 the frontend checks of 60639749 stand. The follow-ups ran on a fresh Next build of their own candidate.
+
+## Corrections after re-score 28 (`../28_rescore_c8830fdb.json`)
+
+- The table above first credited ads-formats and studio to 326bd590; their timestamps put them in follow-up 12 (fixed above).
+- The evidence commit c8830fdb staged only tracked files, so 18 new thumbnails (M58-GATE@hr_manager, actions and a11y) were left
+  out, and the COM-1 thumbnails were still those of the gate run (COM-1 mobile.sw a11y had none). `m52_shot_thumbs.py` was run
+  again after follow-up 13 and its output committed: 4921 copies; every one of the 4518 screenshot references in `gate/a11y` and
+  `gate/actions` has its thumbnail.
+- Re-score 28 also found that rider performance counted fraud alerts by the UTC day; fixed in d37de154
+  (`../evidence_20261222/rider_fraud_day/README.md`).
+- `personas/matrix.json` was left all PENDING by the follow-ups' matrix regen (the results files were complete). The gate script now
+  merges the results back after the regen in a follow-up (`scripts/m52_matrix_merge.py`); merged now: 73950 PASS, 792 NOT_APPLICABLE,
+  the same as at b24beba8.
+- The tree_dirty sentence above was corrected: persona and social/ads cells carry no tree field.

@@ -3,7 +3,7 @@
  "quality": 35,
  "max_height_ratio": 1.25,
  "counts": {
-  "a11y": 1523,
+  "a11y": 1524,
   "actions": 2994,
   "persona": 403
  },
@@ -580,58 +580,63 @@
   },
   "a11y/COM-1/desktop-en-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1/desktop-en-a11y.jpg",
-   "bytes": 62275,
-   "sha256": "362cd1af3838e984566eaa712ae575ddf2d863dd1d26aca27af83c9f958c2d3d"
+   "bytes": 62311,
+   "sha256": "5666fd0b0480ad13308e931b6e53dbd2b5216cdb461acc0ea61b3e507695e9e9"
   },
   "a11y/COM-1/desktop-sw-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1/desktop-sw-a11y.jpg",
-   "bytes": 65610,
-   "sha256": "01182e87c5e2e5f63773c06d3a6183042791d6ff572850c09aef4ae1f0cb69d6"
+   "bytes": 65783,
+   "sha256": "db013b8dbdc76144e376eb5fab761440e6930dcdc29328fa2bbbd58e20f8953f"
   },
   "a11y/COM-1/desktop-tr-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1/desktop-tr-a11y.jpg",
-   "bytes": 61612,
-   "sha256": "9a42833afd45ab53b2586799f174e5af91e84fb216febced1f00a68b9a0f2655"
+   "bytes": 61700,
+   "sha256": "d1075de4f521c98b136347dc7a46bcb05b79f06d70f0140e49f7c868dad0d7c8"
   },
   "a11y/COM-1/mobile-en-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1/mobile-en-a11y.jpg",
-   "bytes": 28021,
-   "sha256": "88a812be0eecf689c6331c271a793f81bd6496cd3fd0684e2557b7660c90973e"
+   "bytes": 28060,
+   "sha256": "0c9ad719fb762bfa4ece9352b79d201b14cfe03ead07fadce49a3b2417399285"
+  },
+  "a11y/COM-1/mobile-sw-a11y.jpg": {
+   "original": "gate/a11y/shots/COM-1/mobile-sw-a11y.jpg",
+   "bytes": 28268,
+   "sha256": "b9b7a9017415b22b672bd0e89044d8a013d01ec52e17645da823112d60d6c743"
   },
   "a11y/COM-1/mobile-tr-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1/mobile-tr-a11y.jpg",
-   "bytes": 27586,
-   "sha256": "834c4f92658087f42d5105c24b8db5c29a3da93416ccc316b41f173e39f7f696"
+   "bytes": 27547,
+   "sha256": "6f68f3961ad40946218d465afcb052f55697206c330b6d12285b7ec14e020d5a"
   },
   "a11y/COM-1_sales_manager/desktop-en-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1_sales_manager/desktop-en-a11y.jpg",
-   "bytes": 56377,
-   "sha256": "d49dff3c7ef4a7ee3755cb4aa5c3e81a069c529187325520c1c9ce4db710388a"
+   "bytes": 56935,
+   "sha256": "5c61a0cb96c13dea0323a34565e5849e99b54488b678f85090cc6ffccb767f20"
   },
   "a11y/COM-1_sales_manager/desktop-sw-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1_sales_manager/desktop-sw-a11y.jpg",
-   "bytes": 59982,
-   "sha256": "878d56e80f4aa2a734e068ff092d7143eb408725b74d851297f397438c46fd67"
+   "bytes": 60564,
+   "sha256": "cc43a15e23aac86dedc10cbe886fbc60d03422db70d6cdd9acf60d1b36da1639"
   },
   "a11y/COM-1_sales_manager/desktop-tr-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1_sales_manager/desktop-tr-a11y.jpg",
-   "bytes": 56465,
-   "sha256": "8b75c089ff469f81d2a6eac7552e6dba9c4db7fb883cdafd70a92de5f0256a71"
+   "bytes": 56990,
+   "sha256": "4ac3508db7702a825c637d1fa0824077244c484de8eaa4fc66ccaf04ae35603a"
   },
   "a11y/COM-1_sales_manager/mobile-en-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1_sales_manager/mobile-en-a11y.jpg",
-   "bytes": 29350,
-   "sha256": "247eea19c4093de6865d968eea3fcbaa2843fe536ef0e26f05e19dc8ba797da3"
+   "bytes": 29621,
+   "sha256": "437f9423391eb362cc072c86281092243e907d096e68f6951ae03da096603a59"
   },
   "a11y/COM-1_sales_manager/mobile-sw-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1_sales_manager/mobile-sw-a11y.jpg",
-   "bytes": 29430,
-   "sha256": "a8d6080ef40d707993e8970ddc89725a9285f39a8afac51c53f398e487f83fad"
+   "bytes": 29388,
+   "sha256": "babc195e8a96b248b46390aeff44aa2daddb79064a12267ee1a26514106ca8c0"
   },
   "a11y/COM-1_sales_manager/mobile-tr-a11y.jpg": {
    "original": "gate/a11y/shots/COM-1_sales_manager/mobile-tr-a11y.jpg",
-   "bytes": 27490,
-   "sha256": "ef590fcb2f36cede946a524ee5d612f750ed040b27ea259f61f3c54220a532b8"
+   "bytes": 27510,
+   "sha256": "cfcdd72a45d1fdf331433f2b6942444388b9564a771e0a97af66dbd44f77ff22"
   },
   "a11y/COM-2/desktop-en-a11y.jpg": {
    "original": "gate/a11y/shots/COM-2/desktop-en-a11y.jpg",
@@ -8765,8 +8770,8 @@
   },
   "actions/COM-1/desktop-en-after.jpg": {
    "original": "gate/actions/shots/COM-1/desktop-en-after.jpg",
-   "bytes": 60815,
-   "sha256": "f7efef787297f65ee6f6d037a0c21dbb28c233d333b7e988dc62e86a7f8bda27"
+   "bytes": 63544,
+   "sha256": "4805ef185d4d473cc39cc4c7e8b54e9b3b55efbf4d62d7f4ac2e580c2055665d"
   },
   "actions/COM-1/desktop-en-before.jpg": {
    "original": "gate/actions/shots/COM-1/desktop-en-before.jpg",
@@ -8775,8 +8780,8 @@
   },
   "actions/COM-1/desktop-sw-after.jpg": {
    "original": "gate/actions/shots/COM-1/desktop-sw-after.jpg",
-   "bytes": 67443,
-   "sha256": "10d4e63d4f1dbabe33570a75ad51f175c803d8c9b59eaf1783af4f613ed3143e"
+   "bytes": 67341,
+   "sha256": "4f400f06788ec55b54aedbc86321719e4e0031a44b015ec1dfb9d79c3e6f8aae"
   },
   "actions/COM-1/desktop-sw-before.jpg": {
    "original": "gate/actions/shots/COM-1/desktop-sw-before.jpg",
@@ -8785,8 +8790,8 @@
   },
   "actions/COM-1/desktop-tr-after.jpg": {
    "original": "gate/actions/shots/COM-1/desktop-tr-after.jpg",
-   "bytes": 62697,
-   "sha256": "f987e8b9416324b06cd70a2e3770c1c6eb7cc8e9e91ec30fa7df932c95724525"
+   "bytes": 62782,
+   "sha256": "25594c114453267cde1ac1915fa6fdb90e3be411fbced6af9d4e9f40928f6d5b"
   },
   "actions/COM-1/desktop-tr-before.jpg": {
    "original": "gate/actions/shots/COM-1/desktop-tr-before.jpg",
@@ -8795,8 +8800,8 @@
   },
   "actions/COM-1/mobile-en-after.jpg": {
    "original": "gate/actions/shots/COM-1/mobile-en-after.jpg",
-   "bytes": 27437,
-   "sha256": "9bd41c1ff825c3af7883a5f6219a07ef8ca592c04bef755c85537749bc69b72f"
+   "bytes": 28375,
+   "sha256": "857908e68a58bafa6cc8b4ab71518993260263adcd481e0860c577c0563f48a2"
   },
   "actions/COM-1/mobile-en-before.jpg": {
    "original": "gate/actions/shots/COM-1/mobile-en-before.jpg",
@@ -8805,8 +8810,8 @@
   },
   "actions/COM-1/mobile-sw-after.jpg": {
    "original": "gate/actions/shots/COM-1/mobile-sw-after.jpg",
-   "bytes": 27839,
-   "sha256": "a233f7a8ef8f548bca7c05373e0e27007014e3074a1627bf71848652c2662922"
+   "bytes": 28451,
+   "sha256": "9fac042fec01860f5f556a264b56d9b16e4959c7c1b8bd44f3fed6c48e9c19f3"
   },
   "actions/COM-1/mobile-sw-before.jpg": {
    "original": "gate/actions/shots/COM-1/mobile-sw-before.jpg",
@@ -8815,8 +8820,8 @@
   },
   "actions/COM-1/mobile-tr-after.jpg": {
    "original": "gate/actions/shots/COM-1/mobile-tr-after.jpg",
-   "bytes": 27419,
-   "sha256": "0e0f0d252454daf0b21b8a5791257d41ff0ae8d58cc60733bd4ed8cd635b0a62"
+   "bytes": 28236,
+   "sha256": "5f3db365b56aa419f6e30028c6b93bd7bc4002cc4395a4fdabd75e4a9c7fe032"
   },
   "actions/COM-1/mobile-tr-before.jpg": {
    "original": "gate/actions/shots/COM-1/mobile-tr-before.jpg",
@@ -8825,8 +8830,8 @@
   },
   "actions/COM-1_sales_manager/desktop-en-after.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/desktop-en-after.jpg",
-   "bytes": 57644,
-   "sha256": "611b59abbdffbd9b72e65f40925a10799a53b9e6009239708bb4b5920c971df1"
+   "bytes": 58402,
+   "sha256": "28d593ae285a5702ca3f4765c899e625bc8e6289d0fe3350fb4acc96bc7f7d1d"
   },
   "actions/COM-1_sales_manager/desktop-en-before.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/desktop-en-before.jpg",
@@ -8835,8 +8840,8 @@
   },
   "actions/COM-1_sales_manager/desktop-sw-after.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/desktop-sw-after.jpg",
-   "bytes": 62335,
-   "sha256": "9dd1363e69f18711342744136c6ea67815d1b7be970a2ce35cea8a57518ed7a5"
+   "bytes": 62111,
+   "sha256": "3ed444bc6925415f393eacec6ef054abd41238078c515bab27d21dae16350038"
   },
   "actions/COM-1_sales_manager/desktop-sw-before.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/desktop-sw-before.jpg",
@@ -8845,8 +8850,8 @@
   },
   "actions/COM-1_sales_manager/desktop-tr-after.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/desktop-tr-after.jpg",
-   "bytes": 58410,
-   "sha256": "8a43221f39395365ea5be53db0b3e4a145406591422e09349b961069cc7013b4"
+   "bytes": 58090,
+   "sha256": "2965f6a4f0952a36ad69fe49c5a45b39f865668ed3ff6fa51c566eb3f2bc377f"
   },
   "actions/COM-1_sales_manager/desktop-tr-before.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/desktop-tr-before.jpg",
@@ -8855,8 +8860,8 @@
   },
   "actions/COM-1_sales_manager/mobile-en-after.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/mobile-en-after.jpg",
-   "bytes": 26986,
-   "sha256": "a8af588433edfb54dee6a207b0122326b379ddbcef29c081219aaf5ca7b06f4f"
+   "bytes": 27606,
+   "sha256": "82c32417884a1bbd90fd6a6e1c5acf5abe8144bb2937adb4c4da92e37301ba5f"
   },
   "actions/COM-1_sales_manager/mobile-en-before.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/mobile-en-before.jpg",
@@ -8865,8 +8870,8 @@
   },
   "actions/COM-1_sales_manager/mobile-sw-after.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/mobile-sw-after.jpg",
-   "bytes": 28399,
-   "sha256": "b5e7dfceb45f999609ddcf5932cf46debe0ce043b61bf5ae19c733a9750a5021"
+   "bytes": 28265,
+   "sha256": "e00b0687249f6ec25d955e87728f0c56c268e47ed99d3e8a36d21a94c410c9e0"
   },
   "actions/COM-1_sales_manager/mobile-sw-before.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/mobile-sw-before.jpg",
@@ -8875,8 +8880,8 @@
   },
   "actions/COM-1_sales_manager/mobile-tr-after.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/mobile-tr-after.jpg",
-   "bytes": 28015,
-   "sha256": "f24bbe6cce2332bfc91d2d3ce6339d48ba3fe518efc3f0c67f27ad3aa0df261e"
+   "bytes": 27988,
+   "sha256": "a630e371dda6f43045daf40ba9839be5ce9c61362656e990d89d620c45cc961c"
   },
   "actions/COM-1_sales_manager/mobile-tr-before.jpg": {
    "original": "gate/actions/shots/COM-1_sales_manager/mobile-tr-before.jpg",

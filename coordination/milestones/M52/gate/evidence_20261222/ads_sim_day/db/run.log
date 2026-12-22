@@ -1,0 +1,20 @@
+SHA d31fef9a4e452ebba5b270ee4c95bc6a5ef943d6 tree_dirty=[ M backend/tests/provider_sim/ads_app.py]
+code: d31fef9a4e452ebba5b270ee4c95bc6a5ef943d6 tree_dirty=True
+[1/14] PASS             test_m44_s01_t002_t005_ads.py: 6 passed, 1 warning in 5.16s
+[2/14] PASS             test_m44_s01_t013_messaging.py: 4 passed, 76 warnings in 14.63s
+[3/14] PASS             test_m45_s01_t024_carryovers.py: 5 passed, 1 warning in 4.97s
+[4/14] PASS             test_m47_s01_t010_platform_depth.py: 11 passed, 89 warnings in 22.35s
+[5/14] PASS             test_m48_s01_t001_meta_ads.py: 13 passed, 91 warnings in 30.60s
+[6/14] PASS             test_m48_s01_t002_google_ads.py: 7 passed, 81 warnings in 21.15s
+[7/14] PASS             test_m48_s01_t003_linkedin_ads.py: 6 passed, 81 warnings in 19.51s
+[8/14] PASS             test_m48_s01_t004_tiktok_ads.py: 7 passed, 83 warnings in 22.58s
+[9/14] PASS             test_m49_s01_t006_ads_lifecycle.py: 5 passed, 87 warnings in 36.89s
+[10/14] PASS             test_m49_s01_t011_audience_lifecycle.py: 13 passed, 103 warnings in 48.22s
+[11/14] PASS             test_m49_s01_t012_marketing_studio.py: 2 passed, 80 warnings in 20.55s
+[12/14] PASS             test_m49_s01_t013_review_fixes.py: 26 passed, 94 warnings in 28.44s
+[13/14] PASS             test_m52_ads_campaign_list_batch.py: 1 passed, 80 warnings in 16.65s
+[14/14] PASS             test_m52_ads_creative_formats.py: 56 passed in 4.18s
+TOTAL files=14 PASS=14
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\dbads_g28\db_results_20261222_213735.md
+exit 0
+SHA end d31fef9a4e452ebba5b270ee4c95bc6a5ef943d6 tree_dirty=[ M backend/tests/provider_sim/ads_app.py]

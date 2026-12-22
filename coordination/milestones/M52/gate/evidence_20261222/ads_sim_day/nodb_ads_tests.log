@@ -1,0 +1,4 @@
+code d37de15418eab36927415f1a0477c073fb5bf0a1 tree_dirty=[]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+104 passed, 58 skipped, 76 warnings in 18.84s

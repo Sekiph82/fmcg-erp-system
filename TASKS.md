@@ -10,8 +10,8 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 
 - Current Milestone: M55 local acceptance done 2026-12-05 (M48, M49, M50 ACCEPTED 2026-11-26; M51 ACCEPTED 2026-11-27)
 - Current Sprint: M52.S03 (closure gate)
-- Current Task: the M52 closure gate (owner go 2026-12-16): one frozen SHA, full backend/DB/frontend run, full forced persona matrix (desktop/mobile, en/sw/tr), walk actions/a11y, public flows, social/ads matrix, then an independent Opus re-score 26. M60 code complete (contract 1.8.0 pinned by FormuLab and PackLab); M58.S01.T002 [v] awaits owner acceptance
-- Current Task Status: M52 closure gate 279593b9 (fresh full run 2026-12-20..21) + follow-ups 10/11 to 8820fb09 (`coordination/milestones/M52/gate/closure_279593b9/README.md`): persona matrix 73950/73950 PASS, social/ads/audience 3270/3270, actions 1488/1488, a11y en/sw/tr 1524/1524, layout 702 pages 0 offending. Full DB suite at f0ff474d 416/416 PASS, no-DB 0 failed (`coordination/milestones/M52/gate/evidence_20261221/db_full_f0ff474d/`). Independent re-score 27 at b24beba8 (`coordination/milestones/M52/gate/27_rescore_b24beba8.json`): 29 of 29 categories at or above 9.0, average 9.31. Audience owner decision 2026-12-20: a provider "not found" answer counts as deleted (9e87991e). Still open: owner-only items (Kenya server perf run and pilot, live Twilio phone, PDL key, native Kiswahili/Turkish review, real phones) and the re-score 27 discrepancies. (History: M52 NOT DONE 2026-11-28, remediation M52.S01.T019.)
+- Current Task: the M52 closure gate (owner go 2026-12-16): one frozen SHA, full backend/DB/frontend run, full forced persona matrix (desktop/mobile, en/sw/tr), walk actions/a11y, public flows, social/ads matrix, then an independent Opus re-score (latest: gate 28 and re-score 28, 2026-12-22). M60 code complete (contract 1.8.0 pinned by FormuLab and PackLab); M58.S01.T002 [v] awaits owner acceptance
+- Current Task Status: M52 closure gate 28 at 326bd590 (code 60639749, 2026-12-22) + follow-ups 12/13 to 7f00aaff (`coordination/milestones/M52/gate/closure_60639749/README.md`): persona matrix 73950/73950 PASS, social/ads/audience 3270/3270, actions 1494/1494, a11y en/sw/tr 1530/1530, social/ads a11y 204, layout 702 pages 0 offending. Full DB suite at dfd2ceb6 417 files: 415 PASS + 2 fixed (MQTT sink restart; van day end by the Nairobi day, 60639749, covering files 7/7 PASS), no-DB 2835 passed (`coordination/milestones/M52/gate/evidence_20261222/db_full_g28/`). Independent re-score 28 at c8830fdb (`coordination/milestones/M52/gate/28_rescore_c8830fdb.json`): 29 of 29 categories at or above 9.0, average 9.33 (27: 9.31). Its software finding (rider fraud count by UTC day) fixed in d37de154. Still open: owner-only items (Kenya server perf run and pilot, live Twilio phone, PDL key, native Kiswahili/Turkish review, physical reader on site, real human call for STT). (History: M52 NOT DONE 2026-11-28, remediation M52.S01.T019.)
 - Next Task/Action: Claude autonomously executes all 60 audit recommendations plus mandatory full persona/mobile acceptance, fixes any newly verified software defect and closes M48–M52 only through consolidated milestone gates. No real company accounts or factory needed. After M52 acceptance and synchronization, continue autonomously with M53–M55 POVU CONNECT.
 - Last Completed: M60.S05.T006 (2026-12-17). Third integrator audit INT-N001–N020 is closed: 19 accepted locally, N010 closed 2026-12-21 after the owner chose option A (contract 1.9.0). The gate on frozen df4ea414 is green: 414 DB files (1 environment failure rerun PASS), ClamAV, no-DB 0 failed, service files 25/25, frontend and CONNECT builds. Result in `docs/audits/POVU_INTEGRATOR_THIRD_ACCEPTANCE_TR.md`.
 - Required Actor: CLAUDE (sole active autonomous task runner and tracker writer)
@@ -84,8 +84,8 @@ M60.S01 ones carry a dated status (closed / still open) since INT-R030.
 
 - **Software gates still open (not closed by the integrator audit):**
   - M52 closure gate: M52.S01.T014 `[~]`, M52.S01.T019 `[ ]`, M52.S02.T047 `[~]`, M52.S03.T001 `[~]`, M52.S03.T002 `[ ]`. Last
-    full persona gate 279593b9 + follow-ups to 8820fb09: every cell PASS; DB suite f0ff474d 416/416. Independent re-score 27 (b24beba8): 29 of 29 at or above 9.0,
-    average 9.31. Left: owner-only items.
+    full persona gate 28 at 326bd590 + follow-ups to 7f00aaff: every cell PASS; DB suite 417 files (2 fixed, see Project Status). Independent re-score 28
+    (c8830fdb): 29 of 29 at or above 9.0, average 9.33. Left: owner-only items.
   - M53–M55 POVU CONNECT gates (`[P]` tasks, M53.S02.T001, M54.S02.T001, M55.S02.T001): need real phones, network and push.
     Real phones 2026-12-21 (`coordination/milestones/M52/gate/evidence_20261221_real_phones/`), driven over USB without the owner:
     Android (Galaxy A10, Chrome) ERP + real FCM push 8/8, CONNECT chat 4/4, CONNECT phone sign-in + ordering 5/5; iPhone 16
@@ -3909,7 +3909,23 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
     204/204 PASS before any action; (4) two-party synthetic call STT fixture, clean/G.711/AMR-NB WER 0.000/0.000/0.044 (real human call
     stays owner); (5) `_flows.json` and `LAYOUT_390.json` carry code_sha/tree_dirty; (6) 2FA and SV-3 waits record the failure cause.
     Targeted walk on a fresh DB: actions 1494/1494, a11y M58-GATE + LM-3 1530/1530, flows 84/84, no-DB 2833 passed / 0 failed.
-    Not done: a full frozen-SHA gate and a new independent re-score after these changes.
+    Full frozen-SHA gate and new re-score after these changes: done 2026-12-22 (next items).
+  - Gate 28 (owner "Gate'i başlat", 2026-12-22; `coordination/milestones/M52/gate/closure_60639749/README.md`): DB suite at dfd2ceb6
+    417 files, 415 PASS; the 2 FAIL were the MQTT sink (Git Bash rewrote its config path; PASS after restart) and a real defect: van day
+    end summed the day by the UTC date, so after 21:00 UTC the cash due came out 0 -> route day by the Nairobi calendar (60639749, new
+    test_m59_route_day; 7/7 covering DB files PASS). Walk at 326bd590: matrix 73950/73950, actions 1494/1494, a11y 1529 + COM-1 1 FAIL,
+    social/ads 2598 PASS + 672 not PASS. Causes, all in the test setup: simulator keys only on the default company (f331ec58), social
+    driver file lock (d31fef9a), ads simulator fixed report day out of the 30-day view and a COM-1 parallel-cell race on the mail
+    simulator (7f00aaff). Follow-up 13 at 7f00aaff: social/ads 3270/3270, actions 1494/1494, a11y 1530/1530, social/ads a11y 204.
+  - Independent re-score 28 at c8830fdb (2026-12-22, `coordination/milestones/M52/gate/28_rescore_c8830fdb.json`, Opus, read-only, method of 27):
+    **29 of 29 categories at or above 9.0, average 9.33** (27: 9.31). Raised by 0.1: customer service, data management, CMS, mobile,
+    security, performance (9.1). Its points handled 2026-12-22: rider performance fraud count by the Nairobi day (d37de154, new DB test
+    fails on the old code; `coordination/milestones/M52/gate/evidence_20261222/rider_fraud_day/`); 18 M58-GATE thumbnails and the
+    follow-up COM-1 thumbnails committed (4518/4518 screenshot refs have one); README run attribution of ads-formats/studio and its tree_dirty sentence corrected;
+    personas/matrix.json re-merged from the results (73950 PASS) and the gate script now merges after a follow-up's regen
+    (`m52_matrix_merge.py`); ads simulator test logs committed (`evidence_20261222/ads_sim_day/`). Left open from its list (35 items):
+    social/ads cells carry no code_sha (gate windows only); real-phone results without code_sha; sync snapshots not bound to a company
+    (low: complete_snapshot accepts any unexpired snapshot UUID); reader pairing step needed at production rollout (owner-decided).
 
 - [x] M52.S01.T015 — Gate remediation: COGS and sales-return accounting (added 2026-11-27 from the T013 findings)
   - Gate 2026-11-28 PASS (coordination/milestones/M52/gate/GATE_REPORT.md): DB 279/279, no-DB 0 failed, frontend green, image builds, final Opus review fixed.

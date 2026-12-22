@@ -39,6 +39,8 @@ sleep 2; netstat -ano | grep -E ":(3252|8262|9440|8765|8766|8767|3270|8770) .*LI
 
 step "matrix regen"; PYTHONIOENCODING=utf-8 python backend/scripts/persona_matrix.py 2>&1 | tail -1
 echo "after regen tree_dirty=[$(dirty)]"
+# a follow-up runs no full matrix: put the existing results back into the regenerated matrix.json (persona-matrix --merge-matrix does it after a matrix run)
+[ -n "$FU" ] && python coordination/milestones/M52/gate/scripts/m52_matrix_merge.py 2>&1 | tail -1
 if [ -z "$FU" ]; then
   docker exec m49-gate-pg psql -U postgres -qc "DROP DATABASE IF EXISTS m52_walk WITH (FORCE)" -c "CREATE DATABASE m52_walk TEMPLATE $TEMPLATE"
   R=coordination/milestones/M52/personas/results
