@@ -1,0 +1,66 @@
+{
+  "sha": "c8830fdb6e28281345a539fef22e7e2ce2321a3f",
+  "code_state_start": {
+    "sha": "c8830fdb6e28281345a539fef22e7e2ce2321a3f",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "?? backend/tests/test_m59_rider_fraud_day_db.py"
+    ]
+  },
+  "code_state_end": {
+    "sha": "c8830fdb6e28281345a539fef22e7e2ce2321a3f",
+    "tree_dirty": true,
+    "dirty_paths": [
+      "?? backend/tests/test_m59_rider_fraud_day_db.py"
+    ]
+  },
+  "env_var_names": [
+    "CLAMAV_TEST_HOST",
+    "ECO_DB",
+    "GATE_OUT_DIR",
+    "GATE_S3_SERVICE",
+    "LOAD_OPTIMIZER_TEST_URL",
+    "M51_S3_TEST_ENDPOINT",
+    "M51_S3_TEST_KEY",
+    "M51_S3_TEST_SECRET",
+    "MQTT_TEST_BROKER_URL",
+    "MSYSTEM",
+    "PATH",
+    "REDIS_URL",
+    "SMTP_TEST_SERVER",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "WINDIR"
+  ],
+  "template": "m58d_tmpl",
+  "s3_service": "moto_server SigV4-enforcing 127.0.0.1:9011",
+  "totals": {
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "file": "test_m59_rider_fraud_day_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_8c589909794f9c3dd751",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 failed, 1 warning in 4.68s",
+      "counts": {
+        "failed": 1
+      },
+      "rc": 1,
+      "skip_reasons": [],
+      "failure_tail": "tests\\test_m59_rider_fraud_day_db.py:48: in test_rider_fraud_count_uses_the_nairobi_day\nE   assert 2 == 1\nE    +  where 2 = <app.models.van_sales.VanRiderPerformance object at 0x000002876304B6B0>.fraud_flag_count",
+      "status": "FAIL",
+      "tail": "F                                                                        [100%]\n================================== FAILURES ===================================\n_________________ test_rider_fraud_count_uses_the_nairobi_day _________________\ntests\\test_m59_rider_fraud_day_db.py:48: in test_rider_fraud_count_uses_the_nairobi_day\n    assert perf.fraud_flag_count == 1\nE   assert 2 == 1\nE    +  where 2 = <app.models.van_sales.VanRiderPerformance object at 0x000002876304B6B0>.fraud_flag_count\n============================== warnings summary ===============================\ntests/test_m59_rider_fraud_day_db.py::test_rider_fraud_count_uses_the_nairobi_day\n  <repo>\\backend\\tests\\test_m59_rider_fraud_day_db.py:33: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)\n    rider = User(email=f\"rider-{s}@example.com\", username=f\"rider{s}\", full_name=\"POVU moto rider\", hashed_password=\"x\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 failed, 1 warning in 4.68s\n<home>\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\gatevenv\\Lib\\site-packages\\pytest_asyncio\\plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    }
+  ]
+}

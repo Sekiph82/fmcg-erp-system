@@ -1,0 +1,11 @@
+SHA c8830fdb6e28281345a539fef22e7e2ce2321a3f tree_dirty=[ M backend/app/services/moto_sales_service.py
+?? backend/tests/test_m59_rider_fraud_day_db.py]
+code: c8830fdb6e28281345a539fef22e7e2ce2321a3f tree_dirty=True
+[1/3] PASS             test_m54_connect_van_map_db.py: 1 passed, 77 warnings in 13.51s
+[2/3] PASS             test_m59_rider_fraud_day_db.py: 1 passed, 1 warning in 4.56s
+[3/3] PASS             test_m59_van_day_end_db.py: 1 passed, 82 warnings in 14.26s
+TOTAL files=3 PASS=3
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\dbfraud\db_results_20261222_235117.md
+exit 0
+SHA end c8830fdb6e28281345a539fef22e7e2ce2321a3f tree_dirty=[ M backend/app/services/moto_sales_service.py
+?? backend/tests/test_m59_rider_fraud_day_db.py]

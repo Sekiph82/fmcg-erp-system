@@ -1,0 +1,7 @@
+SHA c8830fdb6e28281345a539fef22e7e2ce2321a3f tree_dirty=[?? backend/tests/test_m59_rider_fraud_day_db.py]
+code: c8830fdb6e28281345a539fef22e7e2ce2321a3f tree_dirty=True
+[1/1] FAIL             test_m59_rider_fraud_day_db.py: 1 failed, 1 warning in 4.68s
+TOTAL files=1 FAIL=1
+report: <home>\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\dbfraud_old\db_results_20261222_235126.md
+exit 1
+SHA end c8830fdb6e28281345a539fef22e7e2ce2321a3f tree_dirty=[?? backend/tests/test_m59_rider_fraud_day_db.py]

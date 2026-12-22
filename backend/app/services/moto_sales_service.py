@@ -17,7 +17,7 @@ from app.models.van_sales import (
     TxnType, TxnStatus, VisitStatus, PaymentStatus,
 )
 from app.services import mpesa_daraja_service as _daraja
-from app.services.van_sales_service import route_day
+from app.services.van_sales_service import route_day, route_day_start
 
 
 def _D(v) -> Decimal:
@@ -340,11 +340,13 @@ async def compute_rider_performance(
     route_comp = (completed / total_visits * 100) if total_visits else 0
     coll_rate = (float(total_paid) / float(total_sales) * 100) if total_sales > 0 else 0
 
-    # Fraud flags today
+    # Fraud flags on the same Nairobi day as the sales (created_at is timestamptz, so the window is UTC-aware)
+    day_start = route_day_start(perf_date).replace(tzinfo=timezone.utc)
     fraud_q = await db.execute(
         select(func.count()).select_from(VanFraudAlert).where(
             VanFraudAlert.driver_id == driver_id,
-            func.date(VanFraudAlert.created_at) == perf_date,
+            VanFraudAlert.created_at >= day_start,
+            VanFraudAlert.created_at < day_start + timedelta(days=1),
         )
     )
     fraud_count = fraud_q.scalar_one()
