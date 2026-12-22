@@ -71,7 +71,12 @@ async function axeScan(u, label = "") {
     console.log(`  a11y ${a11y[key].status} ${key} ${bad.map((v) => v.id).join(",")}`);
   } catch (e) { a11y[key] = { status: "ERROR", reason: String(e.message).slice(0, 200) }; console.log(`  a11y ERROR ${key} ${e.message}`); }
 }
-function saveA11y() { if (A11Y_OUT) { fs.mkdirSync(path.dirname(path.resolve(A11Y_OUT)), { recursive: true }); fs.writeFileSync(A11Y_OUT, JSON.stringify({ updated: new Date().toISOString(), domain: DOMAIN, pages: a11y }, null, 1)); } }
+// a result file rewritten after every cell can be held for a moment by the virus scanner (Windows: EBUSY / UNKNOWN on open):
+// wait and write again (up to ~20 s) instead of losing the whole domain run
+function writeRetry(file, text) {
+  for (let i = 0; ; i++) { try { fs.writeFileSync(file, text); return; } catch (e) { if (i >= 20) throw e; const t = Date.now() + 100 * (i + 1); while (Date.now() < t) { /* wait */ } } }
+}
+function saveA11y() { if (A11Y_OUT) { fs.mkdirSync(path.dirname(path.resolve(A11Y_OUT)), { recursive: true }); writeRetry(A11Y_OUT, JSON.stringify({ updated: new Date().toISOString(), domain: DOMAIN, pages: a11y }, null, 1)); } }
 
 // ---------------------------------------------------------------- a driven user: one browser context per persona/viewport/locale
 class User {
@@ -101,7 +106,7 @@ class User {
 const results = {};
 const resultFile = () => path.join(OUTDIR, `${DOMAIN}-${[...LOCALES].join("")}-${[...VIEWPORTS].join("")}${flag("ops-only") ? "-ops" : ""}${NETS.length ? "-" + NETS.join("") : ""}.json`);   // one file per run: parallel runs never overwrite each other
 function loadResults() { try { return JSON.parse(fs.readFileSync(resultFile(), "utf8")).cells || {}; } catch { return {}; } }
-function saveResults() { fs.mkdirSync(OUTDIR, { recursive: true }); fs.writeFileSync(resultFile(), JSON.stringify({ updated: new Date().toISOString(), cells: results })); }
+function saveResults() { fs.mkdirSync(OUTDIR, { recursive: true }); writeRetry(resultFile(), JSON.stringify({ updated: new Date().toISOString(), cells: results })); }
 const matrix = JSON.parse(fs.readFileSync(path.join(PERS, "SOCIAL_ADS_MATRIX.json"), "utf8"));
 const rowById = Object.fromEntries(matrix.rows.map((r) => [r.id, r]));
 function record(rowId, env, status, reason, extra = {}) {
